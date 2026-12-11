@@ -1,0 +1,85 @@
+<v:DialogBase x:Class="SmartPOSv1.Views.SalesInvoiceManagerWindow"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:v="clr-namespace:SmartPOSv1.Views"
+              Title="Sales Invoice Manager" Width="880" Height="560" SizeToContent="Manual" ResizeMode="CanResize">
+    <DockPanel Margin="4">
+        <!-- Tool bar -->
+        <DockPanel DockPanel.Dock="Top" Margin="2,2,2,4">
+            <Border DockPanel.Dock="Right" Background="#1F4E79" Width="18" Height="18" VerticalAlignment="Top" ToolTip="Help">
+                <TextBlock Text="?" Foreground="White" FontWeight="Bold" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <WrapPanel x:Name="ToolBarPanel" Orientation="Horizontal">
+                <Button x:Name="ViewTile" Style="{StaticResource DialogToolTile}" Content="/Assets/Toolbar/dlg_view.png" ToolTip="View" Click="View_Click"/>
+                <Button Style="{StaticResource DialogToolTile}" Content="/Assets/Toolbar/dlg_cancel.png" ToolTip="Cancel Invoice" Click="NotBuilt_Click" Tag="Cancel Invoice"/>
+                <Button Style="{StaticResource DialogToolTile}" Content="/Assets/Toolbar/dlg_delivered.png" ToolTip="Mark As Delivered" Click="NotBuilt_Click" Tag="Mark As Delivered"/>
+                <Button Style="{StaticResource DialogToolTile}" Content="/Assets/Toolbar/dlg_not_delivered.png" ToolTip="Mark As Not Delivered" Click="NotBuilt_Click" Tag="Mark As Not Delivered"/>
+                <Rectangle Width="8"/>
+                <Button Style="{StaticResource DialogToolTile}" Content="/Assets/Toolbar/dlg_print.png" ToolTip="Print Original Invoice" Click="NotBuilt_Click" Tag="Print Original Invoice"/>
+                <Button Style="{StaticResource DialogToolTile}" Content="/Assets/Toolbar/dlg_print_estimate.png" ToolTip="Print Estimate" Click="NotBuilt_Click" Tag="Print Estimate"/>
+                <Button Style="{StaticResource DialogToolTile}" Content="/Assets/Toolbar/dlg_print_challan.png" ToolTip="Print Delivery Challan" Click="NotBuilt_Click" Tag="Print Delivery Challan"/>
+                <Rectangle Width="8"/>
+                <Button Style="{StaticResource DialogToolTile}" Content="/Assets/Toolbar/dlg_clone.png" ToolTip="Clone Invoice" Click="NotBuilt_Click" Tag="Clone Invoice"/>
+                <Button Style="{StaticResource DialogToolTile}" Content="/Assets/Toolbar/dlg_remove.png" ToolTip="Delete" Click="NotBuilt_Click" Tag="Delete"/>
+                <Button Style="{StaticResource DialogToolTile}" Content="/Assets/Toolbar/dlg_edit_grey.png" ToolTip="Edit" Click="NotBuilt_Click" Tag="Edit"/>
+                <Button Style="{StaticResource DialogToolTile}" Content="/Assets/Toolbar/dlg_missing.png" ToolTip="Missing Sales Invoice Numbers" Click="Missing_Click"/>
+                <Button Style="{StaticResource DialogToolTile}" Content="/Assets/Toolbar/dlg_export_grn.png" ToolTip="Export Items For GRN" Click="NotBuilt_Click" Tag="Export Items For GRN"/>
+                <Button Style="{StaticResource DialogToolTile}" Content="/Assets/Toolbar/dlg_receive.png" ToolTip="Receive Payment For Selected Customer" Click="NotBuilt_Click" Tag="Receive Payment For Selected Customer"/>
+                <Button Style="{StaticResource DialogToolTile}" Content="/Assets/Toolbar/dlg_clear_cart.png" ToolTip="Clear Old Shopping Cart" Click="NotBuilt_Click" Tag="Clear Old Shopping Cart"/>
+                <Rectangle Width="16"/>
+                <Button Style="{StaticResource DialogToolTile}" Content="/Assets/Toolbar/dlg_menu.png" ToolTip="More actions" Click="NotBuilt_Click" Tag="More actions"/>
+            </WrapPanel>
+        </DockPanel>
+
+        <!-- Filters -->
+        <StackPanel DockPanel.Dock="Top" Margin="2,0,2,0">
+            <StackPanel Orientation="Horizontal" Height="22">
+                <TextBlock Text="From Date :" Style="{StaticResource BoldLabel}" VerticalAlignment="Center"/>
+                <DatePicker x:Name="FromDate" Width="100" Margin="4,0,14,0" SelectedDateFormat="Short"/>
+                <TextBlock Text="To Date :" Style="{StaticResource BoldLabel}" VerticalAlignment="Center"/>
+                <DatePicker x:Name="ToDate" Width="100" Margin="4,0,14,0" SelectedDateFormat="Short"/>
+                <CheckBox x:Name="ApplyDateCheck" Content="Apply Date" VerticalAlignment="Center" Click="Filter_Changed"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                <TextBlock Text="Show Invoices Only :" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <CheckBox x:Name="ClearedCheck" Content="Cleared" Margin="0,0,10,0" Click="Filter_Changed"/>
+                <CheckBox x:Name="PendingCheck" Content="Pending" Margin="0,0,10,0" Click="Filter_Changed"/>
+                <CheckBox x:Name="DeliveredCheck" Content="Delivered" Margin="0,0,10,0" Click="Filter_Changed"/>
+                <CheckBox x:Name="NotDeliveredCheck" Content="Not Delivered" Margin="0,0,10,0" Click="Filter_Changed"/>
+                <CheckBox x:Name="WebOrderCheck" Content="Web Order" Click="Filter_Changed"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,4">
+                <TextBox x:Name="SearchBox" Style="{StaticResource EntryTextBox}" Width="120" Height="18" KeyDown="SearchBox_KeyDown"/>
+                <Button Content="Search" Style="{StaticResource PlainButton}" Margin="4,0,0,0" Padding="8,0" Height="18" Click="Filter_Changed"/>
+                <Button Content="1" Style="{StaticResource PlainButton}" Margin="4,0,0,0" Width="16" Height="18" IsEnabled="False"/>
+                <Button Content="&#x2192;" Style="{StaticResource PlainButton}" Margin="2,0,0,0" Width="16" Height="18" IsEnabled="False"/>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Footer -->
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,6,0,0">
+            <StackPanel x:Name="PickerButtons" DockPanel.Dock="Right" Orientation="Horizontal" Visibility="Collapsed">
+                <Button Content="OK (F8)" Style="{StaticResource DialogButton}" MinWidth="64" Click="Accept_Click"/>
+                <Button Content="Cancel" IsCancel="True" Style="{StaticResource DialogButton}" MinWidth="64"/>
+            </StackPanel>
+            <TextBlock x:Name="RecordsText" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </DockPanel>
+
+        <DataGrid x:Name="InvoiceGrid" Style="{StaticResource HdListGrid}" RowHeight="34" FontSize="16" ColumnHeaderHeight="62"
+                  MouseDoubleClick="InvoiceGrid_MouseDoubleClick" HorizontalScrollBarVisibility="Visible">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Hold Invoice Note" Width="120" Binding="{Binding HoldNote}" ElementStyle="{StaticResource TextCell}"/>
+                <DataGridTextColumn Header="Inv Number" Width="150" Binding="{Binding Number}" ElementStyle="{StaticResource TextCell}"/>
+                <DataGridTextColumn Header="Invoice Date" Width="150" Binding="{Binding SavedAt, StringFormat=dd/MM/yyyy HH:mm}" ElementStyle="{StaticResource TextCell}"/>
+                <DataGridTextColumn Header="Grand Total" Width="110" Binding="{Binding Total, StringFormat=N2}" ElementStyle="{StaticResource NumberCell}"/>
+                <DataGridTextColumn Header="Tax Grand Total" Width="100" Binding="{Binding TaxTotal, StringFormat=N2}" ElementStyle="{StaticResource NumberCell}"/>
+                <DataGridTextColumn Header="Quantity" Width="90" Binding="{Binding QuantityTotal, StringFormat=0.###}" ElementStyle="{StaticResource NumberCell}"/>
+                <DataGridTextColumn Header="Payment Status" Width="110" Binding="{Binding PaymentStatus}" ElementStyle="{StaticResource TextCell}"/>
+                <DataGridTextColumn Header="Invoice Status" Width="110" Binding="{Binding InvoiceStatus}" ElementStyle="{StaticResource TextCell}"/>
+                <DataGridTextColumn Header="Pending Amount" Width="100" Binding="{Binding PendingAmount, StringFormat=N2}" ElementStyle="{StaticResource NumberCell}"/>
+                <DataGridTextColumn Header="Cash Register" Width="200" Binding="{Binding CashRegister}" ElementStyle="{StaticResource TextCell}"/>
+                <DataGridTextColumn Header="Customer Name" Width="160" Binding="{Binding Customer}" ElementStyle="{StaticResource TextCell}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</v:DialogBase>

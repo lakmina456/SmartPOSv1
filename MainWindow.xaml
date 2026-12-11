@@ -1,4 +1,4 @@
-﻿<Window x:Class="SmartPOSv1.MainWindow"
+<Window x:Class="SmartPOSv1.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="SmartPOS" Icon="{StaticResource AppIcon}"
@@ -8,7 +8,7 @@
         Foreground="{StaticResource TextBrush}" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display"
         PreviewKeyDown="Window_PreviewKeyDown">
 
-    <Grid Margin="3,3,3,0">
+    <Grid Margin="3,3,3,3">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="276"/>
@@ -17,7 +17,6 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <!-- ================= Header: store details | invoice and item entry ================= -->
@@ -34,21 +33,19 @@
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
-                    <StackPanel Width="72" VerticalAlignment="Center">
-                        <Border Width="50" Height="50" CornerRadius="25" BorderBrush="#9A9A9A" BorderThickness="2"
-                                Background="#B71C22" HorizontalAlignment="Center">
-                            <Image Source="{StaticResource LogoImage}" Width="38" Height="38" RenderOptions.BitmapScalingMode="HighQuality"/>
-                        </Border>
+                    <StackPanel Width="92" VerticalAlignment="Center">
+                        <Image Source="/Assets/Toolbar/logo_round.png" Width="66" Height="66" HorizontalAlignment="Center"
+                               RenderOptions.BitmapScalingMode="HighQuality"/>
                         <TextBlock HorizontalAlignment="Center" Margin="0,3,0,0">
-                            <Run Text="SmartPOS" FontWeight="Bold" FontSize="11"/>
-                            <Run Text="v1" FontSize="9"/>
+                            <Run Text="SmartPOS" FontFamily="Arial" FontSize="11"/>
+                            <Run Text="v1" FontFamily="Arial" FontSize="8.5"/>
                         </TextBlock>
                     </StackPanel>
                     <StackPanel Grid.Column="1" Margin="8,1,0,0">
-                        <TextBlock Text="{Binding StoreName}" FontFamily="Arial" FontSize="17" FontWeight="Bold"/>
-                        <TextBlock Text="{Binding StoreAddress}" FontFamily="Arial" FontSize="12.5" Margin="0,3,0,0"/>
-                        <TextBlock Text="{Binding StorePhone}" FontFamily="Arial" FontSize="12.5"/>
-                        <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
+                        <TextBlock Text="{Binding StoreName}" FontFamily="Arial" FontSize="19.5" FontWeight="Bold"/>
+                        <TextBlock Text="{Binding StoreAddress}" FontFamily="Arial" FontSize="15" Margin="0,4,0,0"/>
+                        <TextBlock Text="{Binding StorePhone}" FontFamily="Arial" FontSize="15"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,9,0,0">
                             <TextBlock Text="Login :" FontWeight="Bold"/>
                             <TextBlock Text="{Binding LoginName}" Margin="5,0,0,0"/>
                             <TextBlock Text="Cash Register :" FontWeight="Bold" Margin="34,0,0,0"/>
@@ -236,13 +233,13 @@
         <!-- ================= Tool strip ================= -->
         <DockPanel Grid.Row="1" Grid.Column="0" Margin="0,5,0,4" LastChildFill="False">
             <Button DockPanel.Dock="Right" Width="24" Height="24" Margin="0,0,6,0" Focusable="False" Cursor="Hand"
-                    VerticalAlignment="Center" Command="{Binding NotBuiltCommand}" CommandParameter="Manage Tool Strip Button"
+                    VerticalAlignment="Center" Command="{Binding ManageToolStripCommand}"
+                    AutomationProperties.Name="Manage Tool Strip Button"
                     ToolTip="Manage Tool Strip Button">
                 <Button.Template>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="Bg" Background="#B5D334" BorderBrush="#5E7A12" BorderThickness="1" CornerRadius="2">
-                            <TextBlock Text="&#xE713;" FontFamily="{StaticResource IconFont}" FontSize="15" Foreground="#2E5A06"
-                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <Border x:Name="Bg" BorderThickness="1" BorderBrush="Transparent">
+                            <Image Source="/Assets/Toolbar/gear.png" RenderOptions.BitmapScalingMode="HighQuality"/>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
@@ -253,51 +250,24 @@
                 </Button.Template>
             </Button>
 
-            <StackPanel Orientation="Horizontal">
-                <Button Style="{StaticResource ToolTile}" Background="#F3DE8A" Foreground="#222" Content="&#xE895;"
-                        Command="{Binding NotBuiltCommand}" CommandParameter="Composite Sales Return" ToolTip="Composite Sales Return"/>
-
-                <Border Width="20"/>
-                <Button Style="{StaticResource ToolTile}" Background="#9A4622" Content="&#xE8EF;"
-                        Command="{Binding ShowCashRegisterAmountCommand}" ToolTip="Current Cash Register Amount"/>
-                <Button Style="{StaticResource ToolTile}" Background="#6DAA45" Content="&#xE8AB;"
-                        Command="{Binding NotBuiltCommand}" CommandParameter="Cash Register Transfer Document"
-                        ToolTip="Cash Register Transfer Document"/>
-                <Button Style="{StaticResource ToolTile}" Background="#F2A31B" Content="&#xE8C7;"
-                        Command="{Binding BlockedWhileBillingCommand}" CommandParameter="Change Cash Register"
-                        ToolTip="Change Cash Register"/>
-
-                <Border Width="20"/>
-                <Button Style="{StaticResource ToolTile}" Background="#EE7D2F" Content="&#xE70F;"
-                        Command="{Binding NotBuiltCommand}" CommandParameter="Sales Invoice Manager" ToolTip="Sales Invoice"/>
-                <Button Style="{StaticResource ToolTile}" Background="#5CC9B5" Content="&#xE7BF;"
-                        Command="{Binding NotBuiltCommand}" CommandParameter="Sales Return" ToolTip="Sales Return"/>
-                <Button Style="{StaticResource ToolTile}" Background="#4DB6A6" Content="&#xE825;"
-                        Command="{Binding NotBuiltCommand}" CommandParameter="Receive Payments" ToolTip="Receive Payments"/>
-
-                <Border Width="20"/>
-                <Button Style="{StaticResource ToolTile}" Background="#3E8DD8" Content="&#xE8EC;"
-                        Command="{Binding ChangePriceCommand}" IsEnabled="{Binding HasLines}" ToolTip="Change Item Price (F3)"/>
-                <Button Style="{StaticResource ToolTile}" Background="#F26A2E" Content="&#xE80F;"
-                        Command="{Binding BlockedWhileBillingCommand}" CommandParameter="Change Business Location"
-                        ToolTip="Change Business Location"/>
-
-                <Border Width="20"/>
-                <Button Style="{StaticResource ToolTile}" Background="#B9D60F" Foreground="#24410A" Content="&#xE9D5;"
-                        Command="{Binding ShowPurchasePriceCommand}" IsEnabled="{Binding HasLines}" ToolTip="Show Purchase Price"/>
-                <Button Style="{StaticResource ToolTile}" Background="#6E6E6E" Foreground="#F6C935" Content="&#xE8EC;"
-                        Command="{Binding AddSpotDiscountCommand}" IsEnabled="{Binding HasLines}" ToolTip="Add Spot Discount"/>
-                <Button Style="{StaticResource ToolTile}" Background="#9C9C9C" Content="&#xE711;"
-                        Command="{Binding CancelSpotDiscountCommand}" IsEnabled="{Binding HasSpotDiscount}" ToolTip="Cancel Spot Discount"/>
-
-                <Border Width="20"/>
-                <Button Style="{StaticResource ToolTile}" Background="#F8C10C" Foreground="#5A3A00" Content="&#xF0E2;"
-                        Command="{Binding NotBuiltCommand}" CommandParameter="Pictorial Billing" ToolTip="Pictorial Billing"/>
-
-                <Border Width="20"/>
-                <Button Style="{StaticResource ToolTile}" Background="#B9D60F" Foreground="#1E4E8C" Content="&#xE748;"
-                        Command="{Binding BlockedWhileBillingCommand}" CommandParameter="Switch User" ToolTip="Switch User"/>
-            </StackPanel>
+            <!-- Buttons come from BillingViewModel.ToolStrip (layout set in Manage Tool Strip Button).
+                 A blank entry is the 26px gap between groups. -->
+            <ItemsControl ItemsSource="{Binding ToolStrip}" Focusable="False">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Grid>
+                            <Border Width="26" Visibility="{Binding IsBlank, Converter={StaticResource BoolToVisibility}}"/>
+                            <Button Style="{StaticResource ToolTile}" Content="{Binding Icon}" ToolTip="{Binding Caption}"
+                                    AutomationProperties.Name="{Binding Caption}"
+                                    Command="{Binding Command}" CommandParameter="{Binding Parameter}"
+                                    Visibility="{Binding IsBlank, Converter={StaticResource BoolToVisibility}, ConverterParameter=Invert}"/>
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
         </DockPanel>
 
         <!-- ================= Invoice grid ================= -->
@@ -326,17 +296,21 @@
                                         Binding="{Binding TaxAmount, StringFormat=N2}" ElementStyle="{StaticResource NumberCell}"/>
                 </DataGrid.Columns>
             </DataGrid>
-
-            <!-- Empty-bill hint -->
-            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"
-                        Visibility="{Binding HasLines, Converter={StaticResource BoolToVisibility}, ConverterParameter=Invert}">
-                <TextBlock Text="&#xEC5C;" FontFamily="{StaticResource IconFont}" FontSize="40" Foreground="#9CA3A6"
-                           HorizontalAlignment="Center"/>
-                <TextBlock Text="Scan a barcode or type an item name to start billing" FontSize="14" Foreground="#7C8487"
-                           Margin="0,8,0,0" HorizontalAlignment="Center"/>
-                <TextBlock FontSize="11.5" Foreground="#8A9296" Margin="0,4,0,0" HorizontalAlignment="Center"
-                           Text="F7 picks a held invoice  ·  F1 lists all shortcuts"/>
-            </StackPanel>
+            <!-- Status text sits on the grid's bottom-left corner (no separate status strip). -->
+            <TextBlock Text="{Binding StatusMessage}" FontSize="11" Margin="4,0,4,2" IsHitTestVisible="False"
+                       HorizontalAlignment="Left" VerticalAlignment="Bottom" TextTrimming="CharacterEllipsis">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Foreground" Value="#4A5A4A"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding StatusIsError}" Value="True">
+                                <Setter Property="Foreground" Value="{StaticResource ErrorBrush}"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
         </Grid>
 
         <!-- ================= Right panel ================= -->
@@ -350,14 +324,14 @@
             </Grid.RowDefinitions>
 
             <UniformGrid Rows="3" Columns="3" Height="204">
-                <Button Style="{StaticResource ItemActionButton}" Content="Change Quantity" Tag="F2" Command="{Binding ChangeQuantityCommand}"/>
-                <Button Style="{StaticResource ItemActionButton}" Content="Remove Item" Tag="F4" Command="{Binding RemoveItemCommand}"/>
+                <Button Style="{StaticResource ItemActionButton}" Content="Change&#x0a;Quantity" Tag="F2" Command="{Binding ChangeQuantityCommand}"/>
+                <Button Style="{StaticResource ItemActionButton}" Content="Remove&#x0a;Item" Tag="F4" Command="{Binding RemoveItemCommand}"/>
                 <Button Style="{StaticResource ItemActionButton}" Content="Show Stock" Command="{Binding ShowStockCommand}"/>
-                <Button Style="{StaticResource InvoiceActionButton}" Content="Hold Invoice" Tag="F6" Command="{Binding HoldInvoiceCommand}"/>
-                <Button Style="{StaticResource InvoiceActionButton}" Content="Pick Held Invoice" Tag="F7" Command="{Binding PickHeldInvoiceCommand}"/>
-                <Button Style="{StaticResource InvoiceActionButton}" Content="Cancel Invoice" Tag="F10" Command="{Binding CancelInvoiceCommand}"/>
+                <Button Style="{StaticResource InvoiceActionButton}" Content="Hold&#x0a;Invoice" Tag="F6" Command="{Binding HoldInvoiceCommand}"/>
+                <Button Style="{StaticResource InvoiceActionButton}" Content="Pick Held&#x0a;Invoice" Tag="F7" Command="{Binding PickHeldInvoiceCommand}"/>
+                <Button Style="{StaticResource InvoiceActionButton}" Content="Cancel&#x0a;Invoice" Tag="F10" Command="{Binding CancelInvoiceCommand}"/>
                 <Button Style="{StaticResource InfoActionButton}" Content="{Binding TaxDetailsCaption}" Command="{Binding ToggleTaxDetailsCommand}"/>
-                <Button Style="{StaticResource InfoActionButton}" Content="Show Offer Details" Tag="F12" Command="{Binding ShowOfferDetailsCommand}"/>
+                <Button Style="{StaticResource InfoActionButton}" Content="Show Offer&#x0a;Details" Tag="F12" Command="{Binding ShowOfferDetailsCommand}"/>
                 <Button Style="{StaticResource InfoActionButton}" Content="Set-Up" FontSize="16"
                         Command="{Binding BlockedWhileBillingCommand}" CommandParameter="Set-Up"/>
             </UniformGrid>
@@ -432,7 +406,7 @@
                     <RowDefinition/>
                     <RowDefinition/>
                 </Grid.RowDefinitions>
-                <Button Grid.RowSpan="2" Style="{StaticResource PayActionButton}" Content="Express Pay" Tag="(F5)" FontSize="13"
+                <Button Grid.RowSpan="2" Style="{StaticResource PayActionButton}" Content="Express&#x0a;Pay" Tag="(F5)" FontSize="13"
                         Command="{Binding ExpressPayCommand}"/>
                 <Button Grid.RowSpan="2" Grid.Column="1" Style="{StaticResource PayActionButton}" Content="Pay Now" Tag="(F8)" FontSize="13"
                         Command="{Binding NotBuiltCommand}" CommandParameter="Pay Now (F8) payment window"/>
@@ -442,31 +416,5 @@
                         Tag="(Alt F11)" FontSize="9" Command="{Binding NotBuiltCommand}" CommandParameter="Save &amp; Print Estimate"/>
             </Grid>
         </Grid>
-
-        <!-- ================= Status line ================= -->
-        <Border Grid.Row="3" Grid.ColumnSpan="2" Height="22" Margin="-3,3,-3,0" Background="#F0F0F0"
-                BorderBrush="#C8C8C8" BorderThickness="0,1,0,0" Padding="6,0">
-            <DockPanel VerticalAlignment="Center">
-                <TextBlock DockPanel.Dock="Right" FontSize="11" Foreground="{StaticResource MutedTextBrush}">
-                    <Run Text="{Binding LoginName, Mode=OneWay}"/>
-                    <Run Text="  |  "/>
-                    <Run Text="{Binding CashRegister, Mode=OneWay}"/>
-                    <Run Text="  |  F1 Shortcuts"/>
-                </TextBlock>
-                <TextBlock Text="{Binding StatusMessage}" FontSize="11.5" TextTrimming="CharacterEllipsis">
-                    <TextBlock.Style>
-                        <Style TargetType="TextBlock">
-                            <Setter Property="Foreground" Value="#1F5F1F"/>
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding StatusIsError}" Value="True">
-                                    <Setter Property="Foreground" Value="{StaticResource ErrorBrush}"/>
-                                    <Setter Property="FontWeight" Value="Bold"/>
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </TextBlock.Style>
-                </TextBlock>
-            </DockPanel>
-        </Border>
     </Grid>
 </Window>

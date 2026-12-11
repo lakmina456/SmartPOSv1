@@ -20,7 +20,8 @@ namespace SmartPOSv1
         {
             InitializeComponent();
             _taxColumns = [BasePriceColumn, BaseTotalColumn, TaxNameColumn, TaxRateColumn, TaxAmountColumn];
-            _vm = new BillingViewModel(new ProductCatalog(), new DialogService());
+            var catalog = new ProductCatalog();
+            _vm = new BillingViewModel(catalog, new DialogService(), new StoreData(catalog));
             _vm.EntryFocusRequested += (_, _) => FocusBarcode();
             _vm.PropertyChanged += ViewModel_PropertyChanged;
             DataContext = _vm;
@@ -45,7 +46,7 @@ namespace SmartPOSv1
                     case Key.B: Focus(BarcodeBox); break;
                     case Key.I: Focus(ItemNameBox); break;
                     case Key.T: Focus(SearchCodeBox); break;
-                    case Key.F11: Run(_vm.NotBuiltCommand, "Save & Print Estimate"); break;
+                    case Key.F11: _vm.RunShortcut(key, ModifierKeys.Alt); break;
                     default: return;
                 }
                 e.Handled = true;
@@ -54,31 +55,19 @@ namespace SmartPOSv1
 
             if (Keyboard.Modifiers != ModifierKeys.None) return;
 
+            if (_vm.RunShortcut(key, ModifierKeys.None))
+            {
+                e.Handled = true;
+                return;
+            }
+
             var handled = key switch
             {
-                Key.F1 => Run(_vm.ShowShortcutsCommand),
-                Key.F2 => Run(_vm.ChangeQuantityCommand),
-                Key.F3 => Run(_vm.ChangePriceCommand),
-                Key.F4 => Run(_vm.RemoveItemCommand),
-                Key.F5 => Run(_vm.ExpressPayCommand),
-                Key.F6 => Run(_vm.HoldInvoiceCommand),
-                Key.F7 => Run(_vm.PickHeldInvoiceCommand),
-                Key.F8 => Run(_vm.NotBuiltCommand, "Pay Now (F8) payment window"),
-                Key.F10 => Run(_vm.CancelInvoiceCommand),
-                Key.F11 => Run(_vm.NotBuiltCommand, "Estimate (F11)"),
-                Key.F12 => Run(_vm.ShowOfferDetailsCommand),
                 Key.Up when !IsSuggestionNavigation() => MoveSelection(-1),
                 Key.Down when !IsSuggestionNavigation() => MoveSelection(1),
                 _ => false,
             };
             e.Handled = handled;
-        }
-
-        private bool Run(ICommand command, object? parameter = null)
-        {
-            _vm.CloseSuggestions();
-            if (command.CanExecute(parameter)) command.Execute(parameter);
-            return true; // Swallow the key either way so F10 never activates the window menu.
         }
 
         private static void Focus(TextBox box)

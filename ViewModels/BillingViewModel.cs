@@ -17,11 +17,11 @@ public sealed class BillingViewModel : ObservableObject
 
     private readonly ProductCatalog _catalog;
     private readonly DialogService _dialogs;
+    private readonly StoreData _store;
     private readonly List<HeldInvoice> _heldInvoices = [];
+    private readonly Dictionary<string, ToolStripButton> _toolButtons;
 
-    private int _nextInvoiceNo = 1;
-    private int _savedInvoiceCount;
-    private decimal _cashSalesTotal;
+    private CashRegisterInfo _register;
     private InvoiceLine? _selectedLine;
     private SpotDiscount? _invoiceDiscount;
     private string _barcodeText = "";
@@ -37,10 +37,12 @@ public sealed class BillingViewModel : ObservableObject
     private string _statusMessage = "";
     private bool _statusIsError;
 
-    public BillingViewModel(ProductCatalog catalog, DialogService dialogs)
+    public BillingViewModel(ProductCatalog catalog, DialogService dialogs, StoreData store)
     {
         _catalog = catalog;
         _dialogs = dialogs;
+        _store = store;
+        _register = store.Locations[0].Registers[0];
         Lines.CollectionChanged += Lines_CollectionChanged;
 
         AddByBarcodeCommand = new RelayCommand(AddByBarcode);
@@ -65,22 +67,54 @@ public sealed class BillingViewModel : ObservableObject
         ExpressPayCommand = new RelayCommand(ExpressPay);
         ToggleTaxDetailsCommand = new RelayCommand(() => ShowTaxDetails = !ShowTaxDetails);
 
+        CompositeSalesReturnCommand = new RelayCommand(OpenCompositeSalesReturn);
+        CashTransferCommand = new RelayCommand(OpenCashTransfer);
+        ChangeCashRegisterCommand = new RelayCommand(() => ChangeRegister(locationMode: false));
+        ChangeBusinessLocationCommand = new RelayCommand(() => ChangeRegister(locationMode: true));
+        SalesInvoiceManagerCommand = new RelayCommand(OpenSalesInvoiceManager);
+        PictorialBillingCommand = new RelayCommand(() => _dialogs.ShowPictorialBilling(this));
+        ManageToolStripCommand = new RelayCommand(ManageToolStrip);
+
         BlockedWhileBillingCommand = new RelayCommand(p => OpenBlockedWhileBilling(p as string ?? "This screen"));
         NotBuiltCommand = new RelayCommand(p => ReportNotBuilt(p as string ?? "This screen"));
         ShowShortcutsCommand = new RelayCommand(ShowShortcuts);
+
+        _toolButtons = CreateToolButtons().ToDictionary(b => b.Id);
+        ApplyToolStrip(DefaultToolStrip);
     }
 
     /// <summary>Raised when keyboard focus should go back to the barcode box.</summary>
     public event EventHandler? EntryFocusRequested;
 
+    /// <summary>Raised after an invoice is saved, so Pictorial Billing can close unless told to stay open.</summary>
+    public event EventHandler? InvoiceSaved;
+
     // ---- Header ----
-    public string StoreName => "SmartPOS Demo Store";
-    public string StoreAddress => "No. 12, Market Street, City Centre, Colombo 03";
-    public string StorePhone => "+94 11 234 5678";
+    public BusinessLocation Location => _register.Location;
+    public CashRegisterInfo Register => _register;
+    public string StoreName => Location.ShopName;
+    public string StoreAddress => string.Join(", ", new[] { Location.Address1, Location.Address2, Location.City }.Where(a => a.Length > 0));
+    public string StorePhone => Location.Phone;
     public string LoginName => "Admin";
-    public string CashRegister => "01 - Manager's Drawer";
-    public string InvoiceNumber => $"SP-I{_nextInvoiceNo:00000}";
+    public string CashRegister => _register.Name;
+    public string InvoiceNumber => $"{Location.DocumentPrefix}-I{_store.NextInvoiceNumber:00000}";
     public DateTime InvoiceDate => DateTime.Today;
+    public IReadOnlyList<Product> Products => _catalog.All();
+    public IReadOnlyList<string> ProductCategories => _catalog.Categories();
+
+    // ---- Tool strip ----
+    /// <summary>Factory layout, as in the reference. "blank" is the gap between groups.</summary>
+    public static readonly IReadOnlyList<string> DefaultToolStrip =
+    [
+        "refresh", "blank", "register_amount", "register_transfer", "change_register", "blank",
+        "sales_invoice", "sales_return", "receive_payment", "blank", "change_price", "business_location", "blank",
+        "purchase_price", "spot_discount", "cancel_spot", "blank", "pictorial", "blank", "switch_user",
+    ];
+
+    public ObservableCollection<ToolStripButton> ToolStrip { get; } = [];
+
+    /// <summary>Every button the tool strip can hold (default buttons first, then the optional catalogue).</summary>
+    public IReadOnlyList<ToolStripButton> AllToolButtons => _toolButtons.Values.ToList();
 
     // ---- Invoice ----
     public ObservableCollection<InvoiceLine> Lines { get; } = [];
@@ -116,7 +150,7 @@ public sealed class BillingViewModel : ObservableObject
         }
     }
 
-    public string TaxDetailsCaption => ShowTaxDetails ? "Hide Tax Details" : "Show Tax Details";
+    public string TaxDetailsCaption => ShowTaxDetails ? "Hide Tax\nDetails" : "Show Tax\nDetails";
 
     // ---- Item entry ----
     public string BarcodeText { get => _barcodeText; set => SetProperty(ref _barcodeText, value); }
@@ -177,9 +211,57 @@ public sealed class BillingViewModel : ObservableObject
     public ICommand CancelInvoiceCommand { get; }
     public ICommand ExpressPayCommand { get; }
     public ICommand ToggleTaxDetailsCommand { get; }
+    public ICommand CompositeSalesReturnCommand { get; }
+    public ICommand CashTransferCommand { get; }
+    public ICommand ChangeCashRegisterCommand { get; }
+    public ICommand ChangeBusinessLocationCommand { get; }
+    public ICommand SalesInvoiceManagerCommand { get; }
+    public ICommand PictorialBillingCommand { get; }
+    public ICommand ManageToolStripCommand { get; }
     public ICommand BlockedWhileBillingCommand { get; }
     public ICommand NotBuiltCommand { get; }
     public ICommand ShowShortcutsCommand { get; }
+
+    /// <summary>
+    /// Runs the billing F-key for both the main screen and Pictorial Billing. Returns true when the key is a
+    /// billing shortcut; it is then swallowed even if the action cannot run, so F10 never opens the window menu.
+    /// </summary>
+    public bool RunShortcut(Key key, ModifierKeys modifiers)
+    {
+        ICommand? command;
+        object? parameter = null;
+        if (modifiers == ModifierKeys.Alt && key == Key.F11)
+        {
+            command = NotBuiltCommand;
+            parameter = "Save & Print Estimate";
+        }
+        else if (modifiers != ModifierKeys.None)
+        {
+            return false;
+        }
+        else
+        {
+            (command, parameter) = key switch
+            {
+                Key.F1 => (ShowShortcutsCommand, null),
+                Key.F2 => (ChangeQuantityCommand, null),
+                Key.F3 => (ChangePriceCommand, null),
+                Key.F4 => (RemoveItemCommand, null),
+                Key.F5 => (ExpressPayCommand, null),
+                Key.F6 => (HoldInvoiceCommand, null),
+                Key.F7 => (PickHeldInvoiceCommand, null),
+                Key.F8 => (NotBuiltCommand, "Pay Now (F8) payment window"),
+                Key.F10 => (CancelInvoiceCommand, null),
+                Key.F11 => (NotBuiltCommand, "Estimate (F11)"),
+                Key.F12 => (ShowOfferDetailsCommand, null),
+                _ => ((ICommand?)null, (object?)null),
+            };
+            if (command is null) return false;
+        }
+        CloseSuggestions();
+        if (command.CanExecute(parameter)) command.Execute(parameter);
+        return true;
+    }
 
     // ================= Item entry =================
 
@@ -237,6 +319,9 @@ public sealed class BillingViewModel : ObservableObject
         SuggestionsFromStockSearch = fromStockSearch;
         IsSuggestionOpen = Suggestions.Count > 0;
     }
+
+    /// <summary>Adds an item picked in Pictorial Billing.</summary>
+    public void AddPicturedProduct(Product product) => AddProduct(product);
 
     public void CloseSuggestions()
     {
@@ -407,11 +492,113 @@ public sealed class BillingViewModel : ObservableObject
 
     private void ShowCashRegisterAmount()
     {
-        _dialogs.Info("Cash Register Amount Details",
-            $"Cash Register : {CashRegister}\n" +
-            $"Invoices saved this session : {_savedInvoiceCount}\n" +
-            $"Cash sales : {_cashSalesTotal:N2}\n" +
-            $"Expected cash in drawer : {_cashSalesTotal:N2}");
+        if (_dialogs.ShowCashRegisterAmount(_register)) ReportNotBuilt("Printing the cash register amount");
+        RequestEntryFocus();
+    }
+
+    // ================= Cash registers and locations =================
+
+    private void OpenCashTransfer()
+    {
+        var number = _store.PeekTransferNumber(Location);
+        var transfer = _dialogs.CashTransfer(number, _register, _store.Locations);
+        if (transfer is not null)
+        {
+            var from = _register;
+            from.Cash -= transfer.Cash;
+            transfer.To.Cash += transfer.Cash;
+            foreach (var slip in transfer.Slips)
+            {
+                from.CardSlips.Remove(slip);
+                slip.IsSelected = false;
+                transfer.To.CardSlips.Add(slip);
+            }
+            var documentNo = _store.TakeTransferNumber(Location);
+            var message = $"Cash transfer {documentNo} saved: {transfer.Cash:N2} cash and {transfer.Slips.Count} card slip(s) to {transfer.To.Name}.";
+            if (transfer.Print) message += " Printing is not built yet.";
+            SetStatus(message);
+        }
+        RequestEntryFocus();
+    }
+
+    /// <summary>Change Cash Register / Change Business Location. Both need an empty invoice.</summary>
+    private void ChangeRegister(bool locationMode)
+    {
+        var screen = locationMode ? "Change Business Location" : "Change Cash Register";
+        if (!EnsureNoInvoiceInProgress(screen)) return;
+        var register = _dialogs.ChangeRegister(locationMode, _register, _store.Locations);
+        if (register is not null && register != _register)
+        {
+            _register = register;
+            OnPropertyChanged(nameof(Location));
+            OnPropertyChanged(nameof(Register));
+            OnPropertyChanged(nameof(StoreName));
+            OnPropertyChanged(nameof(StoreAddress));
+            OnPropertyChanged(nameof(StorePhone));
+            OnPropertyChanged(nameof(CashRegister));
+            OnPropertyChanged(nameof(InvoiceNumber));
+            SetStatus($"Now billing at {StoreName}, cash register {CashRegister}.");
+        }
+        RequestEntryFocus();
+    }
+
+    private void OpenSalesInvoiceManager()
+    {
+        _dialogs.ShowSalesInvoiceManager(_store.Invoices, _heldInvoices);
+        RequestEntryFocus();
+    }
+
+    private void OpenCompositeSalesReturn()
+    {
+        var returnVm = new SalesReturnViewModel(_catalog, _dialogs, _store, _register);
+        if (_dialogs.ShowCompositeSalesReturn(returnVm) && returnVm.SavedMessage is { } message) SetStatus(message);
+        RequestEntryFocus();
+    }
+
+    // ================= Tool strip =================
+
+    private IEnumerable<ToolStripButton> CreateToolButtons()
+    {
+        const string t = "/Assets/Toolbar/";
+        ICommand When(ICommand command, Func<bool> canRun) => new RelayCommand(() => command.Execute(null), canRun);
+
+        yield return new("refresh", "Composite Sales Return", t + "01_composite_return.png", CompositeSalesReturnCommand);
+        yield return new("register_amount", "Current Cash Register Amount", t + "02_register_amount.png", ShowCashRegisterAmountCommand);
+        yield return new("register_transfer", "Cash Register Transfer Document", t + "03_register_transfer.png", CashTransferCommand);
+        yield return new("change_register", "Change Cash Register", t + "04_change_register.png", ChangeCashRegisterCommand);
+        yield return new("sales_invoice", "Sales Invoice", t + "05_sales_invoice.png", SalesInvoiceManagerCommand);
+        yield return new("sales_return", "Sales Return", t + "06_sales_return.png", NotBuiltCommand, "Sales Return Manager");
+        yield return new("receive_payment", "Receive Payments", t + "07_receive_payment.png", NotBuiltCommand, "Receive Payments");
+        yield return new("change_price", "Change Item Price (F3)", t + "08_change_price.png", When(ChangePriceCommand, () => HasLines));
+        yield return new("business_location", "Change Business Location", t + "09_business_location.png", ChangeBusinessLocationCommand);
+        yield return new("purchase_price", "Show Purchase Price", t + "10_purchase_price.png", When(ShowPurchasePriceCommand, () => HasLines));
+        yield return new("spot_discount", "Add Spot Discount", t + "11_spot_discount.png", When(AddSpotDiscountCommand, () => HasLines));
+        yield return new("cancel_spot", "Cancel Spot Discount", t + "12_cancel_spot.png", When(CancelSpotDiscountCommand, () => HasSpotDiscount));
+        yield return new("pictorial", "Pictorial Billing", t + "13_pictorial_billing.png", PictorialBillingCommand);
+        yield return new("switch_user", "Switch User", t + "14_switch_user.png", BlockedWhileBillingCommand, "Switch User");
+        foreach (var (id, caption) in ToolStripCatalogue.Buttons)
+            yield return new(id, caption, $"{t}ts_{id}.png", NotBuiltCommand, caption);
+    }
+
+    /// <summary>Rebuilds the tool strip from button ids. Unknown ids are skipped.</summary>
+    private void ApplyToolStrip(IEnumerable<string> ids)
+    {
+        ToolStrip.Clear();
+        foreach (var id in ids)
+        {
+            if (id == ToolStripButton.BlankId) ToolStrip.Add(ToolStripButton.Blank());
+            else if (_toolButtons.TryGetValue(id, out var button)) ToolStrip.Add(button);
+        }
+    }
+
+    private void ManageToolStrip()
+    {
+        var layout = _dialogs.ManageToolStrip(ToolStrip.ToList(), AllToolButtons, DefaultToolStrip);
+        if (layout is not null)
+        {
+            ApplyToolStrip(layout);
+            SetStatus("Tool strip buttons updated.");
+        }
         RequestEntryFocus();
     }
 
@@ -479,15 +666,12 @@ public sealed class BillingViewModel : ObservableObject
             SetError("Express Pay: add an item first.");
             return;
         }
-        var invoiceNo = InvoiceNumber;
-        var total = Total;
-        // TODO: persist the invoice and print the receipt once the data layer and printing exist.
-        _savedInvoiceCount++;
-        _cashSalesTotal += total;
-        _nextInvoiceNo++;
+        // TODO: print the receipt once printing exists. Invoices are kept in memory for this session.
+        var invoice = _store.SaveInvoice(InvoiceNumber, Lines, InvoiceDiscountAmount, Customer, _register, "Cash", DateTime.Now);
         OnPropertyChanged(nameof(InvoiceNumber));
         ClearInvoice();
-        SetStatus($"Invoice {invoiceNo} saved: {total:N2} cash.");
+        SetStatus($"Invoice {invoice.Number} saved: {invoice.Total:N2} cash.");
+        InvoiceSaved?.Invoke(this, EventArgs.Empty);
         RequestEntryFocus();
     }
 
@@ -573,6 +757,7 @@ public sealed class BillingViewModel : ObservableObject
 
     private void RaiseTotalsChanged()
     {
+        CommandManager.InvalidateRequerySuggested();
         OnPropertyChanged(nameof(LinesTotal));
         OnPropertyChanged(nameof(InvoiceDiscountAmount));
         OnPropertyChanged(nameof(Total));

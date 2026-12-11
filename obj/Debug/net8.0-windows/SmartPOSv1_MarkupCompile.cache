@@ -10,11 +10,11 @@ none
 false
 TRACE;DEBUG;NET;NET8_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NETCOREAPP1_0_OR_GREATER;NETCOREAPP1_1_OR_GREATER;NETCOREAPP2_0_OR_GREATER;NETCOREAPP2_1_OR_GREATER;NETCOREAPP2_2_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;WINDOWS7_0_OR_GREATER
 F:\work\SaaS\SmartPOSv1\SmartPOSv1\App.xaml
-9-1423076560
+18764399443
 
-22-1772265115
+361817619620
 198527237166
-MainWindow.xaml;Themes\Theme.xaml;Views\ChangePriceWindow.xaml;Views\HeldInvoicesWindow.xaml;Views\ItemPriceWindow.xaml;Views\MessageWindow.xaml;Views\QuantityWindow.xaml;Views\SpotDiscountWindow.xaml;Views\StockDetailsWindow.xaml;
+MainWindow.xaml;Themes\Theme.xaml;Views\BusinessLocationManagerWindow.xaml;Views\CashRegisterAmountWindow.xaml;Views\CashTransferWindow.xaml;Views\ChangePriceWindow.xaml;Views\ChangeRegisterWindow.xaml;Views\CompositeSalesReturnWindow.xaml;Views\HeldInvoicesWindow.xaml;Views\InvoiceDetailsWindow.xaml;Views\ItemPriceWindow.xaml;Views\ManageToolStripWindow.xaml;Views\MessageWindow.xaml;Views\PictorialBillingWindow.xaml;Views\QuantityWindow.xaml;Views\SalesInvoiceManagerWindow.xaml;Views\SpotDiscountWindow.xaml;Views\StockDetailsWindow.xaml;
 
 False
 

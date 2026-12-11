@@ -48,4 +48,8 @@ public partial class MessageWindow : Window
 
     /// <summary>Index of the button pressed, or -1 when the window was closed another way.</summary>
     public int Choice { get; private set; } = -1;
+
+    /// <summary>One-button information message owned by another dialog.</summary>
+    public static void ShowInfo(Window owner, string title, string message) =>
+        new MessageWindow(title, message, MessageKind.Info, ["OK"], 0) { Owner = owner }.ShowDialog();
 }

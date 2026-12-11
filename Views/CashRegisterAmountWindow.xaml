@@ -1,0 +1,60 @@
+<v:DialogBase x:Class="SmartPOSv1.Views.CashRegisterAmountWindow"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:v="clr-namespace:SmartPOSv1.Views"
+              Title="Cash Register Amount Details" Width="440">
+    <DockPanel>
+        <!-- Footer: total on the left, Close / Print (F5) on the right, under a rule -->
+        <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,1,0,0"
+                Padding="10,6,8,8">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button Content="Close" IsCancel="True" Style="{StaticResource DialogButton}" MinWidth="80"/>
+                    <Button Content="Print (F5)" Style="{StaticResource DialogButton}" MinWidth="80" Click="Print_Click"/>
+                </StackPanel>
+                <TextBlock Text="Total :" FontWeight="Bold" VerticalAlignment="Center"/>
+                <TextBlock x:Name="TotalText" FontWeight="Bold" VerticalAlignment="Center" Margin="22,0,0,0"/>
+            </DockPanel>
+        </Border>
+
+        <Grid Margin="10,12,10,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="175"/>
+                <ColumnDefinition Width="90"/>
+                <ColumnDefinition Width="80"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="22"/>
+                <RowDefinition Height="8"/>
+                <RowDefinition Height="22"/>
+                <RowDefinition Height="22"/>
+                <RowDefinition Height="8"/>
+                <RowDefinition Height="22"/>
+                <RowDefinition Height="22"/>
+                <RowDefinition Height="8"/>
+                <RowDefinition Height="22"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="Business Location :" Style="{StaticResource FieldLabel}"/>
+            <TextBlock x:Name="LocationText" Grid.Column="1" Grid.ColumnSpan="3" Style="{StaticResource ValueText}"/>
+
+            <TextBlock Grid.Row="2" Text="Cash Register Number :" Style="{StaticResource FieldLabel}"/>
+            <TextBlock x:Name="RegisterText" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="3" Style="{StaticResource ValueText}"/>
+            <TextBlock Grid.Row="3" Text="Current Cash :" Style="{StaticResource FieldLabel}"/>
+            <TextBlock x:Name="CashText" Grid.Row="3" Grid.Column="1" Style="{StaticResource ValueText}" FontWeight="Bold"/>
+
+            <TextBlock Grid.Row="5" Text="Number of Cheques :" Style="{StaticResource FieldLabel}"/>
+            <TextBlock x:Name="ChequeCountText" Grid.Row="5" Grid.Column="1" Style="{StaticResource ValueText}" FontWeight="Bold"/>
+            <TextBlock Grid.Row="5" Grid.Column="2" Text="with amount :" Style="{StaticResource FieldLabel}"/>
+            <TextBlock x:Name="ChequeAmountText" Grid.Row="5" Grid.Column="3" Style="{StaticResource ValueText}" FontWeight="Bold"/>
+            <TextBlock Grid.Row="6" Text="Number of credit card slips :" Style="{StaticResource FieldLabel}"/>
+            <TextBlock x:Name="SlipCountText" Grid.Row="6" Grid.Column="1" Style="{StaticResource ValueText}" FontWeight="Bold"/>
+            <TextBlock Grid.Row="6" Grid.Column="2" Text="with amount :" Style="{StaticResource FieldLabel}"/>
+            <TextBlock x:Name="SlipAmountText" Grid.Row="6" Grid.Column="3" Style="{StaticResource ValueText}" FontWeight="Bold"/>
+
+            <TextBlock Grid.Row="8" Text="Current Food Coupon Amount :" Style="{StaticResource FieldLabel}"/>
+            <TextBlock x:Name="CouponText" Grid.Row="8" Grid.Column="1" Style="{StaticResource ValueText}" FontWeight="Bold"/>
+        </Grid>
+    </DockPanel>
+</v:DialogBase>

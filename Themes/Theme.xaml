@@ -45,6 +45,10 @@
     <SolidColorBrush x:Key="TotalBrush" Color="#D9A51E"/>
     <SolidColorBrush x:Key="DiscountBrush" Color="#4482B3"/>
     <SolidColorBrush x:Key="QuantityBrush" Color="#696969"/>
+    <SolidColorBrush x:Key="ReturnActionBrush" Color="#4BBBE1"/>
+    <SolidColorBrush x:Key="AltRowBrush" Color="#B0C4DE"/>
+    <SolidColorBrush x:Key="ListHeaderBrush" Color="#CFD9DB"/>
+    <SolidColorBrush x:Key="PictorialAreaBrush" Color="#E3E3E3"/>
 
     <!-- ===== Touch action buttons (right panel) ===== -->
     <!-- Content = caption, Tag = shortcut key shown on its own line. Not focusable so the scanner keeps typing into Barcode. -->
@@ -53,8 +57,8 @@
         <Setter Property="Foreground" Value="#111111"/>
         <Setter Property="FontFamily" Value="{StaticResource ButtonFont}"/>
         <Setter Property="FontWeight" Value="Bold"/>
-        <Setter Property="FontSize" Value="12.5"/>
-        <Setter Property="Margin" Value="3"/>
+        <Setter Property="FontSize" Value="11.5"/>
+        <Setter Property="Margin" Value="3,3,4,4"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Template">
             <Setter.Value>
@@ -63,14 +67,14 @@
                         <Border Background="{TemplateBinding Background}" CornerRadius="5"
                                 BorderBrush="#40000000" BorderThickness="1">
                             <Border.Effect>
-                                <DropShadowEffect ShadowDepth="2" Direction="300" BlurRadius="3" Opacity="0.45"/>
+                                <DropShadowEffect ShadowDepth="2.5" Direction="315" BlurRadius="2.5" Opacity="0.6" Color="#303030"/>
                             </Border.Effect>
                         </Border>
                         <Border x:Name="Overlay" CornerRadius="5" Margin="1" Background="Transparent"/>
                         <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="4,2">
                             <TextBlock Text="{TemplateBinding Content}" TextAlignment="Center" TextWrapping="Wrap"
-                                       FontSize="{TemplateBinding FontSize}" LineHeight="15"/>
-                            <TextBlock x:Name="KeyText" Text="{TemplateBinding Tag}" TextAlignment="Center" FontSize="12"/>
+                                       FontSize="{TemplateBinding FontSize}" LineHeight="14"/>
+                            <TextBlock x:Name="KeyText" Text="{TemplateBinding Tag}" TextAlignment="Center" FontSize="{TemplateBinding FontSize}" LineHeight="14"/>
                         </StackPanel>
                     </Grid>
                     <ControlTemplate.Triggers>
@@ -105,48 +109,38 @@
     <Style x:Key="InfoActionButton" TargetType="Button" BasedOn="{StaticResource ActionButton}">
         <Setter Property="Background" Value="{StaticResource InfoActionBrush}"/>
     </Style>
+    <!-- Composite Sales Return bottom buttons -->
+    <Style x:Key="ReturnActionButton" TargetType="Button" BasedOn="{StaticResource ActionButton}">
+        <Setter Property="Background" Value="{StaticResource ReturnActionBrush}"/>
+        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="FontSize" Value="11"/>
+    </Style>
     <Style x:Key="PayActionButton" TargetType="Button" BasedOn="{StaticResource ActionButton}">
         <Setter Property="Background" Value="{StaticResource PayActionBrush}"/>
-        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="FontSize" Value="12.5"/>
     </Style>
 
     <!-- ===== Toolbar tiles ===== -->
     <!-- Background = tile colour; Content = glyph or drawing. Disabled tiles fade, as in the reference. -->
     <Style x:Key="ToolTile" TargetType="Button">
         <Setter Property="Focusable" Value="False"/>
-        <Setter Property="Width" Value="40"/>
-        <Setter Property="Height" Value="40"/>
+        <Setter Property="Width" Value="42"/>
+        <Setter Property="Height" Value="42"/>
         <Setter Property="Margin" Value="2,0"/>
         <Setter Property="Cursor" Value="Hand"/>
-        <Setter Property="Foreground" Value="White"/>
-        <Setter Property="FontFamily" Value="{StaticResource IconFont}"/>
-        <Setter Property="FontSize" Value="22"/>
         <Setter Property="ToolTipService.ShowOnDisabled" Value="True"/>
         <Setter Property="Template">
             <Setter.Value>
+                <!-- Content = pack path of the tile image (Assets/Toolbar). -->
                 <ControlTemplate TargetType="Button">
-                    <Grid x:Name="Root">
-                        <Border Background="{TemplateBinding Background}" CornerRadius="6"
-                                BorderBrush="#55000000" BorderThickness="1">
-                            <Border.Effect>
-                                <DropShadowEffect ShadowDepth="1.5" Direction="300" BlurRadius="2" Opacity="0.4"/>
-                            </Border.Effect>
-                        </Border>
-                        <!-- glossy top highlight -->
-                        <Border CornerRadius="5,5,0,0" Margin="1" VerticalAlignment="Top" Height="18">
-                            <Border.Background>
-                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                    <GradientStop Color="#70FFFFFF" Offset="0"/>
-                                    <GradientStop Color="#00FFFFFF" Offset="1"/>
-                                </LinearGradientBrush>
-                            </Border.Background>
-                        </Border>
-                        <Border x:Name="Ring" CornerRadius="6" BorderThickness="2" BorderBrush="Transparent"/>
-                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <Grid x:Name="Root" Background="Transparent">
+                        <Image x:Name="Img" Source="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}"
+                               RenderOptions.BitmapScalingMode="HighQuality"/>
+                        <Border x:Name="Hover" CornerRadius="7" Margin="1" Background="Transparent"/>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Ring" Property="BorderBrush" Value="#0078D7"/>
+                            <Setter TargetName="Hover" Property="Background" Value="#33FFFFFF"/>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="Root" Property="RenderTransform">
@@ -156,12 +150,19 @@
                             </Setter>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="Root" Property="Opacity" Value="0.38"/>
+                            <Setter TargetName="Img" Property="Opacity" Value="0.42"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+    </Style>
+
+    <!-- Small tool bar tiles inside dialogs (Sales Invoice Manager, Business Location Manager...) -->
+    <Style x:Key="DialogToolTile" TargetType="Button" BasedOn="{StaticResource ToolTile}">
+        <Setter Property="Width" Value="26"/>
+        <Setter Property="Height" Value="26"/>
+        <Setter Property="Margin" Value="1,0"/>
     </Style>
 
     <!-- ===== Links, lookup buttons, inputs, labels ===== -->
@@ -217,7 +218,6 @@
         <Style.Triggers>
             <Trigger Property="IsKeyboardFocused" Value="True">
                 <Setter Property="BorderBrush" Value="{StaticResource InputFocusBrush}"/>
-                <Setter Property="Background" Value="{StaticResource InputFocusBackBrush}"/>
             </Trigger>
             <Trigger Property="IsReadOnly" Value="True">
                 <Setter Property="Background" Value="{StaticResource ReadOnlyBackBrush}"/>
@@ -319,6 +319,40 @@
         <Setter Property="ColumnHeaderStyle" Value="{StaticResource HdGridHeader}"/>
         <Setter Property="CellStyle" Value="{StaticResource HdGridCell}"/>
         <Setter Property="RowStyle" Value="{StaticResource HdGridRow}"/>
+    </Style>
+
+    <!-- Manager lists (Sales Invoice Manager): white and steel-blue rows -->
+    <Style x:Key="HdListGrid" TargetType="DataGrid" BasedOn="{StaticResource HdGrid}">
+        <Setter Property="AlternationCount" Value="2"/>
+        <Setter Property="RowStyle">
+            <Setter.Value>
+                <Style TargetType="DataGridRow" BasedOn="{StaticResource HdGridRow}">
+                    <Style.Triggers>
+                        <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+                            <Setter Property="Background" Value="{StaticResource AltRowBrush}"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Small plain grid (card slips, setup lists): Microsoft Sans Serif rows, system-blue selection -->
+    <Style x:Key="SmallGridCell" TargetType="DataGridCell" BasedOn="{StaticResource HdGridCell}">
+        <Style.Triggers>
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Background" Value="{StaticResource ListSelectBrush}"/>
+                <Setter Property="Foreground" Value="White"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="SmallGrid" TargetType="DataGrid" BasedOn="{StaticResource HdListGrid}">
+        <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
+        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="RowHeight" Value="20"/>
+        <Setter Property="ColumnHeaderHeight" Value="24"/>
+        <Setter Property="CellStyle" Value="{StaticResource SmallGridCell}"/>
     </Style>
 
     <Style x:Key="TextCell" TargetType="TextBlock">
@@ -423,4 +457,5 @@
 
     <!-- Common converters -->
     <infra:VisibilityConverter x:Key="BoolToVisibility"/>
+    <infra:InvertBoolConverter x:Key="InvertBool"/>
 </ResourceDictionary>

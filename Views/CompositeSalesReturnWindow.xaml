@@ -1,0 +1,333 @@
+<v:DialogBase x:Class="SmartPOSv1.Views.CompositeSalesReturnWindow"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:v="clr-namespace:SmartPOSv1.Views"
+              Title="Composite Sales Return" Width="1180" Height="800" SizeToContent="Manual" ResizeMode="CanResize">
+    <DockPanel>
+        <!-- Tool bar: item discount, return discount -->
+        <Border DockPanel.Dock="Top" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,0,0,1" Padding="2,2,2,3">
+            <StackPanel Orientation="Horizontal">
+                <Button Style="{StaticResource ToolTile}" Width="34" Height="34" Content="/Assets/Toolbar/rt_item_discount.png"
+                        ToolTip="Item Discount" Command="{Binding NotBuiltCommand}" CommandParameter="Item Discount"/>
+                <Button Style="{StaticResource ToolTile}" Width="34" Height="34" Content="/Assets/Toolbar/rt_return_discount.png"
+                        ToolTip="Return Discount" Command="{Binding NotBuiltCommand}" CommandParameter="Return Discount"/>
+            </StackPanel>
+        </Border>
+
+        <!-- ===== Header form ===== -->
+        <Grid DockPanel.Dock="Top" Margin="8,6,8,4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="360"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="420"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="20"/>
+                <RowDefinition Height="20"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="24"/>
+                <RowDefinition Height="24"/>
+            </Grid.RowDefinitions>
+
+            <!-- Row 0: location, allow without invoice, help -->
+            <StackPanel Grid.ColumnSpan="2" Orientation="Horizontal">
+                <TextBlock Text="Select Business Location :" Style="{StaticResource FieldLabel}"/>
+                <TextBox Width="250" Height="17" Style="{StaticResource EntryTextBox}" IsReadOnly="True" IsTabStop="False"
+                         Background="{StaticResource ReadOnlyBackBrush}" Foreground="{StaticResource MutedTextBrush}"
+                         Text="{Binding LocationName, Mode=OneWay}"/>
+                <Button Style="{StaticResource LookupButton}" Width="14" Height="17" Content="..." IsEnabled="False"/>
+            </StackPanel>
+            <DockPanel Grid.Column="2">
+                <Border DockPanel.Dock="Right" Background="#1F4E79" Width="18" Height="18" ToolTip="Help">
+                    <TextBlock Text="?" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <CheckBox Content="Allow to Return Without Invoice" VerticalAlignment="Center" Margin="-200,0,0,0"
+                          IsChecked="{Binding AllowWithoutInvoice}"/>
+            </DockPanel>
+
+            <!-- Row 1: return number, date -->
+            <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal">
+                <TextBlock Text="Sales Return Number :" Style="{StaticResource BoldLabel}"/>
+                <TextBlock Text="{Binding ReturnNumber}" Foreground="{StaticResource LinkBrush}" TextDecorations="Underline"
+                           VerticalAlignment="Center" Margin="6,0,0,0"/>
+            </StackPanel>
+            <StackPanel Grid.Row="1" Grid.Column="2" Orientation="Horizontal" Margin="-200,0,0,0">
+                <TextBlock Text="Date :" Style="{StaticResource BoldLabel}"/>
+                <TextBlock Text="{Binding ReturnDate, StringFormat=dd/MM/yyyy}" Foreground="{StaticResource LinkBrush}"
+                           TextDecorations="Underline" VerticalAlignment="Center" Margin="6,0,0,0"/>
+            </StackPanel>
+
+            <!-- Row 2: Select Item | customer / warehouse | Select Invoice -->
+            <GroupBox Grid.Row="2" Header="Select Item" Style="{StaticResource SectionBox}" Margin="0,2,8,0"
+                      IsEnabled="{Binding CanEnterItems}">
+                <Grid Margin="4,2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="86"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="16"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="21"/>
+                        <RowDefinition Height="21"/>
+                        <RowDefinition Height="21"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Barcode :" Style="{StaticResource FieldLabel}"/>
+                    <TextBox x:Name="BarcodeBox" Grid.Column="1" Style="{StaticResource EntryTextBox}" Height="17"
+                             Text="{Binding BarcodeText, UpdateSourceTrigger=PropertyChanged}" KeyDown="Entry_KeyDown"
+                             Tag="{Binding AddByBarcodeCommand}"/>
+                    <TextBlock Grid.Row="1" Text="Item Name :" Style="{StaticResource FieldLabel}"/>
+                    <TextBox Grid.Row="1" Grid.Column="1" Style="{StaticResource EntryTextBox}" Height="17"
+                             Text="{Binding ItemNameText, UpdateSourceTrigger=PropertyChanged}" KeyDown="Entry_KeyDown"
+                             Tag="{Binding AddByNameCommand}"/>
+                    <Button Grid.Row="1" Grid.Column="2" Style="{StaticResource LookupButton}" Width="14" Height="17" Content="..."
+                            Command="{Binding AddByNameCommand}"/>
+                    <TextBlock Grid.Row="2" Text="Search Code :" Style="{StaticResource FieldLabel}"/>
+                    <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource EntryTextBox}" Height="17"
+                             Text="{Binding SearchCodeText, UpdateSourceTrigger=PropertyChanged}" KeyDown="Entry_KeyDown"
+                             Tag="{Binding AddByCodeCommand}"/>
+                    <Button Grid.Row="2" Grid.Column="2" Style="{StaticResource LookupButton}" Width="14" Height="17" Content="..."
+                            Command="{Binding AddByCodeCommand}"/>
+                </Grid>
+            </GroupBox>
+
+            <Grid Grid.Row="2" Grid.Column="1" Margin="0,4,8,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="16"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="21"/>
+                    <RowDefinition Height="21"/>
+                    <RowDefinition Height="26"/>
+                </Grid.RowDefinitions>
+                <TextBlock VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,4,0">
+                    <Hyperlink Command="{Binding NotBuiltCommand}" CommandParameter="Customer lookup">Customer :</Hyperlink>
+                </TextBlock>
+                <TextBox Grid.Column="1" Style="{StaticResource EntryTextBox}" Height="17"
+                         Text="{Binding Customer, UpdateSourceTrigger=PropertyChanged}"/>
+                <Button Grid.Column="2" Style="{StaticResource LookupButton}" Width="14" Height="17" Content="..."
+                        Command="{Binding NotBuiltCommand}" CommandParameter="Customer lookup"/>
+                <TextBlock Grid.Row="1" Text="Outstanding Balance :" Style="{StaticResource FieldLabel}"/>
+                <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding OutstandingBalance, StringFormat=N2}" VerticalAlignment="Center"
+                           HorizontalAlignment="Right" Foreground="{StaticResource MutedTextBrush}"/>
+                <TextBlock Grid.Row="2" Text="Warehouse :" Style="{StaticResource FieldLabel}"/>
+                <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource EntryTextBox}" Height="17" IsReadOnly="True"
+                         Text="{Binding Warehouse, Mode=OneWay}"/>
+                <Button Grid.Row="2" Grid.Column="2" Style="{StaticResource LookupButton}" Width="14" Height="17" Content="..."
+                        Command="{Binding NotBuiltCommand}" CommandParameter="Warehouse lookup"/>
+            </Grid>
+
+            <GroupBox Grid.Row="2" Grid.Column="2" Header="Select Invoice" Style="{StaticResource SectionBox}" Margin="0,2,0,0"
+                      IsEnabled="{Binding AllowWithoutInvoice, Converter={StaticResource InvertBool}}">
+                <Grid Margin="4,2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="18"/>
+                        <ColumnDefinition Width="84"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="21"/>
+                        <RowDefinition Height="21"/>
+                        <RowDefinition Height="24"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Invoice Number :" Style="{StaticResource FieldLabel}"/>
+                    <TextBox x:Name="InvoiceBox" Grid.Column="1" Style="{StaticResource EntryTextBox}" Height="17"
+                             Text="{Binding InvoiceNumberText, UpdateSourceTrigger=PropertyChanged}" KeyDown="Entry_KeyDown"
+                             Tag="{Binding FindInvoiceCommand}"/>
+                    <Button Grid.Column="2" Style="{StaticResource LookupButton}" Width="14" Height="17" Content="..."
+                            Command="{Binding PickInvoiceCommand}"/>
+                    <TextBlock Grid.Row="1" Text="Reference Number :" Style="{StaticResource FieldLabel}"/>
+                    <TextBox Grid.Row="1" Grid.Column="1" Style="{StaticResource EntryTextBox}" Height="17"
+                             Text="{Binding ReferenceNumber, UpdateSourceTrigger=PropertyChanged}"/>
+                    <Button Grid.Row="1" Grid.Column="2" Style="{StaticResource LookupButton}" Width="14" Height="17" Content="..."
+                            Command="{Binding PickInvoiceCommand}"/>
+                    <Button Grid.RowSpan="2" Grid.Column="3" Style="{StaticResource PlainButton}" Margin="4,1,0,1" Padding="0" Height="40" MinWidth="0"
+                            AutomationProperties.Name="Add All Items from Invoice" Command="{Binding AddAllItemsCommand}">
+                        <TextBlock Text="Add All&#x0a;Items from&#x0a;Invoice" TextAlignment="Center" FontSize="10"
+                                   LineStackingStrategy="BlockLineHeight" LineHeight="12"/>
+                    </Button>
+                    <Button Grid.Row="2" Grid.ColumnSpan="4" Content="By Item Name" Style="{StaticResource PlainButton}"
+                            HorizontalAlignment="Center" Padding="14,1" Margin="0,3,0,0" Command="{Binding PickInvoiceCommand}"/>
+                </Grid>
+            </GroupBox>
+
+            <!-- Row 3: email / mobile -->
+            <StackPanel Grid.Row="3" Grid.ColumnSpan="2" Orientation="Horizontal">
+                <TextBlock Text="Customer Email :" Style="{StaticResource FieldLabel}"/>
+                <TextBox Width="158" Height="17" Style="{StaticResource EntryTextBox}"
+                         Text="{Binding CustomerEmail, UpdateSourceTrigger=PropertyChanged}"/>
+                <CheckBox Content="Send email" VerticalAlignment="Center" Margin="8,0,0,0" IsChecked="{Binding SendEmail}"/>
+            </StackPanel>
+            <StackPanel Grid.Row="3" Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                <TextBlock Text="Customer Mobile Number :" Style="{StaticResource FieldLabel}"/>
+                <TextBox Width="118" Height="17" Style="{StaticResource EntryTextBox}"
+                         Text="{Binding CustomerMobile, UpdateSourceTrigger=PropertyChanged}"/>
+                <CheckBox Content="Send SMS" VerticalAlignment="Center" Margin="8,0,0,0" IsChecked="{Binding SendSms}"/>
+            </StackPanel>
+
+            <!-- Row 4: refund mode -->
+            <StackPanel Grid.Row="4" Grid.ColumnSpan="3" Orientation="Horizontal" HorizontalAlignment="Right">
+                <RadioButton Content="Issue StoreCredit" Margin="0,0,10,0" VerticalAlignment="Center" IsChecked="{Binding IsStoreCredit}"/>
+                <RadioButton Content="Return Cash" Margin="0,0,10,0" VerticalAlignment="Center" IsChecked="{Binding IsReturnCash}"/>
+                <RadioButton Content="Issue GiftCard" Margin="0,0,10,0" VerticalAlignment="Center" IsEnabled="False"/>
+                <RadioButton Content="Issue Cheque" Margin="0,0,10,0" VerticalAlignment="Center" IsEnabled="False"/>
+                <RadioButton Content="Bank Transfer" Margin="0,0,10,0" VerticalAlignment="Center" IsEnabled="False"/>
+                <RadioButton Content="Save Advance Amount" VerticalAlignment="Center" IsEnabled="False"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- ===== Bottom: action buttons | charges | totals ===== -->
+        <Grid DockPanel.Dock="Bottom" Margin="4,4,8,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="280"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Cyan touch buttons -->
+            <Grid Width="280" Height="124" VerticalAlignment="Bottom">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <Button Style="{StaticResource ReturnActionButton}" Content="View Sales&#x0a;Invoice" Margin="2"
+                        Command="{Binding ViewSalesInvoiceCommand}"/>
+                <Button Grid.Column="1" Style="{StaticResource ReturnActionButton}" Content="Sales Tax&#x0a;Detail" Margin="2"
+                        IsEnabled="False"/>
+                <Button Grid.Row="1" Style="{StaticResource ReturnActionButton}" Content="Change&#x0a;Quantity" Tag="F2" Margin="2"
+                        Command="{Binding ChangeQuantityCommand}"/>
+                <Button Grid.Row="1" Grid.Column="1" Style="{StaticResource ReturnActionButton}" Content="Change&#x0a;Price" Tag="F3"
+                        Margin="2" Command="{Binding ChangePriceCommand}"/>
+                <Button Grid.Row="1" Grid.Column="2" Style="{StaticResource ReturnActionButton}" Content="Remove&#x0a;Item" Tag="F4"
+                        Margin="2" Command="{Binding RemoveItemCommand}"/>
+                <Button Grid.Row="1" Grid.Column="3" Style="{StaticResource ReturnActionButton}" Content="Show/&#x0a;Hide&#x0a;Taxes" Tag="F11"
+                        Margin="2" Command="{Binding ToggleTaxesCommand}"/>
+            </Grid>
+
+            <!-- Charges and notes -->
+            <Grid Grid.Column="1" Margin="10,0,10,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="96"/>
+                    <ColumnDefinition Width="18"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="19"/>
+                    <RowDefinition Height="19"/>
+                    <RowDefinition Height="19"/>
+                    <RowDefinition Height="19"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="Additional Tax Amount :" Style="{StaticResource FieldLabel}"/>
+                <TextBlock Grid.Column="1" Text="{Binding AdditionalTaxAmount, StringFormat=N2}" HorizontalAlignment="Right"
+                           VerticalAlignment="Center" Foreground="{StaticResource MutedTextBrush}"/>
+                <TextBlock Grid.Row="1" Text="Freight Charge :" Style="{StaticResource FieldLabel}"/>
+                <TextBox Grid.Row="1" Grid.Column="1" Style="{StaticResource NumberTextBox}" Height="17" IsReadOnly="True"
+                         Background="{StaticResource ReadOnlyBackBrush}" Text="{Binding FreightCharge, StringFormat=N2, Mode=OneWay}"/>
+                <TextBlock Grid.Row="2" Text="Packing Charge :" Style="{StaticResource FieldLabel}"/>
+                <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource NumberTextBox}" Height="17" IsReadOnly="True"
+                         Background="{StaticResource ReadOnlyBackBrush}" Text="{Binding PackingCharge, StringFormat=N2, Mode=OneWay}"/>
+                <TextBlock Grid.Row="3" Text="Sales Executive :" Style="{StaticResource FieldLabel}"/>
+                <TextBox Grid.Row="3" Grid.Column="1" Style="{StaticResource EntryTextBox}" Height="17"
+                         Text="{Binding SalesExecutive, UpdateSourceTrigger=PropertyChanged}"/>
+                <Button Grid.Row="3" Grid.Column="2" Style="{StaticResource LookupButton}" Width="14" Height="17" Content="..."
+                        Command="{Binding NotBuiltCommand}" CommandParameter="Sales Executive lookup"/>
+                <DockPanel Grid.Row="4" Grid.ColumnSpan="3" Margin="0,4,0,0">
+                    <TextBlock DockPanel.Dock="Top" Text="Notes" Margin="0,0,0,2"/>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource PlainButton}" Margin="6,0,0,0" Width="56" Height="40"
+                            VerticalAlignment="Top" Padding="0" Command="{Binding NotBuiltCommand}" CommandParameter="Pick Message">
+                        <TextBlock Text="Pick&#x0a;Message" TextAlignment="Center"/>
+                    </Button>
+                    <TextBox Style="{StaticResource EntryTextBox}" Height="40" TextWrapping="Wrap" AcceptsReturn="True"
+                             VerticalScrollBarVisibility="Visible"
+                             Text="{Binding Notes, UpdateSourceTrigger=PropertyChanged}"/>
+                </DockPanel>
+            </Grid>
+
+            <!-- Totals and accept buttons -->
+            <StackPanel Grid.Column="2">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="96"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="17"/>
+                        <RowDefinition Height="17"/>
+                        <RowDefinition Height="17"/>
+                        <RowDefinition Height="17"/>
+                        <RowDefinition Height="17"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Total Amount :" Style="{StaticResource FieldLabel}"/>
+                    <Border Grid.Column="1" Background="{StaticResource ReadOnlyBackBrush}" Margin="0,1">
+                        <TextBlock Text="{Binding TotalAmount, StringFormat=N2}" HorizontalAlignment="Right" Margin="0,0,3,0"
+                                   VerticalAlignment="Center" FontSize="11"/>
+                    </Border>
+                    <TextBlock Grid.Row="1" Text="Round Off Amount :" Style="{StaticResource FieldLabel}"/>
+                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding RoundOffAmount, StringFormat=N2}" HorizontalAlignment="Right"
+                               Margin="0,0,3,0" VerticalAlignment="Center" FontSize="11"/>
+                    <TextBlock Grid.Row="2" Text="Grand Total :" Style="{StaticResource FieldLabel}"/>
+                    <Border Grid.Row="2" Grid.Column="1" Background="{StaticResource ReadOnlyBackBrush}" Margin="0,1">
+                        <TextBlock Text="{Binding GrandTotal, StringFormat=N2}" HorizontalAlignment="Right" Margin="0,0,3,0"
+                                   VerticalAlignment="Center" FontSize="11"/>
+                    </Border>
+                    <TextBlock Grid.Row="3" Text="Subsidy Amount :" Style="{StaticResource FieldLabel}"/>
+                    <Border Grid.Row="3" Grid.Column="1" Background="{StaticResource ReadOnlyBackBrush}" Margin="0,1">
+                        <TextBlock Text="{Binding SubsidyAmount, StringFormat=N2}" HorizontalAlignment="Right" Margin="0,0,3,0"
+                                   VerticalAlignment="Center" FontSize="11"/>
+                    </Border>
+                    <TextBlock Grid.Row="4" Text="Customer Pending Amount :" Style="{StaticResource FieldLabel}"/>
+                    <Border Grid.Row="4" Grid.Column="1" Background="{StaticResource ReadOnlyBackBrush}" Margin="0,1">
+                        <TextBlock Text="{Binding CustomerPendingAmount, StringFormat=N2}" HorizontalAlignment="Right" Margin="0,0,3,0"
+                                   VerticalAlignment="Center" FontSize="11"/>
+                    </Border>
+                </Grid>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,30,0,0">
+                    <Button Content="Accept &amp; Print (F5)" Style="{StaticResource DialogButton}" MinWidth="120" Click="AcceptPrint_Click"/>
+                    <Button Content="Accept (F8)" Style="{StaticResource DialogButton}" MinWidth="60" Click="Accept_Click"/>
+                    <Button Content="Cancel" IsCancel="True" Style="{StaticResource DialogButton}" MinWidth="60"/>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+
+        <!-- Message line under the grid -->
+        <TextBlock DockPanel.Dock="Bottom" Text="{Binding Message}" Margin="8,2,8,0" FontSize="11" TextTrimming="CharacterEllipsis">
+            <TextBlock.Style>
+                <Style TargetType="TextBlock">
+                    <Setter Property="Foreground" Value="{StaticResource GoodBrush}"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding MessageIsError}" Value="True">
+                            <Setter Property="Foreground" Value="{StaticResource ErrorBrush}"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </TextBlock.Style>
+        </TextBlock>
+
+        <!-- ===== Return lines ===== -->
+        <DataGrid x:Name="LineGrid" Style="{StaticResource HdGrid}" ItemsSource="{Binding Lines}" SelectedItem="{Binding SelectedLine}"
+                  RowHeight="26" FontSize="15" ColumnHeaderHeight="52" HorizontalScrollBarVisibility="Visible"
+                  BorderThickness="0,1,0,1">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="S No." Width="50" Binding="{Binding SerialNo}" ElementStyle="{StaticResource TextCell}"/>
+                <DataGridTextColumn Header="Barcode" Width="100" Binding="{Binding Barcode}" ElementStyle="{StaticResource TextCell}"/>
+                <DataGridTextColumn Header="Item Name" Width="260" Binding="{Binding ItemName}" ElementStyle="{StaticResource TextCell}"/>
+                <DataGridTextColumn x:Name="BasicPriceColumn" Header="Basic Unit Price" Width="100" Binding="{Binding BasicUnitPrice, StringFormat=N2}" ElementStyle="{StaticResource NumberCell}"/>
+                <DataGridTextColumn x:Name="BasicTaxColumn" Header="Basic Tax" Width="90" Binding="{Binding BasicTax, StringFormat=N2}" ElementStyle="{StaticResource NumberCell}"/>
+                <DataGridTextColumn x:Name="TaxTypeColumn" Header="Tax Type" Width="90" Binding="{Binding TaxType}" ElementStyle="{StaticResource TextCell}"/>
+                <DataGridTextColumn x:Name="TaxPercentColumn" Header="Tax Percent" Width="84" Binding="{Binding TaxPercent, StringFormat=0.##}" ElementStyle="{StaticResource NumberCell}"/>
+                <DataGridTextColumn Header="Unit Price" Width="90" Binding="{Binding UnitPrice, StringFormat=N2}" ElementStyle="{StaticResource NumberCell}"/>
+                <DataGridTextColumn Header="Qty/Weight" Width="90" Binding="{Binding Quantity, StringFormat=0.###}" ElementStyle="{StaticResource NumberCell}"/>
+                <DataGridTextColumn Header="Amount" Width="100" Binding="{Binding Amount, StringFormat=N2}" ElementStyle="{StaticResource NumberCell}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</v:DialogBase>

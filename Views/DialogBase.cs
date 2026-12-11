@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 
 namespace SmartPOSv1.Views;
@@ -30,6 +31,15 @@ public abstract class DialogBase : Window
 
     protected static bool TryParseAmount(string text, out decimal value) =>
         decimal.TryParse(text, NumberStyles.Number, CultureInfo.CurrentCulture, out value);
+
+    /// <summary>Puts keyboard focus on the selected row so arrow keys and Enter work at once.</summary>
+    protected static void FocusGrid(DataGrid grid)
+    {
+        grid.Focus();
+        if (grid.SelectedItem is null) return;
+        grid.ScrollIntoView(grid.SelectedItem);
+        grid.CurrentCell = new DataGridCellInfo(grid.SelectedItem, grid.Columns[0]);
+    }
 
     protected static string Format(decimal value) => value.ToString("N2", CultureInfo.CurrentCulture);
 }

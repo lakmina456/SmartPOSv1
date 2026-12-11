@@ -16,6 +16,10 @@ public sealed record Product(
 
     public string BatchNo { get; init; } = "";
     public DateTime? ExpiryDate { get; init; }
+    public string Category { get; init; } = "General";
+
+    /// <summary>Pack shot shown in Pictorial Billing (drawn by Assets/Toolbar/make_icons.py).</summary>
+    public string PicturePath => $"/Assets/Products/{Code}.png";
 
     public bool IsWeighed => Unit == "Kg";
     public string TaxName => TaxRate == 0 ? "Exempt" : $"GST {TaxRate:0.##}%";

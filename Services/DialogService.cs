@@ -1,5 +1,6 @@
 using System.Windows;
 using SmartPOSv1.Models;
+using SmartPOSv1.ViewModels;
 using SmartPOSv1.Views;
 
 namespace SmartPOSv1.Services;
@@ -7,7 +8,9 @@ namespace SmartPOSv1.Services;
 /// <summary>Opens modal dialogs on behalf of view models so they stay free of window code.</summary>
 public sealed class DialogService
 {
-    private static Window? Owner => Application.Current?.MainWindow;
+    /// <summary>The active window (main screen, Pictorial Billing or another dialog), so dialogs stack on top of it.</summary>
+    private static Window? Owner =>
+        Application.Current?.Windows.OfType<Window>().FirstOrDefault(w => w.IsActive) ?? Application.Current?.MainWindow;
 
     private static bool? ShowModal(Window dialog)
     {
@@ -57,4 +60,44 @@ public sealed class DialogService
         var dialog = new SpotDiscountWindow(linesTotal, linesBeforeTax, selectedLine, current);
         return ShowModal(dialog) == true ? dialog.Result : null;
     }
+
+    /// <summary>Returns true when the user pressed Print (F5).</summary>
+    public bool ShowCashRegisterAmount(CashRegisterInfo register) =>
+        ShowModal(new CashRegisterAmountWindow(register)) == true;
+
+    public CashTransfer? CashTransfer(string number, CashRegisterInfo from, IReadOnlyList<BusinessLocation> locations)
+    {
+        var dialog = new CashTransferWindow(number, from, locations);
+        return ShowModal(dialog) == true ? dialog.Result : null;
+    }
+
+    public CashRegisterInfo? ChangeRegister(bool locationMode, CashRegisterInfo current, IReadOnlyList<BusinessLocation> locations)
+    {
+        var dialog = new ChangeRegisterWindow(locationMode, current, locations);
+        return ShowModal(dialog) == true ? dialog.SelectedRegister : null;
+    }
+
+    public void ShowSalesInvoiceManager(IReadOnlyList<SavedInvoice> invoices, IReadOnlyList<HeldInvoice> held) =>
+        ShowModal(new SalesInvoiceManagerWindow(invoices, held, isPicker: false));
+
+    public SavedInvoice? PickSalesInvoice(IReadOnlyList<SavedInvoice> invoices)
+    {
+        var dialog = new SalesInvoiceManagerWindow(invoices, [], isPicker: true);
+        return ShowModal(dialog) == true ? dialog.SelectedInvoice : null;
+    }
+
+    public void ShowInvoiceDetails(SavedInvoice invoice) => ShowModal(new InvoiceDetailsWindow(invoice));
+
+    /// <summary>Returns true when the return was accepted.</summary>
+    public bool ShowCompositeSalesReturn(SalesReturnViewModel vm) =>
+        ShowModal(new CompositeSalesReturnWindow(vm)) == true;
+
+    public IReadOnlyList<string>? ManageToolStrip(IReadOnlyList<ToolStripButton> strip, IReadOnlyList<ToolStripButton> all,
+        IReadOnlyList<string> defaults)
+    {
+        var dialog = new ManageToolStripWindow(strip, all, defaults);
+        return ShowModal(dialog) == true ? dialog.Layout : null;
+    }
+
+    public void ShowPictorialBilling(BillingViewModel vm) => ShowModal(new PictorialBillingWindow(vm));
 }

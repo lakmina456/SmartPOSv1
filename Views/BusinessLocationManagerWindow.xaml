@@ -1,0 +1,56 @@
+<v:DialogBase x:Class="SmartPOSv1.Views.BusinessLocationManagerWindow"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:v="clr-namespace:SmartPOSv1.Views"
+              Title="Business Location Manager" Width="560" Height="400" SizeToContent="Manual" ResizeMode="CanResize">
+    <DockPanel Margin="4">
+        <!-- Tool bar: add / edit / find / delete, help at the right -->
+        <DockPanel DockPanel.Dock="Top" Margin="2,2,2,4">
+            <Border DockPanel.Dock="Right" Background="#1F4E79" Width="18" Height="18" VerticalAlignment="Top"
+                    ToolTip="Help">
+                <TextBlock Text="?" Foreground="White" FontWeight="Bold" FontSize="13" HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+            </Border>
+            <StackPanel Orientation="Horizontal">
+                <Button Style="{StaticResource DialogToolTile}" Content="/Assets/Toolbar/dlg_add.png" ToolTip="Add Business Location"
+                        Click="NotBuilt_Click" Tag="Add Business Location"/>
+                <Button Style="{StaticResource DialogToolTile}" Content="/Assets/Toolbar/dlg_edit.png" ToolTip="Edit Business Location"
+                        Click="NotBuilt_Click" Tag="Edit Business Location"/>
+                <Button Style="{StaticResource DialogToolTile}" Content="/Assets/Toolbar/dlg_find.png" ToolTip="View Business Location"
+                        Click="NotBuilt_Click" Tag="View Business Location"/>
+                <Button Style="{StaticResource DialogToolTile}" Content="/Assets/Toolbar/dlg_delete.png" ToolTip="Delete Business Location"
+                        Click="NotBuilt_Click" Tag="Delete Business Location"/>
+            </StackPanel>
+        </DockPanel>
+
+        <!-- Search row, right aligned -->
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,2,4">
+            <TextBox x:Name="SearchBox" Style="{StaticResource EntryTextBox}" Width="100" Height="18" KeyDown="SearchBox_KeyDown"/>
+            <Button Content="Search" Style="{StaticResource PlainButton}" Margin="4,0,0,0" Padding="8,0" Height="18" Click="Search_Click"/>
+            <Button Content="1" Style="{StaticResource PlainButton}" Margin="4,0,0,0" Width="16" Height="18" IsEnabled="False"/>
+            <Button Content="&#x2192;" Style="{StaticResource PlainButton}" Margin="2,0,0,0" Width="16" Height="18" IsEnabled="False"/>
+        </StackPanel>
+
+        <!-- Footer -->
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,6,0,0">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button x:Name="OkButton" Content="OK" Style="{StaticResource DialogButton}" MinWidth="64" Click="Accept_Click"/>
+                <Button Content="Cancel" IsCancel="True" Style="{StaticResource DialogButton}" MinWidth="64"/>
+            </StackPanel>
+            <TextBlock x:Name="RecordsText" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </DockPanel>
+
+        <DataGrid x:Name="LocationGrid" Style="{StaticResource HdGrid}" RowHeight="28" FontSize="13" ColumnHeaderHeight="44"
+                  MouseDoubleClick="LocationGrid_MouseDoubleClick" HorizontalScrollBarVisibility="Visible">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Shop Name" Width="170" Binding="{Binding ShopName}" ElementStyle="{StaticResource TextCell}"/>
+                <DataGridTextColumn Header="Document Prefix" Width="120" Binding="{Binding DocumentPrefix}" ElementStyle="{StaticResource TextCell}"/>
+                <DataGridTextColumn Header="Document Start Number" Width="140" Binding="{Binding DocumentStartNumber}" ElementStyle="{StaticResource NumberCell}"/>
+                <DataGridTextColumn Header="TINNo" Width="80" Binding="{Binding TinNo}" ElementStyle="{StaticResource TextCell}"/>
+                <DataGridTextColumn Header="Company Name" Width="170" Binding="{Binding CompanyName}" ElementStyle="{StaticResource TextCell}"/>
+                <DataGridTextColumn Header="Address 1" Width="160" Binding="{Binding Address1}" ElementStyle="{StaticResource TextCell}"/>
+                <DataGridTextColumn Header="City" Width="100" Binding="{Binding City}" ElementStyle="{StaticResource TextCell}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</v:DialogBase>
