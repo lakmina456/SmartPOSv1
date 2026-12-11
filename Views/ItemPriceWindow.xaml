@@ -1,0 +1,85 @@
+<v:DialogBase x:Class="SmartPOSv1.Views.ItemPriceWindow"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:v="clr-namespace:SmartPOSv1.Views"
+              Title="Invoice Item Price" Width="620" SizeToContent="Height">
+    <StackPanel Margin="8">
+        <StackPanel.Resources>
+            <Style TargetType="TextBlock" BasedOn="{StaticResource ValueText}"/>
+        </StackPanel.Resources>
+
+        <GroupBox Header="Invoice Item's Price Info." Style="{StaticResource SectionBox}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="80"/>
+                    <ColumnDefinition Width="160"/>
+                    <ColumnDefinition Width="80"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="19"/>
+                    <RowDefinition Height="19"/>
+                    <RowDefinition Height="19"/>
+                    <RowDefinition Height="8"/>
+                    <RowDefinition Height="22"/>
+                    <RowDefinition Height="22"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="Item Name :" Style="{StaticResource BoldLabel}"/>
+                <TextBlock x:Name="NameText" Grid.Column="1" Grid.ColumnSpan="3"/>
+                <TextBlock Grid.Row="1" Text="Barcode :" Style="{StaticResource BoldLabel}"/>
+                <TextBlock x:Name="CodeText" Grid.Row="1" Grid.Column="1"/>
+                <TextBlock Grid.Row="2" Text="Quantity :" Style="{StaticResource BoldLabel}"/>
+                <TextBlock x:Name="QtyText" Grid.Row="2" Grid.Column="1"/>
+
+                <TextBlock Grid.Row="4" Text="Effective Unit Purchase Price :" Style="{StaticResource BoldLabel}"/>
+                <TextBlock x:Name="UnitCostText" Grid.Row="4" Grid.Column="1" HorizontalAlignment="Right"/>
+                <TextBlock Grid.Row="4" Grid.Column="2" Text="Unit Sale Price :" Style="{StaticResource BoldLabel}"/>
+                <TextBlock x:Name="UnitSaleText" Grid.Row="4" Grid.Column="3" HorizontalAlignment="Right"/>
+                <TextBlock Grid.Row="5" Text="Effective Total Purchase Price :" Style="{StaticResource BoldLabel}"/>
+                <TextBlock x:Name="TotalCostText" Grid.Row="5" Grid.Column="1" HorizontalAlignment="Right"/>
+                <TextBlock Grid.Row="5" Grid.Column="2" Text="Total Sales Price :" Style="{StaticResource BoldLabel}"/>
+                <TextBlock x:Name="TotalSaleText" Grid.Row="5" Grid.Column="3" HorizontalAlignment="Right"/>
+            </Grid>
+        </GroupBox>
+
+        <GroupBox Header="Invoice Total Price Info." Style="{StaticResource SectionBox}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="80"/>
+                    <ColumnDefinition Width="160"/>
+                    <ColumnDefinition Width="80"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Invoice Total Purchase Price :" Style="{StaticResource BoldLabel}" Height="20"/>
+                <TextBlock x:Name="InvoiceCostText" Grid.Column="1" HorizontalAlignment="Right"/>
+                <TextBlock Grid.Column="2" Text="Invoice Total Sales Price :" Style="{StaticResource BoldLabel}"/>
+                <TextBlock x:Name="InvoiceSaleText" Grid.Column="3" HorizontalAlignment="Right"/>
+            </Grid>
+        </GroupBox>
+
+        <GroupBox Header="Difference in Prices" Style="{StaticResource SectionBox}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="440"/>
+                    <ColumnDefinition Width="80"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="22"/>
+                    <RowDefinition Height="22"/>
+                    <RowDefinition Height="22"/>
+                    <RowDefinition Height="22"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="Difference in Item's Unit Sales Price and Item's Unit Purchase Price :" Style="{StaticResource BoldLabel}"/>
+                <TextBlock x:Name="UnitDiffText" Grid.Column="1" HorizontalAlignment="Right"/>
+                <TextBlock Grid.Row="1" Text="Difference in Item's Total Selling Price and Item's Total Purchase price :" Style="{StaticResource BoldLabel}"/>
+                <TextBlock x:Name="TotalDiffText" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Right"/>
+                <TextBlock Grid.Row="2" Text="Difference in Invoice Total Selling Price and Invoice Total Purchase price :" Style="{StaticResource BoldLabel}"/>
+                <TextBlock x:Name="InvoiceDiffText" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Right"/>
+                <TextBlock Grid.Row="3" Text="Invoice Margin on Selling Price :" Style="{StaticResource BoldLabel}"/>
+                <TextBlock x:Name="MarginText" Grid.Row="3" Grid.Column="1" HorizontalAlignment="Right"/>
+            </Grid>
+        </GroupBox>
+
+        <Button Content="Close" IsCancel="True" IsDefault="True" HorizontalAlignment="Right" Style="{StaticResource DialogButton}"/>
+    </StackPanel>
+</v:DialogBase>

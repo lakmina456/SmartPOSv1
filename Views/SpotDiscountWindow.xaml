@@ -1,0 +1,122 @@
+<v:DialogBase x:Class="SmartPOSv1.Views.SpotDiscountWindow"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:v="clr-namespace:SmartPOSv1.Views"
+              Title="Spot Discount Details" Width="420" SizeToContent="Height">
+    <StackPanel Margin="8,6,8,8">
+        <StackPanel.Resources>
+            <Style x:Key="SumLabel" TargetType="TextBlock" BasedOn="{StaticResource FieldLabel}">
+                <Setter Property="FontSize" Value="11.5"/>
+            </Style>
+            <Style x:Key="SumValue" TargetType="TextBlock" BasedOn="{StaticResource ValueText}">
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="HorizontalAlignment" Value="Right"/>
+                <Setter Property="Margin" Value="0,0,30,0"/>
+            </Style>
+        </StackPanel.Resources>
+
+        <!-- ===== Invoice discount ===== -->
+        <RadioButton x:Name="InvoiceRadio" Content="Add Spot Discount for Total Invoice Bill amount" GroupName="Target"
+                     IsChecked="True" Margin="0,0,0,4" Checked="Target_Changed"/>
+        <GroupBox x:Name="InvoiceGroup" Header="Invoice Discount" Style="{StaticResource SectionBox}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="230"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="26"/>
+                    <RowDefinition Height="26"/>
+                    <RowDefinition Height="6"/>
+                    <RowDefinition Height="18"/>
+                    <RowDefinition Height="18"/>
+                    <RowDefinition Height="18"/>
+                    <RowDefinition Height="18"/>
+                    <RowDefinition Height="18"/>
+                </Grid.RowDefinitions>
+                <RadioButton x:Name="InvAmountRadio" Content="Discount Amount" GroupName="InvMode" VerticalAlignment="Center" Checked="Mode_Changed"/>
+                <TextBox x:Name="InvAmountBox" Grid.Column="1" Style="{StaticResource NumberTextBox}" Height="21" TextChanged="Input_Changed"/>
+                <RadioButton x:Name="InvPercentRadio" Grid.Row="1" Content="Discount Percentage (%)" GroupName="InvMode"
+                             IsChecked="True" VerticalAlignment="Center" Checked="Mode_Changed"/>
+                <TextBox x:Name="InvPercentBox" Grid.Row="1" Grid.Column="1" Style="{StaticResource NumberTextBox}" Height="21" TextChanged="Input_Changed"/>
+
+                <TextBlock Grid.Row="3" Text="Discount Percentage :" Style="{StaticResource SumLabel}"/>
+                <TextBlock x:Name="InvPctOut" Grid.Row="3" Grid.Column="1" Style="{StaticResource SumValue}" Foreground="#5A7FB5"/>
+                <TextBlock Grid.Row="4" Text="Current Invoice Amount Before Tax :" Style="{StaticResource SumLabel}"/>
+                <TextBlock x:Name="InvBeforeTaxOut" Grid.Row="4" Grid.Column="1" Style="{StaticResource SumValue}"/>
+                <TextBlock Grid.Row="5" Text="Current Invoice Amount After Tax :" Style="{StaticResource SumLabel}"/>
+                <TextBlock x:Name="InvAfterTaxOut" Grid.Row="5" Grid.Column="1" Style="{StaticResource SumValue}"/>
+                <TextBlock Grid.Row="6" Text="Total Discount Amount :" Style="{StaticResource SumLabel}"/>
+                <TextBlock x:Name="InvDiscountOut" Grid.Row="6" Grid.Column="1" Style="{StaticResource SumValue}" Foreground="{StaticResource ErrorBrush}"/>
+                <TextBlock Grid.Row="7" Text="New Invoice Amount :" Style="{StaticResource SumLabel}"/>
+                <TextBlock x:Name="InvNewOut" Grid.Row="7" Grid.Column="1" Style="{StaticResource SumValue}" Foreground="{StaticResource GoodBrush}"/>
+            </Grid>
+        </GroupBox>
+
+        <!-- ===== Item discount ===== -->
+        <RadioButton x:Name="ItemRadio" Content="Add Spot Discount for Selected Item" GroupName="Target"
+                     Margin="0,4,0,4" Checked="Target_Changed"/>
+        <GroupBox x:Name="ItemGroup" Header="Item Discount" Style="{StaticResource SectionBox}" IsEnabled="False">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="230"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="18"/>
+                    <RowDefinition Height="18"/>
+                    <RowDefinition Height="26"/>
+                    <RowDefinition Height="26"/>
+                    <RowDefinition Height="6"/>
+                    <RowDefinition Height="18"/>
+                    <RowDefinition Height="18"/>
+                    <RowDefinition Height="18"/>
+                    <RowDefinition Height="18"/>
+                    <RowDefinition Height="18"/>
+                    <RowDefinition Height="18"/>
+                </Grid.RowDefinitions>
+                <StackPanel Grid.ColumnSpan="2" Orientation="Horizontal">
+                    <TextBlock Text="Barcode :" Margin="0,0,6,0"/>
+                    <TextBlock x:Name="ItemCodeText"/>
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal">
+                    <TextBlock Text="Item Name :" Margin="0,0,6,0"/>
+                    <TextBlock x:Name="ItemNameText"/>
+                </StackPanel>
+                <RadioButton x:Name="ItemAmountRadio" Grid.Row="2" Content="Discount Amount" GroupName="ItemMode"
+                             IsChecked="True" VerticalAlignment="Center" Checked="Mode_Changed"/>
+                <TextBox x:Name="ItemAmountBox" Grid.Row="2" Grid.Column="1" Style="{StaticResource NumberTextBox}" Height="21" TextChanged="Input_Changed"/>
+                <RadioButton x:Name="ItemPercentRadio" Grid.Row="3" Content="Discount Percentage (%)" GroupName="ItemMode"
+                             VerticalAlignment="Center" Checked="Mode_Changed"/>
+                <TextBox x:Name="ItemPercentBox" Grid.Row="3" Grid.Column="1" Style="{StaticResource NumberTextBox}" Height="21" TextChanged="Input_Changed"/>
+
+                <TextBlock Grid.Row="5" Text="Current Item Basic Price :" Style="{StaticResource SumLabel}"/>
+                <TextBlock x:Name="ItemBaseOut" Grid.Row="5" Grid.Column="1" Style="{StaticResource SumValue}"/>
+                <TextBlock Grid.Row="6" Text="Current Item Sales Price :" Style="{StaticResource SumLabel}"/>
+                <TextBlock x:Name="ItemPriceOut" Grid.Row="6" Grid.Column="1" Style="{StaticResource SumValue}"/>
+                <TextBlock Grid.Row="7" Text="Current Item Quantity :" Style="{StaticResource SumLabel}"/>
+                <TextBlock x:Name="ItemQtyOut" Grid.Row="7" Grid.Column="1" Style="{StaticResource SumValue}"/>
+                <TextBlock Grid.Row="8" Text="Discount Percentage :" Style="{StaticResource SumLabel}"/>
+                <TextBlock x:Name="ItemPctOut" Grid.Row="8" Grid.Column="1" Style="{StaticResource SumValue}"/>
+                <TextBlock Grid.Row="9" Text="Discount Amount After Tax :" Style="{StaticResource SumLabel}"/>
+                <TextBlock x:Name="ItemDiscountOut" Grid.Row="9" Grid.Column="1" Style="{StaticResource SumValue}" Foreground="{StaticResource ErrorBrush}"/>
+                <TextBlock Grid.Row="10" Text="New Item Total Sales Price :" Style="{StaticResource SumLabel}"/>
+                <TextBlock x:Name="ItemNewOut" Grid.Row="10" Grid.Column="1" Style="{StaticResource SumValue}" Foreground="{StaticResource GoodBrush}"/>
+            </Grid>
+        </GroupBox>
+
+        <TextBlock Text="Reason for Discount :" Margin="0,2,0,3"/>
+        <TextBox x:Name="ReasonBox" Height="34" TextWrapping="Wrap" AcceptsReturn="True" BorderBrush="{StaticResource InputBorderBrush}"/>
+        <TextBlock Text="Discounts are taken off the price with tax." Foreground="{StaticResource MutedTextBrush}"
+                   FontSize="11" Margin="0,4,0,0"/>
+
+        <DockPanel Margin="0,8,0,0">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Content="OK (F8)" IsDefault="True" Style="{StaticResource DialogButton}" Click="Accept_Click"/>
+                <Button Content="Cancel" IsCancel="True" Style="{StaticResource DialogButton}"/>
+            </StackPanel>
+            <TextBlock x:Name="ErrorText" Foreground="{StaticResource ErrorBrush}" FontWeight="Bold"
+                       TextWrapping="Wrap" VerticalAlignment="Center"/>
+        </DockPanel>
+    </StackPanel>
+</v:DialogBase>

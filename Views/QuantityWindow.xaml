@@ -1,0 +1,99 @@
+<v:DialogBase x:Class="SmartPOSv1.Views.QuantityWindow"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:v="clr-namespace:SmartPOSv1.Views"
+              Title="Enter Batch Quantity" Width="700" SizeToContent="Height">
+    <DockPanel Margin="4">
+        <!-- Item detail -->
+        <GroupBox DockPanel.Dock="Top" Header="Item Detail" Style="{StaticResource SectionBox}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="20"/>
+                    <RowDefinition Height="20"/>
+                    <RowDefinition Height="24"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="Name :" Style="{StaticResource FieldLabel}"/>
+                <TextBlock x:Name="NameText" Grid.Column="1" Style="{StaticResource ValueText}"/>
+                <TextBlock Grid.Row="1" Text="Barcode :" Style="{StaticResource FieldLabel}"/>
+                <TextBlock x:Name="BarcodeText" Grid.Row="1" Grid.Column="1" Style="{StaticResource ValueText}"/>
+                <CheckBox x:Name="ShowCostCheck" Grid.Row="2" Grid.ColumnSpan="2" Content="Show Purchase Price"
+                          VerticalAlignment="Center" Margin="4,0,0,0" Focusable="False"
+                          Checked="ShowCostCheck_Changed" Unchecked="ShowCostCheck_Changed"/>
+            </Grid>
+        </GroupBox>
+
+        <!-- Footer -->
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,8,4,4">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Content="OK (F8)" IsDefault="True" Style="{StaticResource DialogButton}" Click="Accept_Click"/>
+                <Button Content="Cancel" IsCancel="True" Style="{StaticResource DialogButton}"/>
+            </StackPanel>
+            <TextBlock x:Name="ErrorText" Foreground="{StaticResource ErrorBrush}" FontWeight="Bold"
+                       VerticalAlignment="Center" Margin="6,0" TextWrapping="Wrap"/>
+        </DockPanel>
+        <Border DockPanel.Dock="Bottom" BorderBrush="#C8C8C8" BorderThickness="0,1,0,0" Padding="0,8,0,0" Margin="0,6,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <TextBlock Text="Total  Quantity :" FontWeight="Bold"/>
+                <TextBlock x:Name="TotalText" FontWeight="Bold" Margin="10,0"/>
+                <TextBlock x:Name="UnitText" FontWeight="Bold"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Batch grid: header, one editable batch row, grey empty area -->
+        <Border BorderBrush="#404040" BorderThickness="1" Background="{StaticResource GridEmptyBrush}" Height="170"
+                TextElement.FontFamily="{StaticResource GridFont}" TextElement.FontWeight="Bold">
+            <Grid VerticalAlignment="Top">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="110"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="90"/>
+                    <ColumnDefinition x:Name="CostColumn" Width="0"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="38"/>
+                    <RowDefinition Height="32"/>
+                </Grid.RowDefinitions>
+                <Grid.Resources>
+                    <Style x:Key="Head" TargetType="Border">
+                        <Setter Property="Background" Value="{StaticResource GridHeaderBrush}"/>
+                        <Setter Property="BorderBrush" Value="{StaticResource GridLineBrush}"/>
+                        <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                        <Setter Property="Padding" Value="5,0"/>
+                        <Setter Property="TextElement.Foreground" Value="{StaticResource GridHeaderTextBrush}"/>
+                        <Setter Property="TextElement.FontSize" Value="13"/>
+                    </Style>
+                    <Style x:Key="Cell" TargetType="Border">
+                        <Setter Property="Background" Value="White"/>
+                        <Setter Property="BorderBrush" Value="{StaticResource GridLineBrush}"/>
+                        <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                        <Setter Property="Padding" Value="5,0"/>
+                        <Setter Property="TextElement.FontSize" Value="17"/>
+                    </Style>
+                </Grid.Resources>
+                <Border Style="{StaticResource Head}"><TextBlock Text="Batch Number" VerticalAlignment="Center"/></Border>
+                <Border Grid.Column="1" Style="{StaticResource Head}"><TextBlock Text="Expiry Date" VerticalAlignment="Center" TextWrapping="Wrap"/></Border>
+                <Border Grid.Column="2" Style="{StaticResource Head}"><TextBlock Text="Sales Quantity" VerticalAlignment="Center"/></Border>
+                <Border Grid.Column="3" Style="{StaticResource Head}"><TextBlock Text="Sales Price" VerticalAlignment="Center" TextWrapping="Wrap"/></Border>
+                <Border Grid.Column="4" Style="{StaticResource Head}"><TextBlock Text="MRP" VerticalAlignment="Center"/></Border>
+                <Border Grid.Column="5" Style="{StaticResource Head}"><TextBlock Text="Purchase Price" VerticalAlignment="Center" TextWrapping="Wrap"/></Border>
+
+                <Border Grid.Row="1" Style="{StaticResource Cell}"><TextBlock x:Name="BatchText" VerticalAlignment="Center"/></Border>
+                <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Cell}"><TextBlock x:Name="ExpiryText" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/></Border>
+                <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource Cell}" Padding="1">
+                    <TextBox x:Name="QuantityBox" BorderThickness="0" Background="#BFE0F0" FontSize="17"
+                             FontFamily="{StaticResource GridFont}" FontWeight="Bold" VerticalContentAlignment="Center"
+                             TextChanged="QuantityBox_TextChanged"/>
+                </Border>
+                <Border Grid.Row="1" Grid.Column="3" Style="{StaticResource Cell}"><TextBlock x:Name="PriceText" HorizontalAlignment="Right" VerticalAlignment="Center"/></Border>
+                <Border Grid.Row="1" Grid.Column="4" Style="{StaticResource Cell}"><TextBlock x:Name="MrpText" HorizontalAlignment="Right" VerticalAlignment="Center"/></Border>
+                <Border Grid.Row="1" Grid.Column="5" Style="{StaticResource Cell}"><TextBlock x:Name="CostText" HorizontalAlignment="Right" VerticalAlignment="Center"/></Border>
+            </Grid>
+        </Border>
+    </DockPanel>
+</v:DialogBase>
