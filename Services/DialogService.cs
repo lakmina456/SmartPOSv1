@@ -94,6 +94,20 @@ public sealed class DialogService
     public bool ShowCompositeSalesReturn(SalesReturnViewModel vm) =>
         ShowModal(new CompositeSalesReturnWindow(vm)) == true;
 
+    /// <summary>Edit Document Number And Date (CSR / cash transfer number+date links).</summary>
+    public bool EditDocumentNumberAndDate(string prefix, string number, DateTime date,
+        out (string FullNumber, DateTime Date) result)
+    {
+        var dialog = new EditDocumentNumberDateWindow(prefix, number, date);
+        if (ShowModal(dialog) == true)
+        {
+            result = (dialog.FullNumber, dialog.Date);
+            return true;
+        }
+        result = default;
+        return false;
+    }
+
     public IReadOnlyList<string>? ManageToolStrip(IReadOnlyList<ToolStripButton> strip, IReadOnlyList<ToolStripButton> all,
         IReadOnlyList<string> defaults)
     {

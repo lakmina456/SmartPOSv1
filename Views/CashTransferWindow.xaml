@@ -64,11 +64,11 @@
 
                     <TextBlock Text="Cash Transfer Number :" Style="{StaticResource FieldLabel}"/>
                     <TextBlock x:Name="NumberText" Grid.Column="1" Foreground="{StaticResource LinkBrush}" TextDecorations="Underline"
-                               VerticalAlignment="Center"/>
+                               VerticalAlignment="Center" Cursor="Hand" MouseLeftButtonUp="EditDocument_Click"/>
                     <StackPanel Grid.Column="3" Grid.ColumnSpan="3" Orientation="Horizontal" HorizontalAlignment="Left">
                         <TextBlock Text="Date :" Style="{StaticResource FieldLabel}"/>
                         <TextBlock x:Name="DateText" Foreground="{StaticResource LinkBrush}" TextDecorations="Underline"
-                                   VerticalAlignment="Center" Margin="4,0,0,0"/>
+                                   VerticalAlignment="Center" Margin="4,0,0,0" Cursor="Hand" MouseLeftButtonUp="EditDocument_Click"/>
                     </StackPanel>
                     <Border Grid.Column="5" Background="#1F4E79" Width="16" Height="16" ToolTip="Help">
                         <TextBlock Text="?" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -91,7 +91,7 @@
                     <TextBlock Grid.Row="2" Grid.Column="3" Text="To Bank :" Style="{StaticResource FieldLabel}"/>
                     <TextBox x:Name="BankBox" Grid.Row="2" Grid.Column="4" Style="{StaticResource EntryTextBox}" Height="17"/>
                     <Button x:Name="BankLookup" Grid.Row="2" Grid.Column="5" Style="{StaticResource LookupButton}" Height="17" Width="14"
-                            Content="..." Click="NotBuilt_Click" Tag="Bank lookup"/>
+                            Content="..." Click="BankLookup_Click"/>
 
                     <CheckBox x:Name="ToRegisterCheck" Grid.Row="3" Grid.Column="1" Content="Transfer To Cash Register" IsChecked="True"
                               VerticalAlignment="Center" Click="ToRegister_Click"/>
@@ -124,7 +124,7 @@
                         <TextBox x:Name="CashBox" Grid.Row="1" Grid.Column="1" Style="{StaticResource NumberTextBox}" Height="18"
                                  TextChanged="CashBox_TextChanged"/>
                         <TextBlock Grid.Row="2" VerticalAlignment="Center">
-                            <Hyperlink Click="NotBuilt_Click" Tag="Select Denomination">Select Denomination</Hyperlink>
+                            <Hyperlink Click="SelectDenomination_Click">Select Denomination</Hyperlink>
                         </TextBlock>
                     </Grid>
                 </GroupBox>

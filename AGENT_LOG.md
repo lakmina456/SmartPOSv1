@@ -32,13 +32,14 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-12, E-010.
+Last updated: 2026-12-13, E-016.
 
 - **Stack:** .NET 8 WPF, MVVM, `SmartPOSv1.csproj`. All data is in memory and resets on every start. No unit tests exist.
 - **Branch:** `main` (working tree dirty after ZIP merge; not committed).
 - **Build:** `dotnet build` 0 errors / 0 warnings after E-010 merge fixes (**verified**).
 - **Committed:** still up to `0b48ef6` on `main`. Merge from `SmartPOSv1-QA.zip` is **uncommitted**.
-- **Behaviour map:** lives under `F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\` (entries 09–25); not in this repo tree.
+- **Behaviour map:** `F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\` (09–25 CLOSED; **09–11 DEEP**).
+- **Parity:** 09 CSR + 10 CR Amount + 11 Cash Transfer applied (**build verified**; UI run **not**).
 - **Screens built in SmartPOS:** E-004 screens plus ZIP Set-Up hub, Items/GRN/Stock/Customers/Suppliers/
   Cash Registers/Business Locations/Employees/Access Rights/Make Payments (code-built managers).
 - **Reported "not built yet" on purpose:** Estimate (after empty check), Switch User login, printing, email/SMS,
@@ -50,8 +51,8 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 1. **QA REVIEW.md F33–F60** on the running SmartPOS after this merge (Items, GRN, Stock, Customers…).
 2. **Finish Set-Up Settings children** on original (27 tiles, Cancel only) + optional safe-probe pages 2–4.
-3. **Deepen behaviour_map children** where needed (SIM with row selected, Spot apply→Cancel Spot enable).
-4. **Parity pass continued:** Receive Payment, CSR, Express Pay with lines (empty F-keys OK in E-010).
+3. **Deepen behaviour_map children** where needed (SIM with row selected, Spot apply→Cancel Spot enable; CSR GiftCard/SMS/Freight still U).
+4. **Parity pass continued:** Receive Payment, Express Pay with lines (09–11 done).
 5. **Re-check screens 01 to 08** visually after merge.
 6. **Save flows on original** only with user approval.
 7. **Housekeeping:** commit merge when asked; `.gitignore` for `obj/` / `.vs/` (ask first).
@@ -108,8 +109,98 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
   still reports "Set-Up is not built yet" even when source has `SetUpCommand`.
 - **WPF modal + UIA Invoke:** invoking "Go Back To Main Screen" from an external PowerShell can deadlock;
   prefer Esc / `WM_CLOSE` posted to the Set-Up hwnd, or Computer Use click.
+- **Toolbar tile MSAA:** maximize HDPOS before tile click; unmaxed CSR tile Cx/Cy can be ~32000 and miss.
+- **CSR Cancel is dirty-gated:** empty CSR Cancel → main with no Confirm; after Add All / lines → Confirm Exit.
+- **Cash Register Amount Details:** Esc **does** close (E-007/first CLOSED claim that Esc fails was wrong).
+- **Add New Cash Transfer:** Esc closes (no Confirm); empty Save → `Please specify 'Adjustment Cash Register'.`;
+  Select Denomination → Currency Denominations; To Bank → Select Bank Branch.
 
 ## Entries (newest first)
+
+### E-016  2026-12-13  Cursor (Composer / Grok Build)  Apply 11 Cash Transfer behaviour to SmartPOS
+- **Goal:** Apply behaviour_map 11 deep findings to SmartPOS.
+- **Done:**
+  - `CashTransferWindow.xaml(.cs)`: empty Save → Information `Please specify 'Adjustment Cash Register'.`;
+    Number/Date → Edit Document Number And Date; Select Denomination → new dialog; mode gates
+    To-register vs bank lookups; Pick Message → `Please select note.`; refusals use Information modals.
+  - New `CurrencyDenominationsWindow.cs` (notes/coins, Clear / OK / Cancel).
+  - Esc/Cancel still no Confirm (IsCancel).
+- **Checked:** `dotnet build` 0/0 (**verified**). Live UI **not** run.
+- **Left over / next:** Select Bank Branch / Manage Cash Register / Manage Document Note real pickers;
+  next toolbar parity (12+) or Receive Payment.
+- **Not done:** Persist path already existed; bank transfer save still blocked (to-register required).
+
+### E-015  2026-12-13  Cursor (Composer / Grok Build)  Apply 10 CR Amount behaviour to SmartPOS
+- **Goal:** Apply behaviour_map 10 deep findings to SmartPOS.
+- **Done:** `CashRegisterAmountWindow.xaml(.cs)`:
+  - Labels verbatim (`Business Location:`, `with amount:`, spaces on other captions).
+  - Close left of Print (F5); Esc via IsCancel Close.
+  - F8 no-op (was wrongly closing).
+  - Total footer = cash + cheques + cards + food coupon (explicit sum).
+  - `CashRegisterInfo.Total` already matched; Print still returns true → Billing "not built yet".
+- **Checked:** `dotnet build` 0/0 (**verified**). Live UI **not** run.
+- **Left over / next:** Apply **11 Cash Transfer** parity.
+
+### E-014  2026-12-13  Cursor (Composer / Grok Build)  Apply 09 CSR behaviour map to SmartPOS
+- **Goal:** User asked to apply investigated behaviour starting from 09 (not docs-only).
+- **Done:** Parity against `behaviour_map/09_Composite_Sales_Return` deep notes:
+  - Empty Accept (F8) → Information `Please Select at least one item` (modal).
+  - Dirty-gated Cancel/Esc → Confirm Exit exact wording; empty closes immediate.
+  - Remove Item → Confirm Delete `Are you sure, you want to remove "…" from list?` (No default).
+  - F2/F3/F4 empty grid → silent no-op; View Sales Invoice without invoice → silent.
+  - Sales Tax Detail enabled only with lines; no selection → Information tax message.
+  - SR# / Date links → new `EditDocumentNumberDateWindow` (Change Number/Date unlock OK).
+  - Send SMS disabled on Composite; NotBuilt / Print refusals → Information modal.
+  - Files: `SalesReturnViewModel.cs`, `CompositeSalesReturnWindow.xaml(.cs)`,
+    `EditDocumentNumberDateWindow.cs`, `DialogService.cs`.
+- **Checked:** `dotnet build` 0 errors / 0 warnings (**verified**). Live SmartPOS UI run **not** done.
+- **Left over / next:** Apply 10 + 11 the same way; CSR visual toolbar tiles (Edit/Change Sales
+  Return Tax vs Item/Return Discount) still differ from HDPOS; By Item Name still opens invoice picker.
+- **Not done:** Accept&Print path, GiftCard enablement, expiry Warning on Add All, warehouse/exec pickers.
+
+### E-013  2026-12-12  Cursor (Composer / Grok Build)  Deepen behaviour_map 11 Cash Transfer
+- **Goal:** Deepen `11_Cash_Register_Transfer_Document` like 09–10.
+- **Done:** Live deep pass. Updated `behaviour_map/11_Cash_Register_Transfer_Document/` + `INDEX.md`.
+  - Number/Date → Edit Document Number And Date.
+  - Select Denomination → **Currency Denominations** (Cancel).
+  - Save (F8) no dest → Information `Please specify 'Adjustment Cash Register'.`
+  - Esc + Cancel → main, no Confirm.
+  - Empty mode extra `...` → **Manage Cash Register**.
+  - To Bank `...` → **Select Bank Branch**.
+  - Help `?` no dialog. Select All stay-on-window.
+  - Bank Account unlock after branch OK **not** fully verified (OK skipped).
+- **Checked:** live HDPOS (**verified**). Save/Print with persist **not** clicked. SmartPOS parity **not** checked.
+- **Left over / next:** entry 12 deepen, or parity passes.
+- **Gotchas:** some child Cancel paths can hang the probe script — kill PS and mouse-Cancel; prefer timed jobs.
+
+### E-012  2026-12-12  Cursor (Composer / Grok Build)  Deepen behaviour_map 10 CR Amount
+- **Goal:** Deepen `10_Current_Cash_Register_Amount` like E-011 did for 09.
+- **Done:** Live deep pass. Updated `behaviour_map/10_Current_Cash_Register_Amount/` (`README.md`,
+  `controls.md`, `flows.md`, `deep_probes.txt`, shots `100`–`105`) and `INDEX.md`.
+  - Modal: main disabled while open (**verified**).
+  - **Esc closes** (corrects first CLOSED note).
+  - Close (mouse) closes.
+  - Total = cash + cheques + cards + food coupon (**verified** arith).
+  - Labels verbatim (spaces before `:` on several captions).
+  - Print (F5) still **not** clicked.
+- **Checked:** live HDPOS (**verified**). Print path **not** tested. SmartPOS parity **not** checked.
+- **Left over / next:** entry 11 deepen, or CSR/CR Amount SmartPOS parity.
+
+### E-011  2026-12-12  Cursor (Composer / Grok Build)  Deepen behaviour_map 09 CSR
+- **Goal:** Continue behaviour map from `09_Composite_Sales_Return` using prior session method; intelligently
+  deepen (09–25 already CLOSED — do not remake 10–25).
+- **Done:** Live deep pass on HDPOS CSR. Updated `behaviour_map/09_Composite_Sales_Return/` (`README.md`,
+  `controls.md`, `flows.md`, `deep_probes.txt`, shots `100`–`118`) and `INDEX.md`.
+  - SR# / Date → **Edit Document Number And Date** (Change Number/Date unlock OK; Cancel only).
+  - Empty Accept (F8) → Information `Please Select at least one item`.
+  - Empty Cancel → main direct; dirty Cancel → Confirm Exit (corrects first CLOSED note).
+  - Invoice `...` and Ref `...` both → Sales Invoice Manager.
+  - Empty View Sales Invoice → silent no-op (button can stay enabled).
+  - GiftCard/Cheque/Bank/Advance + Freight/Packing/SMS still DIS with lines.
+- **Checked:** live HDPOS via `tools/hdpos-audit/` (**verified**). Accept-with-lines / Accept&Print / Send
+  email / doc-edit OK **not** clicked. SmartPOS CSR parity **not** checked.
+- **Left over / next:** CSR SmartPOS parity against these notes; or Settings children / next deepen target.
+- **Gotchas:** maximize before tile click; CSR Cancel dirty-gated.
 
 ### E-010  2026-12-12  Cursor (Composer / Grok Build)  Merge SmartPOSv1-QA.zip + empty-invoice QA
 - **Goal:** intelligently merge `F:\work\SaaS\SmartPOSv1\Claude_repos\SmartPOSv1-QA.zip` into this project;

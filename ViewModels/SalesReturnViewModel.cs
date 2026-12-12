@@ -6,6 +6,7 @@ using System.Windows.Input;
 using SmartPOSv1.Infrastructure;
 using SmartPOSv1.Models;
 using SmartPOSv1.Services;
+using SmartPOSv1.Views;
 
 namespace SmartPOSv1.ViewModels;
 
@@ -90,6 +91,8 @@ public sealed class SalesReturnViewModel : ObservableObject
     private bool _showTaxes = true;
     private string _message = "";
     private bool _messageIsError;
+    private string _returnNumber = "";
+    private DateTime _returnDate;
 
     public SalesReturnViewModel(ProductCatalog catalog, DialogService dialogs, StoreData store, CashRegisterInfo register,
         SalesReturnMode mode = SalesReturnMode.Composite)
@@ -99,8 +102,8 @@ public sealed class SalesReturnViewModel : ObservableObject
         _store = store;
         _register = register;
         Mode = mode;
-        ReturnNumber = store.PeekReturnNumber(register.Location);
-        ReturnDate = DateTime.Today;
+        _returnNumber = store.PeekReturnNumber(register.Location);
+        _returnDate = DateTime.Today;
         LocationName = register.Location.ShopName;
         Warehouse = register.Location.ShopName;
         // New Sales Return opens on Return Cash (0013); Composite Sales Return on Issue StoreCredit (0002).
@@ -109,7 +112,7 @@ public sealed class SalesReturnViewModel : ObservableObject
 
         FindInvoiceCommand = new RelayCommand(FindInvoice, () => IsEditable);
         PickInvoiceCommand = new RelayCommand(PickInvoice, () => IsEditable);
-        AddAllItemsCommand = new RelayCommand(AddAllItems, () => IsEditable && _invoice is not null);
+        AddAllItemsCommand = new RelayCommand(AddAllItems, () => IsEditable && !AllowWithoutInvoice && _invoice is not null);
         AddByBarcodeCommand = new RelayCommand(AddByBarcode);
         AddByNameCommand = new RelayCommand(AddByName);
         AddByCodeCommand = new RelayCommand(AddByCode);
@@ -118,10 +121,11 @@ public sealed class SalesReturnViewModel : ObservableObject
         RemoveItemCommand = new RelayCommand(RemoveItem, () => IsEditable);
         ViewSalesInvoiceCommand = new RelayCommand(ViewSalesInvoice);
         ToggleTaxesCommand = new RelayCommand(() => ShowTaxes = !ShowTaxes);
-        NotBuiltCommand = new RelayCommand(p => Error($"{p as string ?? "This action"} is not built yet."));
+        NotBuiltCommand = new RelayCommand(p => _dialogs.Info("Information", $"{p as string ?? "This action"} is not built yet."));
         PickCustomerCommand = new RelayCommand(PickCustomer, () => IsEditable);
-        SalesTaxDetailCommand = new RelayCommand(ShowSalesTaxDetail);
-        PrintCommand = new RelayCommand(() => Error("Printing is not built yet."));
+        SalesTaxDetailCommand = new RelayCommand(ShowSalesTaxDetail, () => Lines.Count > 0);
+        PrintCommand = new RelayCommand(() => _dialogs.Info("Information", "Printing is not built yet."));
+        EditDocumentCommand = new RelayCommand(EditDocument, () => IsEditable);
     }
 
     /// <summary>View Sales Return: the saved return, read-only (03_Sales_Return/0012).</summary>
@@ -129,8 +133,8 @@ public sealed class SalesReturnViewModel : ObservableObject
         SalesReturnRecord record) : this(catalog, dialogs, store, register, SalesReturnMode.View)
     {
         Record = record;
-        ReturnNumber = record.Number;
-        ReturnDate = record.Date;
+        _returnNumber = record.Number;
+        _returnDate = record.Date;
         LocationName = record.BusinessLocation;
         Warehouse = record.Warehouse;
         _invoice = record.Invoice;
@@ -191,9 +195,26 @@ public sealed class SalesReturnViewModel : ObservableObject
 
     public string LocationName { get; }
     public string Warehouse { get; }
-    public string ReturnNumber { get; }
-    public DateTime ReturnDate { get; }
+
+    public string ReturnNumber
+    {
+        get => _returnNumber;
+        private set => SetProperty(ref _returnNumber, value);
+    }
+
+    public DateTime ReturnDate
+    {
+        get => _returnDate;
+        private set => SetProperty(ref _returnDate, value);
+    }
+
     public decimal OutstandingBalance => 0;
+
+    /// <summary>True when the grid has return lines (Sales Tax Detail enablement).</summary>
+    public bool HasLines => Lines.Count > 0;
+
+    /// <summary>True when Cancel / Esc must ask Confirm Exit (HDPOS: dirty = lines present).</summary>
+    public bool IsDirty => Lines.Count > 0;
 
     public bool AllowWithoutInvoice
     {
@@ -208,6 +229,7 @@ public sealed class SalesReturnViewModel : ObservableObject
                 Info("Items cleared: a return is either against one invoice or without invoice.");
             }
             OnPropertyChanged(nameof(CanEnterItems));
+            CommandManager.InvalidateRequerySuggested();
         }
     }
 
@@ -270,6 +292,7 @@ public sealed class SalesReturnViewModel : ObservableObject
     public ICommand ViewSalesInvoiceCommand { get; }
     public ICommand ToggleTaxesCommand { get; }
     public ICommand NotBuiltCommand { get; }
+    public ICommand EditDocumentCommand { get; }
 
     // ================= Invoice =================
 
@@ -410,20 +433,16 @@ public sealed class SalesReturnViewModel : ObservableObject
         Error($"No item with {what} is left to return on {_invoice.Number}.");
     }
 
-    private ReturnLine? RequireSelection(string action)
-    {
-        if (SelectedLine is { } line) return line;
-        Error(Lines.Count == 0 ? $"{action}: add an item first." : $"{action}: select an item first.");
-        return null;
-    }
+    /// <summary>HDPOS F2/F3/F4 with empty grid: silent no-op (no Information box).</summary>
+    private ReturnLine? RequireSelectionOrSilent() => SelectedLine;
 
     private void ChangeQuantity()
     {
-        if (RequireSelection("Change Quantity") is not { } line) return;
+        if (RequireSelectionOrSilent() is not { } line) return;
         if (_dialogs.EnterQuantity(line.Line) is not { } qty) return;
         if (qty > line.MaxQuantity)
         {
-            Error($"{line.ItemName}: only {line.MaxQuantity:0.###} can be returned from {_invoice?.Number}.");
+            _dialogs.Info("Information", $"{line.ItemName}: only {line.MaxQuantity:0.###} can be returned from {_invoice?.Number}.");
             return;
         }
         line.Line.Quantity = qty;
@@ -432,11 +451,11 @@ public sealed class SalesReturnViewModel : ObservableObject
 
     private void ChangePrice()
     {
-        if (RequireSelection("Change Price") is not { } line) return;
+        if (RequireSelectionOrSilent() is not { } line) return;
         if (_dialogs.ChangePrice(line.Line) is not { } change) return;
         if (change.Price > line.SoldPrice)
         {
-            Error($"{line.ItemName}: the refund price cannot be more than the selling price {line.SoldPrice:N2}.");
+            _dialogs.Info("Information", $"{line.ItemName}: the refund price cannot be more than the selling price {line.SoldPrice:N2}.");
             return;
         }
         line.Line.UnitPrice = change.Price;
@@ -445,7 +464,12 @@ public sealed class SalesReturnViewModel : ObservableObject
 
     private void RemoveItem()
     {
-        if (RequireSelection("Remove Item") is not { } line) return;
+        if (RequireSelectionOrSilent() is not { } line) return;
+        // HDPOS Confirm Delete: Are you sure, you want to remove "<name>" from list?
+        if (_dialogs.Ask("Confirm Delete",
+                $"Are you sure, you want to remove \"{line.ItemName}\" from list?",
+                MessageKind.Question, 1, "Yes", "No") != 0)
+            return;
         var index = Lines.IndexOf(line);
         Lines.Remove(line);
         SelectedLine = Lines.Count == 0 ? null : Lines[Math.Min(index, Lines.Count - 1)];
@@ -454,12 +478,28 @@ public sealed class SalesReturnViewModel : ObservableObject
 
     private void ViewSalesInvoice()
     {
-        if (_invoice is null)
-        {
-            Error("No sales invoice is selected.");
-            return;
-        }
+        // HDPOS: button may stay enabled; empty / no invoice context = silent no-op.
+        if (_invoice is null) return;
         _dialogs.ShowInvoiceDetails(_invoice, _store, _register);
+    }
+
+    private void EditDocument()
+    {
+        var (prefix, number) = SplitDocumentNumber(ReturnNumber);
+        if (!_dialogs.EditDocumentNumberAndDate(prefix, number, ReturnDate, out var result)) return;
+        ReturnNumber = result.FullNumber;
+        ReturnDate = result.Date;
+        Info($"Document set to {ReturnNumber} dated {ReturnDate:dd/MM/yyyy}.");
+    }
+
+    /// <summary>Cancel / Esc: empty closes immediately; with lines → Confirm Exit (HDPOS deep 09).</summary>
+    public bool RequestClose()
+    {
+        if (IsViewMode || !IsDirty) return true;
+        var body = Mode == SalesReturnMode.New
+            ? "Are you sure, you want to cancel sales return?"
+            : "Are you sure, you want to cancel composite sales return?";
+        return _dialogs.Ask("Confirm Exit", body, MessageKind.Question, 1, "Yes", "No") == 0;
     }
 
     private void PickCustomer()
@@ -474,7 +514,11 @@ public sealed class SalesReturnViewModel : ObservableObject
     /// <summary>Sales Tax Detail: how the tax of the selected line is made up.</summary>
     private void ShowSalesTaxDetail()
     {
-        if (RequireSelection("Sales Tax Detail") is not { } line) return;
+        if (SelectedLine is not { } line)
+        {
+            _dialogs.Info("Information", "Please select the Item to show the tax details.");
+            return;
+        }
         _dialogs.ShowTaxDefinition(line.Line);
     }
 
@@ -485,24 +529,25 @@ public sealed class SalesReturnViewModel : ObservableObject
     {
         if (IsViewMode)
         {
-            if (print) Error("Printing is not built yet.");
+            if (print) _dialogs.Info("Information", "Printing is not built yet.");
             return false;
         }
         if (Lines.Count == 0)
         {
-            Error("Add the items being returned first.");
+            // HDPOS exact Information body (behaviour_map 09 deep).
+            _dialogs.Info("Information", "Please Select at least one item");
             return false;
         }
         if (_refundMode == RefundMode.Cash && GrandTotal > _register.Cash)
         {
-            Error($"Return Cash: the cash register holds only {_register.Cash:N2}.");
+            _dialogs.Info("Information", $"Return Cash: the cash register holds only {_register.Cash:N2}.");
             return false;
         }
 
         var record = _store.SaveReturn(new SalesReturnRecord
         {
             Number = ReturnNumber,
-            Date = DateTime.Now,
+            Date = ReturnDate.Date == DateTime.Today ? DateTime.Now : ReturnDate,
             Invoice = _invoice,
             Items = Lines.Select(l => new ReturnedItem(l.Line.Clone(), l.SourceIndex)).ToList(),
             RefundMode = _refundMode == RefundMode.Cash ? "Return Cash" : "Issue StoreCredit",
@@ -552,6 +597,9 @@ public sealed class SalesReturnViewModel : ObservableObject
         OnPropertyChanged(nameof(GrandTotal));
         OnPropertyChanged(nameof(RoundOffAmount));
         OnPropertyChanged(nameof(ReturnableAmount));
+        OnPropertyChanged(nameof(HasLines));
+        OnPropertyChanged(nameof(IsDirty));
+        CommandManager.InvalidateRequerySuggested();
     }
 
     private void Info(string message)
@@ -565,5 +613,15 @@ public sealed class SalesReturnViewModel : ObservableObject
         Message = message;
         MessageIsError = true;
         SystemSounds.Beep.Play();
+    }
+
+    /// <summary>Split <c>Hyp-SR00005</c> into prefix <c>Hyp-SR</c> and trailing digits.</summary>
+    internal static (string Prefix, string Number) SplitDocumentNumber(string full)
+    {
+        if (string.IsNullOrWhiteSpace(full)) return ("", "");
+        var i = full.Length - 1;
+        while (i >= 0 && char.IsDigit(full[i])) i--;
+        if (i < 0) return ("", full);
+        return (full[..(i + 1)], full[(i + 1)..]);
     }
 }

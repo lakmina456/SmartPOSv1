@@ -4,7 +4,10 @@ using SmartPOSv1.Models;
 
 namespace SmartPOSv1.Views;
 
-/// <summary>Cash Register Amount Details: what the current drawer holds. Closing with Print returns true.</summary>
+/// <summary>
+/// Cash Register Amount Details (behaviour_map 10): read-only summary.
+/// Total = Cash + ChequeAmount + CardAmount + FoodCouponAmount. Esc/Close dismiss; Print (F5) returns true.
+/// </summary>
 public partial class CashRegisterAmountWindow : DialogBase
 {
     public CashRegisterAmountWindow(CashRegisterInfo register)
@@ -18,7 +21,8 @@ public partial class CashRegisterAmountWindow : DialogBase
         SlipCountText.Text = register.CardSlips.Count.ToString();
         SlipAmountText.Text = Format(register.CardAmount);
         CouponText.Text = Format(register.FoodCouponAmount);
-        TotalText.Text = Format(register.Total);
+        // Prefer computed sum so the footer always matches the parts (HDPOS deep arithmetic).
+        TotalText.Text = Format(register.Cash + register.ChequeAmount + register.CardAmount + register.FoodCouponAmount);
         PreviewKeyDown += (_, e) =>
         {
             if (e.Key != Key.F5 || Keyboard.Modifiers != ModifierKeys.None) return;
@@ -27,8 +31,10 @@ public partial class CashRegisterAmountWindow : DialogBase
         };
     }
 
-    /// <summary>F8 has no meaning here; Close is the only accept.</summary>
-    protected override void Accept() => DialogResult = false;
+    /// <summary>F8 does nothing on this window (HDPOS: only Close / Esc / Print).</summary>
+    protected override void Accept() { }
+
+    private void Close_Click(object sender, RoutedEventArgs e) => DialogResult = false;
 
     private void Print_Click(object sender, RoutedEventArgs e) => DialogResult = true;
 }

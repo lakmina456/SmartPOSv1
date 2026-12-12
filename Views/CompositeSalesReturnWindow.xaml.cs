@@ -10,15 +10,21 @@ namespace SmartPOSv1.Views;
 public partial class CompositeSalesReturnWindow : DialogBase
 {
     private readonly SalesReturnViewModel _vm;
+    private bool _allowClose;
 
     public CompositeSalesReturnWindow(SalesReturnViewModel vm)
     {
         InitializeComponent();
         _vm = vm;
         DataContext = vm;
-        vm.Accepted += (_, _) => DialogResult = true;
+        vm.Accepted += (_, _) =>
+        {
+            _allowClose = true;
+            DialogResult = true;
+        };
         vm.PropertyChanged += Vm_PropertyChanged;
         PreviewKeyDown += Window_PreviewKeyDown;
+        Closing += Window_Closing;
         ApplyMode();
         Loaded += (_, _) =>
         {
@@ -28,10 +34,10 @@ public partial class CompositeSalesReturnWindow : DialogBase
     }
 
     /// <summary>View Sales Return (0012): grey labels and links, Send buttons, Print/Close, tax columns hidden, "Total" column.
-    /// New Sales Return (0013): Send SMS disabled.</summary>
+    /// New Sales Return (0013): Send SMS disabled. Composite: Send SMS stays disabled (HDPOS).</summary>
     private void ApplyMode()
     {
-        if (_vm.Mode == SalesReturnMode.New) SendSmsCheck.IsEnabled = false;
+        SendSmsCheck.IsEnabled = false;
         if (!_vm.IsViewMode) return;
         var grey = (System.Windows.Media.Brush)FindResource("KeyHintBrush");
         foreach (var label in new[] { LocationLabel, NumberLabel, DateLabel, NumberLink, DateLink })
@@ -56,6 +62,24 @@ public partial class CompositeSalesReturnWindow : DialogBase
 
     private void AcceptPrint_Click(object sender, RoutedEventArgs e) => _vm.Accept(print: true);
 
+    private void Cancel_Click(object sender, RoutedEventArgs e)
+    {
+        if (!_vm.RequestClose()) return;
+        _allowClose = true;
+        DialogResult = false;
+    }
+
+    private void Window_Closing(object? sender, CancelEventArgs e)
+    {
+        if (_allowClose || DialogResult == true) return;
+        if (_vm.RequestClose())
+        {
+            _allowClose = true;
+            return;
+        }
+        e.Cancel = true;
+    }
+
     private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
     {
         if (Keyboard.Modifiers != ModifierKeys.None) return;
@@ -70,6 +94,11 @@ public partial class CompositeSalesReturnWindow : DialogBase
         if (e.Key == Key.F5)
         {
             _vm.Accept(print: true);
+            e.Handled = true;
+        }
+        else if (e.Key == Key.Escape)
+        {
+            Cancel_Click(sender, e);
             e.Handled = true;
         }
         else if (command is not null)

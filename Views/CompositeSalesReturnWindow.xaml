@@ -52,12 +52,20 @@
             <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal">
                 <TextBlock x:Name="NumberLabel" Text="Sales Return Number :" Style="{StaticResource BoldLabel}"/>
                 <TextBlock x:Name="NumberLink" Text="{Binding ReturnNumber}" Foreground="{StaticResource LinkBrush}" TextDecorations="Underline"
-                           VerticalAlignment="Center" Margin="6,0,0,0"/>
+                           VerticalAlignment="Center" Margin="6,0,0,0" Cursor="Hand">
+                    <TextBlock.InputBindings>
+                        <MouseBinding MouseAction="LeftClick" Command="{Binding EditDocumentCommand}"/>
+                    </TextBlock.InputBindings>
+                </TextBlock>
             </StackPanel>
             <StackPanel Grid.Row="1" Grid.Column="2" Orientation="Horizontal" Margin="-200,0,0,0">
                 <TextBlock x:Name="DateLabel" Text="Date :" Style="{StaticResource BoldLabel}"/>
                 <TextBlock x:Name="DateLink" Text="{Binding ReturnDate, StringFormat=dd/MM/yyyy}" Foreground="{StaticResource LinkBrush}"
-                           TextDecorations="Underline" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                           TextDecorations="Underline" VerticalAlignment="Center" Margin="6,0,0,0" Cursor="Hand">
+                    <TextBlock.InputBindings>
+                        <MouseBinding MouseAction="LeftClick" Command="{Binding EditDocumentCommand}"/>
+                    </TextBlock.InputBindings>
+                </TextBlock>
             </StackPanel>
 
             <!-- Row 2: Select Item | customer / warehouse | Select Invoice -->
@@ -217,7 +225,7 @@
                 <Button Style="{StaticResource ReturnActionButton}" Content="View Sales&#x0a;Invoice" Margin="2"
                         Command="{Binding ViewSalesInvoiceCommand}"/>
                 <Button Grid.Column="1" Style="{StaticResource ReturnActionButton}" Content="Sales Tax&#x0a;Detail" Margin="2"
-                        Command="{Binding SalesTaxDetailCommand}"/>
+                        Command="{Binding SalesTaxDetailCommand}" IsEnabled="{Binding HasLines}"/>
                 <Button Grid.Row="1" Style="{StaticResource ReturnActionButton}" Content="Change&#x0a;Quantity" Tag="F2" Margin="2"
                         Command="{Binding ChangeQuantityCommand}"/>
                 <Button Grid.Row="1" Grid.Column="1" Style="{StaticResource ReturnActionButton}" Content="Change&#x0a;Price" Tag="F3"
@@ -326,7 +334,8 @@
                     <Button x:Name="PrintButton" Content="Accept &amp; Print (F5)" Style="{StaticResource DialogButton}" MinWidth="120" Click="AcceptPrint_Click"/>
                     <Button x:Name="AcceptButton" Content="Accept (F8)" Style="{StaticResource DialogButton}" MinWidth="60" Click="Accept_Click"
                             IsEnabled="{Binding IsEditable}"/>
-                    <Button x:Name="CloseButton" Content="Cancel" IsCancel="True" Style="{StaticResource DialogButton}" MinWidth="60"/>
+                    <Button x:Name="CloseButton" Content="Cancel" Style="{StaticResource DialogButton}" MinWidth="60"
+                            Click="Cancel_Click"/>
                 </StackPanel>
             </StackPanel>
         </Grid>

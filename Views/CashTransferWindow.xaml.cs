@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using SmartPOSv1.Models;
+using MouseEventArgs = System.Windows.Input.MouseButtonEventArgs;
 
 namespace SmartPOSv1.Views;
 
@@ -10,22 +11,26 @@ namespace SmartPOSv1.Views;
 public sealed record CashTransfer(CashRegisterInfo To, decimal Cash, IReadOnlyList<CardSlip> Slips, string Note, bool Print);
 
 /// <summary>
-/// Add New Cash Transfer: moves cash and card slips from the current register to another register.
-/// Transfers to a bank are shown as in the reference but not built yet.
+/// Add New Cash Transfer (behaviour_map 11): move cash/card slips to another register.
+/// Empty Save → Information; Number/Date → Edit Document; Select Denomination → Currency Denominations.
+/// Esc/Cancel close without Confirm.
 /// </summary>
 public partial class CashTransferWindow : DialogBase
 {
     private readonly CashRegisterInfo _from;
+    private string _number;
+    private DateTime _date;
     private bool _print;
 
     public CashTransferWindow(string number, CashRegisterInfo from, IReadOnlyList<BusinessLocation> locations)
     {
         InitializeComponent();
         _from = from;
+        _number = number;
+        _date = DateTime.Today;
         foreach (var slip in from.CardSlips) slip.IsSelected = false;
 
-        NumberText.Text = number;
-        DateText.Text = DateTime.Today.ToString("dd/MM/yyyy", CultureInfo.CurrentCulture);
+        RefreshDocumentLinks();
         LocationBox.Text = from.Location.ShopName;
         FromBox.Text = from.Name;
         ExpectedCashText.Text = Format(from.Cash);
@@ -56,24 +61,26 @@ public partial class CashTransferWindow : DialogBase
         ErrorText.Text = "";
         if (ToRegisterCheck.IsChecked != true)
         {
-            ErrorText.Text = "Transfer to a bank is not built yet. Tick Transfer To Cash Register.";
+            // HDPOS empty / no adjustment register destination.
+            MessageWindow.ShowInfo(this, "Information", "Please specify 'Adjustment Cash Register'.");
             return;
         }
         if (ToRegisterCombo.SelectedItem is not CashRegisterInfo to)
         {
-            ErrorText.Text = "Select the cash register to transfer to.";
+            MessageWindow.ShowInfo(this, "Information", "Please specify 'Adjustment Cash Register'.");
             ToRegisterCombo.Focus();
             return;
         }
         if (!TryParseAmount(CashBox.Text, out var cash) || cash < 0)
         {
-            ErrorText.Text = "Enter a valid cash amount.";
+            MessageWindow.ShowInfo(this, "Information", "Enter a valid cash amount.");
             CashBox.Focus();
             return;
         }
         if (cash > _from.Cash)
         {
-            ErrorText.Text = $"The cash amount cannot be more than the cash in the register ({Format(_from.Cash)}).";
+            MessageWindow.ShowInfo(this, "Information",
+                $"The cash amount cannot be more than the cash in the register ({Format(_from.Cash)}).");
             CashBox.Focus();
             CashBox.SelectAll();
             return;
@@ -81,7 +88,7 @@ public partial class CashTransferWindow : DialogBase
         var slips = _from.CardSlips.Where(s => s.IsSelected).ToList();
         if (cash == 0 && slips.Count == 0)
         {
-            ErrorText.Text = "Enter a cash amount or select card slips to transfer.";
+            MessageWindow.ShowInfo(this, "Information", "Enter a cash amount or select card slips to transfer.");
             return;
         }
         Result = new CashTransfer(to, cash, slips, NoteBox.Text.Trim(), _print);
@@ -95,13 +102,10 @@ public partial class CashTransferWindow : DialogBase
         _print = false;
     }
 
-    private void ToRegister_Click(object sender, RoutedEventArgs e) => UpdateMode();
-
-    private void UpdateMode()
+    private void ToRegister_Click(object sender, RoutedEventArgs e)
     {
-        var toRegister = ToRegisterCheck.IsChecked == true;
-        ToRegisterCombo.IsEnabled = toRegister;
-        BankBox.IsEnabled = BankLookup.IsEnabled = BankAccountBox.IsEnabled = BankAccountLookup.IsEnabled = !toRegister;
+        if (ToRegisterCheck.IsChecked == true) EmptyRegisterCheck.IsChecked = false;
+        UpdateMode();
     }
 
     private void EmptyRegister_Click(object sender, RoutedEventArgs e)
@@ -109,11 +113,24 @@ public partial class CashTransferWindow : DialogBase
         var empty = EmptyRegisterCheck.IsChecked == true;
         if (empty)
         {
+            // Empty mode: bank / adjustment path; disable transfer-to-register combo (HDPOS deep).
+            ToRegisterCheck.IsChecked = false;
             CashBox.Text = Format(_from.Cash);
             SetAllSlips(true);
         }
         CashBox.IsReadOnly = empty;
         SlipGrid.IsEnabled = !empty;
+        UpdateMode();
+    }
+
+    private void UpdateMode()
+    {
+        var toRegister = ToRegisterCheck.IsChecked == true;
+        ToRegisterCombo.IsEnabled = toRegister;
+        // Bank path enabled when not transferring to a register (Empty / bank mode).
+        BankBox.IsEnabled = BankLookup.IsEnabled = !toRegister;
+        // Account stays locked until a bank is chosen (still not built).
+        BankAccountBox.IsEnabled = BankAccountLookup.IsEnabled = false;
     }
 
     private void CashBox_TextChanged(object sender, TextChangedEventArgs e) => UpdateSubmitted();
@@ -135,7 +152,7 @@ public partial class CashTransferWindow : DialogBase
 
     private void UpdateSubmitted()
     {
-        if (SubmittedTotalText is null) return; // TextChanged fires during InitializeComponent
+        if (SubmittedTotalText is null) return;
         var slips = _from.CardSlips.Where(s => s.IsSelected).ToList();
         var card = slips.Sum(s => s.Amount);
         SubmittedCardText.Text = Format(card);
@@ -144,10 +161,52 @@ public partial class CashTransferWindow : DialogBase
         SubmittedTotalText.Text = Format(cash + card);
     }
 
-    private void PickMessage_Click(object sender, RoutedEventArgs e) => NotBuilt("Pick Message");
+    private void EditDocument_Click(object sender, MouseEventArgs e)
+    {
+        var (prefix, number) = SplitDocumentNumber(_number);
+        var dialog = new EditDocumentNumberDateWindow(prefix, number, _date) { Owner = this };
+        if (dialog.ShowDialog() != true) return;
+        _number = dialog.FullNumber;
+        _date = dialog.Date;
+        RefreshDocumentLinks();
+    }
+
+    private static (string Prefix, string Number) SplitDocumentNumber(string full)
+    {
+        if (string.IsNullOrWhiteSpace(full)) return ("", "");
+        var i = full.Length - 1;
+        while (i >= 0 && char.IsDigit(full[i])) i--;
+        if (i < 0) return ("", full);
+        return (full[..(i + 1)], full[(i + 1)..]);
+    }
+
+    private void RefreshDocumentLinks()
+    {
+        NumberText.Text = _number;
+        DateText.Text = _date.ToString("dd/MM/yyyy", CultureInfo.CurrentCulture);
+    }
+
+    private void SelectDenomination_Click(object sender, RoutedEventArgs e)
+    {
+        e.Handled = true;
+        var initial = TryParseAmount(CashBox.Text, out var c) ? c : 0;
+        var dialog = new CurrencyDenominationsWindow(initial) { Owner = this };
+        if (dialog.ShowDialog() != true) return;
+        CashBox.Text = Format(dialog.Total);
+        CashBox.Focus();
+        CashBox.SelectAll();
+    }
+
+    private void PickMessage_Click(object sender, RoutedEventArgs e)
+    {
+        // Full Manage Document Note not built; HDPOS OK-with-no-selection wording:
+        MessageWindow.ShowInfo(this, "Information", "Please select note.");
+    }
+
+    private void BankLookup_Click(object sender, RoutedEventArgs e) =>
+        MessageWindow.ShowInfo(this, "Information", "Select Bank Branch is not built yet.");
 
     private void NotBuilt_Click(object sender, RoutedEventArgs e) =>
-        NotBuilt((sender as FrameworkContentElement)?.Tag as string ?? (sender as FrameworkElement)?.Tag as string ?? "This");
-
-    private void NotBuilt(string what) => MessageWindow.ShowInfo(this, Title, $"{what} is not built yet.");
+        MessageWindow.ShowInfo(this, "Information",
+            $"{(sender as FrameworkElement)?.Tag as string ?? "This"} is not built yet.");
 }
