@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-13, E-016.
+Last updated: 2026-12-13, E-017.
 
 - **Stack:** .NET 8 WPF, MVVM, `SmartPOSv1.csproj`. All data is in memory and resets on every start. No unit tests exist.
 - **Branch:** `main` (working tree dirty after ZIP merge; not committed).
@@ -116,6 +116,16 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
   Select Denomination → Currency Denominations; To Bank → Select Bank Branch.
 
 ## Entries (newest first)
+
+### E-017  2026-12-13  Cursor (Composer / Grok Build)  CSR toolbar: real HDPOS tax tiles + lookups
+- **Goal:** User hit "Item Discount is not built yet"; wants functions working; compare original.
+- **Done:** Live HDPOS CSR toolbar = **Edit Sales Return Tax** + **Change Sales Return Tax** (not Item/Return Discount).
+  - Replaced CSR toolbar tiles; wired Edit → Tax Definition / Information `Please select the Item…`;
+    Change → Tax Manager (browse or pick+apply to line).
+  - Warehouse / Sales Executive / Pick Message → real pickers (`DialogService.PickName` / ShowTaxManager).
+  - Send Email/SMS still NotBuilt (HDPOS SMS DIS; email not probed to send).
+- **Checked:** `dotnet build` 0/0 after killing locked SmartPOSv1.exe (**verified**). Live SmartPOS UI **not** re-run after rebuild.
+- **Left over:** Select Item By Name (still invoice picker); By Item Name path; Accept&Print; email/SMS send.
 
 ### E-016  2026-12-13  Cursor (Composer / Grok Build)  Apply 11 Cash Transfer behaviour to SmartPOS
 - **Goal:** Apply behaviour_map 11 deep findings to SmartPOS.

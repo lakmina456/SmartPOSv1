@@ -93,6 +93,16 @@ public sealed class SalesReturnViewModel : ObservableObject
     private bool _messageIsError;
     private string _returnNumber = "";
     private DateTime _returnDate;
+    private string _warehouse = "";
+
+    private static readonly string[] DocumentNotes =
+    [
+        "Goods returned in good condition.",
+        "Customer not satisfied with the product.",
+        "Damaged / defective item.",
+        "Wrong item delivered.",
+        "Exchange against a new sale.",
+    ];
 
     public SalesReturnViewModel(ProductCatalog catalog, DialogService dialogs, StoreData store, CashRegisterInfo register,
         SalesReturnMode mode = SalesReturnMode.Composite)
@@ -105,7 +115,7 @@ public sealed class SalesReturnViewModel : ObservableObject
         _returnNumber = store.PeekReturnNumber(register.Location);
         _returnDate = DateTime.Today;
         LocationName = register.Location.ShopName;
-        Warehouse = register.Location.ShopName;
+        _warehouse = register.Location.ShopName;
         // New Sales Return opens on Return Cash (0013); Composite Sales Return on Issue StoreCredit (0002).
         if (mode == SalesReturnMode.New) _refundMode = RefundMode.Cash;
         Lines.CollectionChanged += Lines_CollectionChanged;
@@ -126,6 +136,11 @@ public sealed class SalesReturnViewModel : ObservableObject
         SalesTaxDetailCommand = new RelayCommand(ShowSalesTaxDetail, () => Lines.Count > 0);
         PrintCommand = new RelayCommand(() => _dialogs.Info("Information", "Printing is not built yet."));
         EditDocumentCommand = new RelayCommand(EditDocument, () => IsEditable);
+        EditSalesReturnTaxCommand = new RelayCommand(EditSalesReturnTax, () => IsEditable);
+        ChangeSalesReturnTaxCommand = new RelayCommand(ChangeSalesReturnTax, () => IsEditable);
+        PickWarehouseCommand = new RelayCommand(PickWarehouse, () => IsEditable);
+        PickSalesExecutiveCommand = new RelayCommand(PickSalesExecutive, () => IsEditable);
+        PickMessageCommand = new RelayCommand(PickMessage, () => IsEditable);
     }
 
     /// <summary>View Sales Return: the saved return, read-only (03_Sales_Return/0012).</summary>
@@ -136,7 +151,7 @@ public sealed class SalesReturnViewModel : ObservableObject
         _returnNumber = record.Number;
         _returnDate = record.Date;
         LocationName = record.BusinessLocation;
-        Warehouse = record.Warehouse;
+        _warehouse = record.Warehouse;
         _invoice = record.Invoice;
         _invoiceNumberText = record.InvoiceNumber;
         _referenceNumber = record.ReferenceNumber;
@@ -194,7 +209,12 @@ public sealed class SalesReturnViewModel : ObservableObject
     public SalesReturnRecord? SavedRecord { get; private set; }
 
     public string LocationName { get; }
-    public string Warehouse { get; }
+
+    public string Warehouse
+    {
+        get => _warehouse;
+        private set => SetProperty(ref _warehouse, value);
+    }
 
     public string ReturnNumber
     {
@@ -293,6 +313,11 @@ public sealed class SalesReturnViewModel : ObservableObject
     public ICommand ToggleTaxesCommand { get; }
     public ICommand NotBuiltCommand { get; }
     public ICommand EditDocumentCommand { get; }
+    public ICommand EditSalesReturnTaxCommand { get; }
+    public ICommand ChangeSalesReturnTaxCommand { get; }
+    public ICommand PickWarehouseCommand { get; }
+    public ICommand PickSalesExecutiveCommand { get; }
+    public ICommand PickMessageCommand { get; }
 
     // ================= Invoice =================
 
@@ -490,6 +515,75 @@ public sealed class SalesReturnViewModel : ObservableObject
         ReturnNumber = result.FullNumber;
         ReturnDate = result.Date;
         Info($"Document set to {ReturnNumber} dated {ReturnDate:dd/MM/yyyy}.");
+    }
+
+    /// <summary>HDPOS tile Edit Sales Return Tax → tax detail for selected line, else Information.</summary>
+    private void EditSalesReturnTax()
+    {
+        if (SelectedLine is not { } line)
+        {
+            _dialogs.Info("Information", "Please select the Item to show the tax details.");
+            return;
+        }
+        _dialogs.ShowTaxDefinition(line.Line);
+    }
+
+    /// <summary>HDPOS tile Change Sales Return Tax → Tax Manager (works with or without a line).</summary>
+    private void ChangeSalesReturnTax()
+    {
+        if (SelectedLine is null)
+        {
+            _dialogs.ShowTaxManager(_catalog, isPicker: false);
+            return;
+        }
+        var tax = _dialogs.ShowTaxManager(_catalog, isPicker: true, SelectedLine.Line.Product.SalesTaxName);
+        if (tax is null) return;
+        // Apply chosen tax by keeping base price and rebuilding the tax-inclusive unit price.
+        var line = SelectedLine.Line;
+        var basePrice = line.BasePrice;
+        var newPrice = Math.Round(basePrice * (1 + tax.Percent / 100m), 2, MidpointRounding.AwayFromZero);
+        if (newPrice > SelectedLine.SoldPrice)
+        {
+            _dialogs.Info("Information",
+                $"{SelectedLine.ItemName}: refund with tax {tax.Name} would exceed the sold price {SelectedLine.SoldPrice:N2}.");
+            return;
+        }
+        line.UnitPrice = newPrice;
+        Info($"{SelectedLine.ItemName}: sales return tax set to {tax.Name} ({tax.Percent:0.##}%).");
+        RaiseTotals();
+    }
+
+    private void PickWarehouse()
+    {
+        var names = _store.StockWarehouses
+            .Where(w => w.Location == _register.Location)
+            .Select(w => w.Name)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .OrderBy(n => n)
+            .ToList();
+        if (names.Count == 0) names.Add(_register.Location.ShopName);
+        if (_dialogs.PickName("Select Warehouse", "Warehouse", names, Warehouse) is not { } name) return;
+        Warehouse = name;
+        Info($"Warehouse {name} selected.");
+    }
+
+    private void PickSalesExecutive()
+    {
+        var names = _store.EmployeeNames.ToList();
+        if (names.Count == 0)
+        {
+            _dialogs.Info("Information", "No employees are set up yet.");
+            return;
+        }
+        if (_dialogs.PickName("Select Employee", "Employee Name", names, SalesExecutive) is not { } name) return;
+        SalesExecutive = name;
+        Info($"Sales executive {name} selected.");
+    }
+
+    private void PickMessage()
+    {
+        if (_dialogs.PickName("Pick Message", "Message", DocumentNotes, null) is not { } note) return;
+        Notes = string.IsNullOrWhiteSpace(Notes) ? note : Notes.TrimEnd() + Environment.NewLine + note;
     }
 
     /// <summary>Cancel / Esc: empty closes immediately; with lines → Confirm Exit (HDPOS deep 09).</summary>

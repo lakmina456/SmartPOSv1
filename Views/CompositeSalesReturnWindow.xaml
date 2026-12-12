@@ -5,15 +5,15 @@
               Title="{Binding Title}" Width="1180" Height="800" SizeToContent="Manual" ResizeMode="CanResize">
     <!-- Reference: 02_Main_Billing/0002 (Composite), 03_Sales_Return/0013 (New Sales Return), 0012 (View Sales Return). -->
     <DockPanel>
-        <!-- Tool bar: item discount, return discount (light grey "_off" drawings in View Sales Return) -->
+        <!-- Tool bar: HDPOS MSAA Edit Sales Return Tax · Change Sales Return Tax (not Item/Return Discount) -->
         <Border DockPanel.Dock="Top" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,0,0,1" Padding="2,2,2,3">
             <StackPanel Orientation="Horizontal">
-                <Button Style="{StaticResource WindowToolTile}" Width="34" Height="34" Content="/Assets/Toolbar/rt_item_discount.png"
-                        Tag="/Assets/Toolbar/rt_item_discount_off.png" IsEnabled="{Binding IsEditable}"
-                        ToolTip="Item Discount" Command="{Binding NotBuiltCommand}" CommandParameter="Item Discount"/>
-                <Button Style="{StaticResource WindowToolTile}" Width="34" Height="34" Content="/Assets/Toolbar/rt_return_discount.png"
-                        Tag="/Assets/Toolbar/rt_return_discount_off.png" IsEnabled="{Binding IsEditable}"
-                        ToolTip="Return Discount" Command="{Binding NotBuiltCommand}" CommandParameter="Return Discount"/>
+                <Button Style="{StaticResource WindowToolTile}" Width="34" Height="34" Content="/Assets/Toolbar/sid_tax_detail.png"
+                        Tag="/Assets/Toolbar/sid_tax_detail_off.png" IsEnabled="{Binding IsEditable}"
+                        ToolTip="Edit Sales Return Tax" Command="{Binding EditSalesReturnTaxCommand}"/>
+                <Button Style="{StaticResource WindowToolTile}" Width="34" Height="34" Content="/Assets/Toolbar/pk_tax_structure.png"
+                        Tag="/Assets/Toolbar/pk_tax_structure_off.png" IsEnabled="{Binding IsEditable}"
+                        ToolTip="Change Sales Return Tax" Command="{Binding ChangeSalesReturnTaxCommand}"/>
             </StackPanel>
         </Border>
 
@@ -126,7 +126,7 @@
                 <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource EntryTextBox}" Height="17" IsReadOnly="True"
                          IsEnabled="{Binding IsEditable}" Text="{Binding Warehouse, Mode=OneWay}"/>
                 <Button Grid.Row="2" Grid.Column="2" Style="{StaticResource LookupButton}" Width="14" Height="17" Content="..."
-                        IsEnabled="{Binding IsEditable}" Command="{Binding NotBuiltCommand}" CommandParameter="Warehouse lookup"/>
+                        IsEnabled="{Binding IsEditable}" Command="{Binding PickWarehouseCommand}"/>
             </Grid>
 
             <GroupBox x:Name="SelectInvoiceGroup" Grid.Row="2" Grid.Column="2" Header="Select Invoice" Style="{StaticResource SectionBox}" Margin="0,2,0,0"
@@ -265,11 +265,11 @@
                 <TextBox Grid.Row="3" Grid.Column="1" Style="{StaticResource EntryTextBox}" Height="17" IsEnabled="{Binding IsEditable}"
                          Text="{Binding SalesExecutive, UpdateSourceTrigger=PropertyChanged}"/>
                 <Button Grid.Row="3" Grid.Column="2" Style="{StaticResource LookupButton}" Width="14" Height="17" Content="..."
-                        IsEnabled="{Binding IsEditable}" Command="{Binding NotBuiltCommand}" CommandParameter="Sales Executive lookup"/>
+                        IsEnabled="{Binding IsEditable}" Command="{Binding PickSalesExecutiveCommand}"/>
                 <DockPanel Grid.Row="4" Grid.ColumnSpan="3" Margin="0,4,0,0">
                     <TextBlock DockPanel.Dock="Top" Text="Notes" Margin="0,0,0,2"/>
                     <Button DockPanel.Dock="Right" Style="{StaticResource PlainButton}" Margin="6,0,0,0" Width="56" Height="40"
-                            VerticalAlignment="Top" Padding="0" Command="{Binding NotBuiltCommand}" CommandParameter="Pick Message"
+                            VerticalAlignment="Top" Padding="0" Command="{Binding PickMessageCommand}"
                             IsEnabled="{Binding IsEditable}">
                         <TextBlock Text="Pick&#x0a;Message" TextAlignment="Center"/>
                     </Button>

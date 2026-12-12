@@ -126,6 +126,21 @@ public sealed class DialogService
 
     public void ShowTaxDefinition(InvoiceLine line) => ShowModal(new TaxDefinitionWindow(line));
 
+    /// <summary>Tax Manager (CSR Change Sales Return Tax / Set-Up). Null when cancelled in picker mode.</summary>
+    public TaxDefinition? ShowTaxManager(ProductCatalog catalog, bool isPicker, string? current = null)
+    {
+        var dialog = new TaxManagerWindow(catalog, isPicker, current);
+        return ShowModal(dialog) == true ? dialog.SelectedTax : null;
+    }
+
+    /// <summary>Simple name list picker (warehouse, sales executive, document notes).</summary>
+    public string? PickName(string title, string columnHeader, IReadOnlyList<string> names, string? current)
+    {
+        var rows = names.Select(n => new NameRow(n)).ToList();
+        var dialog = new PickerWindow(title, [new ReportColumn(columnHeader, "Name", 280)], rows, o => ((NameRow)o).Name, current);
+        return ShowModal(dialog) == true ? dialog.SelectedName : null;
+    }
+
     /// <summary>Sales Return Manager (03_Sales_Return/0011). Returns the last save/delete message for the status line.</summary>
     public string? ShowSalesReturnManager(ProductCatalog catalog, StoreData store, CashRegisterInfo register)
     {
