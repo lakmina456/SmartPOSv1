@@ -1,0 +1,16 @@
+using System; using System.Collections.Generic; using System.Runtime.InteropServices; using Accessibility;
+public static class Msaa {
+  [DllImport("oleacc.dll")] static extern int AccessibleObjectFromWindow(IntPtr h, uint id, ref Guid iid, [MarshalAs(UnmanagedType.Interface)] out IAccessible acc);
+  [DllImport("oleacc.dll")] static extern int AccessibleChildren(IAccessible a, int start, int count, [Out] object[] kids, out int got);
+  // idx|name|role|state|l,t,w,h  (screen coords)
+  public static List<string> Items(long hwnd){
+    var res=new List<string>(); Guid g=new Guid("618736E0-3C3D-11CF-810C-00AA00389B71"); IAccessible root;
+    int hr=AccessibleObjectFromWindow(new IntPtr(hwnd),0xFFFFFFFC,ref g,out root); if(hr!=0||root==null) return res;
+    int n=0; try{ n=root.accChildCount; }catch{ return res; } if(n<=0||n>400) return res;
+    var kids=new object[n]; int got; AccessibleChildren(root,0,n,kids,out got); int i=0;
+    foreach(var k in kids){ i++; try{ IAccessible a=k as IAccessible; object cid=0; if(a==null){ a=root; cid=k; }
+        int l,t,w,h; a.accLocation(out l,out t,out w,out h,cid); string nm=null; try{nm=a.get_accName(cid);}catch{}
+        int role=0, st=0; try{ role=(int)a.get_accRole(cid);}catch{} try{ st=(int)a.get_accState(cid);}catch{}
+        res.Add(i+"|"+nm+"|"+role+"|"+st+"|"+l+","+t+","+w+","+h); }catch{} }
+    return res; }
+}

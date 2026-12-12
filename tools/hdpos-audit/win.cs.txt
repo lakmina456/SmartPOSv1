@@ -1,0 +1,20 @@
+using System; using System.Runtime.InteropServices; using System.Drawing; using System.Drawing.Imaging; using System.Text; using System.Collections.Generic;
+public static class Win {
+  [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr hdc, uint f);
+  [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
+  [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h, uint m, IntPtr w, IntPtr l);
+  [DllImport("user32.dll")] public static extern uint MapVirtualKey(uint c, uint t);
+  [DllImport("user32.dll")] static extern bool EnumWindows(EnumProc p, IntPtr l);
+  [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+  [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr h);
+  [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern int GetWindowText(IntPtr h, StringBuilder sb, int n);
+  delegate bool EnumProc(IntPtr h, IntPtr l);
+  [StructLayout(LayoutKind.Sequential)] public struct RECT { public int L,T,R,B; }
+  public static List<string> Windows(uint pid){ var res=new List<string>(); EnumWindows((h,l)=>{ uint p; GetWindowThreadProcessId(h,out p); if(p==pid && IsWindowVisible(h)){ var sb=new StringBuilder(256); GetWindowText(h,sb,256); res.Add(h.ToInt64()+"|"+sb);} return true;},IntPtr.Zero); return res; }
+  public static void Shot(long hwnd,string path){ var h=new IntPtr(hwnd); RECT r; GetWindowRect(h,out r); int w=r.R-r.L,ht=r.B-r.T; using(var bmp=new Bitmap(w,ht)){ using(var g=Graphics.FromImage(bmp)){ var dc=g.GetHdc(); PrintWindow(h,dc,2); g.ReleaseHdc(dc);} bmp.Save(path,ImageFormat.Png);} }
+  public static void Key(long hwnd,int vk){ var h=new IntPtr(hwnd); uint sc=MapVirtualKey((uint)vk,0); PostMessage(h,0x100,(IntPtr)vk,(IntPtr)(1|(sc<<16))); PostMessage(h,0x101,(IntPtr)vk,(IntPtr)(1|(sc<<16)|unchecked((int)0xC0000000))); }
+  public static void Focus(long hwnd){ var h=new IntPtr(hwnd); PostMessage(h,0x86,(IntPtr)1,IntPtr.Zero); PostMessage(h,0x1C,(IntPtr)1,IntPtr.Zero); PostMessage(h,0x6,(IntPtr)1,IntPtr.Zero); PostMessage(h,0x7,IntPtr.Zero,IntPtr.Zero); }
+  public static void Chr(long hwnd,string t){ var h=new IntPtr(hwnd); foreach(char c in t) PostMessage(h,0x102,(IntPtr)c,(IntPtr)1); }
+}
+
+

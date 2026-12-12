@@ -4,6 +4,7 @@ alwaysApply: true
 ---
 
 Follow every rule in @AGENTS.md (single source of truth shared with Claude Code).
+FIRST read @AGENT_LOG.md (what every earlier agent did, open work, gotchas). LAST add your own entry to it.
 Key points: on QA, test original functionality/UI-UX via
 `C:\ProgramData\HDPOSsmartV2.SA\HDPOSsmartV2.SA.exe` and `F:\HDPOS_Files\HDPOS_Investigation\`, then apply
 parity to SmartPOS (no HDPOS branding); main billing screen (`MainWindow.xaml`) is locked; use

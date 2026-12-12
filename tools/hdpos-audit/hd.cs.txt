@@ -1,0 +1,134 @@
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.Runtime.InteropServices;
+using System.Text;
+
+public static class HD
+{
+    [DllImport("user32.dll")] static extern bool PrintWindow(IntPtr h, IntPtr hdc, uint f);
+    [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr h, out RECT r);
+    [DllImport("user32.dll")] static extern bool GetClientRect(IntPtr h, out RECT r);
+    [DllImport("user32.dll")] static extern bool ClientToScreen(IntPtr h, ref POINT p);
+    [DllImport("user32.dll")] static extern bool PostMessage(IntPtr h, uint m, IntPtr w, IntPtr l);
+    [DllImport("user32.dll")] static extern uint MapVirtualKey(uint c, uint t);
+    [DllImport("user32.dll")] static extern bool EnumWindows(EnumProc p, IntPtr l);
+    [DllImport("user32.dll")] static extern bool EnumChildWindows(IntPtr h, EnumProc p, IntPtr l);
+    [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+    [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr h);
+    [DllImport("user32.dll")] static extern bool IsWindowEnabled(IntPtr h);
+    [DllImport("user32.dll")] static extern int GetWindowLong(IntPtr h, int idx);
+    [DllImport("user32.dll")] static extern IntPtr SendMessageTimeout(IntPtr h, uint m, IntPtr w, IntPtr l, uint flags, uint timeout, out IntPtr res);
+    static string Kind(IntPtr h, string cls)
+    {
+        if (cls.IndexOf("BUTTON", StringComparison.OrdinalIgnoreCase) < 0) return "";
+        int s = GetWindowLong(h, -16) & 0xF; IntPtr r;
+        string k = s==2||s==3 ? "check" : s==4||s==9 ? "radio" : s==5||s==6 ? "tri" : s==7 ? "group" : "push";
+        if (k=="check"||k=="radio"||k=="tri") { SendMessageTimeout(h, 0x00F0, IntPtr.Zero, IntPtr.Zero, 2, 300, out r); k += (r.ToInt32()==1?"=ON":"=off"); }
+        return k;
+    }
+    [DllImport("user32.dll")] static extern IntPtr GetParent(IntPtr h);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetClassName(IntPtr h, StringBuilder sb, int n);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern IntPtr SendMessageTimeout(IntPtr h, uint m, IntPtr w, StringBuilder l, uint flags, uint timeout, out IntPtr res);
+    delegate bool EnumProc(IntPtr h, IntPtr l);
+    [StructLayout(LayoutKind.Sequential)] public struct RECT { public int L, T, R, B; }
+    [StructLayout(LayoutKind.Sequential)] public struct POINT { public int X, Y; }
+
+    static string Cls(IntPtr h) { var sb = new StringBuilder(128); GetClassName(h, sb, 128); return sb.ToString(); }
+    static string Txt(IntPtr h)
+    {
+        var sb = new StringBuilder(512); IntPtr res;
+        SendMessageTimeout(h, 0x000D, (IntPtr)512, sb, 2, 500, out res); // WM_GETTEXT, SMTO_ABORTIFHUNG
+        return sb.ToString().Replace("\r", " ").Replace("\n", " ");
+    }
+
+    // top-level windows of a process: hwnd|class|text|L,T,R,B|enabled
+    public static List<string> Top(uint pid, bool visibleOnly = true)
+    {
+        var res = new List<string>();
+        EnumWindows((h, l) =>
+        {
+            uint p; GetWindowThreadProcessId(h, out p);
+            if (p != pid) return true;
+            if (visibleOnly && !IsWindowVisible(h)) return true;
+            RECT r; GetWindowRect(h, out r);
+            res.Add(h.ToInt64() + "|" + Cls(h) + "|" + Txt(h) + "|" + r.L + "," + r.T + "," + r.R + "," + r.B + "|" + (IsWindowEnabled(h) ? "en" : "DIS"));
+            return true;
+        }, IntPtr.Zero);
+        return res;
+    }
+
+    // all descendants: hwnd|parent|class|text|L,T,R,B|enabled|visible  (rects are screen coords)
+    public static List<string> Kids(long hwnd)
+    {
+        var res = new List<string>();
+        EnumChildWindows(new IntPtr(hwnd), (h, l) =>
+        {
+            RECT r; GetWindowRect(h, out r);
+            res.Add(h.ToInt64() + "|" + GetParent(h).ToInt64() + "|" + Cls(h) + "|" + Txt(h) + "|" + r.L + "," + r.T + "," + r.R + "," + r.B + "|" + (IsWindowEnabled(h) ? "en" : "DIS") + "|" + (IsWindowVisible(h) ? "vis" : "hid") + "|" + Kind(h, Cls(h)));
+            return true;
+        }, IntPtr.Zero);
+        return res;
+    }
+
+    public static void Shot(long hwnd, string path)
+    {
+        var h = new IntPtr(hwnd); RECT r; GetWindowRect(h, out r);
+        int w = Math.Max(1, r.R - r.L), ht = Math.Max(1, r.B - r.T);
+        using (var bmp = new Bitmap(w, ht))
+        {
+            using (var g = Graphics.FromImage(bmp)) { var dc = g.GetHdc(); PrintWindow(h, dc, 2); g.ReleaseHdc(dc); }
+            bmp.Save(path, ImageFormat.Png);
+        }
+    }
+
+    static IntPtr MakeLParam(int x, int y) { return (IntPtr)((y << 16) | (x & 0xFFFF)); }
+
+    // BUTTON-class controls get BM_CLICK; everything else gets posted mouse down/up at centre.
+    public static string Click(long hwnd, bool forceMouse = false)
+    {
+        var h = new IntPtr(hwnd); var cls = Cls(h);
+        if (!forceMouse && cls.IndexOf(".BUTTON.", StringComparison.OrdinalIgnoreCase) >= 0 || cls.StartsWith("BUTTON", StringComparison.OrdinalIgnoreCase))
+        { PostMessage(h, 0x00F5, IntPtr.Zero, IntPtr.Zero); return "BM_CLICK " + cls; }
+        return Mouse(hwnd, -1, -1, false, false);
+    }
+
+    // x,y client coords; -1,-1 = centre
+    public static string Mouse(long hwnd, int x, int y, bool right, bool dbl)
+    {
+        var h = new IntPtr(hwnd); RECT c; GetClientRect(h, out c);
+        if (x < 0) x = (c.R - c.L) / 2; if (y < 0) y = (c.B - c.T) / 2;
+        uint dn = right ? 0x0204u : 0x0201u, up = right ? 0x0205u : 0x0202u, dbc = right ? 0x0206u : 0x0203u;
+        IntPtr wp = right ? (IntPtr)2 : (IntPtr)1, lp = MakeLParam(x, y);
+        PostMessage(h, 0x0200, IntPtr.Zero, lp); // WM_MOUSEMOVE
+        PostMessage(h, dn, wp, lp); PostMessage(h, up, IntPtr.Zero, lp);
+        if (dbl) { PostMessage(h, dbc, wp, lp); PostMessage(h, up, IntPtr.Zero, lp); }
+        return "MOUSE " + (right ? "R" : "L") + (dbl ? "2" : "") + " @" + x + "," + y;
+    }
+
+    public static void Key(long hwnd, int vk, bool alt = false, bool ctrl = false)
+    {
+        var h = new IntPtr(hwnd); uint sc = MapVirtualKey((uint)vk, 0);
+        if (ctrl) PostMessage(h, 0x100, (IntPtr)0x11, (IntPtr)1);
+        if (alt) { PostMessage(h, 0x104, (IntPtr)0x12, (IntPtr)(1 | (1 << 29))); PostMessage(h, 0x104, (IntPtr)vk, (IntPtr)(1 | (sc << 16) | (1 << 29))); PostMessage(h, 0x105, (IntPtr)vk, unchecked((IntPtr)(1 | (sc << 16) | (1 << 29) | unchecked((int)0xC0000000)))); PostMessage(h, 0x105, (IntPtr)0x12, unchecked((IntPtr)(1 | (1 << 29) | unchecked((int)0xC0000000)))); }
+        else { PostMessage(h, 0x100, (IntPtr)vk, (IntPtr)(1 | (sc << 16))); PostMessage(h, 0x101, (IntPtr)vk, unchecked((IntPtr)(1 | (sc << 16) | unchecked((int)0xC0000000)))); }
+        if (ctrl) PostMessage(h, 0x101, (IntPtr)0x11, unchecked((IntPtr)(1 | unchecked((int)0xC0000000))));
+    }
+
+    // WM_SYSCOMMAND: 0xF030 maximize, 0xF120 restore
+    public static void Sys(long hwnd, int cmd) { PostMessage(new IntPtr(hwnd), 0x0112, (IntPtr)cmd, IntPtr.Zero); }
+
+    // hover (mouse move only) so tooltips appear
+    public static void Hover(long hwnd, int x, int y)
+    {
+        var h = new IntPtr(hwnd);
+        PostMessage(h, 0x0200, IntPtr.Zero, MakeLParam(x - 3, y - 3)); PostMessage(h, 0x0200, IntPtr.Zero, MakeLParam(x, y));
+    }
+
+    public static void Chr(long hwnd, string t)
+    {
+        var h = new IntPtr(hwnd);
+        foreach (char ch in t) PostMessage(h, 0x102, (IntPtr)ch, (IntPtr)1);
+    }
+}

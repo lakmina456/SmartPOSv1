@@ -4,6 +4,15 @@ SmartPOS is a .NET 8 WPF desktop POS (`SmartPOSv1.csproj`, MVVM). Its screens ar
 behave like the HDPOS Smart V2 reference. These rules apply to every AI agent (Claude Code, Cursor, others)
 and to every change in this repo.
 
+## 0. Agent log: read it first, write it last
+
+- Before you change anything, read `AGENT_LOG.md` (current state, open work, gotchas, newest entries).
+  Other agents worked here before you and none of them is still in memory.
+- Before you stop, add an entry to `AGENT_LOG.md` and update its "Current state" and "Open work" blocks.
+  Say what you changed, how you checked it, and what you did NOT check. Never write "works" for code you did
+  not run.
+- Do not edit or delete older entries. Correct a mistake in a new entry.
+
 ## 1. Reference is the spec
 
 - **Original software (live behaviour)**: `C:\ProgramData\HDPOSsmartV2.SA\HDPOSsmartV2.SA.exe`.
@@ -114,9 +123,15 @@ It was re-measured against `HDPOS_Investigation/screenshots/01_Main_Billing_Scre
 - Toolbar tiles come from `BillingViewModel.CreateToolButtons` and the user's tool-strip order
   (`DefaultToolStrip`). Dialog toolbar icons are `dlg_*.png`, tool-strip icons `ts_*.png`,
   product pictures `Assets/Products/<code>.png`, all from `make_icons.py`.
-- When an action needs an empty invoice (Pick Held, Set-Up, change register and similar), show the
-  `MessageWindow` warning "There is an Invoice in progress. Please cancel or hold current invoice."
-  with the buttons Hold Invoice / Cancel Invoice / Do Nothing.
+- When an action needs an empty invoice, copy the original (verified live, see `AGENT_LOG.md` E-004):
+  Change Cash Register and Change Business Location show the `MessageWindow` titled "Change Business Location
+  Warning Message": "There is an Invoice in progress.Please cancel or hold current invoice." (no space after
+  the full stop) with Hold Invoice / Cancel Invoice / Do Nothing. Pick Held shows an `Error` box ("There is
+  already an invoice in progress. Please cancel or hold the current invoice before picking another held
+  invoice."). Set-Up opens even with a bill in progress.
+- A refused action (no item, empty bill, zero amount) opens a modal box titled `Information` or `Error` with
+  one OK button, as in the original. Do not write it only to the status text. Remove Item and Cancel Invoice
+  first ask a `Confirm` Yes/No question.
 
 ## 6. Behaviour
 
@@ -144,7 +159,9 @@ Test the original software first, then apply the findings to this project:
    Exercise the same feature/flow: functionality (rules, validations, F-keys, dialogs, edge cases) and
    UI/UX (layout, labels, focus order, enabled/disabled, messages, spacing). Ask before driving the
    mouse/keyboard into the original if the user is working on the same machine; prefer observation,
-   screenshots, and investigation notes when live interaction is disruptive.
+   screenshots, and investigation notes when live interaction is disruptive. When the user has asked for it,
+   drive the original only with window-targeted posted messages through `tools/hdpos-audit/` (see its
+   README.md). Never click Save, Delete or Post controls there without asking: it is a live database.
 2. **Investigation folder** — `F:\HDPOS_Files\HDPOS_Investigation\`
    Cross-check screenshots, workflow reports, and other findings for the same screen/flow.
 3. **Apply to SmartPOS** — Map what the original does into this repo:

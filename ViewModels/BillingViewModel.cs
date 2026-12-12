@@ -13,7 +13,7 @@ namespace SmartPOSv1.ViewModels;
 /// <summary>State and actions of the main billing (sales invoice) screen.</summary>
 public sealed class BillingViewModel : ObservableObject
 {
-    private const string InvoiceInProgressMessage = "There is an Invoice in progress. Please cancel or hold current invoice.";
+    private const string InvoiceInProgressMessage = "There is an Invoice in progress.Please cancel or hold current invoice.";
 
     private readonly ProductCatalog _catalog;
     private readonly DialogService _dialogs;
@@ -82,6 +82,8 @@ public sealed class BillingViewModel : ObservableObject
         PictorialBillingCommand = new RelayCommand(() => _dialogs.ShowPictorialBilling(this));
         ManageToolStripCommand = new RelayCommand(ManageToolStrip);
 
+        EstimateCommand = new RelayCommand(p => Estimate(p as string ?? "Estimate"));
+        SwitchUserCommand = new RelayCommand(SwitchUser);
         BlockedWhileBillingCommand = new RelayCommand(p => OpenBlockedWhileBilling(p as string ?? "This screen"));
         NotBuiltCommand = new RelayCommand(p => ReportNotBuilt(p as string ?? "This screen"));
         ShowShortcutsCommand = new RelayCommand(ShowShortcuts);
@@ -268,6 +270,8 @@ public sealed class BillingViewModel : ObservableObject
     public ICommand ManageToolStripCommand { get; }
     public ICommand BlockedWhileBillingCommand { get; }
     public ICommand NotBuiltCommand { get; }
+    public ICommand EstimateCommand { get; }
+    public ICommand SwitchUserCommand { get; }
     public ICommand ShowShortcutsCommand { get; }
 
     /// <summary>
@@ -280,7 +284,7 @@ public sealed class BillingViewModel : ObservableObject
         object? parameter = null;
         if (modifiers == ModifierKeys.Alt && key == Key.F11)
         {
-            command = NotBuiltCommand;
+            command = EstimateCommand;
             parameter = "Save & Print Estimate";
         }
         else if (modifiers != ModifierKeys.None)
@@ -300,7 +304,7 @@ public sealed class BillingViewModel : ObservableObject
                 Key.F7 => (PickHeldInvoiceCommand, null),
                 Key.F8 => (PayNowCommand, null),
                 Key.F10 => (CancelInvoiceCommand, null),
-                Key.F11 => (NotBuiltCommand, "Estimate (F11)"),
+                Key.F11 => (EstimateCommand, "Estimate (F11)"),
                 Key.F12 => (ShowOfferDetailsCommand, null),
                 _ => ((ICommand?)null, (object?)null),
             };
@@ -462,18 +466,26 @@ public sealed class BillingViewModel : ObservableObject
     }
 
     /// <summary>Returns the selected line, or reports that one is needed.</summary>
-    private InvoiceLine? RequireSelection(string action)
+    private InvoiceLine? RequireSelection(string action, string noItemMessage)
     {
         if (SelectedLine is { } line) return line;
-        SetError(HasLines ? $"{action}: select an item first." : $"{action}: add an item first.");
+        if (HasLines) SetError($"{action}: select an item first.");
+        else Notify(noItemMessage);
         return null;
+    }
+
+    /// <summary>HDPOS reports a refused action in a modal box, not in the status text. Titles: "Information" or "Error".</summary>
+    private void Notify(string message, string title = "Information")
+    {
+        _dialogs.Ask(title, message, MessageKind.Info, 0, "OK");
+        RequestEntryFocus();
     }
 
     // ================= Line actions =================
 
     private void ChangeQuantity()
     {
-        if (RequireSelection("Change Quantity") is not { } line) return;
+        if (RequireSelection("Change Quantity", "There is no item to Change the Quantity.") is not { } line) return;
         var qty = _dialogs.EnterQuantity(line);
         if (qty is { } value)
         {
@@ -486,7 +498,7 @@ public sealed class BillingViewModel : ObservableObject
 
     private void ChangePrice()
     {
-        if (RequireSelection("Change Price") is not { } line) return;
+        if (RequireSelection("Change Price", "There is no item to Change the Price.") is not { } line) return;
         var change = _dialogs.ChangePrice(line);
         if (change is not null)
         {
@@ -508,7 +520,8 @@ public sealed class BillingViewModel : ObservableObject
 
     private void RemoveItem()
     {
-        if (RequireSelection("Remove Item") is not { } line) return;
+        if (RequireSelection("Remove Item", "There is no item to remove.") is not { } line) return;
+        if (!_dialogs.Confirm("Confirm", $"Are you sure, you want to remove \"{line.Product.Name}\" from invoice ?")) { RequestEntryFocus(); return; }
         var index = Lines.IndexOf(line);
         Lines.Remove(line);
         SelectedLine = Lines.Count == 0 ? null : Lines[Math.Min(index, Lines.Count - 1)];
@@ -518,7 +531,7 @@ public sealed class BillingViewModel : ObservableObject
 
     private void ShowStock()
     {
-        if (RequireSelection("Show Stock") is not { } line) return;
+        if (RequireSelection("Show Stock", "There is no item to show the stock.") is not { } line) return;
         _dialogs.ShowStock(line.Product, StoreName, LookupProduct);
         RequestEntryFocus();
     }
@@ -530,7 +543,7 @@ public sealed class BillingViewModel : ObservableObject
 
     private void ShowPurchasePrice()
     {
-        if (RequireSelection("Show Purchase Price") is not { } line) return;
+        if (RequireSelection("Show Purchase Price", "There is no item to show the purchase price.") is not { } line) return;
         _dialogs.ShowItemPrice(line, Lines, Total);
         RequestEntryFocus();
     }
@@ -588,7 +601,7 @@ public sealed class BillingViewModel : ObservableObject
     {
         if (!HasLines)
         {
-            SetError("Quantity Total: the invoice is empty.");
+            Notify("There is no item in invoice.");
             return;
         }
         var byUnit = Lines.GroupBy(l => l.Product.Unit)
@@ -705,7 +718,7 @@ public sealed class BillingViewModel : ObservableObject
         yield return new("spot_discount", "Add Spot Discount", t + "11_spot_discount.png", When(AddSpotDiscountCommand, () => HasLines));
         yield return new("cancel_spot", "Cancel Spot Discount", t + "12_cancel_spot.png", When(CancelSpotDiscountCommand, () => HasSpotDiscount));
         yield return new("pictorial", "Pictorial Billing", t + "13_pictorial_billing.png", PictorialBillingCommand);
-        yield return new("switch_user", "Switch User", t + "14_switch_user.png", BlockedWhileBillingCommand, "Switch User");
+        yield return new("switch_user", "Switch User", t + "14_switch_user.png", SwitchUserCommand);
         foreach (var (id, caption) in ToolStripCatalogue.Buttons)
             yield return new(id, caption, $"{t}ts_{id}.png", NotBuiltCommand, caption);
     }
@@ -738,7 +751,7 @@ public sealed class BillingViewModel : ObservableObject
     {
         if (!HasLines)
         {
-            SetError("Hold Invoice: the invoice is empty.");
+            Notify("There is no invoice in progress.");
             return;
         }
         _heldInvoices.Add(new HeldInvoice(Lines, Customer, SalesExecutive, CashRegister, _invoiceDiscount));
@@ -752,10 +765,14 @@ public sealed class BillingViewModel : ObservableObject
     {
         if (_heldInvoices.Count == 0)
         {
-            SetError("There are no held invoices.");
+            Notify("There are no held invoices.", "Error");
             return;
         }
-        if (!EnsureNoInvoiceInProgress("Pick Held Invoice")) return;
+        if (HasLines)
+        {
+            Notify("There is already an invoice in progress. Please cancel or hold the current invoice before picking another held invoice.", "Error");
+            return;
+        }
 
         var held = _dialogs.PickHeldInvoice(_heldInvoices);
         if (held is not null)
@@ -775,12 +792,8 @@ public sealed class BillingViewModel : ObservableObject
 
     private void CancelInvoice()
     {
-        if (!HasLines)
-        {
-            SetError("Cancel Invoice: the invoice is empty.");
-            return;
-        }
-        if (_dialogs.Confirm("Cancel Invoice", "Do you want to cancel the current invoice?"))
+        if (!HasLines) return;   // HDPOS stays silent on an empty invoice
+        if (_dialogs.Confirm("Confirm", "Are you sure, you want to cancel the current invoice ?"))
         {
             ClearInvoice();
             SetStatus("Invoice cancelled.");
@@ -793,7 +806,7 @@ public sealed class BillingViewModel : ObservableObject
     {
         if (!HasLines)
         {
-            SetError("Express Pay: add an item first.");
+            Notify("Invoice amount is zero.");
             return;
         }
         // TODO: print the receipt once printing exists. Invoices are kept in memory for this session.
@@ -810,7 +823,7 @@ public sealed class BillingViewModel : ObservableObject
     {
         if (!HasLines)
         {
-            SetError("Pay Now: add an item first.");
+            Notify("Invoice Quantity is zero.");
             return;
         }
         var vm = new PayNowViewModel(this, _store, _dialogs);
@@ -865,7 +878,7 @@ public sealed class BillingViewModel : ObservableObject
     private bool EnsureNoInvoiceInProgress(string screen)
     {
         if (!HasLines) return true;
-        var choice = _dialogs.Ask($"{screen} Warning Message", InvoiceInProgressMessage, MessageKind.Warning, 2,
+        var choice = _dialogs.Ask("Change Business Location Warning Message", InvoiceInProgressMessage, MessageKind.Warning, 2,
             "Hold Invoice", "Cancel Invoice", "Do Nothing");
         switch (choice)
         {
@@ -885,6 +898,20 @@ public sealed class BillingViewModel : ObservableObject
     private void OpenBlockedWhileBilling(string screen)
     {
         if (EnsureNoInvoiceInProgress(screen)) ReportNotBuilt(screen);
+    }
+
+    /// <summary>Estimate (F11) and Save &amp; Print Estimate (Alt+F11): HDPOS refuses an empty bill, then opens the estimate.</summary>
+    private void Estimate(string caption)
+    {
+        if (!HasLines) { Notify("There is no invoice in progress."); return; }
+        ReportNotBuilt(caption);
+    }
+
+    /// <summary>Switch User tile: HDPOS asks "Confirm?" first, then shows the login screen.</summary>
+    private void SwitchUser()
+    {
+        if (_dialogs.Confirm("Confirm?", "Are you sure, you want to switch the user ?")) ReportNotBuilt("Switch User");
+        else RequestEntryFocus();
     }
 
     private void ReportNotBuilt(string screen)

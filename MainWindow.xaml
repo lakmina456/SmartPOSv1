@@ -321,7 +321,7 @@
                 <Button Style="{StaticResource InfoActionButton}" Content="{Binding TaxDetailsCaption}" Command="{Binding ToggleTaxDetailsCommand}"/>
                 <Button Style="{StaticResource InfoActionButton}" Content="{Binding OfferDetailsCaption}" Tag="F12" Command="{Binding ShowOfferDetailsCommand}"/>
                 <Button Style="{StaticResource InfoActionButton}" Content="Set-Up" FontSize="15"
-                        Command="{Binding BlockedWhileBillingCommand}" CommandParameter="Set-Up"/>
+                        Command="{Binding NotBuiltCommand}" CommandParameter="Set-Up"/>
             </UniformGrid>
 
             <!-- Totals. Reference: each value box starts just after its label and runs to the panel edge,
@@ -395,9 +395,9 @@
                 <Button Grid.RowSpan="2" Grid.Column="1" Style="{StaticResource PayActionButton}" Content="Pay Now" Tag="(F8)"
                         Command="{Binding PayNowCommand}"/>
                 <Button Grid.Column="2" Style="{StaticResource PayActionButton}" Content="Estimate" Tag="(F11)"
-                        Command="{Binding NotBuiltCommand}" CommandParameter="Estimate (F11)"/>
+                        Command="{Binding EstimateCommand}" CommandParameter="Estimate (F11)"/>
                 <Button Grid.Row="1" Grid.Column="2" Style="{StaticResource PayActionButton}" Content="Save &amp; Print&#x0a;Estimate"
-                        Tag="(Alt F11)" FontSize="8.5" Command="{Binding NotBuiltCommand}" CommandParameter="Save &amp; Print Estimate"/>
+                        Tag="(Alt F11)" FontSize="8.5" Command="{Binding EstimateCommand}" CommandParameter="Save &amp; Print Estimate"/>
             </Grid>
         </Grid>
     </Grid>
