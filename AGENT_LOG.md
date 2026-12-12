@@ -32,42 +32,30 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-12, E-004.
+Last updated: 2026-12-12, E-009.
 
 - **Stack:** .NET 8 WPF, MVVM, `SmartPOSv1.csproj`. All data is in memory and resets on every start. No unit tests exist.
 - **Branch:** `merge-ui-update` (pushed to `origin`). `main` does not have the UI update yet.
-- **Build:** `dotnet build SmartPOSv1.csproj` gave 0 errors and 0 warnings at the end of E-004 (verified).
-- **Committed:** everything up to commit `14f7685` (merge of the other agent's UI update plus label fixes).
-- **Uncommitted at the time of E-004:** `MainWindow.xaml`, `ViewModels/BillingViewModel.cs` (message-box and
-  confirm fixes from the live audit), `tools/hdpos-audit/`, `AGENT_LOG.md`, `AGENTS.md`.
-- **Live audit of the original app:** screens 01 to 08 are complete. Screens 09 to 20 were still running when
-  E-004 was written. Open `F:\HDPOS_Files\HDPOS_Investigation\button_audit\INDEX.md` for the real status.
-- **Screens built in SmartPOS:** main billing, Pay Now, Returnable Amount, Receive Payment, Sales Invoice
-  Manager, Invoice Details, Sales Return Manager, Composite Sales Return, Customer Manager (picker),
-  Select Item With Batch, Change Price, Spot Discount, Item Stock Details, cash register dialogs,
-  Change Register/Location, Business Location Manager, Manage Tool Strip Button, Pictorial Billing.
-- **Reported "not built yet" on purpose** (button kept, status text says so): Set-Up hub, Estimate
-  (F11 / Alt+F11), Switch User login, printing, email/SMS, Pick Message, Denomination Calculator.
+- **Build:** not run in E-009 (investigation docs only).
+- **Committed:** everything up to commit `14f7685`. No SmartPOS code changed in E-005–E-009.
+- **Behaviour map:** entries **09–25 CLOSED**; Set-Up **deep** inventory of all **58** sidebar modules under
+  `behaviour_map/25_Set_Up/deep/`. Settings children Cancel-pass still open.
+- **Screens built in SmartPOS:** unchanged from E-004.
+- **Reported "not built yet" on purpose:** Set-Up hub, Estimate, Switch User login, printing, email/SMS,
+  Pick Message, Denomination Calculator.
 
 ## Open work (update this block)
 
 Ordered by value. Remove a line when it is done, and mention it in your entry.
 
-1. **Finish the audit comparison.** For each note in `button_audit/screenshots/*.md` (screens 09 to 20),
-   compare the original's behaviour with SmartPOS and fix the gaps. Report each as:
-   original behaviour, SmartPOS today, change made (or "parity OK").
-2. **Re-check screens 01 to 08 in SmartPOS** against their audit notes after the E-004 fixes. The fixes were
-   built but not yet re-driven in the running SmartPOS window.
-3. **Receive Payment toolbar:** icons are grey with no customer in SmartPOS. Check the original's enabled
-   state per tile in the audit note and match it.
-4. **Show Tax Details / Show Offer Details:** the audit log marks these as "nothing visible changed" because the
-   change is in the main grid and a bottom panel. Compare the two screenshots (`006`, `008`) with SmartPOS.
-5. **Save flows were not run on the original** (Save Invoice, Save Estimate, Save and Print, Delete). They
-   would write to the original's database. The saved-sale flow is already recorded in
-   `screenshots/05_Test_Sale_Workflow`. Ask the user before running more.
-6. **Housekeeping:** the repo tracks 238 files under `obj/` and `.vs/` and has no `.gitignore`. Add one and
-   run `git rm -r --cached obj .vs` (ask the user first, it is a large diff).
-7. Build the "not built yet" items above when the user asks for them.
+1. **Finish Set-Up Settings children** (27 tiles, Cancel only) + optional safe-probe pass pages 2–4.
+2. **Deepen behaviour_map children** where needed (SIM with row selected, Spot apply→Cancel Spot enable,
+   Change Register with invoice in progress).
+3. **Parity pass:** SmartPOS vs `behaviour_map` (Express Pay messages, empty-invoice, Receive Payment, CSR).
+4. **Re-check screens 01 to 08 in SmartPOS** after E-004 fixes.
+5. **Save flows on original** only with user approval.
+6. **Housekeeping:** `.gitignore` for `obj/` / `.vs/` (ask first).
+7. Build "not built yet" items when asked.
 
 ## Where things live
 
@@ -97,6 +85,13 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Posted clicks reach WinForms buttons (`BM_CLICK`) but not WPF.** For SmartPOS use UI Automation
   `InvokePattern` on the SmartPOS window, or posted keys after posting `WM_ACTIVATE`/`WM_SETFOCUS` to it.
   Never use SendKeys, AppActivate or full-screen capture (the user works on the same machine).
+- **Some original Cancel buttons ignore `BM_CLICK`.** Use mouse-posted click `[HD]::Click($hwnd, $true)`.
+  Confirm boxes: never default to Yes; match caption `&Yes` / `&No` / `&OK`.
+- **Main toolbar tile Idx 1 is MSAA-named `Composite Sales Return`**, not Refresh. `Sales Return` is a
+  separate tile (Sales Return Manager).
+- **Sales Invoice Manager tiles without a selected row:** some show Information; others throw a WinForms
+  unhandled exception (`Object reference not set...`). Dismiss with **BM_CLICK** on `&Continue` (not Quit).
+- **Pictorial Billing / Switch User MSAA click coords go bad if the main window is not maximized.**
 - **Do not put `.cs` files under the project folder** unless they are part of the app: the SDK compiles every
   `*.cs`. Tool sources are stored as `*.cs.txt`.
 - **File encoding:** write `.cs`, `.xaml` and `.md` as UTF-8 without BOM and keep the file's existing line
@@ -107,8 +102,87 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
   with one OK button. It does not write to a status line. SmartPOS now does the same (E-004).
 - **Original data is shared.** The original app keeps a real database. Only the test item that the audit
   added was cancelled (Cancel Invoice, Yes). Do not add records to it without asking.
+- **Set-Up icon open:** posted Mouse often fails; use `mouse_event` or Computer Use double-click. Pin Set-Up
+  TOPMOST at `(0,0)` size `1008×734` for physical coords. Page buttons need a real click (BM_CLICK may not
+  flip icons). Aim at icon centre — too far right on page 3 can open **View Offer** from the Offers grid.
 
 ## Entries (newest first)
+
+### E-009  2026-12-12  Cursor (Composer)  Set-Up deep — all 58 sidebar modules
+- **Goal:** deep-walk every Set-Up sidebar module in order; document right-pane tiles/filters/options.
+- **Done:**
+  - Added `tools/hdpos-audit/setup_deep.ps1` (+ `settings_children_deep.ps1` draft).
+  - Wrote `behaviour_map/25_Set_Up/deep/p*_*.md` for **all 58** modules (pages 1–4) with tile/button/filter
+    inventories; `deep/README.md` + QUEUE.
+  - Page-1 Items/GRN/…Customers: selective safe opens (View/Show/History); InventoryOnly for pages 2–4.
+  - Settings hub: 27 config tile names inventoried; Invoice Settings Cancel sample remains from E-008.
+- **Checked:** live HDPOS (verified inventory). SmartPOS parity **not** checked. Settings children beyond
+  Invoice **not** fully Cancel-walked this session (click coords / host hangs mid-dialog).
+- **Left over / next:** Settings children Cancel-pass; safe-probe pages 2–4; avoid DashBoard / Show Invoice KOTs.
+- **Gotchas:** wrap `[HD]::Click`/`Get-HdKids` in timed jobs — some dialogs hang PS; never open Edit GRN without
+  ready Cancel path; pin Set-Up @ 0,0 for physical coords.
+
+### E-008  2026-12-12  Cursor (Composer)  Behaviour map 24 Express Pay + 25 Set-Up
+- **Goal:** continue live HDPOS investigation; finish Express Pay and deep Set-Up (sidebar pages + Settings);
+  caveman off; Computer Use allowed.
+- **Done:**
+  - **24 Express Pay:** empty → Information `Invoice amount is zero.`; with item → **Returnable Amount**;
+    Received &lt; Final → Error `Received amount cannot be less than final invoice total.`; equal → commits
+    with no Confirm (invoice advanced; may show Save Print Output As). README under `behaviour_map/24_Express_Pay/`.
+  - **25 Set-Up:** pages 1–4 icon map (58 modules); `inventory/inv_*.txt` for pages 2–4 + page-1 samples in
+    `probes.txt`; footer Backup/Restore Cancel-only; DashBoard Error on this install; **Settings** right pane
+    27 tiles; opened **Invoice Settings** (Page1) Cancel-only — Express Pay toggles documented. README under
+    `behaviour_map/25_Set_Up/`. INDEX updated. App left on main.
+- **Checked:** live HDPOS via `tools/hdpos-audit/` + Computer Use / `mouse_event` (verified). SmartPOS parity
+  **not** checked. Settings children other than Invoice **not** opened. Backup/Restore proceed **not** clicked.
+- **Left over / next:** deepen Settings children if needed; SIM selected-row; parity pass vs SmartPOS.
+- **Gotchas:** Set-Up icons need real double-click (posted mouse flaky); TOPMOST @ 0,0 1008×734; page circles
+  need real click to turn red; double-click right of icon can open Offers **View Offer** — Esc/Close, never Save.
+
+### E-007  2026-12-12  Cursor (Composer)  Behaviour map entries 12–23 (full toolbar + main)
+- **Goal:** continue all remaining main-toolbar entries without stopping; document under behaviour_map.
+- **Done:** Live probes via `tools/hdpos-audit/behaviour_one.ps1` for Change Cash Register through Switch User,
+  plus main right/pay/header empty-state pass (23). READMEs + INDEX updated. App left on clean main.
+- **Key verified messages:** F3 empty `There is no item to Change the Price.`; Pay Now empty
+  `Invoice Quantity is zero.`; Switch User Confirm `Are you sure, you want to switch the user ?`;
+  SIM tiles can throw NRE without selection (Continue). Purchase/Spot DIS empty, enable with item;
+  Cancel Spot stays DIS until spot applied.
+- **Checked:** live HDPOS (verified). SmartPOS parity **not** checked. Express Pay / Yes on Switch User /
+  OK on Change Register **not** clicked.
+- **Left over:** deepen selected-row SIM flows; Set-Up hub map; invoice-in-progress register/location warnings.
+- **Gotchas:** maximize before Pictorial/Switch tiles; exception dialogs need **BM_CLICK Continue** not mouse;
+  Cancel/Close must be probed last.
+
+### E-006  2026-12-12  Cursor (Composer)  Behaviour map entries 10–11
+- **Goal:** continue master investigation loop on live HDPOS after CSR.
+- **Done:**
+  - **10 Current Cash Register Amount** → window **Cash Register Amount Details**: modal read-only
+    summary; Close via `BM_CLICK`; Esc does not close; Print (F5) skipped; opens with empty or
+    in-progress invoice. Notes under `behaviour_map/10_Current_Cash_Register_Amount/`.
+  - **11 Cash Register Transfer Document** → **Add New Cash Transfer**: Empty vs Transfer mode gates
+    To Bank vs To Cash Register; Select To Cash Register; Credit Card Transaction Detail tile; Pick
+    Message → Information `Please select note.` if OK with no note; Cancel closes with **no** Confirm;
+    Save/Print not clicked. Notes under `behaviour_map/11_Cash_Register_Transfer_Document/`.
+  - Updated `behaviour_map/INDEX.md`.
+- **Checked:** live app via `tools/hdpos-audit/` (verified). SmartPOS parity not checked. Test invoice
+  used for entry 10 with-item probe was cancelled (Confirm Yes).
+- **Left over / next:** Change Cash Register. Gotcha: Manage Document Note must be closed with **Close**,
+  not OK (OK without selection → Information loop).
+
+### E-005  2026-12-12  Cursor (Composer)  Behaviour map entry 09 — Composite Sales Return
+- **Goal:** run the master investigation prompt on live HDPOS; start at Composite Sales Return; document
+  end-to-end under `F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\`; do not change SmartPOS code.
+- **Done:**
+  - Saved `MASTER_INVESTIGATION_PROMPT.md` and `behaviour_map/INDEX.md`.
+  - Opened CSR from main toolbar MSAA tile `Composite Sales Return` (Idx 1; distinct from `Sales Return`).
+  - Inventoried controls; probed Allow-without-invoice mutual exclusion; lookups; Add All Items (expiry
+    Warning); F2/F3/F4/F11; tax tiles; View Sales Invoice; refund radios; Cancel → Confirm Exit.
+  - Wrote `09_Composite_Sales_Return/README.md`, `controls.md`, `flows.md`, and PrintWindow screenshots.
+  - Did **not** click Accept / Accept & Print / Send email (live DB). Returned to main via Confirm Exit Yes.
+- **Checked:** live app driven with `tools/hdpos-audit/` (verified). SmartPOS parity **not** checked.
+- **Left over / next:** queue item Current Cash Register Amount; CSR unknowns (GiftCard/Cheque/Bank/Advance
+  enablement, Send SMS enablement, Help `?`, Freight editable, Accept validation). Gotcha: some Cancel
+  buttons need mouse-posted click (`[HD]::Click($hwnd,$true)`), not only `BM_CLICK`.
 
 ### E-004  2026-12-12  Claude Code (Sonnet 5.5)  Live audit of the original app, main-screen fixes, this log
 - **Goal:** compare SmartPOS with the live `HDPOSsmartV2.SA.exe`, click every button and record what happens
