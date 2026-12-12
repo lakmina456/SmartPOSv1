@@ -4,6 +4,7 @@ alwaysApply: true
 ---
 
 Follow every rule in @AGENTS.md (single source of truth shared with Claude Code).
-Key points: the reference screenshots are the spec; never copy HDPOS branding; the main billing screen
-(`MainWindow.xaml`) is locked; use `Themes/Theme.xaml` keys, never hard-coded colours; keyboard-first F-keys;
-UI tests target only the SmartPOS window.
+Key points: on QA, test original functionality/UI-UX via
+`C:\ProgramData\HDPOSsmartV2.SA\HDPOSsmartV2.SA.exe` and `F:\HDPOS_Files\HDPOS_Investigation\`, then apply
+parity to SmartPOS (no HDPOS branding); main billing screen (`MainWindow.xaml`) is locked; use
+`Themes/Theme.xaml` keys; keyboard-first F-keys; UI automation targets only the SmartPOS window.

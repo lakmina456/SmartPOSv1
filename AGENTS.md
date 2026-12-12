@@ -6,12 +6,22 @@ and to every change in this repo.
 
 ## 1. Reference is the spec
 
-- Reference screenshots: `F:\HDPOS_Files\HDPOS_Investigation\screenshots\` (one folder per screen,
-  e.g. `01_Main_Billing_Screen`, `05_Test_Sale_Workflow`).
-- Workflow notes: `F:\HDPOS_Files\HDPOS_Investigation\HDPOS Smart V2 workflow investigation report.md`.
+- **Original software (live behaviour)**: `C:\ProgramData\HDPOSsmartV2.SA\HDPOSsmartV2.SA.exe`.
+  When comparing or verifying functionality, key bindings, dialogs, flows or edge cases against the
+  original, run or inspect this installed HDPOS Smart V2 executable. Screenshots and notes describe
+  the UI; the live app is the authority for how features actually behave.
+- **Investigation findings**: `F:\HDPOS_Files\HDPOS_Investigation\` holds research on the original POS
+  (screenshots, workflow reports, notes, dumps, and related artifacts). When behaviour, layout, or a
+  feature is unclear, analyse that folder (search files, read reports, open screenshot subfolders) before
+  guessing. Prefer findings there; confirm against the live original when still ambiguous.
+  - Screenshots: `F:\HDPOS_Files\HDPOS_Investigation\screenshots\` (one folder per screen,
+    e.g. `01_Main_Billing_Screen`, `05_Test_Sale_Workflow`).
+  - Workflow notes: `F:\HDPOS_Files\HDPOS_Investigation\HDPOS Smart V2 workflow investigation report.md`.
 - Before building or changing a screen or dialog, open its reference screenshots and match them:
   layout, sizes, spacing, colours, fonts, icon look, caption wording and line breaks, key bindings, behaviour.
 - When the reference and these rules disagree on a visual detail, the screenshot wins. Update this file.
+  When screenshots/notes and the live original disagree on behaviour, the live original wins for
+  functionality; update notes if needed.
 - Never "modernise" a screen: no flat/Fluent restyling, rounded cards, gradients, accent colours,
   empty-state illustrations, or extra status bars that the reference does not have.
 
@@ -96,7 +106,25 @@ Keep these exactly:
 - Build: `dotnet build` must report 0 errors and 0 warnings.
 - Compare every visual change against the reference screenshot (crop both and view them side by side)
   before you report it as done.
-- UI automation must **only** target the SmartPOS window. Post messages to its handle (WM_KEYDOWN/WM_CHAR)
-  and capture it with PrintWindow. Never use SendKeys, AppActivate or full-screen capture: the user works
-  on the same machine, and global input goes into their other apps. Posted mouse clicks do not reach WPF,
-  so ask before you drive the real mouse. If you cannot test an action, report it as untested.
+
+### QA against the original (required when testing)
+
+When the user asks for QA, testing, parity checks, or “does this match HDPOS”, do **not** only test SmartPOS.
+Test the original software first, then apply the findings to this project:
+
+1. **Original app** — `C:\ProgramData\HDPOSsmartV2.SA\HDPOSsmartV2.SA.exe`
+   Exercise the same feature/flow: functionality (rules, validations, F-keys, dialogs, edge cases) and
+   UI/UX (layout, labels, focus order, enabled/disabled, messages, spacing). Ask before driving the
+   mouse/keyboard into the original if the user is working on the same machine; prefer observation,
+   screenshots, and investigation notes when live interaction is disruptive.
+2. **Investigation folder** — `F:\HDPOS_Files\HDPOS_Investigation\`
+   Cross-check screenshots, workflow reports, and other findings for the same screen/flow.
+3. **Apply to SmartPOS** — Map what the original does into this repo:
+   match behaviour in `ViewModels` / dialogs; match look via `Themes/Theme.xaml` and views; keep
+   keyboard shortcuts and captions aligned; never copy HDPOS/Hyper Drive branding, logos, or store data.
+   Report gaps as: original behaviour → SmartPOS today → what to change (or “parity OK”).
+4. **Automate only SmartPOS** — UI automation must **only** target the SmartPOS window. Post messages to
+   its handle (WM_KEYDOWN/WM_CHAR) and capture it with PrintWindow. Never use SendKeys, AppActivate or
+   full-screen capture: the user works on the same machine, and global input goes into their other apps.
+   Posted mouse clicks do not reach WPF, so ask before you drive the real mouse. If you cannot test an
+   action, report it as untested.
