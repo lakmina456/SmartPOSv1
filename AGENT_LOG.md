@@ -51,7 +51,9 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 1. **QA REVIEW.md F33–F60** on the running SmartPOS after this merge (Items, GRN, Stock, Customers…).
 2. **Finish Set-Up Settings children** on original (27 tiles, Cancel only) + optional safe-probe pages 2–4.
-3. **Deepen behaviour_map children** where needed (SIM with row selected, Spot apply→Cancel Spot enable; CSR GiftCard/SMS/Freight still U).
+3. **Deepen behaviour_map children** where needed (SIM with row selected, Spot apply→Cancel Spot enable; CSR GiftCard/SMS/Freight still U;
+   CSR By Item Name columns now live-verified in E-019). E-020 ran the E-019 flows in SmartPOS (UIA): they match; open gaps
+   listed in E-020 (Reference Number fill, Warehouse grey, Customer/Email/Mobile not filled from invoice, header clip in By Name grid).
 4. **Parity pass continued:** Receive Payment, Express Pay with lines (09–11 done).
 5. **Re-check screens 01 to 08** visually after merge.
 6. **Save flows on original** only with user approval.
@@ -116,6 +118,69 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
   Select Denomination → Currency Denominations; To Bank → Select Bank Branch.
 
 ## Entries (newest first)
+
+### E-021  2026-12-13  Claude Code (Sonnet 5.5)  Fix the five small CSR gaps from E-020
+- **Done:** (1) Reference Number stays blank after an invoice is picked (`SalesReturnViewModel.SelectInvoice`). (2) Warehouse box
+  white, still picker-only (`CompositeSalesReturnWindow.xaml`). (3) Change Item Quantity label has no `*`
+  (`DialogService.ChangeItemQuantity`; empty/zero still refused by its validator). (4) By Item Name grid header row 44px
+  (`SelectItemByNameWindow`). (5) Sales Executive lock is sticky: once an invoice is picked it stays greyed after Allow
+  (`_executiveLocked`; only the one live observation backs this, not whether untick re-enables it in the original).
+- **Checked:** `dotnet build` 0/0 to a scratch `OutDir`. UIA run on a fresh scratch SmartPOS: Reference blank, Sales Executive
+  disabled after Allow, Warehouse white, By Name headers fully visible (screenshots). The F2 label was **not** re-opened.
+- **Not done:** E-020 gaps 6 (status line), 7 (Select Item columns), 8 (customer fill, needs a seeded customer invoice).
+
+### E-020  2026-12-13  Claude Code (Sonnet 5.5)  Ran the E-019 CSR flows in SmartPOS and compared with the original
+- **Method:** launched my own scratch build (`OutDir` in the session scratchpad, not the user's exe) and drove only that
+  process with UI Automation (InvokePattern/ValuePattern/TogglePattern, PrintWindow). Stopped it after. Seeded invoices
+  `SP-I00011` (2 lines, no customer) and `SP-I00006` were used; nothing was saved.
+- **Matches the original (verified in SmartPOS):** initial enable state; Invoice Manager OK loads the invoice and enables
+  Select Item; Add All = 2 lines, totals 421.00, second Add All silent; F2 → `Change Item Quantity`, `Cannot Return more than
+  "2" quantity.`, dialog stays open; F3 above sold price → `Item 'Price' cannot be more than selected Item 'Price'.`, dialog
+  stays open; Allow ticked with lines clears grid/invoice and unlocks Select Item; Select Item OK adds 1 unit at catalog price;
+  By Item Name lists invoices (Total Records : 2), OK loads invoice + adds 1 unit; Cancel with lines → Confirm Exit, Yes closes.
+- **Gaps found (not fixed):** (1) Reference Number is filled with the invoice number; the original leaves it blank.
+  (2) Warehouse box is grey in SmartPOS, white in the original. (3) Customer/Email/Mobile were empty because the seeded invoice
+  has no customer; fill from a customer invoice **not tested**. (4) `Quantity : *` label in Change Item Quantity; original has no
+  star. (5) By Name grid header row is too short, titles clip. (6) Sales Executive stays editable after Allow; original stays grey.
+  (7) Status text line at bottom-left (not in original). (8) Select Item list is the plain picker, not the original's columns.
+- **Not tested:** original Sales Executive fill (SmartPOS invoice has none), Accept paths, Accept & Print, expiry Warning,
+  keyboard F-keys (UIA invoked buttons only), Edit Document dialog, Customer/Warehouse/Employee pickers.
+
+### E-019  2026-12-13  Claude Code (Sonnet 5.5)  CSR parity pass against the LIVE original
+- **Goal:** User asked for a full comparison of Composite Sales Return with the original (code vs map, plus the live app).
+- **Live original, probed through `tools/hdpos-audit/` posted input** (details in
+  `behaviour_map/09_Composite_Sales_Return/live_pass_2026-12-13.md`). Nothing saved; every dialog cancelled; CSR left via Confirm Exit - Yes.
+  I restored/maximised the HDPOS main window (`WM_SYSCOMMAND` restore + maximise), so its size may differ from before.
+- **Fixed in SmartPOS (from what the live app did):**
+  - Picking an invoice now fills **Sales Executive** from it and greys the box + `...` (`CanEditSalesExecutive`).
+  - Ticking **Allow to Return Without Invoice** with an invoice loaded drops the invoice, Invoice/Ref text and Customer (email, mobile, executive stay). Before, `_invoice` stayed set, so items still came from the invoice.
+  - **F2** without batches opens **Change Item Quantity** (`DialogService.ChangeItemQuantity`, a `DetailFormWindow`), Code/Name/Quantity, Change (F8)/Cancel. Batch items keep Enter Batch Quantity. Too much shows Information `Cannot Return more than "N" quantity.` and the dialog stays open (new `DetailFormWindow.InfoTitle`).
+  - **F3** above the sold price shows Information `Item 'Price' cannot be more than selected Item 'Price'.` inside the dialog (new `maxPrice` on `ChangePriceWindow`/`DialogService.ChangePrice`); before it closed first and used a different text.
+  - **Select Item By Name** now has the real columns (Inv Number, Invoice Status, Payment Status, Delivery Status, Total Item Qty, Grand Total, Invoice Date, Employee Login, Customer Name), footer `Total Records : N`, plain OK/Cancel, and OK adds one line of the picked item to the grid (`PickInvoiceByItem` returns invoice + item).
+- **Checked:** `dotnet build` 0 errors / 0 warnings (**verified**, scratch `OutDir`; the running SmartPOSv1.exe locks `bin\`).
+  Parity decisions come from live observation. **Not run:** the rebuilt SmartPOS was never opened, so none of these changes was exercised or compared visually.
+- **Already matched (read in code, not re-run in SmartPOS):** Add All twice (SmartPOS rebuilds the same lines, no message when something is left), View Sales Invoice with and without invoice, dirty-gated Confirm Exit text, Select Item OK adds one unit at the catalog price.
+- **Not checked / differs:** Select Item list is still the plain `PickerWindow` (original: Is Gift Card, Has Label... columns, Next Page, `Showing "21" Records`). Delivery Status text for undelivered ("Not Delivered") is a guess. Empty-OK message in By Item Name is ours. Sales Executive stays greyed after Allow in the original, ungreyed here. After Select Item OK the original focuses Search Code; not copied. Expiry Warning on Add All, Accept with lines, Accept & Print, Send Email/SMS: not probed (live database / print).
+
+### E-018  2026-12-13  Claude Code (Sonnet 5.5)  CSR: Select Item By Name + Select Item pickers
+- **Goal:** Finish the CSR parts E-017 left over ("By Item Name still opened the invoice picker"), from `behaviour_map/09_Composite_Sales_Return` (`069_by_item_name.png`, `110_select_item.png`, `button_audit/.../Select_Item_By_Name.md`).
+- **Done:**
+  - **By Item Name** now opens a new `Views/SelectItemByNameWindow.cs` (Barcode, Item Name `...`, SearchCode `...`,
+    "Show Sales Invoice List Made In Last [100] days", "Sales Invoice List :" grid, OK / Cancel). Pick an item, the grid lists
+    saved, non-canceled invoices of the last N days that contain it; OK loads the chosen invoice as the CSR source invoice.
+    Wired as `PickInvoiceByItemCommand` -> `DialogService.PickInvoiceByItem`.
+  - **Item Name / Search Code `...`** now open **Select Item** (`PickItemCommand` -> `DialogService.PickItem`, a `PickerWindow`
+    with Name / Barcode / Search Code), then add the line. Invoice mode lists the invoice's items only; Allow-without-invoice lists the catalog.
+  - `PickerWindow` got an optional `searchOf` argument so Search matches name + barcode + search code (before: code only).
+- **Checked:** `dotnet build` 0 errors / 0 warnings (**verified**, built to a scratch `OutDir` because the user's running
+  SmartPOSv1.exe (pid 30212) locked `bin\`; I did not stop it, so `bin\` still holds the old build).
+  **Not run:** the new dialogs were never opened, and no visual compare against 069/110 was done.
+- **Not checked / guessed:** the original's populated "Sales Invoice List" columns and what OK does with it were never probed
+  (only the empty dialog is in the map), so the columns (Invoice Number, Date, Customer, Item Qty, Total) and the empty-OK text
+  "Please select an invoice." are ours. Select Item in the original also has `!` (Advanced Search), `->` (Excel export),
+  Next Page, "Showing N Records" and an "Is Gift Card / Has Label" grid: not built (SmartPOS uses the plain `PickerWindow`).
+- **Left over:** probe the original's By Item Name with a populated list (needs user OK, live DB); Send Email / Send SMS (View mode) still "not built yet";
+  Accept & Print; live visual QA of the two new dialogs.
 
 ### E-017  2026-12-13  Cursor (Composer / Grok Build)  CSR toolbar: real HDPOS tax tiles + lookups
 - **Goal:** User hit "Item Discount is not built yet"; wants functions working; compare original.

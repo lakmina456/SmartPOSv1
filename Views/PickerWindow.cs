@@ -15,12 +15,16 @@ public sealed class PickerWindow : DialogBase
 {
     private readonly IList _rows;
     private readonly Func<object, string> _nameOf;
+    private readonly Func<object, string> _searchOf;
     private readonly DataGrid _grid;
     private readonly TextBox _search;
     private readonly TextBlock _records;
 
-    public PickerWindow(string title, IReadOnlyList<ReportColumn> columns, IList rows, Func<object, string> nameOf, string? current)
+    /// <param name="searchOf">Text the Search box matches against; defaults to the picked name.</param>
+    public PickerWindow(string title, IReadOnlyList<ReportColumn> columns, IList rows, Func<object, string> nameOf, string? current,
+        Func<object, string>? searchOf = null)
     {
+        _searchOf = searchOf ?? nameOf;
         Title = title;
         SizeToContent = SizeToContent.Manual;
         Width = Math.Max(360, columns.Sum(c => c.Width) + 40);
@@ -89,7 +93,7 @@ public sealed class PickerWindow : DialogBase
     private void Filter()
     {
         var q = _search.Text.Trim();
-        Show(_rows.Cast<object>().Where(r => q.Length == 0 || _nameOf(r).Contains(q, StringComparison.OrdinalIgnoreCase)).ToList());
+        Show(_rows.Cast<object>().Where(r => q.Length == 0 || _searchOf(r).Contains(q, StringComparison.OrdinalIgnoreCase)).ToList());
     }
 
     protected override void Accept()

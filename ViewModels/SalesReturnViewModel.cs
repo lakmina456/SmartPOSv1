@@ -126,6 +126,8 @@ public sealed class SalesReturnViewModel : ObservableObject
         AddByBarcodeCommand = new RelayCommand(AddByBarcode);
         AddByNameCommand = new RelayCommand(AddByName);
         AddByCodeCommand = new RelayCommand(AddByCode);
+        PickItemCommand = new RelayCommand(PickItem, () => IsEditable);
+        PickInvoiceByItemCommand = new RelayCommand(PickInvoiceByItem, () => IsEditable);
         ChangeQuantityCommand = new RelayCommand(ChangeQuantity, () => IsEditable);
         ChangePriceCommand = new RelayCommand(ChangePrice, () => IsEditable);
         RemoveItemCommand = new RelayCommand(RemoveItem, () => IsEditable);
@@ -242,6 +244,16 @@ public sealed class SalesReturnViewModel : ObservableObject
         set
         {
             if (!SetProperty(ref _allowWithoutInvoice, value)) return;
+            if (value && _invoice is not null)
+            {
+                // Live 13/12/2026: ticking Allow drops the invoice and its customer; email, mobile and executive stay.
+                _invoice = null;
+                InvoiceNumberText = "";
+                ReferenceNumber = "";
+                Customer = "";
+                OnPropertyChanged(nameof(Invoice));
+                OnPropertyChanged(nameof(CanEditSalesExecutive));
+            }
             if (Lines.Count > 0)
             {
                 // Lines from one source cannot mix with the other.
@@ -289,6 +301,10 @@ public sealed class SalesReturnViewModel : ObservableObject
     public decimal FreightCharge => 0;
     public decimal PackingCharge => 0;
     public string SalesExecutive { get => _salesExecutive; set => SetProperty(ref _salesExecutive, value); }
+
+    /// <summary>With an invoice the executive comes from it and the box and "..." are greyed (live 13/12/2026).</summary>
+    public bool CanEditSalesExecutive => IsEditable && !_executiveLocked;
+    private bool _executiveLocked;
     public string Notes { get => _notes; set => SetProperty(ref _notes, value); }
 
     public decimal TotalAmount => Lines.Sum(l => l.Amount);
@@ -306,6 +322,8 @@ public sealed class SalesReturnViewModel : ObservableObject
     public ICommand AddByBarcodeCommand { get; }
     public ICommand AddByNameCommand { get; }
     public ICommand AddByCodeCommand { get; }
+    public ICommand PickItemCommand { get; }
+    public ICommand PickInvoiceByItemCommand { get; }
     public ICommand ChangeQuantityCommand { get; }
     public ICommand ChangePriceCommand { get; }
     public ICommand RemoveItemCommand { get; }
@@ -339,6 +357,15 @@ public sealed class SalesReturnViewModel : ObservableObject
         if (_dialogs.PickSalesInvoice(_store, _register) is { } invoice) SelectInvoice(invoice);
     }
 
+    /// <summary>HDPOS By Item Name: Select Item By Name lists the invoices an item was sold on; the pick becomes the source invoice.</summary>
+    private void PickInvoiceByItem()
+    {
+        if (_dialogs.PickInvoiceByItem(_store, _catalog) is not { } pick) return;
+        SelectInvoice(pick.Invoice);
+        // Live 13/12/2026: OK also puts one unit of the chosen item on the grid.
+        if (_invoice == pick.Invoice) AddMatching(p => p.Code == pick.Item.Code, $"item \"{pick.Item.Name}\"");
+    }
+
     private void SelectInvoice(SavedInvoice invoice)
     {
         if (_invoice == invoice) return;
@@ -354,8 +381,12 @@ public sealed class SalesReturnViewModel : ObservableObject
         Customer = invoice.Customer;
         CustomerEmail = invoice.CustomerEmail;
         CustomerMobile = invoice.CustomerMobile;
-        ReferenceNumber = invoice.ReferenceNumber;
+        // Live 13/12/2026: the Reference Number box stays blank after an invoice is picked (it is for an outside reference).
+        ReferenceNumber = "";
+        _executiveLocked = true;
+        SalesExecutive = invoice.SalesExecutive;
         OnPropertyChanged(nameof(Invoice));
+        OnPropertyChanged(nameof(CanEditSalesExecutive));
         OnPropertyChanged(nameof(CanEnterItems));
         CommandManager.InvalidateRequerySuggested();
         Info($"Invoice {invoice.Number} of {invoice.SavedAt:dd/MM/yyyy HH:mm}, {invoice.Total:N2}. Scan the items being returned or press Add All Items.");
@@ -408,6 +439,15 @@ public sealed class SalesReturnViewModel : ObservableObject
         if (text.Length == 0) return;
         SearchCodeText = "";
         AddMatching(p => p.Code.Equals(text, StringComparison.OrdinalIgnoreCase), $"code \"{text}\"");
+    }
+
+    /// <summary>HDPOS Select Item (Item Name / Search Code "..."): pick from the invoice's items, or the catalog without invoice.</summary>
+    private void PickItem()
+    {
+        var items = _invoice is null
+            ? _catalog.All()
+            : _invoice.Lines.Select(l => l.Product).DistinctBy(p => p.Code).ToList();
+        if (_dialogs.PickItem(items) is { } product) AddMatching(p => p.Code == product.Code, $"item \"{product.Name}\"");
     }
 
     /// <summary>Adds one unit of the first matching item: from the invoice, or from the catalog without invoice.</summary>
@@ -464,10 +504,12 @@ public sealed class SalesReturnViewModel : ObservableObject
     private void ChangeQuantity()
     {
         if (RequireSelectionOrSilent() is not { } line) return;
-        if (_dialogs.EnterQuantity(line.Line) is not { } qty) return;
+        // HDPOS: items with batches use Enter Batch Quantity, the rest Change Item Quantity (which refuses too much itself).
+        var batched = line.Line.Product.Flags.HasFlag(ItemFlags.HasManualBatch) || line.Line.Product.Flags.HasFlag(ItemFlags.HasAutoBatch);
+        if ((batched ? _dialogs.EnterQuantity(line.Line) : _dialogs.ChangeItemQuantity(line.Line, line.MaxQuantity)) is not { } qty) return;
         if (qty > line.MaxQuantity)
         {
-            _dialogs.Info("Information", $"{line.ItemName}: only {line.MaxQuantity:0.###} can be returned from {_invoice?.Number}.");
+            _dialogs.Info("Information", $"Cannot Return more than \"{line.MaxQuantity:0.###}\" quantity.");
             return;
         }
         line.Line.Quantity = qty;
@@ -477,12 +519,8 @@ public sealed class SalesReturnViewModel : ObservableObject
     private void ChangePrice()
     {
         if (RequireSelectionOrSilent() is not { } line) return;
-        if (_dialogs.ChangePrice(line.Line) is not { } change) return;
-        if (change.Price > line.SoldPrice)
-        {
-            _dialogs.Info("Information", $"{line.ItemName}: the refund price cannot be more than the selling price {line.SoldPrice:N2}.");
-            return;
-        }
+        // Without invoice the sold price is the catalog price, so the same cap applies (dialog shows the HDPOS Information box).
+        if (_dialogs.ChangePrice(line.Line, line.SoldPrice) is not { } change) return;
         line.Line.UnitPrice = change.Price;
         Info($"{line.ItemName}: refund price set to {change.Price:N2}.");
     }

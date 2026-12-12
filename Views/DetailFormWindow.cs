@@ -70,6 +70,9 @@ public sealed class DetailFormWindow : DialogBase
     private readonly Func<DetailFormWindow, string?>? _validate;
     private readonly bool _readOnly;
 
+    /// <summary>When set, a validation error opens an Information box with this title instead of a Warning titled like the form.</summary>
+    public string? InfoTitle { get; init; }
+
     public DetailFormWindow(string title, IReadOnlyList<DetailSection> sections, bool readOnly = false,
         Func<DetailFormWindow, string?>? validate = null, string acceptText = "Save (F8)", double width = 0, double height = 0,
         IReadOnlyList<(string Text, Action<DetailFormWindow> Click)>? extraButtons = null)
@@ -339,7 +342,8 @@ public sealed class DetailFormWindow : DialogBase
         }
         if (_validate?.Invoke(this) is { } error)
         {
-            MessageWindow.ShowWarning(this, Title, error);
+            if (InfoTitle is not null) MessageWindow.ShowInfo(this, InfoTitle, error);
+            else MessageWindow.ShowWarning(this, Title, error);
             return;
         }
         DialogResult = true;

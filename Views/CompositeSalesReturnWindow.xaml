@@ -91,13 +91,13 @@
                              Text="{Binding ItemNameText, UpdateSourceTrigger=PropertyChanged}" KeyDown="Entry_KeyDown"
                              Tag="{Binding AddByNameCommand}"/>
                     <Button Grid.Row="1" Grid.Column="2" Style="{StaticResource LookupButton}" Width="14" Height="17" Content="..."
-                            Command="{Binding AddByNameCommand}"/>
+                            Command="{Binding PickItemCommand}"/>
                     <TextBlock Grid.Row="2" Text="Search Code :" Style="{StaticResource FieldLabel}"/>
                     <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource EntryTextBox}" Height="17"
                              Text="{Binding SearchCodeText, UpdateSourceTrigger=PropertyChanged}" KeyDown="Entry_KeyDown"
                              Tag="{Binding AddByCodeCommand}"/>
                     <Button Grid.Row="2" Grid.Column="2" Style="{StaticResource LookupButton}" Width="14" Height="17" Content="..."
-                            Command="{Binding AddByCodeCommand}"/>
+                            Command="{Binding PickItemCommand}"/>
                 </Grid>
             </GroupBox>
 
@@ -124,6 +124,7 @@
                            HorizontalAlignment="Right" Foreground="{StaticResource MutedTextBrush}"/>
                 <TextBlock Grid.Row="2" Text="Warehouse :" Style="{StaticResource FieldLabel}"/>
                 <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource EntryTextBox}" Height="17" IsReadOnly="True"
+                         Background="White" Foreground="Black"
                          IsEnabled="{Binding IsEditable}" Text="{Binding Warehouse, Mode=OneWay}"/>
                 <Button Grid.Row="2" Grid.Column="2" Style="{StaticResource LookupButton}" Width="14" Height="17" Content="..."
                         IsEnabled="{Binding IsEditable}" Command="{Binding PickWarehouseCommand}"/>
@@ -161,7 +162,7 @@
                     </Button>
                     <StackPanel Grid.Row="2" Grid.ColumnSpan="4" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,3,0,0">
                         <Button Content="By Item Name" Style="{StaticResource PlainButton}" Padding="14,1"
-                                Command="{Binding PickInvoiceCommand}"/>
+                                Command="{Binding PickInvoiceByItemCommand}"/>
                         <!-- View Sales Return only (0012) -->
                         <Button Content="Select Item label" Style="{StaticResource PlainButton}" Padding="8,1" Margin="10,0,0,0"
                                 Visibility="{Binding IsViewMode, Converter={StaticResource BoolToVisibility}}"
@@ -262,10 +263,10 @@
                 <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource NumberTextBox}" Height="17" IsReadOnly="True"
                          Background="{StaticResource ReadOnlyBackBrush}" Text="{Binding PackingCharge, StringFormat=N2, Mode=OneWay}"/>
                 <TextBlock Grid.Row="3" Text="Sales Executive :" Style="{StaticResource FieldLabel}"/>
-                <TextBox Grid.Row="3" Grid.Column="1" Style="{StaticResource EntryTextBox}" Height="17" IsEnabled="{Binding IsEditable}"
+                <TextBox Grid.Row="3" Grid.Column="1" Style="{StaticResource EntryTextBox}" Height="17" IsEnabled="{Binding CanEditSalesExecutive}"
                          Text="{Binding SalesExecutive, UpdateSourceTrigger=PropertyChanged}"/>
                 <Button Grid.Row="3" Grid.Column="2" Style="{StaticResource LookupButton}" Width="14" Height="17" Content="..."
-                        IsEnabled="{Binding IsEditable}" Command="{Binding PickSalesExecutiveCommand}"/>
+                        IsEnabled="{Binding CanEditSalesExecutive}" Command="{Binding PickSalesExecutiveCommand}"/>
                 <DockPanel Grid.Row="4" Grid.ColumnSpan="3" Margin="0,4,0,0">
                     <TextBlock DockPanel.Dock="Top" Text="Notes" Margin="0,0,0,2"/>
                     <Button DockPanel.Dock="Right" Style="{StaticResource PlainButton}" Margin="6,0,0,0" Width="56" Height="40"

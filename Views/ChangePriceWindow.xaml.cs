@@ -17,10 +17,14 @@ public partial class ChangePriceWindow : DialogBase
     private readonly decimal _taxFactor;
     private bool _syncing;
 
-    public ChangePriceWindow(InvoiceLine line)
+    private readonly decimal? _maxPrice;
+
+    /// <param name="maxPrice">Highest price Change may accept (a sales return cannot refund above the sold price); null for no cap.</param>
+    public ChangePriceWindow(InvoiceLine line, decimal? maxPrice = null)
     {
         InitializeComponent();
         _line = line;
+        _maxPrice = maxPrice;
         _taxFactor = 1 + line.Product.TaxRate / 100m;
 
         CodeText.Text = line.Product.Code;
@@ -57,6 +61,14 @@ public partial class ChangePriceWindow : DialogBase
         }
         price = Math.Round(price, 2);
         mrp = Math.Round(mrp, 2);
+        if (_maxPrice is { } max && price > max)
+        {
+            // HDPOS (Composite Sales Return, live 13/12/2026): Information box, the dialog stays open.
+            MessageWindow.ShowInfo(this, "Information", "Item 'Price' cannot be more than selected Item 'Price'.");
+            PriceBox.Focus();
+            PriceBox.SelectAll();
+            return;
+        }
         if (price > mrp)
         {
             ShowMessage($"Price {Format(price)} is more than MRP {Format(mrp)}. Raise the MRP first.", error: true);

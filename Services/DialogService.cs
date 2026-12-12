@@ -37,10 +37,29 @@ public sealed class DialogService
         return ShowModal(dialog) == true ? dialog.Quantity : null;
     }
 
-    public PriceChange? ChangePrice(InvoiceLine line)
+    public PriceChange? ChangePrice(InvoiceLine line, decimal? maxPrice = null)
     {
-        var dialog = new ChangePriceWindow(line);
+        var dialog = new ChangePriceWindow(line, maxPrice);
         return ShowModal(dialog) == true ? dialog.Result : null;
+    }
+
+    /// <summary>
+    /// Change Item Quantity (CSR F2 on an item without batches, live 13/12/2026): Code, Name, Quantity + unit, Change (F8) / Cancel.
+    /// Above <paramref name="max"/> an Information box says so and the dialog stays open. Null when cancelled.
+    /// </summary>
+    public decimal? ChangeItemQuantity(InvoiceLine line, decimal max)
+    {
+        var form = new DetailFormWindow("Change Item Quantity",
+        [
+            new DetailSection(null, 0,
+                new DetailField("code", "Code", line.Product.Code, DetailKind.Label),
+                new DetailField("name", "Name", line.Product.Name, DetailKind.Label),
+                new DetailField("qty", "Quantity", line.Quantity.ToString("0.###", System.Globalization.CultureInfo.CurrentCulture), DetailKind.Number)
+                { Suffix = line.Product.Unit, BoxWidth = 60 }),
+        ], validate: f => f["qty"].Number <= 0 ? "Enter a quantity more than zero."
+                         : f["qty"].Number > max ? $"Cannot Return more than \"{max:0.###}\" quantity." : null,
+            acceptText: "Change (F8)") { InfoTitle = "Information" };
+        return ShowModal(form) == true ? form["qty"].Number : null;
     }
 
     public HeldInvoice? PickHeldInvoice(IReadOnlyList<HeldInvoice> heldInvoices)
@@ -85,6 +104,24 @@ public sealed class DialogService
     {
         var dialog = new SalesInvoiceManagerWindow(new SalesInvoiceManagerContext(store, [], register), isPicker: true);
         return ShowModal(dialog) == true ? dialog.SelectedInvoice : null;
+    }
+
+    /// <summary>Select Item By Name (CSR By Item Name): the saved invoice an item was sold on. Null when cancelled.</summary>
+    public (SavedInvoice Invoice, Product Item)? PickInvoiceByItem(StoreData store, ProductCatalog catalog)
+    {
+        var dialog = new SelectItemByNameWindow(store, catalog, this);
+        return ShowModal(dialog) == true && dialog.SelectedInvoice is { } invoice && dialog.SelectedItem is { } item ? (invoice, item) : null;
+    }
+
+    /// <summary>Select Item (CSR Item Name / Search Code "..."): item list with a Search box. Null when cancelled.</summary>
+    public Product? PickItem(IReadOnlyList<Product> items)
+    {
+        var picker = new PickerWindow("Select Item",
+        [
+            new ReportColumn("Name", "Name", 230), new ReportColumn("Barcode", "Barcode", 100),
+            new ReportColumn("Search Code", "SearchCode", 100),
+        ], items.ToList(), o => ((Product)o).Code, null, o => $"{((Product)o).Name} {((Product)o).Barcode} {((Product)o).SearchCode}");
+        return ShowModal(picker) == true && picker.SelectedName is { } code ? items.FirstOrDefault(p => p.Code == code) : null;
     }
 
     public void ShowInvoiceDetails(SavedInvoice invoice, StoreData store, CashRegisterInfo register) =>
