@@ -1,0 +1,161 @@
+<v:DialogBase x:Class="SmartPOSv1.Views.ItemFormWindow"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:v="clr-namespace:SmartPOSv1.Views"
+              Title="Add New Item" FontSize="11" Background="White">
+    <!-- Reference: 07_Items/0054 (empty), 0057 (filled: TEST_Demo Biscuit 100g). Dialog 711 x 580 px at 1456 wide,
+         1 px = 1.32 WPF, so the client area is 937 x 739. Every control sits where the reference has it (a Canvas,
+         coordinates worked out from the reference crop by a script; see REVIEW.md F35). Edit Item and View Item use
+         the same form. -->
+    <v:DialogBase.Resources>
+        <Style x:Key="ItemBox" TargetType="TextBox">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Padding" Value="1,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="BorderBrush" Value="#7A7A7A"/>
+        </Style>
+        <!-- Light grey Windows button (Define my own, Item Name Template, "...") -->
+        <Style x:Key="FormButton" TargetType="Button">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Padding" Value="1,0"/>
+            <Setter Property="Background" Value="#F4F4F4"/>
+            <Setter Property="BorderBrush" Value="#ADADAD"/>
+        </Style>
+        <!-- 12 px coloured picture tiles with a white glyph -->
+        <Style x:Key="MiniPictureTile" TargetType="Button">
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="2">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </v:DialogBase.Resources>
+    <Canvas x:Name="Form" Width="937" Height="739">
+            <!-- Picture: three small tiles (add / remove / save picture), the picture box, the camera button -->
+            <Button Canvas.Left="15" Canvas.Top="18" Width="16" Height="16" Style="{StaticResource MiniPictureTile}" Background="#2EA82E" ToolTip="Add Picture" Click="AddPicture_Click"><Path Data="M2,6 H10 M6,2 V10" Stroke="White" StrokeThickness="2" Width="12" Height="12"/></Button>
+            <Button Canvas.Left="37" Canvas.Top="18" Width="16" Height="16" Style="{StaticResource MiniPictureTile}" Background="#D7262E" ToolTip="Remove Picture" Click="RemovePicture_Click"><Path Data="M2,6 H10" Stroke="White" StrokeThickness="2" Width="12" Height="12"/></Button>
+            <Button Canvas.Left="59" Canvas.Top="18" Width="16" Height="16" Style="{StaticResource MiniPictureTile}" Background="#1E78D2" ToolTip="Save Picture As" Click="SavePicture_Click"><Path Data="M6,2 V8 M3,5.5 L6,8.5 L9,5.5 M2.5,10 H9.5" Stroke="White" StrokeThickness="2" Width="12" Height="12"/></Button>
+            <Border Canvas.Left="11" Canvas.Top="37" Width="267" Height="156" Background="#D3D3D3">
+                <Image x:Name="PictureImage" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+            </Border>
+            <Button x:Name="CameraButton" Canvas.Left="84" Canvas.Top="202" Width="119" Height="42" Style="{StaticResource FormButton}" Click="NotBuilt_Click" Tag="Take Picture with Attached Camera"><TextBlock Text="Take Picture with Attached Camera" TextWrapping="Wrap" TextAlignment="Center"/></Button>
+            <TextBlock Canvas.Left="12" Canvas.Top="264" Text="Opening Stock :"/>
+            <Button x:Name="OpeningStockButton" Canvas.Left="98" Canvas.Top="263" Width="128" Height="21" Style="{StaticResource FormButton}" Click="OpeningStock_Click">Add Opening Stock</Button>
+            <TextBlock x:Name="OpeningStockText" Canvas.Left="236" Canvas.Top="264" Text="Qty"/>
+            <TextBlock Canvas.Left="12" Canvas.Top="294" Text="HSN/SAC :"/>
+            <TextBox x:Name="HsnBox" Canvas.Left="74" Canvas.Top="293" Width="199" Height="21" Style="{StaticResource ItemBox}"/>
+            <TextBlock Canvas.Left="9" Canvas.Top="352" Text="Keywords :"/>
+            <TextBox x:Name="KeywordsBox" Canvas.Left="65" Canvas.Top="351" Width="92" Height="19" Style="{StaticResource ItemBox}"/>
+            <TextBlock Canvas.Left="162" Canvas.Top="352" Text="Display Index :"/>
+            <TextBox x:Name="DisplayIndexBox" Canvas.Left="234" Canvas.Top="351" Width="40" Height="19" Style="{StaticResource ItemBox}" TextAlignment="Right"/>
+            <TextBlock Canvas.Left="9" Canvas.Top="375" Text="Accessories Keywords :"/>
+            <TextBox x:Name="AccessoriesBox" Canvas.Left="128" Canvas.Top="374" Width="145" Height="19" Style="{StaticResource ItemBox}"/>
+            <TextBlock Canvas.Left="9" Canvas.Top="400" Text="Maximum Sales Qty In Eshop Invoice :"/>
+            <TextBox x:Name="MaxEshopBox" Canvas.Left="193" Canvas.Top="399" Width="81" Height="19" Style="{StaticResource ItemBox}" TextAlignment="Right"/>
+            <RadioButton x:Name="DescriptionRadio" Canvas.Left="11" Canvas.Top="422" Content="Item Description" IsChecked="True" Click="DescriptionRadio_Click"/>
+            <RadioButton x:Name="WebsiteRadio" Canvas.Left="116" Canvas.Top="422" Content="Item Description For Website" Click="DescriptionRadio_Click"/>
+            <TextBox x:Name="DescriptionBox" Canvas.Left="9" Canvas.Top="442" Width="264" Height="50" Style="{StaticResource ItemBox}" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Visible" LostFocus="DescriptionBox_LostFocus"/>
+            <TextBlock Canvas.Left="7" Canvas.Top="502" Text="Preferred Supplier :"/>
+            <TextBox x:Name="SupplierBox" Canvas.Left="107" Canvas.Top="499" Width="139" Height="21" Style="{StaticResource ItemBox}"/>
+            <Button x:Name="SupplierLookup" Canvas.Left="248" Canvas.Top="499" Width="24" Height="21" Style="{StaticResource FormButton}" Content="..." Click="Supplier_Click" ToolTip="Pick Preferred Supplier"/>
+            <Button Canvas.Left="11" Canvas.Top="527" Width="127" Height="21" Style="{StaticResource FormButton}" Click="NotBuilt_Click" IsEnabled="False" Tag="Attachments" ToolTip="Attachments open once the item is created">Attachments</Button>
+            <Button x:Name="ItemFieldsButton" Canvas.Left="145" Canvas.Top="527" Width="128" Height="21" Style="{StaticResource FormButton}" Click="NotBuilt_Click" Tag="Item Fields">Item Fields</Button>
+            <Border Canvas.Left="9" Canvas.Top="561" Width="913" Height="138" BorderBrush="#D0D0D0" BorderThickness="1"/>
+            <TextBlock Canvas.Left="15" Canvas.Top="554" Text="User Field List" Background="White" Padding="2,0"/>
+            <TextBlock Canvas.Left="18" Canvas.Top="578" Text="Brand :"/>
+            <TextBox x:Name="BrandBox" Canvas.Left="61" Canvas.Top="576" Width="124" Height="19" Style="{StaticResource ItemBox}"/>
+            <Button x:Name="BrandLookup" Canvas.Left="187" Canvas.Top="576" Width="22" Height="19" Style="{StaticResource FormButton}" Content="..." Click="Brand_Click" ToolTip="Pick Brand"/>
+            <TextBlock Canvas.Left="244" Canvas.Top="578" Text="Type :"/>
+            <TextBox x:Name="TypeBox" Canvas.Left="282" Canvas.Top="576" Width="124" Height="19" Style="{StaticResource ItemBox}"/>
+            <Button x:Name="TypeLookup" Canvas.Left="409" Canvas.Top="576" Width="22" Height="19" Style="{StaticResource FormButton}" Content="..." Click="Type_Click" ToolTip="Pick Type"/>
+            <!-- Names, barcode, category -->
+            <TextBlock Canvas.Left="129" Canvas.Top="18" Width="257" TextAlignment="Right" Text="Barcode :"/>
+            <TextBox x:Name="BarcodeBox" Canvas.Left="396" Canvas.Top="16" Width="210" Height="21" Style="{StaticResource ItemBox}" IsReadOnly="True" Background="#E8E8E8"/>
+            <Button x:Name="DefineBarcodeButton" Canvas.Left="610" Canvas.Top="15" Width="96" Height="22" Style="{StaticResource FormButton}" Click="DefineBarcode_Click" ToolTip="Type your own barcode instead of the automatic one">Define my own</Button>
+            <Button Canvas.Left="902" Canvas.Top="16" Style="{StaticResource HelpTile}" ToolTip="Shortcut keys" Click="Help_Click"/>
+            <TextBlock Canvas.Left="129" Canvas.Top="43" Width="257" TextAlignment="Right" Text="Name :"/>
+            <TextBox x:Name="NameBox" Canvas.Left="396" Canvas.Top="41" Width="387" Height="21" Style="{StaticResource ItemBox}" TextChanged="NameBox_TextChanged"/>
+            <Button Canvas.Left="791" Canvas.Top="41" Width="132" Height="21" Style="{StaticResource FormButton}" Click="NotBuilt_Click" Tag="Item Name Template">Item Name Template</Button>
+            <TextBlock Canvas.Left="129" Canvas.Top="70" Width="257" TextAlignment="Right" Text="Item Unique Name :"/>
+            <TextBlock x:Name="UniqueNameText" Canvas.Left="396" Canvas.Top="70"/>
+            <TextBlock Canvas.Left="129" Canvas.Top="95" Width="257" TextAlignment="Right" Text="Item Group Name :"/>
+            <TextBlock x:Name="GroupNameText" Canvas.Left="396" Canvas.Top="95"/>
+            <Button Canvas.Left="764" Canvas.Top="94" Width="127" Height="21" Style="{StaticResource FormButton}" Click="NotBuilt_Click" Tag="Group Name Template">Group Name Template</Button>
+            <Button Canvas.Left="900" Canvas.Top="94" Width="21" Height="21" Style="{StaticResource FormButton}" Click="ResetGroupName_Click" ToolTip="Use the item name as the group name">!</Button>
+            <TextBlock Canvas.Left="129" Canvas.Top="115" Width="257" TextAlignment="Right" Text="Name In&#x0a;Regional Language :" LineHeight="12" LineStackingStrategy="BlockLineHeight"/>
+            <TextBox x:Name="RegionalBox" Canvas.Left="396" Canvas.Top="123" Width="445" Height="21" Style="{StaticResource ItemBox}"/>
+            <Button Canvas.Left="850" Canvas.Top="123" Width="73" Height="21" Style="{StaticResource FormButton}" Click="NotBuilt_Click" Tag="Regional Language Settings">Settings...</Button>
+            <TextBlock Canvas.Left="129" Canvas.Top="150" Width="257" TextAlignment="Right" Text="Category :"/>
+            <TextBox x:Name="CategoryBox" Canvas.Left="396" Canvas.Top="148" Width="183" Height="19" Style="{StaticResource ItemBox}"/>
+            <Button x:Name="CategoryLookup" Canvas.Left="585" Canvas.Top="148" Width="21" Height="19" Style="{StaticResource FormButton}" Content="..." Click="Category_Click" ToolTip="Pick Category (Category Manager)"/>
+            <TextBlock Canvas.Left="458" Canvas.Top="150" Width="257" TextAlignment="Right" Text="Search Code :"/>
+            <TextBox x:Name="SearchCodeBox" Canvas.Left="723" Canvas.Top="148" Width="199" Height="19" Style="{StaticResource ItemBox}"/>
+            <Border Canvas.Left="282" Canvas.Top="187" Width="640" Height="146" BorderBrush="#D0D0D0" BorderThickness="1"/>
+            <TextBlock Canvas.Left="288" Canvas.Top="180" Text="Item Attributes" Background="White" Padding="2,0"/>
+            <CheckBox x:Name="ActiveCheck" Canvas.Left="294" Canvas.Top="194" Content="Is Active" Foreground="Chocolate" IsChecked="True" Click="Attribute_Click"/>
+            <CheckBox x:Name="NotForSaleCheck" Canvas.Left="368" Canvas.Top="194" Content="Not For Sale" Foreground="Chocolate" Click="Attribute_Click"/>
+            <CheckBox x:Name="PurchasedCheck" Canvas.Left="463" Canvas.Top="194" Content="Is Purchased" Foreground="Chocolate" IsChecked="True" Click="Attribute_Click"/>
+            <CheckBox x:Name="ServiceCheck" Canvas.Left="554" Canvas.Top="194" Content="Is Service Item" Foreground="Chocolate" Click="Attribute_Click"/>
+            <CheckBox x:Name="BomCheck" Canvas.Left="294" Canvas.Top="212" Content="HasBOM" Foreground="DodgerBlue" Click="Attribute_Click"/>
+            <CheckBox x:Name="AutoMakeCheck" Canvas.Left="368" Canvas.Top="212" Content="Is Auto Make" Foreground="DodgerBlue" Click="Attribute_Click"/>
+            <CheckBox x:Name="AutoBreakCheck" Canvas.Left="463" Canvas.Top="212" Content="Is Auto Break" Foreground="DodgerBlue" Click="Attribute_Click"/>
+            <CheckBox x:Name="SortableCheck" Canvas.Left="554" Canvas.Top="212" Content="Is Sortable Item" Foreground="DodgerBlue" Click="Attribute_Click"/>
+            <CheckBox x:Name="ManualBatchCheck" Canvas.Left="653" Canvas.Top="212" Content="Has Manual Batch" Foreground="Purple" Click="Attribute_Click"/>
+            <CheckBox x:Name="AutoBatchCheck" Canvas.Left="770" Canvas.Top="212" Content="Has Auto Batch" Foreground="Purple" Click="Attribute_Click"/>
+            <CheckBox x:Name="GiftCardCheck" Canvas.Left="294" Canvas.Top="231" Content="Is Gift Card" Foreground="Green" Click="Attribute_Click"/>
+            <CheckBox x:Name="TimeTokenCheck" Canvas.Left="770" Canvas.Top="231" Content="Create Time Token" Foreground="#8F86E0" Click="Attribute_Click"/>
+            <CheckBox x:Name="LabelCheck" Canvas.Left="294" Canvas.Top="252" Content="Has Label" Foreground="Salmon" Click="Attribute_Click"/>
+            <CheckBox x:Name="StickerCheck" Canvas.Left="653" Canvas.Top="252" Content="Need To Print Barcode Sticker" Foreground="#E0301E" IsChecked="True" Click="Attribute_Click"/>
+            <CheckBox x:Name="MeasuredCheck" Canvas.Left="294" Canvas.Top="272" Content="Is Measured at the time of sale" Foreground="DarkGoldenrod" Click="Attribute_Click"/>
+            <CheckBox x:Name="DenominationCheck" Canvas.Left="463" Canvas.Top="272" Content="Use Measuring denomination" Foreground="DarkGoldenrod" Click="Attribute_Click"/>
+            <CheckBox x:Name="ScaleCheck" Canvas.Left="653" Canvas.Top="272" Content="Weighing scale used while selling" Foreground="DarkGoldenrod" Click="Attribute_Click"/>
+            <CheckBox x:Name="KitCheck" Canvas.Left="294" Canvas.Top="290" Content="Is a Kit" Foreground="Chocolate" Click="Attribute_Click"/>
+            <CheckBox x:Name="OnlyOnlineCheck" Canvas.Left="294" Canvas.Top="310" Content="Only For Online Shop" Foreground="LightSeaGreen" Click="Attribute_Click"/>
+            <CheckBox x:Name="NotOnlineCheck" Canvas.Left="421" Canvas.Top="310" Content="Not For Online Shop" Foreground="LightSeaGreen" Click="Attribute_Click"/>
+            <CheckBox x:Name="EshopStockCheck" Canvas.Left="554" Canvas.Top="310" Content="Allow to purchase on eShop when not in stock" Foreground="LightSeaGreen" Click="Attribute_Click"/>
+            <CheckBox x:Name="VariantCheck" Canvas.Left="810" Canvas.Top="313" Content="Has Variant" Foreground="MediumBlue" Click="Attribute_Click"/>
+            <Border Canvas.Left="286" Canvas.Top="344" Width="304" Height="68" BorderBrush="#D0D0D0" BorderThickness="1"/>
+            <TextBlock Canvas.Left="292" Canvas.Top="337" Text="Tax Detail" Background="White" Padding="2,0"/>
+            <TextBlock Canvas.Left="169" Canvas.Top="347" Width="257" TextAlignment="Right" Text="Tax paid while purchasing :"/>
+            <TextBox x:Name="PurchaseTaxBox" Canvas.Left="433" Canvas.Top="346" Width="121" Height="19" Style="{StaticResource ItemBox}"/>
+            <Button x:Name="PurchaseTaxLookup" Canvas.Left="558" Canvas.Top="346" Width="22" Height="19" Style="{StaticResource FormButton}" Content="..." Click="PurchaseTax_Click" ToolTip="Pick Purchase Tax (Tax Manager)"/>
+            <TextBlock Canvas.Left="169" Canvas.Top="371" Width="257" TextAlignment="Right" Text="Tax collected while selling :"/>
+            <TextBox x:Name="SalesTaxBox" Canvas.Left="433" Canvas.Top="370" Width="121" Height="19" Style="{StaticResource ItemBox}" LostFocus="Price_LostFocus"/>
+            <Button x:Name="SalesTaxLookup" Canvas.Left="558" Canvas.Top="370" Width="22" Height="19" Style="{StaticResource FormButton}" Content="..." Click="SalesTax_Click" ToolTip="Pick Sales Tax (Tax Manager)"/>
+            <CheckBox x:Name="IncludesTaxCheck" Canvas.Left="428" Canvas.Top="392" Content="My Sales Price Includes Tax" Foreground="Black" IsChecked="True" Click="IncludesTax_Click"/>
+            <Border Canvas.Left="282" Canvas.Top="421" Width="301" Height="103" BorderBrush="#D0D0D0" BorderThickness="1"/>
+            <TextBlock Canvas.Left="288" Canvas.Top="414" Text="Packaging" Background="White" Padding="2,0"/>
+            <TextBlock Canvas.Left="165" Canvas.Top="438" Width="257" TextAlignment="Right" Text="Purchase Measuring Unit :"/>
+            <TextBox x:Name="PurchaseUnitBox" Canvas.Left="429" Canvas.Top="437" Width="104" Height="19" Style="{StaticResource ItemBox}"/>
+            <Button x:Name="PurchaseUnitLookup" Canvas.Left="537" Canvas.Top="437" Width="22" Height="19" Style="{StaticResource FormButton}" Content="..." Click="PurchaseUnit_Click" ToolTip="Pick Purchase Measuring Unit"/>
+            <TextBlock Canvas.Left="165" Canvas.Top="466" Width="257" TextAlignment="Right" Text="Sales Measuring Unit :"/>
+            <TextBox x:Name="SalesUnitBox" Canvas.Left="429" Canvas.Top="465" Width="104" Height="19" Style="{StaticResource ItemBox}" LostFocus="SalesUnit_LostFocus"/>
+            <Button x:Name="SalesUnitLookup" Canvas.Left="537" Canvas.Top="465" Width="22" Height="19" Style="{StaticResource FormButton}" Content="..." Click="SalesUnit_Click" ToolTip="Pick Sales Measuring Unit"/>
+            <TextBlock Canvas.Left="292" Canvas.Top="495" Text="1  Purchase unit is equal to :"/>
+            <TextBox x:Name="UnitsPerBox" Canvas.Left="430" Canvas.Top="494" Width="33" Height="19" Style="{StaticResource ItemBox}" TextAlignment="Right"/>
+            <TextBlock Canvas.Left="475" Canvas.Top="495" Text="Sales Units."/>
+            <Border Canvas.Left="591" Canvas.Top="421" Width="331" Height="103" BorderBrush="#D0D0D0" BorderThickness="1"/>
+            <TextBlock Canvas.Left="597" Canvas.Top="414" Text="Pricing" Background="White" Padding="2,0"/>
+            <TextBlock Canvas.Left="481" Canvas.Top="432" Width="257" TextAlignment="Right" Text="Last Purchase  Unit Price :"/>
+            <TextBox x:Name="PurchasePriceBox" Canvas.Left="746" Canvas.Top="430" Width="98" Height="19" Style="{StaticResource ItemBox}" TextAlignment="Right"/>
+            <TextBlock Canvas.Left="481" Canvas.Top="455" Width="257" TextAlignment="Right" Text="Sales Price Before Tax" Foreground="#A0A0A0"/>
+            <TextBox x:Name="BeforeTaxBox" Canvas.Left="746" Canvas.Top="454" Width="124" Height="19" Style="{StaticResource ItemBox}" TextAlignment="Right" IsReadOnly="True" IsTabStop="False" Background="#E8E8E8" Foreground="#808080"/>
+            <TextBlock Canvas.Left="481" Canvas.Top="480" Width="257" TextAlignment="Right" Text="Sales Price (My MRP) :"/>
+            <TextBox x:Name="SalesPriceBox" Canvas.Left="746" Canvas.Top="479" Width="124" Height="19" Style="{StaticResource ItemBox}" TextAlignment="Right" LostFocus="Price_LostFocus"/>
+            <TextBlock Canvas.Left="481" Canvas.Top="504" Width="257" TextAlignment="Right" Text="MRP (Printed MRP) :"/>
+            <TextBox x:Name="MrpBox" Canvas.Left="746" Canvas.Top="503" Width="124" Height="19" Style="{StaticResource ItemBox}" TextAlignment="Right"/>
+            <Button x:Name="FillMrpButton" Canvas.Left="606" Canvas.Top="502" Width="22" Height="22" Style="{StaticResource FillArrowButton}" ToolTip="Copy the Sales Price into MRP" Click="FillMrp_Click"/>
+            <Button x:Name="ItemPriceButton" Canvas.Left="876" Canvas.Top="470" Width="40" Height="52" Style="{StaticResource FormButton}" Click="NotBuilt_Click" Tag="Add Item Price" ToolTip="Price levels for customer groups"><TextBlock Text="Add Item Price" TextWrapping="Wrap" TextAlignment="Center"/></Button>
+            <!-- Green buttons at the bottom right -->
+            <Button x:Name="CloneButton" Canvas.Left="484" Canvas.Top="705" Width="119" Height="25" MinWidth="0" Margin="0" Padding="0" FontSize="11" Style="{StaticResource DialogButton}" Content="Create &amp; Clone (F6)" Click="Clone_Click"/>
+            <Button x:Name="ContinueButton" Canvas.Left="615" Canvas.Top="705" Width="135" Height="25" MinWidth="0" Margin="0" Padding="0" FontSize="11" Style="{StaticResource DialogButton}" Content="Create &amp; Continue (F7)" Click="Continue_Click"/>
+            <Button x:Name="CreateButton" Canvas.Left="756" Canvas.Top="705" Width="79" Height="25" MinWidth="0" Margin="0" Padding="0" FontSize="11" Style="{StaticResource DialogButton}" Content="Create (F8)" Click="Accept_Click"/>
+            <Button x:Name="CancelButton" Canvas.Left="843" Canvas.Top="705" Width="78" Height="25" MinWidth="0" Margin="0" Padding="0" FontSize="11" Style="{StaticResource DialogButton}" Content="Cancel" Click="Cancel_Click"/>
+    </Canvas>
+</v:DialogBase>

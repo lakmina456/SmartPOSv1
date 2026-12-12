@@ -321,7 +321,7 @@
                 <Button Style="{StaticResource InfoActionButton}" Content="{Binding TaxDetailsCaption}" Command="{Binding ToggleTaxDetailsCommand}"/>
                 <Button Style="{StaticResource InfoActionButton}" Content="{Binding OfferDetailsCaption}" Tag="F12" Command="{Binding ShowOfferDetailsCommand}"/>
                 <Button Style="{StaticResource InfoActionButton}" Content="Set-Up" FontSize="15"
-                        Command="{Binding NotBuiltCommand}" CommandParameter="Set-Up"/>
+                        Command="{Binding SetUpCommand}"/>
             </UniformGrid>
 
             <!-- Totals. Reference: each value box starts just after its label and runs to the panel edge,

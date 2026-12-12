@@ -4,24 +4,77 @@ namespace SmartPOSv1.Models;
 public sealed class Customer
 {
     public required string Code { get; init; }
-    public required string Name { get; init; }
-    public string Mobile { get; init; } = "";
-    public string Email { get; init; } = "";
+    public required string Name { get; set; }
+    public string Mobile { get; set; } = "";
+    public string Email { get; set; } = "";
 
     /// <summary>Customer group (Retail, Wholesale). The group's price list sets the selling prices for this customer.</summary>
-    public string Group { get; init; } = "Retail";
+    public string Group { get; set; } = "Retail";
 
-    public string SearchCode { get; init; } = "";
-    public bool IsActive { get; init; } = true;
+    public string SearchCode { get; set; } = "";
+    public bool IsActive { get; set; } = true;
 
     /// <summary>Most the customer may owe on credit (Pay Now "Available Credit Limit"). 0 means no credit.</summary>
-    public decimal CreditLimit { get; init; }
+    public decimal CreditLimit { get; set; }
 
     /// <summary>Store credit issued by sales returns, spent on the Store Credit tab of Pay Now.</summary>
     public decimal StoreCredit { get; set; }
 
     /// <summary>Money paid in advance (a returnable balance saved as advance), spent on the Advance Amount tab.</summary>
     public decimal AdvanceAmount { get; set; }
+
+    // ---- Add New Customer (11_Customers/0085) ----
+    public string FirstName { get; set; } = "";
+    public string LastName { get; set; } = "";
+    public DateTime? BirthDate { get; set; }
+    public DateTime? AnniversaryDate { get; set; }
+    public string VatNo { get; set; } = "";
+    public string CstNo { get; set; } = "";
+    public string TinNo { get; set; } = "";
+    public string PanNo { get; set; } = "";
+    public string GstNo { get; set; } = "";
+    public bool IsLoyaltyEnrolled { get; set; }
+    public string LoyaltyNumber { get; set; } = "";
+    public DateTime? EnrollmentDate { get; set; }
+    public string ReferredBy { get; set; } = "";
+    public bool LoyaltyToReferrerOnEveryInvoice { get; set; }
+    public string Address1 { get; set; } = "";
+    public string Address2 { get; set; } = "";
+    public string City { get; set; } = "";
+    public string State { get; set; } = "";
+    public string Zip { get; set; } = "";
+    public string Country { get; set; } = "Sri Lanka";
+    public string Telephone { get; set; } = "";
+    public string BillingAddress1 { get; set; } = "";
+    public string BillingAddress2 { get; set; } = "";
+    public string BillingCity { get; set; } = "";
+    public string BillingState { get; set; } = "";
+    public string BillingZip { get; set; } = "";
+    public string BillingCountry { get; set; } = "Sri Lanka";
+    public string BillingTelephone { get; set; } = "";
+    public string BillingMobile { get; set; } = "";
+    public string BillingEmail { get; set; } = "";
+    public string BillingGstNo { get; set; } = "";
+    public bool UseSystemDefaultCreditLimit { get; set; } = true;
+    public string BusinessLocation { get; set; } = "SmartPOS Demo Store";
+    public string CreatedBy { get; set; } = "Admin";
+    public DateTime CustomerSince { get; set; } = DateTime.Today.AddYears(-1);
+    public decimal OpeningBalance { get; set; }
+    public string DisplayName { get; set; } = "";
+
+    /// <summary>Loyalty points kept by StoreData from the customer's invoices (Customer Manager column).</summary>
+    public decimal LoyaltyPoints { get; set; }
+
+    public string IsLoyaltyEnrolledText => IsLoyaltyEnrolled ? "Yes" : "No";
+
+    /// <summary>Fills First / Last Name from Name for the sample customers ("Nimal Perera" = Nimal + Perera).</summary>
+    public void SplitName()
+    {
+        if (FirstName.Length > 0) return;
+        var parts = Name.Split(' ', 2);
+        FirstName = parts[0];
+        LastName = parts.Length > 1 ? parts[1] : "";
+    }
 
     /// <summary>Picture shown in the Customer Manager's Image column (drawn by Assets/Toolbar/make_icons.py).</summary>
     public string PicturePath => "/Assets/Customers/person.png";

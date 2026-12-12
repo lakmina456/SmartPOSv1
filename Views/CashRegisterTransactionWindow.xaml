@@ -1,0 +1,98 @@
+<v:DialogBase x:Class="SmartPOSv1.Views.CashRegisterTransactionWindow"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:v="clr-namespace:SmartPOSv1.Views"
+              Title="Cash Register Transaction" Width="905" Height="488" SizeToContent="Manual" ResizeMode="CanResize" FontSize="11">
+    <!-- Reference: 10_Cash_Registers/0082 (Manage Cash Register > View Cash Register Transaction, today's
+         transactions of the Manager's Drawer). Measured on a 1019 px screenshot, 1 px ≈ 1.89 WPF units. -->
+    <v:DialogBase.Resources>
+        <Style x:Key="L" TargetType="TextBlock">
+            <Setter Property="TextAlignment" Value="Right"/>
+            <Setter Property="Width" Value="117"/>
+        </Style>
+        <Style x:Key="Box" TargetType="TextBox" BasedOn="{StaticResource FormBox}">
+            <Setter Property="Height" Value="19"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+        </Style>
+        <Style x:Key="Lookup" TargetType="Button" BasedOn="{StaticResource WinButton}">
+            <Setter Property="Width" Value="22"/>
+            <Setter Property="Height" Value="19"/>
+            <Setter Property="Content" Value="..."/>
+        </Style>
+        <Style x:Key="Amount" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource GoodBrush}"/>
+            <Setter Property="Width" Value="110"/>
+        </Style>
+        <Style x:Key="TxnCell" TargetType="TextBlock" BasedOn="{StaticResource WrapCell}">
+            <Setter Property="LineHeight" Value="29"/>
+            <Setter Property="MaxHeight" Value="87"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="TxnNumberCell" TargetType="TextBlock" BasedOn="{StaticResource WrapNumberCell}">
+            <Setter Property="LineHeight" Value="29"/>
+            <Setter Property="MaxHeight" Value="87"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+    </v:DialogBase.Resources>
+
+    <DockPanel>
+        <Canvas DockPanel.Dock="Top" Height="118">
+            <!-- Left column: the register (read-only, as in the reference) and From. -->
+            <TextBlock Canvas.Left="4" Canvas.Top="16" Style="{StaticResource L}" Text="Business Location :"/>
+            <TextBox x:Name="LocationBox" Canvas.Left="128" Canvas.Top="14" Width="172" Style="{StaticResource Box}" IsEnabled="False"/>
+            <Button Canvas.Left="301" Canvas.Top="14" Style="{StaticResource Lookup}" IsEnabled="False"/>
+            <TextBlock Canvas.Left="4" Canvas.Top="46" Style="{StaticResource L}" Text="Cash Register Name :"/>
+            <TextBox x:Name="RegisterBox" Canvas.Left="128" Canvas.Top="44" Width="195" Style="{StaticResource Box}" IsEnabled="False"/>
+            <TextBlock Canvas.Left="4" Canvas.Top="74" Style="{StaticResource L}" FontWeight="Bold" Text="From :"/>
+            <DatePicker x:Name="FromDate" Canvas.Left="128" Canvas.Top="70" Width="98" Style="{StaticResource HdDatePicker}"/>
+            <TextBlock Canvas.Left="4" Canvas.Top="98" FontWeight="Bold" Text="Opening Balance :"/>
+            <TextBlock x:Name="OpeningText" Canvas.Left="115" Canvas.Top="98" Style="{StaticResource Amount}"/>
+
+            <!-- Middle column: currency filters, To and View Details. -->
+            <TextBlock Canvas.Left="300" Canvas.Top="16" Style="{StaticResource L}" Text="Currency Type :"/>
+            <TextBox x:Name="CurrencyBox" Canvas.Left="430" Canvas.Top="14" Width="153" Style="{StaticResource Box}"/>
+            <Button Canvas.Left="585" Canvas.Top="14" Style="{StaticResource Lookup}" ToolTip="Select Currency Type" Click="Currency_Click"/>
+            <TextBlock Canvas.Left="300" Canvas.Top="46" Style="{StaticResource L}" Text="Currency SubType :"/>
+            <TextBox x:Name="SubTypeBox" Canvas.Left="430" Canvas.Top="44" Width="153" Style="{StaticResource Box}"/>
+            <Button Canvas.Left="585" Canvas.Top="44" Style="{StaticResource Lookup}" ToolTip="Select Currency SubType" Click="SubType_Click"/>
+            <TextBlock Canvas.Left="300" Canvas.Top="74" Style="{StaticResource L}" FontWeight="Bold" Text="To :"/>
+            <DatePicker x:Name="ToDate" Canvas.Left="430" Canvas.Top="70" Width="98" Style="{StaticResource HdDatePicker}"/>
+            <Button Canvas.Left="533" Canvas.Top="70" Width="72" Height="21" Content="View Details" Style="{StaticResource WinButton}" Click="ViewDetails_Click"/>
+            <TextBlock Canvas.Left="300" Canvas.Top="98" Style="{StaticResource L}" FontWeight="Bold" Text="Closing Balance :"/>
+            <TextBlock x:Name="ClosingText" Canvas.Left="430" Canvas.Top="98" Style="{StaticResource Amount}"/>
+
+            <!-- Right column: totals of the rows shown. -->
+            <TextBlock Canvas.Left="600" Canvas.Top="16" Style="{StaticResource L}" Text="Credit Total :"/>
+            <TextBlock x:Name="CreditText" Canvas.Left="724" Canvas.Top="16" Style="{StaticResource Amount}"/>
+            <TextBlock Canvas.Left="843" Canvas.Top="16" Text="Cr."/>
+            <TextBlock Canvas.Left="600" Canvas.Top="46" Style="{StaticResource L}" Text="Debit Total :"/>
+            <TextBlock x:Name="DebitText" Canvas.Left="724" Canvas.Top="46" Style="{StaticResource Amount}"/>
+            <TextBlock Canvas.Left="843" Canvas.Top="46" Text="Db."/>
+            <TextBlock Canvas.Left="600" Canvas.Top="74" Style="{StaticResource L}" Text="Net Total :"/>
+            <TextBlock x:Name="NetText" Canvas.Left="724" Canvas.Top="74" Style="{StaticResource Amount}"/>
+            <TextBlock x:Name="NetSideText" Canvas.Left="843" Canvas.Top="74"/>
+        </Canvas>
+
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,4,10,8">
+            <Button DockPanel.Dock="Right" Content="Close" Width="81" Style="{StaticResource DialogButton}" IsCancel="True" Click="Accept_Click"/>
+            <Rectangle/>
+        </DockPanel>
+        <TextBlock x:Name="RecordsText" DockPanel.Dock="Bottom" HorizontalAlignment="Center" Margin="0,14,0,8"/>
+
+        <DataGrid x:Name="TransactionGrid" Style="{StaticResource HdListGrid}" FontSize="22" ColumnHeaderHeight="42" RowHeight="NaN"
+                  MinRowHeight="61" CanUserResizeColumns="True" HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Auto">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Transaction Date" Width="141" Binding="{Binding Date, StringFormat='dd/MM/yyyy hh:mm tt'}" ElementStyle="{StaticResource TxnCell}"/>
+                <DataGridTextColumn Header="Transaction Type" Width="166" Binding="{Binding Type}" ElementStyle="{StaticResource TxnCell}"/>
+                <DataGridTextColumn Header="Currency Type" Width="149" Binding="{Binding CurrencyType}" ElementStyle="{StaticResource TxnCell}"/>
+                <DataGridTextColumn Header="Currency Sub Type" Width="143" Binding="{Binding CurrencySubType}" ElementStyle="{StaticResource TxnCell}"/>
+                <DataGridTextColumn Header="Credit Amount" Width="145" Binding="{Binding Credit, StringFormat=N2}" ElementStyle="{StaticResource TxnNumberCell}"/>
+                <DataGridTextColumn Header="Debit Amount" Width="140" Binding="{Binding Debit, StringFormat=N2}" ElementStyle="{StaticResource TxnNumberCell}"/>
+                <!-- Columns past the cut-off at the right edge of 0082 are guesses (only "C" of the next header shows). -->
+                <DataGridTextColumn Header="Company Name" Width="250" Binding="{Binding CompanyName}" ElementStyle="{StaticResource TxnCell}"/>
+                <DataGridTextColumn Header="Narration" Width="300" Binding="{Binding Narration}" ElementStyle="{StaticResource TxnCell}"/>
+                <DataGridTextColumn Header="Document Number" Width="200" Binding="{Binding DocumentNumber}" ElementStyle="{StaticResource TxnCell}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</v:DialogBase>

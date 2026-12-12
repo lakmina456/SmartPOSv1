@@ -1,0 +1,242 @@
+<v:DialogBase x:Class="SmartPOSv1.Views.StockDocumentWindow"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:v="clr-namespace:SmartPOSv1.Views"
+              Title="Warehouse To Warehouse Stock Transfer" Width="980" Height="664"
+              SizeToContent="Manual" ResizeMode="CanResize" FontSize="11">
+    <!-- One window for two reference forms, switched by mode in code:
+         Stock Correction (09_Stock/0073) and Warehouse To Warehouse Stock Transfer (0075, 0078, 0079).
+         Reference dialog 740 x 503 px at 1456 wide, 1 px ≈ 1.32 WPF. The header's right column and the grid columns
+         differ by mode; the left column (location, number, barcode, item name, search code) is shared. Toolbar
+         tooltips are not shown in the reference: guesses (reports/stock-gap-list.md). -->
+    <v:DialogBase.Resources>
+        <Style x:Key="L" TargetType="TextBlock">
+            <Setter Property="TextAlignment" Value="Right"/>
+        </Style>
+        <Style x:Key="Box" TargetType="TextBox" BasedOn="{StaticResource FormBox}"/>
+        <Style x:Key="Lookup" TargetType="Button" BasedOn="{StaticResource WinButton}">
+            <Setter Property="Width" Value="23"/>
+            <Setter Property="Content" Value="..."/>
+            <Setter Property="Focusable" Value="False"/>
+        </Style>
+        <!-- Cyan key buttons at the bottom left (Change Quantity F2 ...): 72 x 68, three centred lines -->
+        <Style x:Key="KeyButton" TargetType="Button" BasedOn="{StaticResource TintButton}">
+            <Setter Property="Background" Value="{StaticResource EstimateButtonBrush}"/>
+            <Setter Property="Width" Value="72"/>
+            <Setter Property="Height" Value="68"/>
+            <Setter Property="MinWidth" Value="0"/>
+            <Setter Property="Margin" Value="0,0,6,0"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Focusable" Value="False"/>
+        </Style>
+        <Style x:Key="DocHeader" TargetType="DataGridColumnHeader" BasedOn="{StaticResource HdGridHeader}">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="VerticalContentAlignment" Value="Top"/>
+            <Setter Property="ContentTemplate">
+                <Setter.Value>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding}" TextWrapping="Wrap" LineHeight="23" LineStackingStrategy="BlockLineHeight"/>
+                    </DataTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- Only the cell being typed in is dark blue (Actual Stock in 0073, Transfer Qty in 0079) -->
+        <Style x:Key="DocCell" TargetType="DataGridCell" BasedOn="{StaticResource HdGridCell}">
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="White"/>
+                    <Setter Property="Foreground" Value="Black"/>
+                </Trigger>
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="IsSelected" Value="True"/>
+                        <Condition Property="IsKeyboardFocusWithin" Value="True"/>
+                    </MultiTrigger.Conditions>
+                    <Setter Property="Background" Value="{StaticResource SelectedRowBrush}"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </MultiTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="CellText" TargetType="TextBlock">
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="CellNumber" TargetType="TextBlock" BasedOn="{StaticResource CellText}">
+            <Setter Property="TextAlignment" Value="Right"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+        </Style>
+        <Style x:Key="CellEdit" TargetType="TextBox">
+            <Setter Property="TextAlignment" Value="Right"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+        </Style>
+    </v:DialogBase.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48"/>
+            <RowDefinition Height="165"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="104"/>
+        </Grid.RowDefinitions>
+
+        <!-- ===== Tool bar (0073: 4 tiles; 0079: 4 + 1 + 1) ===== -->
+        <DockPanel Grid.Row="0" Margin="5,4,6,0">
+            <Button DockPanel.Dock="Right" Style="{StaticResource HelpTile}" Width="24" Height="24" VerticalAlignment="Top" ToolTip="Shortcut keys" Click="Help_Click"/>
+            <StackPanel Orientation="Horizontal" Height="40" VerticalAlignment="Top">
+                <Button x:Name="PickHeldTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/st_pick_held.png" Tag="/Assets/Toolbar/st_pick_held_off.png" ToolTip="Pick Held Document" Click="PickHeld_Click"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/st_import_items.png" Tag="/Assets/Toolbar/st_import_items_off.png" ToolTip="Import Items From Excel" Click="NotBuilt_Click"/>
+                <Button x:Name="ReorderTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/st_add_reorder.png" Tag="/Assets/Toolbar/st_add_reorder_off.png" ToolTip="Add Items Below Reorder Level" Click="AddReorder_Click"/>
+                <Button x:Name="ChartTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_graph.png" Tag="/Assets/Toolbar/im_graph_off.png" ToolTip="Show Stock Of Selected Item" Click="ShowStock_Click"/>
+                <Button x:Name="ExportTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/st_export_items.png" Tag="/Assets/Toolbar/st_export_items_off.png" ToolTip="Export Items To Excel" Click="ExportItems_Click"/>
+                <Button x:Name="CreateItemTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/gr_add_item.png" Tag="/Assets/Toolbar/gr_add_item_off.png" ToolTip="Create New Item" Click="NotBuilt_Click"/>
+                <Rectangle x:Name="TransferGap" Width="23"/>
+                <Button x:Name="ScanTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/st_scan.png" Tag="/Assets/Toolbar/st_scan_off.png" ToolTip="Scan Items With Mobile Phone" Click="NotBuilt_Click"/>
+                <Rectangle x:Name="TransferGap2" Width="23"/>
+                <Button x:Name="InfoTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/st_info.png" Tag="/Assets/Toolbar/st_info_off.png" ToolTip="Item Information" Click="ShowStock_Click"/>
+            </StackPanel>
+        </DockPanel>
+
+        <!-- ===== Header. Left labels end at x174 (boxes from x181); right labels end at x510 (values from x518). ===== -->
+        <Canvas Grid.Row="1">
+            <TextBlock Canvas.Left="0" Canvas.Top="6" Width="174" Style="{StaticResource L}" Text="Select Business Location :"/>
+            <TextBox x:Name="LocationBox" Canvas.Left="181" Canvas.Top="4" Width="255" Style="{StaticResource Box}" IsReadOnly="True"/>
+            <Button Canvas.Left="440" Canvas.Top="4" Style="{StaticResource Lookup}" ToolTip="Select Business Location" Click="Location_Click"/>
+
+            <TextBlock x:Name="NumberLabel" Canvas.Left="0" Canvas.Top="33" Width="174" Style="{StaticResource L}" Text="Stock Transfer Number :"/>
+            <Button x:Name="NumberLink" Canvas.Left="181" Canvas.Top="32" Style="{StaticResource LinkButton}" Focusable="False" Click="Number_Click"/>
+
+            <TextBlock Canvas.Left="0" Canvas.Top="60" Width="174" Style="{StaticResource L}" Text="Barcode :"/>
+            <TextBox x:Name="BarcodeBox" Canvas.Left="181" Canvas.Top="58" Width="245" Style="{StaticResource Box}"
+                     ToolTip="Scan or type a barcode and press Enter (F6)" KeyDown="BarcodeBox_KeyDown"/>
+
+            <TextBlock Canvas.Left="0" Canvas.Top="87" Width="174" Style="{StaticResource L}" Text="Item Name :"/>
+            <TextBox x:Name="ItemNameBox" Canvas.Left="181" Canvas.Top="85" Width="220" Style="{StaticResource Box}"
+                     ToolTip="Type part of an item name and press Enter" KeyDown="ItemNameBox_KeyDown"/>
+            <Button Canvas.Left="405" Canvas.Top="85" Style="{StaticResource Lookup}" ToolTip="Pick Item (F3)" Click="ItemName_Click"/>
+
+            <TextBlock Canvas.Left="0" Canvas.Top="114" Width="174" Style="{StaticResource L}" Text="Search Code :"/>
+            <TextBox x:Name="SearchCodeBox" Canvas.Left="181" Canvas.Top="112" Width="220" Style="{StaticResource Box}"
+                     ToolTip="Type a search code and press Enter" KeyDown="SearchCodeBox_KeyDown"/>
+            <Button Canvas.Left="405" Canvas.Top="112" Style="{StaticResource Lookup}" ToolTip="Pick Item By Search Code" Click="SearchCode_Click"/>
+
+            <TextBlock Canvas.Left="420" Canvas.Top="33" Width="90" Style="{StaticResource L}" Text="Date :"/>
+            <Button x:Name="DateLink" Canvas.Left="518" Canvas.Top="32" Style="{StaticResource LinkButton}" Focusable="False" ToolTip="Change the date" Click="Date_Click"/>
+
+            <!-- Transfer (0079) right column -->
+            <Canvas x:Name="TransferPanel">
+                <CheckBox x:Name="NoNegativeWarningCheck" Canvas.Left="717" Canvas.Top="32" Content="Do Not Show Negative Stock Warning Message"/>
+                <TextBlock Canvas.Left="420" Canvas.Top="60" Width="90" Style="{StaticResource L}" Text="From Warehouse :"/>
+                <TextBox x:Name="FromBox" Canvas.Left="518" Canvas.Top="58" Width="280" Style="{StaticResource Box}" IsReadOnly="True"/>
+                <Button Canvas.Left="802" Canvas.Top="58" Style="{StaticResource Lookup}" ToolTip="Warehouse Management" Click="From_Click"/>
+                <Button Canvas.Left="840" Canvas.Top="58" Width="88" Height="20" Style="{StaticResource WinButton}" Content="Add All Items"
+                        ToolTip="Adds every item that has stock in the From warehouse, with all of its stock" Click="AddAll_Click"/>
+                <TextBlock Canvas.Left="420" Canvas.Top="87" Width="90" Style="{StaticResource L}" Text="To Warehouse :"/>
+                <TextBox x:Name="ToBox" Canvas.Left="518" Canvas.Top="85" Width="280" Style="{StaticResource Box}" IsReadOnly="True"/>
+                <Button Canvas.Left="802" Canvas.Top="85" Style="{StaticResource Lookup}" ToolTip="Warehouse Management" Click="To_Click"/>
+                <TextBlock Canvas.Left="420" Canvas.Top="114" Width="90" Style="{StaticResource L}" Text="Received By :"/>
+                <TextBox x:Name="ReceivedByBox" Canvas.Left="518" Canvas.Top="112" Width="280" Style="{StaticResource Box}"/>
+                <Button Canvas.Left="802" Canvas.Top="112" Style="{StaticResource Lookup}" ToolTip="Pick Employee" Click="Employee_Click"/>
+                <CheckBox x:Name="KeepFocusCheck" Canvas.Left="160" Canvas.Top="141" Content="Keep Focus on Last Added Item" IsChecked="True"/>
+                <CheckBox x:Name="TransferImagesCheck" Canvas.Left="350" Canvas.Top="141" Content="Show Images" Click="Images_Click"/>
+                <TextBlock Canvas.Left="420" Canvas.Top="141" Width="190" Style="{StaticResource L}" Text="Email :"/>
+                <TextBox x:Name="EmailBox" Canvas.Left="618" Canvas.Top="139" Width="200" Style="{StaticResource Box}"/>
+                <CheckBox x:Name="SendEmailCheck" Canvas.Left="830" Canvas.Top="141" Content="Send Email"/>
+            </Canvas>
+
+            <!-- Correction (0073) right column -->
+            <Canvas x:Name="CorrectionPanel" Visibility="Collapsed">
+                <TextBlock Canvas.Left="420" Canvas.Top="6" Width="90" Style="{StaticResource L}" Text="Company :"/>
+                <TextBlock x:Name="CompanyText" Canvas.Left="518" Canvas.Top="6"/>
+                <TextBlock Canvas.Left="420" Canvas.Top="60" Width="90" Style="{StaticResource L}" Text="Warehouse :"/>
+                <TextBlock x:Name="WarehouseText" Canvas.Left="518" Canvas.Top="60"/>
+                <Button Canvas.Left="802" Canvas.Top="58" Style="{StaticResource Lookup}" ToolTip="Select the warehouse that was counted" Click="CountedWarehouse_Click"/>
+                <TextBlock Canvas.Left="330" Canvas.Top="87" Width="180" Style="{StaticResource L}" Text="Stock Correction Warehouse :"/>
+                <TextBox x:Name="CorrectionWarehouseBox" Canvas.Left="518" Canvas.Top="85" Width="280" Style="{StaticResource Box}" IsReadOnly="True"/>
+                <Button Canvas.Left="802" Canvas.Top="85" Style="{StaticResource Lookup}" ToolTip="Warehouse Management" Click="CorrectionWarehouse_Click"/>
+                <TextBlock Canvas.Left="420" Canvas.Top="114" Width="90" Style="{StaticResource L}" Text="Corrected By :"/>
+                <TextBox x:Name="CorrectedByBox" Canvas.Left="518" Canvas.Top="112" Width="280" Style="{StaticResource Box}"/>
+                <Button Canvas.Left="802" Canvas.Top="112" Style="{StaticResource Lookup}" ToolTip="Pick Employee" Click="Employee_Click"/>
+                <CheckBox x:Name="CorrectionImagesCheck" Canvas.Left="150" Canvas.Top="141" Content="Show Images" Click="Images_Click"/>
+                <CheckBox x:Name="CorrectionKeepFocusCheck" Canvas.Left="258" Canvas.Top="141" Content="Keep Focus on Last Added Item" IsChecked="True"/>
+                <CheckBox x:Name="EnterToItemCheck" Canvas.Left="448" Canvas.Top="141" Content="On Enter Key move focus to Item Selection"/>
+                <CheckBox x:Name="SalesPriceCheck" Canvas.Left="690" Canvas.Top="141" Content="Show Sales Price And MRP" Click="PriceColumns_Click"/>
+                <CheckBox x:Name="PurchasePriceCheck" Canvas.Left="850" Canvas.Top="141" Content="Show Purchase Price" Click="PriceColumns_Click"/>
+            </Canvas>
+        </Canvas>
+
+        <!-- ===== Items ===== -->
+        <DataGrid x:Name="LineGrid" Grid.Row="2" Style="{StaticResource HdGrid}" IsReadOnly="False" FontSize="24" Margin="4,0,4,0"
+                  ColumnHeaderHeight="58" RowHeight="34" ColumnHeaderStyle="{StaticResource DocHeader}" CellStyle="{StaticResource DocCell}"
+                  HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                  PreviewKeyDown="LineGrid_PreviewKeyDown" CellEditEnding="LineGrid_CellEditEnding">
+            <DataGrid.Columns>
+                <DataGridTemplateColumn x:Name="ImageColumn" Header="Image" Width="70" Visibility="Collapsed" IsReadOnly="True">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Image Source="{Binding Product.PicturePath}" Height="30" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="S No." Width="56" Binding="{Binding SerialNo}" IsReadOnly="True" ElementStyle="{StaticResource CellNumber}"/>
+                <DataGridTextColumn Header="Barcode" Width="50" Binding="{Binding Barcode}" IsReadOnly="True" ElementStyle="{StaticResource CellText}"/>
+                <DataGridTextColumn Header="Search Code" Width="50" Binding="{Binding SearchCode}" IsReadOnly="True" ElementStyle="{StaticResource CellText}"/>
+                <DataGridTextColumn Header="Item Name" Width="400" Binding="{Binding ItemName}" IsReadOnly="True" ElementStyle="{StaticResource CellText}"/>
+                <DataGridTextColumn x:Name="TransferQtyColumn" Header="Transfer Qty / Weight" Width="56" Binding="{Binding Quantity, StringFormat=0.00}" ElementStyle="{StaticResource CellNumber}" EditingElementStyle="{StaticResource CellEdit}"/>
+                <DataGridTextColumn Header="Sales Measuring Unit" Width="56" Binding="{Binding Unit}" IsReadOnly="True" ElementStyle="{StaticResource CellText}"/>
+                <DataGridTextColumn x:Name="SystemStockColumn" Header="System Stock" Width="138" Binding="{Binding SystemStock, StringFormat=0.###}" IsReadOnly="True" ElementStyle="{StaticResource CellNumber}"/>
+                <DataGridTextColumn x:Name="ActualStockColumn" Header="Actual Stock" Width="70" Binding="{Binding Quantity, StringFormat=0.###}" ElementStyle="{StaticResource CellNumber}" EditingElementStyle="{StaticResource CellEdit}"/>
+                <DataGridTextColumn x:Name="MissingStockColumn" Header="Missing Stock" Width="70" Binding="{Binding MissingStock, StringFormat=0.###}" IsReadOnly="True" ElementStyle="{StaticResource CellNumber}"/>
+                <DataGridTextColumn x:Name="AvailableColumn" Header="Available Quantity" Width="166" Binding="{Binding SystemStock, StringFormat=0.00}" IsReadOnly="True" ElementStyle="{StaticResource CellNumber}"/>
+                <DataGridTextColumn x:Name="NoteColumn" Header="Note" Width="52" Binding="{Binding Note}" ElementStyle="{StaticResource CellText}"/>
+                <DataGridTextColumn x:Name="CategoryColumn" Header="Category" Width="52" Binding="{Binding Category}" IsReadOnly="True" ElementStyle="{StaticResource CellText}"/>
+                <DataGridTextColumn x:Name="SalesPriceColumn" Header="Sales Price" Width="100" Binding="{Binding SalesPrice, StringFormat=0.00}" IsReadOnly="True" Visibility="Collapsed" ElementStyle="{StaticResource CellNumber}"/>
+                <DataGridTextColumn x:Name="MrpColumn" Header="MRP" Width="100" Binding="{Binding Mrp, StringFormat=0.00}" IsReadOnly="True" Visibility="Collapsed" ElementStyle="{StaticResource CellNumber}"/>
+                <DataGridTextColumn x:Name="PurchasePriceColumn" Header="Purchase Price" Width="110" Binding="{Binding PurchasePrice, StringFormat=0.00}" IsReadOnly="True" Visibility="Collapsed" ElementStyle="{StaticResource CellNumber}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- ===== Bottom: key buttons left; total, note, Pick Message and the buttons right ===== -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="6,0,0,0">
+            <Button Style="{StaticResource KeyButton}" Click="ChangeQuantity_Click">
+                <TextBlock Text="Change&#10;Quantity&#10;F2" TextAlignment="Center"/>
+            </Button>
+            <Button x:Name="SearchItemButton" Style="{StaticResource KeyButton}" Click="SearchItem_Click">
+                <TextBlock Text="Search&#10;Item&#10;F3" TextAlignment="Center"/>
+            </Button>
+            <Button x:Name="RemoveAllButton" Style="{StaticResource KeyButton}" Visibility="Collapsed" Click="RemoveAll_Click">
+                <TextBlock Text="Remove&#10;All Item&#10;F3" TextAlignment="Center"/>
+            </Button>
+            <Button Style="{StaticResource KeyButton}" Click="RemoveItem_Click">
+                <TextBlock Text="Remove&#10;Item&#10;F4" TextAlignment="Center"/>
+            </Button>
+            <Button x:Name="BarcodeButton" Style="{StaticResource KeyButton}" Click="BarcodeKey_Click">
+                <TextBlock Text="Barcode&#10;F6" TextAlignment="Center"/>
+            </Button>
+            <Button x:Name="ItemGridButton" Style="{StaticResource KeyButton}" Click="ItemGrid_Click">
+                <TextBlock Text="Item&#10;Grid&#10;F9" TextAlignment="Center"/>
+            </Button>
+        </StackPanel>
+
+        <Canvas Grid.Row="3" HorizontalAlignment="Right" Width="560">
+            <TextBlock x:Name="TotalLabel" Canvas.Left="0" Canvas.Top="20" Width="215" Style="{StaticResource L}" Text="Total Stock Quantity :"/>
+            <TextBox x:Name="TotalBox" Canvas.Left="222" Canvas.Top="16" Width="113" Height="24" IsReadOnly="True" Focusable="False"
+                     Background="{StaticResource TotalBrush}" Foreground="White" FontWeight="Bold" TextAlignment="Right" BorderThickness="0"
+                     VerticalContentAlignment="Center"/>
+            <TextBox x:Name="NoteBox" Canvas.Left="343" Canvas.Top="8" Width="135" Height="40" TextWrapping="Wrap" AcceptsReturn="True"
+                     VerticalScrollBarVisibility="Visible" ToolTip="Note (saved as the document's comment)"/>
+            <Button Canvas.Left="482" Canvas.Top="8" Width="70" Height="40" Style="{StaticResource WinButton}" Click="PickMessage_Click">
+                <TextBlock Text="Pick Message" TextWrapping="Wrap" TextAlignment="Center" Width="44"/>
+            </Button>
+            <!-- Correction order (0073); the transfer form puts Hold & Print first (0079), done in code -->
+            <StackPanel x:Name="ButtonRow" Canvas.Right="8" Canvas.Top="70" Orientation="Horizontal">
+                <Button x:Name="HoldButton" Width="113" Height="23" MinWidth="0" Margin="0,0,6,0" Style="{StaticResource DialogButton}" Content="Hold (F7)" Click="Hold_Click"/>
+                <Button x:Name="HoldPrintButton" Width="113" Height="23" MinWidth="0" Margin="0,0,6,0" Style="{StaticResource DialogButton}" Content="Hold &amp; Print (F6)" Click="HoldPrint_Click"/>
+                <Button Width="104" Height="23" MinWidth="0" Margin="0,0,6,0" Style="{StaticResource DialogButton}" Content="Save &amp; Print (F5)" Click="SavePrint_Click"/>
+                <Button Width="85" Height="23" MinWidth="0" Margin="0,0,6,0" Style="{StaticResource DialogButton}" Content="Save (F8)" Click="Accept_Click"/>
+                <Button Width="82" Height="23" MinWidth="0" Margin="0" Style="{StaticResource DialogButton}" Content="Cancel" IsCancel="True"/>
+            </StackPanel>
+        </Canvas>
+    </Grid>
+</v:DialogBase>

@@ -1,0 +1,62 @@
+<v:DialogBase x:Class="SmartPOSv1.Views.CategoryManagerWindow"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:v="clr-namespace:SmartPOSv1.Views"
+              Title="Category Manager" Width="788" Height="522" SizeToContent="Manual" ResizeMode="CanResize">
+    <!-- 07_Items/0055 (1019-wide screenshot, x1.884): add / edit / view / delete tiles, Show Images, search at the
+         right, large bold rows, "Total Records : n", OK / Cancel. -->
+    <DockPanel Margin="4,4,4,6">
+        <DockPanel DockPanel.Dock="Top" Height="44">
+            <Button DockPanel.Dock="Right" Style="{StaticResource HelpTile}" ToolTip="Help" Click="Help_Click" Margin="0,2,8,0"/>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Button x:Name="AddTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_add.png"
+                        Tag="/Assets/Toolbar/im_add_off.png" ToolTip="Add Category" Click="Add_Click"/>
+                <Button x:Name="EditTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_edit.png"
+                        Tag="/Assets/Toolbar/sim_edit_off.png" ToolTip="Edit Category" Click="Edit_Click"/>
+                <Button x:Name="ViewTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_view.png"
+                        Tag="/Assets/Toolbar/sim_view_off.png" ToolTip="View Category" Click="View_Click"/>
+                <Button x:Name="DeleteTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_delete.png"
+                        Tag="/Assets/Toolbar/sim_delete_off.png" ToolTip="Delete Category" Click="Delete_Click"/>
+            </StackPanel>
+        </DockPanel>
+
+        <DockPanel DockPanel.Dock="Top" Margin="2,6,2,6">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <TextBox x:Name="SearchBox" Width="119" Height="20" VerticalContentAlignment="Center" KeyDown="SearchBox_KeyDown"/>
+                <Button Content="Search" Style="{StaticResource PlainButton}" Width="62" Height="20" Margin="6,0,0,0" Click="Search_Click"/>
+                <Button Content="!" Style="{StaticResource PlainButton}" Width="19" Height="20" Margin="6,0,0,0" IsEnabled="False"
+                        ToolTip="Previous page"/>
+                <Button Content="&#x2192;" Style="{StaticResource PlainButton}" Width="21" Height="20" Margin="2,0,0,0" IsEnabled="False"
+                        ToolTip="Next page"/>
+            </StackPanel>
+            <CheckBox x:Name="ImagesCheck" Content="Show Images" VerticalAlignment="Center" Click="ImagesCheck_Click"/>
+        </DockPanel>
+
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,6,0,0">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="0,0,2,0">
+                <Button x:Name="OkButton" Content="OK" Style="{StaticResource DialogButton}" MinWidth="79" Click="Accept_Click"/>
+                <Button x:Name="CancelButton" Content="Cancel" IsCancel="True" Style="{StaticResource DialogButton}" MinWidth="79"/>
+            </StackPanel>
+            <TextBlock x:Name="RecordsText" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="150,0,0,0"/>
+        </DockPanel>
+
+        <DataGrid x:Name="CategoryGrid" Style="{StaticResource HdListGrid}" FontSize="22" RowHeight="58" ColumnHeaderHeight="36"
+                  CanUserSortColumns="True" MouseDoubleClick="CategoryGrid_MouseDoubleClick" PreviewKeyDown="CategoryGrid_KeyDown">
+            <DataGrid.Columns>
+                <DataGridTemplateColumn x:Name="ImageColumn" Header="Image" Width="90" Visibility="Collapsed">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Image Source="/Assets/Products/no_image.png" Height="52" Margin="2"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="Name" Width="156" Binding="{Binding Name}" SortMemberPath="Name"
+                                    ElementStyle="{StaticResource WrapCell}"/>
+                <DataGridTextColumn Header="Description" Width="158" Binding="{Binding Description}" ElementStyle="{StaticResource WrapCell}"/>
+                <DataGridTextColumn Header="Barcode Prefix" Width="151" Binding="{Binding BarcodePrefix}" ElementStyle="{StaticResource WrapCell}"/>
+                <DataGridTextColumn Header="Not For Portal" Width="141" Binding="{Binding NotForPortalText}" ElementStyle="{StaticResource WrapCell}"/>
+                <DataGridTextColumn Header="Display Index" Width="160" Binding="{Binding DisplayIndex}" ElementStyle="{StaticResource WrapCell}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</v:DialogBase>

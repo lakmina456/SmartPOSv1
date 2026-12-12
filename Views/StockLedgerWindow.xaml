@@ -1,0 +1,99 @@
+<v:DialogBase x:Class="SmartPOSv1.Views.StockLedgerWindow"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:v="clr-namespace:SmartPOSv1.Views"
+              Title="Manage Stock Transaction Ledger" Width="839" Height="438" SizeToContent="Manual" ResizeMode="CanResize" FontSize="11">
+    <!-- Reference: 09_Stock/0070 (Manage Stock > Stock Transaction Ledger for the test item after the test GRN).
+         Measured on a 1019 px screenshot, 1 px ≈ 1.89 WPF units. -->
+    <v:DialogBase.Resources>
+        <Style x:Key="L" TargetType="TextBlock">
+            <Setter Property="TextAlignment" Value="Right"/>
+            <Setter Property="Width" Value="66"/>
+        </Style>
+        <Style x:Key="Box" TargetType="TextBox" BasedOn="{StaticResource FormBox}">
+            <Setter Property="Width" Value="198"/>
+            <Setter Property="Height" Value="19"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+        </Style>
+        <Style x:Key="Lookup" TargetType="Button" BasedOn="{StaticResource WinButton}">
+            <Setter Property="Width" Value="22"/>
+            <Setter Property="Height" Value="19"/>
+            <Setter Property="Content" Value="..."/>
+        </Style>
+        <Style x:Key="SumLabel" TargetType="TextBlock">
+            <Setter Property="TextAlignment" Value="Right"/>
+            <Setter Property="Width" Value="110"/>
+        </Style>
+        <Style x:Key="SumValue" TargetType="TextBlock">
+            <Setter Property="TextAlignment" Value="Right"/>
+            <Setter Property="Width" Value="90"/>
+        </Style>
+        <Style x:Key="LedgerCell" TargetType="TextBlock" BasedOn="{StaticResource WrapCell}">
+            <Setter Property="LineHeight" Value="29"/>
+            <Setter Property="MaxHeight" Value="87"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+    </v:DialogBase.Resources>
+
+    <DockPanel>
+        <Canvas DockPanel.Dock="Top" Height="180">
+            <Button Canvas.Right="8" Canvas.Top="4" Style="{StaticResource HelpTile}" ToolTip="Shortcut keys" Click="Help_Click"/>
+
+            <TextBlock Canvas.Left="4" Canvas.Top="43" Style="{StaticResource L}" Text="Company :"/>
+            <TextBox x:Name="CompanyBox" Canvas.Left="77" Canvas.Top="41" Style="{StaticResource Box}"/>
+            <Button Canvas.Left="279" Canvas.Top="41" Style="{StaticResource Lookup}" Click="Company_Click"/>
+            <TextBlock Canvas.Left="4" Canvas.Top="71" Style="{StaticResource L}" Text="Warehouse :"/>
+            <TextBox x:Name="WarehouseBox" Canvas.Left="77" Canvas.Top="69" Style="{StaticResource Box}"/>
+            <Button Canvas.Left="279" Canvas.Top="69" Style="{StaticResource Lookup}" Click="Warehouse_Click"/>
+            <TextBlock Canvas.Left="4" Canvas.Top="99" Style="{StaticResource L}" Text="Item :"/>
+            <TextBox x:Name="ItemBox" Canvas.Left="77" Canvas.Top="97" Style="{StaticResource Box}"/>
+            <Button Canvas.Left="279" Canvas.Top="97" Style="{StaticResource Lookup}" Click="Item_Click"/>
+
+            <CheckBox x:Name="CorrectionCheck" Canvas.Left="310" Canvas.Top="42" Content="Show Only Stock Correction Transactions" Click="Filter_Click"/>
+            <CheckBox x:Name="DumpCheck" Canvas.Left="310" Canvas.Top="70" Content="Show Only Dump Stock Transactions" Click="Filter_Click"/>
+            <CheckBox x:Name="TransferCheck" Canvas.Left="310" Canvas.Top="98" Content="Show Only Stock Transfer Transactions" Click="Filter_Click"/>
+
+            <TextBlock Canvas.Left="543" Canvas.Top="43" Style="{StaticResource SumLabel}" Text="Stock In :"/>
+            <TextBlock x:Name="StockInText" Canvas.Left="691" Canvas.Top="43" Style="{StaticResource SumValue}"/>
+            <TextBlock Canvas.Left="800" Canvas.Top="43" Text="Qty"/>
+            <TextBlock Canvas.Left="543" Canvas.Top="71" Style="{StaticResource SumLabel}" Text="Stock Out :"/>
+            <TextBlock x:Name="StockOutText" Canvas.Left="691" Canvas.Top="71" Style="{StaticResource SumValue}"/>
+            <TextBlock Canvas.Left="800" Canvas.Top="71" Text="Qty"/>
+            <TextBlock Canvas.Left="543" Canvas.Top="99" Style="{StaticResource SumLabel}" Text="Total Transaction :"/>
+            <TextBlock x:Name="TotalText" Canvas.Left="691" Canvas.Top="99" Style="{StaticResource SumValue}"/>
+            <TextBlock Canvas.Left="800" Canvas.Top="99" Text="Qty"/>
+
+            <TextBlock Canvas.Left="4" Canvas.Top="130" Style="{StaticResource L}" Text="From :"/>
+            <DatePicker x:Name="FromDate" Canvas.Left="77" Canvas.Top="127" Width="113" Style="{StaticResource HdDatePicker}"/>
+            <TextBlock Canvas.Left="320" Canvas.Top="130" Style="{StaticResource L}" Text="To :"/>
+            <DatePicker x:Name="ToDate" Canvas.Left="415" Canvas.Top="127" Width="113" Style="{StaticResource HdDatePicker}"/>
+            <Button Canvas.Left="537" Canvas.Top="127" Width="72" Height="21" Content="View Details" Style="{StaticResource WinButton}" Click="ViewDetails_Click"/>
+
+            <TextBlock Canvas.Left="4" Canvas.Top="160" Text="Opening Stock :"/>
+            <TextBlock x:Name="OpeningText" Canvas.Left="120" Canvas.Top="160" Width="140" TextAlignment="Right"/>
+            <TextBlock Canvas.Left="270" Canvas.Top="160" Text="Qty"/>
+            <TextBlock Canvas.Left="310" Canvas.Top="160" Text="Closing Stock :"/>
+            <TextBlock x:Name="ClosingText" Canvas.Left="400" Canvas.Top="160" Width="135" TextAlignment="Right"/>
+            <TextBlock Canvas.Left="550" Canvas.Top="160" Text="Qty"/>
+        </Canvas>
+
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,4,8,6">
+            <Button DockPanel.Dock="Right" Content="Print (F5)" Width="86" Style="{StaticResource DialogButton}" Click="Print_Click"/>
+            <Button Content="Close" IsCancel="True" Width="0" Height="0" Focusable="False"/>
+        </DockPanel>
+        <TextBlock x:Name="RecordsText" DockPanel.Dock="Bottom" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+
+        <DataGrid x:Name="LedgerGrid" Style="{StaticResource HdListGrid}" FontSize="22" ColumnHeaderHeight="40" RowHeight="102"
+                  CanUserResizeColumns="True" HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Auto" Margin="0,0,0,0">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Date" Width="141" Binding="{Binding Date, StringFormat='dd/MM/yyyy hh:mm tt'}" ElementStyle="{StaticResource LedgerCell}"/>
+                <DataGridTextColumn Header="Transaction Stock In" Width="175" Binding="{Binding StockIn, StringFormat=0.##}" ElementStyle="{StaticResource LedgerCell}"/>
+                <DataGridTextColumn Header="Transaction Stock Out" Width="179" Binding="{Binding StockOut, StringFormat=0.##}" ElementStyle="{StaticResource LedgerCell}"/>
+                <DataGridTextColumn Header="Narration" Width="226" Binding="{Binding Narration}" ElementStyle="{StaticResource LedgerCell}"/>
+                <DataGridTextColumn Header="Document Type" Width="104" Binding="{Binding DocumentType}" ElementStyle="{StaticResource LedgerCell}"/>
+                <DataGridTextColumn Header="Warehouse" Width="200" Binding="{Binding Warehouse}" ElementStyle="{StaticResource LedgerCell}"/>
+                <DataGridTextColumn Header="Item Name" Width="220" Binding="{Binding ItemName}" ElementStyle="{StaticResource LedgerCell}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</v:DialogBase>

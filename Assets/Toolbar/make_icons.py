@@ -1,4 +1,4 @@
-"""Draws the billing-screen toolbar tiles (modes: main, sim, flow), dialog tool bar tiles, gear button, round logo and the
+"""Draws the billing-screen toolbar tiles (modes: main, sim, flow, setup), dialog tool bar tiles, gear button, round logo and the
 Pictorial Billing product pictures (written to ../Products).
 
 Original artwork in the style of classic retail POS tool strips: a coloured, slightly glossy rounded
@@ -1083,8 +1083,809 @@ def flow_tiles():
     return tiles
 
 
+# ---------------------------------------------------------------------------------------------
+# Set-Up hub tiles (mode: setup). One tile per Set-Up function (su_{id}.png, ids from
+# Models/SetUpModule.cs) plus the search and reorder tiles. Rounder than the tool strip tiles,
+# in the background colours sampled from the reference screens, each with a simple redrawn
+# pictogram. Shape-drawn only, so this mode runs on any OS: python -I make_icons.py setup
+# ---------------------------------------------------------------------------------------------
+def su_tile(color):
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    c = rgb(color)
+    m, r = S * 0.03, S * 0.22
+    d.rounded_rectangle((m, m + S * 0.012, S - m, S - m + S * 0.012), radius=r, fill=(0, 0, 0, 60))   # soft drop
+    d.rounded_rectangle((m, m, S - m, S - m), radius=r, fill=shade(c, 0.86))
+    d.rounded_rectangle((m + S * 0.012, m + S * 0.010, S - m - S * 0.012, S - m - S * 0.022), radius=r * 0.92, fill=c)
+    gloss = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    g = ImageDraw.Draw(gloss)
+    g.rounded_rectangle((m + S * 0.04, m + S * 0.03, S - m - S * 0.04, S * 0.48), radius=r * 0.8, fill=(255, 255, 255, 46))
+    gloss = gloss.filter(ImageFilter.GaussianBlur(S * 0.025))
+    return Image.alpha_composite(im, gloss)
+
+
+def _R(d, x0, y0, x1, y1, fill, outline=None, w=2, r=0):
+    box = (*P(x0, y0), *P(x1, y1))
+    if r:
+        d.rounded_rectangle(box, radius=S * r, fill=rgb(fill) if fill else None,
+                            outline=rgb(outline) if outline else None, width=SS * w)
+    else:
+        d.rectangle(box, fill=rgb(fill) if fill else None, outline=rgb(outline) if outline else None, width=SS * w)
+
+
+def _E(d, x0, y0, x1, y1, fill, outline=None, w=2):
+    d.ellipse((*P(x0, y0), *P(x1, y1)), fill=rgb(fill) if fill else None,
+              outline=rgb(outline) if outline else None, width=SS * w)
+
+
+def _G(d, pts, fill, outline=None):
+    d.polygon([P(x, y) for x, y in pts], fill=rgb(fill) if fill else None, outline=rgb(outline) if outline else None)
+
+
+def _L(d, pts, colour, w=0.05):
+    d.line([c for x, y in pts for c in P(x, y)], fill=rgb(colour), width=int(S * w), joint="curve")
+
+
+def _A(d, x0, y0, x1, y1, colour, w=0.07):
+    straight_arrow(d, S * x0, S * y0, S * x1, S * y1, S * w, rgb(colour))
+
+
+def _factory(d, roof="#F09A1C", body="#F4B63A", fire="#E2231A"):
+    _G(d, [(0.14, 0.78), (0.14, 0.46), (0.30, 0.56), (0.30, 0.46), (0.46, 0.56), (0.46, 0.46), (0.62, 0.56),
+           (0.62, 0.30), (0.74, 0.30), (0.74, 0.56), (0.86, 0.56), (0.86, 0.78)], body, "#A0600E")
+    for x in (0.20, 0.36, 0.52):
+        _G(d, [(x, 0.72), (x + 0.04, 0.60), (x + 0.08, 0.72)], fire)
+    _R(d, 0.12, 0.76, 0.88, 0.82, "#C05A10")
+
+
+def _doc(d, x0, y0, x1, y1, lines=4, paper="#FFFFFF", ink="#333333", colours=None):
+    _R(d, x0, y0, x1, y1, paper, "#555555", 2, 0.02)
+    step = (y1 - y0 - 0.12) / lines
+    for i in range(lines):
+        y = y0 + 0.08 + i * step
+        c = colours[i % len(colours)] if colours else ink
+        _R(d, x0 + 0.06, y, x1 - 0.06 - (0.08 if i % 2 else 0), y + step * 0.42, c)
+
+
+def _pencil(d, x0, y0, x1, y1, body="#2D7FD8", w=0.07):
+    _L(d, [(x0, y0), (x1, y1)], body, w)
+    ang = math.atan2(y1 - y0, x1 - x0)
+    tx, ty = x0 - math.cos(ang) * 0.06, y0 - math.sin(ang) * 0.06
+    nx, ny = -math.sin(ang) * w / 2, math.cos(ang) * w / 2
+    _G(d, [(tx, ty), (x0 + nx, y0 + ny), (x0 - nx, y0 - ny)], "#222222")
+
+
+def _clock(d, cx, cy, r, face="#FFFFFF", rim="#222222", hands="#222222"):
+    _E(d, cx - r, cy - r, cx + r, cy + r, face, rim, 5)
+    _L(d, [(cx, cy - r * 0.62), (cx, cy), (cx + r * 0.5, cy)], hands, 0.05)
+
+
+def _person(d, cx, cy, s, shirt="#2D7FD8", skin="#F1C9A5", hair="#3A2A1E"):
+    bust(d, cx, cy, s, skin, hair, shirt)
+
+
+def _house(d, roof="#E2231A", wall="#F2E6C2", door="#2D7FD8"):
+    _G(d, [(0.50, 0.16), (0.88, 0.46), (0.12, 0.46)], roof)
+    _R(d, 0.20, 0.44, 0.80, 0.80, wall, "#555555")
+    _R(d, 0.44, 0.58, 0.58, 0.80, door)
+
+
+def _bars(d, x0, y1, colours, w=0.10, heights=(0.22, 0.34, 0.28, 0.44)):
+    for i, c in enumerate(colours):
+        x = x0 + i * (w + 0.03)
+        _R(d, x, y1 - heights[i % len(heights)], x + w, y1, c)
+
+
+def _cheque(d, x0, y0, x1, y1):
+    _R(d, x0, y0, x1, y1, "#FFFFFF", "#444444", 3, 0.02)
+    _R(d, x0 + 0.06, y0 + 0.08, x0 + 0.20, y0 + 0.11, "#222222")
+    _R(d, x0 + 0.06, y0 + 0.15, x0 + 0.20, y0 + 0.18, "#222222")
+    _R(d, x0 + 0.26, y0 + 0.07, x0 + 0.34, y0 + 0.19, None, "#222222", 3)
+
+
+def _scroll(d, paper="#FFFFFF"):
+    _R(d, 0.26, 0.20, 0.72, 0.76, paper, "#999999", 2)
+    _E(d, 0.20, 0.66, 0.36, 0.84, paper, "#999999", 2)
+    _E(d, 0.64, 0.14, 0.80, 0.30, paper, "#999999", 2)
+
+
+def su_icon(mid):
+    """Pictogram tile for one Set-Up function (redrawn, not copied)."""
+    spec = SU_COLOURS[mid]
+    im = su_tile(spec)
+    d = ImageDraw.Draw(im)
+    if mid == "items":
+        cart(d, "#333333", items=True)
+    elif mid == "grn":
+        truck(d)
+    elif mid == "manage_stock":
+        _L(d, [(0.20, 0.18), (0.30, 0.18), (0.30, 0.78), (0.74, 0.78)], "#3A3A3A", 0.05)
+        _E(d, 0.24, 0.74, 0.36, 0.86, "#3A3A3A")
+        _R(d, 0.38, 0.30, 0.60, 0.52, "#E9A23B", "#8A5A12")
+        _R(d, 0.38, 0.52, 0.70, 0.76, "#F0B24A", "#8A5A12")
+        _R(d, 0.48, 0.60, 0.58, 0.64, "#E2231A")
+    elif mid == "transfer_stock":
+        _R(d, 0.30, 0.16, 0.66, 0.40, "#F0B24A", "#8A5A12")
+        _R(d, 0.34, 0.40, 0.70, 0.62, "#E9A23B", "#8A5A12")
+        _A(d, 0.50, 0.58, 0.50, 0.88, RED, 0.09)
+    elif mid == "cash_registers":
+        register(d)
+    elif mid == "sales_invoices":
+        _doc(d, 0.24, 0.16, 0.74, 0.84, 4, colours=("#E86A1A", "#2D7FD8"))
+        _pencil(d, 0.56, 0.62, 0.86, 0.18, "#2D7FD8")
+    elif mid == "customers":
+        _person(d, 0.36, 0.36, 0.95, "#2D7FD8")
+        _person(d, 0.62, 0.42, 0.95, "#E2231A")
+    elif mid == "receive_payments":
+        coin_pile(d, [(0.42, 0.78, 3, 0.20), (0.62, 0.84, 3, 0.18)])
+        _A(d, 0.50, 0.12, 0.50, 0.48, RED, 0.10)
+    elif mid == "suppliers":
+        _factory(d)
+    elif mid == "make_payments":
+        _factory(d)
+        _A(d, 0.38, 0.22, 0.86, 0.22, RED, 0.07)
+    elif mid == "business_location":
+        _house(d, "#E05A7A", "#F4F4F4", "#2D7FD8")
+        _R(d, 0.26, 0.52, 0.40, 0.62, "#88C8F0")
+    elif mid == "employees":
+        _person(d, 0.50, 0.32, 1.25, "#2D7FD8")
+    elif mid == "sales_returns":
+        cart(d, "#333333", fill="#FFFFFF")
+        no_entry(d, 0.24, 0.24, 0.12)
+    elif mid == "access_rights":
+        _L(d, [(0.32, 0.48), (0.32, 0.30), (0.52, 0.30), (0.52, 0.48)], "#DDDDDD", 0.06)
+        _R(d, 0.22, 0.46, 0.62, 0.80, "#F2A93B", "#8A5A12", 2, 0.03)
+        _E(d, 0.58, 0.28, 0.80, 0.50, "#F5C518", "#8A6408", 3)
+        _L(d, [(0.64, 0.48), (0.56, 0.84)], "#F5C518", 0.07)
+    elif mid == "reports":
+        _scroll(d)
+        _R(d, 0.34, 0.32, 0.62, 0.35, "#999999"); _R(d, 0.34, 0.42, 0.62, 0.45, "#999999")
+    elif mid == "barcode_printing":
+        _R(d, 0.18, 0.30, 0.70, 0.66, "#FFFFFF", "#333333", 2)
+        for i, w in enumerate((3, 1, 2, 1, 3, 2, 1, 3, 1, 2)):
+            x = 0.22 + i * 0.045
+            _R(d, x, 0.36, x + 0.008 * w, 0.60, "#111111")
+        _G(d, [(0.62, 0.40), (0.84, 0.30), (0.84, 0.66), (0.62, 0.56)], "#222222")
+    elif mid == "warehouses":
+        _G(d, [(0.12, 0.42), (0.50, 0.20), (0.88, 0.42)], "#E2231A")
+        _R(d, 0.18, 0.42, 0.82, 0.78, "#F2D45C", "#555555")
+        _R(d, 0.40, 0.56, 0.60, 0.78, "#5A5A5A")
+    elif mid == "item_locations":
+        _E(d, 0.30, 0.16, 0.70, 0.56, "#E2231A")
+        _G(d, [(0.32, 0.44), (0.68, 0.44), (0.50, 0.86)], "#E2231A")
+        _E(d, 0.44, 0.28, 0.56, 0.40, "#FFFFFF")
+    elif mid == "cheques":
+        _cheque(d, 0.14, 0.30, 0.80, 0.66)
+        _pencil(d, 0.56, 0.70, 0.86, 0.30, "#333333", 0.05)
+    elif mid == "transfer_cash":
+        register(d, 0.0, 0.05, 0.78)
+        _A(d, 0.70, 0.18, 0.30, 0.18, "#333333", 0.06)
+        _A(d, 0.30, 0.86, 0.70, 0.86, "#333333", 0.06)
+    elif mid == "financial_accounts":
+        coin_pile(d, [(0.50, 0.80, 4, 0.26)])
+    elif mid == "financial_transactions":
+        coin_pile(d, [(0.44, 0.84, 5, 0.24)])
+        arrow_arc(d, S * 0.62, S * 0.56, S * 0.18, 300, 80, S * 0.06, rgb(RED))
+    elif mid == "sortings":
+        _L(d, [(0.50, 0.30), (0.26, 0.62)], "#333333", 0.025); _L(d, [(0.50, 0.30), (0.50, 0.66)], "#333333", 0.025)
+        _L(d, [(0.50, 0.30), (0.74, 0.62)], "#333333", 0.025)
+        for (x, y, c) in ((0.50, 0.26, "#9B2D96"), (0.40, 0.26, "#E2231A"), (0.60, 0.26, "#2D7FD8"),
+                          (0.24, 0.66, "#E2231A"), (0.34, 0.70, "#E2231A"), (0.50, 0.68, "#F5C518"),
+                          (0.70, 0.68, "#FFFFFF"), (0.80, 0.68, "#FFFFFF")):
+            _E(d, x - 0.06, y - 0.06, x + 0.06, y + 0.06, c, "#333333", 1)
+    elif mid == "categories":
+        _R(d, 0.30, 0.16, 0.46, 0.32, "#111111")
+        _L(d, [(0.38, 0.32), (0.38, 0.72), (0.52, 0.72)], "#111111", 0.03)
+        _L(d, [(0.38, 0.50), (0.52, 0.50)], "#111111", 0.03)
+        _R(d, 0.52, 0.42, 0.66, 0.58, "#111111"); _R(d, 0.52, 0.64, 0.66, 0.80, "#111111")
+    elif mid == "reorder_manager":
+        arrow_arc(d, S * 0.5, S * 0.5, S * 0.26, 200, 340, S * 0.10, rgb("#3A9A1A"))
+        arrow_arc(d, S * 0.5, S * 0.5, S * 0.26, 20, 160, S * 0.10, rgb("#3A9A1A"))
+    elif mid == "stock_transactions":
+        _R(d, 0.40, 0.28, 0.66, 0.52, "#F0B24A", "#8A5A12")
+        _R(d, 0.44, 0.52, 0.74, 0.76, "#E9A23B", "#8A5A12")
+        _L(d, [(0.30, 0.20), (0.30, 0.78)], "#333333", 0.04)
+        arrow_arc(d, S * 0.34, S * 0.56, S * 0.16, 90, 250, S * 0.06, rgb(RED))
+    elif mid == "stock_ledger":
+        _R(d, 0.22, 0.18, 0.78, 0.82, "#FFFFFF", "#888888", 2)
+        _bars(d, 0.28, 0.76, ("#E2231A", "#2D7FD8", "#2D7FD8", "#E2231A"), 0.10, (0.20, 0.34, 0.26, 0.30))
+    elif mid == "purchase_orders":
+        _R(d, 0.24, 0.16, 0.76, 0.84, "#FFFFFF", "#333333", 2)
+        for i in range(4):
+            y = 0.26 + i * 0.14
+            check_mark(d, 0.30, y, 0.40, y + 0.07, "#222222", 0.025)
+            _R(d, 0.46, y + 0.02, 0.70, y + 0.05, "#222222")
+    elif mid == "purchase_returns":
+        truck(d, box="#FFFFFF")
+        no_entry(d, 0.80, 0.24, 0.10)
+    elif mid == "credit_card_slips":
+        card(d, 0.14, 0.26, 0.86, 0.72, "#FFFFFF", "#2D7FD8")
+        text_mark(d, (0.50, 0.55), "VISA", 0.14, "#1A3A8A")
+    elif mid == "measuring_units":
+        d.polygon([P(0.30, 0.18), P(0.44, 0.12), P(0.72, 0.80), P(0.58, 0.86)], fill=rgb("#FFFFFF"), outline=rgb("#333333"))
+        for i in range(6):
+            t = 0.2 + i * 0.11
+            x, y = 0.30 + (0.58 - 0.30) * t, 0.18 + (0.86 - 0.18) * t
+            _L(d, [(x + 0.02, y - 0.01), (x + 0.08, y - 0.035)], "#333333", 0.015)
+    elif mid == "customer_groups":
+        _person(d, 0.34, 0.28, 0.75, "#2D7FD8"); _person(d, 0.62, 0.30, 0.75, "#2D7FD8")
+        _person(d, 0.48, 0.52, 0.80, "#E2231A")
+    elif mid == "offers":
+        sticker(d, rgb("#F5C518"), rgb("#C8961A"), 24, 0.33, 0.29)
+        text_mark(d, (0.50, 0.50), "OFFER", 0.14, "#8A1010")
+    elif mid == "tax_management":
+        text_mark(d, (0.50, 0.50), "%", 0.62, "#E2231A")
+    elif mid == "banks":
+        _G(d, [(0.50, 0.16), (0.84, 0.38), (0.16, 0.38)], "#111111")
+        for x in (0.24, 0.42, 0.60):
+            _R(d, x, 0.44, x + 0.12, 0.70, "#111111")
+        _R(d, 0.16, 0.74, 0.84, 0.82, "#111111")
+    elif mid == "bank_accounts":
+        _R(d, 0.16, 0.24, 0.84, 0.50, "#BFEFE8", "#333333", 2, 0.06)
+        text_mark(d, (0.50, 0.37), "123456", 0.12, "#111111")
+        text_mark(d, (0.72, 0.68), "#", 0.26, "#444444")
+    elif mid == "daily_sales":
+        _R(d, 0.22, 0.14, 0.78, 0.86, "#FFFFFF", "#333333", 3)
+        _R(d, 0.40, 0.24, 0.60, 0.30, "#E2231A")
+        for i in range(4):
+            _R(d, 0.32, 0.40 + i * 0.10, 0.68, 0.44 + i * 0.10, "#333333")
+    elif mid == "profit_loss":
+        _L(d, [(0.14, 0.72), (0.32, 0.50), (0.46, 0.62), (0.66, 0.36), (0.84, 0.22)], "#FFFFFF", 0.07)
+        _L(d, [(0.14, 0.80), (0.30, 0.62), (0.46, 0.72), (0.62, 0.50), (0.82, 0.30)], "#E2231A", 0.06)
+        _A(d, 0.70, 0.30, 0.86, 0.16, "#E2231A", 0.06)
+    elif mid == "document_notes":
+        _R(d, 0.18, 0.22, 0.82, 0.78, "#E8F6FF", "#3A7AA8", 3, 0.03)
+        for i in range(4):
+            _L(d, [(0.24, 0.32 + i * 0.12), (0.76, 0.32 + i * 0.12)], "#9FC7E2", 0.012)
+        _pencil(d, 0.42, 0.66, 0.78, 0.22, "#FFFFFF", 0.09)
+    elif mid == "settings":
+        _L(d, [(0.36, 0.20), (0.36, 0.84)], "#E2231A", 0.10)
+        _R(d, 0.32, 0.16, 0.40, 0.42, "#3A3A3A")
+        _L(d, [(0.64, 0.36), (0.64, 0.84)], "#B8B8B8", 0.09)
+        _E(d, 0.52, 0.14, 0.76, 0.38, "#B8B8B8"); _R(d, 0.60, 0.12, 0.68, 0.28, SU_COLOURS["settings"])
+    elif mid == "estimates":
+        _doc(d, 0.20, 0.16, 0.74, 0.80, 5, ink="#222222")
+        _E(d, 0.56, 0.58, 0.84, 0.86, "#222222", "#FFFFFF", 3)
+        check_mark(d, 0.62, 0.66, 0.78, 0.78, "#FFFFFF", 0.04)
+    elif mid == "deliveries":
+        truck(d, box="#2D7FD8")
+        check_mark(d, 0.18, 0.18, 0.44, 0.38, "#36A84A", 0.07)
+    elif mid == "sms":
+        _R(d, 0.30, 0.36, 0.84, 0.74, "#FFFFFF", "#1A3A8A", 5)
+        _L(d, [(0.30, 0.36), (0.57, 0.58), (0.84, 0.36)], "#1A3A8A", 0.04)
+        _R(d, 0.16, 0.18, 0.36, 0.70, None, "#1A3A8A", 6, 0.04)
+    elif mid == "databases":
+        for i, c in enumerate(("#2D7FD8", "#5AA2EA", "#2D7FD8")):
+            y = 0.20 + i * 0.16
+            _R(d, 0.24, y + 0.04, 0.64, y + 0.18, c)
+            _E(d, 0.24, y - 0.02, 0.64, y + 0.10, "#9CCBF5", "#1A5AA8", 1)
+        arrow_arc(d, S * 0.62, S * 0.60, S * 0.16, 300, 100, S * 0.05, rgb("#FFFFFF"))
+    elif mid == "access_requests":
+        _person(d, 0.40, 0.30, 1.0, "#FFFFFF")
+        _L(d, [(0.58, 0.58), (0.58, 0.48), (0.74, 0.48), (0.74, 0.58)], "#DDDDDD", 0.04)
+        _R(d, 0.52, 0.56, 0.80, 0.82, "#F2A93B", "#8A5A12", 2, 0.02)
+    elif mid == "schedules":
+        _clock(d, 0.50, 0.54, 0.28, "#FFFFFF", "#5A2D9B", "#5A2D9B")
+        _E(d, 0.20, 0.16, 0.36, 0.30, "#5A2D9B"); _E(d, 0.64, 0.16, 0.80, 0.30, "#5A2D9B")
+    elif mid == "tax_structures":
+        _R(d, 0.40, 0.16, 0.60, 0.34, "#5AB0F0", "#1A5AA8")
+        _L(d, [(0.50, 0.34), (0.50, 0.50)], "#333333", 0.02); _L(d, [(0.26, 0.50), (0.74, 0.50)], "#333333", 0.02)
+        for x, c in ((0.26, "#E2231A"), (0.50, "#36A84A"), (0.74, "#5AB0F0")):
+            _L(d, [(x, 0.50), (x, 0.58)], "#333333", 0.02)
+            _R(d, x - 0.10, 0.58, x + 0.10, 0.76, c, "#333333", 1)
+    elif mid == "companies":
+        _G(d, [(0.50, 0.16), (0.86, 0.50), (0.14, 0.50)], "#111111")
+        _R(d, 0.24, 0.46, 0.76, 0.80, "#2E7D1E")
+        _R(d, 0.44, 0.60, 0.56, 0.80, "#111111"); _R(d, 0.62, 0.22, 0.70, 0.36, "#111111")
+    elif mid == "balance_sheet":
+        _R(d, 0.22, 0.20, 0.78, 0.80, "#FFFFFF", "#1A3A8A", 2)
+        _L(d, [(0.28, 0.24), (0.28, 0.74), (0.74, 0.74)], "#1A3A8A", 0.03)
+        _bars(d, 0.34, 0.72, ("#1A3A8A",) * 4, 0.07, (0.14, 0.22, 0.30, 0.36))
+        _A(d, 0.36, 0.48, 0.70, 0.28, "#1A3A8A", 0.03)
+    elif mid == "collections":
+        for (x0, y0, x1, y1) in ((0.18, 0.18, 0.42, 0.42), (0.82, 0.18, 0.58, 0.42), (0.18, 0.82, 0.42, 0.58), (0.82, 0.82, 0.58, 0.58)):
+            _A(d, x0, y0, x1, y1, "#E2231A", 0.08)
+    elif mid == "event_logs":
+        _R(d, 0.20, 0.24, 0.80, 0.82, "#FFFFFF", "#222222", 5, 0.03)
+        _R(d, 0.20, 0.24, 0.80, 0.36, "#222222")
+        _L(d, [(0.32, 0.16), (0.32, 0.28)], "#222222", 0.04); _L(d, [(0.68, 0.16), (0.68, 0.28)], "#222222", 0.04)
+        check_mark(d, 0.34, 0.46, 0.66, 0.72, "#222222", 0.06)
+    elif mid == "price_lists":
+        for i, c in enumerate(("#E2231A", "#2D7FD8", "#36A84A", "#9B2D96")):
+            y = 0.22 + i * 0.13
+            _R(d, 0.18, y, 0.28, y + 0.07, c); _R(d, 0.34, y, 0.82, y + 0.07, c)
+        text_mark(d, (0.70, 0.80), "Rs.", 0.12, "#222222")
+    elif mid == "time_token":
+        _clock(d, 0.50, 0.50, 0.32, "#C9962A", "#5A3A0A", "#FFFFFF")
+    elif mid == "credit_note":
+        _factory(d)
+        text_mark(d, (0.70, 0.22), "$$", 0.20, "#222222")
+    elif mid == "supplier_cheque":
+        _cheque(d, 0.14, 0.32, 0.80, 0.68)
+        _pencil(d, 0.58, 0.58, 0.86, 0.18, "#333333", 0.05)
+    elif mid == "graph":
+        d.pieslice((*P(0.18, 0.18), *P(0.82, 0.82)), 270, 400, fill=rgb("#2D7FD8"))
+        d.pieslice((*P(0.18, 0.18), *P(0.82, 0.82)), 40, 120, fill=rgb("#36A84A"))
+        d.pieslice((*P(0.18, 0.18), *P(0.82, 0.82)), 120, 270, fill=rgb("#E2231A"))
+        d.pieslice((*P(0.20, 0.14), *P(0.84, 0.78)), 250, 270, fill=rgb("#F5C518"))
+    elif mid == "time_in_out":
+        _E(d, 0.18, 0.18, 0.82, 0.82, "#111111")
+        _L(d, [(0.50, 0.30), (0.50, 0.52), (0.66, 0.52)], "#FFFFFF", 0.06)
+    elif mid == "drill_downs":
+        _R(d, 0.16, 0.22, 0.84, 0.66, "#E8F6FF", "#1A3A8A", 5, 0.03)
+        _R(d, 0.40, 0.66, 0.60, 0.74, "#1A3A8A"); _R(d, 0.30, 0.74, 0.70, 0.78, "#1A3A8A")
+        _bars(d, 0.24, 0.58, ("#1A3A8A",) * 3, 0.05, (0.12, 0.18, 0.24))
+        _E(d, 0.48, 0.30, 0.70, 0.52, None, "#1A3A8A", 5)
+        _L(d, [(0.68, 0.50), (0.78, 0.60)], "#1A3A8A", 0.04)
+    elif mid == "packages":
+        _L(d, [(0.36, 0.34), (0.40, 0.18), (0.60, 0.18), (0.64, 0.34)], "#222222", 0.04)
+        _R(d, 0.22, 0.32, 0.78, 0.82, "#E2231A", None, 2, 0.04)
+        text_mark(d, (0.50, 0.58), "%", 0.30, "#FFFFFF")
+    elif mid == "exchange_items":
+        _G(d, [(0.18, 0.80), (0.36, 0.46), (0.54, 0.80)], "#2E7D1E")
+        _R(d, 0.56, 0.18, 0.82, 0.44, "#E2231A")
+        _A(d, 0.32, 0.40, 0.32, 0.18, "#222222", 0.04); _L(d, [(0.32, 0.20), (0.50, 0.20)], "#222222", 0.04)
+        _A(d, 0.66, 0.52, 0.66, 0.74, "#222222", 0.04); _L(d, [(0.66, 0.72), (0.56, 0.72)], "#222222", 0.04)
+    elif mid == "finance_agencies":
+        for i in range(5):
+            _R(d, 0.20, 0.30 + i * 0.10, 0.50, 0.37 + i * 0.10, "#2E6B1E", "#1A3A0A", 1)
+        _E(d, 0.44, 0.44, 0.80, 0.80, "#3A9A2A", "#1A3A0A", 3)
+        text_mark(d, (0.62, 0.62), "$", 0.24, "#FFFFFF")
+    elif mid == "penalties":
+        _G(d, [(0.50, 0.16), (0.86, 0.80), (0.14, 0.80)], "#F5C518", "#222222")
+        _R(d, 0.46, 0.38, 0.54, 0.62, "#111111"); _E(d, 0.455, 0.67, 0.545, 0.76, "#111111")
+    elif mid == "coupons":
+        _R(d, 0.24, 0.20, 0.76, 0.80, None, "#B8202A", 4)
+        cross_mark(d, 0.36, 0.38, 0.64, 0.66, "#B8202A", 0.04)
+        _E(d, 0.34, 0.60, 0.44, 0.70, None, "#B8202A", 3); _E(d, 0.56, 0.60, 0.66, 0.70, None, "#B8202A", 3)
+    elif mid == "appointments":
+        _R(d, 0.20, 0.22, 0.80, 0.82, None, "#BFEFE8", 6, 0.05)
+        _R(d, 0.20, 0.22, 0.80, 0.36, "#BFEFE8")
+        text_mark(d, (0.50, 0.60), "25", 0.26, "#BFEFE8")
+    elif mid == "dining_tables":
+        _L(d, [(0.30, 0.40), (0.70, 0.40)], "#5A1A8A", 0.06)
+        _L(d, [(0.40, 0.40), (0.36, 0.66)], "#5A1A8A", 0.05); _L(d, [(0.60, 0.40), (0.64, 0.66)], "#5A1A8A", 0.05)
+        _L(d, [(0.16, 0.30), (0.20, 0.66), (0.30, 0.56), (0.30, 0.66)], "#5A1A8A", 0.05)
+        _L(d, [(0.84, 0.30), (0.80, 0.66), (0.70, 0.56), (0.70, 0.66)], "#5A1A8A", 0.05)
+    elif mid == "customer_receipts":
+        _R(d, 0.28, 0.18, 0.72, 0.84, "#FFFFFF", "#333333", 2)
+        for i in range(3):
+            y = 0.30 + i * 0.16
+            check_mark(d, 0.36, y, 0.50, y + 0.09, "#111111", 0.035)
+            _R(d, 0.54, y + 0.03, 0.66, y + 0.06, "#111111")
+    elif mid == "make_plans":
+        _R(d, 0.22, 0.20, 0.70, 0.82, "#FFFFFF", "#333333", 3)
+        _R(d, 0.36, 0.14, 0.56, 0.24, "#FFFFFF", "#333333", 3)
+        for i in range(4):
+            _R(d, 0.30, 0.34 + i * 0.10, 0.60, 0.37 + i * 0.10, "#333333")
+        _R(d, 0.56, 0.60, 0.80, 0.84, "#FFFFFF", "#2E7D1E", 3)
+        check_mark(d, 0.60, 0.64, 0.76, 0.80, "#2E7D1E", 0.04)
+    elif mid == "customer_items":
+        _R(d, 0.18, 0.24, 0.48, 0.52, "#F07A7A")
+        _E(d, 0.50, 0.24, 0.80, 0.54, "#E2231A")
+        _G(d, [(0.30, 0.82), (0.48, 0.46), (0.66, 0.82)], "#36A84A")
+    elif mid == "data_movement":
+        _R(d, 0.16, 0.36, 0.38, 0.62, "#FFFFFF", "#2D7FD8")
+        text_mark(d, (0.27, 0.49), "A", 0.18, "#2D7FD8")
+        _A(d, 0.40, 0.49, 0.56, 0.49, "#111111", 0.05)
+        _R(d, 0.58, 0.16, 0.84, 0.84, "#FFFFFF", "#2D7FD8")
+        text_mark(d, (0.71, 0.30), "A", 0.18, "#2D7FD8"); text_mark(d, (0.71, 0.50), "+", 0.18, "#2D7FD8")
+        text_mark(d, (0.71, 0.70), "B", 0.18, "#2D7FD8")
+    elif mid == "gift_cards":
+        _R(d, 0.18, 0.30, 0.82, 0.70, "#D7262E", None, 2, 0.03)
+        _R(d, 0.18, 0.46, 0.82, 0.52, "#F5C518"); _R(d, 0.50, 0.30, 0.56, 0.70, "#F5C518")
+    elif mid == "make_break":
+        for (x, y) in ((0.32, 0.36), (0.68, 0.36), (0.50, 0.58)):
+            _G(d, [(x - 0.12, y), (x - 0.04, y - 0.10), (x + 0.04, y - 0.04), (x + 0.12, y - 0.10),
+                   (x + 0.08, y + 0.08), (x, y + 0.12), (x - 0.08, y + 0.08)], "#FFFFFF")
+        _A(d, 0.50, 0.74, 0.50, 0.86, "#FFFFFF", 0.04)
+    elif mid == "loyalty_points":
+        _G(d, [(0.36, 0.52), (0.26, 0.86), (0.40, 0.80), (0.48, 0.90), (0.50, 0.56)], "#C0202A")
+        _G(d, [(0.64, 0.52), (0.74, 0.86), (0.60, 0.80), (0.52, 0.90), (0.50, 0.56)], "#C0202A")
+        sticker(d, rgb("#F59A1C"), rgb("#C86A0A"), 20, 0.24, 0.21)
+    elif mid == "notes":
+        _R(d, 0.24, 0.20, 0.70, 0.82, "#FFFFFF", "#111111", 4, 0.02)
+        for i in range(5):
+            _E(d, 0.28 + i * 0.09, 0.15, 0.33 + i * 0.09, 0.24, "#111111")
+        _pencil(d, 0.52, 0.72, 0.84, 0.36, "#111111", 0.08)
+    elif mid == "labels":
+        _R(d, 0.14, 0.36, 0.86, 0.62, "#FFFFFF", "#333333", 2)
+        text_mark(d, (0.50, 0.49), "1212181", 0.13, "#111111")
+    elif mid == "cr_sessions":
+        register(d, -0.08, 0.06, 0.62)
+        _E(d, 0.44, 0.14, 0.84, 0.54, None, "#9FD7E0", 5)
+        _L(d, [(0.64, 0.22), (0.64, 0.34), (0.74, 0.34)], "#9FD7E0", 0.03)
+    elif mid == "wish_lists":
+        for i, c in enumerate(("#E040A0", "#2D7FD8", "#36A84A", "#E2231A")):
+            y = 0.24 + i * 0.14
+            check_mark(d, 0.18, y, 0.30, y + 0.08, c, 0.03)
+            _R(d, 0.38, y + 0.02, 0.82, y + 0.07, c)
+    elif mid == "transfer_data":
+        _A(d, 0.80, 0.36, 0.20, 0.36, "#222222", 0.08)
+        _A(d, 0.20, 0.64, 0.80, 0.64, "#222222", 0.08)
+    elif mid == "round_offs":
+        for r, c in ((0.32, "#111111"), (0.24, SU_COLOURS["round_offs"]), (0.18, "#111111"), (0.11, SU_COLOURS["round_offs"]), (0.06, "#111111")):
+            _E(d, 0.5 - r, 0.5 - r, 0.5 + r, 0.5 + r, c)
+    return im
+
+
+def su_search():
+    im = su_tile("#BFE8F5"); d = ImageDraw.Draw(im)
+    _L(d, [(0.56, 0.56), (0.82, 0.82)], "#1A3A8A", 0.12)
+    _E(d, 0.16, 0.16, 0.64, 0.64, "#9CCBF5", "#1A5AA8", 12)
+    return im
+
+
+def su_reorder():
+    im = su_tile("#D4E83A"); d = ImageDraw.Draw(im)
+    _R(d, 0.16, 0.20, 0.64, 0.58, "#F7A823", "#B8202A", 6)
+    _R(d, 0.36, 0.42, 0.84, 0.80, "#F07A5A", "#B8202A", 6)
+    return im
+
+
+SU_COLOURS = {
+    "items": "#FCC506", "grn": "#FFC607", "manage_stock": "#A8F5EB", "transfer_stock": "#A8F5EB",
+    "cash_registers": "#E3C394", "sales_invoices": "#F0CA8B", "customers": "#FFD3D9", "receive_payments": "#878785",
+    "suppliers": "#BCBCBE", "make_payments": "#E3D3DD", "business_location": "#7AB4F4", "employees": "#CEF15F",
+    "sales_returns": "#A7E2F0", "access_rights": "#757678", "reports": "#CB0D0F", "barcode_printing": "#DB1917",
+    "warehouses": "#78F29B", "item_locations": "#CDF058", "cheques": "#E16BB9", "transfer_cash": "#D9F5AB",
+    "financial_accounts": "#FFC50A", "financial_transactions": "#FFD63C", "sortings": "#54D441", "categories": "#ECD2F5",
+    "reorder_manager": "#FCC700", "stock_transactions": "#A6F6ED", "stock_ledger": "#9EF6E6", "purchase_orders": "#C1DC01",
+    "purchase_returns": "#77BAE7", "credit_card_slips": "#99E6F8", "measuring_units": "#FFD0D8", "customer_groups": "#F7F3A9",
+    "offers": "#7FE003", "tax_management": "#C7C1C3", "banks": "#FFD0D8", "bank_accounts": "#ECD2F5",
+    "daily_sales": "#7BBBF8", "profit_loss": "#6FFCA0", "document_notes": "#BCF0FE", "settings": "#FFC304",
+    "estimates": "#F1B497", "deliveries": "#C6C0C2", "sms": "#A0E0EA", "databases": "#F79BA0",
+    "access_requests": "#51D446", "schedules": "#A5CEE0", "tax_structures": "#FFC50A", "companies": "#ABF3EF",
+    "balance_sheet": "#A8F5EB", "collections": "#A6F6ED", "event_logs": "#FEC6B9", "price_lists": "#A6F6ED",
+    "time_token": "#FFDA13", "credit_note": "#A6F6ED", "supplier_cheque": "#EF9D85", "graph": "#D9F5AB",
+    "time_in_out": "#D9F9BA", "drill_downs": "#66EDF0",
+    "packages": "#6EECDE", "exchange_items": "#F8EBA8", "finance_agencies": "#62F0DC", "penalties": "#6EF0E0",
+    "coupons": "#D6EE50", "appointments": "#404442", "dining_tables": "#FFC608", "customer_receipts": "#CFF052",
+    "make_plans": "#A8F0E8", "customer_items": "#94F0FC", "data_movement": "#C6EC48", "gift_cards": "#A2F6E4",
+    "make_break": "#64A806", "loyalty_points": "#D8D4D0", "notes": "#FCC40C", "labels": "#CB0D0F",
+    "cr_sessions": "#3C403E", "wish_lists": "#A6F2E0", "transfer_data": "#B0EEE8", "round_offs": "#B0E0FA",
+}
+
+
+def setup_tiles():
+    written = {}
+    for mid in SU_COLOURS:
+        written[f"su_{mid}.png"] = su_icon(mid)
+    written["su_search.png"] = su_search()
+    written["su_reorder.png"] = su_reorder()
+    for name, img in written.items():
+        finish(img, name)
+    products = os.path.join(OUT, "..", "Products")
+    os.makedirs(products, exist_ok=True)
+    no_image_picture().resize((128, 128), Image.LANCZOS).save(os.path.join(products, "no_image.png"))
+    return written
+
+
+def no_image_picture():
+    """Stand-in product picture for items saved without one (Product.PicturePath)."""
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    _R(d, 0.10, 0.18, 0.90, 0.82, "#F2F2F2", "#B0B0B0", 4, 0.04)
+    _G(d, [(0.18, 0.72), (0.40, 0.44), (0.56, 0.62), (0.66, 0.52), (0.82, 0.72)], "#C8C8C8")
+    _E(d, 0.62, 0.26, 0.74, 0.38, "#C8C8C8")
+    text_mark(d, (0.50, 0.90), "No Image", 0.10, "#9A9A9A")
+    return im
+
+
+# ---- Item Manager (im_), GRN Manager / New GRN (gr_) and picker (pk_) tool tiles: tool-strip style, each with _off ----
+def _tt(bg):
+    im = tile(bg); return im, ImageDraw.Draw(im)
+
+
+def _tree_nodes(d, colours=("#7ED957", "#5AB0F0", "#F05A5A"), ink="#333333"):
+    _R(d, 0.40, 0.14, 0.60, 0.32, colours[0], ink, 2)
+    _L(d, [(0.50, 0.32), (0.50, 0.46)], ink, 0.025); _L(d, [(0.26, 0.46), (0.74, 0.46)], ink, 0.025)
+    for x, c in ((0.26, colours[1]), (0.74, colours[2])):
+        _L(d, [(x, 0.46), (x, 0.58)], ink, 0.025)
+        _R(d, x - 0.10, 0.58, x + 0.10, 0.76, c, ink, 2)
+
+
+def _table(d, header, cells, arrow=None):
+    _R(d, 0.14, 0.18, 0.80, 0.82, cells, "#3A3A3A", 3)
+    _R(d, 0.14, 0.18, 0.80, 0.34, header)
+    for x in (0.36, 0.58):
+        _L(d, [(x, 0.34), (x, 0.82)], "#3A3A3A", 0.012)
+    for y in (0.50, 0.66):
+        _L(d, [(0.14, y), (0.80, y)], "#3A3A3A", 0.012)
+    if arrow == "up":
+        _A(d, 0.72, 0.90, 0.72, 0.30, RED, 0.07)
+    elif arrow == "down":
+        _A(d, 0.72, 0.30, 0.72, 0.90, RED, 0.07)
+    elif arrow == "check":
+        check_mark(d, 0.50, 0.62, 0.74, 0.86, "#111111", 0.06)
+
+
+def _boxes(d, x, y, s=1.0):
+    for i, c in enumerate(("#D7262E", "#36A84A", "#2D7FD8")):
+        _R(d, x + i * 0.09 * s, y - (0.10 + (i % 2) * 0.06) * s, x + (i * 0.09 + 0.08) * s, y, c)
+
+
+def manager_tiles():
+    t = {}
+    t["im_add"] = t_plus("#4DAA2C")
+    im, d = _tt("#9A9A9A"); check_mark(d, 0.24, 0.30, 0.78, 0.74, WHITE, 0.10); t["im_bom"] = im
+    im, d = _tt("#2A2A2A"); _R(d, 0.14, 0.32, 0.86, 0.66, "#FFFFFF", "#888888", 2); text_mark(d, (0.50, 0.49), "3.50", 0.22, "#222222"); t["im_scale"] = im
+    im, d = _tt("#C9C9C9")
+    for (x, y) in ((0.50, 0.24), (0.26, 0.66), (0.50, 0.70), (0.74, 0.66)):
+        if y > 0.3: _L(d, [(0.50, 0.24), (x, y)], "#777777", 0.025)
+    for (x, y) in ((0.50, 0.24), (0.26, 0.66), (0.50, 0.70), (0.74, 0.66)):
+        _E(d, x - 0.08, y - 0.08, x + 0.08, y + 0.08, "#E8E8E8", "#777777", 3)
+    t["im_sort_def"] = im
+    im, d = _tt("#D7262E")
+    arrow_arc(d, S * 0.5, S * 0.5, S * 0.24, 200, 340, S * 0.09, rgb(WHITE)); arrow_arc(d, S * 0.5, S * 0.5, S * 0.24, 20, 160, S * 0.09, rgb(WHITE))
+    t["im_assign_price"] = im
+    for name, bg in (("im_purchase_price_history", "#3F9A1E"), ("im_sales_price_history", "#D7262E")):
+        im, d = _tt(bg); _bars(d, 0.20, 0.82, ("#F5C518", "#2D7FD8", "#E2231A", "#2D7FD8"), 0.12, (0.42, 0.56, 0.48, 0.62))
+        t[name] = im
+    im, d = _tt("#9FE0D4"); _table(d, "#F47A20", "#FFFFFF", "up"); t["im_upload"] = im
+    im, d = _tt("#C8DE1A"); _table(d, "#262626", "#F3E8A0", "down"); t["im_export"] = im
+    im, d = _tt("#9FE0D4")
+    _L(d, [(0.22, 0.16), (0.32, 0.16), (0.32, 0.76), (0.76, 0.76)], "#3A3A3A", 0.045); _E(d, 0.26, 0.74, 0.38, 0.86, "#3A3A3A")
+    _R(d, 0.40, 0.32, 0.60, 0.52, "#F0B24A", "#8A5A12"); _R(d, 0.40, 0.52, 0.72, 0.74, "#E9A23B", "#8A5A12")
+    t["im_show_stock"] = im
+    im, d = _tt("#EEF07A")
+    _boxes(d, 0.18, 0.40, 0.8); _boxes(d, 0.52, 0.82, 0.8)
+    d.ellipse((*P(0.18, 0.34), *P(0.82, 0.70)), outline=rgb("#2E7D1E"), width=SS * 5)
+    t["im_batch_detail"] = im
+    im, d = _tt("#F5B21E"); _boxes(d, 0.14, 0.46, 1.0); _boxes(d, 0.50, 0.78, 1.0); t["im_item_group"] = im
+    im, d = _tt("#5AA2EA"); coin_pile(d, [(0.44, 0.80, 4, 0.22)]); arrow_arc(d, S * 0.62, S * 0.62, S * 0.18, 300, 90, S * 0.06, rgb(RED)); t["im_change_price"] = im
+    t["im_sales_history"] = t_cart("#C9C9C9", items=True)
+    im, d = _tt("#EEF07A"); cart(d); arrow_arc(d, S * 0.56, S * 0.22, S * 0.10, 180, 20, S * 0.04, rgb("#333333")); t["im_sales_return_history"] = im
+    t["im_purchase_history"] = t_truck("#9FE0D4", None, "#C9C9C9")
+    im, d = _tt("#9FE0D4"); truck(d); no_entry(d, 0.26, 0.24, 0.11); t["im_purchase_return_history"] = im
+    im, d = _tt("#C8DE1A"); _R(d, 0.24, 0.16, 0.76, 0.84, "#FFFFFF", "#333333", 2)
+    for i in range(3):
+        y = 0.28 + i * 0.18; check_mark(d, 0.30, y, 0.42, y + 0.08, "#222222", 0.03); _R(d, 0.48, y + 0.02, 0.70, y + 0.06, "#222222")
+    t["im_po_history"] = im
+    im, d = _tt("#7FB8F0"); _R(d, 0.20, 0.16, 0.80, 0.84, "#FFFFFF", "#333333", 3); _pencil(d, 0.40, 0.66, 0.74, 0.22, "#222222", 0.06); t["im_bulk_update"] = im
+    im, d = _tt("#D7262E"); _R(d, 0.12, 0.36, 0.88, 0.64, "#FFFFFF", "#555555", 2); text_mark(d, (0.50, 0.50), "12121", 0.20, "#333333"); t["im_label"] = im
+    im, d = _tt("#BFF3EE"); _R(d, 0.20, 0.16, 0.80, 0.84, "#FFFFFF", "#AAAAAA", 2)
+    _bars(d, 0.28, 0.76, ("#2D7FD8", "#2D7FD8", "#7A6AD8"), 0.11, (0.24, 0.40, 0.32)); t["im_graph"] = im
+    im, d = _tt("#C9C9C9")
+    for (x0, y0, x1, y1) in ((0.14, 0.14, 0.40, 0.40), (0.86, 0.14, 0.60, 0.40), (0.14, 0.86, 0.40, 0.60), (0.86, 0.86, 0.60, 0.60)):
+        _A(d, x0, y0, x1, y1, "#5A1A6A", 0.06)
+    _E(d, 0.42, 0.42, 0.58, 0.58, "#5A1A6A"); t["im_merge"] = im
+    im, d = _tt("#F8C8A8"); _tree_nodes(d); t["im_variants"] = im
+    im, d = _tt("#D6EE50"); _tree_nodes(d); t["im_variant_groups"] = im
+    im, d = _tt("#C9C9C9"); people(d, "#333333"); _bars(d, 0.56, 0.42, ("#E2231A", "#2D7FD8", "#2D7FD8"), 0.07, (0.10, 0.22, 0.16)); t["im_customer_prices"] = im
+    im, d = _tt("#C9C9C9"); _table(d, "#8A1A1A", "#FFFFFF", "check"); t["im_expiry"] = im
+    im, d = _tt("#7FE0D0"); _table(d, "#F47A20", "#FFFFFF", "up"); t["im_upload_pictures"] = im
+    im, d = _tt("#9FE0D4")
+    for (x, y, c) in ((0.18, 0.18, "#D7262E"), (0.52, 0.18, "#E040C0"), (0.18, 0.52, "#36A84A"), (0.52, 0.52, "#F47A20")):
+        _R(d, x, y, x + 0.30, y + 0.30, c)
+    t["im_tiles_view"] = im
+    # GRN Manager
+    im, d = _tt("#4DAA2C")
+    for (cx, cy, s) in ((0.36, 0.38, 0.22), (0.66, 0.64, 0.20)):
+        _R(d, cx - s * 0.28, cy - s, cx + s * 0.28, cy + s, WHITE); _R(d, cx - s, cy - s * 0.28, cx + s, cy + s * 0.28, WHITE)
+    t["gr_add_advanced"] = im
+    im, d = _tt("#F5C518"); _boxes(d, 0.16, 0.46, 0.8); _boxes(d, 0.16, 0.86, 0.8); check_mark(d, 0.50, 0.40, 0.86, 0.66, "#111111", 0.07); t["gr_template"] = im
+    im, d = _tt("#9FE0D4"); truck(d, "check", "#BBBBBB"); t["gr_held"] = im
+    im, d = _tt("#9FE0D4"); _factory(d); t["gr_pay_supplier"] = im
+    im, d = _tt("#9B2D96"); _R(d, 0.22, 0.30, 0.78, 0.44, WHITE); _R(d, 0.22, 0.56, 0.78, 0.70, WHITE); t["gr_columns"] = im
+    im, d = _tt("#F5A04A"); _pencil(d, 0.30, 0.74, 0.76, 0.26, "#FFFFFF", 0.13); t["gr_note"] = im
+    # New GRN form
+    t["gr_remove_item"] = t_cart("#9FE0D4", badge=True)
+    im, d = _tt("#C9C9C9"); coin_pile(d, [(0.50, 0.80, 4, 0.24)]); t["gr_pick_held"] = im
+    t["gr_from_invoice"] = t_cart("#C9C9C9")
+    im, d = _tt("#C9C9C9"); _tree_nodes(d, ("#FFFFFF", "#FFFFFF", "#FFFFFF")); t["gr_variants_grey"] = im
+    im, d = _tt("#D7262E"); _R(d, 0.16, 0.30, 0.66, 0.70, WHITE, "#333333", 2)
+    for i, w in enumerate((3, 1, 2, 1, 3, 1, 2)):
+        _R(d, 0.20 + i * 0.06, 0.36, 0.20 + i * 0.06 + 0.01 * w, 0.62, "#111111")
+    _G(d, [(0.62, 0.40), (0.84, 0.30), (0.84, 0.70), (0.62, 0.60)], "#111111"); t["gr_barcode"] = im
+    im, d = _tt("#F47A20"); _R(d, 0.40, 0.14, 0.86, 0.60, "#111111")
+    text_mark(d, (0.63, 0.37), "123", 0.20, WHITE); arrow_arc(d, S * 0.34, S * 0.62, S * 0.16, 90, 300, S * 0.06, rgb(WHITE)); t["gr_renumber"] = im
+    im, d = _tt("#C8DE1A"); _R(d, 0.26, 0.14, 0.74, 0.86, "#111111", None, 2, 0.04); _R(d, 0.32, 0.20, 0.68, 0.34, "#C8DE1A")
+    for r in range(4):
+        for c in range(3):
+            _R(d, 0.33 + c * 0.12, 0.40 + r * 0.11, 0.41 + c * 0.12, 0.47 + r * 0.11, "#C8DE1A")
+    t["gr_calculator"] = im
+    t["gr_add_item"] = t_plus("#4DAA2C")
+    im, d = _tt("#F5C518"); _tree_nodes(d); t["gr_variants"] = im
+    im, d = _tt("#C9C9C9"); _G(d, [(0.18, 0.18), (0.18, 0.82), (0.82, 0.82)], "#F2F2F2", "#666666")
+    _L(d, [(0.50, 0.20), (0.82, 0.20)], "#666666", 0.04); _L(d, [(0.24, 0.66), (0.40, 0.66)], "#666666", 0.04); _L(d, [(0.32, 0.58), (0.32, 0.74)], "#666666", 0.04)
+    t["gr_unit_conversion"] = im
+    im, d = _tt("#FBE6A0"); _bars(d, 0.22, 0.82, ("#E2231A", "#2D7FD8", "#9B2D96"), 0.08, (0.20, 0.30, 0.24))
+    sticker(d, rgb("#E2231A"), rgb("#E2231A"), 14, 0.15, 0.11); t["gr_markup"] = im
+    im, d = _tt("#F8B6D2"); text_mark(d, (0.36, 0.34), "%", 0.36, "#111111"); arrow_arc(d, S * 0.54, S * 0.56, S * 0.22, 300, 120, S * 0.06, rgb("#111111")); t["gr_discount_all"] = im
+    im, d = _tt("#EEF07A"); text_mark(d, (0.28, 0.50), "$", 0.40, "#111111"); text_mark(d, (0.72, 0.50), "$", 0.40, "#111111"); _R(d, 0.47, 0.18, 0.53, 0.82, "#E2231A"); t["gr_sales_price_all"] = im
+    # Pickers (Tax Manager, Supplier Management, Manage Cash Register)
+    t["pk_add_more"] = t["gr_add_advanced"]
+    im, d = _tt("#F5B21E"); text_mark(d, (0.40, 0.56), "%", 0.44, "#111111"); _A(d, 0.76, 0.18, 0.76, 0.60, "#2D7FD8", 0.06); t["pk_tax_down"] = im
+    im, d = _tt("#F5B21E"); text_mark(d, (0.40, 0.56), "%", 0.44, "#111111"); _A(d, 0.76, 0.60, 0.76, 0.18, "#E2231A", 0.06); t["pk_tax_up"] = im
+    im, d = _tt("#7FE0D0"); text_mark(d, (0.44, 0.56), "%", 0.44, "#2D3A8A"); sticker(d, rgb("#E040A0"), rgb("#E040A0"), 10, 0.10, 0.07); t["pk_tax_structure"] = im
+    im, d = _tt("#EEF07A"); _R(d, 0.24, 0.16, 0.72, 0.84, "#FFFFFF", "#333333", 4); t["pk_doc"] = im
+    im, d = _tt("#C8DE1A"); _table(d, "#262626", "#F3E8A0", "down"); t["pk_export"] = im
+    im, d = _tt("#7FB8F0"); _R(d, 0.16, 0.20, 0.84, 0.70, "#E0F0FF", "#1A3A8A", 3); check_mark(d, 0.30, 0.34, 0.54, 0.58, "#36A84A", 0.05)
+    _R(d, 0.60, 0.48, 0.84, 0.80, "#F5C518", "#8A6408", 2); t["pk_ledger"] = im
+    im, d = _tt("#F5B21E"); _R(d, 0.18, 0.28, 0.82, 0.74, "#E8D9A8", "#8A6408", 3); _L(d, [(0.18, 0.28), (0.50, 0.54), (0.82, 0.28)], "#8A6408", 0.03); t["pk_mail"] = im
+    im, d = _tt("#9FE0D4"); truck(d); t["pk_supplier_grn"] = im
+    im, d = _tt("#F5A04A"); truck(d, box="#F5C518"); t["pk_supplier_po"] = im
+    im, d = _tt("#EEF07A"); _factory(d); text_mark(d, (0.70, 0.20), "$$", 0.16, "#111111"); t["pk_supplier_pay"] = im
+    im, d = _tt("#C040C0"); _R(d, 0.30, 0.16, 0.38, 0.84, "#5A1A6A"); _A(d, 0.40, 0.50, 0.84, 0.50, "#FFFFFF", 0.09); t["pk_supplier_merge"] = im
+    im, d = _tt("#7A7A7A"); register(d, 0, 0.02, 0.8); t["pk_register"] = im
+    im, d = _tt("#7A7A7A"); _A(d, 0.18, 0.36, 0.82, 0.36, WHITE, 0.08); _A(d, 0.82, 0.64, 0.18, 0.64, WHITE, 0.08); t["pk_transfer"] = im
+    im, d = _tt("#7A7A7A"); _G(d, [(0.30, 0.16), (0.70, 0.16), (0.70, 0.54), (0.50, 0.70), (0.30, 0.54)], "#F5C518", "#333333")
+    t["pk_shift"] = im
+    im, d = _tt("#7A7A7A"); _E(d, 0.18, 0.18, 0.82, 0.82, None, WHITE, 12); _L(d, [(0.30, 0.70), (0.70, 0.30)], WHITE, 0.08); t["pk_disable"] = im
+    im, d = _tt("#F47A20"); _doc(d, 0.24, 0.14, 0.72, 0.86, 4, colours=("#2D7FD8", "#E2231A")); t["pk_register_txn"] = im
+    t["pk_cart"] = t_cart("#9FE0D4", items=True)
+    im, d = _tt("#F5C518"); _doc(d, 0.20, 0.16, 0.66, 0.84, 4, ink="#333333"); coin_pile(d, [(0.68, 0.84, 2, 0.14)]); t["pk_register_cash"] = im
+    im, d = _tt("#F5C518"); _R(d, 0.18, 0.24, 0.82, 0.84, "#FFFFFF", "#111111", 4); _R(d, 0.18, 0.24, 0.82, 0.38, "#E2231A"); text_mark(d, (0.50, 0.62), "▲", 0.24, "#E2231A"); t["pk_register_open"] = im
+    im, d = _tt("#C9C9C9"); _R(d, 0.24, 0.40, 0.76, 0.80, "#E9A23B", "#8A5A12"); _A(d, 0.50, 0.12, 0.50, 0.48, RED, 0.09); t["pk_register_in"] = im
+    im, d = _tt("#9FE0D4"); truck(d); t["pk_register_truck"] = im
+    im, d = _tt("#9FE0D4"); cart(d, "#333333", "#FFFFFF"); t["pk_register_cart"] = im
+    im, d = _tt("#C8DE1A"); coin_pile(d, [(0.50, 0.80, 3, 0.24)]); t["pk_register_coins"] = im
+    im, d = _tt("#F5C518"); _R(d, 0.16, 0.24, 0.84, 0.76, "#FFFFFF", "#333333", 2); _R(d, 0.22, 0.32, 0.38, 0.44, "#333333")
+    _L(d, [(0.44, 0.38), (0.76, 0.38)], "#333333", 0.03); _L(d, [(0.22, 0.56), (0.76, 0.56)], "#333333", 0.03); t["pk_business"] = im
+    for name, img in t.items():
+        finish(img, f"{name}.png")
+        finish(greyed(img), f"{name}_off.png")
+    # 12-pixel filter-panel buttons (Item Manager): refresh the lists, clear every tick
+    for name, img in (("im_small_refresh", _small("#E2231A", "refresh")), ("im_small_clear", _small("#F5E81E", "clear"))):
+        finish(img, f"{name}.png", 32)
+    return t
+
+
+def _small(bg, kind):
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    _R(d, 0.04, 0.04, 0.96, 0.96, bg, "#7A7A7A", 6)
+    if kind == "refresh":
+        arrow_arc(d, S * 0.5, S * 0.5, S * 0.26, 200, 340, S * 0.12, rgb(WHITE)); arrow_arc(d, S * 0.5, S * 0.5, S * 0.26, 20, 160, S * 0.12, rgb(WHITE))
+    else:
+        cross_mark(d, 0.26, 0.26, 0.74, 0.74, "#111111", 0.16)
+    return im
+
+
+# ---- Stock (st_, sd_, ts_), Customers (cu_) and Access Rights (ar_) tool tiles: same style, each with _off ----
+def _trolley(d, ink="#333333", boxes=True):
+    """A hand truck: an L-shaped frame with a wheel and two cartons on its foot."""
+    _L(d, [(0.24, 0.14), (0.32, 0.14), (0.32, 0.76), (0.80, 0.76)], ink, 0.045)
+    _E(d, 0.24, 0.72, 0.38, 0.86, ink)
+    if boxes:
+        _R(d, 0.38, 0.30, 0.62, 0.52, "#F0B24A", "#8A5A12"); _R(d, 0.38, 0.52, 0.74, 0.74, "#E9A23B", "#8A5A12")
+
+
+def _magnifier(d, cx=0.44, cy=0.42, r=0.20, ink="#2D3A8A"):
+    _E(d, cx - r, cy - r, cx + r, cy + r, "#DDEEFF", ink, 7)
+    _L(d, [(cx + r * 0.7, cy + r * 0.7), (cx + r * 1.9, cy + r * 1.9)], ink, 0.09)
+
+
+def _calendar(d, text=None):
+    _R(d, 0.18, 0.18, 0.82, 0.84, "#FFFFFF", "#333333", 3)
+    _R(d, 0.18, 0.18, 0.82, 0.34, "#8A1A1A")
+    if text: text_mark(d, (0.50, 0.60), text, 0.30, "#222222")
+
+
+def _envelope(d, paper="#F2E3B0", ink="#8A6408"):
+    _R(d, 0.16, 0.30, 0.84, 0.76, paper, ink, 3); _L(d, [(0.16, 0.30), (0.50, 0.56), (0.84, 0.30)], ink, 0.03)
+
+
+def _key(d, ink="#2A2A2A", head="#F5C518"):
+    _E(d, 0.30, 0.12, 0.54, 0.36, head, ink, 4)
+    _R(d, 0.39, 0.34, 0.45, 0.84, ink); _R(d, 0.45, 0.66, 0.54, 0.71, ink); _R(d, 0.45, 0.76, 0.54, 0.81, ink)
+
+
+def _database(d, fill="#F2F2F2", ink="#666666"):
+    _R(d, 0.18, 0.28, 0.66, 0.78, fill, ink, 3)
+    for y in (0.20, 0.44, 0.62):
+        _E(d, 0.18, y, 0.66, y + 0.16, fill, ink, 3)
+
+
+def stock_customer_tiles():
+    t = {}
+    # Manage Stock (09/0068)
+    im, d = _tt("#C8DE1A"); _table(d, "#262626", "#F3E8A0", "down"); t["st_export"] = im
+    im, d = _tt("#3FA9E0"); _doc(d, 0.16, 0.18, 0.62, 0.82, 4, colours=("#2D7FD8", "#E2231A")); _A(d, 0.76, 0.20, 0.76, 0.80, RED, 0.08); t["st_import"] = im
+    im, d = _tt("#9FE0D4"); _trolley(d); check_mark(d, 0.56, 0.62, 0.86, 0.86, "#1A3A8A", 0.06); t["st_correction"] = im
+    im, d = _tt("#EEF07A"); _trolley(d); _R(d, 0.56, 0.58, 0.82, 0.74, "#E2231A", "#8A1A1A"); t["st_drill_down"] = im
+    im, d = _tt("#C8DE1A"); _trolley(d); text_mark(d, (0.74, 0.24), "!!", 0.26, RED); t["st_dump"] = im
+    im, d = _tt("#C9C9C9"); arrow_arc(d, S * 0.5, S * 0.52, S * 0.24, 200, 120, S * 0.07, rgb("#888888")); t["st_undo"] = im
+    im, d = _tt("#C9C9C9"); arrow_arc(d, S * 0.5, S * 0.52, S * 0.24, 60, 340, S * 0.07, rgb("#888888")); t["st_redo"] = im
+    im, d = _tt("#C8DE1A"); arrow_arc(d, S * 0.5, S * 0.5, S * 0.30, 200, 340, S * 0.06, rgb("#2D7FD8")); arrow_arc(d, S * 0.5, S * 0.5, S * 0.30, 20, 160, S * 0.06, rgb("#2D7FD8"))
+    _boxes(d, 0.30, 0.66, 1.0); t["st_transfer"] = im
+    im, d = _tt("#FBE6A0"); _trolley(d); _A(d, 0.82, 0.14, 0.82, 0.58, "#111111", 0.07); t["st_stock_in"] = im
+    im, d = _tt("#F5C518"); _R(d, 0.48, 0.40, 0.78, 0.62, "#F0B24A", "#8A5A12"); _R(d, 0.48, 0.62, 0.84, 0.82, "#E9A23B", "#8A5A12")
+    arrow_arc(d, S * 0.40, S * 0.50, S * 0.24, 300, 150, S * 0.07, rgb(RED)); t["st_purchase_return"] = im
+    im, d = _tt("#C9C9C9"); _trolley(d); _A(d, 0.50, 0.90, 0.90, 0.90, "#1A3A8A", 0.07); t["st_stock_out"] = im
+    im, d = _tt("#BFF3EE"); _bars(d, 0.24, 0.80, ("#2D7FD8", "#7A6AD8", "#2D7FD8"), 0.12, (0.30, 0.44, 0.22)); t["st_report"] = im
+    im, d = _tt("#9FE0D4"); _trolley(d); text_mark(d, (0.72, 0.22), "$$", 0.20, "#111111"); t["st_value"] = im
+    im, d = _tt("#F5B21E"); cart(d, "#333333", "#FFFFFF", items=True); t["st_reorder"] = im
+    im, d = _tt("#3FA9E0"); _R(d, 0.12, 0.40, 0.88, 0.66, "#FFFFFF", "#555555", 2); text_mark(d, (0.50, 0.53), "12121", 0.18, "#333333")
+    _pencil(d, 0.66, 0.36, 0.86, 0.12, RED, 0.06); t["st_label_edit"] = im
+    im, d = _tt("#C8DE1A"); _R(d, 0.24, 0.14, 0.76, 0.86, "#FFFFFF", "#333333", 2)
+    for i in range(3):
+        y = 0.26 + i * 0.18; check_mark(d, 0.30, y, 0.42, y + 0.08, "#222222", 0.03); _R(d, 0.48, y + 0.02, 0.70, y + 0.06, "#222222")
+    t["st_ledger"] = im
+    im, d = _tt("#F5B21E")
+    for x in (0.22, 0.44, 0.66): _R(d, x, 0.20, x + 0.14, 0.80, "#222222")
+    t["st_columns"] = im
+    # Stock Correction / Transfer form (09/0073, 0075)
+    im, d = _tt("#C9C9C9"); coin_pile(d, [(0.50, 0.80, 4, 0.24)]); t["st_pick_held"] = im
+    im, d = _tt("#C8DE1A"); _table(d, "#262626", "#FFFFFF", "up"); t["st_import_items"] = im
+    im, d = _tt("#F5B21E"); cart(d, "#333333", "#FFFFFF"); text_mark(d, (0.76, 0.22), "+", 0.30, "#111111"); t["st_add_reorder"] = im
+    im, d = _tt("#F5C518"); _table(d, "#262626", "#F3E8A0", "down"); t["st_export_items"] = im
+    im, d = _tt("#7FB8F0"); _R(d, 0.32, 0.12, 0.68, 0.88, "#222222", None, 2, 0.05); _R(d, 0.36, 0.20, 0.64, 0.74, "#E0F0FF"); _L(d, [(0.38, 0.47), (0.62, 0.47)], RED, 0.03); t["st_scan"] = im
+    im, d = _tt("#3FA9E0"); _E(d, 0.22, 0.22, 0.78, 0.78, "#FFFFFF", "#1A3A8A", 4); text_mark(d, (0.50, 0.52), "i", 0.40, "#1A3A8A"); t["st_info"] = im
+    # Stock Drill Down (09/0069)
+    im, d = _tt("#F5C518"); _doc(d, 0.22, 0.14, 0.70, 0.86, 4); _boxes(d, 0.52, 0.86, 0.8); t["sd_item"] = im
+    im, d = _tt("#C8DE1A"); _doc(d, 0.22, 0.14, 0.70, 0.86, 5, colours=("#2D7FD8", "#E2231A")); t["sd_ledger"] = im
+    t["sd_sales"] = t_cart("#9FE0D4", items=True)
+    im, d = _tt("#9FE0D4"); truck(d); t["sd_cart"] = im
+    im, d = _tt("#F5A04A"); _pencil(d, 0.30, 0.74, 0.76, 0.26, "#FFFFFF", 0.13); t["sd_edit"] = im
+    im, d = _tt("#3FA9E0"); _magnifier(d, ink="#FFFFFF"); t["sd_find"] = im
+    # Transfer Stock manager (09/0074)
+    im, d = _tt("#9FE0D4"); _table(d, "#F47A20", "#FFFFFF", "down"); t["ts_export_list"] = im
+    im, d = _tt("#C8DE1A"); _trolley(d); _A(d, 0.56, 0.24, 0.88, 0.24, "#111111", 0.07); t["ts_request"] = im
+    im, d = _tt("#C9C9C9"); _trolley(d, "#555555", boxes=False); check_mark(d, 0.48, 0.46, 0.84, 0.74, "#555555", 0.07); t["ts_receive"] = im
+    im, d = _tt("#C8DE1A"); _trolley(d); text_mark(d, (0.74, 0.24), "!", 0.28, RED); t["ts_dump"] = im
+    im, d = _tt("#F2F2F2"); _calendar(d); check_mark(d, 0.42, 0.52, 0.76, 0.78, "#222222", 0.06); t["ts_held"] = im
+    im, d = _tt("#C8DE1A"); _table(d, "#262626", "#F3E8A0", "down"); t["ts_import"] = im
+    im, d = _tt("#F5C518"); _table(d, "#262626", "#F3E8A0", "down"); t["ts_export_items"] = im
+    im, d = _tt("#F5B21E"); truck(d, box="#E2231A"); t["ts_container"] = im
+    # Customers (11/0084)
+    im, d = _tt("#C9C9C9"); _R(d, 0.18, 0.26, 0.82, 0.74, "#E6E6E6", "#888888", 3, 0.04); _E(d, 0.40, 0.38, 0.60, 0.58, "#AAAAAA"); t["cu_loyalty"] = im
+    im, d = _tt("#C9C9C9"); _R(d, 0.24, 0.18, 0.76, 0.82, "#E6E6E6", "#888888", 3); _R(d, 0.36, 0.28, 0.44, 0.72, "#AAAAAA"); _R(d, 0.56, 0.28, 0.64, 0.72, "#AAAAAA"); t["cu_redeem"] = im
+    im, d = _tt("#C9C9C9"); _R(d, 0.18, 0.26, 0.82, 0.74, "#E6E6E6", "#888888", 3, 0.04); check_mark(d, 0.34, 0.36, 0.70, 0.66, "#888888", 0.07); t["cu_loyalty_check"] = im
+    im, d = _tt("#C8DE1A"); _table(d, "#262626", "#F3E8A0", "down"); t["cu_import"] = im
+    im, d = _tt("#9FE0D4"); _envelope(d, "#E0F0FF", "#1A3A8A"); check_mark(d, 0.52, 0.12, 0.82, 0.36, "#1A3A8A", 0.06); t["cu_mail_check"] = im
+    im, d = _tt("#8A8A1A"); _envelope(d); t["cu_mail"] = im
+    im, d = _tt("#E2231A"); _envelope(d, "#FFFFFF", "#8A1A1A"); t["cu_mail_red"] = im
+    im, d = _tt("#C8DE1A"); _envelope(d, "#E0F0FF", "#1A3A8A"); t["cu_mail_blue"] = im
+    im, d = _tt("#9FE0D4"); _calendar(d, "10"); t["cu_birthday"] = im
+    im, d = _tt("#9FE0D4"); people(d, "#333333"); _bars(d, 0.60, 0.40, ("#E2231A", "#2D7FD8"), 0.08, (0.14, 0.24)); t["cu_sales_chart"] = im
+    im, d = _tt("#9FE0D4"); cart(d, "#333333", "#FFFFFF"); no_entry(d, 0.30, 0.24, 0.11); t["cu_cart"] = im
+    im, d = _tt("#C9C9C9"); people(d, "#333333"); _bars(d, 0.58, 0.40, ("#E2231A", "#2D7FD8", "#2D7FD8"), 0.07, (0.10, 0.22, 0.16)); t["cu_ledger"] = im
+    im, d = _tt("#F5B21E"); _G(d, [(0.18, 0.40), (0.48, 0.16), (0.84, 0.16), (0.84, 0.52), (0.54, 0.80)], "#222222")
+    text_mark(d, (0.60, 0.40), "%", 0.24, "#F5B21E"); check_mark(d, 0.58, 0.62, 0.86, 0.86, "#111111", 0.06); t["cu_offer"] = im
+    # Access Rights (13/0096)
+    for name, bg, mark in (("ar_key_export", "#FBE6A0", "down"), ("ar_key_template", "#E6E6E6", "dots"), ("ar_key_import", "#E6E6E6", "up")):
+        im, d = _tt(bg); _key(d, "#2A2A2A", "#9FB020" if bg == "#FBE6A0" else "#1A3A8A")
+        if mark == "down": _A(d, 0.74, 0.30, 0.74, 0.84, RED, 0.07)
+        elif mark == "up": _A(d, 0.74, 0.84, 0.74, 0.30, RED, 0.07)
+        else:
+            for y in (0.40, 0.58, 0.76): _E(d, 0.68, y, 0.78, y + 0.10, "#222222")
+        t[name] = im
+    for name, bg, mark in (("ar_db_import", "#9FE0D4", "down"), ("ar_db_template", "#F8C8A8", "dots"), ("ar_db_export", "#EEF07A", "up")):
+        im, d = _tt(bg); _database(d)
+        if mark == "down": _A(d, 0.80, 0.24, 0.80, 0.84, "#111111", 0.07)
+        elif mark == "up": _A(d, 0.80, 0.84, 0.80, 0.24, "#111111", 0.07)
+        else:
+            for x in (0.24, 0.40, 0.56): _E(d, x, 0.82, x + 0.08, 0.90, "#222222")
+        t[name] = im
+    for name, img in t.items():
+        finish(img, f"{name}.png")
+        finish(greyed(img), f"{name}_off.png")
+    # The person in front of each login (Access Rights > Logins), 16 px in the tree.
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    _E(d, 0.32, 0.08, 0.68, 0.44, "#F1C9A5", "#8A5A3A", 4); _G(d, [(0.14, 0.92), (0.20, 0.56), (0.80, 0.56), (0.86, 0.92)], "#2D7FD8", "#1A3A8A")
+    finish(im, "ar_login.png", 32)
+    # Tree folders in the Stock Drill Down window (09/0069), 16 px.
+    for name, open_ in (("sd_folder", False), ("sd_folder_open", True)):
+        im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        _G(d, [(0.06, 0.22), (0.38, 0.22), (0.46, 0.32), (0.94, 0.32), (0.94, 0.86), (0.06, 0.86)], "#D9A520", "#8A6408")
+        if open_:
+            _G(d, [(0.18, 0.46), (1.00, 0.46), (0.88, 0.86), (0.06, 0.86)], "#F7D774", "#8A6408")
+        else:
+            _R(d, 0.06, 0.40, 0.94, 0.86, "#F2C744", "#8A6408", 2)
+        finish(im, f"{name}.png", 32)
+    return t
+
+
 if __name__ == "__main__":
     import sys
+    if "setup" in sys.argv[1:]:  # Set-Up hub function tiles and Products/no_image.png (any OS)
+        written = setup_tiles()
+        managers = manager_tiles()
+        more = stock_customer_tiles()
+        print("wrote", len(written), "set-up tiles,", len(managers) * 2 + 2, "manager tiles,", len(more) * 2 + 1,
+              "stock / customer / access rights tiles and Products/no_image.png")
+        sys.exit(0)
     if "flow" in sys.argv[1:]:  # sales return / Pay Now / Receive Payment / Customer Manager tiles (any OS)
         written = flow_tiles()
         print("wrote", len(written) * 2, "flow tiles, disabled copies and Customers/person.png")

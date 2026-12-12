@@ -1,0 +1,17 @@
+<v:DialogBase x:Class="SmartPOSv1.Views.ListReportWindow"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:v="clr-namespace:SmartPOSv1.Views"
+              Title="History" Width="760" Height="440" SizeToContent="Manual" ResizeMode="CanResize">
+    <!-- A plain read-only list for the item histories (purchase price, sales price, purchase, batch detail) that the
+         reference opens from Set-Up > Items but that no screenshot shows. Built to the look of the other managers. -->
+    <DockPanel Margin="6">
+        <TextBlock x:Name="HeadingText" DockPanel.Dock="Top" FontWeight="Bold" Margin="2,0,0,6" TextWrapping="Wrap"/>
+        <Grid DockPanel.Dock="Bottom" Margin="0,6,0,0">
+            <TextBlock x:Name="RecordsText" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            <Button Content="Close" IsCancel="True" Style="{StaticResource DialogButton}" MinWidth="64" HorizontalAlignment="Right"/>
+        </Grid>
+        <DataGrid x:Name="ReportGrid" Style="{StaticResource SmallGrid}" CanUserSortColumns="True" CanUserResizeColumns="True"
+                  HorizontalScrollBarVisibility="Auto"/>
+    </DockPanel>
+</v:DialogBase>

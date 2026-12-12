@@ -1,0 +1,287 @@
+using SmartPOSv1.Models;
+
+namespace SmartPOSv1.Services;
+
+/// <summary>Suppliers, GRNs and supplier payments (Set-Up > GRN, 08_GRN_Purchase).</summary>
+public sealed partial class StoreData
+{
+    private int _nextGrnNo = 1;
+    private int _nextSupplierPaymentNo = 1;
+
+    public List<Supplier> Suppliers { get; } = [];
+    public List<Grn> Grns { get; } = [];
+    public List<SupplierPayment> SupplierPayments { get; } = [];
+
+    public string PeekGrnNumber(BusinessLocation location) => $"{location.DocumentPrefix}-R{_nextGrnNo:00000}";
+    private string TakeGrnNumber(BusinessLocation location) => $"{location.DocumentPrefix}-R{_nextGrnNo++:00000}";
+    public string PeekSupplierPaymentNumber(BusinessLocation location) => $"{location.DocumentPrefix}-SP{_nextSupplierPaymentNo:00000}";
+    private string TakeSupplierPaymentNumber(BusinessLocation location) => $"{location.DocumentPrefix}-SP{_nextSupplierPaymentNo++:00000}";
+
+    public BusinessLocation LocationNamed(string name) => Locations.FirstOrDefault(l => l.ShopName == name) ?? Locations[0];
+
+    /// <summary>
+    /// Saves a GRN. Saved: stock goes up, the item's purchase price, sales price and MRP are updated, and a cash GRN
+    /// pays the supplier from the chosen register. Held and Draft GRNs only keep the entry for later.
+    /// A held or draft GRN that is saved again keeps its number.
+    /// </summary>
+    public Grn SaveGrn(Grn grn, ProductCatalog catalog, CashRegisterInfo? cashRegister)
+    {
+        var location = LocationNamed(grn.BusinessLocation);
+        var existing = Grns.FirstOrDefault(g => g.Number == grn.Number);
+        if (existing is { Status: GrnStatus.Saved })
+            throw new InvalidOperationException($"{grn.Number} is already saved.");
+        var number = existing?.Number ?? (grn.Number == PeekGrnNumber(location) ? TakeGrnNumber(location) : grn.Number);
+        var saved = new Grn
+        {
+            Number = number,
+            Date = grn.Date,
+            ReceivedOn = grn.ReceivedOn,
+            BusinessLocation = grn.BusinessLocation,
+            Warehouse = grn.Warehouse,
+            Supplier = grn.Supplier,
+            SupplierInvoiceNumber = grn.SupplierInvoiceNumber,
+            SupplierInvoiceDate = grn.SupplierInvoiceDate,
+            PaymentTermsDays = grn.PaymentTermsDays,
+            ReceivingEmployee = grn.ReceivingEmployee,
+            Note = grn.Note,
+            Lines = grn.Lines.Select(l => l.Copy()).ToList(),
+            InvoiceDiscountAmount = grn.InvoiceDiscountAmount,
+            AdditionalCharges = grn.AdditionalCharges,
+            RoundOff = grn.RoundOff,
+            SupplierAdvanceUsed = grn.SupplierAdvanceUsed,
+            IsPaymentByCash = grn.IsPaymentByCash,
+            Status = grn.Status,
+        };
+        if (existing is not null) Grns.Remove(existing);
+        Grns.Add(saved);
+        if (saved.Status != GrnStatus.Saved) return saved;
+
+        foreach (var line in saved.Lines.Where(l => l.Quantity > 0))
+            line.Product = catalog.ReceiveStock(line.Product, line.SalesQuantity, line.PurchasePriceForItem, line.SalesPrice,
+                line.Mrp, saved.Number, saved.Date, saved.Warehouse);
+
+        if (saved.Supplier is { } supplier && saved.SupplierAdvanceUsed > 0)
+            supplier.AdvanceAmount -= saved.SupplierAdvanceUsed;
+        if (saved.IsPaymentByCash && cashRegister is not null && saved.GrandTotal > 0)
+        {
+            cashRegister.Cash -= saved.GrandTotal;
+            saved.CashRegister = cashRegister.Name;
+            saved.PaidAmount = saved.GrandTotal;
+            if (saved.Supplier is not null)
+                SupplierPayments.Add(new SupplierPayment(TakeSupplierPaymentNumber(location), saved.Date, saved.Supplier,
+                    saved.GrandTotal, "Cash", cashRegister.Name, CashGrnNarration(saved))
+                {
+                    Allocations = [(saved.Number, saved.GrandTotal)], BusinessLocation = location.ShopName,
+                });
+        }
+        return saved;
+    }
+
+    /// <summary>Deletes a GRN. A saved one takes its stock back out and puts its cash payments back in their registers.</summary>
+    public void DeleteGrn(Grn grn, ProductCatalog catalog)
+    {
+        if (grn.Status == GrnStatus.Saved)
+        {
+            var warehouse = grn.Warehouse.Length > 0 ? grn.Warehouse : DefaultWarehouseOf(LocationNamed(grn.BusinessLocation)).Name;
+            var short_ = grn.Lines.FirstOrDefault(l => catalog.StockIn(l.Product.Code, warehouse) < l.SalesQuantity);
+            if (short_ is not null)
+                throw new InvalidOperationException(
+                    $"{short_.ItemName} from {grn.Number} has already been sold, so the GRN cannot be deleted.");
+            foreach (var line in grn.Lines) catalog.ReverseStock(line.Product.Code, line.SalesQuantity, grn.Number, DateTime.Now, warehouse);
+            // Payments made only for this GRN go back (cash to its register). A payment shared with other GRNs keeps
+            // its other parts; this GRN's part becomes the supplier's advance.
+            foreach (var payment in SupplierPayments.Where(p => p.Allocations.Any(a => a.GrnNumber == grn.Number)).ToList())
+            {
+                var part = payment.Allocations.Where(a => a.GrnNumber == grn.Number).Sum(a => a.Amount);
+                if (payment.Allocations.All(a => a.GrnNumber == grn.Number) && payment.AdvanceAmount == 0 && payment.OtherPendingCleared == 0)
+                {
+                    if (payment.Mode == "Cash" && FindRegister(payment.CashRegister) is { } register) register.Cash += payment.Amount;
+                    SupplierPayments.Remove(payment);
+                }
+                else if (grn.Supplier is { } owner)
+                {
+                    owner.AdvanceAmount += part;
+                    var index = SupplierPayments.IndexOf(payment);
+                    SupplierPayments[index] = payment with
+                    {
+                        Allocations = payment.Allocations.Where(a => a.GrnNumber != grn.Number).ToList(),
+                        AdvanceAmount = payment.AdvanceAmount + part,
+                    };
+                }
+            }
+            if (grn.Supplier is { } supplier) supplier.AdvanceAmount += grn.SupplierAdvanceUsed;
+        }
+        Grns.Remove(grn);
+    }
+
+    /// <summary>
+    /// Pays a supplier against a saved GRN (GRN Manager > Pay Supplier). Cash comes out of the chosen register and a
+    /// supplier payment is recorded. Returns the payment.
+    /// </summary>
+    public SupplierPayment PaySupplier(Grn grn, decimal amount, CashRegisterInfo register, DateTime at)
+    {
+        if (grn.Status != GrnStatus.Saved) throw new InvalidOperationException($"{grn.Number} is not saved yet.");
+        if (grn.Supplier is null) throw new InvalidOperationException($"{grn.Number} has no supplier.");
+        if (amount <= 0) throw new InvalidOperationException("Enter an amount more than zero.");
+        if (amount > grn.PendingAmount)
+            throw new InvalidOperationException($"Only {grn.PendingAmount:N2} is pending on {grn.Number}.");
+        if (amount > register.Cash)
+            throw new InvalidOperationException($"{register.Name} has only {register.Cash:N2} in cash.");
+        register.Cash -= amount;
+        grn.PaidAmount += amount;
+        var payment = new SupplierPayment(TakeSupplierPaymentNumber(LocationNamed(grn.BusinessLocation)), at, grn.Supplier,
+            amount, "Cash", register.Name, $"GRN paid by cash payment: {grn.Number} : {amount:0.##} against Supplier Invoice Number:{grn.SupplierInvoiceNumber}")
+        {
+            Allocations = [(grn.Number, amount)], BusinessLocation = grn.BusinessLocation,
+        };
+        SupplierPayments.Add(payment);
+        return payment;
+    }
+
+    /// <summary>Money owed to a supplier on saved GRNs not paid in full.</summary>
+    public decimal PendingToSupplier(Supplier supplier) =>
+        Grns.Where(g => g.Supplier == supplier).Sum(g => g.PendingAmount);
+
+    /// <summary>"GRN cleared by cash payment: SP-R00005 : 800.1 against Supplier Invoice Number:INV-001" (0089 Note).</summary>
+    private static string CashGrnNarration(Grn grn) =>
+        $"GRN cleared by cash payment: {grn.Number} : {grn.GrandTotal:0.##} against Supplier Invoice Number:{grn.SupplierInvoiceNumber}";
+
+    /// <summary>Saved GRNs of a supplier that still have money pending, oldest due date first (Make Payment GRN Info).</summary>
+    public IReadOnlyList<Grn> PendingGrnsOf(Supplier supplier) =>
+        Grns.Where(g => g.Supplier == supplier && g.PendingAmount > 0).OrderBy(g => g.DueDate).ToList();
+
+    /// <summary>
+    /// Make Payment To Supplier (0090): pays the selected GRNs in the order given, then the other pending amount when
+    /// asked, and keeps the rest as the supplier's advance. Cash comes out of the chosen register; a cheque or bank
+    /// transfer moves no register cash. The supplier's advance can also pay (mode "Advance").
+    /// </summary>
+    public SupplierPayment MakeSupplierPayment(Supplier supplier, BusinessLocation location, DateTime at, decimal amount,
+        string mode, CashRegisterInfo? register, IReadOnlyList<(Grn Grn, decimal Amount)> allocations, bool clearOtherPending,
+        string note, string chequeNumber = "", string bankName = "", decimal useAdvance = 0)
+    {
+        if (amount < 0 || useAdvance < 0) throw new InvalidOperationException("Amounts cannot be negative.");
+        if (amount + useAdvance <= 0) throw new InvalidOperationException("Enter an amount more than zero.");
+        if (useAdvance > supplier.AdvanceAmount)
+            throw new InvalidOperationException($"{supplier.Name} has only {supplier.AdvanceAmount:N2} advance.");
+        if (mode == "Cash")
+        {
+            if (register is null) throw new InvalidOperationException("Select the cash register to pay from.");
+            if (amount > register.Cash) throw new InvalidOperationException($"{register.Name} has only {register.Cash:N2} in cash.");
+        }
+        foreach (var (grn, part) in allocations)
+            if (part > grn.PendingAmount) throw new InvalidOperationException($"Only {grn.PendingAmount:N2} is pending on {grn.Number}.");
+        var total = amount + useAdvance;
+        var allocated = allocations.Sum(a => a.Amount);
+        if (allocated > total) throw new InvalidOperationException($"The selected GRNs need {allocated:N2}, but the payment is {total:N2}.");
+        var left = total - allocated;
+        var other = clearOtherPending ? Math.Min(left, supplier.OtherPendingAmount) : 0;
+        left -= other;
+
+        foreach (var (grn, part) in allocations.Where(a => a.Amount > 0)) grn.PaidAmount += part;
+        supplier.OtherPendingAmount -= other;
+        supplier.AdvanceAmount += left - useAdvance;
+        if (mode == "Cash") register!.Cash -= amount;
+        var grnText = string.Join(", ", allocations.Where(a => a.Amount > 0).Select(a => $"{a.Grn.Number} : {a.Amount:0.##}"));
+        var narration = note.Trim().Length > 0 ? note.Trim()
+            : grnText.Length > 0 ? $"GRN cleared by {mode.ToLowerInvariant()} payment: {grnText}"
+            : $"Advance paid to {supplier.Name}";
+        var payment = new SupplierPayment(TakeSupplierPaymentNumber(location), at, supplier, total, useAdvance > 0 && amount == 0 ? "Advance" : mode,
+            mode == "Cash" ? register!.Name : "", narration)
+        {
+            Allocations = allocations.Where(a => a.Amount > 0).Select(a => (a.Grn.Number, a.Amount)).ToList(),
+            AdvanceAmount = left,
+            OtherPendingCleared = other,
+            BusinessLocation = location.ShopName,
+            ChequeNumber = chequeNumber.Trim(),
+            BankName = bankName.Trim(),
+        };
+        SupplierPayments.Add(payment);
+        return payment;
+    }
+
+    /// <summary>Deletes a supplier payment: its GRNs are pending again, its advance is taken back and cash returns to the register.</summary>
+    public void DeleteSupplierPayment(SupplierPayment payment)
+    {
+        if (payment.AdvanceAmount > payment.Supplier.AdvanceAmount)
+            throw new InvalidOperationException($"The advance from {payment.Number} has already been used, so it cannot be deleted.");
+        foreach (var (number, amount) in payment.Allocations)
+            if (Grns.FirstOrDefault(g => g.Number == number) is { } grn) grn.PaidAmount = Math.Max(0, grn.PaidAmount - amount);
+        payment.Supplier.AdvanceAmount -= payment.AdvanceAmount;
+        payment.Supplier.OtherPendingAmount += payment.OtherPendingCleared;
+        if (payment.Mode == "Cash" && FindRegister(payment.CashRegister) is { } register) register.Cash += payment.Amount;
+        SupplierPayments.Remove(payment);
+    }
+
+    public string NextSupplierCode() =>
+        $"S{Suppliers.Select(x => int.TryParse(x.Code.TrimStart('S'), out var n) ? n : 0).DefaultIfEmpty(0).Max() + 1:00000}";
+
+    /// <summary>Four earlier GRNs and two suppliers, so the GRN Manager starts with realistic data (0061).</summary>
+    private void SeedPurchases(ProductCatalog catalog)
+    {
+        var lanka = new Supplier
+        {
+            Code = "S00001", Name = "Lanka Wholesale Traders", SearchCode = "LWT", VatNo = "114455667-7000",
+            Mobile = "0112 556 677", Email = "orders@lankawholesale.example", City = "Colombo 11", PaymentTermsDays = 7,
+            FirstName = "Mahesh", LastName = "Gunasekara", Telephone = "0112 556 600", Address1 = "No. 220, Main Street",
+            Address2 = "Pettah", State = "Western", Zip = "01100", IsPreferred = true, TinNo = "114455667", OtherPendingAmount = 1500m,
+        };
+        var ceylon = new Supplier
+        {
+            Code = "S00002", Name = "Ceylon Fresh Distributors", SearchCode = "CFD", VatNo = "114899012-7000",
+            Mobile = "0812 233 445", Email = "sales@ceylonfresh.example", City = "Kandy", PaymentTermsDays = 14,
+            FirstName = "Shirani", LastName = "Abeysekera", Telephone = "0812 233 400", Address1 = "No. 15, Katugastota Road",
+            State = "Central", Zip = "20000", TinNo = "114899012",
+        };
+        var island = new Supplier
+        {
+            Code = "S00003", Name = "Island Paper & Packaging", SearchCode = "IPP", Mobile = "0332 221 100",
+            City = "Gampaha", PaymentTermsDays = 30, IsActive = false,
+        };
+        Suppliers.AddRange([lanka, ceylon, island]);
+
+        var main = Locations[0];
+        var today = DateTime.Today;
+        // Old GRNs: stock and cash of those days are already in the sample figures, so they are recorded as-is.
+        SeedGrn(catalog, main, today.AddDays(-245).AddHours(10), lanka, cash: false, ("T00073", 50), ("T00074", 30), ("T00082", 40));
+        SeedGrn(catalog, main, today.AddDays(-205).AddHours(11).AddMinutes(30), ceylon, cash: true, ("T00080", 40), ("T00081", 60), ("T00072", 24));
+        SeedGrn(catalog, main, today.AddDays(-150).AddHours(9).AddMinutes(15), lanka, cash: true, ("T00075", 36), ("T00076", 24), ("T00077", 24), ("T00071", 30));
+        SeedGrn(catalog, main, today.AddDays(-34).AddHours(14).AddMinutes(5), ceylon, cash: false, ("T00078", 48), ("T00079", 72));
+        // Two GRNs not paid yet, so Make Payment To Supplier has pending GRNs to pay (0090).
+        SeedGrn(catalog, main, today.AddDays(-16).AddHours(10).AddMinutes(40), lanka, cash: false, paid: false, ("T00073", 40), ("T00082", 20));
+        SeedGrn(catalog, main, today.AddDays(-5).AddHours(16).AddMinutes(20), lanka, cash: false, paid: false, ("T00075", 12), ("T00074", 15));
+    }
+
+    private void SeedGrn(ProductCatalog catalog, BusinessLocation location, DateTime at, Supplier supplier, bool cash,
+        params (string Code, decimal Qty)[] items) => SeedGrn(catalog, location, at, supplier, cash, true, items);
+
+    private void SeedGrn(ProductCatalog catalog, BusinessLocation location, DateTime at, Supplier supplier, bool cash, bool paid,
+        params (string Code, decimal Qty)[] items)
+    {
+        var grn = new Grn
+        {
+            Number = TakeGrnNumber(location),
+            Date = at,
+            ReceivedOn = at.Date,
+            BusinessLocation = location.ShopName,
+            Warehouse = location.ShopName,
+            Supplier = supplier,
+            SupplierInvoiceNumber = $"INV-{at:yyMMdd}",
+            SupplierInvoiceDate = at.Date,
+            PaymentTermsDays = supplier.PaymentTermsDays,
+            ReceivingEmployee = "Admin",
+            Lines = items.Select(i => new GrnLine(catalog.FindByCode(i.Code)!, i.Qty)).ToList(),
+            IsPaymentByCash = cash,
+            CashRegister = cash ? location.Registers[0].Name : "",
+        };
+        for (var i = 0; i < grn.Lines.Count; i++) grn.Lines[i].SerialNo = i + 1;
+        Grns.Add(grn);
+        if (!paid) return;
+        grn.PaidAmount = grn.GrandTotal; // paid in full on their day (cash, or a later supplier payment)
+        SupplierPayments.Add(new SupplierPayment(TakeSupplierPaymentNumber(location), cash ? at : at.AddDays(supplier.PaymentTermsDays),
+            supplier, grn.GrandTotal, cash ? "Cash" : "Bank Transfer", grn.CashRegister,
+            cash ? CashGrnNarration(grn) : $"GRN cleared by bank transfer payment: {grn.Number} : {grn.GrandTotal:0.##}")
+        {
+            Allocations = [(grn.Number, grn.GrandTotal)], BusinessLocation = location.ShopName,
+        });
+    }
+}

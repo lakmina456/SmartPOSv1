@@ -1,0 +1,96 @@
+<v:DialogBase x:Class="SmartPOSv1.Views.LoyaltyTransactionWindow"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:v="clr-namespace:SmartPOSv1.Views"
+              Title="Loyalty Transaction Details" Width="771" Height="481" SizeToContent="Manual" ResizeMode="CanResize" FontSize="11">
+    <!-- Reference: 11_Customers/0086 (Customers > Loyalty Transaction Details for Natasha Jain, today).
+         Measured on a 1019 px screenshot, 1 px ≈ 1.89 WPF units. -->
+    <v:DialogBase.Resources>
+        <Style x:Key="L" TargetType="TextBlock">
+            <Setter Property="TextAlignment" Value="Right"/>
+            <Setter Property="Width" Value="109"/>
+        </Style>
+        <Style x:Key="Box" TargetType="TextBox" BasedOn="{StaticResource FormBox}">
+            <Setter Property="Width" Value="330"/>
+            <Setter Property="Height" Value="19"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+        </Style>
+        <Style x:Key="Lookup" TargetType="Button" BasedOn="{StaticResource WinButton}">
+            <Setter Property="Width" Value="22"/>
+            <Setter Property="Height" Value="19"/>
+            <Setter Property="Content" Value="..."/>
+        </Style>
+        <Style x:Key="Points" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource GoodBrush}"/>
+        </Style>
+        <Style x:Key="PointsCell" TargetType="TextBlock" BasedOn="{StaticResource WrapCell}">
+            <Setter Property="LineHeight" Value="29"/>
+            <Setter Property="MaxHeight" Value="58"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="PointsNumberCell" TargetType="TextBlock" BasedOn="{StaticResource WrapNumberCell}">
+            <Setter Property="LineHeight" Value="29"/>
+            <Setter Property="MaxHeight" Value="58"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+    </v:DialogBase.Resources>
+
+    <DockPanel>
+        <Canvas DockPanel.Dock="Top" Height="152">
+            <TextBlock Canvas.Left="4" Canvas.Top="19" Style="{StaticResource L}" Text="Company :"/>
+            <TextBox x:Name="CompanyBox" Canvas.Left="123" Canvas.Top="17" Style="{StaticResource Box}"/>
+            <Button Canvas.Left="455" Canvas.Top="17" Style="{StaticResource Lookup}" ToolTip="Select Company" Click="Company_Click"/>
+            <TextBlock Canvas.Left="4" Canvas.Top="47" Style="{StaticResource L}" Text="Business Location :"/>
+            <TextBox x:Name="LocationBox" Canvas.Left="123" Canvas.Top="45" Style="{StaticResource Box}"/>
+            <Button Canvas.Left="455" Canvas.Top="45" Style="{StaticResource Lookup}" ToolTip="Select Business Location" Click="Location_Click"/>
+            <TextBlock Canvas.Left="4" Canvas.Top="73" Style="{StaticResource L}" Text="Customer :"/>
+            <TextBox x:Name="CustomerBox" Canvas.Left="123" Canvas.Top="71" Style="{StaticResource Box}"/>
+            <Button Canvas.Left="455" Canvas.Top="71" Style="{StaticResource Lookup}" ToolTip="Select Customer" Click="Customer_Click"/>
+
+            <TextBlock Canvas.Left="4" Canvas.Top="101" Style="{StaticResource L}" Text="From :"/>
+            <DatePicker x:Name="FromDate" Canvas.Left="123" Canvas.Top="97" Width="110" Style="{StaticResource HdDatePicker}"/>
+            <TextBlock Canvas.Left="160" Canvas.Top="101" Style="{StaticResource L}" Text="To :"/>
+            <DatePicker x:Name="ToDate" Canvas.Left="275" Canvas.Top="97" Width="111" Style="{StaticResource HdDatePicker}"/>
+            <Button Canvas.Left="398" Canvas.Top="97" Width="75" Height="21" Content="View Details" Style="{StaticResource WinButton}" Click="ViewDetails_Click"/>
+
+            <TextBlock Canvas.Left="4" Canvas.Top="127" Style="{StaticResource L}" Text="Opening Balance :"/>
+            <TextBlock Canvas.Left="131" Canvas.Top="127" FontWeight="Bold" Text="Cr."/>
+            <TextBlock x:Name="OpeningText" Canvas.Left="160" Canvas.Top="127" Style="{StaticResource Points}"/>
+            <TextBlock Canvas.Left="310" Canvas.Top="127" Style="{StaticResource L}" Text="Closing Balance :"/>
+            <TextBlock Canvas.Left="433" Canvas.Top="127" FontWeight="Bold" Text="Cr."/>
+            <TextBlock x:Name="ClosingText" Canvas.Left="462" Canvas.Top="127" Style="{StaticResource Points}"/>
+
+            <TextBlock Canvas.Left="482" Canvas.Top="19" Style="{StaticResource L}" FontWeight="Bold" Text="Credit Total :"/>
+            <TextBlock x:Name="CreditText" Canvas.Left="596" Canvas.Top="19" Style="{StaticResource Points}"/>
+            <TextBlock Canvas.Left="715" Canvas.Top="19" Text="Cr."/>
+            <TextBlock Canvas.Left="482" Canvas.Top="47" Style="{StaticResource L}" FontWeight="Bold" Text="Debit Total :"/>
+            <TextBlock x:Name="DebitText" Canvas.Left="596" Canvas.Top="47" Style="{StaticResource Points}"/>
+            <TextBlock Canvas.Left="715" Canvas.Top="47" Text="Db."/>
+            <TextBlock Canvas.Left="482" Canvas.Top="73" Style="{StaticResource L}" FontWeight="Bold" Text="Net Total :"/>
+            <TextBlock x:Name="NetText" Canvas.Left="596" Canvas.Top="73" Style="{StaticResource Points}"/>
+            <TextBlock x:Name="NetSideText" Canvas.Left="715" Canvas.Top="73"/>
+
+            <Button Canvas.Left="742" Canvas.Top="14" Style="{StaticResource HelpTile}" ToolTip="Shortcut keys" Click="Help_Click"/>
+        </Canvas>
+
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,4,10,8">
+            <Button DockPanel.Dock="Right" Content="Close" Width="81" Style="{StaticResource DialogButton}" IsCancel="True" Click="Accept_Click"/>
+            <Rectangle/>
+        </DockPanel>
+        <TextBlock x:Name="RecordsText" DockPanel.Dock="Bottom" HorizontalAlignment="Center" Margin="0,14,0,8"/>
+
+        <DataGrid x:Name="PointsGrid" Style="{StaticResource HdListGrid}" FontSize="22" ColumnHeaderHeight="42" RowHeight="61"
+                  CanUserResizeColumns="True" HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Auto">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Location Name" Width="115" Binding="{Binding Location}" ElementStyle="{StaticResource PointsCell}"/>
+                <DataGridTextColumn Header="Customer Name" Width="121" Binding="{Binding CustomerName}" ElementStyle="{StaticResource PointsCell}"/>
+                <DataGridTextColumn Header="Transaction Date" Width="140" Binding="{Binding Date, StringFormat='dd/MM/yyyy hh:mm tt'}" ElementStyle="{StaticResource PointsCell}"/>
+                <DataGridTextColumn Header="Credit Points" Width="136" Binding="{Binding CreditPoints, StringFormat=N2}" ElementStyle="{StaticResource PointsNumberCell}"/>
+                <DataGridTextColumn Header="Debit Points" Width="126" Binding="{Binding DebitPoints, StringFormat=N2}" ElementStyle="{StaticResource PointsNumberCell}"/>
+                <DataGridTextColumn Header="Used Credit Points" Width="126" Binding="{Binding UsedCreditPoints, StringFormat=N2}" ElementStyle="{StaticResource PointsNumberCell}"/>
+                <!-- Past the right edge of 0086; a guess. -->
+                <DataGridTextColumn Header="Narration" Width="300" Binding="{Binding Narration}" ElementStyle="{StaticResource PointsCell}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</v:DialogBase>

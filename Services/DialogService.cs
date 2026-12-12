@@ -71,9 +71,9 @@ public sealed class DialogService
         return ShowModal(dialog) == true ? dialog.Result : null;
     }
 
-    public CashRegisterInfo? ChangeRegister(bool locationMode, CashRegisterInfo current, IReadOnlyList<BusinessLocation> locations)
+    public CashRegisterInfo? ChangeRegister(bool locationMode, CashRegisterInfo current, StoreData store)
     {
-        var dialog = new ChangeRegisterWindow(locationMode, current, locations);
+        var dialog = new ChangeRegisterWindow(locationMode, current, store);
         return ShowModal(dialog) == true ? dialog.SelectedRegister : null;
     }
 
@@ -136,4 +136,7 @@ public sealed class DialogService
 
     /// <summary>Receive Payment (04_Receive_Payment/0014). True when a receipt was saved.</summary>
     public bool ReceivePayment(ReceivePaymentViewModel vm) => ShowModal(new ReceivePaymentWindow(vm)) == true;
+
+    /// <summary>Set-Up (06_SetUp_Hub/0047). Maximized unless it was left restored earlier in the session.</summary>
+    public void ShowSetUp(SetUpContext context) => ShowModal(new SetUpWindow(context));
 }

@@ -97,6 +97,9 @@ public sealed class ReceivePaymentViewModel : ObservableObject
     public string CashRegister => _register.Name;
 
     // ---- Customer Info ----
+    /// <summary>Opens Receive Payment for a customer chosen beforehand (Customers > Receive Payment, 11_Customers/0084).</summary>
+    public void StartWith(Customer customer) => Customer = customer;
+
     public Customer? Customer
     {
         get => _customer;

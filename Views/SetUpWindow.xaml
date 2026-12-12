@@ -1,0 +1,160 @@
+<Window x:Class="SmartPOSv1.Views.SetUpWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Set-Up" Width="990" Height="720" MinWidth="760" MinHeight="560"
+        Style="{StaticResource DialogWindow}" SizeToContent="Manual" ResizeMode="CanResize"
+        WindowStartupLocation="CenterOwner" WindowState="Maximized" FontFamily="{StaticResource ButtonFont}">
+    <!-- Reference: 06_SetUp_Hub/0047-0050 (maximized, 1456 wide, 1 px ≈ 1.32 WPF), 0227 (search), 0236 (reopened restored).
+         Left: the side functions tool bar (search, reorder, four page buttons, 2 x 8 function tiles).
+         Right: the open function (Items, GRN...) or the welcome text, above the footer buttons. -->
+    <Window.Resources>
+        <!-- One function tile of the side tool bar: 49px picture, bold caption under it. The open function gets red
+             triangles either side of the picture and a red caption (07_Items/0053). -->
+        <Style x:Key="NavTile" TargetType="Button">
+            <Setter Property="Width" Value="98"/>
+            <Setter Property="Height" Value="76"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="ToolTip" Value="{Binding Module.Caption}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid Background="Transparent">
+                            <Polygon x:Name="LeftMark" Points="12,0 0,14.5 12,29" Fill="{StaticResource SetUpSelectBrush}"
+                                     HorizontalAlignment="Center" VerticalAlignment="Top" Margin="-62,17,0,0" Visibility="Collapsed"/>
+                            <Polygon x:Name="RightMark" Points="0,0 12,14.5 0,29" Fill="{StaticResource SetUpSelectBrush}"
+                                     HorizontalAlignment="Center" VerticalAlignment="Top" Margin="62,17,0,0" Visibility="Collapsed"/>
+                            <Image x:Name="Img" Source="{Binding Module.Icon}" Width="49" Height="49" VerticalAlignment="Top" Margin="0,7,0,0"
+                                   RenderOptions.BitmapScalingMode="HighQuality"/>
+                            <Border x:Name="Focus" Width="53" Height="53" VerticalAlignment="Top" Margin="0,5,0,0" CornerRadius="10"
+                                    BorderThickness="1" BorderBrush="Transparent"/>
+                            <TextBlock x:Name="Caption" Text="{Binding Module.Caption}" FontWeight="Bold" FontSize="11"
+                                       TextTrimming="CharacterEllipsis" TextAlignment="Center" VerticalAlignment="Top"
+                                       Margin="1,58,1,0" Foreground="Black"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                <Setter TargetName="LeftMark" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="RightMark" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="Caption" Property="Foreground" Value="{StaticResource SetUpSelectBrush}"/>
+                            </DataTrigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Focus" Property="BorderBrush" Value="#808080"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Img" Property="Margin" Value="1,8,0,0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="SmallTile" TargetType="Button">
+            <Setter Property="Width" Value="21"/>
+            <Setter Property="Height" Value="21"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Image Source="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}" RenderOptions.BitmapScalingMode="HighQuality"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="196"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+
+        <!-- ================= Side functions tool bar ================= -->
+        <DockPanel Grid.RowSpan="2">
+            <!-- Search (Ctrl+F) and Setup Button Reorder Manager. In search mode a box opens to their left. -->
+            <DockPanel DockPanel.Dock="Top" Height="24" Margin="0,2,6,0">
+                <Button DockPanel.Dock="Right" Style="{StaticResource SmallTile}" Content="/Assets/Toolbar/su_reorder.png"
+                        Margin="8,0,0,0" ToolTip="Setup Button Reorder Manager" Click="Reorder_Click"/>
+                <Button DockPanel.Dock="Right" Style="{StaticResource SmallTile}" Content="/Assets/Toolbar/su_search.png"
+                        ToolTip="Search functions (Ctrl+F)" Click="SearchTile_Click"/>
+                <TextBox x:Name="SearchBox" HorizontalAlignment="Left" Width="77" Height="16" Margin="55,0,8,0" Padding="0"
+                         FontSize="11" BorderBrush="#7A7A7A" Visibility="Collapsed"
+                         TextChanged="SearchBox_TextChanged" PreviewKeyDown="SearchBox_PreviewKeyDown"/>
+            </DockPanel>
+            <ItemsControl x:Name="PageDots" DockPanel.Dock="Top" Height="38" Margin="0,4,0,0" HorizontalAlignment="Center" Focusable="False">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Button Style="{StaticResource SetUpPageDot}" Content="{Binding Number}" Tag="{Binding IsCurrentText}"
+                                ToolTip="{Binding ToolTip}" Click="PageDot_Click"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <!-- A faint network-activity trace sits at the very bottom-left in the reference; it is the shell's, not drawn here. -->
+            <ItemsControl x:Name="NavList" Margin="4,7,0,0" Focusable="False" KeyboardNavigation.DirectionalNavigation="Contained">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Width="196" Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Button Style="{StaticResource NavTile}" Click="NavTile_Click"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </DockPanel>
+
+        <!-- ================= Open function ================= -->
+        <Border Grid.Column="1" BorderBrush="{StaticResource SetUpFrameBrush}" BorderThickness="1,0,1,1" Margin="0,0,3,0">
+            <ContentControl x:Name="Host" Focusable="False">
+                <Canvas x:Name="WelcomePage">
+                    <TextBlock Canvas.Left="256" Canvas.Top="205" Text="Welcome to Set-Up" FontSize="40"
+                               Foreground="{StaticResource SetUpTitleBrush}"/>
+                    <TextBlock Canvas.Left="127" Canvas.Top="342" Text="Please select function from the side functions toolbar."
+                               FontSize="29" Foreground="{StaticResource SetUpTitleBrush}"/>
+                </Canvas>
+            </ContentControl>
+        </Border>
+
+        <!-- ================= Footer ================= -->
+        <DockPanel Grid.Row="1" Grid.Column="1" Margin="6,6,4,4">
+            <Button DockPanel.Dock="Left" Width="29" Height="40" Margin="0,0,8,0" ToolTip="Close the open function"
+                    Cursor="Hand" Click="Back_Click">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border CornerRadius="3" Background="{StaticResource SetUpBackBrush}">
+                            <Path Data="M 0,6 L 7,0 L 7,3.5 L 13,3.5 L 13,8.5 L 7,8.5 L 7,12 Z" Fill="White" Stretch="Uniform" Margin="5,10"/>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+            <Button DockPanel.Dock="Left" Style="{StaticResource SetUpFooterButton}" Click="Backup_Click">
+                <TextBlock Text="Backup&#x0a;Database"/>
+            </Button>
+            <Button DockPanel.Dock="Left" Style="{StaticResource SetUpFooterButton}" Click="Restore_Click">
+                <TextBlock Text="Restore&#x0a;Database"/>
+            </Button>
+            <Button DockPanel.Dock="Left" Style="{StaticResource SetUpFooterButton}" Click="LoadSample_Click">
+                <TextBlock Text="Load Sample&#x0a;Database"/>
+            </Button>
+            <Button DockPanel.Dock="Right" Style="{StaticResource SetUpFooterButton}" Background="{StaticResource SetUpGreenBrush}"
+                    Margin="0" Content="About Us" Click="About_Click"/>
+            <Button DockPanel.Dock="Right" Style="{StaticResource SetUpFooterButton}" Background="{StaticResource SetUpGreenBrush}"
+                    Margin="0,0,6,0" Click="MainScreen_Click">
+                <TextBlock Text="Go Back To&#x0a;Main Screen"/>
+            </Button>
+            <Button DockPanel.Dock="Right" Style="{StaticResource SetUpFooterButton}" Background="{StaticResource SetUpGreenBrush}"
+                    Margin="0,0,6,0" Content="DashBoard" Click="Dashboard_Click"/>
+            <Rectangle/>
+        </DockPanel>
+    </Grid>
+</Window>

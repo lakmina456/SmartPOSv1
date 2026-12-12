@@ -1,0 +1,983 @@
+using System.Collections.ObjectModel;
+using System.Collections.Specialized;
+using System.ComponentModel;
+using System.Globalization;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Threading;
+using SmartPOSv1.Models;
+using SmartPOSv1.Services;
+
+namespace SmartPOSv1.Views;
+
+/// <summary>How the GRN window opens.</summary>
+public enum GrnWindowMode
+{
+    /// <summary>A new GRN (or a clone of one, when a GRN is passed).</summary>
+    New,
+    /// <summary>A held or draft GRN, carried on; it keeps its number.</summary>
+    Continue,
+    /// <summary>A saved GRN, changed: its old stock and cash payment are taken back, then it is saved again with the same number.</summary>
+    Edit,
+    /// <summary>Read only; Clone starts a new GRN from it.</summary>
+    View,
+}
+
+/// <summary>
+/// New GRN (08_GRN_Purchase/0062 empty, 0063 item added by barcode, 0065 ready to save). Items come in by barcode,
+/// item name or search code; Qty, unit price, item discount, effective rate, sales price and MRP are typed in the grid.
+/// The supplier comes from Supplier Management (0064). Save adds the stock, records the purchase price and the new
+/// sales price / MRP on each item, and, with Pay In Cash ticked, pays the grand total from a cash register picked in
+/// Manage Cash Register (0066). Hold and Save In Draft keep the entry without touching stock.
+/// Keys: F8 save, F5 save and print, Ctrl+S save in draft, F2 create new item, Delete remove the selected item, Esc close.
+/// </summary>
+public partial class GrnWindow : DialogBase
+{
+    private static readonly string[] StandardMessages =
+    [
+        "All items received in good condition.",
+        "Short supply: balance items to follow.",
+        "Damaged items returned to the supplier.",
+        "Received against the supplier's invoice; prices checked.",
+    ];
+
+    private readonly SetUpContext _context;
+    private readonly ObservableCollection<GrnLine> _lines = [];
+    private readonly DispatcherTimer _autoSave = new() { Interval = TimeSpan.FromMinutes(2) };
+    private readonly DateTime _openedAt = DateTime.Now;
+
+    private Grn? _original;
+    private GrnWindowMode _mode;
+    private string _number = "";
+    private BusinessLocation _location = null!;
+    private string _warehouse = "";
+    private Supplier? _supplier;
+    private DateTime _date;
+    private bool _dateChanged;
+    private decimal _invoiceDiscountAmount; // a discount on the total after tax (Discount On Total Before Tax not ticked)
+    private decimal _charges;
+    private decimal _roundOff;
+    private decimal _advanceUsed;
+    private bool _dirty;
+    private bool _saved;
+
+    public GrnWindow(SetUpContext context, Grn? grn, GrnWindowMode mode)
+    {
+        InitializeComponent();
+        _context = context;
+        LineGrid.ItemsSource = _lines;
+        _lines.CollectionChanged += Lines_CollectionChanged;
+        _autoSave.Tick += AutoSave_Tick;
+        PreviewKeyDown += Window_PreviewKeyDown;
+        Load(grn, mode);
+        Loaded += (_, _) => { if (_mode != GrnWindowMode.View) BarcodeBox.Focus(); else LineGrid.Focus(); };
+    }
+
+    /// <summary>The GRN as saved, held or drafted; null when the window was closed without saving.</summary>
+    public Grn? SavedGrn { get; private set; }
+
+    private StoreData Store => _context.Store;
+    private ProductCatalog Catalog => _context.Catalog;
+    private GrnLine? SelectedLine => LineGrid.SelectedItem as GrnLine;
+
+    // ================= Loading =================
+
+    private void Load(Grn? grn, GrnWindowMode mode)
+    {
+        _mode = mode;
+        _original = mode is GrnWindowMode.Continue or GrnWindowMode.Edit or GrnWindowMode.View ? grn : null;
+        _dateChanged = false;
+        if (grn is null)
+        {
+            _location = _context.Register.Location;
+            _warehouse = _location.ShopName;
+            _supplier = null;
+            _date = DateTime.Now;
+            SetLines([]);
+            InvoiceNumberBox.Text = "";
+            InvoiceDatePicker.SelectedDate = null;
+            ReceivedPicker.SelectedDate = DateTime.Today;
+            TermsBox.Text = "";
+            EmployeeBox.Text = "";
+            NoteBox.Text = "";
+            _invoiceDiscountAmount = _charges = _roundOff = _advanceUsed = 0;
+            CashCheck.IsChecked = false;
+        }
+        else
+        {
+            var clone = mode == GrnWindowMode.New;
+            _location = Store.LocationNamed(grn.BusinessLocation);
+            _warehouse = grn.Warehouse.Length > 0 ? grn.Warehouse : _location.ShopName;
+            _supplier = grn.Supplier;
+            _date = clone ? DateTime.Now : grn.Date;
+            // Lines are copies: nothing on the listed GRN changes until it is saved again. A clone takes today's catalog item.
+            SetLines(grn.Lines.Select(l =>
+            {
+                var copy = l.Copy();
+                if (clone && Catalog.FindByCode(l.Product.Code) is { } current) copy.Product = current;
+                return copy;
+            }));
+            InvoiceNumberBox.Text = clone ? "" : grn.SupplierInvoiceNumber;
+            InvoiceDatePicker.SelectedDate = clone ? null : grn.SupplierInvoiceDate;
+            ReceivedPicker.SelectedDate = clone ? DateTime.Today : grn.ReceivedOn.Date;
+            TermsBox.Text = grn.PaymentTermsDays.ToString(CultureInfo.CurrentCulture);
+            EmployeeBox.Text = grn.ReceivingEmployee;
+            NoteBox.Text = clone ? "" : grn.Note;
+            _invoiceDiscountAmount = grn.InvoiceDiscountAmount;
+            _charges = grn.AdditionalCharges;
+            _roundOff = clone ? 0 : grn.RoundOff;
+            _advanceUsed = clone ? 0 : grn.SupplierAdvanceUsed;
+            CashCheck.IsChecked = grn.IsPaymentByCash;
+            ChargesCheck.IsChecked = grn.Lines.Any(l => l.ChargesSharePerUnit != 0);
+            BeforeTaxCheck.IsChecked = grn.Lines.Any(l => l.InvoiceDiscountPercent > 0);
+        }
+        _number = _original?.Number ?? Store.PeekGrnNumber(_location);
+
+        LocationBox.Text = _location.ShopName;
+        WarehouseBox.Text = _warehouse;
+        SupplierBox.Text = _supplier?.Name ?? "";
+        ChargesBox.Text = _charges.ToString("0.00", CultureInfo.CurrentCulture);
+        ShowNumberAndDate();
+        ApplyMode();
+        UpdateTotals();
+        _dirty = false;
+    }
+
+    private void ApplyMode()
+    {
+        var view = _mode == GrnWindowMode.View;
+        Title = _mode switch
+        {
+            GrnWindowMode.View => "View GRN",
+            GrnWindowMode.Edit => "Edit GRN",
+            _ => "New GRN",
+        };
+        // The fields that are always greyed in the reference stay greyed.
+        LocationBox.IsEnabled = BarcodeBox.IsEnabled = ItemNameBox.IsEnabled = SearchCodeBox.IsEnabled = !view;
+        InvoiceNumberBox.IsEnabled = InvoiceDatePicker.IsEnabled = ReceivedPicker.IsEnabled = !view;
+        SupplierBox.IsEnabled = TermsBox.IsEnabled = WarehouseBox.IsEnabled = !view;
+        LocationLookup.IsEnabled = ItemNameLookup.IsEnabled = SearchCodeLookup.IsEnabled = !view;
+        SupplierLookup.IsEnabled = WarehouseLookup.IsEnabled = PoCheck.IsEnabled = !view;
+        // A held, draft or saved GRN keeps its location (and so its number).
+        LocationLookup.IsEnabled &= _original is null;
+        DateLink.IsEnabled = !view;
+        AutoSaveCheck.IsEnabled = _mode is GrnWindowMode.New or GrnWindowMode.Continue;
+        if (!AutoSaveCheck.IsEnabled) { AutoSaveCheck.IsChecked = false; _autoSave.Stop(); }
+        KeepFocusCheck.IsEnabled = !view;
+
+        LineGrid.IsReadOnly = view;
+        RemoveTile.IsEnabled = CreateItemTile.IsEnabled = RenumberTile.IsEnabled = !view;
+        MarkupTile.IsEnabled = DiscountAllTile.IsEnabled = SalesPriceAllTile.IsEnabled = !view;
+        PickHeldTile.IsEnabled = _mode == GrnWindowMode.New && Store.Grns.Any(g => g.Status is GrnStatus.Held or GrnStatus.Draft);
+
+        EmployeeBox.IsEnabled = EmployeeLookup.IsEnabled = NoteBox.IsEnabled = PickMessageButton.IsEnabled = !view;
+        foreach (var child in TotalsPanel.Children.OfType<Control>()) child.IsEnabled = !view;
+        FlatBox.IsEnabled = !view && FlatRadio.IsChecked == true;
+        PercentBox.IsEnabled = !view && PercentRadio.IsChecked == true;
+        CloneButton.IsEnabled = view;
+        HoldButton.IsEnabled = DraftButton.IsEnabled = _mode is GrnWindowMode.New or GrnWindowMode.Continue;
+        SaveButton.IsEnabled = SavePrintButton.IsEnabled = !view;
+        CancelButton.IsEnabled = true;
+        CancelButton.Content = view ? "Close" : "Cancel";
+    }
+
+    private void ShowNumberAndDate()
+    {
+        NumberLink.Content = _number;
+        DateLink.Content = _date.ToString("dd/MM/yyyy", CultureInfo.CurrentCulture);
+    }
+
+    private void SetLines(IEnumerable<GrnLine> lines)
+    {
+        foreach (var line in _lines) line.PropertyChanged -= Line_PropertyChanged;
+        _lines.Clear();
+        foreach (var line in lines) _lines.Add(line);
+        Renumber();
+    }
+
+    private void Lines_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
+    {
+        if (e.OldItems is not null) foreach (GrnLine line in e.OldItems) line.PropertyChanged -= Line_PropertyChanged;
+        if (e.NewItems is not null) foreach (GrnLine line in e.NewItems) line.PropertyChanged += Line_PropertyChanged;
+        _dirty = true;
+        UpdateTotals();
+    }
+
+    private void Line_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(GrnLine.SerialNo)) return;
+        _dirty = true;
+        UpdateTotals();
+    }
+
+    private void Renumber()
+    {
+        for (var i = 0; i < _lines.Count; i++) _lines[i].SerialNo = i + 1;
+    }
+
+    // ================= Totals =================
+
+    private static decimal R(decimal value) => GrnLine.Round(value);
+
+    /// <summary>Line amount after the item discount and before the invoice discount and tax.</summary>
+    private static decimal Gross(GrnLine line) => line.UnitPriceBeforeTax * line.Quantity * (1 - line.ItemDiscountPercent / 100m);
+
+    private decimal SubTotal => _lines.Sum(l => l.SubTotalAfterTax);
+    private decimal TotalAmount => SubTotal - _invoiceDiscountAmount + _charges + _roundOff;
+    private decimal GrandTotal => TotalAmount - _advanceUsed;
+
+    /// <summary>Supplier advance that can be used: an edited GRN gets back the advance it used before.</summary>
+    private decimal AvailableAdvance =>
+        _supplier is null ? 0
+        : _supplier.AdvanceAmount + (_mode == GrnWindowMode.Edit && _original?.Supplier == _supplier ? _original.SupplierAdvanceUsed : 0);
+
+    private void UpdateTotals()
+    {
+        if (!IsInitialized || GrandTotalBox is null) return;
+        var subBefore = _lines.Sum(l => l.SubTotalBeforeTax);
+        var tax = _lines.Sum(l => l.TotalTax);
+        var beforeTaxDiscount = R(_lines.Sum(l => Gross(l)) - subBefore);
+        _advanceUsed = Math.Max(0, Math.Min(_advanceUsed, Math.Min(AvailableAdvance, Math.Max(0, TotalAmount))));
+
+        SubTotalBeforeTaxBox.Text = Format(subBefore);
+        TotalTaxBox.Text = Format(tax);
+        SubTotalBox.Text = Format(SubTotal);
+        if (!RoundOffBox.IsKeyboardFocusWithin) RoundOffBox.Text = Format(_roundOff);
+        TotalAmountBox.Text = Format(TotalAmount);
+        if (!AdvanceUsedBox.IsKeyboardFocusWithin) AdvanceUsedBox.Text = _advanceUsed == 0 ? "" : Format(_advanceUsed);
+        GrandTotalBox.Text = Format(GrandTotal);
+        DiscountAmountText.Text = Format(beforeTaxDiscount + _invoiceDiscountAmount);
+        AdvanceText.Text = Format(_supplier?.AdvanceAmount ?? 0);
+        PackagesText.Text = Format(_lines.Sum(l => l.Quantity));
+    }
+
+    /// <summary>Shares Additional Charges over the items' effective rate per unit, by value, when ticked.</summary>
+    private void ShareCharges()
+    {
+        var share = ChargesCheck.IsChecked == true && _charges != 0;
+        var total = _lines.Sum(l => l.SubTotalAfterTax);
+        foreach (var line in _lines)
+            line.ChargesSharePerUnit = share && total > 0 && line.Quantity > 0
+                ? R(_charges * line.SubTotalAfterTax / total / line.Quantity)
+                : 0;
+    }
+
+    // ================= Adding items =================
+
+    private void AddItem(Product product, decimal quantity = 1)
+    {
+        var line = _lines.FirstOrDefault(l => l.Product.Code == product.Code);
+        if (line is not null) line.Quantity += quantity;
+        else
+        {
+            line = new GrnLine(product, quantity);
+            _lines.Add(line);
+            Renumber();
+        }
+        ShareCharges();
+        LineGrid.SelectedItem = line;
+        LineGrid.ScrollIntoView(line);
+        if (KeepFocusCheck.IsChecked == true)
+            Dispatcher.BeginInvoke(DispatcherPriority.Input, () =>
+            {
+                LineGrid.Focus();
+                LineGrid.CurrentCell = new DataGridCellInfo(line, QtyColumn);
+                LineGrid.BeginEdit();
+            });
+        else BarcodeBox.Focus();
+    }
+
+    private void BarcodeBox_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Enter) return;
+        e.Handled = true;
+        var text = BarcodeBox.Text.Trim();
+        if (text.Length == 0) return;
+        if ((Catalog.FindByBarcode(text) ?? Catalog.FindByCode(text)) is not { } product)
+        {
+            MessageWindow.ShowWarning(this, "GRN", $"No item has the barcode \"{text}\".");
+            BarcodeBox.SelectAll();
+            return;
+        }
+        BarcodeBox.Text = "";
+        AddItem(product);
+    }
+
+    private void ItemNameBox_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Enter) return;
+        e.Handled = true;
+        var text = ItemNameBox.Text.Trim();
+        if (text.Length == 0) return;
+        AddFromMatches(Catalog.AllForManager().Where(p => p.Name.Contains(text, StringComparison.OrdinalIgnoreCase)).ToList(),
+            $"No item name has \"{text}\" in it.", ItemNameBox);
+    }
+
+    private void SearchCodeBox_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Enter) return;
+        e.Handled = true;
+        var text = SearchCodeBox.Text.Trim();
+        if (text.Length == 0) return;
+        AddFromMatches(Catalog.AllForManager().Where(p => p.SearchCode.Contains(text, StringComparison.OrdinalIgnoreCase)).ToList(),
+            $"No item has the search code \"{text}\".", SearchCodeBox);
+    }
+
+    private void ItemName_Click(object sender, RoutedEventArgs e) =>
+        AddFromMatches(Catalog.AllForManager(), "There are no items.", ItemNameBox, alwaysPick: true);
+
+    private void SearchCode_Click(object sender, RoutedEventArgs e) =>
+        AddFromMatches(Catalog.AllForManager().Where(p => p.SearchCode.Length > 0).ToList(), "No item has a search code.", SearchCodeBox, alwaysPick: true);
+
+    /// <summary>One match is added at once; several open a picker.</summary>
+    private void AddFromMatches(IReadOnlyList<Product> matches, string none, TextBox box, bool alwaysPick = false)
+    {
+        if (matches.Count == 0)
+        {
+            MessageWindow.ShowWarning(this, "GRN", none);
+            box.SelectAll();
+            return;
+        }
+        var product = matches.Count == 1 && !alwaysPick ? matches[0] : PickItem(matches);
+        if (product is null) return;
+        box.Text = "";
+        AddItem(product);
+    }
+
+    private Product? PickItem(IReadOnlyList<Product> items)
+    {
+        var picker = new PickerWindow("Select Item",
+        [
+            new ReportColumn("Item Name", "Name", 230), new ReportColumn("Barcode", "Barcode", 90),
+            new ReportColumn("Search Code", "SearchCode", 90), new ReportColumn("Stock", "Stock", 60, true, "0.###"),
+            new ReportColumn("Last Purchase Price", "LastPurchasePrice", 110, true, "N2"),
+        ], items.ToList(), o => ((Product)o).Code, null) { Owner = this };
+        return picker.ShowDialog() == true && picker.SelectedName is { } code ? Catalog.FindByCode(code) : null;
+    }
+
+    // ================= Header =================
+
+    private void Location_Click(object sender, RoutedEventArgs e)
+    {
+        var name = PickLocation("Select Business Location", _location.ShopName);
+        if (name is null || name == _location.ShopName) return;
+        var oldName = _location.ShopName;
+        _location = Store.LocationNamed(name);
+        LocationBox.Text = _location.ShopName;
+        if (_warehouse == oldName) WarehouseBox.Text = _warehouse = _location.ShopName;
+        if (_original is null) _number = Store.PeekGrnNumber(_location);
+        ShowNumberAndDate();
+    }
+
+    private void Warehouse_Click(object sender, RoutedEventArgs e)
+    {
+        // Goods are received into a stock warehouse of the GRN's location (09_Stock/0076 picker layout).
+        var picker = new WarehousePickerWindow(Store, w => !w.IsUsedForStockCorrection && w.Location == _location, _warehouse) { Owner = this };
+        if (picker.ShowDialog() == true && picker.Selected is { } warehouse) WarehouseBox.Text = _warehouse = warehouse.Name;
+    }
+
+    private string? PickLocation(string title, string current)
+    {
+        var picker = new PickerWindow(title, [new ReportColumn("Name", "ShopName", 260), new ReportColumn("Document Prefix", "DocumentPrefix", 110)],
+            Store.Locations.ToList(), o => ((BusinessLocation)o).ShopName, current) { Owner = this };
+        return picker.ShowDialog() == true ? picker.SelectedName : null;
+    }
+
+    private void Number_Click(object sender, RoutedEventArgs e) =>
+        MessageWindow.ShowInfo(this, "GRN Number", _original is null
+            ? $"{_number} is the next GRN number of {_location.ShopName}. It is taken when the GRN is saved, held or drafted."
+            : $"This GRN keeps the number {_number}.");
+
+    private void Date_Click(object sender, RoutedEventArgs e)
+    {
+        var prompt = new TextPromptWindow("GRN Date", "Date (dd/MM/yyyy)", _date.ToString("dd/MM/yyyy", CultureInfo.CurrentCulture)) { Owner = this };
+        if (prompt.ShowDialog() != true) return;
+        if (!DateTime.TryParseExact(prompt.Value, ["dd/MM/yyyy", "d/M/yyyy"], CultureInfo.CurrentCulture, DateTimeStyles.None, out var date))
+        {
+            MessageWindow.ShowWarning(this, "GRN Date", "Type the date as dd/MM/yyyy.");
+            return;
+        }
+        if (date.Date > DateTime.Today)
+        {
+            MessageWindow.ShowWarning(this, "GRN Date", "The GRN date cannot be in the future.");
+            return;
+        }
+        _date = date.Date + _date.TimeOfDay;
+        _dateChanged = true;
+        _dirty = true;
+        ShowNumberAndDate();
+    }
+
+    private void PoCheck_Click(object sender, RoutedEventArgs e)
+    {
+        PoCheck.IsChecked = false;
+        MessageWindow.ShowInfo(this, "GRN", "Receiving items with an existing purchase order is not built yet.");
+    }
+
+    private void Supplier_Click(object sender, RoutedEventArgs e)
+    {
+        var picker = new SupplierManagerWindow(Store, isPicker: true, _supplier?.Name ?? SupplierBox.Text.Trim()) { Owner = this };
+        if (picker.ShowDialog() == true && picker.SelectedSupplier is { } supplier) SetSupplier(supplier);
+    }
+
+    private void SupplierBox_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Enter) return;
+        e.Handled = true;
+        var text = SupplierBox.Text.Trim();
+        if (text.Length == 0) return;
+        if (FindSupplier(text) is { } supplier) SetSupplier(supplier);
+        else Supplier_Click(sender, e);
+    }
+
+    private void SupplierBox_LostFocus(object sender, RoutedEventArgs e)
+    {
+        var text = SupplierBox.Text.Trim();
+        if (_supplier is not null && text == _supplier.Name) return;
+        if (text.Length == 0) SetSupplier(null);
+        else if (FindSupplier(text) is { } supplier) SetSupplier(supplier);
+    }
+
+    /// <summary>An active supplier whose name, code or search code is the text, or the only one whose name has it.</summary>
+    private Supplier? FindSupplier(string text)
+    {
+        var active = Store.Suppliers.Where(s => s.IsActive).ToList();
+        var exact = active.FirstOrDefault(s => string.Equals(s.Name, text, StringComparison.OrdinalIgnoreCase) ||
+                                                string.Equals(s.Code, text, StringComparison.OrdinalIgnoreCase) ||
+                                                string.Equals(s.SearchCode, text, StringComparison.OrdinalIgnoreCase));
+        if (exact is not null) return exact;
+        var partial = active.Where(s => s.Name.Contains(text, StringComparison.OrdinalIgnoreCase)).ToList();
+        return partial.Count == 1 ? partial[0] : null;
+    }
+
+    private void SetSupplier(Supplier? supplier)
+    {
+        var changed = supplier != _supplier;
+        _supplier = supplier;
+        SupplierBox.Text = supplier?.Name ?? "";
+        if (changed && supplier is not null) TermsBox.Text = supplier.PaymentTermsDays.ToString(CultureInfo.CurrentCulture);
+        if (changed) _advanceUsed = 0;
+        _dirty = true;
+        UpdateTotals();
+    }
+
+    private void AutoSave_Click(object sender, RoutedEventArgs e)
+    {
+        if (AutoSaveCheck.IsChecked == true) _autoSave.Start();
+        else _autoSave.Stop();
+    }
+
+    /// <summary>Every 2 minutes, while ticked: the entry is kept as a draft GRN (it keeps its number from then on).</summary>
+    private void AutoSave_Tick(object? sender, EventArgs e)
+    {
+        if (_lines.Count == 0 || !_dirty || _mode is not (GrnWindowMode.New or GrnWindowMode.Continue)) return;
+        if (LineGrid.IsKeyboardFocusWithin) LineGrid.CommitEdit(DataGridEditingUnit.Row, true);
+        try
+        {
+            var saved = Store.SaveGrn(Build(GrnStatus.Draft), Catalog, null);
+            _original = saved;
+            _number = saved.Number;
+            _mode = GrnWindowMode.Continue;
+            LocationLookup.IsEnabled = false;
+            ShowNumberAndDate();
+            _dirty = false;
+            SavedGrn = saved;
+        }
+        catch (InvalidOperationException ex)
+        {
+            AutoSaveCheck.IsChecked = false;
+            _autoSave.Stop();
+            MessageWindow.ShowWarning(this, "Auto Save", ex.Message);
+        }
+    }
+
+    private void Images_Click(object sender, RoutedEventArgs e) =>
+        ImageColumn.Visibility = ImagesCheck.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+
+    // ================= Grid =================
+
+    private void LineGrid_BeginningEdit(object? sender, DataGridBeginningEditEventArgs e)
+    {
+        if (_mode == GrnWindowMode.View) e.Cancel = true;
+    }
+
+    private void LineGrid_CellEditEnding(object? sender, DataGridCellEditEndingEventArgs e)
+    {
+        if (e.EditAction != DataGridEditAction.Commit) return;
+        // Charges are shared by value, so they follow a changed quantity or price once the edit is in.
+        Dispatcher.BeginInvoke(DispatcherPriority.Background, ShareCharges);
+    }
+
+    private void LineGrid_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        var editing = e.OriginalSource is TextBox;
+        if (e.Key == Key.Enter && editing)
+        {
+            // Enter puts the typed value in and goes back to the barcode box, ready for the next item.
+            LineGrid.CommitEdit(DataGridEditingUnit.Cell, true);
+            LineGrid.CommitEdit(DataGridEditingUnit.Row, true);
+            BarcodeBox.Focus();
+            e.Handled = true;
+        }
+        else if (e.Key == Key.Delete && !editing && _mode != GrnWindowMode.View)
+        {
+            RemoveItem_Click(sender, e);
+            e.Handled = true;
+        }
+    }
+
+    /// <summary>Double-click on Tax Name picks another tax in the Tax Manager (0056).</summary>
+    private void LineGrid_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+    {
+        if (_mode == GrnWindowMode.View || SelectedLine is not { } line || LineGrid.CurrentColumn != TaxColumn) return;
+        var picker = new TaxManagerWindow(Catalog, true, line.TaxName) { Owner = this };
+        if (picker.ShowDialog() != true || picker.SelectedTax is not { } tax) return;
+        line.TaxRate = tax.Percent;
+        line.TaxLabel = TaxCatalog.NameOf(tax.Percent) == tax.Name ? null : tax.Name;
+        ShareCharges();
+    }
+
+    // ================= Tool bar =================
+
+    private void RemoveItem_Click(object sender, RoutedEventArgs e)
+    {
+        if (SelectedLine is not { } line)
+        {
+            MessageWindow.ShowInfo(this, "Remove Item", "Select the item to remove.");
+            return;
+        }
+        var index = _lines.IndexOf(line);
+        _lines.Remove(line);
+        Renumber();
+        ShareCharges();
+        if (_lines.Count > 0) LineGrid.SelectedItem = _lines[Math.Min(index, _lines.Count - 1)];
+        BarcodeBox.Focus();
+    }
+
+    private void PickHeld_Click(object sender, RoutedEventArgs e)
+    {
+        var held = Store.Grns.Where(g => g.Status is GrnStatus.Held or GrnStatus.Draft).OrderByDescending(g => g.Date).ToList();
+        if (held.Count == 0)
+        {
+            MessageWindow.ShowInfo(this, "Pick Held GRN", "There are no held or draft GRNs.");
+            return;
+        }
+        if (_lines.Count > 0 && !MessageWindow.Confirm(this, "Pick Held GRN", "The items entered here are replaced by the held GRN. Carry on?")) return;
+        var picker = new PickerWindow("Pick Held GRN",
+        [
+            new ReportColumn("GRN Number", "Number", 110), new ReportColumn("Date", "Date", 120, Format: "dd/MM/yyyy hh:mm tt"),
+            new ReportColumn("Status", "StatusText", 60), new ReportColumn("Supplier Name", "SupplierName", 160),
+            new ReportColumn("Sub Total", "SubTotal", 90, true, "N2"),
+        ], held, o => ((Grn)o).Number, null) { Owner = this };
+        if (picker.ShowDialog() != true || held.FirstOrDefault(g => g.Number == picker.SelectedName) is not { } grn) return;
+        Load(grn, GrnWindowMode.Continue);
+        BarcodeBox.Focus();
+    }
+
+    private void PriceHistory_Click(object sender, RoutedEventArgs e)
+    {
+        if (SelectedLine is not { } line)
+        {
+            MessageWindow.ShowInfo(this, "Purchase Price History", "Select an item first.");
+            return;
+        }
+        var code = line.Product.Code;
+        var rows = Store.Grns.Where(g => g.Status == GrnStatus.Saved)
+            .SelectMany(g => g.Lines.Where(l => l.Product.Code == code).Select(l => new
+            {
+                g.Date, GrnNumber = g.Number, Supplier = g.SupplierName, l.Quantity, l.MeasuringUnit,
+                PriceBeforeTax = l.UnitPriceBeforeTax, PriceAfterTax = l.UnitPriceAfterTax, l.EffectiveRate,
+            }))
+            .OrderByDescending(r => r.Date).ToList();
+        new ListReportWindow("Purchase Price History", $"{line.ItemName}: last purchase price {line.Product.LastPurchasePrice:N2}",
+        [
+            new ReportColumn("Date", "Date", 120, Format: "dd/MM/yyyy HH:mm"), new ReportColumn("GRN Number", "GrnNumber", 110),
+            new ReportColumn("Supplier Name", "Supplier", 170), new ReportColumn("Qty", "Quantity", 60, true, "0.###"),
+            new ReportColumn("Measuring Unit", "MeasuringUnit", 90), new ReportColumn("Unit Price Before Tax", "PriceBeforeTax", 120, true, "N2"),
+            new ReportColumn("Unit Price After Tax", "PriceAfterTax", 120, true, "N2"), new ReportColumn("Effective Rate", "EffectiveRate", 100, true, "N2"),
+        ], rows) { Owner = this }.ShowDialog();
+    }
+
+    private void Renumber_Click(object sender, RoutedEventArgs e)
+    {
+        if (_lines.Count < 2) return;
+        var selected = SelectedLine;
+        SetLines(_lines.OrderBy(l => l.ItemName, StringComparer.OrdinalIgnoreCase).ToList());
+        LineGrid.SelectedItem = selected;
+    }
+
+    private void ShowStock_Click(object sender, RoutedEventArgs e)
+    {
+        if (SelectedLine is not { } line)
+        {
+            MessageWindow.ShowInfo(this, "Show Stock", "Select an item first.");
+            return;
+        }
+        var item = Catalog.FindByCode(line.Product.Code) ?? line.Product;
+        new StockDetailsWindow(item, _warehouse,
+            (barcode, name) => barcode.Length > 0 ? Catalog.FindByBarcode(barcode)
+                : name.Length > 0 ? Catalog.Search(name, includeNotForSale: true).FirstOrDefault() : null) { Owner = this }.ShowDialog();
+    }
+
+    /// <summary>Create New Item: the item form (0054); each item created is added to the GRN.</summary>
+    private void CreateItem_Click(object sender, RoutedEventArgs e)
+    {
+        if (_mode == GrnWindowMode.View) return;
+        var form = new ItemFormWindow(_context, null, ItemFormMode.Add) { Owner = this };
+        form.ShowDialog();
+        foreach (var item in form.Saved) AddItem(Catalog.FindByCode(item.Code) ?? item);
+        if (form.Saved.Count > 0) _context.Messages.Add($"{form.Saved.Count} item(s) added from the GRN.");
+    }
+
+    private void Markup_Click(object sender, RoutedEventArgs e)
+    {
+        if (_lines.Count == 0) return;
+        if (AskPercent("Set Sales Price By Markup", "Markup percent on each item's effective cost (before tax)") is not { } markup) return;
+        foreach (var line in _lines)
+        {
+            var cost = line.Quantity == 0 ? line.UnitPriceBeforeTax : line.SubTotalBeforeTax / line.Quantity;
+            var before = cost * (1 + markup / 100m);
+            line.SalesPrice = R(line.Product.PriceIncludesTax ? before * (1 + line.Product.TaxRate / 100m) : before);
+            if (line.Mrp < line.SalesPrice) line.Mrp = line.SalesPrice;
+        }
+    }
+
+    private void DiscountAll_Click(object sender, RoutedEventArgs e)
+    {
+        if (_lines.Count == 0) return;
+        if (AskPercent("Apply Item Discount To All Items", "Item level discount percent") is not { } percent) return;
+        foreach (var line in _lines) line.ItemDiscountPercent = percent;
+        ShareCharges();
+    }
+
+    private void SalesPriceAll_Click(object sender, RoutedEventArgs e)
+    {
+        if (_lines.Count == 0) return;
+        if (!MessageWindow.Confirm(this, "Sales Price", "Set the sales price of every item to its MRP?")) return;
+        foreach (var line in _lines.Where(l => l.Mrp > 0)) line.SalesPrice = line.Mrp;
+    }
+
+    private decimal? AskPercent(string title, string label)
+    {
+        var prompt = new TextPromptWindow(title, label, "0", numeric: true) { Owner = this };
+        if (prompt.ShowDialog() != true) return null;
+        var max = title.Contains("Discount") ? 100m : 1000m;
+        if (TryParseAmount(prompt.Value, out var value) && value >= 0 && value <= max) return value;
+        MessageWindow.ShowWarning(this, title, "Enter a valid percent.");
+        return null;
+    }
+
+    // ================= Bottom panel =================
+
+    private void Packages_Click(object sender, RoutedEventArgs e) =>
+        MessageWindow.ShowInfo(this, "Number of Packages", "The number of packages is the total received quantity of the items on this GRN.");
+
+    private void Employee_Click(object sender, RoutedEventArgs e)
+    {
+        var picker = new PickerWindow("Receiving Employee", [new ReportColumn("Employee Name", "Name", 220)],
+            Store.EmployeeNames.Select(n => new NameRow(n)).ToList(), o => ((NameRow)o).Name, EmployeeBox.Text.Trim()) { Owner = this };
+        if (picker.ShowDialog() == true && picker.SelectedName is { } name) EmployeeBox.Text = name;
+    }
+
+    private void PickMessage_Click(object sender, RoutedEventArgs e)
+    {
+        var picker = new PickerWindow("Pick Message", [new ReportColumn("Message", "Name", 330)],
+            StandardMessages.Select(m => new NameRow(m)).ToList(), o => ((NameRow)o).Name, null) { Owner = this };
+        if (picker.ShowDialog() != true || picker.SelectedName is not { } message) return;
+        NoteBox.Text = NoteBox.Text.Trim().Length == 0 ? message : NoteBox.Text.TrimEnd() + Environment.NewLine + message;
+    }
+
+    private void Discount_Changed(object sender, RoutedEventArgs e)
+    {
+        PercentBox.IsEnabled = PercentRadio.IsChecked == true;
+        FlatBox.IsEnabled = FlatRadio.IsChecked == true;
+    }
+
+    /// <summary>
+    /// Discount On Total Before Tax ticked: the discount is shared over the items as Invoice Level Discount Percent.
+    /// Not ticked: it comes off the total after tax. Percent or flat, as chosen.
+    /// </summary>
+    private void ApplyDiscount_Click(object sender, RoutedEventArgs e)
+    {
+        var flat = FlatRadio.IsChecked == true;
+        var box = flat ? FlatBox : PercentBox;
+        if (!TryParseAmount(box.Text, out var value) || value < 0 || (!flat && value > 100))
+        {
+            MessageWindow.ShowWarning(this, "Apply Discount", flat ? "Enter the discount amount." : "Enter a discount percent from 0 to 100.");
+            box.Focus();
+            return;
+        }
+        if (BeforeTaxCheck.IsChecked == true)
+        {
+            var gross = _lines.Sum(l => Gross(l));
+            if (flat && value > gross)
+            {
+                MessageWindow.ShowWarning(this, "Apply Discount", $"The discount is more than the total before tax ({gross:N2}).");
+                return;
+            }
+            var percent = flat ? (gross == 0 ? 0 : value / gross * 100m) : value;
+            foreach (var line in _lines) line.InvoiceDiscountPercent = percent;
+            _invoiceDiscountAmount = 0;
+        }
+        else
+        {
+            foreach (var line in _lines) line.InvoiceDiscountPercent = 0;
+            var amount = flat ? value : R(SubTotal * value / 100m);
+            if (amount > SubTotal)
+            {
+                MessageWindow.ShowWarning(this, "Apply Discount", $"The discount is more than the sub total ({SubTotal:N2}).");
+                return;
+            }
+            _invoiceDiscountAmount = amount;
+        }
+        box.Text = Format(value);
+        _dirty = true;
+        ShareCharges();
+        UpdateTotals();
+    }
+
+    private void AmountBox_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Enter || sender is not TextBox box) return;
+        box.MoveFocus(new TraversalRequest(FocusNavigationDirection.Next));
+        e.Handled = true;
+    }
+
+    private void Charges_LostFocus(object sender, RoutedEventArgs e)
+    {
+        if (!TryParseAmount(ChargesBox.Text.Length == 0 ? "0" : ChargesBox.Text, out var value) || value < 0)
+        {
+            MessageWindow.ShowWarning(this, "Additional Charges", "Enter the additional charges as an amount.");
+            value = _charges;
+        }
+        _charges = R(value);
+        ChargesBox.Text = _charges.ToString("0.00", CultureInfo.CurrentCulture);
+        _dirty = true;
+        ShareCharges();
+        UpdateTotals();
+    }
+
+    private void Charges_Changed(object sender, RoutedEventArgs e) => ShareCharges();
+
+    private void RoundOff_LostFocus(object sender, RoutedEventArgs e)
+    {
+        if (!TryParseAmount(RoundOffBox.Text.Length == 0 ? "0" : RoundOffBox.Text, out var value) || Math.Abs(value) >= Math.Max(1, SubTotal))
+        {
+            MessageWindow.ShowWarning(this, "Round Off", "Enter a small round off amount (it can be below zero).");
+            value = _roundOff;
+        }
+        _roundOff = R(value);
+        _dirty = true;
+        UpdateTotals();
+    }
+
+    private void AdvanceUsed_LostFocus(object sender, RoutedEventArgs e)
+    {
+        var text = AdvanceUsedBox.Text.Trim();
+        if (!TryParseAmount(text.Length == 0 ? "0" : text, out var value) || value < 0)
+        {
+            MessageWindow.ShowWarning(this, "Supplier Advance", "Enter the advance amount to use.");
+            value = _advanceUsed;
+        }
+        else if (value > AvailableAdvance)
+        {
+            MessageWindow.ShowWarning(this, "Supplier Advance",
+                _supplier is null ? "Select the supplier first." : $"{_supplier.Name} has only {AvailableAdvance:N2} in advance.");
+            value = AvailableAdvance;
+        }
+        _advanceUsed = R(value);
+        _dirty = true;
+        UpdateTotals();
+    }
+
+    private void Cash_Click(object sender, RoutedEventArgs e) => _dirty = true;
+
+    private void TaxDetail_Click(object sender, RoutedEventArgs e)
+    {
+        var rows = _lines.GroupBy(l => l.TaxName).Select(g => new
+        {
+            TaxName = g.Key, TaxPercent = g.First().TaxRate, Taxable = g.Sum(l => l.SubTotalBeforeTax), Tax = g.Sum(l => l.TotalTax),
+        }).OrderBy(r => r.TaxPercent).ToList();
+        new ListReportWindow("Tax Detail", $"Total tax amount {_lines.Sum(l => l.TotalTax):N2}",
+        [
+            new ReportColumn("Tax Name", "TaxName", 120), new ReportColumn("Tax Percent", "TaxPercent", 90, true, "0.##"),
+            new ReportColumn("Taxable Amount", "Taxable", 120, true, "N2"), new ReportColumn("Tax Amount", "Tax", 110, true, "N2"),
+        ], rows) { Owner = this }.ShowDialog();
+    }
+
+    // ================= Saving =================
+
+    private Grn Build(GrnStatus status)
+    {
+        int.TryParse(TermsBox.Text.Trim(), NumberStyles.Integer, CultureInfo.CurrentCulture, out var terms);
+        Renumber();
+        var now = DateTime.Now;
+        var date = _mode == GrnWindowMode.Edit && !_dateChanged && _original is not null ? _original.Date
+            : (_dateChanged ? _date.Date : now.Date) + now.TimeOfDay;
+        return new Grn
+        {
+            Number = _number,
+            Date = date,
+            ReceivedOn = (ReceivedPicker.SelectedDate ?? date.Date).Date + _openedAt.TimeOfDay,
+            BusinessLocation = _location.ShopName,
+            Warehouse = _warehouse,
+            Supplier = _supplier,
+            SupplierInvoiceNumber = InvoiceNumberBox.Text.Trim(),
+            SupplierInvoiceDate = InvoiceDatePicker.SelectedDate,
+            PaymentTermsDays = Math.Max(0, terms),
+            ReceivingEmployee = EmployeeBox.Text.Trim(),
+            Note = NoteBox.Text.Trim(),
+            Lines = _lines.ToList(),
+            InvoiceDiscountAmount = _invoiceDiscountAmount,
+            AdditionalCharges = _charges,
+            RoundOff = _roundOff,
+            SupplierAdvanceUsed = _advanceUsed,
+            IsPaymentByCash = CashCheck.IsChecked == true,
+            Status = status,
+        };
+    }
+
+    protected override void Accept() => Save(GrnStatus.Saved, print: false);
+
+    private void SavePrint_Click(object sender, RoutedEventArgs e) => Save(GrnStatus.Saved, print: true);
+    private void Draft_Click(object sender, RoutedEventArgs e) => Save(GrnStatus.Draft, print: false);
+    private void Hold_Click(object sender, RoutedEventArgs e) => Save(GrnStatus.Held, print: false);
+
+    private void Save(GrnStatus status, bool print)
+    {
+        if (_mode == GrnWindowMode.View) return;
+        if (status != GrnStatus.Saved && _mode == GrnWindowMode.Edit) return;
+        if (LineGrid.IsKeyboardFocusWithin)
+        {
+            LineGrid.CommitEdit(DataGridEditingUnit.Cell, true);
+            LineGrid.CommitEdit(DataGridEditingUnit.Row, true);
+        }
+        // Boxes that check their value on leaving: make sure a typed value is in.
+        if (Keyboard.FocusedElement is TextBox { } focused && focused != BarcodeBox) SaveButton.Focus();
+
+        if (_lines.Count == 0)
+        {
+            MessageWindow.ShowWarning(this, Title, "Add at least one item.");
+            BarcodeBox.Focus();
+            return;
+        }
+        if (!int.TryParse(TermsBox.Text.Trim().Length == 0 ? "0" : TermsBox.Text.Trim(), NumberStyles.Integer, CultureInfo.CurrentCulture, out var terms) || terms < 0)
+        {
+            MessageWindow.ShowWarning(this, Title, "Payment terms must be a number of days.");
+            TermsBox.Focus();
+            return;
+        }
+
+        CashRegisterInfo? register = null;
+        if (status == GrnStatus.Saved)
+        {
+            if (_lines.FirstOrDefault(l => l.Quantity <= 0) is { } empty)
+            {
+                MessageWindow.ShowWarning(this, Title, $"{empty.ItemName} has no quantity. Type the quantity or remove the item.");
+                LineGrid.SelectedItem = empty;
+                return;
+            }
+            if (_supplier is null && SupplierBox.Text.Trim().Length > 0 && FindSupplier(SupplierBox.Text.Trim()) is { } typed) SetSupplier(typed);
+            if (_supplier is null)
+            {
+                MessageWindow.ShowWarning(this, Title, "Select the supplier.");
+                SupplierBox.Focus();
+                return;
+            }
+            if (GrandTotal < 0)
+            {
+                MessageWindow.ShowWarning(this, Title, "The grand total is below zero. Check the discount, round off and advance.");
+                return;
+            }
+            if (CashCheck.IsChecked == true && GrandTotal > 0)
+            {
+                var picker = new CashRegisterManagerWindow(Store, isPicker: true, _context.Register) { Owner = this };
+                if (picker.ShowDialog() != true || picker.SelectedRegister is not { } picked) return;
+                var available = picked.Cash + CashBackOnEdit(picked);
+                if (available < GrandTotal)
+                {
+                    MessageWindow.ShowWarning(this, "Pay In Cash", $"{picked.Name} has only {available:N2} in cash, so it cannot pay {GrandTotal:N2}.");
+                    return;
+                }
+                register = picked;
+            }
+        }
+
+        try
+        {
+            var grn = Build(status);
+            if (_mode == GrnWindowMode.Edit && _original is not null)
+                Store.DeleteGrn(_original, Catalog); // takes the old stock and cash payment back; refuses if the stock is sold
+            var saved = Store.SaveGrn(grn, Catalog, register);
+            SavedGrn = saved;
+            _saved = true;
+            _autoSave.Stop();
+            var items = saved.Lines.Count == 1 ? "1 item" : $"{saved.Lines.Count} items";
+            _context.Messages.Add(status switch
+            {
+                GrnStatus.Saved => $"GRN {saved.Number} saved: {items}, {saved.GrandTotal:N2}" +
+                                   (saved.IsPaymentByCash && register is not null ? $" paid from {register.Name}." : "."),
+                GrnStatus.Held => $"GRN {saved.Number} held.",
+                _ => $"GRN {saved.Number} saved in draft.",
+            });
+            if (print) MessageWindow.ShowInfo(this, "Save & Print", $"GRN {saved.Number} is saved. Printing a GRN is not built yet.");
+            DialogResult = true;
+        }
+        catch (InvalidOperationException ex)
+        {
+            MessageWindow.ShowWarning(this, Title, ex.Message);
+        }
+    }
+
+    /// <summary>Cash an edited GRN gives back to the register before it is saved again.</summary>
+    private decimal CashBackOnEdit(CashRegisterInfo register) =>
+        _mode != GrnWindowMode.Edit || _original is null ? 0
+        : Store.SupplierPayments.Where(p => p.Narration.StartsWith(_original.Number + " ", StringComparison.Ordinal) &&
+                                            p.Mode == "Cash" && p.CashRegister == register.Name).Sum(p => p.Amount);
+
+    private void Clone_Click(object sender, RoutedEventArgs e)
+    {
+        if (_mode != GrnWindowMode.View || _original is null) return;
+        Load(_original, GrnWindowMode.New);
+        _dirty = _lines.Count > 0;
+        BarcodeBox.Focus();
+    }
+
+    // ================= Keys and closing =================
+
+    private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (_mode == GrnWindowMode.View) return;
+        if (e.Key == Key.S && Keyboard.Modifiers == ModifierKeys.Control && DraftButton.IsEnabled)
+        {
+            Save(GrnStatus.Draft, print: false);
+            e.Handled = true;
+        }
+        else if (e.Key == Key.F5 && Keyboard.Modifiers == ModifierKeys.None)
+        {
+            Save(GrnStatus.Saved, print: true);
+            e.Handled = true;
+        }
+        else if (e.Key == Key.F2 && Keyboard.Modifiers == ModifierKeys.None && e.OriginalSource is not TextBox && !LineGrid.IsKeyboardFocusWithin)
+        {
+            CreateItem_Click(sender, e);
+            e.Handled = true;
+        }
+    }
+
+    protected override void OnClosing(CancelEventArgs e)
+    {
+        if (!_saved && _dirty && _mode != GrnWindowMode.View && _lines.Count > 0 &&
+            !MessageWindow.Confirm(this, Title, "Close without saving? The items entered here are lost."))
+        {
+            e.Cancel = true;
+            return;
+        }
+        _autoSave.Stop();
+        base.OnClosing(e);
+    }
+
+    private void NotBuilt_Click(object sender, RoutedEventArgs e) =>
+        MessageWindow.ShowInfo(this, "GRN", $"{(sender as Button)?.ToolTip} is not built yet.");
+}

@@ -21,6 +21,24 @@ public sealed class SalesInvoiceManagerContext(StoreData store, IReadOnlyList<He
     /// <summary>Mark In Progress Invoice As Held. Returns true when the bill was held.</summary>
     public Func<bool>? HoldInProgress { get; init; }
 
+    /// <summary>
+    /// Set-Up > Items > Item Sales History (07_Items/0060): list only saved invoices that sell this item, in a
+    /// restored window. Null for the normal manager.
+    /// </summary>
+    public string? ItemCode { get; init; }
+
+    /// <summary>
+    /// Manage Cash Register > Cash Registers Sales invoices (10_Cash_Registers/0081): list only saved invoices billed
+    /// on this register, in the same restored window as the item history. Null for the normal manager.
+    /// </summary>
+    public string? CashRegisterName { get; init; }
+
+    /// <summary>Customers > Customer Sales Invoices (11_Customers/0084): only this customer's saved invoices.</summary>
+    public Customer? Customer { get; init; }
+
+    /// <summary>True when the manager lists one item's, register's or customer's invoices (no held or in-progress bills).</summary>
+    public bool IsHistory => ItemCode is not null || CashRegisterName is not null || Customer is not null;
+
     /// <summary>Clone Invoice: copies the invoice's items into a new bill. Returns true when it was copied.</summary>
     public Func<SavedInvoice, bool>? CloneToBilling { get; init; }
 }

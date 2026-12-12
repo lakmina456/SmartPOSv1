@@ -20,6 +20,7 @@ public sealed class BillingViewModel : ObservableObject
     private readonly StoreData _store;
     private readonly List<HeldInvoice> _heldInvoices = [];
     private readonly Dictionary<string, ToolStripButton> _toolButtons;
+    private readonly SetUpLayout _setUpLayout = new();
 
     private CashRegisterInfo _register;
     private InvoiceLine? _selectedLine;
@@ -81,6 +82,7 @@ public sealed class BillingViewModel : ObservableObject
         SalesInvoiceManagerCommand = new RelayCommand(OpenSalesInvoiceManager);
         PictorialBillingCommand = new RelayCommand(() => _dialogs.ShowPictorialBilling(this));
         ManageToolStripCommand = new RelayCommand(ManageToolStrip);
+        SetUpCommand = new RelayCommand(OpenSetUp);
 
         EstimateCommand = new RelayCommand(p => Estimate(p as string ?? "Estimate"));
         SwitchUserCommand = new RelayCommand(SwitchUser);
@@ -108,7 +110,7 @@ public sealed class BillingViewModel : ObservableObject
     public string CashRegister => _register.Name;
     public string InvoiceNumber => $"{Location.DocumentPrefix}-I{_store.NextInvoiceNumber:00000}";
     public DateTime InvoiceDate => DateTime.Today;
-    public IReadOnlyList<Product> Products => _catalog.All();
+    public IReadOnlyList<Product> Products => _catalog.ForSale();
     public IReadOnlyList<string> ProductCategories => _catalog.Categories();
 
     // ---- Tool strip ----
@@ -269,6 +271,9 @@ public sealed class BillingViewModel : ObservableObject
     public ICommand PictorialBillingCommand { get; }
     public ICommand ManageToolStripCommand { get; }
     public ICommand BlockedWhileBillingCommand { get; }
+
+    /// <summary>Set-Up button (06_SetUp_Hub). Opens with a bill in progress too (live audit of the original, AGENT_LOG E-004).</summary>
+    public ICommand SetUpCommand { get; }
     public ICommand NotBuiltCommand { get; }
     public ICommand EstimateCommand { get; }
     public ICommand SwitchUserCommand { get; }
@@ -358,7 +363,7 @@ public sealed class BillingViewModel : ObservableObject
     }
 
     /// <summary>The "..." button next to Item Name lists every item.</summary>
-    private void BrowseItems() => ShowSuggestions(_catalog.All(), fromStockSearch: false);
+    private void BrowseItems() => ShowSuggestions(_catalog.ForSale(), fromStockSearch: false);
 
     private void UpdateSuggestions(string query, bool inStockOnly) =>
         ShowSuggestions(_catalog.Search(query, inStockOnly), inStockOnly);
@@ -383,6 +388,13 @@ public sealed class BillingViewModel : ObservableObject
 
     private void AddProduct(Product product)
     {
+        // Set-Up > Items: an inactive item, or one marked Not For Sale, cannot be billed (07_Items/0054 Item Attributes).
+        if (!product.IsSellable)
+        {
+            SetError(product.IsActive ? $"{product.Name} is marked Not For Sale." : $"{product.Name} is inactive.");
+            RequestEntryFocus();
+            return;
+        }
         // Batch-tracked items ask which batch first (Select Item With Batch, 05_Test_Sale_Workflow/0026).
         ProductBatch? batch = null;
         if (_catalog.IsBatchItem(product))
@@ -624,16 +636,14 @@ public sealed class BillingViewModel : ObservableObject
         var transfer = _dialogs.CashTransfer(number, _register, _store.Locations);
         if (transfer is not null)
         {
-            var from = _register;
-            from.Cash -= transfer.Cash;
-            transfer.To.Cash += transfer.Cash;
-            foreach (var slip in transfer.Slips)
+            string documentNo;
+            try { documentNo = _store.SaveCashTransfer(_register, transfer.To, transfer.Cash, transfer.Slips); }
+            catch (InvalidOperationException ex)
             {
-                from.CardSlips.Remove(slip);
-                slip.IsSelected = false;
-                transfer.To.CardSlips.Add(slip);
+                _dialogs.Ask("Cash Transfer", ex.Message, MessageKind.Warning, 0, "OK");
+                RequestEntryFocus();
+                return;
             }
-            var documentNo = _store.TakeTransferNumber(Location);
             var message = $"Cash transfer {documentNo} saved: {transfer.Cash:N2} cash and {transfer.Slips.Count} card slip(s) to {transfer.To.Name}.";
             if (transfer.Print) message += " Printing is not built yet.";
             SetStatus(message);
@@ -646,7 +656,7 @@ public sealed class BillingViewModel : ObservableObject
     {
         var screen = locationMode ? "Change Business Location" : "Change Cash Register";
         if (!EnsureNoInvoiceInProgress(screen)) return;
-        var register = _dialogs.ChangeRegister(locationMode, _register, _store.Locations);
+        var register = _dialogs.ChangeRegister(locationMode, _register, _store);
         if (register is not null && register != _register)
         {
             _register = register;
@@ -858,6 +868,25 @@ public sealed class BillingViewModel : ObservableObject
     {
         var vm = new ReceivePaymentViewModel(_store, _dialogs, _register);
         if (_dialogs.ReceivePayment(vm) && vm.SavedMessage is { } message) SetStatus(message);
+        RequestEntryFocus();
+    }
+
+    /// <summary>
+    /// Opens Set-Up (also over a bill in progress). Items added or edited there are sellable at once (billing reads the catalog);
+    /// screens built earlier (Sales Invoices, Sales Returns, Receive Payments, cash registers) open from its tool bar.
+    /// </summary>
+    private void OpenSetUp()
+    {
+        // The original opens Set-Up while a bill is open (AGENT_LOG E-004), so there is no in-progress check here.
+        var context = new SetUpContext(_catalog, _store, _dialogs, _register, _setUpLayout);
+        context.OpenExisting["sales_invoices"] = OpenSalesInvoiceManager;
+        context.OpenExisting["sales_returns"] = OpenSalesReturnManager;
+        context.OpenExisting["receive_payments"] = OpenReceivePayment;
+        _dialogs.ShowSetUp(context);
+        OnPropertyChanged(nameof(Products));
+        OnPropertyChanged(nameof(ProductCategories));
+        OnPropertyChanged(nameof(InvoiceNumber));
+        if (context.Messages.Count > 0) SetStatus(context.Messages[^1]);
         RequestEntryFocus();
     }
 

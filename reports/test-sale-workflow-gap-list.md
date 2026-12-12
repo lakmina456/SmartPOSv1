@@ -32,3 +32,8 @@ change → main screen is empty with the next invoice number.
 - Approved Pending finance-agency fields are shown disabled (no finance agencies in sample data).
 - Round Off is always 0.00.
 - Tile pictures are redrawn shapes, not copies of the HDPOS images.
+
+## Closed upstream (merged 12 Dec 2026)
+- Pay Now "Available Credit Limit" was clipped; the user widened its label column to 130 (AGENT_LOG E-003). Kept.
+- Pay Now with zero quantity, Express Pay with zero amount and Estimate on an empty bill now open the original's
+  message boxes (AGENT_LOG E-004).

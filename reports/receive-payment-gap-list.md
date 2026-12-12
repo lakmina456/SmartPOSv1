@@ -24,3 +24,9 @@ Not built or run, so **untested** until built on Windows. Shot is 1019 px wide (
 - Penalty columns always show 0.00 and Other Pending Amount is 0.00 (no penalty data).
 - Discount, Exchange and Finance tab contents are not visible in the reference; Discount has one amount box, Exchange and Finance say "not built yet".
 - Printing is not built; Save & Print saves and says so.
+
+## Closed upstream (merged 12 Dec 2026)
+- Clipped left labels and "Show Customer Pending Cheque" were fixed by the user (AGENT_LOG E-003): column widths
+  170 / 170 / 120 / 135 and the Current Payable Amount box 76 wide. The merge kept those widths.
+- Still open from the user's log: toolbar tiles are grey with no customer; check each tile's enabled state in
+  `HDPOS_Investigation/button_audit/screenshots/15_Window_Receive_Payment.md`.

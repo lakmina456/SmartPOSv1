@@ -32,30 +32,29 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-12, E-009.
+Last updated: 2026-12-12, E-010.
 
 - **Stack:** .NET 8 WPF, MVVM, `SmartPOSv1.csproj`. All data is in memory and resets on every start. No unit tests exist.
-- **Branch:** `merge-ui-update` (pushed to `origin`). `main` does not have the UI update yet.
-- **Build:** not run in E-009 (investigation docs only).
-- **Committed:** everything up to commit `14f7685`. No SmartPOS code changed in E-005–E-009.
-- **Behaviour map:** entries **09–25 CLOSED**; Set-Up **deep** inventory of all **58** sidebar modules under
-  `behaviour_map/25_Set_Up/deep/`. Settings children Cancel-pass still open.
-- **Screens built in SmartPOS:** unchanged from E-004.
-- **Reported "not built yet" on purpose:** Set-Up hub, Estimate, Switch User login, printing, email/SMS,
-  Pick Message, Denomination Calculator.
+- **Branch:** `main` (working tree dirty after ZIP merge; not committed).
+- **Build:** `dotnet build` 0 errors / 0 warnings after E-010 merge fixes (**verified**).
+- **Committed:** still up to `0b48ef6` on `main`. Merge from `SmartPOSv1-QA.zip` is **uncommitted**.
+- **Behaviour map:** lives under `F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\` (entries 09–25); not in this repo tree.
+- **Screens built in SmartPOS:** E-004 screens plus ZIP Set-Up hub, Items/GRN/Stock/Customers/Suppliers/
+  Cash Registers/Business Locations/Employees/Access Rights/Make Payments (code-built managers).
+- **Reported "not built yet" on purpose:** Estimate (after empty check), Switch User login, printing, email/SMS,
+  Pick Message, Denomination Calculator. Set-Up hub **is built** (no longer NotBuilt).
 
 ## Open work (update this block)
 
 Ordered by value. Remove a line when it is done, and mention it in your entry.
 
-1. **Finish Set-Up Settings children** (27 tiles, Cancel only) + optional safe-probe pass pages 2–4.
-2. **Deepen behaviour_map children** where needed (SIM with row selected, Spot apply→Cancel Spot enable,
-   Change Register with invoice in progress).
-3. **Parity pass:** SmartPOS vs `behaviour_map` (Express Pay messages, empty-invoice, Receive Payment, CSR).
-4. **Re-check screens 01 to 08 in SmartPOS** after E-004 fixes.
-5. **Save flows on original** only with user approval.
-6. **Housekeeping:** `.gitignore` for `obj/` / `.vs/` (ask first).
-7. Build "not built yet" items when asked.
+1. **QA REVIEW.md F33–F60** on the running SmartPOS after this merge (Items, GRN, Stock, Customers…).
+2. **Finish Set-Up Settings children** on original (27 tiles, Cancel only) + optional safe-probe pages 2–4.
+3. **Deepen behaviour_map children** where needed (SIM with row selected, Spot apply→Cancel Spot enable).
+4. **Parity pass continued:** Receive Payment, CSR, Express Pay with lines (empty F-keys OK in E-010).
+5. **Re-check screens 01 to 08** visually after merge.
+6. **Save flows on original** only with user approval.
+7. **Housekeeping:** commit merge when asked; `.gitignore` for `obj/` / `.vs/` (ask first).
 
 ## Where things live
 
@@ -105,8 +104,35 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Set-Up icon open:** posted Mouse often fails; use `mouse_event` or Computer Use double-click. Pin Set-Up
   TOPMOST at `(0,0)` size `1008×734` for physical coords. Page buttons need a real click (BM_CLICK may not
   flip icons). Aim at icon centre — too far right on page 3 can open **View Offer** from the Offers grid.
+- **After a large ZIP merge:** kill every `SmartPOSv1` process and `dotnet clean` before QA; an old process
+  still reports "Set-Up is not built yet" even when source has `SetUpCommand`.
+- **WPF modal + UIA Invoke:** invoking "Go Back To Main Screen" from an external PowerShell can deadlock;
+  prefer Esc / `WM_CLOSE` posted to the Set-Up hwnd, or Computer Use click.
 
 ## Entries (newest first)
+
+### E-010  2026-12-12  Cursor (Composer / Grok Build)  Merge SmartPOSv1-QA.zip + empty-invoice QA
+- **Goal:** intelligently merge `F:\work\SaaS\SmartPOSv1\Claude_repos\SmartPOSv1-QA.zip` into this project;
+  QA empty-invoice messages and Set-Up against live HDPOS.
+- **Done:**
+  - Extracted ZIP; took ZIP UI (Set-Up / Items / GRN / Stock / Customers / …), Theme, BillingViewModel,
+    MainWindow `SetUpCommand`, reports, assets. Kept project-only `tools/hdpos-audit/behaviour_*.ps1`,
+    `setup_*.ps1`, and AGENT_LOG E-007–E-009 history.
+  - Removed obsolete XAML `CustomerManagerWindow` / `BusinessLocationManagerWindow` (replaced by code-built
+    `CustomerManagerView` / `BusinessLocationManagerView`).
+  - Build fixes: `MakePaymentsView` advance parse (`TextBlock` vs `TextBox`); nullable `_imageColumn` /
+    `_showAll` init to silence CS8602.
+  - Backup of pre-merge hot files: `F:\work\SaaS\SmartPOSv1\Claude_repos\_pre_merge_backup_20261212-221256\`.
+  - Parity script `tools/hdpos-audit/parity_empty_qa.ps1`; summary `reports/parity_empty_qa/SUMMARY.md`.
+- **Checked (verified):**
+  - `dotnet build` → 0 errors, 0 warnings (after clean rebuild).
+  - Live HDPOS empty bill: F3/F5/F8/F11 Information messages match SmartPOS verbatim.
+  - SmartPOS Set-Up opens (UIA Invoke after clean restart); screenshot `reports/parity_empty_qa/sp_Set_Up.png`.
+  - HDPOS Set-Up opens and Go Back works.
+- **Not checked:** REVIEW F33–F60, module deep parity, pay-with-lines, pixel Set-Up icon compare. Not committed.
+- **Gotchas:** stale SmartPOS.exe keeps old NotBuilt Set-Up — kill process + clean rebuild. UIA Invoke on
+  modal "Go Back" can hang the calling PowerShell (UI thread). Do not OK Returnable Amount / Pay Now on
+  original during empty probes when a bill is open.
 
 ### E-009  2026-12-12  Cursor (Composer)  Set-Up deep — all 58 sidebar modules
 - **Goal:** deep-walk every Set-Up sidebar module in order; document right-pane tiles/filters/options.

@@ -1,0 +1,15 @@
+
+=== parity empty QA 2026-12-12T22:19:53.2483954+05:30 ===
+--- HDPOS empty invoice ---
+HDPOS|F3_ChangePrice|TITLE|Change Price|MSG|Price &Change Reason  : ||  || Ctrl+P || New &MRP : || 149.00 || Code : || T00071 || Name : || 149.00 || Old MRP : || &New Price (with tax) : || 24 Letter Mantra Organic Corn Flakes || Old Price : || 129.85 || 136.34 || 136.34 ||  || Pe&rcentage :
+HDPOS|F5_ExpressPay|TITLE|Returnable Amount|MSG|409.01 ||  ||  ||  || 0.00 ||  || Received  Amount  : || Ctrl+P || Returnable Balance : || Final Total : || Roundoff Amount  : || 0.00 ||  || Total  Before roundoff : || 409.01 ||  || Hyp-I00026 || Number :
+HDPOS|F8_PayNow|TITLE|Pay Now|MSG|409.01 ||  || Total : || Round Off Amount  : || 0.00 ||  || Total  Before roundoff : || 0.00 ||  || 409.01 ||  || Tax Details : || 1 || Discount Included : || Number of Items : || 3 || Quantity Total : || Tax Included : || 19.48 ||  || Customer Mobile Number : || 9700000002 || Alt+S || 0.00 ||  || Available Credit Limit : || Alt+C || &Customer : || Lakshman Rao ||  &Sales Executive : ||  || Customer Email : || lakshman@abc.com || 0.00 ||  || Print Delivery Challan : || Total Commision   Expense : || 0.00 ||  || Total Received  Amount  : || Returnable Balance : || 0.00 ||  || Save Returnable Amount as Customer Advance (F4)  : ||  || Goods Delivered : || Note : || 409.01 ||  || Pending Amount : || Ctrl+P || Alt+A || &Amount Received : ||  ||  || 12/12/2026 || Invoice Date : || Hyp-I00026 || Invoice Number :
+HDPOS|F11_Estimate|TITLE|HDPOS Smart V2|MSG|0.00 ||  || Quantity Total : || 0 || Total : || Discount Amount  : || 0.00 ||  ||  || &Customer : ||  ||  &Sales Executive : || Alt+T || Date : || 12/12/2026 || Hyp-I00026 || Invoice # : ||  ||  ||  || Search with S&tock : || Search C&ode : ||  || Alt+I || &Item Name : || Alt+B || &Barcode : || 01 - Manager's Drawer || Cash Register :  || HDAdmin || Login :  || Site#167, Hyper Drive lane, Sobha Apartment Road, Sarjapur ORR, Bellandur, Bangalore, Karnataka  +91-80-4271 7700 || Hyper Drive Grocery Store
+--- SmartPOS empty invoice ---
+SMARTPOS|F3_ChangePrice|TITLE|Information|MSG|? || There is no item to Change the Price. || OK
+SMARTPOS|F5_ExpressPay|TITLE|Information|MSG|? || Invoice amount is zero. || OK
+SMARTPOS|F8_PayNow|TITLE|Information|MSG|? || Invoice Quantity is zero. || OK
+SMARTPOS|F11_Estimate|TITLE|Information|MSG|? || There is no invoice in progress. || OK
+--- SmartPOS Set-Up open ---
+SMARTPOS|SetUp|OPENS|
+=== done ===

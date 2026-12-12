@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using SmartPOSv1.Models;
+using SmartPOSv1.Services;
 
 namespace SmartPOSv1.Views;
 
@@ -11,13 +12,15 @@ namespace SmartPOSv1.Views;
 /// </summary>
 public partial class ChangeRegisterWindow : DialogBase
 {
+    private readonly StoreData _store;
     private readonly IReadOnlyList<BusinessLocation> _locations;
     private BusinessLocation? _location;
 
-    public ChangeRegisterWindow(bool locationMode, CashRegisterInfo current, IReadOnlyList<BusinessLocation> locations)
+    public ChangeRegisterWindow(bool locationMode, CashRegisterInfo current, StoreData store)
     {
         InitializeComponent();
-        _locations = locations;
+        _store = store;
+        _locations = store.Locations;
         Title = locationMode ? "Change Business Location" : "Change Cash Register";
 
         if (locationMode)
@@ -104,7 +107,7 @@ public partial class ChangeRegisterWindow : DialogBase
 
     private void PickLocation()
     {
-        var picker = new BusinessLocationManagerWindow(_locations) { Owner = this };
+        var picker = new BusinessLocationManagerWindow(_store, isPicker: true, _location?.ShopName) { Owner = this };
         if (picker.ShowDialog() != true || picker.SelectedLocation is null) return;
         SetLocation(picker.SelectedLocation);
         RegisterBox.Focus();

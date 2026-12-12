@@ -1,0 +1,112 @@
+<v:DialogBase x:Class="SmartPOSv1.Views.StockDrillDownWindow"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:v="clr-namespace:SmartPOSv1.Views"
+              Title="Stock Drill Down" Width="992" Height="702" SizeToContent="Manual" ResizeMode="CanResize" FontSize="11">
+    <!-- Reference: 09_Stock/0069 (Manage Stock > Stock Drill Down, by category). Measured on a 1019 px screenshot,
+         1 px ≈ 1.89 WPF units. The six tiles at the top are all greyed out in the reference (nothing to act on in
+         the category view); their tooltips are guesses. -->
+    <v:DialogBase.Resources>
+        <Style x:Key="DrillCell" TargetType="TextBlock" BasedOn="{StaticResource WrapCell}">
+            <Setter Property="LineHeight" Value="29"/>
+            <Setter Property="MaxHeight" Value="87"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="DrillNumberCell" TargetType="TextBlock" BasedOn="{StaticResource DrillCell}">
+            <Setter Property="TextAlignment" Value="Left"/>
+        </Style>
+        <Style x:Key="Green" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource GoodBrush}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+    </v:DialogBase.Resources>
+
+    <DockPanel Margin="4,2,6,6">
+        <!-- ===== Tiles and the totals ===== -->
+        <DockPanel DockPanel.Dock="Top" Height="34">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="Quantity :"/>
+                <TextBlock x:Name="QuantityText" Style="{StaticResource Green}" Width="110" TextAlignment="Right" Margin="0,0,60,0"/>
+                <TextBlock Text="Sales Price :"/>
+                <TextBlock x:Name="ValueText" Style="{StaticResource Green}" Width="130" TextAlignment="Right"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <Button x:Name="ItemTile" Style="{StaticResource DialogToolTile}" Content="/Assets/Toolbar/sd_item.png" Tag="/Assets/Toolbar/sd_item_off.png" ToolTip="View Item" Click="ViewItem_Click"/>
+                <Button x:Name="LedgerTile" Style="{StaticResource DialogToolTile}" Content="/Assets/Toolbar/sd_ledger.png" Tag="/Assets/Toolbar/sd_ledger_off.png" ToolTip="Stock Transaction Ledger" Click="Ledger_Click"/>
+                <Rectangle Width="18"/>
+                <Button x:Name="SalesTile" Style="{StaticResource DialogToolTile}" Content="/Assets/Toolbar/sd_sales.png" Tag="/Assets/Toolbar/sd_sales_off.png" ToolTip="Item Sales History" Click="SalesHistory_Click"/>
+                <Button x:Name="CartTile" Style="{StaticResource DialogToolTile}" Content="/Assets/Toolbar/sd_cart.png" Tag="/Assets/Toolbar/sd_cart_off.png" ToolTip="Item Purchase History" Click="PurchaseHistory_Click"/>
+                <Rectangle Width="18"/>
+                <Button x:Name="EditTile" Style="{StaticResource DialogToolTile}" Content="/Assets/Toolbar/sd_edit.png" Tag="/Assets/Toolbar/sd_edit_off.png" ToolTip="Edit Item" Click="NotBuilt_Click"/>
+                <Button x:Name="FindTile" Style="{StaticResource DialogToolTile}" Content="/Assets/Toolbar/sd_find.png" Tag="/Assets/Toolbar/sd_find_off.png" ToolTip="Find Item In Item Manager" Click="NotBuilt_Click"/>
+            </StackPanel>
+        </DockPanel>
+
+        <!-- ===== Category tree and warehouse ===== -->
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Height="24" Margin="0,4,0,0">
+            <TextBlock Text="Category Tree :" VerticalAlignment="Center"/>
+            <TextBox x:Name="TreeBox" Width="125" Margin="5,0,0,0" Text="Default" IsReadOnly="True" Style="{StaticResource FormBox}"/>
+            <Button Content="..." Width="23" Margin="2,0,0,0" Style="{StaticResource WinButton}" ToolTip="Category tree" Click="TreePick_Click"/>
+            <Button Content="Apply" Width="45" Margin="6,0,0,0" Style="{StaticResource WinButton}" Click="Apply_Click"/>
+            <TextBlock Text="Warehouse :" VerticalAlignment="Center" Margin="95,0,0,0"/>
+            <TextBox x:Name="WarehouseBox" Width="220" Margin="5,0,0,0" IsReadOnly="True" Style="{StaticResource FormBox}" ToolTip="Empty: all warehouses that count in stock"/>
+            <Button Content="..." Width="23" Margin="2,0,0,0" Style="{StaticResource WinButton}" Click="Warehouse_Click"/>
+        </StackPanel>
+
+        <Grid Margin="0,4,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="223"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <TreeView x:Name="CategoryTree" Grid.RowSpan="2" BorderBrush="{StaticResource PanelBorderBrush}" SelectedItemChanged="CategoryTree_SelectedItemChanged"/>
+
+            <DockPanel Grid.Column="1" Margin="4,0,0,0">
+                <Grid DockPanel.Dock="Top" Height="78" Margin="2,10,0,0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Height="20">
+                            <RadioButton x:Name="NextLevelRadio" Content="Show Next level" IsChecked="True" Width="150" VerticalAlignment="Center" Click="Filter_Click"/>
+                            <RadioButton x:Name="ItemsRadio" Content="Show Items Under Selected Group" VerticalAlignment="Center" Click="Filter_Click"/>
+                            <CheckBox x:Name="PurchasePriceCheck" Content="Show Purchase Price" Margin="8,0,0,0" VerticalAlignment="Center" Click="Filter_Click"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Height="20">
+                            <CheckBox x:Name="OnlyInactiveCheck" Content="Show Only Inactive Items" Width="150" VerticalAlignment="Center" Click="Filter_Click"/>
+                            <CheckBox x:Name="InactiveAlsoCheck" Content="Show Inactive Items also" Width="150" VerticalAlignment="Center" Click="Filter_Click"/>
+                            <CheckBox x:Name="ZeroCheck" Content="Show Zero Stock Also" VerticalAlignment="Center" Click="Filter_Click"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Height="24">
+                            <TextBlock Text="As on Date :" VerticalAlignment="Center"/>
+                            <DatePicker x:Name="AsOnDate" Width="104" Margin="5,0,0,0" Style="{StaticResource HdDatePicker}"/>
+                            <TextBox x:Name="AsOnTime" Width="70" Margin="4,0,0,0" Style="{StaticResource FormBox}" ToolTip="Time (hh:mm AM/PM)"/>
+                            <CheckBox x:Name="ApplyDateCheck" Content="Apply Date" Margin="18,0,0,0" VerticalAlignment="Center" Click="Filter_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Height="20" Margin="0,0,0,2">
+                        <TextBox x:Name="SearchBox" Width="120" Style="{StaticResource FormBox}" KeyDown="SearchBox_KeyDown"/>
+                        <Button Content="Search" Width="63" Margin="4,0,0,0" Style="{StaticResource WinButton}" Click="Search_Click"/>
+                        <Button Content="!" Width="17" Margin="4,0,0,0" Style="{StaticResource WinButton}" ToolTip="Show all" Click="Reset_Click"/>
+                        <Button Content="-&gt;" Width="21" Margin="4,0,0,0" Style="{StaticResource WinButton}" ToolTip="Next match (F3)" Click="Next_Click"/>
+                    </StackPanel>
+                </Grid>
+                <DataGrid x:Name="DrillGrid" Style="{StaticResource HdListGrid}" FontSize="22" ColumnHeaderHeight="30" RowHeight="NaN" MinRowHeight="32"
+                          CanUserSortColumns="True" CanUserResizeColumns="True" HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Auto"
+                          Margin="0,4,0,0" MouseDoubleClick="DrillGrid_MouseDoubleClick" PreviewKeyDown="DrillGrid_PreviewKeyDown" SelectionChanged="DrillGrid_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn x:Name="NameColumn" Header="Category" Width="236" Binding="{Binding Name}" ElementStyle="{StaticResource DrillCell}"/>
+                        <DataGridTextColumn Header="Total Quantity" Width="145" Binding="{Binding Quantity, StringFormat=0.##}" SortMemberPath="Quantity" ElementStyle="{StaticResource DrillNumberCell}"/>
+                        <DataGridTextColumn Header="Stock Value With Sales Price" Width="360" Binding="{Binding SalesValue, StringFormat=N2}" SortMemberPath="SalesValue" ElementStyle="{StaticResource DrillNumberCell}"/>
+                        <DataGridTextColumn x:Name="PurchaseColumn" Header="Stock Value With Purchase Price" Width="360" Binding="{Binding PurchaseValue, StringFormat=N2}" SortMemberPath="PurchaseValue" ElementStyle="{StaticResource DrillNumberCell}" Visibility="Collapsed"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+
+            <DockPanel Grid.Row="1" Grid.Column="1" Margin="4,6,0,0">
+                <Button DockPanel.Dock="Right" Content="Close" Width="70" Style="{StaticResource DialogButton}" IsCancel="True"/>
+                <TextBlock x:Name="RecordsText" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </DockPanel>
+        </Grid>
+    </DockPanel>
+</v:DialogBase>

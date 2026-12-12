@@ -50,3 +50,7 @@ Measurements: shots are 1019 px wide (1 px ≈ 1.88 WPF units).
 ### Still different / guessed
 - Item and return discount tiles are shown greyed, as in the reference; their dialogs are not built.
 - Refund Mode (cash or store credit) comes from the earlier Composite Sales Return work; the reference doesn't show how it is chosen.
+
+### Closed upstream (merged 12 Dec 2026)
+- "Show In Date Range" in the Sales Return Manager was clipped; the user narrowed the search box (120), Search
+  button (70) and date pickers (104) to fit it (AGENT_LOG E-003). The merge kept those widths.

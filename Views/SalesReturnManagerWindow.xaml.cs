@@ -36,6 +36,41 @@ public partial class SalesReturnManagerWindow : DialogBase
         };
     }
 
+    /// <summary>
+    /// Set-Up > Items > Sales Return History: only returns of this item, in a restored window (07_Items, like 0060).
+    /// </summary>
+    public string? ItemCode
+    {
+        get => _itemCode;
+        init
+        {
+            _itemCode = value;
+            if (value is null) return;
+            WindowState = WindowState.Normal;
+            Width = 800;
+            Height = 552;
+        }
+    }
+
+    private readonly string? _itemCode;
+
+    /// <summary>Manage Cash Register > Cash Registers Sales Returns (0081): only returns refunded from this register.</summary>
+    public string? CashRegisterName
+    {
+        get => _registerName;
+        init
+        {
+            _registerName = value;
+            if (value is null) return;
+            Title = $"Sales Returns of {value}";
+            WindowState = WindowState.Normal;
+            Width = 800;
+            Height = 552;
+        }
+    }
+
+    private readonly string? _registerName;
+
     /// <summary>Status text for the billing screen (last return saved or deleted here).</summary>
     public string? LastMessage { get; private set; }
 
@@ -47,6 +82,8 @@ public partial class SalesReturnManagerWindow : DialogBase
     private void Refresh(SalesReturnRecord? select = null)
     {
         IEnumerable<SalesReturnRecord> rows = _store.Returns.OrderByDescending(r => r.Date);
+        if (_itemCode is not null) rows = rows.Where(r => r.Items.Any(i => i.Line.Product.Code == _itemCode));
+        if (_registerName is not null) rows = rows.Where(r => r.CashRegister == _registerName);
         if (DateRangeCheck.IsChecked == true)
         {
             var from = FromDate.SelectedDate ?? DateTime.MinValue;

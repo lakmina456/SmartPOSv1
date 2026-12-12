@@ -43,6 +43,124 @@ public sealed class ProductCatalog
         ],
     };
 
+    /// <summary>Brand, type and search code of the sample items (Set-Up > Items filters, 07_Items/0053).</summary>
+    private static readonly Dictionary<string, (string Brand, string Type, string SearchCode)> SampleDetails = new()
+    {
+        ["T00071"] = ("Golden Harvest", "Cereals", "CORNF"),
+        ["T00072"] = ("Hill Bakers", "Bread", "WBREAD"),
+        ["T00073"] = ("Paddy Fields", "Rice", "BRICE"),
+        ["T00074"] = ("Paddy Fields", "Pulses", "TDAL"),
+        ["T00075"] = ("Sunny Kitchen", "Oil", "SOIL"),
+        ["T00076"] = ("Highland Leaf", "Tea", "GTEA"),
+        ["T00077"] = ("Highland Leaf", "Coffee", "ICOF"),
+        ["T00078"] = ("Cocoa Isle", "Chocolate", "DCHOC"),
+        ["T00079"] = ("Pure Glow", "Soap", "BSOAP"),
+        ["T00080"] = ("Lanka Dairy", "Butter", "BUTR"),
+        ["T00081"] = ("Lanka Dairy", "Milk", "FMILK"),
+        ["T00082"] = ("Sweet Cane", "Sugar", "BSUG"),
+        ["T00083"] = ("Pure Glow", "Detergent", "DPOW"),
+        ["T00084"] = ("Sunny Kitchen", "Sauce", "KETCH"),
+    };
+
+    private readonly List<ItemCategory> _categories =
+    [
+        new() { Name = "Bakery", Description = "Bread, buns and cakes", BarcodePrefix = "BK" },
+        new() { Name = "Beverages", Description = "Tea, coffee and drinks", BarcodePrefix = "BV" },
+        new() { Name = "Biscuits & Cookies", Description = "Biscuits, crackers and cookies", BarcodePrefix = "BC" },
+        new() { Name = "Breakfast", Description = "Cereals and oats", BarcodePrefix = "BF" },
+        new() { Name = "Dairy", Description = "Milk, butter and cheese", BarcodePrefix = "DY" },
+        new() { Name = "Grocery", Description = "Rice, pulses, oil and sugar", BarcodePrefix = "GR" },
+        new() { Name = "Household", Description = "Soaps and detergents", BarcodePrefix = "HH" },
+        new() { Name = "Snacks", Description = "Chocolates and snacks", BarcodePrefix = "SN" },
+    ];
+
+    /// <summary>Measuring units offered by the item form and the GRN (Sales / Purchase Measuring Unit).</summary>
+    public IReadOnlyList<MeasuringUnit> Units { get; } =
+    [
+        new("Box", "Box of items", 0),
+        new("Dozen", "12 pieces", 0),
+        new("g", "Gram", 0),
+        new("Kg", "Kilogram", 3),
+        new("L", "Litre", 3),
+        new("ml", "Millilitre", 0),
+        new("Pack", "Pack", 0),
+        new("Pcs", "Pieces", 0),
+        new("Qty", "Quantity (each)", 0),
+    ];
+
+    /// <summary>Reorder levels of the sample items (Manage Stock > "Show only items to be reordered", 09_Stock/0068).</summary>
+    private static readonly Dictionary<string, decimal> SampleReorderLevels = new()
+    {
+        ["T00071"] = 20, ["T00072"] = 20, ["T00073"] = 50, ["T00074"] = 30, ["T00075"] = 24, ["T00076"] = 12,
+        ["T00077"] = 12, ["T00078"] = 24, ["T00079"] = 40, ["T00080"] = 30, ["T00081"] = 50, ["T00082"] = 30,
+        ["T00083"] = 12, ["T00084"] = 12,
+    };
+
+    private int _createdCount;
+
+    public ProductCatalog()
+    {
+        for (var i = 0; i < _products.Count; i++)
+            if (SampleDetails.TryGetValue(_products[i].Code, out var d))
+                _products[i] = _products[i] with
+                {
+                    Brand = d.Brand, ItemType = d.Type, SearchCode = d.SearchCode, GroupName = _products[i].Name,
+                    ReorderLevel = SampleReorderLevels.GetValueOrDefault(_products[i].Code),
+                };
+    }
+
+    /// <summary>
+    /// Warehouse that a move without a warehouse goes to: the main location's default warehouse. Set by StoreData.
+    /// </summary>
+    public string DefaultWarehouse { get; set; } = "";
+
+    public IReadOnlyList<ItemCategory> ItemCategories => _categories;
+
+    /// <summary>
+    /// Stock ledger: every movement of every item, per warehouse (opening stock, GRNs, sales, returns, transfers and
+    /// corrections). An item's stock in a warehouse is the sum of its moves there; Product.Stock is the sum over the
+    /// warehouses that count (not the stock correction warehouses).
+    /// </summary>
+    public List<StockMove> StockMoves { get; } = [];
+
+    /// <summary>Stock of an item in one warehouse, worked out from the stock ledger.</summary>
+    public decimal StockIn(string code, string warehouse) =>
+        StockMoves.Where(m => m.ItemCode == code && WarehouseOf(m) == warehouse).Sum(m => m.Quantity);
+
+    /// <summary>Stock of an item in one warehouse as on a date (Stock Drill Down "As on Date").</summary>
+    public decimal StockIn(string code, string warehouse, DateTime asOn) =>
+        StockMoves.Where(m => m.ItemCode == code && WarehouseOf(m) == warehouse && m.Date <= asOn).Sum(m => m.Quantity);
+
+    /// <summary>Warehouse of a move; older moves without one belong to the default warehouse.</summary>
+    public string WarehouseOf(StockMove move) => move.Warehouse.Length > 0 ? move.Warehouse : DefaultWarehouse;
+
+    /// <summary>
+    /// Records one stock movement. <paramref name="countsInStock"/> is false for a stock correction warehouse, whose
+    /// stock is not part of the item's stock. Batch items take the movement off (or put it on) the named batch, else
+    /// the first batch with stock.
+    /// </summary>
+    public Product MoveStock(string code, decimal quantity, string warehouse, DateTime at, string narration,
+        string documentType, string documentNumber, bool countsInStock = true, string batchNo = "")
+    {
+        var index = _products.FindIndex(p => p.Code == code);
+        if (index < 0) throw new InvalidOperationException($"Item {code} is not in the catalog.");
+        StockMoves.Add(new StockMove(at, code, quantity, narration)
+        {
+            Warehouse = warehouse.Length > 0 ? warehouse : DefaultWarehouse,
+            DocumentType = documentType,
+            DocumentNumber = documentNumber,
+        });
+        if (!countsInStock) return _products[index];
+        _products[index] = _products[index] with { Stock = _products[index].Stock + quantity };
+        if (_batches.TryGetValue(code, out var batches) && batches.Count > 0)
+        {
+            var b = batches.FindIndex(x => x.BatchNo == batchNo);
+            if (b < 0) b = quantity < 0 ? Math.Max(0, batches.FindIndex(x => x.Stock > 0)) : 0;
+            batches[b] = batches[b] with { Stock = batches[b].Stock + quantity };
+        }
+        return _products[index];
+    }
+
     /// <summary>True when the item is picked by batch (Select Item With Batch opens when it is added).</summary>
     public bool IsBatchItem(Product product) => _batches.ContainsKey(product.Code);
 
@@ -77,16 +195,142 @@ public sealed class ProductCatalog
     public IReadOnlyList<Product> All(bool inStockOnly = false) =>
         _products.Where(p => !inStockOnly || p.Stock > 0).OrderBy(p => p.Name).ToList();
 
+    /// <summary>Items the billing screen offers: active and not marked Not For Sale (Set-Up > Items attributes).</summary>
+    public IReadOnlyList<Product> ForSale() => _products.Where(p => p.IsSellable).OrderBy(p => p.Name).ToList();
+
     public IReadOnlyList<string> Categories() => _products.Select(p => p.Category).Distinct().Order().ToList();
 
-    public IReadOnlyList<Product> Search(string query, bool inStockOnly = false, int max = 12)
+    /// <summary>Every item, active or not, for Set-Up > Items: items added this session first (newest on top), then by name.</summary>
+    public IReadOnlyList<Product> AllForManager() =>
+        _products.OrderByDescending(p => p.CreatedOrder).ThenBy(p => p.Name, StringComparer.OrdinalIgnoreCase).ToList();
+
+    public IReadOnlyList<string> Brands() => _products.Select(p => p.Brand).Where(b => b.Length > 0).Distinct().Order().ToList();
+    public IReadOnlyList<string> ItemTypes() => _products.Select(p => p.ItemType).Where(t => t.Length > 0).Distinct().Order().ToList();
+
+    /// <summary>Next item code, which is also the automatic barcode of a new item ("Define my own" unticked).</summary>
+    public string NextCode()
+    {
+        var max = _products.Select(p => int.TryParse(p.Code.TrimStart('T'), out var n) ? n : 0).DefaultIfEmpty(0).Max();
+        return $"T{max + 1:00000}";
+    }
+
+    /// <summary>Checks a new or edited item. Returns an error message, or null when the item can be saved.</summary>
+    public string? Validate(Product item, Product? original)
+    {
+        if (item.Name.Trim().Length == 0) return "Item Name cannot be empty.";
+        if (item.Barcode.Trim().Length == 0) return "Barcode cannot be empty.";
+        bool Other(Product p) => original is null || p.Code != original.Code;
+        if (_products.Any(p => Other(p) && p.Barcode.Equals(item.Barcode.Trim(), StringComparison.OrdinalIgnoreCase)))
+            return $"Barcode {item.Barcode} is already used by another item.";
+        if (_products.Any(p => Other(p) && p.Name.Equals(item.Name.Trim(), StringComparison.OrdinalIgnoreCase)))
+            return $"An item named \"{item.Name.Trim()}\" already exists.";
+        if (item.Price < 0 || item.Mrp < 0 || item.LastPurchasePrice < 0) return "Prices cannot be negative.";
+        if (item.Mrp > 0 && item.Price > item.Mrp) return "Sales Price cannot be more than the MRP.";
+        if (item.SalesUnitsPerPurchaseUnit <= 0) return "Sales units per purchase unit must be above 0.";
+        return null;
+    }
+
+    /// <summary>Adds an item created in Set-Up > Items. It is sellable at once (billing reads the catalog).</summary>
+    public Product Add(Product item, decimal openingStock)
+    {
+        var added = item with { Stock = openingStock, CreatedOrder = ++_createdCount, Cost = item.LastPurchasePrice };
+        _products.Add(added);
+        if (openingStock != 0)
+            StockMoves.Add(new StockMove(DateTime.Now, added.Code, openingStock, "OPENING STOCK")
+            {
+                Warehouse = DefaultWarehouse, DocumentType = "OPENING STOCK", DocumentNumber = added.Code,
+            });
+        return added;
+    }
+
+    /// <summary>Replaces an item after Edit Item or Bulk Edit. Stock and code never change here.</summary>
+    public Product Replace(Product original, Product edited)
+    {
+        var index = _products.FindIndex(p => p.Code == original.Code);
+        if (index < 0) throw new InvalidOperationException($"Item {original.Code} is not in the catalog.");
+        var updated = edited with { Code = original.Code, Stock = _products[index].Stock, CreatedOrder = _products[index].CreatedOrder };
+        _products[index] = updated;
+        return updated;
+    }
+
+    /// <summary>Deletes an item. Not allowed once it has stock movements or appears on a document.</summary>
+    public void Remove(Product item)
+    {
+        if (item.Stock != 0) throw new InvalidOperationException($"{item.Name} has stock {item.Stock:0.##}, so it cannot be deleted. Mark it inactive instead.");
+        _products.RemoveAll(p => p.Code == item.Code);
+        _batches.Remove(item.Code);
+    }
+
+    /// <summary>
+    /// Receives stock on a GRN: adds the quantity (in sales units), records the purchase price and the new
+    /// sales price / MRP, and writes the stock ledger line. Batch items get a new batch named after the GRN.
+    /// </summary>
+    public Product ReceiveStock(Product item, decimal salesQty, decimal purchasePrice, decimal salesPrice, decimal mrp,
+        string grnNumber, DateTime at, string warehouse = "")
+    {
+        var index = _products.FindIndex(p => p.Code == item.Code);
+        if (index < 0) throw new InvalidOperationException($"Item {item.Code} is not in the catalog.");
+        var current = _products[index];
+        var updated = current with
+        {
+            Stock = current.Stock + salesQty,
+            Cost = purchasePrice,
+            LastPurchasePrice = purchasePrice,
+            Price = salesPrice > 0 ? salesPrice : current.Price,
+            Mrp = mrp > 0 ? mrp : current.Mrp,
+        };
+        _products[index] = updated;
+        if (_batches.TryGetValue(item.Code, out var batches))
+            batches.Add(new ProductBatch(grnNumber, null, updated.Price, updated.Mrp, salesQty, purchasePrice));
+        StockMoves.Add(new StockMove(at, item.Code, salesQty, $"PURCHASE based on {grnNumber}")
+        {
+            Warehouse = warehouse.Length > 0 ? warehouse : DefaultWarehouse, DocumentType = "PURCHASE", DocumentNumber = grnNumber,
+        });
+        return updated;
+    }
+
+    /// <summary>Takes back the stock of a deleted GRN.</summary>
+    public void ReverseStock(string code, decimal salesQty, string grnNumber, DateTime at, string warehouse = "")
+    {
+        var index = _products.FindIndex(p => p.Code == code);
+        if (index < 0) return;
+        _products[index] = _products[index] with { Stock = _products[index].Stock - salesQty };
+        if (_batches.TryGetValue(code, out var batches)) batches.RemoveAll(b => b.BatchNo == grnNumber);
+        StockMoves.Add(new StockMove(at, code, -salesQty, $"PURCHASE DELETED {grnNumber}")
+        {
+            Warehouse = warehouse.Length > 0 ? warehouse : DefaultWarehouse, DocumentType = "PURCHASE DELETE", DocumentNumber = grnNumber,
+        });
+    }
+
+    public void AddCategory(ItemCategory category) => _categories.Add(category);
+
+    /// <summary>Renames a category on its items too (Category Manager > Edit).</summary>
+    public void RenameCategory(ItemCategory category, string oldName)
+    {
+        if (oldName == category.Name) return;
+        for (var i = 0; i < _products.Count; i++)
+            if (_products[i].Category == oldName) _products[i] = _products[i] with { Category = category.Name };
+    }
+
+    /// <summary>Deletes a category that no item uses.</summary>
+    public void RemoveCategory(ItemCategory category)
+    {
+        if (_products.Any(p => p.Category == category.Name))
+            throw new InvalidOperationException($"{category.Name} is used by items, so it cannot be deleted.");
+        _categories.Remove(category);
+    }
+
+    /// <summary>Billing's item search: sellable items only unless includeNotForSale (GRN and history screens look at every item).</summary>
+    public IReadOnlyList<Product> Search(string query, bool inStockOnly = false, int max = 12, bool includeNotForSale = false)
     {
         var q = query.Trim();
         if (q.Length == 0) return [];
         return _products
             .Where(p => !inStockOnly || p.Stock > 0)
+            .Where(p => includeNotForSale || p.IsSellable)
             .Where(p => p.Name.Contains(q, StringComparison.OrdinalIgnoreCase) ||
-                        p.Code.Contains(q, StringComparison.OrdinalIgnoreCase))
+                        p.Code.Contains(q, StringComparison.OrdinalIgnoreCase) ||
+                        (p.SearchCode.Length > 0 && p.SearchCode.Contains(q, StringComparison.OrdinalIgnoreCase)))
             .OrderBy(p => p.Name.StartsWith(q, StringComparison.OrdinalIgnoreCase) ? 0 : 1)
             .ThenBy(p => p.Name)
             .Take(max)

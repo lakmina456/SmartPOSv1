@@ -30,3 +30,17 @@ Compared on 11 Dec 2026 against every image in `HDPOS_Investigation/screenshots/
 
 ## Not part of this pass
 - About 100 PNGs under `Assets/` and `obj/` already showed as modified before this work started; they were left as they were.
+
+## Closed upstream (user's commits 14f7685 and b251f71, merged 12 Dec 2026)
+Built and checked on Windows by the user's agent (AGENT_LOG E-003, E-004), against the live original:
+- Refused actions (no item, empty bill, zero amount) open a modal `Information` or `Error` box with OK, not only
+  the status text: Change Quantity, Change Price, Show Stock, Show Purchase Price, Remove Item, Hold, Quantity
+  Total, Express Pay ("Invoice amount is zero."), Pay Now ("Invoice Quantity is zero."), Pick Held with none held.
+- Remove Item and Cancel Invoice ask a `Confirm` Yes/No question first; Cancel Invoice on an empty bill does nothing.
+- Change Cash Register / Change Business Location with a bill open use the title "Change Business Location Warning
+  Message" and the original's text (no space after the full stop).
+- Estimate (F11, Alt+F11) refuses an empty bill ("There is no invoice in progress."), then says "not built yet".
+- Switch User asks "Confirm?" first, then says "not built yet".
+- Set-Up opens even with a bill in progress (the merge also removed the local in-progress check in `OpenSetUp`).
+- Still open from the user's log: re-drive screens 01 to 08 in SmartPOS after these fixes; compare Show Tax Details
+  and Show Offer Details with the audit shots `006` and `008` in `HDPOS_Investigation/button_audit/`.

@@ -6,7 +6,7 @@ namespace SmartPOSv1.Services;
 /// In-memory business locations, cash registers, saved invoices and document counters for this session.
 /// Replace with the database-backed store when it exists.
 /// </summary>
-public sealed class StoreData
+public sealed partial class StoreData
 {
     private int _nextTransferNo = 1;
     private int _nextReturnNo = 1;
@@ -14,6 +14,7 @@ public sealed class StoreData
 
     public StoreData(ProductCatalog catalog)
     {
+        _catalog = catalog;
         var main = new BusinessLocation
         {
             ShopName = "SmartPOS Demo Store",
@@ -40,6 +41,13 @@ public sealed class StoreData
         main.Registers.Add(new CashRegisterInfo { Name = "03 - Counter Two", Location = main, Cash = 2500m });
         kandy.Registers.Add(new CashRegisterInfo { Name = "01 - Front Counter", Location = kandy, Cash = 3000m });
         Locations = [main, kandy];
+        main.Registers[0].Prefix = "MD";
+        main.Registers[0].Login = "Admin";
+        main.Registers[1].Prefix = "CR1";
+        main.Registers[1].Login = "kasun";
+        main.Registers[2].Prefix = "CR2";
+        kandy.Registers[0].Prefix = "KF";
+        SeedWarehouses();
 
         CustomerGroups =
         [
@@ -48,12 +56,15 @@ public sealed class StoreData
         ];
         Customers =
         [
-            new Customer { Code = "C00001", Name = "Nimal Perera", Mobile = "0771234567", Email = "nimal.perera@example.com", SearchCode = "NIMAL" },
-            new Customer { Code = "C00002", Name = "Kumari Silva", Mobile = "0712345678", Email = "kumari.silva@example.com", SearchCode = "KUMARI", CreditLimit = 5000m },
+            new Customer { Code = "C00001", Name = "Nimal Perera", Mobile = "0771234567", Email = "nimal.perera@example.com", SearchCode = "NIMAL",
+                IsLoyaltyEnrolled = true, LoyaltyNumber = "LY000001", EnrollmentDate = DateTime.Today.AddDays(-400), City = "Colombo 05" },
+            new Customer { Code = "C00002", Name = "Kumari Silva", Mobile = "0712345678", Email = "kumari.silva@example.com", SearchCode = "KUMARI", CreditLimit = 5000m,
+                IsLoyaltyEnrolled = true, LoyaltyNumber = "LY000002", EnrollmentDate = DateTime.Today.AddDays(-380), City = "Dehiwala", Telephone = "0112 734 567" },
             new Customer { Code = "C00003", Name = "Ruwan Fernando", Mobile = "0759876543", Email = "ruwan.f@example.com", SearchCode = "RUWAN" },
             new Customer { Code = "C00004", Name = "Dilani Jayasinghe", Mobile = "0778899001", Email = "dilani.j@example.com", SearchCode = "DILANI" },
             new Customer { Code = "C00005", Name = "Sunil Bandara", Mobile = "0763344556", Email = "sunil.bandara@example.com", SearchCode = "SUNIL" },
-            new Customer { Code = "C00006", Name = "Chaminda Rathnayake", Mobile = "0770000002", Email = "chaminda.r@example.com", Group = "Wholesale", SearchCode = "CHAMI", CreditLimit = 25000m },
+            new Customer { Code = "C00006", Name = "Chaminda Rathnayake", Mobile = "0770000002", Email = "chaminda.r@example.com", Group = "Wholesale", SearchCode = "CHAMI", CreditLimit = 25000m,
+                IsLoyaltyEnrolled = true, LoyaltyNumber = "LY000003", EnrollmentDate = DateTime.Today.AddDays(-300), City = "Gampaha", Telephone = "0332 224 466" },
             new Customer { Code = "C00007", Name = "Priyanka Gunawardena", Mobile = "0719988776", Email = "priyanka.g@example.com", SearchCode = "PRIYA", IsActive = false },
         ];
 
@@ -88,12 +99,18 @@ public sealed class StoreData
         // Two earlier sales returns (Sales Return Manager). Neither touches today's drawer.
         AddSeedReturn(Invoices[3], today.AddDays(-178).AddHours(10).AddMinutes(15), "Issue StoreCredit", (0, 1m), (2, 2m));
         AddSeedReturn(Invoices[5], today.AddDays(-60).AddHours(13).AddMinutes(52), "Return Cash", (0, 1m));
+
+        SeedPurchases(catalog);
+        SeedEmployees();
+        SeedStockLedger();
+        foreach (var c in Customers) c.SplitName();
+        _seeding = false;
     }
 
-    public IReadOnlyList<BusinessLocation> Locations { get; }
+    public List<BusinessLocation> Locations { get; }
     public List<SavedInvoice> Invoices { get; } = [];
-    public IReadOnlyList<Customer> Customers { get; }
-    public IReadOnlyList<CustomerGroup> CustomerGroups { get; }
+    public List<Customer> Customers { get; }
+    public List<CustomerGroup> CustomerGroups { get; }
 
     /// <summary>Saved sales returns (Sales Return Manager).</summary>
     public List<SalesReturnRecord> Returns { get; } = [];
@@ -131,6 +148,7 @@ public sealed class StoreData
         };
         Invoices.Add(invoice);
         NextInvoiceNumber++;
+        MoveInvoiceStock(invoice, -1, "SALES", savedAt);
 
         // Change comes out of the cash tendered first; only what stays with the shop is recorded against the invoice.
         var change = returnable;
@@ -221,6 +239,7 @@ public sealed class StoreData
         else if (draft.CustomerInfo is { } customer) customer.StoreCredit += draft.ReturnAmount;
         _nextReturnNo++;
         Returns.Add(draft);
+        MoveReturnStock(draft, +1, draft.Date);
         return draft;
     }
 
@@ -238,6 +257,7 @@ public sealed class StoreData
         }
         else if (record.CustomerInfo is { } c) c.StoreCredit -= record.ReturnAmount;
         Returns.Remove(record);
+        MoveReturnStock(record, -1, DateTime.Now);
     }
 
     /// <summary>
@@ -257,6 +277,7 @@ public sealed class StoreData
         };
         Invoices.Add(invoice);
         NextInvoiceNumber++;
+        MoveInvoiceStock(invoice, -1, "SALES", savedAt);
         var paid = paymentMode == "Credit" ? 0 : Math.Min(paidAmount ?? invoice.Total, invoice.Total);
         if (paid > 0)
         {
@@ -306,13 +327,18 @@ public sealed class StoreData
     {
         invoice.Cancel(DateTime.Now);
         ReverseRegisterMoney(invoice);
+        MoveInvoiceStock(invoice, +1, "SALES CANCEL", invoice.CanceledAt ?? DateTime.Now);
     }
 
     /// <summary>Deletes an invoice completely. Its number then shows under Missing Sales Invoice Numbers.</summary>
     public void DeleteInvoice(SavedInvoice invoice)
     {
         if (invoice.HasReturns) throw new InvalidOperationException($"Invoice {invoice.Number} has sales returns, so it cannot be deleted.");
-        if (!invoice.IsCanceled) ReverseRegisterMoney(invoice);
+        if (!invoice.IsCanceled)
+        {
+            ReverseRegisterMoney(invoice);
+            MoveInvoiceStock(invoice, +1, "SALES DELETE", DateTime.Now);
+        }
         Invoices.Remove(invoice);
     }
 

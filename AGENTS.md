@@ -110,6 +110,15 @@ It was re-measured against `HDPOS_Investigation/screenshots/01_Main_Billing_Scre
   Sales Return Manager (`SalesReturnManagerWindow`; New and View return reuse `CompositeSalesReturnWindow` modes),
   Receive Payment (`ReceivePaymentWindow`), Pay Now (`PayNowWindow`), Returnable Amount (`ReturnableAmountWindow`),
   Customer Manager picker (`CustomerManagerWindow`), Select Item With Batch (`BatchPickerWindow`).
+- Set-Up (`06_SetUp_Hub`) is a maximized window (`SetUpWindow`, not a `DialogBase`) that hosts pages
+  (`ISetUpPage`: `ItemManagerView`, `GrnManagerView`, `SetUpPlaceholderView` for unbuilt functions) beside the
+  side functions tool bar (`Models/SetUpModule.cs`, reorder in `SetupReorderWindow`). Shared state goes through
+  `Services/SetUpContext`. Dialogs opened from it: Add / Edit / View Item (`ItemFormWindow`),
+  `CategoryManagerWindow`, `TaxManagerWindow`, `BulkEditWindow`, `SupplierManagerWindow`,
+  `CashRegisterManagerWindow` (each is a picker or a manager by its `isPicker` argument), New / Continue / Edit /
+  View GRN (`GrnWindow`, maximized `DialogBase`), list reports (`ListReportWindow`), and the code-only
+  `FieldFormWindow`, `TextPromptWindow` (both in `FieldFormWindow.cs`) and `PickerWindow` for small forms and lists.
+  Their tiles (`su_*`, `im_*`, `gr_*` and `_off` copies) are drawn by `python3 Assets/Toolbar/make_icons.py setup`.
 - Pay Now and Receive Payment share one set of payment tabs: `Views/PaymentTabs` (UserControl, `TabOrder` picks
   and orders the tabs) on `ViewModels/PaymentDetailViewModel`. Change a tab there, never in one window only.
   Their tiles (`srm_*`, `pn_*`, `rp_*`, `bp_*`, `cm_*` and the extra `_off` copies) are drawn by

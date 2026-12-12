@@ -381,6 +381,304 @@ customer, for example SP-I00004).
 
 ---
 
+## F33. Set-Up window (new, 06_SetUp_Hub)
+- **What changed:** the main screen's Set-Up button opens a maximized Set-Up window with the side functions tool bar
+  (39 functions, 16 per page, page dots, Ctrl+PageUp/PageDown), search, the Setup Button Reorder Manager, the
+  "Welcome to Set-Up" page, the footer buttons, and a "not built yet" page for unbuilt functions. Order, hidden
+  functions, page and window state last for the session. Set-Up opens even with an invoice in progress (changed in F48 to follow the live audit, AGENT_LOG E-004).
+- **Files:** `Models/SetUpModule.cs`, `Services/SetUpContext.cs`, `Views/SetUpWindow.xaml(.cs)`,
+  `Views/SetUpPlaceholderView.xaml(.cs)`, `Views/SetupReorderWindow.xaml(.cs)`, `Services/DialogService.cs`,
+  `ViewModels/BillingViewModel.cs` (`OpenSetUp`), `MainWindow.xaml(.cs)`.
+- **Test:** open Set-Up; page through the bar; search "item"; reorder two tiles, hide one, Save, close and reopen
+  Set-Up; Reset to Factory Defaults; open Sales Invoices / Business Location from the bar; Go Back To Main Screen.
+- **Severity if wrong:** High (whole hub).
+- **Status:** untested.
+
+---
+
+## F34. Item data shared by Set-Up and billing
+- **What changed:** products gained the Item form fields (codes, prices, flags, units, supplier, picture, tax name);
+  `ProductCatalog` gained find/search helpers, `AllForManager`, `ReceiveStock` / `ReverseStock` and category lists;
+  `TaxCatalog` holds tax definitions (VAT 5.5% as in the reference) with Add / Replace / Remove.
+  New or edited items can be sold at once unless Not For Sale or inactive.
+- **Files:** `Models/Product.cs`, `Models/ItemSetup.cs`, `Services/ProductCatalog.cs`.
+- **Test:** add an item in Set-Up, close Set-Up, scan its barcode on the billing screen; mark it Not For Sale and retry.
+- **Severity if wrong:** High (billing uses the same catalog).
+- **Status:** untested.
+
+---
+
+## F35. Add / Edit / View Item form (new, 0054, 0057)
+- **What changed:** item form with every field of the reference, pickers for category, tax, units, brand, type and
+  supplier, picture Add / Remove / Save, Define Barcode, F6 save and clone, F7 save and continue, F8 create.
+- **Files:** `Views/ItemFormWindow.xaml(.cs)`.
+- **Test:** enter the test item of 0057 and press F8; F6 keeps the form filled with a new code; View is read-only.
+- **Severity if wrong:** High.
+- **Status:** untested.
+
+---
+
+## F36. Item Manager page and history lists (new, 0053, 0058, 0060)
+- **What changed:** Item Manager inside Set-Up with the tool strip, filter panel (category / brand / type lists),
+  picture column, 17 columns, Show Inactive Items Only, Show Purchase Price, paging and record count; history tiles
+  open lists; Item Sales History opens the Sales Invoice Manager filtered by item code; Show Stock, Batch Detail,
+  Change Price and CSV export work; the rest say "not built yet".
+- **Files:** `Views/ItemManagerView.xaml(.cs)`, `Views/ListReportWindow.xaml(.cs)`, `Views/SalesInvoiceManagerWindow`
+  (item filter via `SalesInvoiceManagerContext.ItemCode`).
+- **Test:** search, tick filters, double-click a row, delete an item, open each history tile.
+- **Severity if wrong:** Medium.
+- **Status:** untested.
+
+---
+
+## F37. Shared small dialogs (new)
+- **What changed:** code-only `FieldFormWindow` (labelled text / check / number fields), `TextPromptWindow` and
+  `PickerWindow` (list with search, returns `SelectedName`), all derived from `DialogBase` (F8 accept, Esc cancel).
+- **Files:** `Views/FieldFormWindow.cs` (also holds `TextPromptWindow`), `Views/PickerWindow.cs`.
+- **Test:** used by Category, Tax, Supplier and GRN screens; check F8 / Esc and required fields.
+- **Severity if wrong:** Medium.
+- **Status:** untested.
+
+---
+
+## F38. Category Manager (new, 0055)
+- **What changed:** picker and manager window with tiles, Show Images, large rows and Add / Edit / View / Delete.
+- **Files:** `Views/CategoryManagerWindow.xaml(.cs)`.
+- **Test:** open from the item form and from Set-Up > Categories; add, edit and delete a category.
+- **Severity if wrong:** Low.
+- **Status:** untested.
+
+---
+
+## F39. Tax Manager (new, 0056)
+- **What changed:** picker and manager with Tax Name / Tax Percent / Is Tax Structure / In State; Add / Edit / View /
+  Delete; renaming a tax renames it on the items that use it (`TaxCatalog.Replace`).
+- **Files:** `Views/TaxManagerWindow.xaml(.cs)`, `Models/ItemSetup.cs`.
+- **Test:** pick VAT for an item; rename a tax and check the item list.
+- **Severity if wrong:** Medium (tax maths on bills).
+- **Status:** untested.
+
+---
+
+## F40. Bulk Edit and Assign Sales Price (new, 0059)
+- **What changed:** Bulk Edit with every group of the reference, Apply To Selected / Apply To All; the same window in
+  price mode assigns a sales price to many items.
+- **Files:** `Views/BulkEditWindow.xaml(.cs)`.
+- **Test:** select two items, raise their price by 10%, check the list; set a category on all items.
+- **Severity if wrong:** Medium.
+- **Status:** untested.
+
+---
+
+## F41. Purchase data: suppliers, GRNs, supplier payments
+- **What changed:** suppliers, GRNs (Saved / Held / Draft) and supplier payments in memory with seed data.
+  `SaveGrn` adds stock and updates prices; `DeleteGrn` takes stock back (refused if sold) and returns cash payments
+  to their registers; `PaySupplier` pays a saved GRN from a register. `CashRegisterInfo` gained register number,
+  name, location, main and in-use columns. GRN lines notify tax name / percent changes.
+- **Files:** `Models/Purchase.cs`, `Services/StoreData.Purchases.cs`, `Models/StoreSetup.cs`, `Services/StoreData.cs`.
+- **Test:** save a GRN paid in cash and check register cash and item stock; delete it and check both go back.
+- **Severity if wrong:** High (stock and cash).
+- **Status:** untested.
+
+---
+
+## F42. Supplier Management (new, 0064)
+- **What changed:** picker and manager with two tile rows, Show Images, pending filter, Active / Inactive / All,
+  Add / Edit / View / Delete, statement, ledger, GRN history, payment history and CSV export.
+- **Files:** `Views/SupplierManagerWindow.xaml(.cs)`.
+- **Test:** pick a supplier on a new GRN; open Set-Up > Suppliers; add one and delete it.
+- **Severity if wrong:** Low.
+- **Status:** untested.
+
+---
+
+## F43. Manage Cash Register (new, 0066)
+- **What changed:** picker and manager with General / Adjusted / All filters and the six columns of the reference,
+  plain OK / Cancel. Edit Cash Register is not built.
+- **Files:** `Views/CashRegisterManagerWindow.xaml(.cs)`.
+- **Test:** tick Pay In Cash on a GRN and pick a register; open Set-Up > Cash Registers.
+- **Severity if wrong:** Low.
+- **Status:** untested.
+
+---
+
+## F44. GRN Manager page (new, 0061, 0067)
+- **What changed:** GRN Manager inside Set-Up with the tool strip, date range / pending / held filters, search,
+  tall wrapped rows and the reference columns (newest first); View, Continue Held / Draft, Edit, Delete,
+  Pay Supplier, Show / Hide Columns and GRN Note work; purchase order and template tiles say "not built yet".
+- **Files:** `Views/GrnManagerView.xaml(.cs)`.
+- **Test:** save a GRN and check it lists at the top as in 0067; hold one and Continue it; pay a pending GRN.
+- **Severity if wrong:** Medium.
+- **Status:** untested.
+
+---
+
+## F45. New GRN window (new, 0062, 0063, 0065)
+- **What changed:** maximized GRN entry with the reference header, tool bar, editable 19-column item grid, bottom
+  panel with discounts, charges, round off, supplier advance and Pay In Cash, and Clone / Hold / Save In Draft
+  (Ctrl+S) / Save & Print (F5) / Save (F8) / Cancel. Barcode Enter adds the item (same item adds 1), focus goes to
+  Qty; F2 creates an item; drafts auto-save every 2 minutes; edit of a saved GRN deletes and resaves it with the
+  same number.
+- **Files:** `Views/GrnWindow.xaml(.cs)`.
+- **Test:** reproduce 0065 (20 x 40.00 incl. GST 5% → 38.10 / 762.00 / 800.10); Hold, then Continue; Save with
+  Pay In Cash and too little register cash (must refuse); Cancel with lines asks to discard.
+- **Severity if wrong:** High (stock, cash and totals).
+- **Status:** untested.
+
+---
+
+## F46. Set-Up, Items and GRN tiles
+- **What changed:** `make_icons.py setup` draws the Set-Up bar tiles (`su_*`), Item Manager tiles (`im_*`) and GRN
+  tiles (`gr_*`) with grey `_off` copies, plus `Assets/Products/no_image.png`; the project file includes
+  `Assets\Products\*.png`.
+- **Files:** `Assets/Toolbar/make_icons.py`, `Assets/Toolbar/*.png`, `Assets/Products/no_image.png`, `SmartPOSv1.csproj`.
+- **Test:** open Set-Up, Item Manager, GRN Manager and New GRN and check no tile is blank.
+- **Severity if wrong:** Low.
+- **Status:** untested.
+
+---
+
+## F47. Set-Up opens the manager windows
+- **What changed:** Categories, Tax Management, Suppliers and Cash Registers on the Set-Up bar open their manager
+  windows; the open page refreshes when they close.
+- **Files:** `Views/SetUpWindow.xaml.cs` (`OpenManagerWindow`).
+- **Test:** open each of the four from the bar and close it; Item Manager reflects a renamed category.
+- **Severity if wrong:** Low.
+- **Status:** untested.
+
+---
+
+## F48. Merge of the user's upstream commits with the Set-Up / Items / GRN pass (12 Dec 2026)
+- **What changed:** the working copy now sits on `origin/main` (`b251f71`: E-003 merge and label fixes, E-004
+  refused-action boxes, Estimate and Switch User commands, `AGENT_LOG.md`, `tools/hdpos-audit/`, Cursor rule).
+  The local Set-Up / Items / GRN work (F33-F47) is laid on top, uncommitted. Conflicts and how each was settled
+  are in `reports/merge-report.md`. In short:
+  - `MainWindow.xaml`: Set-Up keeps `SetUpCommand` (upstream had `NotBuiltCommand`); Estimate uses upstream's
+    `EstimateCommand`.
+  - `ViewModels/BillingViewModel.cs`: 3-way merge, no text conflict. `OpenSetUp` no longer refuses while a bill is
+    open, because the live audit (E-004) shows the original opens Set-Up then.
+  - Pay Now, Receive Payment and Sales Return Manager XAML: the user's built and checked label-width fixes (E-003)
+    are kept; the older local widths were dropped.
+  - `AGENTS.md`: upstream text kept, with the local Set-Up paragraph added to section 5.
+- **Files:** `MainWindow.xaml`, `ViewModels/BillingViewModel.cs`, `AGENTS.md`, `REVIEW.md`, `AGENT_LOG.md`,
+  `reports/merge-report.md`, gap lists in `reports/`.
+- **Test:** `dotnet build` (0 errors, 0 warnings). Open a bill with one item, press Set-Up: Set-Up must open.
+  Add an item in Set-Up, go back, sell it. Press F11 on an empty bill: "There is no invoice in progress." box.
+  Switch User tile: Confirm? box. Check that Pay Now "Available Credit Limit", Receive Payment left labels and
+  Sales Return Manager "Show In Date Range" are not clipped.
+- **Severity if wrong:** High (build), Medium (behaviour).
+- **Status:** untested (no .NET here).
+
+---
+
+## F49. Stock kept per warehouse, with a stock ledger (09 data layer)
+- **What changed:** each item's stock is now held per warehouse and every change (GRN, sale, return, transfer, correction, delete) writes a stock move. Business locations own warehouses, including a "-Stock Correction" warehouse that does not count in stock. Stock transfers and corrections are saved, held or deleted as documents. Item stock shown elsewhere is the sum over counting warehouses.
+- **Files:** `Models/Inventory.cs`, `Services/StoreData.Inventory.cs`, `Services/StoreData.cs`, `Services/ProductCatalog.cs`, `Models/Product.cs`, `Models/StoreSetup.cs`, `Models/Purchase.cs`, `Services/StoreData.Purchases.cs`
+- **Test:** sell an item, save a GRN, a transfer and a correction; Manage Stock and the Stock Ledger must show each move in the right warehouse and the totals must agree with Item Manager's stock.
+- **Severity if wrong:** High
+- **Status:** untested (no .NET here).
+
+---
+
+## F50. Shared code-built pieces: RecordManagerView, ManagerHostWindow, DetailFormWindow, CsvExport
+- **What changed:** a base manager page (tiles, filter rows, grid, search, Total Records), a host that shows a manager as a picker (OK / Cancel) or a window (Close), a multi-column record form (Text, Number, Check, Date, Lookup, Combo, Multiline, Label, Picture and Password fields; F8 accepts, Esc cancels, read-only mode shows Close) and a CSV export helper. All later managers use them.
+- **Files:** `Views/RecordManagerView.cs`, `Views/ManagerHostWindow.cs`, `Views/DetailFormWindow.cs`, `Views/CsvExport.cs`
+- **Test:** open every manager in Set-Up and as a picker; check F8 / Esc, the greyed tiles, Total Records and column sorting.
+- **Severity if wrong:** High
+- **Status:** untested (no .NET here).
+
+---
+
+## F51. Manage Stock page, Stock Drill Down, Stock Ledger (0068-0070)
+- **What changed:** Set-Up > Manage Stock is a page with the warehouse list (All Warehouses on top), the item stock grid, its filters and 19 tiles. F6 opens Stock Drill Down (category tree, next level, items, As on Date); Enter opens the Stock Transaction Ledger (opening / closing stock, in / out).
+- **Files:** `Views/ManageStockView.xaml(.cs)`, `Views/StockDrillDownWindow.xaml(.cs)`, `Views/StockLedgerWindow.xaml(.cs)`, `Views/SetUpWindow.xaml.cs`
+- **Test:** compare with 0068-0070; pick a warehouse, use each filter; drill down from All to a category to an item; set As on Date to before a sale and Apply Date.
+- **Severity if wrong:** Medium
+- **Status:** untested (no .NET here).
+
+---
+
+## F52. Stock Correction and Warehouse To Warehouse Stock Transfer, Transfer Stock page, Warehouse Management (0071-0080)
+- **What changed:** one window in two modes for corrections and transfers (add by barcode, name, search code, grid or Add All Items; F2 change quantity; Hold / Save; Pick Held Document). Transfer Stock lists the documents with four filters. Warehouse Management is a page and the From / To / correction picker (777 x 471).
+- **Files:** `Views/StockDocumentWindow.xaml(.cs)`, `Views/TransferStockView.cs`, `Views/WarehouseManagerView.cs`
+- **Test:** repeat the 0071-0080 sequence: the correction confirm and "Warehouse not found." with All Warehouses; a transfer of one item from the main warehouse to another; 0080 must list it and Manage Stock must show both warehouses changed.
+- **Severity if wrong:** Medium
+- **Status:** untested (no .NET here).
+
+---
+
+## F53. Cash Registers page, transactions and Add form (0081-0083, 0066)
+- **What changed:** Manage Cash Register became a code-built page and picker with 16 tiles, General / Adjusted / All, the transaction window and the Add New Cash Register form. Cash transfers from the billing screen and Set-Up share `SaveCashTransfer`. The register returns list no longer stops at today. The old XAML window was deleted.
+- **Files:** `Views/CashRegisterManagerView.cs`, `Views/CashRegisterTransactionWindow.xaml(.cs)`, `Services/StoreData.Inventory.cs`, `Services/SalesInvoiceManagerContext.cs`, `Views/SalesInvoiceManagerWindow.xaml.cs`, `Views/SalesReturnManagerWindow.xaml.cs`, deleted `Views/CashRegisterManagerWindow.xaml(.cs)`
+- **Test:** add a register, transfer cash between two registers, sell and return on one; its transactions must list all of them; the GRN Pay In Cash picker must be 887 x 497.
+- **Severity if wrong:** Medium
+- **Status:** untested (no .NET here).
+
+---
+
+## F54. Customers page with groups and loyalty (0084-0086)
+- **What changed:** Customers became a code-built page and the billing picker, with the Customer Group pane, filters, seven tile groups, loyalty tiles that follow the selected customer, the customer form, the Customer Group Manager and the customer reports. The old XAML window was deleted.
+- **Files:** `Views/CustomerManagerView.cs`, `Views/LoyaltyTransactionWindow.xaml(.cs)`, `Services/StoreData.Customers.cs`, `Models/Customer.cs`, deleted `Views/CustomerManagerWindow.xaml(.cs)`
+- **Test:** add a customer and a group; the new customer must appear in the billing picker; select an enrolled customer and check the loyalty tiles turn on.
+- **Severity if wrong:** Medium
+- **Status:** untested (no .NET here).
+
+---
+
+## F55. Suppliers page, Make Payments page and Make Payment To Supplier (0087-0090, 0064)
+- **What changed:** Suppliers became a code-built page and the GRN picker (712 x 499 when picking, Upload hidden there), with the full Supplier Information form. Make Payments lists supplier payments; Make Payment To Supplier clears pending GRNs by due date, then other pending, keeps the rest as advance, and takes cash from the picked register. Deleting a payment undoes all of that. The old XAML window was deleted; the ledger row type is `SupplierLedgerRow`.
+- **Files:** `Views/SupplierManagerView.cs`, `Views/MakePaymentsView.cs`, `Services/StoreData.Purchases.cs`, `Models/Purchase.cs`, `Themes/Theme.xaml` (`TotalPendingBrush`), deleted `Views/SupplierManagerWindow.xaml(.cs)`
+- **Test:** save a GRN unpaid, pay part of it, then the rest plus extra: pending must fall to 0, the extra must show as advance, the register's cash must fall; delete the payment and check it all comes back.
+- **Severity if wrong:** High
+- **Status:** untested (no .NET here).
+
+---
+
+## F56. Business Location Manager and form (0091-0093)
+- **What changed:** the location manager became a code-built page and picker with the 0091 columns and the full location form. A new location gets its own warehouse, correction warehouse and register "01 - {prefix} Main Drawer"; names, prefixes, warehouses and register names must be unique. Delete is refused while the location has any records. The billing screen's old "business_location" shortcut was removed so Set-Up opens the page. `ChangeRegisterWindow` now takes the store.
+- **Files:** `Views/BusinessLocationManagerView.cs`, `Services/StoreData.Inventory.cs`, `ViewModels/BillingViewModel.cs`, `Views/ChangeRegisterWindow.xaml.cs`, `Services/DialogService.cs`, deleted `Views/BusinessLocationManagerWindow.xaml(.cs)`
+- **Test:** add a location with a new prefix; Manage Stock, Cash Registers and Change Location must list it; try a duplicate prefix (refused); delete the new location (allowed) and the main one (refused).
+- **Severity if wrong:** Medium
+- **Status:** untested (no .NET here).
+
+---
+
+## F57. Employees page and form (0094-0095)
+- **What changed:** new Employees page with filters, picture rows, Employee List and CSV export, and the employee form with login details. Passwords are kept as SHA-256 hashes (new `Password` field kind). The signed-in Admin cannot be deleted, renamed or made inactive.
+- **Files:** `Views/EmployeeManagerView.cs`, `Models/Inventory.cs`, `Services/StoreData.Inventory.cs`, `Views/DetailFormWindow.cs`
+- **Test:** add an employee with a user name and password; it must appear in Access Rights' Logins and in the GRN Receiving Employee picker; try to delete Admin (refused).
+- **Severity if wrong:** Medium
+- **Status:** untested (no .NET here).
+
+---
+
+## F58. Access Rights page (0096)
+- **What changed:** new page with the login / computer / functionality panes, Allow / Deny / Remove Rule, the rules grid and Set Password. `SetAccessRight` stores rules and `IsAllowed` picks the most exact one. One sample Deny rule is seeded. Two Theme brushes were added (`FunctionalityIconBrush`, `DeniedTextBrush`). The billing screen does not check the rules yet.
+- **Files:** `Views/AccessRightsView.cs`, `Services/StoreData.Inventory.cs`, `Themes/Theme.xaml`, `Views/SetUpWindow.xaml.cs`
+- **Test:** deny a functionality for a login group, then allow it for one login of that group; the grid must show both and the denied one in red; Admin cannot be denied Access Rights - Change.
+- **Severity if wrong:** Low
+- **Status:** untested (no .NET here).
+
+---
+
+## F59. Icons for the stock, customer and access-rights tiles
+- **What changed:** `make_icons.py setup` now also runs `stock_customer_tiles()`, which redraws the st_, sd_, ts_, cu_ and ar_ tiles in the reference colours (113 files with the greyed `_off` copies), the 16 px login person and the drill-down tree folders. No HDPOS image was copied.
+- **Files:** `Assets/Toolbar/make_icons.py`, new PNG files in `Assets/Toolbar/`
+- **Test:** look at each new page's tile strip next to its screenshot; greyed tiles must use the `_off` picture.
+- **Severity if wrong:** Low
+- **Status:** untested (no .NET here).
+
+---
+
+## F60. GRN recheck (08): pickers restored
+- **What changed:** after the managers moved into Set-Up pages, the GRN's supplier picker and cash register picker had grown; they are back to 712 x 499 and 887 x 497 with the reference layouts. The GRN Manager was checked again and needed no change.
+- **Files:** `Views/SupplierManagerView.cs`, `Views/CashRegisterManagerView.cs`, `reports/grn-purchase-gap-list.md`
+- **Test:** open New GRN, pick a supplier and tick Pay In Cash; compare both pickers with 0064 and 0066.
+- **Severity if wrong:** Low
+- **Status:** untested (no .NET here).
+
+---
+
 ## Known gaps the author already reported (not bugs in this pass)
 
 - Dialog windows (Change Price, Spot Discount, Held Invoice, Manage Tool Strip and others) were **not**
@@ -394,6 +692,10 @@ customer, for example SP-I00004).
   email/SMS sending, Select Company/Location and the tax setup screen are not built; their buttons say so.
 - Columns after Mobile Number in the manager (Payment Mode, Sales Executive, Business Location) are a guess,
   since the reference is cut off there.
+- Set-Up / Items / GRN pass: Backup, Restore, sample database, DashBoard, purchase orders, GRN templates, printing,
+  barcode labels, expiry dates, Excel import, variants and most Item Manager report tiles are not built; their
+  buttons say so. Guessed names and columns are listed in `reports/setup-hub-gap-list.md`,
+  `reports/items-gap-list.md` and `reports/grn-purchase-gap-list.md`.
 - Fields the app doesn't record (Estimate Number, ABD Number, Finance Agency, loyalty points, commissions, freight,
   packing, delivery slot) show empty or 0.00 in Sales Invoice Details.
 - The sort arrow sits where the Windows theme draws it, not at the right edge as in the reference.

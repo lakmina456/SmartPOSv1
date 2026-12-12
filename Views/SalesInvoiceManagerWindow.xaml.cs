@@ -120,6 +120,15 @@ public partial class SalesInvoiceManagerWindow : DialogBase
             WindowState = WindowState.Normal;
             PickerButtons.Visibility = Visibility.Visible;
         }
+        else if (context.IsHistory)
+        {
+            if (context.CashRegisterName is not null) Title = $"Sales Invoices of {context.CashRegisterName}";
+            if (context.Customer is not null) Title = $"Sales Invoices of {context.Customer.Name}";
+            // Item Sales History (07_Items/0060): the same manager, restored to about 800 x 552 over the Item Manager.
+            WindowState = WindowState.Normal;
+            Width = 800;
+            Height = 552;
+        }
 
         _view = new ListCollectionView(_rows) { Filter = o => Matches((ManagerRow)o) };
         InvoiceGrid.ItemsSource = _view;
@@ -160,7 +169,7 @@ public partial class SalesInvoiceManagerWindow : DialogBase
     {
         var keep = SelectedRow;
         _rows.Clear();
-        if (!_isPicker)
+        if (!_isPicker && !_context.IsHistory)
         {
             if (_context.InProgress?.Invoke() is { } bill)
                 _rows.Add(ManagerRow.From(bill, ManagerRowKind.InProgress, DateTime.Now, Store.FindCustomer(bill.Customer),
@@ -169,7 +178,11 @@ public partial class SalesInvoiceManagerWindow : DialogBase
                 _rows.Add(ManagerRow.From(held, ManagerRowKind.Held, held.HeldAt, Store.FindCustomer(held.Customer),
                     _context.Register.Location.ShopName));
         }
-        foreach (var invoice in Store.Invoices) _rows.Add(ManagerRow.From(invoice));
+        foreach (var invoice in Store.Invoices)
+            if ((_context.ItemCode is null || invoice.Lines.Any(l => l.Product.Code == _context.ItemCode)) &&
+                (_context.CashRegisterName is null || invoice.CashRegister == _context.CashRegisterName) &&
+                (_context.Customer is null || invoice.CustomerInfo == _context.Customer || invoice.Customer == _context.Customer.Name))
+                _rows.Add(ManagerRow.From(invoice));
 
         var again = keep is null ? null : _rows.FirstOrDefault(r =>
             (r.Invoice is not null && r.Invoice == keep.Invoice) ||

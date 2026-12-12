@@ -592,6 +592,11 @@
     <SolidColorBrush x:Key="ReceivedBrush" Color="#7F8000"/>
     <SolidColorBrush x:Key="RemainingBrush" Color="#B5870C"/>
     <SolidColorBrush x:Key="CommissionBrush" Color="#D9A51E"/>
+    <!-- Make Payment To Supplier "Total Pending" box (12_Suppliers_Payments/0090). -->
+    <SolidColorBrush x:Key="TotalPendingBrush" Color="#6C7D8C"/>
+    <!-- Access Rights (13/0096): the small square in front of each functionality, and a functionality that is denied. -->
+    <SolidColorBrush x:Key="FunctionalityIconBrush" Color="#4A6FA5"/>
+    <SolidColorBrush x:Key="DeniedTextBrush" Color="#F03C3C"/>
     <SolidColorBrush x:Key="TenderLineBrush" Color="#8B0000"/>
     <SolidColorBrush x:Key="EstimateButtonBrush" Color="#00C0BF"/>
     <SolidColorBrush x:Key="SaveButtonBrush" Color="#7BC015"/>
@@ -670,6 +675,101 @@
     <!-- Read-only coloured amount box used in Pay Now and Receive Payment (colour = Background). -->
     <Style x:Key="PayAmountBox" TargetType="Border" BasedOn="{StaticResource AmountBox}">
         <Setter Property="Height" Value="26"/>
+    </Style>
+
+    <!-- ===== Set-Up hub (06_SetUp_Hub/0047) ===== -->
+    <SolidColorBrush x:Key="SetUpPinkBrush" Color="#F36E8C"/>
+    <SolidColorBrush x:Key="SetUpGreenBrush" Color="#48C752"/>
+    <SolidColorBrush x:Key="SetUpBackBrush" Color="#69075E"/>
+    <SolidColorBrush x:Key="SetUpTitleBrush" Color="#810000"/>
+    <SolidColorBrush x:Key="SetUpSelectBrush" Color="#D9141B"/>
+    <SolidColorBrush x:Key="SetUpFrameBrush" Color="#A8A8A8"/>
+    <SolidColorBrush x:Key="SetUpHiddenBrush" Color="#C9C9C9"/>
+
+    <!-- Rounded footer button with a hard bottom-right shadow (Backup Database, DashBoard...). Colour = Background. -->
+    <Style x:Key="SetUpFooterButton" TargetType="Button">
+        <Setter Property="Width" Value="88"/>
+        <Setter Property="Height" Value="40"/>
+        <Setter Property="Margin" Value="0,0,8,0"/>
+        <Setter Property="FontFamily" Value="{StaticResource ButtonFont}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Foreground" Value="#1A1A1A"/>
+        <Setter Property="Background" Value="{StaticResource SetUpPinkBrush}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Border Margin="2,2,0,0" CornerRadius="4" Background="#7A000000"/>
+                        <Border x:Name="Bd" Margin="0,0,2,2" CornerRadius="4" Background="{TemplateBinding Background}">
+                            <Grid>
+                                <Border x:Name="Overlay" CornerRadius="4" Background="Transparent"/>
+                                <Border x:Name="FocusRing" Margin="2" CornerRadius="3" BorderThickness="1" BorderBrush="Transparent"/>
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <ContentPresenter.Resources>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="TextAlignment" Value="Center"/>
+                                        </Style>
+                                    </ContentPresenter.Resources>
+                                </ContentPresenter>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Overlay" Property="Background" Value="#30FFFFFF"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Bd" Property="Margin" Value="1,1,1,1"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="FocusRing" Property="BorderBrush" Value="#60000000"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Glossy round page button of the Set-Up side tool bar: green, red when it is the page shown (Tag = True). -->
+    <Style x:Key="SetUpPageDot" TargetType="Button">
+        <Setter Property="Width" Value="26"/>
+        <Setter Property="Height" Value="26"/>
+        <Setter Property="Margin" Value="6,0"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Ellipse Margin="2,2,0,0" Fill="#80000000"/>
+                        <Ellipse x:Name="Ball" Margin="0,0,2,2">
+                            <Ellipse.Fill>
+                                <RadialGradientBrush GradientOrigin="0.35,0.3" Center="0.4,0.35" RadiusX="0.65" RadiusY="0.65">
+                                    <GradientStop x:Name="Light" Color="#5CC24A" Offset="0"/>
+                                    <GradientStop x:Name="Dark" Color="#17680F" Offset="1"/>
+                                </RadialGradientBrush>
+                            </Ellipse.Fill>
+                        </Ellipse>
+                        <Ellipse x:Name="RedBall" Margin="0,0,2,2" Visibility="Collapsed">
+                            <Ellipse.Fill>
+                                <RadialGradientBrush GradientOrigin="0.35,0.3" Center="0.4,0.35" RadiusX="0.65" RadiusY="0.65">
+                                    <GradientStop Color="#F04040" Offset="0"/>
+                                    <GradientStop Color="#9E0000" Offset="1"/>
+                                </RadialGradientBrush>
+                            </Ellipse.Fill>
+                        </Ellipse>
+                        <TextBlock Margin="0,0,2,2" Text="{TemplateBinding Content}" Foreground="White" FontFamily="{StaticResource ButtonFont}"
+                                   FontWeight="Bold" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Tag" Value="True">
+                            <Setter TargetName="RedBall" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
     </Style>
 
     <!-- Common converters -->
