@@ -10,6 +10,7 @@ public sealed class StoreData
 {
     private int _nextTransferNo = 1;
     private int _nextReturnNo = 1;
+    private int _nextReceiptNo = 1;
 
     public StoreData(ProductCatalog catalog)
     {
@@ -40,46 +41,387 @@ public sealed class StoreData
         kandy.Registers.Add(new CashRegisterInfo { Name = "01 - Front Counter", Location = kandy, Cash = 3000m });
         Locations = [main, kandy];
 
-        // Earlier sales of the day, so the managers and register totals start with realistic data.
+        CustomerGroups =
+        [
+            new CustomerGroup("Retail", "Walk-in and regular customers (catalog prices)", 0m),
+            new CustomerGroup("Wholesale", "Trade customers: price list 8.5% below catalog", 8.5m),
+        ];
+        Customers =
+        [
+            new Customer { Code = "C00001", Name = "Nimal Perera", Mobile = "0771234567", Email = "nimal.perera@example.com", SearchCode = "NIMAL" },
+            new Customer { Code = "C00002", Name = "Kumari Silva", Mobile = "0712345678", Email = "kumari.silva@example.com", SearchCode = "KUMARI", CreditLimit = 5000m },
+            new Customer { Code = "C00003", Name = "Ruwan Fernando", Mobile = "0759876543", Email = "ruwan.f@example.com", SearchCode = "RUWAN" },
+            new Customer { Code = "C00004", Name = "Dilani Jayasinghe", Mobile = "0778899001", Email = "dilani.j@example.com", SearchCode = "DILANI" },
+            new Customer { Code = "C00005", Name = "Sunil Bandara", Mobile = "0763344556", Email = "sunil.bandara@example.com", SearchCode = "SUNIL" },
+            new Customer { Code = "C00006", Name = "Chaminda Rathnayake", Mobile = "0770000002", Email = "chaminda.r@example.com", Group = "Wholesale", SearchCode = "CHAMI", CreditLimit = 25000m },
+            new Customer { Code = "C00007", Name = "Priyanka Gunawardena", Mobile = "0719988776", Email = "priyanka.g@example.com", SearchCode = "PRIYA", IsActive = false },
+        ];
+
+        // Earlier sales, so the Sales Invoice Manager, ledgers and register totals start with realistic data.
+        // Older bills do not touch today's drawer; today's three bills are the cash-up seed used before.
         var drawer = main.Registers[0];
         var today = DateTime.Today;
-        AddSeedInvoice(catalog, drawer, today.AddHours(9).AddMinutes(12), "Cash", ("T00071", 1), ("T00080", 2));
-        AddSeedInvoice(catalog, drawer, today.AddHours(10).AddMinutes(41), "Card", ("T00077", 1), ("T00076", 1));
-        AddSeedInvoice(catalog, drawer, today.AddHours(11).AddMinutes(5), "Cash", ("T00073", 2), ("T00075", 1));
+        AddSeedInvoice(catalog, drawer, today.AddDays(-207).AddHours(9).AddMinutes(42), "Cash", "C00001", 0,
+            ("T00073", 5), ("T00075", 2), ("T00082", 2));
+        AddSeedInvoice(catalog, drawer, today.AddDays(-207).AddHours(15).AddMinutes(6), "Card", "C00002", 0,
+            ("T00076", 1), ("T00078", 3));
+        AddSeedInvoice(catalog, drawer, today.AddDays(-180).AddHours(10).AddMinutes(20), "Cash", "C00005", 0,
+            ("T00074", 3), ("T00079", 4), ("T00083", 1));
+        AddSeedInvoice(catalog, drawer, today.AddDays(-180).AddHours(12).AddMinutes(45), "Cash", "C00003", 500m,
+            ("T00077", 2), ("T00071", 1), ("T00080", 4));
+        AddSeedInvoice(catalog, drawer, today.AddDays(-62).AddHours(16).AddMinutes(11), "Cash", "", 0,
+            ("T00072", 2), ("T00081", 3));
+        AddSeedInvoice(catalog, drawer, today.AddDays(-62).AddHours(18).AddMinutes(30), "Card", "C00004", 0,
+            ("T00076", 2), ("T00073", 2), ("T00084", 1));
+        AddSeedInvoice(catalog, drawer, today.AddDays(-3).AddHours(11).AddMinutes(2), "Cash", "C00001", 0,
+            ("T00075", 1), ("T00082", 3), ("T00079", 2), ("T00072", 1));
+        AddSeedInvoice(catalog, drawer, today.AddDays(-1).AddHours(17).AddMinutes(48), "Credit", "C00002", 0,
+            ("T00077", 1), ("T00083", 2));
+        Invoices[2].Cancel(Invoices[2].SavedAt.AddMinutes(14)); // a bill voided at the counter
+        Invoices[6].SetDelivered(false);         // a home delivery still on its way
+        AddSeedInvoice(catalog, drawer, today.AddHours(9).AddMinutes(12), "Cash", "", null, ("T00071", 1), ("T00080", 2));
+        AddSeedInvoice(catalog, drawer, today.AddHours(10).AddMinutes(41), "Card", "", null, ("T00077", 1), ("T00076", 1));
+        AddSeedInvoice(catalog, drawer, today.AddHours(11).AddMinutes(5), "Cash", "", null, ("T00073", 2), ("T00075", 1));
         drawer.ChequeCount = 1;
         drawer.ChequeAmount = 1175m;
+
+        // Two earlier sales returns (Sales Return Manager). Neither touches today's drawer.
+        AddSeedReturn(Invoices[3], today.AddDays(-178).AddHours(10).AddMinutes(15), "Issue StoreCredit", (0, 1m), (2, 2m));
+        AddSeedReturn(Invoices[5], today.AddDays(-60).AddHours(13).AddMinutes(52), "Return Cash", (0, 1m));
     }
 
     public IReadOnlyList<BusinessLocation> Locations { get; }
     public List<SavedInvoice> Invoices { get; } = [];
+    public IReadOnlyList<Customer> Customers { get; }
+    public IReadOnlyList<CustomerGroup> CustomerGroups { get; }
 
-    public int NextInvoiceNumber => Invoices.Count + 1;
+    /// <summary>Saved sales returns (Sales Return Manager).</summary>
+    public List<SalesReturnRecord> Returns { get; } = [];
+
+    public CustomerGroup GroupOf(Customer? customer) =>
+        CustomerGroups.FirstOrDefault(g => g.Name == customer?.Group) ?? CustomerGroups[0];
+
+    /// <summary>Next invoice serial. A counter, not the list size, so a deleted invoice leaves a gap in the series.</summary>
+    public int NextInvoiceNumber { get; private set; } = 1;
 
     public string TakeTransferNumber(BusinessLocation location) => $"{location.DocumentPrefix}-TD{_nextTransferNo++:00000}";
     public string PeekTransferNumber(BusinessLocation location) => $"{location.DocumentPrefix}-TD{_nextTransferNo:00000}";
-    public string TakeReturnNumber(BusinessLocation location) => $"{location.DocumentPrefix}-SR{_nextReturnNo++:00000}";
     public string PeekReturnNumber(BusinessLocation location) => $"{location.DocumentPrefix}-SR{_nextReturnNo:00000}";
+    public string TakeReceiptNumber(BusinessLocation location) => $"{location.DocumentPrefix}-RP{_nextReceiptNo++:00000}";
+    public string PeekReceiptNumber(BusinessLocation location) => $"{location.DocumentPrefix}-RP{_nextReceiptNo:00000}";
 
-    /// <summary>Records a completed sale and puts the money in the register.</summary>
-    public SavedInvoice SaveInvoice(string number, IEnumerable<InvoiceLine> lines, decimal invoiceDiscount,
-        string customer, CashRegisterInfo register, string paymentMode, DateTime savedAt)
+    /// <summary>
+    /// Saves an invoice paid from the Pay Now window. Each tender goes where it belongs (cash and food coupons into the
+    /// drawer, card slips, cheques, the customer's store credit or advance). Approved Pending leaves the rest unpaid.
+    /// The returnable balance (change) is given back from the cash, or kept as the customer's advance.
+    /// </summary>
+    public SavedInvoice SavePaidInvoice(string number, IEnumerable<InvoiceLine> lines, decimal invoiceDiscount,
+        string customer, CashRegisterInfo register, DateTime savedAt, string salesExecutive,
+        IReadOnlyList<InvoicePayment> tenders, decimal returnable, bool returnableAsAdvance, string note, bool delivered)
     {
-        var invoice = new SavedInvoice(number, savedAt, lines, invoiceDiscount, customer, register.Name, paymentMode);
+        var known = FindCustomer(customer);
+        var modes = tenders.Select(t => t.Mode).Distinct().ToList();
+        var mode = modes.Count switch { 0 => "Credit", 1 => modes[0], _ => "Multiple" };
+        var invoice = new SavedInvoice(number, savedAt, lines, invoiceDiscount, known?.Name ?? customer.Trim(), register.Name, mode)
+        {
+            CustomerInfo = known,
+            BusinessLocation = register.Location.ShopName,
+            SalesExecutive = salesExecutive.Trim(),
+            Note = note.Trim(),
+        };
         Invoices.Add(invoice);
-        if (paymentMode == "Card")
-            register.CardSlips.Add(new CardSlip($"{700000 + Invoices.Count * 7919 % 99999}", savedAt, invoice.Total));
-        else
-            register.Cash += invoice.Total;
+        NextInvoiceNumber++;
+
+        // Change comes out of the cash tendered first; only what stays with the shop is recorded against the invoice.
+        var change = returnable;
+        foreach (var tender in tenders)
+        {
+            var kept = tender.Amount;
+            if (tender.Mode == "Cash" && change > 0)
+            {
+                var back = Math.Min(change, kept);
+                kept -= back;
+                change -= back;
+            }
+            var intoRegister = ApplyTender(register, tender, known, savedAt);
+            if (tender.Mode == "Cash" && !returnableAsAdvance) register.Cash -= tender.Amount - kept;
+            if (kept > 0 && invoice.PendingAmount > 0)
+                invoice.AddPayment(tender with { Amount = Math.Min(kept, invoice.PendingAmount), InRegister = intoRegister });
+        }
+        if (returnableAsAdvance && returnable > 0 && known is not null) known.AdvanceAmount += returnable;
+        if (!delivered) invoice.SetDelivered(false);
+        return invoice;
+    }
+
+    /// <summary>Puts one tender where it belongs. Returns true when it went into the cash register.</summary>
+    private static bool ApplyTender(CashRegisterInfo register, InvoicePayment tender, Customer? customer, DateTime at)
+    {
+        switch (tender.Mode)
+        {
+            case "Cash":
+                register.Cash += tender.Amount;
+                return true;
+            case "Card":
+                register.CardSlips.Add(new CardSlip(tender.ApprovalNumber, at, tender.Amount));
+                return true;
+            case "Cheque":
+                register.ChequeCount++;
+                register.ChequeAmount += tender.Amount;
+                return true;
+            case "Food Coupon":
+                register.FoodCouponAmount += tender.Amount;
+                return true;
+            case "Store Credit" when customer is not null:
+                customer.StoreCredit -= tender.Amount;
+                return false;
+            case "Advance Amount" when customer is not null:
+                customer.AdvanceAmount -= tender.Amount;
+                return false;
+            default: // Gift Card, Bank Transfer: no money in the drawer
+                return false;
+        }
+    }
+
+    /// <summary>
+    /// Receive Payment: shares the money received over the selected invoices (in the order given) and puts each tender
+    /// where it belongs. Money left over after the invoices is the returnable balance; it can be kept as the customer's advance.
+    /// </summary>
+    public string ReceiveCustomerPayment(Customer customer, IReadOnlyList<(SavedInvoice Invoice, decimal Amount)> allocations,
+        IReadOnlyList<InvoicePayment> tenders, CashRegisterInfo register, DateTime at, decimal returnable, bool returnableAsAdvance)
+    {
+        var receipt = TakeReceiptNumber(register.Location);
+        foreach (var tender in tenders) ApplyTender(register, tender, customer, at);
+        if (returnable > 0)
+        {
+            if (returnableAsAdvance) customer.AdvanceAmount += returnable;
+            else register.Cash -= returnable;
+        }
+        var mode = string.Join(" + ", tenders.Select(t => t.Mode).Distinct());
+        var singleCash = mode == "Cash";
+        foreach (var (invoice, amount) in allocations.Where(a => a.Amount > 0))
+            invoice.AddPayment(new InvoicePayment(at, Math.Min(amount, invoice.PendingAmount), mode)
+            {
+                Narration = $"Received in {receipt}",
+                ReceiptNumber = receipt,
+                InRegister = singleCash,
+            });
+        return receipt;
+    }
+
+    /// <summary>Invoices of a customer that still have money pending, oldest first (Receive Payment).</summary>
+    public IReadOnlyList<SavedInvoice> PendingInvoicesOf(Customer customer) =>
+        Invoices.Where(i => i.CustomerInfo == customer && i.PendingAmount > 0).OrderBy(i => i.SavedAt).ToList();
+
+    /// <summary>Saves a sales return: marks the items returned on the invoice and pays the refund out.</summary>
+    public SalesReturnRecord SaveReturn(SalesReturnRecord draft, CashRegisterInfo register)
+    {
+        if (draft.Invoice is { } invoice)
+            foreach (var item in draft.Items.Where(i => i.SourceIndex >= 0)) invoice.RecordReturn(item.SourceIndex, item.Line.Quantity);
+        if (draft.IsCashRefund) register.Cash -= draft.ReturnAmount;
+        else if (draft.CustomerInfo is { } customer) customer.StoreCredit += draft.ReturnAmount;
+        _nextReturnNo++;
+        Returns.Add(draft);
+        return draft;
+    }
+
+    /// <summary>Deletes a saved sales return: the items go back on the invoice and the refund is taken back.</summary>
+    public void DeleteReturn(SalesReturnRecord record)
+    {
+        if (!record.IsCashRefund && record.CustomerInfo is { } customer && customer.StoreCredit < record.ReturnAmount)
+            throw new InvalidOperationException(
+                $"The store credit from {record.Number} has already been spent, so the return cannot be deleted.");
+        if (record.Invoice is { } invoice)
+            foreach (var item in record.Items.Where(i => i.SourceIndex >= 0)) invoice.UndoReturn(item.SourceIndex, item.Line.Quantity);
+        if (record.IsCashRefund)
+        {
+            if (FindRegister(record.CashRegister) is { } register && record.Date.Date == DateTime.Today) register.Cash += record.ReturnAmount;
+        }
+        else if (record.CustomerInfo is { } c) c.StoreCredit -= record.ReturnAmount;
+        Returns.Remove(record);
+    }
+
+    /// <summary>
+    /// Records a completed sale. The amount paid (all of it unless <paramref name="paidAmount"/> says otherwise)
+    /// goes into the register when <paramref name="intoRegister"/> is true. Payment mode "Credit" pays nothing.
+    /// </summary>
+    public SavedInvoice SaveInvoice(string number, IEnumerable<InvoiceLine> lines, decimal invoiceDiscount,
+        string customer, CashRegisterInfo register, string paymentMode, DateTime savedAt,
+        string salesExecutive = "", decimal? paidAmount = null, bool intoRegister = true)
+    {
+        var known = FindCustomer(customer);
+        var invoice = new SavedInvoice(number, savedAt, lines, invoiceDiscount, known?.Name ?? customer.Trim(), register.Name, paymentMode)
+        {
+            CustomerInfo = known,
+            BusinessLocation = register.Location.ShopName,
+            SalesExecutive = salesExecutive.Trim(),
+        };
+        Invoices.Add(invoice);
+        NextInvoiceNumber++;
+        var paid = paymentMode == "Credit" ? 0 : Math.Min(paidAmount ?? invoice.Total, invoice.Total);
+        if (paid > 0)
+        {
+            var approval = paymentMode == "Card" ? $"{700000 + NextInvoiceNumber * 7919 % 99999}" : "";
+            invoice.AddPayment(new InvoicePayment(savedAt, paid, paymentMode)
+            {
+                ApprovalNumber = approval,
+                CardHolderName = paymentMode == "Card" ? invoice.Customer : "",
+                InRegister = intoRegister,
+            });
+            if (intoRegister)
+            {
+                if (paymentMode == "Card") register.CardSlips.Add(new CardSlip(approval, savedAt, paid));
+                else register.Cash += paid;
+            }
+        }
         return invoice;
     }
 
     public SavedInvoice? FindInvoice(string number) =>
         Invoices.FirstOrDefault(i => i.Number.Equals(number.Trim(), StringComparison.OrdinalIgnoreCase));
 
+    /// <summary>Finds a registered customer by name, code or mobile number (the billing screen's Customer box).</summary>
+    public Customer? FindCustomer(string text)
+    {
+        var key = text.Trim();
+        if (key.Length == 0) return null;
+        return Customers.FirstOrDefault(c => c.Name.Equals(key, StringComparison.OrdinalIgnoreCase) ||
+                                             c.Code.Equals(key, StringComparison.OrdinalIgnoreCase) ||
+                                             c.Mobile == key);
+    }
+
+    public CashRegisterInfo? FindRegister(string name) =>
+        Locations.SelectMany(l => l.Registers).FirstOrDefault(r => r.Name == name);
+
+    /// <summary>Receives money against an invoice that still has an amount pending. Cash goes into the given register.</summary>
+    public void ReceivePayment(SavedInvoice invoice, decimal amount, CashRegisterInfo register, DateTime at)
+    {
+        if (amount <= 0 || amount > invoice.PendingAmount)
+            throw new InvalidOperationException($"The payment must be above 0 and at most {invoice.PendingAmount:N2}.");
+        invoice.AddPayment(new InvoicePayment(at, amount, "Cash") { Narration = "Pending amount received", InRegister = true });
+        register.Cash += amount;
+    }
+
+    /// <summary>Cancels an invoice and takes this session's payments for it back out of the register.</summary>
+    public void CancelInvoice(SavedInvoice invoice)
+    {
+        invoice.Cancel(DateTime.Now);
+        ReverseRegisterMoney(invoice);
+    }
+
+    /// <summary>Deletes an invoice completely. Its number then shows under Missing Sales Invoice Numbers.</summary>
+    public void DeleteInvoice(SavedInvoice invoice)
+    {
+        if (invoice.HasReturns) throw new InvalidOperationException($"Invoice {invoice.Number} has sales returns, so it cannot be deleted.");
+        if (!invoice.IsCanceled) ReverseRegisterMoney(invoice);
+        Invoices.Remove(invoice);
+    }
+
+    /// <summary>Invoice numbers missing from the series of one prefix (deleted invoices).</summary>
+    public IReadOnlyList<string> MissingInvoiceNumbers(string prefix)
+    {
+        var lead = $"{prefix}-I";
+        var used = Invoices.Where(i => i.Number.StartsWith(lead, StringComparison.OrdinalIgnoreCase))
+            .Select(i => int.TryParse(i.Number[lead.Length..], out var n) ? n : 0)
+            .Where(n => n > 0)
+            .ToHashSet();
+        if (used.Count == 0) return [];
+        return Enumerable.Range(1, used.Max()).Where(n => !used.Contains(n)).Select(n => $"{lead}{n:00000}").ToList();
+    }
+
+    /// <summary>
+    /// Ledger of a customer's account: each invoice is a debit, each payment a credit, a cancel reverses the debit.
+    /// </summary>
+    public IReadOnlyList<LedgerEntry> CustomerLedger(Customer customer)
+    {
+        var entries = new List<LedgerEntry>();
+        foreach (var invoice in Invoices.Where(i => i.CustomerInfo == customer))
+        {
+            entries.Add(new LedgerEntry(invoice.SavedAt, 0, invoice.Total, $"Sales Invoice {invoice.Number}", "Sales Invoice"));
+            foreach (var payment in invoice.Payments)
+                entries.Add(new LedgerEntry(payment.Date, payment.Amount, 0,
+                    $"{payment.Mode} received against {invoice.Number}", "Receive Payment"));
+            if (invoice.CanceledAt is { } canceledAt)
+            {
+                // The cancel takes the sale off the account, and any money taken is paid back.
+                entries.Add(new LedgerEntry(canceledAt, invoice.Total, 0,
+                    $"Sales Invoice {invoice.Number} canceled", "Sales Invoice Cancel"));
+                if (invoice.PaidAmount > 0)
+                    entries.Add(new LedgerEntry(canceledAt, 0, invoice.PaidAmount,
+                        $"Refund for canceled invoice {invoice.Number}", "Payment Refund"));
+            }
+        }
+        foreach (var record in Returns.Where(r => r.CustomerInfo == customer))
+        {
+            entries.Add(new LedgerEntry(record.Date, record.ReturnAmount, 0, $"Sales Return {record.Number}", "Sales Return"));
+            if (record.IsCashRefund)
+                entries.Add(new LedgerEntry(record.Date, 0, record.ReturnAmount, $"Cash refund for {record.Number}", "Payment Refund"));
+        }
+        return entries.OrderBy(e => e.Date).ToList();
+    }
+
+    private void ReverseRegisterMoney(SavedInvoice invoice)
+    {
+        var register = FindRegister(invoice.CashRegister);
+        if (register is null) return;
+        foreach (var payment in invoice.Payments.Where(p => p.InRegister))
+        {
+            switch (payment.Mode)
+            {
+                case "Card":
+                    register.CardSlips.RemoveAll(s => s.ApprovalNumber == payment.ApprovalNumber);
+                    break;
+                case "Cheque":
+                    register.ChequeCount = Math.Max(0, register.ChequeCount - 1);
+                    register.ChequeAmount -= payment.Amount;
+                    break;
+                case "Food Coupon":
+                    register.FoodCouponAmount -= payment.Amount;
+                    break;
+                default:
+                    register.Cash -= payment.Amount;
+                    break;
+            }
+        }
+    }
+
+    private void AddSeedReturn(SavedInvoice invoice, DateTime at, string refundMode, params (int LineIndex, decimal Qty)[] items)
+    {
+        var lines = items.Select(i => new ReturnedItem(
+            new InvoiceLine(invoice.Lines[i.LineIndex].Product, i.Qty) { UnitPrice = invoice.NetUnitPrice(i.LineIndex) }, i.LineIndex)).ToList();
+        var location = Locations[0];
+        var record = new SalesReturnRecord
+        {
+            Number = PeekReturnNumber(location),
+            Date = at,
+            Invoice = invoice,
+            Items = lines,
+            RefundMode = refundMode,
+            CashRegister = invoice.CashRegister,
+            BusinessLocation = location.ShopName,
+            Warehouse = location.ShopName,
+            Customer = invoice.Customer,
+            CustomerInfo = invoice.CustomerInfo,
+            CustomerEmail = invoice.CustomerEmail,
+            CustomerMobile = invoice.CustomerMobile,
+            ReferenceNumber = invoice.Number,
+            SalesExecutive = "Admin",
+        };
+        // Old returns: the refund left the drawer on that day, so only the invoice and the customer change now.
+        foreach (var item in record.Items) invoice.RecordReturn(item.SourceIndex, item.Line.Quantity);
+        if (!record.IsCashRefund && record.CustomerInfo is { } customer) customer.StoreCredit += record.ReturnAmount;
+        _nextReturnNo++;
+        Returns.Add(record);
+    }
+
     private void AddSeedInvoice(ProductCatalog catalog, CashRegisterInfo register, DateTime at, string paymentMode,
-        params (string Code, decimal Qty)[] items)
+        string customerCode, decimal? paidAmount, params (string Code, decimal Qty)[] items)
     {
         var lines = items.Select(i => new InvoiceLine(catalog.FindByCode(i.Code)!, i.Qty)).ToList();
-        SaveInvoice($"{register.Location.DocumentPrefix}-I{NextInvoiceNumber:00000}", lines, 0, "", register, paymentMode, at);
+        var customer = Customers.FirstOrDefault(c => c.Code == customerCode)?.Name ?? "";
+        // paidAmount: null = paid in full today (counted in the drawer); 0 = paid in full on an earlier day; above 0 = part paid.
+        var intoRegister = paidAmount is null;
+        var paid = paidAmount is > 0 ? paidAmount : null;
+        SaveInvoice($"{register.Location.DocumentPrefix}-I{NextInvoiceNumber:00000}", lines, 0, customer, register, paymentMode, at,
+            paidAmount: paid, intoRegister: intoRegister);
     }
 }

@@ -1,0 +1,65 @@
+<v:DialogBase x:Class="SmartPOSv1.Views.SalesReturnManagerWindow"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:v="clr-namespace:SmartPOSv1.Views"
+              Title="Sales Return Manager" Width="780" Height="525"
+              SizeToContent="Manual" ResizeMode="CanResize" FontSize="11">
+    <!-- Reference: HDPOS_Investigation/screenshots/03_Sales_Return/0011 (1019 wide, 1 px ≈ 1.88 WPF units). -->
+    <DockPanel>
+        <!-- ===== Tool bar: Add, View, Delete; navy help tile at the far right ===== -->
+        <DockPanel DockPanel.Dock="Top" Height="40" Margin="2,6,6,0">
+            <Button DockPanel.Dock="Right" Style="{StaticResource HelpTile}" ToolTip="Shortcut keys" Click="Help_Click"/>
+            <StackPanel Orientation="Horizontal">
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/srm_add.png" Tag="/Assets/Toolbar/srm_add_off.png"
+                        ToolTip="Add Sales Return (Insert)" Click="Add_Click"/>
+                <Button x:Name="ViewTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_view.png"
+                        Tag="/Assets/Toolbar/sim_view_off.png" ToolTip="View Sales Return (Enter)" Click="View_Click"/>
+                <Button x:Name="DeleteTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_delete.png"
+                        Tag="/Assets/Toolbar/sim_delete_off.png" ToolTip="Delete Sales Return (Delete)" Click="Delete_Click"/>
+            </StackPanel>
+        </DockPanel>
+
+        <!-- ===== Filters and search ===== -->
+        <DockPanel DockPanel.Dock="Top" Height="22" Margin="8,10,6,8">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <TextBox x:Name="SearchBox" Width="120" Style="{StaticResource FormBox}" KeyDown="SearchBox_KeyDown"
+                         ToolTip="Search return number, invoice number, customer or amount (Ctrl+F)"/>
+                <Button Content="Search" Width="70" Margin="6,0,0,0" Style="{StaticResource WinButton}" Click="Search_Click"/>
+                <Button Content="!" Width="19" Margin="3,0,0,0" Style="{StaticResource WinButton}" ToolTip="Show all returns" Click="Reset_Click"/>
+                <Button Content="-&gt;" Width="21" Margin="2,0,0,0" Style="{StaticResource WinButton}" ToolTip="Next return (F3)" Click="Next_Click"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="From Date :" FontWeight="Bold" VerticalAlignment="Center"/>
+                <DatePicker x:Name="FromDate" Width="104" Margin="6,0,0,0" Style="{StaticResource HdDatePicker}" SelectedDateFormat="Short"
+                            SelectedDateChanged="Filter_Changed"/>
+                <TextBlock Text="To Date :" FontWeight="Bold" VerticalAlignment="Center" Margin="18,0,0,0"/>
+                <DatePicker x:Name="ToDate" Width="104" Margin="6,0,0,0" Style="{StaticResource HdDatePicker}" SelectedDateFormat="Short"
+                            SelectedDateChanged="Filter_Changed"/>
+                <CheckBox x:Name="DateRangeCheck" Content="Show In Date Range" VerticalAlignment="Center" Margin="22,0,0,0" Click="Filter_Changed"/>
+            </StackPanel>
+        </DockPanel>
+
+        <!-- ===== Footer ===== -->
+        <Grid DockPanel.Dock="Bottom" Height="50">
+            <TextBlock x:Name="RecordsText" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Total Records : 0"/>
+        </Grid>
+
+        <!-- ===== Return list (columns after Return Amount are past the reference's right edge: assumed) ===== -->
+        <DataGrid x:Name="ReturnGrid" Style="{StaticResource HdListGrid}" CanUserSortColumns="True" CanUserResizeColumns="True"
+                  RowHeight="61" FontSize="22" ColumnHeaderHeight="44" BorderThickness="0,2,0,1"
+                  HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Auto"
+                  MouseDoubleClick="ReturnGrid_MouseDoubleClick" PreviewKeyDown="ReturnGrid_PreviewKeyDown"
+                  SelectionChanged="ReturnGrid_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Sales Return Number" Width="200" Binding="{Binding Number}" ElementStyle="{StaticResource WrapCell}" SortMemberPath="Number"/>
+                <DataGridTextColumn Header="Date" Width="140" Binding="{Binding Date, StringFormat=dd/MM/yyyy hh:mm}" ElementStyle="{StaticResource WrapCell}" SortMemberPath="Date"/>
+                <DataGridTextColumn Header="Inv Number" Width="176" Binding="{Binding InvoiceNumber}" ElementStyle="{StaticResource WrapCell}" SortMemberPath="InvoiceNumber"/>
+                <DataGridTextColumn Header="Total Item Qty" Width="118" Binding="{Binding TotalItemQty, StringFormat=N2}" ElementStyle="{StaticResource WrapNumberCell}" SortMemberPath="TotalItemQty"/>
+                <DataGridTextColumn Header="Return Amount" Width="150" Binding="{Binding ReturnAmount, StringFormat=N2}" ElementStyle="{StaticResource WrapNumberCell}" SortMemberPath="ReturnAmount"/>
+                <DataGridTextColumn Header="Customer Name" Width="220" Binding="{Binding Customer}" ElementStyle="{StaticResource WrapCell}" SortMemberPath="Customer"/>
+                <DataGridTextColumn Header="Refund Mode" Width="200" Binding="{Binding RefundMode}" ElementStyle="{StaticResource WrapCell}" SortMemberPath="RefundMode"/>
+                <DataGridTextColumn Header="Cash Register" Width="290" Binding="{Binding CashRegister}" ElementStyle="{StaticResource WrapCell}" SortMemberPath="CashRegister"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</v:DialogBase>

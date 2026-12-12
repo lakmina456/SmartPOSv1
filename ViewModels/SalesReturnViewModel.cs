@@ -11,6 +11,12 @@ namespace SmartPOSv1.ViewModels;
 
 public enum RefundMode { StoreCredit, Cash }
 
+/// <summary>
+/// Which screen the return form is: Composite Sales Return (billing tool strip), New Sales Return and
+/// View Sales Return (both from the Sales Return Manager, 03_Sales_Return/0013 and 0012).
+/// </summary>
+public enum SalesReturnMode { Composite, New, View }
+
 /// <summary>One item being returned. Price and quantity limits come from the original invoice line.</summary>
 public sealed class ReturnLine : ObservableObject
 {
@@ -52,6 +58,9 @@ public sealed class ReturnLine : ObservableObject
     public decimal Quantity => Line.Quantity;
     public string Unit => Line.Product.Unit;
     public decimal Amount => Line.LineTotal;
+
+    /// <summary>Item search code (blank in this catalog, as in the reference rows).</summary>
+    public string SearchCode => "";
 }
 
 /// <summary>State and rules of the Composite Sales Return screen.</summary>
@@ -82,28 +91,94 @@ public sealed class SalesReturnViewModel : ObservableObject
     private string _message = "";
     private bool _messageIsError;
 
-    public SalesReturnViewModel(ProductCatalog catalog, DialogService dialogs, StoreData store, CashRegisterInfo register)
+    public SalesReturnViewModel(ProductCatalog catalog, DialogService dialogs, StoreData store, CashRegisterInfo register,
+        SalesReturnMode mode = SalesReturnMode.Composite)
     {
         _catalog = catalog;
         _dialogs = dialogs;
         _store = store;
         _register = register;
+        Mode = mode;
         ReturnNumber = store.PeekReturnNumber(register.Location);
+        ReturnDate = DateTime.Today;
+        LocationName = register.Location.ShopName;
+        Warehouse = register.Location.ShopName;
+        // New Sales Return opens on Return Cash (0013); Composite Sales Return on Issue StoreCredit (0002).
+        if (mode == SalesReturnMode.New) _refundMode = RefundMode.Cash;
         Lines.CollectionChanged += Lines_CollectionChanged;
 
-        FindInvoiceCommand = new RelayCommand(FindInvoice);
-        PickInvoiceCommand = new RelayCommand(PickInvoice);
-        AddAllItemsCommand = new RelayCommand(AddAllItems, () => _invoice is not null);
+        FindInvoiceCommand = new RelayCommand(FindInvoice, () => IsEditable);
+        PickInvoiceCommand = new RelayCommand(PickInvoice, () => IsEditable);
+        AddAllItemsCommand = new RelayCommand(AddAllItems, () => IsEditable && _invoice is not null);
         AddByBarcodeCommand = new RelayCommand(AddByBarcode);
         AddByNameCommand = new RelayCommand(AddByName);
         AddByCodeCommand = new RelayCommand(AddByCode);
-        ChangeQuantityCommand = new RelayCommand(ChangeQuantity);
-        ChangePriceCommand = new RelayCommand(ChangePrice);
-        RemoveItemCommand = new RelayCommand(RemoveItem);
+        ChangeQuantityCommand = new RelayCommand(ChangeQuantity, () => IsEditable);
+        ChangePriceCommand = new RelayCommand(ChangePrice, () => IsEditable);
+        RemoveItemCommand = new RelayCommand(RemoveItem, () => IsEditable);
         ViewSalesInvoiceCommand = new RelayCommand(ViewSalesInvoice);
         ToggleTaxesCommand = new RelayCommand(() => ShowTaxes = !ShowTaxes);
         NotBuiltCommand = new RelayCommand(p => Error($"{p as string ?? "This action"} is not built yet."));
+        PickCustomerCommand = new RelayCommand(PickCustomer, () => IsEditable);
+        SalesTaxDetailCommand = new RelayCommand(ShowSalesTaxDetail);
+        PrintCommand = new RelayCommand(() => Error("Printing is not built yet."));
     }
+
+    /// <summary>View Sales Return: the saved return, read-only (03_Sales_Return/0012).</summary>
+    public SalesReturnViewModel(ProductCatalog catalog, DialogService dialogs, StoreData store, CashRegisterInfo register,
+        SalesReturnRecord record) : this(catalog, dialogs, store, register, SalesReturnMode.View)
+    {
+        Record = record;
+        ReturnNumber = record.Number;
+        ReturnDate = record.Date;
+        LocationName = record.BusinessLocation;
+        Warehouse = record.Warehouse;
+        _invoice = record.Invoice;
+        _invoiceNumberText = record.InvoiceNumber;
+        _referenceNumber = record.ReferenceNumber;
+        _customer = record.Customer;
+        _customerEmail = record.CustomerEmail;
+        _customerMobile = record.CustomerMobile;
+        _salesExecutive = record.SalesExecutive;
+        _notes = record.Notes;
+        _allowWithoutInvoice = record.Invoice is null;
+        _refundMode = record.IsCashRefund ? RefundMode.Cash : RefundMode.StoreCredit;
+        _showTaxes = false; // the reference opens with the tax columns hidden
+        foreach (var item in record.Items)
+            Lines.Add(new ReturnLine(item.Line.Clone(), item.SourceIndex, item.Line.Quantity) { SoldPrice = item.Line.UnitPrice });
+        SelectedLine = Lines.FirstOrDefault();
+        Info($"Sales return {record.Number} of {record.Date:dd/MM/yyyy HH:mm}: {record.ReturnAmount:N2} {(record.IsCashRefund ? "paid in cash" : "issued as store credit")}.");
+    }
+
+    public SalesReturnMode Mode { get; }
+
+    /// <summary>The saved return shown by View Sales Return, or null on the new and composite forms.</summary>
+    public SalesReturnRecord? Record { get; }
+
+    public string Title => Mode switch
+    {
+        SalesReturnMode.New => "New Sales Return",
+        SalesReturnMode.View => "View Sales Return",
+        _ => "Composite Sales Return",
+    };
+
+    public bool IsViewMode => Mode == SalesReturnMode.View;
+
+    /// <summary>False in View Sales Return: every field and line action is read-only.</summary>
+    public bool IsEditable => !IsViewMode;
+
+    /// <summary>Customer Pending Amount row: on the new and composite forms only (not in 0012).</summary>
+    public bool ShowCustomerPending => !IsViewMode;
+
+    /// <summary>Returnable Amount row: New Sales Return only (0013).</summary>
+    public bool ShowReturnableAmount => Mode == SalesReturnMode.New;
+
+    /// <summary>Money given back to the customer after any pending amount is set off.</summary>
+    public decimal ReturnableAmount => Math.Max(0, GrandTotal - CustomerPendingAmount);
+
+    public ICommand PickCustomerCommand { get; }
+    public ICommand SalesTaxDetailCommand { get; }
+    public ICommand PrintCommand { get; }
 
     /// <summary>Raised when the return was accepted and the window should close.</summary>
     public event EventHandler? Accepted;
@@ -111,10 +186,13 @@ public sealed class SalesReturnViewModel : ObservableObject
     /// <summary>Status text for the billing screen after a successful return.</summary>
     public string? SavedMessage { get; private set; }
 
-    public string LocationName => _register.Location.ShopName;
-    public string Warehouse => _register.Location.ShopName;
+    /// <summary>The return saved by <see cref="Accept"/>, so the Sales Return Manager can select it.</summary>
+    public SalesReturnRecord? SavedRecord { get; private set; }
+
+    public string LocationName { get; }
+    public string Warehouse { get; }
     public string ReturnNumber { get; }
-    public DateTime ReturnDate => DateTime.Today;
+    public DateTime ReturnDate { get; }
     public decimal OutstandingBalance => 0;
 
     public bool AllowWithoutInvoice
@@ -136,7 +214,7 @@ public sealed class SalesReturnViewModel : ObservableObject
     public string InvoiceNumberText { get => _invoiceNumberText; set => SetProperty(ref _invoiceNumberText, value); }
     public string ReferenceNumber { get => _referenceNumber; set => SetProperty(ref _referenceNumber, value); }
     public SavedInvoice? Invoice => _invoice;
-    public bool CanEnterItems => _invoice is not null || AllowWithoutInvoice;
+    public bool CanEnterItems => IsEditable && (_invoice is not null || AllowWithoutInvoice);
 
     public string Customer { get => _customer; set => SetProperty(ref _customer, value); }
     public string CustomerEmail { get => _customerEmail; set => SetProperty(ref _customerEmail, value); }
@@ -210,17 +288,25 @@ public sealed class SalesReturnViewModel : ObservableObject
 
     private void PickInvoice()
     {
-        if (_dialogs.PickSalesInvoice(_store.Invoices) is { } invoice) SelectInvoice(invoice);
+        if (_dialogs.PickSalesInvoice(_store, _register) is { } invoice) SelectInvoice(invoice);
     }
 
     private void SelectInvoice(SavedInvoice invoice)
     {
         if (_invoice == invoice) return;
+        if (invoice.IsCanceled)
+        {
+            Error($"Invoice {invoice.Number} is canceled, so nothing can be returned against it.");
+            return;
+        }
         Lines.Clear();
         _invoice = invoice;
         AllowWithoutInvoice = false;
         InvoiceNumberText = invoice.Number;
         Customer = invoice.Customer;
+        CustomerEmail = invoice.CustomerEmail;
+        CustomerMobile = invoice.CustomerMobile;
+        ReferenceNumber = invoice.ReferenceNumber;
         OnPropertyChanged(nameof(Invoice));
         OnPropertyChanged(nameof(CanEnterItems));
         CommandManager.InvalidateRequerySuggested();
@@ -373,7 +459,23 @@ public sealed class SalesReturnViewModel : ObservableObject
             Error("No sales invoice is selected.");
             return;
         }
-        _dialogs.ShowInvoiceDetails(_invoice);
+        _dialogs.ShowInvoiceDetails(_invoice, _store, _register);
+    }
+
+    private void PickCustomer()
+    {
+        if (_dialogs.PickCustomer(_store) is not { } customer) return;
+        Customer = customer.Name;
+        CustomerEmail = customer.Email;
+        CustomerMobile = customer.Mobile;
+        Info($"Customer {customer.Name} selected.");
+    }
+
+    /// <summary>Sales Tax Detail: how the tax of the selected line is made up.</summary>
+    private void ShowSalesTaxDetail()
+    {
+        if (RequireSelection("Sales Tax Detail") is not { } line) return;
+        _dialogs.ShowTaxDefinition(line.Line);
     }
 
     // ================= Accept =================
@@ -381,6 +483,11 @@ public sealed class SalesReturnViewModel : ObservableObject
     /// <summary>Saves the return. Returns false (and shows why) when it cannot be saved.</summary>
     public bool Accept(bool print)
     {
+        if (IsViewMode)
+        {
+            if (print) Error("Printing is not built yet.");
+            return false;
+        }
         if (Lines.Count == 0)
         {
             Error("Add the items being returned first.");
@@ -392,13 +499,27 @@ public sealed class SalesReturnViewModel : ObservableObject
             return false;
         }
 
-        if (_invoice is not null)
-            foreach (var line in Lines) _invoice.RecordReturn(line.SourceIndex, line.Quantity);
-        if (_refundMode == RefundMode.Cash) _register.Cash -= GrandTotal;
-
-        var number = _store.TakeReturnNumber(_register.Location);
+        var record = _store.SaveReturn(new SalesReturnRecord
+        {
+            Number = ReturnNumber,
+            Date = DateTime.Now,
+            Invoice = _invoice,
+            Items = Lines.Select(l => new ReturnedItem(l.Line.Clone(), l.SourceIndex)).ToList(),
+            RefundMode = _refundMode == RefundMode.Cash ? "Return Cash" : "Issue StoreCredit",
+            CashRegister = _register.Name,
+            BusinessLocation = LocationName,
+            Warehouse = Warehouse,
+            Customer = Customer.Trim(),
+            CustomerInfo = _invoice?.CustomerInfo ?? _store.FindCustomer(Customer),
+            CustomerEmail = CustomerEmail.Trim(),
+            CustomerMobile = CustomerMobile.Trim(),
+            ReferenceNumber = ReferenceNumber.Trim(),
+            SalesExecutive = SalesExecutive.Trim(),
+            Notes = Notes.Trim(),
+        }, _register);
+        SavedRecord = record;
         var refund = _refundMode == RefundMode.Cash ? "paid in cash" : "issued as store credit";
-        SavedMessage = $"Sales return {number} saved: {GrandTotal:N2} {refund}." + (print ? " Printing is not built yet." : "");
+        SavedMessage = $"Sales return {record.Number} saved: {GrandTotal:N2} {refund}." + (print ? " Printing is not built yet." : "");
         Accepted?.Invoke(this, EventArgs.Empty);
         return true;
     }
@@ -430,6 +551,7 @@ public sealed class SalesReturnViewModel : ObservableObject
         OnPropertyChanged(nameof(TotalAmount));
         OnPropertyChanged(nameof(GrandTotal));
         OnPropertyChanged(nameof(RoundOffAmount));
+        OnPropertyChanged(nameof(ReturnableAmount));
     }
 
     private void Info(string message)

@@ -19,7 +19,37 @@ public partial class CompositeSalesReturnWindow : DialogBase
         vm.Accepted += (_, _) => DialogResult = true;
         vm.PropertyChanged += Vm_PropertyChanged;
         PreviewKeyDown += Window_PreviewKeyDown;
-        Loaded += (_, _) => InvoiceBox.Focus();
+        ApplyMode();
+        Loaded += (_, _) =>
+        {
+            if (vm.IsViewMode) LineGrid.Focus();
+            else InvoiceBox.Focus();
+        };
+    }
+
+    /// <summary>View Sales Return (0012): grey labels and links, Send buttons, Print/Close, tax columns hidden, "Total" column.
+    /// New Sales Return (0013): Send SMS disabled.</summary>
+    private void ApplyMode()
+    {
+        if (_vm.Mode == SalesReturnMode.New) SendSmsCheck.IsEnabled = false;
+        if (!_vm.IsViewMode) return;
+        var grey = (System.Windows.Media.Brush)FindResource("KeyHintBrush");
+        foreach (var label in new[] { LocationLabel, NumberLabel, DateLabel, NumberLink, DateLink })
+        {
+            label.Foreground = grey;
+            label.FontWeight = FontWeights.Normal;
+        }
+        SelectInvoiceGroup.IsEnabled = false;
+        SendEmailCheck.Visibility = Visibility.Collapsed;
+        SendSmsCheck.Visibility = Visibility.Collapsed;
+        SendEmailButton.Visibility = Visibility.Visible;
+        SendSmsButton.Visibility = Visibility.Visible;
+        PrintButton.Content = "Print (F5)";
+        PrintButton.MinWidth = 90;
+        CloseButton.Content = "Close";
+        AmountColumn.Header = "Total";
+        foreach (var column in new[] { BasicPriceColumn, BasicTaxColumn, TaxTypeColumn, TaxPercentColumn })
+            column.Visibility = Visibility.Collapsed;
     }
 
     protected override void Accept() => _vm.Accept(print: false);

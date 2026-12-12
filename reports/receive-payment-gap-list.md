@@ -1,0 +1,26 @@
+# SmartPOSv1 Receive Payment screen: gap list
+
+Compared on 12 Dec 2026 against `HDPOS_Investigation/screenshots/04_Receive_Payment/0014_Receive_Payment_Open.jpg`.
+
+| Ref | Screen | SmartPOSv1 file |
+|---|---|---|
+| 0014 | Receive Payment | `Views/ReceivePaymentWindow.xaml(.cs)`, `ViewModels/ReceivePaymentViewModel.cs` (new); payment tabs shared with Pay Now in `Views/PaymentTabs.xaml(.cs)` and `ViewModels/PaymentDetailViewModel.cs` |
+
+Not built or run, so **untested** until built on Windows. Shot is 1019 px wide (1 px ≈ 1.88 WPF units).
+
+## Fixed
+| Area | Was | Now (matches reference) |
+|---|---|---|
+| Tool strip "Receive Payments" | said "not built yet" | opens Receive Payment (930×716) |
+| Header | n/a | Received Payment Number and Date as links, Business Location, cash register box (disabled) |
+| Customer Info | n/a | Customer link / box / "..." (Alt+C) opening Customer Manager, Email, Mobile, Send Email check |
+| Invoice Info | n/a | tiles (alert, view, select all, unselect all, adjust) and grid: tick, Invoice Number, Invoice Date, Days Due, Pending Amount, penalty columns, Adjusted Amount, Balance |
+| Payment Detail | n/a | Total Selected Payable (olive), tabs in the reference order Cash, Card, Store Credit, Discount, Gift Card, Bank Transfer, Cheque, Food Coupon, Exchange, Finance with ◀ ▶ scroll buttons; Pending; Remaining Amount After This Payment; Note + Pick Message; commission; Total Received; Returnable; F4 keep as advance |
+| Buttons | n/a | Save & Print (F5), Save (F8), Cancel |
+| Logic | n/a | money received is spread over the ticked invoices oldest first; receipt number comes from the store counter; invoices show the payment in Sales Invoice Details |
+
+## Still different / guessed
+- The alert tile's purpose isn't visible; it selects invoices more than 30 days overdue (guess).
+- Penalty columns always show 0.00 and Other Pending Amount is 0.00 (no penalty data).
+- Discount, Exchange and Finance tab contents are not visible in the reference; Discount has one amount box, Exchange and Finance say "not built yet".
+- Printing is not built; Save & Print saves and says so.

@@ -2,51 +2,254 @@
               xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
               xmlns:v="clr-namespace:SmartPOSv1.Views"
-              Title="Sales Invoice" Width="760" Height="440" SizeToContent="Manual" ResizeMode="CanResize">
-    <DockPanel Margin="8">
-        <Grid DockPanel.Dock="Top" Margin="0,0,0,6">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="20"/>
-                <RowDefinition Height="20"/>
-            </Grid.RowDefinitions>
-            <TextBlock Text="Invoice Number :" Style="{StaticResource BoldLabel}"/>
-            <TextBlock x:Name="NumberText" Grid.Column="1" VerticalAlignment="Center"/>
-            <TextBlock Grid.Column="2" Text="Invoice Date :" Style="{StaticResource BoldLabel}"/>
-            <TextBlock x:Name="DateText" Grid.Column="3" VerticalAlignment="Center"/>
-            <TextBlock Grid.Row="1" Text="Customer :" Style="{StaticResource BoldLabel}"/>
-            <TextBlock x:Name="CustomerText" Grid.Row="1" Grid.Column="1" VerticalAlignment="Center"/>
-            <TextBlock Grid.Row="1" Grid.Column="2" Text="Cash Register :" Style="{StaticResource BoldLabel}"/>
-            <TextBlock x:Name="RegisterText" Grid.Row="1" Grid.Column="3" VerticalAlignment="Center"/>
-        </Grid>
+              Title="Sales Invoice Details" Width="1200" Height="760"
+              SizeToContent="Manual" ResizeMode="CanResize" WindowState="Maximized" FontSize="11">
+    <!-- Reference: HDPOS_Investigation/screenshots/02_Sales_Invoice_Manager/0008 (1456 wide, 1 px ≈ 1.32 WPF units).
+         Coordinates below are WPF units from the window's client area. -->
+    <v:DialogBase.Resources>
+        <Style x:Key="L" TargetType="TextBlock" BasedOn="{StaticResource FormLabel}">
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="TextAlignment" Value="Right"/>
+        </Style>
+        <Style x:Key="V" TargetType="TextBlock" BasedOn="{StaticResource FormValue}">
+            <Setter Property="Margin" Value="0"/>
+        </Style>
+        <Style x:Key="LinkL" TargetType="Button" BasedOn="{StaticResource FormLinkLabel}">
+            <Setter Property="Margin" Value="0"/>
+        </Style>
+        <Style x:Key="SmallLookup" TargetType="Button" BasedOn="{StaticResource WinButton}">
+            <Setter Property="Width" Value="20"/>
+            <Setter Property="Content" Value="..."/>
+            <Setter Property="Focusable" Value="False"/>
+        </Style>
+    </v:DialogBase.Resources>
 
-        <DockPanel DockPanel.Dock="Bottom" Margin="0,6,0,0">
-            <Button DockPanel.Dock="Right" Content="Close" IsCancel="True" Style="{StaticResource DialogButton}" MinWidth="72"/>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="208"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="320"/>
+            <RowDefinition Height="34"/>
+        </Grid.RowDefinitions>
+
+        <!-- ===== Tool bar: 20 tiles in groups of 3 / 12 / 2 / 2 / 1 ===== -->
+        <DockPanel VerticalAlignment="Top" Height="40" Margin="2,6,6,0">
+            <Button DockPanel.Dock="Right" Style="{StaticResource HelpTile}" ToolTip="Shortcut keys" Click="Help_Click"/>
             <StackPanel Orientation="Horizontal">
-                <TextBlock Text="Grand Total :" Style="{StaticResource BoldLabel}"/>
-                <TextBlock x:Name="TotalText" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,20,0"/>
-                <TextBlock Text="Tax :" Style="{StaticResource BoldLabel}"/>
-                <TextBlock x:Name="TaxText" VerticalAlignment="Center" Margin="0,0,20,0"/>
-                <TextBlock Text="Payment :" Style="{StaticResource BoldLabel}"/>
-                <TextBlock x:Name="PaymentText" VerticalAlignment="Center"/>
+                <Button x:Name="ReceiveTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sid_receive.png" Tag="/Assets/Toolbar/sid_receive_off.png" ToolTip="Receive Payment" Click="ReceivePayment_Click"/>
+                <Button x:Name="LedgerTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sid_ledger.png" Tag="/Assets/Toolbar/sid_ledger_off.png" ToolTip="Customer Ledger" Click="Ledger_Click"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sid_return_details.png" Tag="/Assets/Toolbar/sid_return_details_off.png" ToolTip="Sales Return Details" Click="ReturnDetails_Click"/>
+                <Rectangle Width="20"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sid_add_label.png" Tag="/Assets/Toolbar/sid_add_label_off.png" ToolTip="Add Selected Item Label" IsEnabled="False"/>
+                <Button x:Name="DeliveredTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_delivered.png" Tag="/Assets/Toolbar/sim_delivered_off.png" ToolTip="Mark as Delivered" Click="MarkDelivered_Click"/>
+                <Button x:Name="NotDeliveredTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_not_delivered.png" Tag="/Assets/Toolbar/sim_not_delivered_off.png" ToolTip="Mark As Not Delivered" Click="MarkNotDelivered_Click"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sid_measuring.png" Tag="/Assets/Toolbar/sid_measuring_off.png" ToolTip="Show Measuring Denomination" IsEnabled="False"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sid_delivery_details.png" Tag="/Assets/Toolbar/sid_delivery_details_off.png" ToolTip="Invoice Delivery Details" Click="DeliveryDetails_Click"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_export_grn.png" Tag="/Assets/Toolbar/sim_export_grn_off.png" ToolTip="Export Invoice Item For GRN" Click="NotBuilt_Click"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_export_grn_full.png" Tag="/Assets/Toolbar/sim_export_grn_full_off.png" ToolTip="Complete Export Invoice Item For GRN" Click="NotBuilt_Click"/>
+                <Button x:Name="ReturnItemTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sid_return_details.png" Tag="/Assets/Toolbar/sid_return_details_off.png" ToolTip="Return Selected Item" Click="NotBuilt_Click"/>
+                <Button x:Name="TaxTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sid_tax_detail.png" Tag="/Assets/Toolbar/sid_tax_detail_off.png" ToolTip="Show Tax Detail" Click="TaxDetail_Click"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sid_composite_return.png" Tag="/Assets/Toolbar/sid_composite_return_off.png" ToolTip="View Composite Sales Return" Click="NotBuilt_Click"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sid_batch_qty.png" Tag="/Assets/Toolbar/sid_batch_qty_off.png" ToolTip="View Batch Quantity" IsEnabled="False"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sid_item_manager.png" Tag="/Assets/Toolbar/sid_item_manager_off.png" ToolTip="Show Item Manager" Click="NotBuilt_Click"/>
+                <Rectangle Width="20"/>
+                <Button x:Name="ChangeCustomerTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_change_customer.png" Tag="/Assets/Toolbar/sim_change_customer_off.png" ToolTip="Change Customer" Click="NotBuilt_Click"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sid_package.png" Tag="/Assets/Toolbar/sid_package_off.png" ToolTip="View Package Definition" IsEnabled="False"/>
+                <Rectangle Width="20"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_invoice_kots.png" Tag="/Assets/Toolbar/sim_invoice_kots_off.png" ToolTip="Show KOTs" Click="NotBuilt_Click"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sid_time_token.png" Tag="/Assets/Toolbar/sid_time_token_off.png" ToolTip="View Related time Token" Click="NotBuilt_Click"/>
+                <Rectangle Width="20"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sid_customer_item.png" Tag="/Assets/Toolbar/sid_customer_item_off.png" ToolTip="View Customer Item" Click="NotBuilt_Click"/>
             </StackPanel>
         </DockPanel>
 
-        <DataGrid x:Name="LineGrid" Style="{StaticResource HdGrid}" RowHeight="28" FontSize="14" ColumnHeaderHeight="40">
+        <!-- ===== Invoice header fields (three columns) ===== -->
+        <Canvas>
+            <!-- Column 1: labels end at x121 -->
+            <TextBlock Canvas.Left="0" Canvas.Top="61" Width="121" Style="{StaticResource L}" Text="Business Location :"/>
+            <TextBox x:Name="LocationBox" Canvas.Left="128" Canvas.Top="57" Width="221" Style="{StaticResource FormBox}" IsReadOnly="True" Focusable="False"/>
+            <Button Canvas.Left="356" Canvas.Top="57" Style="{StaticResource SmallLookup}" ToolTip="Business Location" Click="NotBuilt_Click"/>
+            <TextBlock Canvas.Left="0" Canvas.Top="86" Width="121" Style="{StaticResource L}" Text="Payment Status :"/>
+            <TextBlock x:Name="PaymentStatusText" Canvas.Left="132" Canvas.Top="86" Style="{StaticResource V}"/>
+            <TextBlock Canvas.Left="0" Canvas.Top="106" Width="121" Style="{StaticResource L}" Text="Invoice Number :"/>
+            <TextBlock x:Name="NumberText" Canvas.Left="132" Canvas.Top="106" Style="{StaticResource V}" Foreground="{StaticResource ValueBlueBrush}"/>
+            <TextBlock Canvas.Left="0" Canvas.Top="127" Width="121" Style="{StaticResource L}" Text="Estimate Number :"/>
+            <TextBlock x:Name="EstimateText" Canvas.Left="132" Canvas.Top="127" Style="{StaticResource V}"/>
+            <TextBlock Canvas.Left="0" Canvas.Top="147" Width="121" Style="{StaticResource L}" Text="ABD Number :"/>
+            <TextBlock x:Name="AbdText" Canvas.Left="132" Canvas.Top="147" Style="{StaticResource V}"/>
+            <Grid Canvas.Left="0" Canvas.Top="166" Width="121">
+                <Button Style="{StaticResource LinkL}" Content="Customer Name :" ToolTip="Show the customer's details" Click="CustomerLink_Click"/>
+            </Grid>
+            <TextBlock x:Name="CustomerText" Canvas.Left="132" Canvas.Top="167" Width="230" Style="{StaticResource V}"/>
+            <Grid Canvas.Left="0" Canvas.Top="186" Width="121">
+                <Button Style="{StaticResource LinkL}" Content="Finance Agency :" ToolTip="Finance Agency" Click="NotBuilt_Click"/>
+            </Grid>
+            <TextBlock x:Name="FinanceText" Canvas.Left="132" Canvas.Top="187" Style="{StaticResource V}"/>
+
+            <!-- Column 2: labels end at x388 -->
+            <TextBlock Canvas.Left="200" Canvas.Top="92" Width="188" Style="{StaticResource L}" Text="Invoice Date :"/>
+            <TextBlock x:Name="DateText" Canvas.Left="393" Canvas.Top="92" Style="{StaticResource V}" Foreground="{StaticResource ValueBlueBrush}"/>
+            <TextBlock Canvas.Left="200" Canvas.Top="110" Width="188" Style="{StaticResource L}" Text="Goods Delivered :"/>
+            <CheckBox x:Name="DeliveredCheck" Canvas.Left="393" Canvas.Top="109" IsEnabled="False"/>
+            <TextBlock Canvas.Left="200" Canvas.Top="130" Width="188" Style="{StaticResource L}" Text="Reference Number :"/>
+            <TextBlock x:Name="ReferenceText" Canvas.Left="393" Canvas.Top="130" Style="{StaticResource V}"/>
+            <TextBlock Canvas.Left="200" Canvas.Top="148" Width="188" Style="{StaticResource L}" Text="Loyalty Points Given :"/>
+            <TextBlock x:Name="LoyaltyText" Canvas.Left="393" Canvas.Top="148" Style="{StaticResource V}" Text="0.00"/>
+
+            <!-- Column 3: labels end at x688 -->
+            <TextBlock Canvas.Left="500" Canvas.Top="63" Width="188" Style="{StaticResource L}" Text="Cash Register :"/>
+            <TextBox x:Name="RegisterBox" Canvas.Left="699" Canvas.Top="59" Width="215" Style="{StaticResource FormBox}" IsReadOnly="True" Focusable="False"/>
+            <Button Canvas.Left="921" Canvas.Top="59" Style="{StaticResource SmallLookup}" ToolTip="Cash Register" Click="NotBuilt_Click"/>
+            <TextBlock Canvas.Left="500" Canvas.Top="88" Width="188" Style="{StaticResource L}" Text="Payment Type :"/>
+            <TextBlock x:Name="PaymentTypeText" Canvas.Left="699" Canvas.Top="88" Style="{StaticResource V}"/>
+            <TextBlock Canvas.Left="500" Canvas.Top="111" Width="188" Style="{StaticResource L}" Text="Email Invoice :"/>
+            <TextBox x:Name="EmailBox" Canvas.Left="699" Canvas.Top="107" Width="241" Style="{StaticResource FormBox}"/>
+            <Button Canvas.Left="944" Canvas.Top="107" Width="42" Style="{StaticResource WinButton}" Content="Send" ToolTip="Email Invoice" Click="Send_Click"/>
+            <TextBlock Canvas.Left="500" Canvas.Top="135" Width="188" Style="{StaticResource L}" Text="Sms Invoice :"/>
+            <TextBox x:Name="SmsBox" Canvas.Left="699" Canvas.Top="131" Width="241" Style="{StaticResource FormBox}"/>
+            <Button Canvas.Left="944" Canvas.Top="131" Width="42" Style="{StaticResource WinButton}" Content="Send" ToolTip="Sms Invoice" Click="Send_Click"/>
+            <TextBlock Canvas.Left="500" Canvas.Top="160" Width="188" Style="{StaticResource L}" Text="Payment Cleared Date :"/>
+            <TextBlock x:Name="ClearedDateText" Canvas.Left="699" Canvas.Top="160" Style="{StaticResource V}"/>
+        </Canvas>
+
+        <!-- ===== Invoice lines ===== -->
+        <DataGrid x:Name="LineGrid" Grid.Row="1" Style="{StaticResource HdListGrid}" RowHeight="33" FontSize="22" ColumnHeaderHeight="58"
+                  BorderThickness="0,1,0,1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                  SelectionChanged="LineGrid_SelectionChanged" MouseDoubleClick="LineGrid_MouseDoubleClick">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="S No." Width="44" Binding="{Binding SerialNo}" ElementStyle="{StaticResource TextCell}"/>
-                <DataGridTextColumn Header="Barcode" Width="90" Binding="{Binding Product.Code}" ElementStyle="{StaticResource TextCell}"/>
-                <DataGridTextColumn Header="Item Name" Width="*" Binding="{Binding Product.Name}" ElementStyle="{StaticResource TextCell}"/>
-                <DataGridTextColumn Header="Qty / Weight" Width="70" Binding="{Binding Quantity, StringFormat=0.###}" ElementStyle="{StaticResource NumberCell}"/>
-                <DataGridTextColumn Header="Unit Price with Tax" Width="110" Binding="{Binding UnitPrice, StringFormat=N2}" ElementStyle="{StaticResource NumberCell}"/>
-                <DataGridTextColumn Header="Discount" Width="80" Binding="{Binding Discount, StringFormat=N2}" ElementStyle="{StaticResource NumberCell}"/>
-                <DataGridTextColumn Header="Total with Tax" Width="110" Binding="{Binding LineTotal, StringFormat=N2}" ElementStyle="{StaticResource NumberCell}"/>
+                <DataGridTextColumn Header="S No." Width="62" Binding="{Binding SerialNo}" ElementStyle="{StaticResource CenterCell}"/>
+                <DataGridTextColumn Header="Barcode" Width="99" Binding="{Binding Barcode}" ElementStyle="{StaticResource TextCell}"/>
+                <DataGridTextColumn Header="Item Name" Width="*" MinWidth="200" Binding="{Binding ItemName}" ElementStyle="{StaticResource TextCell}"/>
+                <DataGridTextColumn Header="Basic Price" Width="100" Binding="{Binding BasicPrice, StringFormat=N2}" ElementStyle="{StaticResource NumberCell}"/>
+                <DataGridTextColumn Header="Unit Tax Amount" Width="100" Binding="{Binding UnitTaxAmount, StringFormat=N2}" ElementStyle="{StaticResource NumberCell}"/>
+                <DataGridTextColumn Header="Tax Type" Width="99" Binding="{Binding TaxType}" ElementStyle="{StaticResource TextCell}"/>
+                <DataGridTextColumn Header="Tax Percent" Width="79" Binding="{Binding TaxPercent}" ElementStyle="{StaticResource NumberCell}"/>
+                <DataGridTextColumn Header="Unit Price" Width="80" Binding="{Binding UnitPrice, StringFormat=N2}" ElementStyle="{StaticResource NumberCell}"/>
+                <DataGridTextColumn Header="Qty / Weight" Width="80" Binding="{Binding Quantity, StringFormat=0.###}" ElementStyle="{StaticResource NumberCell}"/>
+                <DataGridTextColumn Header="Measuring Unit" Width="99" Binding="{Binding Unit}" ElementStyle="{StaticResource TextCell}"/>
+                <DataGridTextColumn Header="Discounted Amount" Width="100" Binding="{Binding Discount, StringFormat=N2}" ElementStyle="{StaticResource NumberCell}"/>
+                <DataGridTextColumn Header="Spot Discount Reason" Width="102" Binding="{Binding SpotDiscountReason}" ElementStyle="{StaticResource TextCell}"/>
+                <DataGridTextColumn Header="Total" Width="79" Binding="{Binding Total, StringFormat=N2}" ElementStyle="{StaticResource NumberCell}"/>
+                <DataGridTextColumn Header="Total Tax Amount" Width="103" Binding="{Binding TotalTax, StringFormat=N2}" ElementStyle="{StaticResource NumberCell}"/>
             </DataGrid.Columns>
         </DataGrid>
-    </DockPanel>
+
+        <!-- ===== Lower part: other details, payments, pending box, totals ===== -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="122"/>
+                <ColumnDefinition Width="272"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="186"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Other details, two columns: labels end at x202 and x488 -->
+            <Canvas Grid.ColumnSpan="2">
+                <Grid Canvas.Left="0" Canvas.Top="5" Width="202">
+                    <Button Style="{StaticResource LinkL}" Content="Item Sales Executive Name :" Click="NotBuilt_Click" ToolTip="Item Sales Executive"/>
+                </Grid>
+                <TextBlock x:Name="ItemExecutiveText" Canvas.Left="218" Canvas.Top="5" Style="{StaticResource V}" Text="-----"/>
+                <TextBlock Canvas.Left="0" Canvas.Top="26" Width="202" Style="{StaticResource L}" Text="Item Sales Commission Amount :"/>
+                <TextBlock x:Name="ItemCommissionText" Canvas.Left="218" Canvas.Top="26" Style="{StaticResource V}" Text="0.00"/>
+                <Grid Canvas.Left="0" Canvas.Top="47" Width="202">
+                    <Button Style="{StaticResource LinkL}" Content="Invoice Sales Executive Name :" Click="NotBuilt_Click" ToolTip="Invoice Sales Executive"/>
+                </Grid>
+                <TextBlock x:Name="InvoiceExecutiveText" Canvas.Left="218" Canvas.Top="47" Style="{StaticResource V}" Text="-----"/>
+                <TextBlock Canvas.Left="0" Canvas.Top="68" Width="202" Style="{StaticResource L}" Text="Invoice Sales Commission Amount :"/>
+                <TextBlock x:Name="InvoiceCommissionText" Canvas.Left="218" Canvas.Top="68" Style="{StaticResource V}" Text="0.00"/>
+                <TextBlock Canvas.Left="0" Canvas.Top="88" Width="202" Style="{StaticResource L}" Text="Spot Discount Reason :"/>
+                <TextBlock x:Name="SpotReasonText" Canvas.Left="218" Canvas.Top="88" Style="{StaticResource V}"/>
+                <TextBlock Canvas.Left="0" Canvas.Top="108" Width="202" Style="{StaticResource L}" Text="Spot Discount Amount :"/>
+                <TextBlock x:Name="SpotAmountText" Canvas.Left="218" Canvas.Top="108" Style="{StaticResource V}" Text="0.00"/>
+                <TextBlock Canvas.Left="0" Canvas.Top="128" Width="202" Style="{StaticResource L}" Text="Creator Name :"/>
+                <TextBlock x:Name="CreatorText" Canvas.Left="218" Canvas.Top="128" Style="{StaticResource V}"/>
+                <TextBlock Canvas.Left="0" Canvas.Top="149" Width="202" Style="{StaticResource L}" Text="Note :"/>
+                <TextBlock x:Name="NoteText" Canvas.Left="218" Canvas.Top="149" Width="260" Style="{StaticResource V}"/>
+
+                <TextBlock Canvas.Left="300" Canvas.Top="4" Width="188" Style="{StaticResource L}" Text="Additional Tax Amount :"/>
+                <TextBlock Canvas.Left="501" Canvas.Top="4" Style="{StaticResource V}" Text="0.00"/>
+                <TextBlock Canvas.Left="300" Canvas.Top="24" Width="188" Style="{StaticResource L}" Text="Freight Charge Amount :"/>
+                <TextBlock Canvas.Left="501" Canvas.Top="24" Style="{StaticResource V}" Text="0.00"/>
+                <TextBlock Canvas.Left="300" Canvas.Top="44" Width="188" Style="{StaticResource L}" Text="Packing Charge Amount :"/>
+                <TextBlock Canvas.Left="501" Canvas.Top="44" Style="{StaticResource V}" Text="0.00"/>
+                <TextBlock Canvas.Left="300" Canvas.Top="64" Width="188" Style="{StaticResource L}" Text="Delivery Date :"/>
+                <TextBlock Canvas.Left="501" Canvas.Top="64" Style="{StaticResource V}" Text="-----"/>
+                <TextBlock Canvas.Left="300" Canvas.Top="86" Width="188" Style="{StaticResource L}" Text="Delivery Time Slot :"/>
+                <TextBlock Canvas.Left="501" Canvas.Top="86" Style="{StaticResource V}" Text="-----"/>
+                <TextBlock Canvas.Left="300" Canvas.Top="106" Width="188" Style="{StaticResource L}" Text="CC Commission Amount :"/>
+                <TextBlock Canvas.Left="501" Canvas.Top="106" Style="{StaticResource V}" Text="0.00"/>
+                <TextBlock Canvas.Left="300" Canvas.Top="126" Width="188" Style="{StaticResource L}" Text="FC Commission Amount :"/>
+                <TextBlock Canvas.Left="501" Canvas.Top="126" Style="{StaticResource V}" Text="0.00"/>
+            </Canvas>
+
+            <!-- Payments received -->
+            <DataGrid x:Name="PaymentGrid" Grid.Row="1" Style="{StaticResource HdListGrid}" RowHeight="33" FontSize="22" ColumnHeaderHeight="58"
+                      HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Date" Width="141" Binding="{Binding Date, StringFormat=dd/MM/yyyy}" ElementStyle="{StaticResource TextCell}"/>
+                    <DataGridTextColumn Header="Amount" Width="79" Binding="{Binding Amount, StringFormat=N2}" ElementStyle="{StaticResource TextCell}"/>
+                    <DataGridTextColumn Header="Payment Mode" Width="76" Binding="{Binding Mode}" ElementStyle="{StaticResource TextCell}"/>
+                    <DataGridTextColumn Header="Bank Name" Width="124" Binding="{Binding BankName}" ElementStyle="{StaticResource TextCell}"/>
+                    <DataGridTextColumn Header="Cheque Number" Width="75" Binding="{Binding ChequeNumber}" ElementStyle="{StaticResource TextCell}"/>
+                    <DataGridTextColumn Header="Gift Card Number" Width="100" Binding="{Binding GiftCardNumber}" ElementStyle="{StaticResource TextCell}"/>
+                    <DataGridTextColumn Header="Narration" Width="*" MinWidth="120" Binding="{Binding Narration}" ElementStyle="{StaticResource TextCell}"/>
+                    <DataGridTextColumn Header="Card Holder name" Width="125" Binding="{Binding CardHolderName}" ElementStyle="{StaticResource TextCell}"/>
+                    <DataGridTextColumn Header="Approval Number" Width="102" Binding="{Binding ApprovalNumber}" ElementStyle="{StaticResource TextCell}"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <!-- Pending box -->
+            <GroupBox Grid.Row="1" Grid.Column="1" Header="Pending" Margin="2,0,2,0" Padding="2,0" BorderBrush="#D5DFE5">
+                <StackPanel>
+                    <TextBlock Text="Pending Amount" FontWeight="Bold" Margin="0,1,0,0"/>
+                    <TextBlock x:Name="PendingText" HorizontalAlignment="Center" Margin="0,10,0,0"/>
+                    <TextBlock Text="Returned Amount in Sales Return" FontWeight="Bold" TextWrapping="Wrap" Margin="0,12,0,0"/>
+                    <TextBlock x:Name="ReturnedText" HorizontalAlignment="Center" Margin="0,10,0,0"/>
+                </StackPanel>
+            </GroupBox>
+
+            <!-- Offers and totals -->
+            <Canvas Grid.Column="2" Grid.RowSpan="2">
+                <Border Canvas.Left="2" Canvas.Top="0" Width="268" Height="40" BorderBrush="{StaticResource OfferPanelBorderBrush}" BorderThickness="1">
+                    <TextBlock x:Name="OfferText" Margin="3,2" TextWrapping="Wrap" Text="There are no offers applied to the selected item."/>
+                </Border>
+                <TextBlock Canvas.Left="0" Canvas.Top="69" Width="112" Style="{StaticResource L}" FontWeight="Normal" Text="Tax Included :"/>
+                <Border Canvas.Left="119" Canvas.Top="63" Width="145" Height="25" Style="{StaticResource AmountBox}" Background="{StaticResource TaxIncludedBrush}">
+                    <TextBlock x:Name="TaxIncludedText" Style="{StaticResource AmountText}"/>
+                </Border>
+                <TextBlock Canvas.Left="0" Canvas.Top="101" Width="112" Style="{StaticResource L}" FontWeight="Normal" Text="Discount Amount :"/>
+                <Border Canvas.Left="119" Canvas.Top="95" Width="145" Height="25" Style="{StaticResource AmountBox}" Background="{StaticResource DiscountBrush}">
+                    <TextBlock x:Name="DiscountText" Style="{StaticResource AmountText}"/>
+                </Border>
+                <TextBlock Canvas.Left="0" Canvas.Top="134" Width="112" Style="{StaticResource L}" FontWeight="Normal" Text="RoundOff Amount :"/>
+                <Border Canvas.Left="119" Canvas.Top="128" Width="145" Height="25" Style="{StaticResource AmountBox}" Background="{StaticResource RoundOffBrush}">
+                    <TextBlock x:Name="RoundOffText" Style="{StaticResource AmountText}"/>
+                </Border>
+                <TextBlock Canvas.Left="0" Canvas.Top="169" Width="72" Style="{StaticResource L}" FontSize="14.67" Text="Total :"/>
+                <Border Canvas.Left="79" Canvas.Top="164" Width="185" Height="29" Style="{StaticResource AmountBox}" Background="{StaticResource TotalBrush}">
+                    <TextBlock x:Name="TotalText" Style="{StaticResource AmountText}" FontSize="14"/>
+                </Border>
+                <Grid Canvas.Left="0" Canvas.Top="215" Width="152">
+                    <Button Style="{StaticResource LinkL}" Content="Quantity Total :" ToolTip="Quantity of each item" Click="QuantityLink_Click"/>
+                </Grid>
+                <Border Canvas.Left="159" Canvas.Top="211" Width="105" Height="22" Style="{StaticResource AmountBox}" Background="{StaticResource QuantityBrush}">
+                    <TextBlock x:Name="QuantityText" Style="{StaticResource AmountText}"/>
+                </Border>
+                <TextBlock Canvas.Left="0" Canvas.Top="249" Width="152" Style="{StaticResource L}" FontWeight="Normal" Text="Number of Items :"/>
+                <Border Canvas.Left="159" Canvas.Top="245" Width="105" Height="22" Style="{StaticResource AmountBox}" Background="{StaticResource QuantityBrush}">
+                    <TextBlock x:Name="ItemCountText" Style="{StaticResource AmountText}"/>
+                </Border>
+            </Canvas>
+        </Grid>
+
+        <!-- ===== Footer buttons ===== -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,25,0">
+            <Button Content="Print Delivery Challan (F7)" Style="{StaticResource DialogButton}" Width="152" Height="22" FontSize="11" Padding="2,0" Click="PrintChallan_Click"/>
+            <Button Content="Print as Original Invoice (F8)" Style="{StaticResource DialogButton}" Width="158" Height="22" FontSize="11" Padding="2,0" Click="Accept_Click"/>
+            <Button Content="Cancel" Style="{StaticResource DialogButton}" MinWidth="76" Width="76" Height="22" FontSize="11" IsCancel="True"/>
+        </StackPanel>
+    </Grid>
 </v:DialogBase>

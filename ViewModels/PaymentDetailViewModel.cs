@@ -1,0 +1,364 @@
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Globalization;
+using System.Runtime.CompilerServices;
+using System.Windows.Input;
+using SmartPOSv1.Infrastructure;
+using SmartPOSv1.Models;
+
+namespace SmartPOSv1.ViewModels;
+
+/// <summary>One gift card row on the Gift Card tab (05_Test_Sale_Workflow/0040).</summary>
+public sealed class GiftCardRow : ObservableObject
+{
+    private string _number = "";
+    private decimal _amount;
+    private decimal _usedAmount;
+
+    public string Number { get => _number; set => SetProperty(ref _number, value); }
+    public decimal Amount { get => _amount; set => SetProperty(ref _amount, value); }
+    public decimal UsedAmount { get => _usedAmount; set => SetProperty(ref _usedAmount, value); }
+}
+
+/// <summary>One tender shown on the right of the payment panel, e.g. "Cash :  500.00" (0044).</summary>
+public sealed record TenderLine(string Mode, decimal Amount)
+{
+    public string Caption => $"{Mode} :";
+}
+
+/// <summary>
+/// The "Payment Detail" tabs shared by Pay Now (05_Test_Sale_Workflow/0034-0044) and Receive Payment (04_Receive_Payment/0014):
+/// one amount per way of paying, the pending amount, total received, returnable balance (change) and commission.
+/// Only cash may go above the amount due; the extra is the returnable balance.
+/// </summary>
+public sealed class PaymentDetailViewModel : ObservableObject
+{
+    private decimal _payable;
+    private Customer? _customer;
+    private decimal? _availableCredit;
+    private string _cashText = "";
+    private string _cardAmountText = "";
+    private string _cardHolderName = "";
+    private string _cardBankName = "";
+    private string _cardApprovalNumber = "";
+    private string _cardCommissionText = "0.00";
+    private string _chequeAmountText = "";
+    private string _chequeNumber = "";
+    private string _chequeBankName = "";
+    private DateTime? _chequeDate = DateTime.Today;
+    private string _storeCreditText = "";
+    private string _advanceText = "";
+    private string _approvedPendingText = "";
+    private bool _useFinanceAgency;
+    private GiftCardRow? _selectedGiftCard;
+    private string _bankTransferAmountText = "";
+    private string _bankTransferBankName = "";
+    private string _bankAccount = "";
+    private DateTime? _transferDate = DateTime.Today;
+    private string _bankTransferApproval = "";
+    private string _foodCouponText = "";
+    private string _foodCouponCommissionText = "0.00";
+    private string _discountText = "";
+
+    public PaymentDetailViewModel()
+    {
+        FillCommand = new RelayCommand(p => Fill(p as string ?? "Cash"), _ => IsActive);
+        AddGiftCardCommand = new RelayCommand(AddGiftCard, () => IsActive);
+        RemoveGiftCardCommand = new RelayCommand(RemoveGiftCard, () => SelectedGiftCard is not null);
+        GiftCards.CollectionChanged += (_, e) =>
+        {
+            if (e.NewItems is not null) foreach (GiftCardRow row in e.NewItems) row.PropertyChanged += (_, _) => Recalculate();
+            Recalculate();
+        };
+    }
+
+    // ---- Set by the owning window ----
+
+    /// <summary>Amount the tenders have to cover (invoice total, or the selected invoices' pending total).</summary>
+    public decimal Payable
+    {
+        get => _payable;
+        set
+        {
+            if (SetProperty(ref _payable, value)) Recalculate();
+        }
+    }
+
+    /// <summary>Customer whose store credit, advance and credit limit the tabs use. Null for a walk-in sale.</summary>
+    public Customer? Customer
+    {
+        get => _customer;
+        set
+        {
+            if (!SetProperty(ref _customer, value)) return;
+            OnPropertyChanged(nameof(StoreCreditAvailable));
+            OnPropertyChanged(nameof(AdvanceAvailable));
+            OnPropertyChanged(nameof(HasCustomer));
+            Recalculate();
+        }
+    }
+
+    public bool HasCustomer => Customer is not null;
+
+    /// <summary>How much more the customer may owe (Approved Pending). Null means no limit is checked.</summary>
+    public decimal? AvailableCredit { get => _availableCredit; set => SetProperty(ref _availableCredit, value); }
+
+    /// <summary>False until there is something to pay (Receive Payment greys the tabs until invoices are selected).</summary>
+    public bool IsActive => Payable > 0;
+
+    // ---- Cash ----
+    public string CashText { get => _cashText; set => SetText(ref _cashText, value); }
+
+    // ---- Card ----
+    public string CardAmountText { get => _cardAmountText; set => SetText(ref _cardAmountText, value); }
+    public string CardHolderName { get => _cardHolderName; set => SetProperty(ref _cardHolderName, value); }
+    public string CardBankName { get => _cardBankName; set => SetProperty(ref _cardBankName, value); }
+    public string CardApprovalNumber { get => _cardApprovalNumber; set => SetProperty(ref _cardApprovalNumber, value); }
+    public string CardCommissionText { get => _cardCommissionText; set => SetText(ref _cardCommissionText, value); }
+    public decimal CardCommission => Commission(Amount(_cardAmountText), _cardCommissionText);
+
+    // ---- Cheque ----
+    public string ChequeAmountText { get => _chequeAmountText; set => SetText(ref _chequeAmountText, value); }
+    public string ChequeNumber { get => _chequeNumber; set => SetProperty(ref _chequeNumber, value); }
+    public string ChequeBankName { get => _chequeBankName; set => SetProperty(ref _chequeBankName, value); }
+    public DateTime? ChequeDate { get => _chequeDate; set => SetProperty(ref _chequeDate, value); }
+
+    // ---- Store Credit / Advance Amount ----
+    public decimal StoreCreditAvailable => Customer?.StoreCredit ?? 0;
+    public string StoreCreditText { get => _storeCreditText; set => SetText(ref _storeCreditText, value); }
+    public decimal AdvanceAvailable => Customer?.AdvanceAmount ?? 0;
+    public string AdvanceText { get => _advanceText; set => SetText(ref _advanceText, value); }
+
+    // ---- Approved Pending ----
+    public string ApprovedPendingText { get => _approvedPendingText; set => SetText(ref _approvedPendingText, value); }
+    public bool UseFinanceAgency { get => _useFinanceAgency; set => SetProperty(ref _useFinanceAgency, value); }
+
+    // ---- Gift Card ----
+    public ObservableCollection<GiftCardRow> GiftCards { get; } = [];
+    public GiftCardRow? SelectedGiftCard { get => _selectedGiftCard; set => SetProperty(ref _selectedGiftCard, value); }
+    public decimal GiftCardTotal => GiftCards.Sum(g => g.UsedAmount);
+
+    // ---- Bank Transfer ----
+    public string BankTransferAmountText { get => _bankTransferAmountText; set => SetText(ref _bankTransferAmountText, value); }
+    public string BankTransferBankName { get => _bankTransferBankName; set => SetProperty(ref _bankTransferBankName, value); }
+    public string BankAccount { get => _bankAccount; set => SetProperty(ref _bankAccount, value); }
+    public DateTime? TransferDate { get => _transferDate; set => SetProperty(ref _transferDate, value); }
+    public string BankTransferApproval { get => _bankTransferApproval; set => SetProperty(ref _bankTransferApproval, value); }
+
+    // ---- Food Coupon ----
+    public string FoodCouponText { get => _foodCouponText; set => SetText(ref _foodCouponText, value); }
+    public string FoodCouponCommissionText { get => _foodCouponCommissionText; set => SetText(ref _foodCouponCommissionText, value); }
+    public decimal FoodCouponCommission => Commission(Amount(_foodCouponText), _foodCouponCommissionText);
+
+    // ---- Discount (Receive Payment only) ----
+    public string DiscountText { get => _discountText; set => SetText(ref _discountText, value); }
+
+    // ---- Totals (right-hand side of the panel) ----
+
+    /// <summary>Money taken in: every tender except Discount and Approved Pending.</summary>
+    public decimal TotalReceived =>
+        Amount(_cashText) + Amount(_cardAmountText) + Amount(_chequeAmountText) + Amount(_storeCreditText) + Amount(_advanceText) +
+        GiftCardTotal + Amount(_bankTransferAmountText) + Amount(_foodCouponText);
+
+    public decimal Discount => Amount(_discountText);
+    public decimal ApprovedPending => Amount(_approvedPendingText);
+    private decimal Covered => TotalReceived + Discount + ApprovedPending;
+    public decimal PendingAmount => Math.Max(0, Payable - Covered);
+    public decimal ReturnableBalance => Math.Max(0, Covered - Payable);
+    public decimal TotalCommission => CardCommission + FoodCouponCommission;
+
+    /// <summary>Each tender with an amount, listed under Pending Amount ("Cash :  500.00").</summary>
+    public IReadOnlyList<TenderLine> TenderLines => BuildLines().ToList();
+
+    public ICommand FillCommand { get; }
+    public ICommand AddGiftCardCommand { get; }
+    public ICommand RemoveGiftCardCommand { get; }
+
+    /// <summary>Checks the amounts. Returns the problem to show, or null when they can be saved.</summary>
+    public string? Validate()
+    {
+        foreach (var (name, text) in AmountFields())
+        {
+            if (text.Trim().Length == 0) continue;
+            if (!TryParse(text, out var value)) return $"Enter a valid amount for {name}.";
+            if (value < 0) return $"{name} cannot be less than 0.";
+        }
+        if (!TryParse(_cardCommissionText, out _) || !TryParse(_foodCouponCommissionText, out _))
+            return "Enter a valid commission percent.";
+        if (GiftCards.Any(g => g.UsedAmount < 0)) return "Gift card used amount cannot be less than 0.";
+        if (GiftCards.Any(g => g.UsedAmount > 0 && g.Number.Trim().Length == 0)) return "Enter the gift card number.";
+
+        if (Customer is null && (Amount(_storeCreditText) > 0 || Amount(_advanceText) > 0 || ApprovedPending > 0))
+            return "Select a customer to use store credit, advance amount or approved pending.";
+        if (Amount(_storeCreditText) > StoreCreditAvailable)
+            return $"Store Credit used cannot be more than the available {StoreCreditAvailable:N2}.";
+        if (Amount(_advanceText) > AdvanceAvailable)
+            return $"Advance Amount used cannot be more than the available {AdvanceAvailable:N2}.";
+        if (ApprovedPending > 0 && AvailableCredit is { } credit && ApprovedPending > credit)
+            return $"Approved Pending cannot be more than the available credit limit {credit:N2}.";
+        if (Amount(_chequeAmountText) > 0 && _chequeNumber.Trim().Length == 0) return "Enter the cheque number.";
+
+        // Only cash can be more than what is due: the extra is given back as change.
+        var overpaid = Covered - Payable;
+        if (overpaid > Amount(_cashText))
+            return "Only cash can be more than the amount due. Lower the card, cheque, credit or other amounts.";
+        return null;
+    }
+
+    /// <summary>The tenders to record, one per way of paying (and one per gift card). Approved Pending is not a payment.</summary>
+    public IReadOnlyList<InvoicePayment> BuildTenders(DateTime at)
+    {
+        var list = new List<InvoicePayment>();
+        void Add(decimal amount, InvoicePayment payment)
+        {
+            if (amount > 0) list.Add(payment);
+        }
+
+        Add(Amount(_cashText), new InvoicePayment(at, Amount(_cashText), "Cash"));
+        Add(Amount(_cardAmountText), new InvoicePayment(at, Amount(_cardAmountText), "Card")
+        {
+            CardHolderName = _cardHolderName.Trim(),
+            BankName = _cardBankName.Trim(),
+            ApprovalNumber = _cardApprovalNumber.Trim(),
+        });
+        Add(Amount(_chequeAmountText), new InvoicePayment(at, Amount(_chequeAmountText), "Cheque")
+        {
+            ChequeNumber = _chequeNumber.Trim(),
+            BankName = _chequeBankName.Trim(),
+            Narration = _chequeDate is { } d ? $"Cheque dated {d:dd/MM/yyyy}" : "",
+        });
+        Add(Amount(_storeCreditText), new InvoicePayment(at, Amount(_storeCreditText), "Store Credit"));
+        Add(Amount(_advanceText), new InvoicePayment(at, Amount(_advanceText), "Advance Amount"));
+        foreach (var card in GiftCards.Where(g => g.UsedAmount > 0))
+            list.Add(new InvoicePayment(at, card.UsedAmount, "Gift Card") { GiftCardNumber = card.Number.Trim() });
+        Add(Amount(_bankTransferAmountText), new InvoicePayment(at, Amount(_bankTransferAmountText), "Bank Transfer")
+        {
+            BankName = _bankTransferBankName.Trim(),
+            ApprovalNumber = _bankTransferApproval.Trim(),
+            Narration = _bankAccount.Trim().Length > 0 ? $"To account {_bankAccount.Trim()}" : "",
+        });
+        Add(Amount(_foodCouponText), new InvoicePayment(at, Amount(_foodCouponText), "Food Coupon"));
+        Add(Discount, new InvoicePayment(at, Discount, "Discount"));
+        return list;
+    }
+
+    /// <summary>Clears every amount (Receive Payment after a new customer is picked).</summary>
+    public void Clear()
+    {
+        _cashText = _cardAmountText = _chequeAmountText = _storeCreditText = _advanceText = "";
+        _approvedPendingText = _bankTransferAmountText = _foodCouponText = _discountText = "";
+        GiftCards.Clear();
+        OnPropertyChanged(string.Empty);
+        Recalculate();
+    }
+
+    // ---- Helpers ----
+
+    /// <summary>Ctrl+P / the purple arrow: puts what is still pending into this tab's amount.</summary>
+    private void Fill(string tab)
+    {
+        var current = tab switch
+        {
+            "Card" => _cardAmountText,
+            "Cheque" => _chequeAmountText,
+            "StoreCredit" => _storeCreditText,
+            "Advance" => _advanceText,
+            "ApprovedPending" => _approvedPendingText,
+            "BankTransfer" => _bankTransferAmountText,
+            "FoodCoupon" => _foodCouponText,
+            "Discount" => _discountText,
+            _ => _cashText,
+        };
+        var due = Math.Max(0, Payable - (Covered - Amount(current)));
+        if (tab == "StoreCredit") due = Math.Min(due, StoreCreditAvailable);
+        if (tab == "Advance") due = Math.Min(due, AdvanceAvailable);
+        if (tab == "ApprovedPending" && AvailableCredit is { } credit) due = Math.Min(due, credit);
+        var text = due.ToString("0.00", CultureInfo.CurrentCulture);
+        switch (tab)
+        {
+            case "Card": CardAmountText = text; break;
+            case "Cheque": ChequeAmountText = text; break;
+            case "StoreCredit": StoreCreditText = text; break;
+            case "Advance": AdvanceText = text; break;
+            case "ApprovedPending": ApprovedPendingText = text; break;
+            case "BankTransfer": BankTransferAmountText = text; break;
+            case "FoodCoupon": FoodCouponText = text; break;
+            case "Discount": DiscountText = text; break;
+            default: CashText = text; break;
+        }
+    }
+
+    private void AddGiftCard()
+    {
+        var row = new GiftCardRow();
+        GiftCards.Add(row);
+        SelectedGiftCard = row;
+    }
+
+    private void RemoveGiftCard()
+    {
+        if (SelectedGiftCard is { } row) GiftCards.Remove(row);
+        SelectedGiftCard = GiftCards.LastOrDefault();
+    }
+
+    private IEnumerable<TenderLine> BuildLines()
+    {
+        (string Mode, decimal Amount)[] all =
+        [
+            ("Cash", Amount(_cashText)), ("Card", Amount(_cardAmountText)), ("Cheque", Amount(_chequeAmountText)),
+            ("Store Credit", Amount(_storeCreditText)), ("Advance", Amount(_advanceText)), ("Approved Pending", ApprovedPending),
+            ("Gift Card", GiftCardTotal), ("Bank Transfer", Amount(_bankTransferAmountText)), ("Food Coupon", Amount(_foodCouponText)),
+            ("Discount", Discount),
+        ];
+        return all.Where(t => t.Amount > 0).Select(t => new TenderLine(t.Mode, t.Amount));
+    }
+
+    private IEnumerable<(string Name, string Text)> AmountFields()
+    {
+        yield return ("Cash", _cashText);
+        yield return ("Card", _cardAmountText);
+        yield return ("Cheque", _chequeAmountText);
+        yield return ("Store Credit", _storeCreditText);
+        yield return ("Advance Amount", _advanceText);
+        yield return ("Approved Pending", _approvedPendingText);
+        yield return ("Bank Transfer", _bankTransferAmountText);
+        yield return ("Food Coupon", _foodCouponText);
+        yield return ("Discount", _discountText);
+    }
+
+    private void SetText(ref string field, string value, [CallerMemberName] string? name = null)
+    {
+        if (SetProperty(ref field, value, name)) Recalculate();
+    }
+
+    private void Recalculate()
+    {
+        foreach (var name in new[]
+                 {
+                     nameof(TotalReceived), nameof(PendingAmount), nameof(ReturnableBalance), nameof(TotalCommission),
+                     nameof(TenderLines), nameof(CardCommission), nameof(FoodCouponCommission), nameof(GiftCardTotal),
+                     nameof(IsActive), nameof(Discount), nameof(ApprovedPending),
+                 })
+            OnPropertyChanged(name);
+        CommandManager.InvalidateRequerySuggested();
+        TotalsChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    /// <summary>Raised whenever an amount changes, so the owner can refresh its own boxes.</summary>
+    public event EventHandler? TotalsChanged;
+
+    private static decimal Commission(decimal amount, string percentText) =>
+        TryParse(percentText, out var pct) ? Math.Round(amount * pct / 100m, 2, MidpointRounding.AwayFromZero) : 0;
+
+    private static decimal Amount(string text) => TryParse(text, out var v) && v > 0 ? v : 0;
+
+    private static bool TryParse(string text, out decimal value)
+    {
+        if (text.Trim().Length == 0)
+        {
+            value = 0;
+            return true;
+        }
+        return decimal.TryParse(text, NumberStyles.Number, CultureInfo.CurrentCulture, out value);
+    }
+}

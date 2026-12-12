@@ -1,4 +1,4 @@
-"""Draws the billing-screen toolbar tiles, dialog tool bar tiles, gear button, round logo and the
+"""Draws the billing-screen toolbar tiles (modes: main, sim, flow), dialog tool bar tiles, gear button, round logo and the
 Pictorial Billing product pictures (written to ../Products).
 
 Original artwork in the style of classic retail POS tool strips: a coloured, slightly glossy rounded
@@ -13,6 +13,8 @@ OUT = os.path.dirname(os.path.abspath(__file__))
 SS = 4            # supersampling factor
 S = 128 * SS      # working canvas size
 FONT_BOLD = "C:/Windows/Fonts/arialbd.ttf"
+if not os.path.exists(FONT_BOLD):  # Linux build boxes: Liberation Sans Bold has Arial's metrics
+    FONT_BOLD = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
 
 
 def rgb(h):
@@ -30,18 +32,20 @@ def P(x, y):
 
 
 def tile(color):
-    """Rounded tile: flat fill, lighter top gloss, darker rim."""
+    """Reference-style tile: nearly square (small corner radius), flat fill with a faint top
+    lightening, a thin darker rim and a slightly darker bottom edge."""
     im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     c = rgb(color)
-    m, r = S * 0.03, S * 0.17
-    d.rounded_rectangle((m, m, S - m, S - m), radius=r, fill=shade(c, 0.78))
-    d.rounded_rectangle((m + S * 0.025, m + S * 0.02, S - m - S * 0.025, S - m - S * 0.035), radius=r * 0.85, fill=c)
+    m, r = S * 0.02, S * 0.10
+    d.rounded_rectangle((m, m, S - m, S - m), radius=r, fill=shade(c, 0.80))
+    d.rounded_rectangle((m + S * 0.018, m + S * 0.015, S - m - S * 0.018, S - m - S * 0.03),
+                        radius=r * 0.8, fill=c)
     gloss = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     g = ImageDraw.Draw(gloss)
-    g.rounded_rectangle((m + S * 0.04, m + S * 0.035, S - m - S * 0.04, S * 0.5), radius=r * 0.75,
-                        fill=(255, 255, 255, 70))
-    gloss = gloss.filter(ImageFilter.GaussianBlur(S * 0.02))
+    g.rounded_rectangle((m + S * 0.03, m + S * 0.03, S - m - S * 0.03, S * 0.45), radius=r * 0.7,
+                        fill=(255, 255, 255, 34))
+    gloss = gloss.filter(ImageFilter.GaussianBlur(S * 0.03))
     return Image.alpha_composite(im, gloss)
 
 
@@ -102,11 +106,41 @@ def coins(d, cx, cy, n=4):
         d.ellipse((x - w * 0.6, y - h * 0.3, x + w * 0.6, y + h * 0.3), outline=light, width=SS * 3)
 
 
+def coin_pile(d, stacks):
+    """Pile of thick gold coins seen from the side, as in the reference money tiles.
+    stacks = [(cx, bottom_y, count, half_width)] in unit coordinates, drawn back to front."""
+    edge, face, shine, dark = rgb("#C99A3C"), rgb("#F2D27A"), rgb("#FFF1C0"), rgb("#7A5A1E")
+    for (cx, by, n, hw) in stacks:
+        th, eh = 0.085, hw * 0.55          # coin thickness and ellipse height
+        for i in range(n):
+            x = cx + (0.015 if i % 2 else -0.015)
+            yb = by - i * th
+            d.ellipse((*P(x - hw, yb - eh / 2), *P(x + hw, yb + eh / 2)), fill=dark)
+            d.rectangle((*P(x - hw, yb - th), *P(x + hw, yb)), fill=edge)
+            for k in range(1, 4):                       # milled edge
+                yy = yb - th * k / 4
+                d.line((*P(x - hw, yy), *P(x + hw, yy)), fill=shade(edge, 0.85), width=SS)
+            d.ellipse((*P(x - hw, yb - th - eh / 2), *P(x + hw, yb - th + eh / 2)), fill=face,
+                      outline=dark, width=SS * 2)
+            d.ellipse((*P(x - hw * 0.55, yb - th - eh * 0.28), *P(x + hw * 0.2, yb - th + eh * 0.05)),
+                      fill=shine)
+
+
 def icon_sync():
-    im = tile("#F4E8AE"); d = ImageDraw.Draw(im)
-    blk = rgb("#111111")
-    arrow_arc(d, S * 0.5, S * 0.5, S * 0.27, 200, 340, S * 0.085, blk)
-    arrow_arc(d, S * 0.5, S * 0.5, S * 0.27, 20, 160, S * 0.085, blk)
+    """Two arrows running round a rounded rectangle: top one points left, bottom one points right."""
+    im = tile("#F7EBB4"); d = ImageDraw.Draw(im)
+    blk, w = rgb("#111111"), int(S * 0.09)
+    r = S * 0.13
+    # top run: from the right side, round the top-right corner, left along the top
+    d.arc((*P(0.58, 0.24), *P(0.84, 0.50)), 270, 360, fill=blk, width=w)
+    d.line((*P(0.795, 0.36), *P(0.795, 0.56)), fill=blk, width=w)
+    d.line((*P(0.71, 0.24 + 0.045), *P(0.30, 0.24 + 0.045)), fill=blk, width=w)
+    d.polygon([P(0.13, 0.285), P(0.33, 0.14), P(0.33, 0.43)], fill=blk)
+    # bottom run: from the left side, round the bottom-left corner, right along the bottom
+    d.arc((*P(0.16, 0.50), *P(0.42, 0.76)), 90, 180, fill=blk, width=w)
+    d.line((*P(0.205, 0.44), *P(0.205, 0.64)), fill=blk, width=w)
+    d.line((*P(0.29, 0.76 - 0.045), *P(0.70, 0.76 - 0.045)), fill=blk, width=w)
+    d.polygon([P(0.87, 0.715), P(0.67, 0.57), P(0.67, 0.86)], fill=blk)
     return im
 
 
@@ -115,9 +149,9 @@ def icon_register(bg, arrow=None):
     register(d, scale=0.92)
     red = rgb("#E2231A")
     if arrow == "back":
-        arrow_arc(d, S * 0.36, S * 0.70, S * 0.15, 330, 150, S * 0.07, red)
+        arrow_arc(d, S * 0.36, S * 0.66, S * 0.17, 330, 150, S * 0.085, red)
     elif arrow == "out":
-        straight_arrow(d, S * 0.46, S * 0.72, S * 0.92, S * 0.72, S * 0.09, red)
+        straight_arrow(d, S * 0.42, S * 0.73, S * 0.93, S * 0.73, S * 0.13, red)
     return im
 
 
@@ -149,16 +183,16 @@ def icon_sales_return():
 
 
 def icon_receive_payment():
-    im = tile("#AAF2E6"); d = ImageDraw.Draw(im)
-    coins(d, S * 0.5, S * 0.68, n=4)
-    straight_arrow(d, S * 0.5, S * 0.10, S * 0.5, S * 0.50, S * 0.09, rgb("#E2231A"))
+    im = tile("#A8EEE4"); d = ImageDraw.Draw(im)
+    coin_pile(d, [(0.36, 0.80, 5, 0.19), (0.64, 0.80, 5, 0.19), (0.50, 0.86, 3, 0.20)])
+    straight_arrow(d, S * 0.52, S * 0.06, S * 0.52, S * 0.56, S * 0.09, rgb("#E2231A"))
     return im
 
 
 def icon_change_price():
     im = tile("#5DA9E9"); d = ImageDraw.Draw(im)
-    coins(d, S * 0.46, S * 0.56, n=4)
-    arrow_arc(d, S * 0.58, S * 0.62, S * 0.22, 20, 150, S * 0.075, rgb("#E2231A"))
+    coin_pile(d, [(0.36, 0.42, 2, 0.22), (0.40, 0.62, 2, 0.24), (0.44, 0.80, 2, 0.24)])
+    arrow_arc(d, S * 0.64, S * 0.66, S * 0.18, 330, 170, S * 0.08, rgb("#E2231A"))
     return im
 
 
@@ -168,27 +202,34 @@ def icon_location():
     d.polygon([P(0.14, 0.52), P(0.50, 0.16), P(0.86, 0.52)], fill=blk)
     d.rectangle((*P(0.66, 0.18), *P(0.76, 0.40)), fill=blk)
     d.rectangle((*P(0.24, 0.50), *P(0.76, 0.86)), fill=blk)
-    arrow_arc(d, S * 0.48, S * 0.66, S * 0.15, 200, 20, S * 0.07, rgb("#FFFFFF"))
+    arrow_arc(d, S * 0.40, S * 0.68, S * 0.15, 20, 200, S * 0.075, rgb("#FFFFFF"))
     return im
 
 
 def icon_purchase_price():
     im = tile("#C8DE1A"); d = ImageDraw.Draw(im)
-    d.rectangle((*P(0.20, 0.16), *P(0.80, 0.86)), fill=rgb("#FFFFFF"), outline=rgb("#4A4A4A"), width=SS * 3)
-    for y in (0.30, 0.52, 0.72):
-        d.line((*P(0.27, y), *P(0.33, y + 0.06), *P(0.43, y - 0.06)), fill=rgb("#111111"), width=int(S * 0.04))
-        d.rectangle((*P(0.50, y - 0.02), *P(0.72, y + 0.04)), fill=rgb("#333333"))
+    d.rectangle((*P(0.20, 0.18), *P(0.80, 0.84)), fill=rgb("#FFFFFF"), outline=rgb("#4A4A4A"), width=SS * 3)
+    for y in (0.36, 0.62):
+        d.line((*P(0.26, y), *P(0.32, y + 0.07), *P(0.42, y - 0.08)), fill=rgb("#111111"), width=int(S * 0.045))
+        for k in range(3):
+            yy = y - 0.08 + k * 0.065
+            d.rectangle((*P(0.48, yy), *P(0.73, yy + 0.04)), fill=rgb("#3A3A4A"))
     return im
 
 
-def icon_spot():
-    im = tile("#797979"); d = ImageDraw.Draw(im)
+def sticker(d, fill, outline, bumps=28, r0=0.37, r1=0.335):
+    """Round sticker with a scalloped edge (Spot / Cancel Spot)."""
     pts = []
-    for i in range(36):
-        a = math.radians(i * 10)
-        r = 0.36 if i % 2 == 0 else 0.31
+    for i in range(bumps * 4):
+        a = 2 * math.pi * i / (bumps * 4)
+        r = r1 + (r0 - r1) * abs(math.cos(a * bumps / 2))
         pts.append(P(0.5 + r * math.cos(a), 0.5 + r * math.sin(a)))
-    d.polygon(pts, fill=rgb("#F5C518"), outline=rgb("#B8860B"))
+    d.polygon(pts, fill=fill, outline=outline)
+
+
+def icon_spot():
+    im = tile("#7A7A7A"); d = ImageDraw.Draw(im)
+    sticker(d, rgb("#F5C518"), rgb("#B8860B"))
     font = ImageFont.truetype(FONT_BOLD, int(S * 0.2))
     txt = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     ImageDraw.Draw(txt).text((S * 0.5, S * 0.5), "Spot", font=font, fill=rgb("#6B4A00"), anchor="mm")
@@ -196,11 +237,12 @@ def icon_spot():
 
 
 def icon_cancel_spot():
-    im = tile("#BABABA"); d = ImageDraw.Draw(im)
-    d.ellipse((*P(0.18, 0.18), *P(0.82, 0.82)), fill=rgb("#D4D4D4"), outline=rgb("#9A9A9A"), width=SS * 3)
-    w = int(S * 0.09)
-    d.line((*P(0.36, 0.36), *P(0.64, 0.64)), fill=rgb("#FFFFFF"), width=w)
-    d.line((*P(0.64, 0.36), *P(0.36, 0.64)), fill=rgb("#FFFFFF"), width=w)
+    """Shown greyed in the reference: a pale sticker with a grey cross."""
+    im = tile("#B9B9B9"); d = ImageDraw.Draw(im)
+    sticker(d, rgb("#CFCFCF"), rgb("#A9A9A9"))
+    w = int(S * 0.10)
+    d.line((*P(0.36, 0.36), *P(0.64, 0.64)), fill=rgb("#8C8C8C"), width=w)
+    d.line((*P(0.64, 0.36), *P(0.36, 0.64)), fill=rgb("#8C8C8C"), width=w)
     return im
 
 
@@ -213,9 +255,10 @@ def icon_pictorial():
 
 def icon_user():
     im = tile("#C8E102"); d = ImageDraw.Draw(im)
-    d.pieslice((*P(0.20, 0.50), *P(0.80, 1.06)), 180, 360, fill=rgb("#1E78D2"))
-    d.ellipse((*P(0.33, 0.16), *P(0.67, 0.52)), fill=rgb("#F1C9A5"), outline=rgb("#8A6A50"), width=SS * 2)
-    d.chord((*P(0.33, 0.14), *P(0.67, 0.44)), 180, 360, fill=rgb("#555555"))
+    d.pieslice((*P(0.22, 0.52), *P(0.78, 1.04)), 180, 360, fill=rgb("#1E78D2"), outline=rgb("#14549A"), width=SS * 2)
+    d.polygon([P(0.44, 0.53), P(0.56, 0.53), P(0.50, 0.66)], fill=rgb("#1B3F6B"))   # collar
+    d.ellipse((*P(0.35, 0.18), *P(0.65, 0.52)), fill=rgb("#D9A57E"), outline=rgb("#7A5A40"), width=SS * 2)
+    d.chord((*P(0.34, 0.15), *P(0.66, 0.42)), 180, 360, fill=rgb("#4A4A4A"))
     return im
 
 
@@ -449,7 +492,608 @@ DIALOG_TILES = [
 ]
 
 
+
+# ---------------------------------------------------------------------------------------------
+# Sales Invoice Manager (sim_*) and Sales Invoice Details (sid_*) tool bar tiles.
+# Drawn from shapes only (no symbol font), so they can be regenerated on any OS:
+#     python3 make_icons.py sim
+# Each tile also gets a greyed "_off" copy, shown when the button is disabled (as in the reference,
+# where disabled tiles turn light grey with a white pictogram instead of fading).
+# ---------------------------------------------------------------------------------------------
+RED, BLACK, WHITE = "#E2231A", "#1A1A1A", "#FFFFFF"
+
+
+def greyed(im):
+    """Disabled look: desaturate and lift towards white (light grey tile, near-white pictogram)."""
+    r, g, b, a = im.split()
+    lum = Image.merge("RGB", (r, g, b)).convert("L").point(lambda v: int(178 + v * 0.29))
+    return Image.merge("RGBA", (lum, lum, lum, a))
+
+
+def printer(d, ink, paper):
+    w = SS * 7
+    d.rectangle((*P(0.32, 0.16), *P(0.62, 0.36)), outline=ink, width=w)            # paper in
+    d.polygon([P(0.62, 0.16), P(0.70, 0.24), P(0.62, 0.24)], fill=ink)             # folded corner
+    d.rounded_rectangle((*P(0.16, 0.36), *P(0.84, 0.66)), radius=S * 0.05, outline=ink, width=w)
+    d.rectangle((*P(0.30, 0.56), *P(0.70, 0.84)), fill=paper, outline=ink, width=w)  # paper out
+    d.line((*P(0.38, 0.68), *P(0.62, 0.68)), fill=ink, width=SS * 5)
+    d.line((*P(0.38, 0.76), *P(0.62, 0.76)), fill=ink, width=SS * 5)
+
+
+def truck(d, mark=None, box="#E2231A"):
+    red = rgb(RED)
+    d.rectangle((*P(0.14, 0.30), *P(0.60, 0.66)), fill=rgb(box))                     # cargo box
+    d.polygon([P(0.60, 0.40), P(0.76, 0.40), P(0.88, 0.54), P(0.88, 0.66), P(0.60, 0.66)], fill=red)
+    d.polygon([P(0.64, 0.44), P(0.75, 0.44), P(0.83, 0.54), P(0.64, 0.54)], fill=rgb("#FFFFFF"))
+    d.rectangle((*P(0.12, 0.64), *P(0.90, 0.70)), fill=rgb("#8A1010"))
+    for x in (0.28, 0.74):
+        d.ellipse((*P(x - 0.09, 0.62), *P(x + 0.09, 0.80)), fill=rgb("#222222"))
+        d.ellipse((*P(x - 0.04, 0.67), *P(x + 0.04, 0.75)), fill=rgb("#DDDDDD"))
+    wh, w = rgb(WHITE), int(S * 0.06)
+    if mark == "check":
+        d.line((*P(0.24, 0.48), *P(0.33, 0.57), *P(0.50, 0.37)), fill=wh, width=w, joint="curve")
+    elif mark == "cross":
+        d.line((*P(0.28, 0.38), *P(0.46, 0.58)), fill=wh, width=w)
+        d.line((*P(0.46, 0.38), *P(0.28, 0.58)), fill=wh, width=w)
+
+
+def table_sheet(d, cells):
+    """Spreadsheet with a black header band, used by the Export Items For GRN tiles."""
+    ink = rgb("#3A3A3A")
+    d.rectangle((*P(0.14, 0.18), *P(0.86, 0.82)), fill=rgb(cells), outline=ink, width=SS * 3)
+    d.rectangle((*P(0.14, 0.18), *P(0.86, 0.33)), fill=rgb("#262626"))
+    for x in (0.38, 0.62):
+        d.line((*P(x, 0.33), *P(x, 0.82)), fill=ink, width=SS * 3)
+    for y in (0.49, 0.65):
+        d.line((*P(0.14, y), *P(0.86, y)), fill=ink, width=SS * 3)
+    straight_arrow(d, S * 0.74, S * 0.36, S * 0.74, S * 0.90, S * 0.07, rgb(RED))
+
+
+def cart(d, ink="#333333", fill=None, items=False):
+    g, w = rgb(ink), int(S * 0.055)
+    d.line((*P(0.12, 0.26), *P(0.24, 0.26), *P(0.34, 0.66), *P(0.80, 0.66)), fill=g, width=w, joint="curve")
+    basket = [P(0.27, 0.34), P(0.88, 0.34), P(0.81, 0.56), P(0.32, 0.56)]
+    if items:
+        for i, c in enumerate(("#D7262E", "#2D7FD8", "#36A84A", "#9B2D96", "#F7A823", "#2D7FD8")):
+            x = 0.33 + i * 0.085
+            d.rectangle((*P(x, 0.20 + (i % 3) * 0.04), *P(x + 0.07, 0.50)), fill=rgb(c))
+    d.polygon(basket, outline=g, fill=None if items else (rgb(fill) if fill else None), width=w)
+    for x in (0.44, 0.57, 0.70):
+        d.line((*P(x, 0.36), *P(x - 0.02, 0.54)), fill=g, width=int(S * 0.025))
+    for x in (0.40, 0.74):
+        d.ellipse((*P(x - 0.06, 0.70), *P(x + 0.06, 0.82)), fill=g)
+
+
+def no_entry(d, cx, cy, r):
+    d.ellipse((*P(cx - r, cy - r), *P(cx + r, cy + r)), fill=rgb(RED), outline=rgb(WHITE), width=SS * 3)
+    d.rectangle((*P(cx - r * 0.6, cy - r * 0.18), *P(cx + r * 0.6, cy + r * 0.18)), fill=rgb(WHITE))
+
+
+def people(d, ink):
+    g = rgb(ink)
+    for (x, y, s) in ((0.30, 0.30, 1.0), (0.48, 0.34, 0.9)):
+        d.ellipse((*P(x - 0.08 * s, y - 0.08 * s), *P(x + 0.08 * s, y + 0.08 * s)), fill=g)
+        d.pieslice((*P(x - 0.15 * s, y + 0.08), *P(x + 0.15 * s, y + 0.40)), 180, 360, fill=g)
+
+
+def doc_lines(d, x0, y0, x1, y1, colours=("#E86A1A", "#2D7FD8", "#E86A1A", "#2D7FD8")):
+    d.rectangle((*P(x0, y0), *P(x1, y1)), fill=rgb(WHITE), outline=rgb("#666666"), width=SS * 2)
+    d.rectangle((*P(x0 + 0.04, y0 + 0.05), *P(x0 + (x1 - x0) * 0.45, y0 + 0.10)), fill=rgb("#222222"))
+    step = (y1 - y0 - 0.18) / max(1, len(colours))
+    for i, c in enumerate(colours):
+        y = y0 + 0.15 + i * step
+        d.rectangle((*P(x0 + 0.04, y), *P(x1 - 0.04, y + step * 0.55)), fill=rgb(c))
+
+
+def text_mark(d, xy, text, size, fill, font_path=None):
+    font = ImageFont.truetype(font_path or FONT_BOLD, int(S * size))
+    d.text((S * xy[0], S * xy[1]), text, font=font, fill=rgb(fill), anchor="mm")
+
+
+def t_view():
+    im = tile("#F47A20"); d = ImageDraw.Draw(im)
+    d.line((*P(0.56, 0.58), *P(0.84, 0.84)), fill=rgb("#2D7FD8"), width=int(S * 0.12))
+    d.ellipse((*P(0.14, 0.16), *P(0.64, 0.66)), fill=rgb("#FFFFFF"))
+    d.ellipse((*P(0.19, 0.21), *P(0.59, 0.61)), fill=rgb("#FBE9A6"))
+    d.ellipse((*P(0.24, 0.24), *P(0.40, 0.38)), fill=rgb("#FFFDF0"))
+    return im
+
+
+def t_cancel():
+    im = tile(RED); d = ImageDraw.Draw(im)
+    w = int(S * 0.13)
+    d.line((*P(0.28, 0.28), *P(0.72, 0.72)), fill=rgb(WHITE), width=w)
+    d.line((*P(0.72, 0.28), *P(0.28, 0.72)), fill=rgb(WHITE), width=w)
+    return im
+
+
+def t_truck(bg, mark, box=RED):
+    im = tile(bg); truck(ImageDraw.Draw(im), mark, box); return im
+
+
+def t_print(bg, ink, paper):
+    im = tile(bg); printer(ImageDraw.Draw(im), rgb(ink), rgb(paper)); return im
+
+
+def t_clone():
+    im = tile("#9FE0D4"); d = ImageDraw.Draw(im)
+    doc_lines(d, 0.16, 0.14, 0.52, 0.56, ("#555555", "#555555"))
+    doc_lines(d, 0.44, 0.40, 0.84, 0.86, ("#555555", "#555555", "#555555"))
+    return im
+
+
+def t_delete():
+    im = tile(RED); d = ImageDraw.Draw(im)
+    d.rectangle((*P(0.20, 0.44), *P(0.80, 0.56)), fill=rgb(WHITE))
+    return im
+
+
+def t_edit():
+    im = tile("#2D7FD8"); d = ImageDraw.Draw(im)
+    d.line((*P(0.28, 0.72), *P(0.72, 0.28)), fill=rgb(WHITE), width=int(S * 0.16))
+    d.polygon([P(0.20, 0.80), P(0.23, 0.64), P(0.36, 0.77)], fill=rgb(WHITE))
+    d.line((*P(0.62, 0.26), *P(0.74, 0.38)), fill=rgb("#2D7FD8"), width=SS * 4)
+    return im
+
+
+def t_missing():
+    im = tile("#F28CC0"); d = ImageDraw.Draw(im)
+    d.rectangle((*P(0.22, 0.22), *P(0.30, 0.78)), fill=rgb(WHITE))
+    d.rectangle((*P(0.70, 0.22), *P(0.78, 0.78)), fill=rgb(BLACK))
+    text_mark(d, (0.50, 0.52), "?", 0.58, BLACK)
+    return im
+
+
+def t_export(bg, cells):
+    im = tile(bg); table_sheet(ImageDraw.Draw(im), cells); return im
+
+
+def t_receive(bg):
+    im = tile(bg); d = ImageDraw.Draw(im)
+    coin_pile(d, [(0.36, 0.82, 4, 0.19), (0.64, 0.82, 4, 0.19), (0.50, 0.88, 2, 0.20)])
+    straight_arrow(d, S * 0.52, S * 0.06, S * 0.52, S * 0.56, S * 0.09, rgb(RED))
+    return im
+
+
+def t_delete_matching():
+    im = tile("#9B2D96"); d = ImageDraw.Draw(im)
+    d.rectangle((*P(0.20, 0.28), *P(0.62, 0.42)), fill=rgb(WHITE))
+    d.rectangle((*P(0.28, 0.56), *P(0.82, 0.70)), fill=rgb(WHITE))
+    return im
+
+
+def t_cart(bg, badge=False, items=False):
+    im = tile(bg); d = ImageDraw.Draw(im)
+    cart(d, items=items)
+    if badge:
+        no_entry(d, 0.27, 0.24, 0.13)
+    return im
+
+
+def t_change_customer():
+    im = tile("#C8DE1A"); d = ImageDraw.Draw(im)
+    people(d, "#1A1A1A")
+    arrow_arc(d, S * 0.60, S * 0.56, S * 0.20, 250, 80, S * 0.07, rgb("#1A1A1A"))
+    return im
+
+
+def t_kots():
+    im = tile("#9FE0D4"); d = ImageDraw.Draw(im)
+    d.rectangle((*P(0.54, 0.12), *P(0.88, 0.40)), fill=rgb("#9FE0D4"), outline=rgb("#1A1A1A"), width=SS * 5)
+    doc_lines(d, 0.14, 0.36, 0.52, 0.86)
+    return im
+
+
+def t_all_kots():
+    im = tile("#C8DE1A"); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((*P(0.22, 0.22), *P(0.78, 0.78)), radius=S * 0.04, outline=rgb(BLACK), width=SS * 7)
+    for x in (0.40, 0.60):
+        d.rectangle((*P(x - 0.05, 0.45), *P(x + 0.05, 0.55)), fill=rgb(BLACK))
+    return im
+
+
+def t_held():
+    im = tile("#1F78D1"); d = ImageDraw.Draw(im)
+    doc_lines(d, 0.24, 0.14, 0.76, 0.86, ("#E86A1A", "#2D7FD8", "#E2231A", "#2D7FD8", "#E86A1A"))
+    return im
+
+
+def t_pdf():
+    im = tile("#B22222"); d = ImageDraw.Draw(im)
+    d.polygon([P(0.22, 0.10), P(0.64, 0.10), P(0.80, 0.26), P(0.80, 0.90), P(0.22, 0.90)], fill=rgb("#F21E1E"))
+    d.polygon([P(0.64, 0.10), P(0.80, 0.26), P(0.64, 0.26)], fill=rgb("#FFC9C9"))
+    text_mark(d, (0.50, 0.52), "PDF", 0.24, WHITE)
+    straight_arrow(d, S * 0.76, S * 0.62, S * 0.76, S * 0.94, S * 0.06, rgb("#2D7FD8"))
+    return im
+
+
+def t_ledger():
+    im = tile("#C8DE1A"); d = ImageDraw.Draw(im)
+    w = SS * 8
+    d.polygon([P(0.26, 0.16), P(0.60, 0.16), P(0.76, 0.32), P(0.76, 0.84), P(0.26, 0.84)], outline=rgb(BLACK), width=w)
+    d.line((*P(0.60, 0.16), *P(0.60, 0.32), *P(0.76, 0.32)), fill=rgb(BLACK), width=w)
+    return im
+
+
+def t_label():
+    im = tile("#F7A823"); d = ImageDraw.Draw(im)
+    d.rectangle((*P(0.12, 0.34), *P(0.88, 0.66)), fill=rgb(WHITE), outline=rgb("#555555"), width=SS * 2)
+    text_mark(d, (0.50, 0.50), "12121", 0.21, "#333333")
+    return im
+
+
+def t_scissors():
+    im = tile("#F7A823"); d = ImageDraw.Draw(im)
+    g, w = rgb("#555555"), int(S * 0.05)
+    d.line((*P(0.30, 0.16), *P(0.62, 0.66)), fill=g, width=w)
+    d.line((*P(0.70, 0.16), *P(0.38, 0.66)), fill=g, width=w)
+    for x in (0.32, 0.68):
+        d.ellipse((*P(x - 0.10, 0.64), *P(x + 0.10, 0.84)), outline=g, width=w)
+    return im
+
+
+def t_tax_detail():
+    im = tile("#F5C518"); d = ImageDraw.Draw(im)
+    g = rgb("#555555")
+    d.line((*P(0.50, 0.30), *P(0.50, 0.52)), fill=g, width=SS * 4)
+    d.line((*P(0.28, 0.52), *P(0.72, 0.52)), fill=g, width=SS * 4)
+    for (x, y, c) in ((0.50, 0.24, "#7FD13B"), (0.27, 0.64, "#5BD3E8"), (0.73, 0.64, "#F0566B")):
+        d.rectangle((*P(x - 0.11, y - 0.10), *P(x + 0.11, y + 0.10)), fill=rgb(c), outline=rgb("#666666"), width=SS * 2)
+    return im
+
+
+def t_composite_return():
+    return icon_sync()
+
+
+def t_set_square():
+    im = tile("#9FE0D4"); d = ImageDraw.Draw(im)
+    g = rgb("#555555")
+    d.polygon([P(0.18, 0.16), P(0.18, 0.84), P(0.86, 0.84)], fill=g)
+    d.polygon([P(0.28, 0.46), P(0.28, 0.76), P(0.58, 0.76)], fill=rgb("#9FE0D4"))
+    d.rectangle((*P(0.56, 0.30), *P(0.80, 0.36)), fill=g)
+    return im
+
+
+def t_package():
+    im = tile("#F5C518"); d = ImageDraw.Draw(im)
+    g, w = rgb("#666666"), int(S * 0.06)
+    d.arc((*P(0.34, 0.14), *P(0.66, 0.46)), 180, 360, fill=g, width=w)
+    d.rounded_rectangle((*P(0.20, 0.30), *P(0.80, 0.84)), radius=S * 0.08, outline=g, width=w)
+    text_mark(d, (0.50, 0.58), "W", 0.26, "#666666")
+    return im
+
+
+def t_time_token():
+    im = tile("#E9F27A"); d = ImageDraw.Draw(im)
+    red = rgb(RED)
+    d.rectangle((*P(0.24, 0.20), *P(0.76, 0.27)), fill=red)
+    d.rectangle((*P(0.24, 0.73), *P(0.76, 0.80)), fill=red)
+    straight_arrow(d, S * 0.10, S * 0.50, S * 0.45, S * 0.50, S * 0.05, rgb(BLACK))
+    straight_arrow(d, S * 0.90, S * 0.50, S * 0.55, S * 0.50, S * 0.05, rgb(BLACK))
+    return im
+
+
+def t_customer_item():
+    im = tile("#1F78D1"); d = ImageDraw.Draw(im)
+    d.rectangle((*P(0.18, 0.18), *P(0.54, 0.52)), fill=rgb("#F7E36A"))
+    d.polygon([P(0.22, 0.86), P(0.48, 0.40), P(0.74, 0.86)], fill=rgb("#36C24A"))
+    d.ellipse((*P(0.54, 0.40), *P(0.86, 0.72)), fill=rgb("#E2231A"))
+    return im
+
+
+def help_tile():
+    """Small navy "?" tile at the right end of the window tool bars."""
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, S - 1, S - 1), fill=rgb("#0F4F8A"))
+    text_mark(d, (0.5, 0.52), "?", 0.78, WHITE)
+    return im
+
+
+def sales_invoice_tiles():
+    return {
+        # Sales Invoice Manager, in tool bar order
+        "sim_view": t_view(),
+        "sim_cancel": t_cancel(),
+        "sim_delivered": t_truck("#9FE0D4", "check"),
+        "sim_not_delivered": t_truck("#9FE0D4", "cross"),
+        "sim_print": t_print("#6E6E6E", WHITE, "#6E6E6E"),
+        "sim_print_estimate": t_print(RED, WHITE, RED),
+        "sim_print_challan": t_print("#C8DE1A", BLACK, "#C8DE1A"),
+        "sim_clone": t_clone(),
+        "sim_delete": t_delete(),
+        "sim_edit": t_edit(),
+        "sim_missing": t_missing(),
+        "sim_export_grn": t_export("#C8DE1A", "#F3E25B"),
+        "sim_export_grn_full": t_export("#F5C518", "#F7E36A"),
+        "sim_receive": t_receive("#9FE0D4"),
+        "sim_delete_matching": t_delete_matching(),
+        "sim_clear_cart": t_cart("#9FE0D4"),
+        "sim_change_customer": t_change_customer(),
+        "sim_invoice_kots": t_kots(),
+        "sim_all_kots": t_all_kots(),
+        "sim_mark_held": t_held(),
+        "sim_pdf": t_pdf(),
+        # Sales Invoice Details (shared pictures reuse the sim_ files)
+        "sid_receive": t_receive("#707070"),
+        "sid_ledger": t_ledger(),
+        "sid_return_details": t_cart("#9FE0D4", badge=True),
+        "sid_add_label": t_label(),
+        "sid_measuring": t_scissors(),
+        "sid_delivery_details": t_truck("#F5C518", None, "#9A9A9A"),
+        "sid_tax_detail": t_tax_detail(),
+        "sid_composite_return": t_composite_return(),
+        "sid_batch_qty": t_set_square(),
+        "sid_item_manager": t_cart("#F5C518", items=True),
+        "sid_package": t_package(),
+        "sid_time_token": t_time_token(),
+        "sid_customer_item": t_customer_item(),
+    }
+
+
+def write_sales_invoice_tiles():
+    tiles = sales_invoice_tiles()
+    for name, img in tiles.items():
+        finish(img, f"{name}.png")
+        finish(greyed(img), f"{name}_off.png")
+    finish(help_tile(), "help_tile.png", 64)
+    return tiles
+
+
+# ---------------------------------------------------------------------------------------------
+# Sales return / Pay Now / Receive Payment / Customer Manager / batch picker tiles (03-05 screenshot folders).
+# Shape-drawn only, so "python -I make_icons.py flow" works on any OS.
+# ---------------------------------------------------------------------------------------------
+def t_plus(bg, ink=WHITE, w=0.15):
+    im = tile(bg); d = ImageDraw.Draw(im)
+    d.rectangle((*P(0.5 - w / 2, 0.20), *P(0.5 + w / 2, 0.80)), fill=rgb(ink))
+    d.rectangle((*P(0.20, 0.5 - w / 2), *P(0.80, 0.5 + w / 2)), fill=rgb(ink))
+    return im
+
+
+def check_mark(d, x0, y0, x1, y1, colour, w=0.07):
+    d.line((*P(x0, (y0 + y1) / 2), *P((x0 + x1) / 2 - 0.04, y1), *P(x1, y0)), fill=rgb(colour), width=int(S * w), joint="curve")
+
+
+def cross_mark(d, x0, y0, x1, y1, colour, w=0.07):
+    d.line((*P(x0, y0), *P(x1, y1)), fill=rgb(colour), width=int(S * w))
+    d.line((*P(x1, y0), *P(x0, y1)), fill=rgb(colour), width=int(S * w))
+
+
+def plain_doc(d, x0, y0, x1, y1, paper="#FFFFFF", ink="#555555"):
+    d.polygon([P(x0, y0), P(x1 - 0.12, y0), P(x1, y0 + 0.12), P(x1, y1), P(x0, y1)], fill=rgb(paper), outline=rgb(ink))
+    d.line((*P(x1 - 0.12, y0), *P(x1 - 0.12, y0 + 0.12), *P(x1, y0 + 0.12)), fill=rgb(ink), width=SS * 3)
+
+
+def t_calculator():
+    im = tile("#7FE0D0"); d = ImageDraw.Draw(im)
+    text_mark(d, (0.50, 0.15), "Rs", 0.17, BLACK)
+    d.rounded_rectangle((*P(0.24, 0.26), *P(0.76, 0.88)), radius=S * 0.04, fill=rgb("#2E2E2E"))
+    d.rectangle((*P(0.30, 0.31), *P(0.70, 0.43)), fill=rgb("#CFE8C8"))
+    for r in range(3):
+        for c in range(3):
+            x, y = 0.31 + c * 0.14, 0.48 + r * 0.13
+            d.rectangle((*P(x, y), *P(x + 0.10, y + 0.09)), fill=rgb("#E8E8E8"))
+    return im
+
+
+def t_alert():
+    im = tile("#7FE0D0"); d = ImageDraw.Draw(im)
+    d.polygon([P(0.50, 0.14), P(0.88, 0.82), P(0.12, 0.82)], fill=rgb("#F5C518"), outline=rgb("#3A3A3A"))
+    d.rectangle((*P(0.46, 0.36), *P(0.54, 0.62)), fill=rgb(BLACK))
+    d.ellipse((*P(0.455, 0.67), *P(0.545, 0.76)), fill=rgb(BLACK))
+    return im
+
+
+def t_doc_mark(bg, paper, marks):
+    im = tile(bg); d = ImageDraw.Draw(im)
+    plain_doc(d, 0.24, 0.14, 0.76, 0.86, paper)
+    if "check" in marks:
+        check_mark(d, 0.32, 0.36, 0.68, 0.62 if "cross" in marks else 0.70, RED)
+    if "cross" in marks:
+        cross_mark(d, 0.46, 0.58, 0.70, 0.80, BLACK, 0.06) if "check" in marks else cross_mark(d, 0.34, 0.36, 0.66, 0.70, RED)
+    return im
+
+
+def t_batch_add():
+    im = tile("#BFE3F5"); d = ImageDraw.Draw(im)
+    for i, c in enumerate(("#E2231A", "#36A84A", "#2D7FD8", "#F7A823")):
+        d.rectangle((*P(0.16, 0.18 + i * 0.12), *P(0.62, 0.26 + i * 0.12)), fill=rgb(c))
+    d.rectangle((*P(0.64, 0.52), *P(0.74, 0.86)), fill=rgb(BLACK))
+    d.rectangle((*P(0.52, 0.64), *P(0.86, 0.74)), fill=rgb(BLACK))
+    return im
+
+
+def bust(d, cx, cy, s, skin="#F1C9A5", hair="#3A2A1E", suit="#2F3B4C"):
+    d.pieslice((*P(cx - 0.30 * s, cy + 0.10 * s), *P(cx + 0.30 * s, cy + 0.70 * s)), 180, 360, fill=rgb(suit))
+    d.ellipse((*P(cx - 0.15 * s, cy - 0.22 * s), *P(cx + 0.15 * s, cy + 0.14 * s)), fill=rgb(skin))
+    d.chord((*P(cx - 0.16 * s, cy - 0.25 * s), *P(cx + 0.16 * s, cy + 0.02 * s)), 180, 360, fill=rgb(hair))
+
+
+def t_person_edit():
+    im = tile("#7FE0D0"); d = ImageDraw.Draw(im)
+    bust(d, 0.40, 0.36, 1.0)
+    d.line((*P(0.58, 0.82), *P(0.86, 0.50)), fill=rgb("#F7A823"), width=int(S * 0.08))
+    d.polygon([P(0.53, 0.88), P(0.55, 0.78), P(0.62, 0.84)], fill=rgb(BLACK))
+    return im
+
+
+def card(d, x0, y0, x1, y1, fill="#FFFFFF", band="#3A3A3A"):
+    d.rounded_rectangle((*P(x0, y0), *P(x1, y1)), radius=S * 0.03, fill=rgb(fill), outline=rgb("#555555"))
+    d.rectangle((*P(x0, y0 + 0.07), *P(x1, y0 + 0.13)), fill=rgb(band))
+
+
+def t_card_add():
+    im = tile(RED); d = ImageDraw.Draw(im)
+    card(d, 0.14, 0.26, 0.70, 0.64)
+    d.rectangle((*P(0.66, 0.52), *P(0.76, 0.86)), fill=rgb(WHITE))
+    d.rectangle((*P(0.54, 0.64), *P(0.88, 0.74)), fill=rgb(WHITE))
+    return im
+
+
+def t_card_view():
+    im = tile("#F47A20"); d = ImageDraw.Draw(im)
+    card(d, 0.12, 0.22, 0.68, 0.60)
+    d.line((*P(0.66, 0.70), *P(0.86, 0.88)), fill=rgb("#2D7FD8"), width=int(S * 0.08))
+    d.ellipse((*P(0.44, 0.46), *P(0.74, 0.76)), fill=rgb("#FFFFFF"), outline=rgb("#555555"))
+    return im
+
+
+def t_grey_doc():
+    im = tile("#B8B8B8"); d = ImageDraw.Draw(im)
+    plain_doc(d, 0.26, 0.14, 0.74, 0.86, "#F4F4F4", "#8A8A8A")
+    return im
+
+
+def t_people_s():
+    im = tile("#C8DE1A"); d = ImageDraw.Draw(im)
+    people(d, "#2D7FD8")
+    text_mark(d, (0.76, 0.30), "S", 0.30, RED)
+    return im
+
+
+def t_chart():
+    im = tile("#9FE0D4"); d = ImageDraw.Draw(im)
+    for i, h in enumerate((0.30, 0.50, 0.40, 0.62)):
+        d.rectangle((*P(0.18 + i * 0.17, 0.82 - h), *P(0.30 + i * 0.17, 0.82)), fill=rgb("#2D7FD8"))
+    return im
+
+
+def t_copy():
+    im = tile("#9FE0D4"); d = ImageDraw.Draw(im)
+    plain_doc(d, 0.16, 0.14, 0.58, 0.62)
+    plain_doc(d, 0.42, 0.38, 0.84, 0.86)
+    return im
+
+
+def t_check():
+    im = tile("#9FE0D4"); d = ImageDraw.Draw(im)
+    check_mark(d, 0.22, 0.28, 0.80, 0.76, "#2E8B2E", 0.10)
+    return im
+
+
+def t_card_rs():
+    im = tile("#C8DE1A"); d = ImageDraw.Draw(im)
+    card(d, 0.12, 0.24, 0.88, 0.76, "#FFFFFF", "#2D7FD8")
+    text_mark(d, (0.50, 0.58), "RS", 0.24, BLACK)
+    return im
+
+
+def t_list():
+    im = tile("#C8DE1A"); d = ImageDraw.Draw(im)
+    for i in range(4):
+        y = 0.20 + i * 0.17
+        d.rectangle((*P(0.16, y), *P(0.28, y + 0.10)), fill=rgb(BLACK))
+        d.rectangle((*P(0.34, y), *P(0.84, y + 0.10)), fill=rgb(BLACK))
+    return im
+
+
+def funnel(d, x0, y0, x1, y1, colour):
+    mx = (x0 + x1) / 2
+    w = (x1 - x0) * 0.12
+    d.polygon([P(x0, y0), P(x1, y0), P(mx + w, y0 + (y1 - y0) * 0.5), P(mx + w, y1), P(mx - w, y1 - (y1 - y0) * 0.1),
+               P(mx - w, y0 + (y1 - y0) * 0.5)], fill=rgb(colour), outline=rgb("#2A2A2A"))
+
+
+def t_funnel(bg, count=1):
+    im = tile(bg); d = ImageDraw.Draw(im)
+    if count == 1:
+        funnel(d, 0.20, 0.20, 0.80, 0.84, "#FFFFFF")
+    else:
+        funnel(d, 0.10, 0.18, 0.56, 0.78, "#2D7FD8")
+        funnel(d, 0.44, 0.30, 0.90, 0.88, "#F7A823")
+    return im
+
+
+def t_tree():
+    im = tile("#F47A20"); d = ImageDraw.Draw(im)
+    ink = rgb(BLACK)
+    d.rectangle((*P(0.40, 0.14), *P(0.60, 0.30)), fill=rgb("#F5C518"), outline=ink)
+    d.line((*P(0.50, 0.30), *P(0.50, 0.44)), fill=ink, width=SS * 5)
+    d.line((*P(0.26, 0.44), *P(0.74, 0.44)), fill=ink, width=SS * 5)
+    for x in (0.26, 0.74):
+        d.line((*P(x, 0.44), *P(x, 0.58)), fill=ink, width=SS * 5)
+        d.rectangle((*P(x - 0.10, 0.58), *P(x + 0.10, 0.74)), fill=rgb("#F5C518"), outline=ink)
+    return im
+
+
+def t_collapse():
+    im = tile("#F3E8A0"); d = ImageDraw.Draw(im)
+    blk = rgb("#333366")
+    for (x0, y0, x1, y1) in ((0.14, 0.14, 0.42, 0.42), (0.86, 0.14, 0.58, 0.42), (0.14, 0.86, 0.42, 0.58), (0.86, 0.86, 0.58, 0.58)):
+        straight_arrow(d, S * x0, S * y0, S * x1, S * y1, S * 0.06, blk)
+    return im
+
+
+def t_back():
+    im = tile("#F47A20"); d = ImageDraw.Draw(im)
+    c = rgb("#4FD1E6")
+    d.polygon([P(0.14, 0.50), P(0.42, 0.24), P(0.42, 0.40), P(0.84, 0.40), P(0.84, 0.60), P(0.42, 0.60), P(0.42, 0.76)], fill=c)
+    return im
+
+
+def customer_picture():
+    """Head-and-shoulders silhouette for the Customer Manager's Image column (original drawing)."""
+    im = Image.new("RGBA", (S, S), (255, 255, 255, 0)); d = ImageDraw.Draw(im)
+    bust(d, 0.5, 0.40, 1.45, hair="#2A2A2A", suit="#3D3D3D")
+    d.polygon([P(0.46, 0.62), P(0.54, 0.62), P(0.52, 0.80), P(0.48, 0.80)], fill=rgb("#FFFFFF"))
+    return im
+
+
+def load(name):
+    return Image.open(os.path.join(OUT, name)).convert("RGBA").resize((S, S), Image.LANCZOS)
+
+
+def flow_tiles():
+    tiles = {
+        "srm_add": t_plus("#5BB431"),
+        "pn_calculator": t_calculator(),
+        "rp_alert": t_alert(),
+        "rp_select_all": t_doc_mark("#F3E8A0", "#FFFFFF", ("check",)),
+        "rp_unselect_all": t_doc_mark("#7FE0D0", "#FFFFFF", ("cross",)),
+        "rp_adjust": t_doc_mark("#C8DE1A", "#FFFFFF", ("check", "cross")),
+        "bp_add_batch": t_batch_add(),
+        "cm_person_edit": t_person_edit(),
+        "cm_card_add": t_card_add(),
+        "cm_card_view": t_card_view(),
+        "cm_doc": t_grey_doc(),
+        "cm_people_s": t_people_s(),
+        "cm_chart": t_chart(),
+        "cm_copy": t_copy(),
+        "cm_check": t_check(),
+        "cm_card_rs": t_card_rs(),
+        "cm_list": t_list(),
+        "cm_filter": t_funnel("#7FE0D0"),
+        "cm_tree": t_tree(),
+        "cm_filters": t_funnel("#C8DE1A", 2),
+        "cm_collapse": t_collapse(),
+        "cm_back": t_back(),
+    }
+    for name, img in tiles.items():
+        finish(img, f"{name}.png")
+        finish(greyed(img), f"{name}_off.png")
+    # Disabled copies of tiles drawn by the full (Windows) run or the main run
+    for src, dst in (("rt_item_discount.png", "rt_item_discount_off.png"), ("rt_return_discount.png", "rt_return_discount_off.png"),
+                     ("11_spot_discount.png", "pn_spot_off.png"), ("12_cancel_spot.png", "pn_cancel_spot_off.png")):
+        if os.path.exists(os.path.join(OUT, src)):
+            finish(greyed(load(src)), dst)
+    customers = os.path.join(OUT, "..", "Customers")
+    os.makedirs(customers, exist_ok=True)
+    customer_picture().resize((128, 128), Image.LANCZOS).save(os.path.join(customers, "person.png"))
+    return tiles
+
+
 if __name__ == "__main__":
+    import sys
+    if "flow" in sys.argv[1:]:  # sales return / Pay Now / Receive Payment / Customer Manager tiles (any OS)
+        written = flow_tiles()
+        print("wrote", len(written) * 2, "flow tiles, disabled copies and Customers/person.png")
+        sys.exit(0)
+    if "sim" in sys.argv[1:]:  # Sales Invoice Manager / Details tiles only (shape-drawn, any OS)
+        written = write_sales_invoice_tiles()
+        print("wrote", len(written) * 2 + 1, "sales invoice tiles")
+        sys.exit(0)
+    MAIN_ONLY = "main" in sys.argv[1:] or not os.path.exists(GLYPH_FONT)
     tiles = {
         "01_composite_return.png": icon_sync(),
         "02_register_amount.png": icon_register("#9A4622"),
@@ -467,6 +1111,11 @@ if __name__ == "__main__":
         "14_switch_user.png": icon_user(),
         "gear.png": icon_gear(),
     }
+    if MAIN_ONLY:  # main billing tool strip + gear only (glyph tiles need Windows' Segoe MDL2 Assets)
+        for name, img in tiles.items():
+            finish(img, name)
+        print("wrote", len(tiles), "main billing tiles")
+        sys.exit(0)
     tiles["rt_item_discount.png"] = percent_tile("#9FE0D4", "pencil")
     tiles["rt_return_discount.png"] = percent_tile("#F2A3C9", "return")
     tiles["pb_filter.png"] = pictorial_tool("filter")

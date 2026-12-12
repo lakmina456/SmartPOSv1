@@ -1,24 +1,271 @@
 using System.Globalization;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
 using SmartPOSv1.Models;
+using SmartPOSv1.Services;
 
 namespace SmartPOSv1.Views;
 
-/// <summary>Read-only view of a saved sales invoice.</summary>
-public partial class InvoiceDetailsWindow : DialogBase
+/// <summary>One line of the Sales Invoice Details grid.</summary>
+public sealed class InvoiceDetailLine
 {
-    public InvoiceDetailsWindow(SavedInvoice invoice)
+    public InvoiceDetailLine(InvoiceLine line, int serialNo)
     {
-        InitializeComponent();
-        Title = $"Sales Invoice {invoice.Number}";
-        NumberText.Text = invoice.Number;
-        DateText.Text = invoice.SavedAt.ToString("dd/MM/yyyy HH:mm", CultureInfo.CurrentCulture);
-        CustomerText.Text = invoice.Customer.Length == 0 ? "-" : invoice.Customer;
-        RegisterText.Text = invoice.CashRegister;
-        TotalText.Text = Format(invoice.Total);
-        TaxText.Text = Format(invoice.TaxTotal);
-        PaymentText.Text = invoice.PaymentMode;
-        LineGrid.ItemsSource = invoice.Lines;
+        Line = line;
+        SerialNo = serialNo;
     }
 
-    protected override void Accept() => DialogResult = true;
+    public InvoiceLine Line { get; }
+    public int SerialNo { get; }
+    public string Barcode => Line.Product.Barcode;
+    public string ItemName => Line.Product.Name;
+    public decimal BasicPrice => Line.BasePrice;
+    public decimal UnitTaxAmount => Line.UnitTaxAmount;
+    public string TaxType => Line.Product.TaxName;
+
+    /// <summary>"***" when the tax has several components (CGST + SGST), as in the reference.</summary>
+    public string TaxPercent => Line.Product.HasCompositeTax ? "***" : Line.Product.TaxRate.ToString("0.00", CultureInfo.CurrentCulture);
+
+    public decimal UnitPrice => Line.UnitPrice;
+    public decimal Quantity => Line.Quantity;
+    public string Unit => Line.Product.Unit;
+    public decimal Discount => Line.Discount;
+    public string SpotDiscountReason => "";
+    public decimal Total => Line.LineTotal;
+    public decimal TotalTax => Line.TaxAmount;
+}
+
+/// <summary>
+/// Sales Invoice Details (02_Sales_Invoice_Manager/0008): a maximized, read-only view of one saved invoice,
+/// opened with View from the Sales Invoice Manager or Composite Sales Return. Shows the header, the lines,
+/// the payments and the totals, and opens Show Tax Definition and View Ledger.
+/// </summary>
+public partial class InvoiceDetailsWindow : DialogBase
+{
+    private readonly SavedInvoice _invoice;
+    private readonly StoreData _store;
+    private readonly CashRegisterInfo _register;
+
+    public InvoiceDetailsWindow(SavedInvoice invoice, StoreData store, CashRegisterInfo register)
+    {
+        InitializeComponent();
+        _invoice = invoice;
+        _store = store;
+        _register = register;
+
+        LineGrid.ItemsSource = invoice.Lines.Select((l, i) => new InvoiceDetailLine(l, i + 1)).ToList();
+        LineGrid.SelectedIndex = invoice.Lines.Count > 0 ? 0 : -1;
+        ShowInvoice();
+        PreviewKeyDown += Window_PreviewKeyDown;
+        Loaded += (_, _) => FocusGrid(LineGrid);
+    }
+
+    /// <summary>F8 = Print as Original Invoice, as on the reference button.</summary>
+    protected override void Accept() => NotBuilt("Print as Original Invoice");
+
+    private InvoiceDetailLine? SelectedLine => LineGrid.SelectedItem as InvoiceDetailLine;
+
+    /// <summary>Fills every field from the invoice. Called again after a payment or a delivery change.</summary>
+    private void ShowInvoice()
+    {
+        var i = _invoice;
+        var culture = CultureInfo.CurrentCulture;
+
+        LocationBox.Text = i.BusinessLocation;
+        PaymentStatusText.Text = i.PaymentStatus;
+        PaymentStatusText.Foreground = (System.Windows.Media.Brush)FindResource(
+            i.PaymentStatus == "Cleared" ? "GoodBrush" : "ErrorBrush");
+        NumberText.Text = i.Number;
+        EstimateText.Text = "";
+        AbdText.Text = "";
+        CustomerText.Text = i.Customer;
+        FinanceText.Text = "";
+
+        var days = (DateTime.Today - i.SavedAt.Date).Days;
+        DateText.Text = $"{i.SavedAt.ToString("dd/MM/yyyy", culture)} ({days} {(days == 1 ? "Day" : "Days")})";
+        DeliveredCheck.IsChecked = i.IsDelivered && !i.IsCanceled;
+        ReferenceText.Text = i.ReferenceNumber;
+
+        RegisterBox.Text = i.CashRegister;
+        PaymentTypeText.Text = i.PaymentMode;
+        EmailBox.Text = i.CustomerEmail;
+        SmsBox.Text = i.CustomerMobile;
+        ClearedDateText.Text = i.PaymentClearedDate?.ToString("dd/MM/yyyy", culture) ?? "";
+
+        var executive = i.SalesExecutive.Length == 0 ? "-----" : i.SalesExecutive;
+        ItemExecutiveText.Text = executive;
+        InvoiceExecutiveText.Text = executive;
+        SpotReasonText.Text = "";
+        SpotAmountText.Text = Format(i.InvoiceDiscount);
+        CreatorText.Text = i.CreatorName;
+        NoteText.Text = i.IsCanceled && i.CanceledAt is { } at
+            ? $"Canceled on {at.ToString("dd/MM/yyyy hh:mm tt", culture)}"
+            : i.Note;
+
+        PaymentGrid.ItemsSource = i.Payments.ToList();
+        PaymentGrid.SelectedIndex = i.Payments.Count > 0 ? 0 : -1;
+        PendingText.Text = Format(i.PendingAmount);
+        ReturnedText.Text = Format(i.ReturnedAmount);
+
+        TaxIncludedText.Text = Format(i.TaxTotal);
+        DiscountText.Text = Format(i.DiscountTotal);
+        RoundOffText.Text = Format(i.RoundOff);
+        TotalText.Text = Format(i.Total);
+        QuantityText.Text = i.QuantityTotal.ToString("0.###", culture);
+        ItemCountText.Text = i.ItemCount.ToString(culture);
+
+        // Reference: Mark as Delivered is grey on a delivered invoice; nothing changes on a canceled one.
+        DeliveredTile.IsEnabled = !i.IsCanceled && !i.IsDelivered;
+        NotDeliveredTile.IsEnabled = !i.IsCanceled && i.IsDelivered;
+        ReceiveTile.IsEnabled = !i.IsCanceled;   // live on a cleared invoice too (reference); the click says nothing is pending
+        ChangeCustomerTile.IsEnabled = !i.IsCanceled;
+        ReturnItemTile.IsEnabled = !i.IsCanceled && SelectedLine is not null;
+        TaxTile.IsEnabled = SelectedLine is not null;
+    }
+
+    private void LineGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        TaxTile.IsEnabled = SelectedLine is not null;
+        ReturnItemTile.IsEnabled = !_invoice.IsCanceled && SelectedLine is not null;
+    }
+
+    private void LineGrid_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+    {
+        if (ItemsControl.ContainerFromElement(LineGrid, e.OriginalSource as DependencyObject) is DataGridRow) ShowTaxDetail();
+    }
+
+    private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Handled || Keyboard.Modifiers != ModifierKeys.None) return;
+        if (e.Key == Key.F7)
+        {
+            NotBuilt("Print Delivery Challan");
+            e.Handled = true;
+        }
+        else if (e.Key == Key.Enter && LineGrid.IsKeyboardFocusWithin)
+        {
+            ShowTaxDetail();
+            e.Handled = true;
+        }
+    }
+
+    // ================= Tool bar =================
+
+    /// <summary>Receives the whole pending amount in cash into the current cash register.</summary>
+    private void ReceivePayment_Click(object sender, RoutedEventArgs e)
+    {
+        if (_invoice.PendingAmount <= 0)
+        {
+            MessageWindow.ShowInfo(this, "Receive Payment", $"Invoice {_invoice.Number} has no pending amount.");
+            return;
+        }
+        var amount = _invoice.PendingAmount;
+        if (!MessageWindow.Confirm(this, "Receive Payment",
+                $"Receive the pending {Format(amount)} for invoice {_invoice.Number} in cash into cash register {_register.Name}?"))
+            return;
+        try
+        {
+            _store.ReceivePayment(_invoice, amount, _register, DateTime.Now);
+        }
+        catch (InvalidOperationException ex)
+        {
+            MessageWindow.ShowWarning(this, "Receive Payment", ex.Message);
+        }
+        ShowInvoice();
+    }
+
+    private void Ledger_Click(object sender, RoutedEventArgs e)
+    {
+        if (_invoice.CustomerInfo is not { } customer)
+        {
+            MessageWindow.ShowWarning(this, "Customer Ledger",
+                "This invoice has no registered customer, so it has no customer ledger.");
+            return;
+        }
+        new ViewLedgerWindow(customer, _store, _invoice.SavedAt.Date) { Owner = this }.ShowDialog();
+    }
+
+    private void ReturnDetails_Click(object sender, RoutedEventArgs e)
+    {
+        var returned = _invoice.Lines
+            .Select((l, index) => (l.Product.Name, Qty: _invoice.ReturnedQuantity(index)))
+            .Where(r => r.Qty > 0)
+            .ToList();
+        var text = returned.Count == 0
+            ? $"Nothing has been returned from invoice {_invoice.Number}."
+            : $"Returned from invoice {_invoice.Number} (value {Format(_invoice.ReturnedAmount)}):\n" +
+              string.Join("\n", returned.Select(r => $"{r.Name} : {r.Qty.ToString("0.###", CultureInfo.CurrentCulture)}"));
+        MessageWindow.ShowInfo(this, "Sales Return Details", text);
+    }
+
+    private void MarkDelivered_Click(object sender, RoutedEventArgs e) => SetDelivered(true);
+
+    private void MarkNotDelivered_Click(object sender, RoutedEventArgs e) => SetDelivered(false);
+
+    private void SetDelivered(bool delivered)
+    {
+        try
+        {
+            _invoice.SetDelivered(delivered);
+        }
+        catch (InvalidOperationException ex)
+        {
+            MessageWindow.ShowWarning(this, Title, ex.Message);
+        }
+        ShowInvoice();
+    }
+
+    private void DeliveryDetails_Click(object sender, RoutedEventArgs e) =>
+        MessageWindow.ShowInfo(this, "Invoice Delivery Details",
+            _invoice.IsCanceled ? $"Invoice {_invoice.Number} is canceled."
+            : _invoice.IsDelivered ? $"The goods of invoice {_invoice.Number} were handed over at the counter."
+            : $"The goods of invoice {_invoice.Number} are not delivered yet. No delivery address or time slot is recorded.");
+
+    private void TaxDetail_Click(object sender, RoutedEventArgs e) => ShowTaxDetail();
+
+    private void ShowTaxDetail()
+    {
+        if (SelectedLine is not { } line)
+        {
+            MessageWindow.ShowInfo(this, "Show Tax Definition", "Select an item first.");
+            return;
+        }
+        new TaxDefinitionWindow(line.Line) { Owner = this }.ShowDialog();
+    }
+
+    // ================= Links and buttons =================
+
+    private void CustomerLink_Click(object sender, RoutedEventArgs e)
+    {
+        if (_invoice.CustomerInfo is not { } c)
+        {
+            MessageWindow.ShowInfo(this, "Customer", "This invoice has no registered customer.");
+            return;
+        }
+        MessageWindow.ShowInfo(this, "Customer",
+            $"{c.Name}\nCode : {c.Code}\nMobile : {c.Mobile}\nEmail : {c.Email}\nAccount : {c.LedgerAccount}");
+    }
+
+    private void QuantityLink_Click(object sender, RoutedEventArgs e) =>
+        MessageWindow.ShowInfo(this, "Quantity Total",
+            string.Join("\n", _invoice.Lines.Select(l =>
+                $"{l.Product.Name} : {l.Quantity.ToString("0.###", CultureInfo.CurrentCulture)} {l.Product.Unit}")));
+
+    private void Send_Click(object sender, RoutedEventArgs e) =>
+        NotBuilt((sender as Button)?.ToolTip?.ToString() ?? "Send");
+
+    private void PrintChallan_Click(object sender, RoutedEventArgs e) => NotBuilt("Print Delivery Challan");
+
+    private void Help_Click(object sender, RoutedEventArgs e) =>
+        MessageWindow.ShowInfo(this, "Sales Invoice Details",
+            "Enter or double-click an item : Show Tax Definition\n" +
+            "F7 : Print Delivery Challan\n" +
+            "F8 : Print as Original Invoice\n" +
+            "Esc : close");
+
+    private void NotBuilt_Click(object sender, RoutedEventArgs e) =>
+        NotBuilt((sender as FrameworkElement)?.ToolTip?.ToString() ?? "This action");
+
+    private void NotBuilt(string action) => MessageWindow.ShowInfo(this, Title, $"{action} is not built yet.");
 }

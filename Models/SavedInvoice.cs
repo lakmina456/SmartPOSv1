@@ -3,6 +3,9 @@ namespace SmartPOSv1.Models;
 /// <summary>A completed sales invoice, as listed in the Sales Invoice Manager.</summary>
 public sealed class SavedInvoice
 {
+    private readonly decimal[] _returned;
+    private readonly List<InvoicePayment> _payments = [];
+
     public SavedInvoice(string number, DateTime savedAt, IEnumerable<InvoiceLine> lines, decimal invoiceDiscount,
         string customer, string cashRegister, string paymentMode)
     {
@@ -10,6 +13,7 @@ public sealed class SavedInvoice
         SavedAt = savedAt;
         Lines = lines.Select(l => l.Clone()).ToList();
         var linesTotal = Lines.Sum(l => l.LineTotal);
+        InvoiceDiscount = invoiceDiscount;
         Total = linesTotal - invoiceDiscount;
         // Tax is shared out over the invoice discount in proportion to each line's amount.
         var ratio = linesTotal == 0 ? 0 : Total / linesTotal;
@@ -21,8 +25,6 @@ public sealed class SavedInvoice
         _returned = new decimal[Lines.Count];
     }
 
-    private readonly decimal[] _returned;
-
     public string Number { get; }
     public DateTime SavedAt { get; }
     public IReadOnlyList<InvoiceLine> Lines { get; }
@@ -31,13 +33,73 @@ public sealed class SavedInvoice
     public decimal QuantityTotal { get; }
     public string Customer { get; }
     public string CashRegister { get; }
+
+    /// <summary>How the invoice was paid at the counter: Cash, Card or Credit (nothing paid yet).</summary>
     public string PaymentMode { get; }
 
+    public decimal InvoiceDiscount { get; }
+
+    // ---- Details shown on the Sales Invoice Details screen ----
+    public Customer? CustomerInfo { get; init; }
+    public string BusinessLocation { get; init; } = "";
+    public string SalesExecutive { get; init; } = "";
+    public string CreatorName { get; init; } = "Admin";
+    public string Note { get; init; } = "";
+    public string ReferenceNumber => Number;
+    public string CustomerMobile => CustomerInfo?.Mobile ?? "";
+    public string CustomerEmail => CustomerInfo?.Email ?? "";
+    public int ItemCount => Lines.Count;
+
+    /// <summary>Item (spot) discounts plus the invoice discount.</summary>
+    public decimal DiscountTotal => Lines.Sum(l => l.Discount) + InvoiceDiscount;
+
+    /// <summary>Saved bills are rounded to the paisa/cent, so there is no round-off in this build.</summary>
+    public decimal RoundOff => 0;
+
+    // ---- Status (changed from the Sales Invoice Manager) ----
+    public bool IsCanceled { get; private set; }
+    public bool IsDelivered { get; private set; } = true;
+
+    public IReadOnlyList<InvoicePayment> Payments => _payments;
+    public decimal PaidAmount => _payments.Sum(p => p.Amount);
+    public decimal PendingAmount => IsCanceled ? 0 : Math.Max(0, Total - PaidAmount);
+
     public string HoldNote => "";
-    public string PaymentStatus => "Cleared";
-    public string InvoiceStatus => "Delivered";
-    public decimal PendingAmount => 0;
-    public bool IsDelivered => true;
+    public string PaymentStatus => IsCanceled ? "Canceled" : PendingAmount > 0 ? "Pending" : "Cleared";
+    public string InvoiceStatus => IsCanceled ? "Canceled" : "Saved";
+
+    /// <summary>Date of the payment that cleared the invoice, or null while money is still due.</summary>
+    public DateTime? PaymentClearedDate =>
+        IsCanceled || PendingAmount > 0 || _payments.Count == 0 ? null : _payments[^1].Date;
+
+    /// <summary>Value of the items already taken back in sales returns.</summary>
+    public decimal ReturnedAmount => Enumerable.Range(0, Lines.Count).Sum(i => _returned[i] * NetUnitPrice(i));
+
+    public bool HasReturns => _returned.Any(q => q > 0);
+
+    public void AddPayment(InvoicePayment payment)
+    {
+        if (IsCanceled) throw new InvalidOperationException($"Invoice {Number} is canceled.");
+        if (payment.Amount <= 0) throw new InvalidOperationException("A payment must be above 0.");
+        _payments.Add(payment);
+    }
+
+    /// <summary>When the invoice was canceled, or null.</summary>
+    public DateTime? CanceledAt { get; private set; }
+
+    public void Cancel(DateTime? at = null)
+    {
+        if (IsCanceled) throw new InvalidOperationException($"Invoice {Number} is already canceled.");
+        if (HasReturns) throw new InvalidOperationException($"Invoice {Number} has sales returns, so it cannot be canceled.");
+        IsCanceled = true;
+        CanceledAt = at ?? DateTime.Now;
+    }
+
+    public void SetDelivered(bool delivered)
+    {
+        if (IsCanceled) throw new InvalidOperationException($"Invoice {Number} is canceled.");
+        IsDelivered = delivered;
+    }
 
     /// <summary>Net selling price per unit of a line, after its item and invoice discounts.</summary>
     public decimal NetUnitPrice(int lineIndex)
@@ -49,7 +111,10 @@ public sealed class SavedInvoice
     }
 
     /// <summary>Quantity of a line that has not been returned yet.</summary>
-    public decimal ReturnableQuantity(int lineIndex) => Lines[lineIndex].Quantity - _returned[lineIndex];
+    public decimal ReturnableQuantity(int lineIndex) => IsCanceled ? 0 : Lines[lineIndex].Quantity - _returned[lineIndex];
+
+    /// <summary>Quantity of a line already returned.</summary>
+    public decimal ReturnedQuantity(int lineIndex) => _returned[lineIndex];
 
     public void RecordReturn(int lineIndex, decimal quantity)
     {
@@ -57,4 +122,8 @@ public sealed class SavedInvoice
             throw new InvalidOperationException("Return quantity is more than the quantity left on the invoice line.");
         _returned[lineIndex] += quantity;
     }
+
+    /// <summary>Takes a returned quantity back onto the line (a sales return was deleted).</summary>
+    public void UndoReturn(int lineIndex, decimal quantity) =>
+        _returned[lineIndex] = Math.Max(0, _returned[lineIndex] - quantity);
 }

@@ -32,8 +32,11 @@ public sealed class BillingViewModel : ObservableObject
     private bool _isSuggestionOpen;
     private bool _suggestionsFromStockSearch;
     private string _customer = "";
+    private Customer? _customerInfo;
+    private bool _settingCustomer;
     private string _salesExecutive = "";
     private bool _showTaxDetails;
+    private bool _showOfferDetails;
     private string _statusMessage = "";
     private bool _statusIsError;
 
@@ -57,7 +60,7 @@ public sealed class BillingViewModel : ObservableObject
         ShowPurchasePriceCommand = new RelayCommand(ShowPurchasePrice);
         AddSpotDiscountCommand = new RelayCommand(AddSpotDiscount);
         CancelSpotDiscountCommand = new RelayCommand(CancelSpotDiscount);
-        ShowOfferDetailsCommand = new RelayCommand(ShowOfferDetails);
+        ShowOfferDetailsCommand = new RelayCommand(ToggleOfferDetails);
         ShowQuantityTotalCommand = new RelayCommand(ShowQuantityTotal);
         ShowCashRegisterAmountCommand = new RelayCommand(ShowCashRegisterAmount);
 
@@ -68,6 +71,10 @@ public sealed class BillingViewModel : ObservableObject
         ToggleTaxDetailsCommand = new RelayCommand(() => ShowTaxDetails = !ShowTaxDetails);
 
         CompositeSalesReturnCommand = new RelayCommand(OpenCompositeSalesReturn);
+        SalesReturnManagerCommand = new RelayCommand(OpenSalesReturnManager);
+        ReceivePaymentCommand = new RelayCommand(OpenReceivePayment);
+        PickCustomerCommand = new RelayCommand(PickCustomer);
+        PayNowCommand = new RelayCommand(PayNow);
         CashTransferCommand = new RelayCommand(OpenCashTransfer);
         ChangeCashRegisterCommand = new RelayCommand(() => ChangeRegister(locationMode: false));
         ChangeBusinessLocationCommand = new RelayCommand(() => ChangeRegister(locationMode: true));
@@ -127,7 +134,11 @@ public sealed class BillingViewModel : ObservableObject
         get => _selectedLine;
         set
         {
-            if (SetProperty(ref _selectedLine, value)) OnPropertyChanged(nameof(HasSelection));
+            if (SetProperty(ref _selectedLine, value))
+            {
+                OnPropertyChanged(nameof(HasSelection));
+                OnPropertyChanged(nameof(OfferMessage));
+            }
         }
     }
 
@@ -138,7 +149,23 @@ public sealed class BillingViewModel : ObservableObject
     public decimal DiscountTotal => Lines.Sum(l => l.Discount) + InvoiceDiscountAmount;
     public decimal QuantityTotal => Lines.Sum(l => l.Quantity);
 
-    public string Customer { get => _customer; set => SetProperty(ref _customer, value); }
+    /// <summary>
+    /// Customer box text. Typing a registered customer's name, code or mobile number picks that customer
+    /// (and their group's price list), as picking them in Customer Manager does.
+    /// </summary>
+    public string Customer
+    {
+        get => _customer;
+        set
+        {
+            if (!SetProperty(ref _customer, value) || _settingCustomer) return;
+            var match = _store.FindCustomer(value);
+            if (match != _customerInfo) ApplyCustomer(match, keepText: true);
+        }
+    }
+
+    /// <summary>The registered customer on the bill, or null for a walk-in sale.</summary>
+    public Customer? CustomerInfo => _customerInfo;
     public string SalesExecutive { get => _salesExecutive; set => SetProperty(ref _salesExecutive, value); }
 
     public bool ShowTaxDetails
@@ -151,6 +178,23 @@ public sealed class BillingViewModel : ObservableObject
     }
 
     public string TaxDetailsCaption => ShowTaxDetails ? "Hide Tax\nDetails" : "Show Tax\nDetails";
+
+    /// <summary>F12 toggles the offer panel under the invoice grid (as in the reference), not a dialog.</summary>
+    public bool ShowOfferDetails
+    {
+        get => _showOfferDetails;
+        set
+        {
+            if (SetProperty(ref _showOfferDetails, value)) OnPropertyChanged(nameof(OfferDetailsCaption));
+        }
+    }
+
+    public string OfferDetailsCaption => ShowOfferDetails ? "Hide Offer\nDetails" : "Show Offer\nDetails";
+
+    /// <summary>Line shown at the top of the offer panel for the selected invoice line.</summary>
+    public string OfferMessage => SelectedLine is null
+        ? "There are no offers applied to this invoice."
+        : "There are no offers applied to the selected item.";
 
     // ---- Item entry ----
     public string BarcodeText { get => _barcodeText; set => SetProperty(ref _barcodeText, value); }
@@ -212,6 +256,10 @@ public sealed class BillingViewModel : ObservableObject
     public ICommand ExpressPayCommand { get; }
     public ICommand ToggleTaxDetailsCommand { get; }
     public ICommand CompositeSalesReturnCommand { get; }
+    public ICommand SalesReturnManagerCommand { get; }
+    public ICommand ReceivePaymentCommand { get; }
+    public ICommand PickCustomerCommand { get; }
+    public ICommand PayNowCommand { get; }
     public ICommand CashTransferCommand { get; }
     public ICommand ChangeCashRegisterCommand { get; }
     public ICommand ChangeBusinessLocationCommand { get; }
@@ -250,7 +298,7 @@ public sealed class BillingViewModel : ObservableObject
                 Key.F5 => (ExpressPayCommand, null),
                 Key.F6 => (HoldInvoiceCommand, null),
                 Key.F7 => (PickHeldInvoiceCommand, null),
-                Key.F8 => (NotBuiltCommand, "Pay Now (F8) payment window"),
+                Key.F8 => (PayNowCommand, null),
                 Key.F10 => (CancelInvoiceCommand, null),
                 Key.F11 => (NotBuiltCommand, "Estimate (F11)"),
                 Key.F12 => (ShowOfferDetailsCommand, null),
@@ -331,11 +379,34 @@ public sealed class BillingViewModel : ObservableObject
 
     private void AddProduct(Product product)
     {
-        // Same item at the catalog price with no spot discount: add to the existing line.
-        var line = Lines.FirstOrDefault(l => l.Product.Code == product.Code && l.UnitPrice == product.Price && l.Discount == 0);
+        // Batch-tracked items ask which batch first (Select Item With Batch, 05_Test_Sale_Workflow/0026).
+        ProductBatch? batch = null;
+        if (_catalog.IsBatchItem(product))
+        {
+            batch = _dialogs.PickBatch(product, _catalog.BatchesOf(product));
+            if (batch is null)
+            {
+                SetStatus($"{product.Name} not added: no batch picked.");
+                RequestEntryFocus();
+                return;
+            }
+        }
+        var catalogPrice = batch?.SalesPrice ?? product.Price;
+        var price = _store.GroupOf(_customerInfo).PriceFor(catalogPrice);
+        var batchNo = batch?.BatchNo ?? product.BatchNo;
+
+        // Same item, same batch, same price and no spot discount: add to the existing line.
+        var line = Lines.FirstOrDefault(l => l.Product.Code == product.Code && l.BatchNo == batchNo && l.UnitPrice == price && l.Discount == 0);
         if (line is null)
         {
-            line = new InvoiceLine(product);
+            line = new InvoiceLine(product)
+            {
+                BatchNo = batchNo,
+                ExpiryDate = batch?.ExpiryDate ?? product.ExpiryDate,
+                CatalogPrice = catalogPrice,
+                UnitPrice = price,
+                Mrp = batch?.Mrp ?? product.Mrp,
+            };
             Lines.Add(line);
         }
         else
@@ -344,11 +415,50 @@ public sealed class BillingViewModel : ObservableObject
         }
         SelectedLine = line;
 
-        if (product.Stock < line.Quantity)
-            SetError($"{product.Name}: only {product.Stock:0.##} {product.Unit} in stock.");
+        var stock = batch?.Stock ?? product.Stock;
+        if (stock < Lines.Where(l => l.Product.Code == product.Code && l.BatchNo == batchNo).Sum(l => l.Quantity))
+            SetError($"{product.Name}: only {stock:0.##} {product.Unit} in stock{(batch is null ? "" : $" in batch {batch.BatchNo}")}.");
         else
             SetStatus($"Added {product.Name} at {line.UnitPrice:N2}.");
         RequestEntryFocus();
+    }
+
+    // ================= Customer =================
+
+    /// <summary>Customer link / "..." (05_Test_Sale_Workflow/0032): pick a customer in Customer Manager.</summary>
+    private void PickCustomer()
+    {
+        if (_dialogs.PickCustomer(_store) is { } customer) ApplyCustomer(customer);
+        RequestEntryFocus();
+    }
+
+    /// <summary>
+    /// Puts a customer on the bill and re-prices the lines with their group's price list (0033: Wholesale is 8.5% below
+    /// the catalog). Lines whose price was changed by hand keep that price.
+    /// </summary>
+    public void ApplyCustomer(Customer? customer, bool keepText = false)
+    {
+        var oldGroup = _store.GroupOf(_customerInfo);
+        var newGroup = _store.GroupOf(customer);
+        _customerInfo = customer;
+        if (!keepText)
+        {
+            _settingCustomer = true;
+            Customer = customer?.Name ?? "";
+            _settingCustomer = false;
+        }
+        if (oldGroup != newGroup)
+            foreach (var line in Lines.Where(l => l.UnitPrice == oldGroup.PriceFor(l.CatalogPrice)))
+            {
+                line.UnitPrice = newGroup.PriceFor(line.CatalogPrice);
+                if (line.Discount > line.GrossAmount) line.Discount = line.GrossAmount;
+            }
+        OnPropertyChanged(nameof(CustomerInfo));
+        RaiseTotalsChanged();
+        if (customer is not null)
+            SetStatus(oldGroup != newGroup && HasLines
+                ? $"Customer {customer.Name} selected: {newGroup.Name} prices applied."
+                : $"Customer {customer.Name} selected ({newGroup.Name}).");
     }
 
     /// <summary>Returns the selected line, or reports that one is needed.</summary>
@@ -468,12 +578,9 @@ public sealed class BillingViewModel : ObservableObject
         RequestEntryFocus();
     }
 
-    private void ShowOfferDetails()
+    private void ToggleOfferDetails()
     {
-        var message = SelectedLine is { } line
-            ? $"No offers apply to {line.Product.Name}."
-            : "No offers apply to this invoice.";
-        _dialogs.Info("Offer Details", message);
+        ShowOfferDetails = !ShowOfferDetails;
         RequestEntryFocus();
     }
 
@@ -544,8 +651,31 @@ public sealed class BillingViewModel : ObservableObject
 
     private void OpenSalesInvoiceManager()
     {
-        _dialogs.ShowSalesInvoiceManager(_store.Invoices, _heldInvoices);
+        var context = new SalesInvoiceManagerContext(_store, _heldInvoices, _register)
+        {
+            InProgress = () => HasLines ? new HeldInvoice(Lines, Customer, SalesExecutive, CashRegister, _invoiceDiscount) : null,
+            HoldInProgress = () =>
+            {
+                HoldInvoice();
+                return !HasLines;
+            },
+            CloneToBilling = CloneInvoice,
+        };
+        _dialogs.ShowSalesInvoiceManager(context);
         RequestEntryFocus();
+    }
+
+    /// <summary>Clone Invoice (Sales Invoice Manager): copies a saved invoice's items into a new bill.</summary>
+    private bool CloneInvoice(SavedInvoice invoice)
+    {
+        if (!EnsureNoInvoiceInProgress("Clone Invoice")) return false;
+        foreach (var line in invoice.Lines) Lines.Add(line.Clone());
+        Customer = invoice.Customer;
+        SalesExecutive = invoice.SalesExecutive;
+        SelectedLine = Lines.LastOrDefault();
+        RaiseTotalsChanged();
+        SetStatus($"Items of invoice {invoice.Number} copied into a new invoice.");
+        return true;
     }
 
     private void OpenCompositeSalesReturn()
@@ -567,9 +697,9 @@ public sealed class BillingViewModel : ObservableObject
         yield return new("register_transfer", "Cash Register Transfer Document", t + "03_register_transfer.png", CashTransferCommand);
         yield return new("change_register", "Change Cash Register", t + "04_change_register.png", ChangeCashRegisterCommand);
         yield return new("sales_invoice", "Sales Invoice", t + "05_sales_invoice.png", SalesInvoiceManagerCommand);
-        yield return new("sales_return", "Sales Return", t + "06_sales_return.png", NotBuiltCommand, "Sales Return Manager");
-        yield return new("receive_payment", "Receive Payments", t + "07_receive_payment.png", NotBuiltCommand, "Receive Payments");
-        yield return new("change_price", "Change Item Price (F3)", t + "08_change_price.png", When(ChangePriceCommand, () => HasLines));
+        yield return new("sales_return", "Sales Return", t + "06_sales_return.png", SalesReturnManagerCommand);
+        yield return new("receive_payment", "Receive Payments", t + "07_receive_payment.png", ReceivePaymentCommand);
+        yield return new("change_price", "Change Item Price (F3)", t + "08_change_price.png", ChangePriceCommand);
         yield return new("business_location", "Change Business Location", t + "09_business_location.png", ChangeBusinessLocationCommand);
         yield return new("purchase_price", "Show Purchase Price", t + "10_purchase_price.png", When(ShowPurchasePriceCommand, () => HasLines));
         yield return new("spot_discount", "Add Spot Discount", t + "11_spot_discount.png", When(AddSpotDiscountCommand, () => HasLines));
@@ -667,11 +797,54 @@ public sealed class BillingViewModel : ObservableObject
             return;
         }
         // TODO: print the receipt once printing exists. Invoices are kept in memory for this session.
-        var invoice = _store.SaveInvoice(InvoiceNumber, Lines, InvoiceDiscountAmount, Customer, _register, "Cash", DateTime.Now);
+        var invoice = _store.SaveInvoice(InvoiceNumber, Lines, InvoiceDiscountAmount, Customer, _register, "Cash", DateTime.Now, SalesExecutive);
         OnPropertyChanged(nameof(InvoiceNumber));
         ClearInvoice();
         SetStatus($"Invoice {invoice.Number} saved: {invoice.Total:N2} cash.");
         InvoiceSaved?.Invoke(this, EventArgs.Empty);
+        RequestEntryFocus();
+    }
+
+    /// <summary>Pay Now (F8, 05_Test_Sale_Workflow/0034): takes the payment on the tabs, saves, shows the change due.</summary>
+    private void PayNow()
+    {
+        if (!HasLines)
+        {
+            SetError("Pay Now: add an item first.");
+            return;
+        }
+        var vm = new PayNowViewModel(this, _store, _dialogs);
+        if (_dialogs.PayNow(vm) && vm.Result is { } result)
+        {
+            // TODO: print the invoice / delivery challan once printing exists.
+            var invoice = _store.SavePaidInvoice(InvoiceNumber, Lines, InvoiceDiscountAmount, _customerInfo?.Name ?? Customer, _register,
+                DateTime.Now, SalesExecutive, result.Tenders, result.Returnable, result.ReturnableAsAdvance, result.Note, result.Delivered);
+            OnPropertyChanged(nameof(InvoiceNumber));
+            ClearInvoice();
+            var received = result.Tenders.Where(t => t.Mode != "Discount").Sum(t => t.Amount);
+            if (result.Returnable > 0 && !result.ReturnableAsAdvance)
+                _dialogs.ShowReturnableAmount(invoice.Number, invoice.Total, received, result.Returnable);
+            var change = result.Returnable <= 0 ? ""
+                : result.ReturnableAsAdvance ? $" {result.Returnable:N2} kept as advance." : $" Change {result.Returnable:N2}.";
+            SetStatus($"Invoice {invoice.Number} saved: {invoice.Total:N2} ({invoice.PaymentMode}).{change}" +
+                      (result.Print ? " Printing is not built yet." : ""));
+            InvoiceSaved?.Invoke(this, EventArgs.Empty);
+        }
+        RequestEntryFocus();
+    }
+
+    /// <summary>Tool strip "Sales Return" (03_Sales_Return/0011).</summary>
+    private void OpenSalesReturnManager()
+    {
+        if (_dialogs.ShowSalesReturnManager(_catalog, _store, _register) is { } message) SetStatus(message);
+        RequestEntryFocus();
+    }
+
+    /// <summary>Tool strip "Receive Payments" (04_Receive_Payment/0014).</summary>
+    private void OpenReceivePayment()
+    {
+        var vm = new ReceivePaymentViewModel(_store, _dialogs, _register);
+        if (_dialogs.ReceivePayment(vm) && vm.SavedMessage is { } message) SetStatus(message);
         RequestEntryFocus();
     }
 

@@ -1,56 +1,147 @@
+using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Input;
 using SmartPOSv1.Models;
+using SmartPOSv1.Services;
 
 namespace SmartPOSv1.Views;
 
-/// <summary>A Sales Invoice Manager row: a saved invoice, or a held one (no number yet) as in the reference.</summary>
-public sealed record InvoiceRow(
-    SavedInvoice? Invoice, string HoldNote, string Number, DateTime SavedAt, decimal Total, decimal TaxTotal,
-    decimal QuantityTotal, string PaymentStatus, string InvoiceStatus, decimal PendingAmount, string CashRegister,
-    string Customer)
+public enum ManagerRowKind { Saved, InProgress, Held }
+
+/// <summary>
+/// One Sales Invoice Manager row: a saved invoice, the bill still being entered on the billing screen
+/// ("In Progress", first row in the reference), or a held bill.
+/// </summary>
+public sealed class ManagerRow
 {
-    public static InvoiceRow From(SavedInvoice i) => new(i, i.HoldNote, i.Number, i.SavedAt, i.Total, i.TaxTotal,
-        i.QuantityTotal, i.PaymentStatus, i.InvoiceStatus, i.PendingAmount, i.CashRegister, i.Customer);
+    public ManagerRowKind Kind { get; init; }
+    public SavedInvoice? Invoice { get; init; }
+    public HeldInvoice? HeldBill { get; init; }
+    public string HoldNote { get; init; } = "";
+    public string Number { get; init; } = "";
+    public DateTime Date { get; init; }
+    public decimal Total { get; init; }
+    public decimal TaxTotal { get; init; }
+    public decimal QuantityTotal { get; init; }
+    public string PaymentStatus { get; init; } = "";
+    public string InvoiceStatus { get; init; } = "";
+    public decimal PendingAmount { get; init; }
+    public string CashRegister { get; init; } = "";
+    public string CustomerName { get; init; } = "";
+    public string Mobile { get; init; } = "";
+    public string PaymentMode { get; init; } = "";
+    public string SalesExecutive { get; init; } = "";
+    public string BusinessLocation { get; init; } = "";
 
-    public static InvoiceRow From(HeldInvoice h) => new(null, "", "", h.HeldAt, h.Total,
-        Math.Round(h.Lines.Sum(l => l.TaxAmount), 2), h.QuantityTotal, "Pending", "Held", h.Total, h.CashRegister, h.Customer);
+    public static ManagerRow From(SavedInvoice i) => new()
+    {
+        Kind = ManagerRowKind.Saved,
+        Invoice = i,
+        HoldNote = i.HoldNote,
+        Number = i.Number,
+        Date = i.SavedAt,
+        Total = i.Total,
+        TaxTotal = i.TaxTotal,
+        QuantityTotal = i.QuantityTotal,
+        PaymentStatus = i.PaymentStatus,
+        InvoiceStatus = i.InvoiceStatus,
+        PendingAmount = i.PendingAmount,
+        CashRegister = i.CashRegister,
+        CustomerName = i.Customer,
+        Mobile = i.CustomerMobile,
+        PaymentMode = i.PaymentMode,
+        SalesExecutive = i.SalesExecutive,
+        BusinessLocation = i.BusinessLocation,
+    };
 
-    public bool IsHeld => Invoice is null;
+    /// <summary>A bill that has no invoice number yet: the one in progress, or a held one.</summary>
+    public static ManagerRow From(HeldInvoice bill, ManagerRowKind kind, DateTime date, Customer? customer, string location)
+    {
+        var linesTotal = bill.Lines.Sum(l => l.LineTotal);
+        var ratio = linesTotal == 0 ? 0 : bill.Total / linesTotal;
+        return new ManagerRow
+        {
+            Kind = kind,
+            HeldBill = bill,
+            Date = date,
+            Total = bill.Total,
+            TaxTotal = Math.Round(bill.Lines.Sum(l => l.TaxAmount) * ratio, 2),
+            QuantityTotal = bill.QuantityTotal,
+            InvoiceStatus = kind == ManagerRowKind.InProgress ? "In Progress" : "Held",
+            CashRegister = bill.CashRegister,
+            CustomerName = customer?.Name ?? bill.Customer,
+            Mobile = customer?.Mobile ?? "",
+            SalesExecutive = bill.SalesExecutive,
+            BusinessLocation = location,
+        };
+    }
+
+    /// <summary>Text the Search box looks in.</summary>
+    public bool Contains(string text) =>
+        Number.Contains(text, StringComparison.OrdinalIgnoreCase) ||
+        CustomerName.Contains(text, StringComparison.OrdinalIgnoreCase) ||
+        Mobile.Contains(text, StringComparison.OrdinalIgnoreCase) ||
+        CashRegister.Contains(text, StringComparison.OrdinalIgnoreCase) ||
+        PaymentStatus.Contains(text, StringComparison.OrdinalIgnoreCase) ||
+        InvoiceStatus.Contains(text, StringComparison.OrdinalIgnoreCase) ||
+        PaymentMode.Contains(text, StringComparison.OrdinalIgnoreCase) ||
+        SalesExecutive.Contains(text, StringComparison.OrdinalIgnoreCase) ||
+        HoldNote.Contains(text, StringComparison.OrdinalIgnoreCase) ||
+        Total.ToString("N2", CultureInfo.CurrentCulture).Contains(text, StringComparison.OrdinalIgnoreCase) ||
+        Total.ToString("0.00", CultureInfo.InvariantCulture).Contains(text, StringComparison.OrdinalIgnoreCase);
 }
 
 /// <summary>
-/// Sales Invoice Manager. Opened from the tool bar it browses invoices (View works); opened from
-/// Composite Sales Return it is a picker with OK (F8) / Cancel and lists saved invoices only.
+/// Sales Invoice Manager (02_Sales_Invoice_Manager/0007). Opened from the billing tool bar it is a maximized
+/// window that lists the bill in progress, held bills and saved invoices, newest first. Opened from Composite
+/// Sales Return it is a picker: a normal-size window with OK (F8) / Cancel that lists saved invoices only.
 /// </summary>
 public partial class SalesInvoiceManagerWindow : DialogBase
 {
-    private readonly IReadOnlyList<InvoiceRow> _rows;
+    private readonly SalesInvoiceManagerContext _context;
     private readonly bool _isPicker;
+    private readonly ObservableCollection<ManagerRow> _rows = [];
+    private readonly ListCollectionView _view;
+    private string _searchText = "";
+    private bool _ready;
 
-    public SalesInvoiceManagerWindow(IReadOnlyList<SavedInvoice> invoices, IReadOnlyList<HeldInvoice> held, bool isPicker)
+    public SalesInvoiceManagerWindow(SalesInvoiceManagerContext context, bool isPicker)
     {
         InitializeComponent();
+        _context = context;
         _isPicker = isPicker;
-        var saved = invoices.OrderByDescending(i => i.SavedAt).Select(InvoiceRow.From);
-        _rows = isPicker
-            ? saved.ToList()
-            : held.OrderByDescending(h => h.HeldAt).Select(InvoiceRow.From).Concat(saved).ToList();
         if (isPicker)
         {
             Title = "Select Sales Invoice";
+            WindowState = WindowState.Normal;
             PickerButtons.Visibility = Visibility.Visible;
         }
+
+        _view = new ListCollectionView(_rows) { Filter = o => Matches((ManagerRow)o) };
+        InvoiceGrid.ItemsSource = _view;
+        // Newest first, with the sort arrow on Invoice Date as in the reference. Any header click re-sorts.
+        InvoiceGrid.Items.SortDescriptions.Add(new SortDescription(nameof(ManagerRow.Date), ListSortDirection.Descending));
+        DateColumn.SortDirection = ListSortDirection.Descending;
+
         FromDate.SelectedDate = ToDate.SelectedDate = DateTime.Today;
-        FromDate.SelectedDateChanged += (_, _) => Filter();
-        ToDate.SelectedDateChanged += (_, _) => Filter();
-        Filter();
+        FromDate.SelectedDateChanged += (_, _) => { if (ApplyDateCheck.IsChecked == true) ApplyFilter(); };
+        ToDate.SelectedDateChanged += (_, _) => { if (ApplyDateCheck.IsChecked == true) ApplyFilter(); };
+        PreviewKeyDown += Window_PreviewKeyDown;
+
+        _ready = true;
+        Reload();
         Loaded += (_, _) => FocusGrid(InvoiceGrid);
     }
 
-    public SavedInvoice? SelectedInvoice => (InvoiceGrid.SelectedItem as InvoiceRow)?.Invoice;
+    public SavedInvoice? SelectedInvoice => SelectedRow?.Invoice;
+
+    private ManagerRow? SelectedRow => InvoiceGrid.SelectedItem as ManagerRow;
+
+    private StoreData Store => _context.Store;
 
     protected override void Accept()
     {
@@ -60,66 +151,374 @@ public partial class SalesInvoiceManagerWindow : DialogBase
             return;
         }
         if (SelectedInvoice is not null) DialogResult = true;
-        else if (InvoiceGrid.SelectedItem is InvoiceRow { IsHeld: true })
-            MessageWindow.ShowInfo(this, Title, "A held invoice has no sales yet, so it cannot be returned.");
     }
 
-    private void Filter()
+    // ================= List =================
+
+    /// <summary>Rebuilds the rows from the store (after a cancel, delete, payment...) and keeps the selection.</summary>
+    private void Reload()
     {
-        var q = SearchBox.Text.Trim();
-        var from = FromDate.SelectedDate ?? DateTime.MinValue;
-        var to = (ToDate.SelectedDate ?? DateTime.MaxValue.Date).AddDays(1);
-        var list = _rows.Where(r =>
-                (ApplyDateCheck.IsChecked != true || (r.SavedAt >= from && r.SavedAt < to)) &&
-                (ClearedCheck.IsChecked != true || r.PaymentStatus == "Cleared") &&
-                (PendingCheck.IsChecked != true || r.PaymentStatus == "Pending") &&
-                (DeliveredCheck.IsChecked != true || r.InvoiceStatus == "Delivered") &&
-                (NotDeliveredCheck.IsChecked != true || r.InvoiceStatus != "Delivered") &&
-                WebOrderCheck.IsChecked != true &&
-                (q.Length == 0 || r.Number.Contains(q, StringComparison.OrdinalIgnoreCase) ||
-                 r.Customer.Contains(q, StringComparison.OrdinalIgnoreCase)))
-            .ToList();
-        InvoiceGrid.ItemsSource = list;
-        InvoiceGrid.SelectedIndex = list.Count > 0 ? 0 : -1;
-        RecordsText.Text = $"Total Records : {list.Count}";
+        var keep = SelectedRow;
+        _rows.Clear();
+        if (!_isPicker)
+        {
+            if (_context.InProgress?.Invoke() is { } bill)
+                _rows.Add(ManagerRow.From(bill, ManagerRowKind.InProgress, DateTime.Now, Store.FindCustomer(bill.Customer),
+                    _context.Register.Location.ShopName));
+            foreach (var held in _context.Held)
+                _rows.Add(ManagerRow.From(held, ManagerRowKind.Held, held.HeldAt, Store.FindCustomer(held.Customer),
+                    _context.Register.Location.ShopName));
+        }
+        foreach (var invoice in Store.Invoices) _rows.Add(ManagerRow.From(invoice));
+
+        var again = keep is null ? null : _rows.FirstOrDefault(r =>
+            (r.Invoice is not null && r.Invoice == keep.Invoice) ||
+            (r.HeldBill is not null && r.HeldBill == keep.HeldBill) ||
+            (r.Kind == ManagerRowKind.InProgress && keep.Kind == ManagerRowKind.InProgress));
+        SelectAfterChange(again);
     }
 
-    private void Filter_Changed(object sender, RoutedEventArgs e) => Filter();
+    private void ApplyFilter()
+    {
+        if (!_ready) return;
+        var keep = SelectedRow;
+        _view.Refresh();
+        SelectAfterChange(keep);
+    }
+
+    private void SelectAfterChange(ManagerRow? preferred)
+    {
+        InvoiceGrid.SelectedItem = preferred is not null && _view.Contains(preferred)
+            ? preferred
+            : InvoiceGrid.Items.Count > 0 ? InvoiceGrid.Items[0] : null;
+        if (InvoiceGrid.SelectedItem is not null) InvoiceGrid.ScrollIntoView(InvoiceGrid.SelectedItem);
+        RecordsText.Text = $"Total Records : {InvoiceGrid.Items.Count}";
+        UpdateToolBar();
+    }
+
+    private bool Matches(ManagerRow row)
+    {
+        if (ApplyDateCheck.IsChecked == true)
+        {
+            var from = FromDate.SelectedDate ?? DateTime.MinValue;
+            var to = (ToDate.SelectedDate ?? DateTime.MaxValue.Date.AddDays(-1)).AddDays(1);
+            if (row.Date < from || row.Date >= to) return false;
+        }
+
+        // There are no web (online shop) orders in this build, so Web Order always shows an empty list.
+        if (WebOrderCheck.IsChecked == true) return false;
+
+        var cleared = ClearedCheck.IsChecked == true;
+        var pending = PendingCheck.IsChecked == true;
+        var delivered = DeliveredCheck.IsChecked == true;
+        var notDelivered = NotDeliveredCheck.IsChecked == true;
+        if (cleared || pending || delivered || notDelivered)
+        {
+            // Status filters list saved invoices only. Ticks in one group widen it (Cleared or Pending);
+            // the two groups narrow each other (Pending and Not Delivered).
+            if (row.Invoice is not { } invoice) return false;
+            if ((cleared || pending) &&
+                !((cleared && invoice.PaymentStatus == "Cleared") || (pending && invoice.PaymentStatus == "Pending")))
+                return false;
+            if ((delivered || notDelivered) &&
+                (invoice.IsCanceled || !((delivered && invoice.IsDelivered) || (notDelivered && !invoice.IsDelivered))))
+                return false;
+        }
+
+        return _searchText.Length == 0 || row.Contains(_searchText);
+    }
+
+    private void Filter_Changed(object sender, RoutedEventArgs e) => ApplyFilter();
+
+    private void Search_Click(object sender, RoutedEventArgs e) => RunSearch();
 
     private void SearchBox_KeyDown(object sender, KeyEventArgs e)
     {
         if (e.Key != Key.Enter) return;
         e.Handled = true;
-        Filter();
+        RunSearch();
     }
+
+    /// <summary>Filters the list by the Search box and, when something matches, puts focus on the first match.</summary>
+    private void RunSearch()
+    {
+        _searchText = SearchBox.Text.Trim();
+        ApplyFilter();
+        if (InvoiceGrid.Items.Count > 0) FocusGrid(InvoiceGrid);
+    }
+
+    /// <summary>"!" : clears the search and every filter, so all invoices show again.</summary>
+    private void Reset_Click(object sender, RoutedEventArgs e)
+    {
+        _ready = false;
+        SearchBox.Text = _searchText = "";
+        ApplyDateCheck.IsChecked = ClearedCheck.IsChecked = PendingCheck.IsChecked = false;
+        DeliveredCheck.IsChecked = NotDeliveredCheck.IsChecked = WebOrderCheck.IsChecked = false;
+        FromDate.SelectedDate = ToDate.SelectedDate = DateTime.Today;
+        _ready = true;
+        ApplyFilter();
+        FocusGrid(InvoiceGrid);
+    }
+
+    /// <summary>"->" (F3): moves to the next invoice in the list, back to the top after the last one.</summary>
+    private void Next_Click(object sender, RoutedEventArgs e) => SelectNext();
+
+    private void SelectNext()
+    {
+        var count = InvoiceGrid.Items.Count;
+        if (count == 0) return;
+        InvoiceGrid.SelectedIndex = (InvoiceGrid.SelectedIndex + 1) % count;
+        FocusGrid(InvoiceGrid);
+    }
+
+    private void InvoiceGrid_SelectionChanged(object sender, SelectionChangedEventArgs e) => UpdateToolBar();
+
+    /// <summary>Tiles that cannot act on the selected row show greyed, as in the reference (In Progress row).</summary>
+    private void UpdateToolBar()
+    {
+        var row = SelectedRow;
+        var invoice = row?.Invoice;
+        var live = invoice is { IsCanceled: false };
+        var any = row is not null;
+
+        ViewTile.IsEnabled = any;
+        CancelTile.IsEnabled = live;
+        DeliveredTile.IsEnabled = live && !invoice!.IsDelivered;
+        NotDeliveredTile.IsEnabled = live && invoice!.IsDelivered;
+        PrintTile.IsEnabled = PrintEstimateTile.IsEnabled = PrintChallanTile.IsEnabled = PdfTile.IsEnabled = any;
+        CloneTile.IsEnabled = invoice is not null && !_isPicker && _context.CloneToBilling is not null;
+        DeleteTile.IsEnabled = invoice is not null;
+        EditTile.IsEnabled = live;
+        ExportTile.IsEnabled = ExportFullTile.IsEnabled = invoice is not null;
+        ReceiveTile.IsEnabled = any;
+        ChangeCustomerTile.IsEnabled = live;
+        InvoiceKotsTile.IsEnabled = any;
+        MarkHeldTile.IsEnabled = row?.Kind == ManagerRowKind.InProgress && _context.HoldInProgress is not null;
+    }
+
+    // ================= Keys and mouse =================
+
+    private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Handled) return;
+        switch (e.Key)
+        {
+            case Key.Escape when !FromDate.IsDropDownOpen && !ToDate.IsDropDownOpen:
+                Close();
+                e.Handled = true;
+                break;
+            case Key.F3 when Keyboard.Modifiers == ModifierKeys.None:
+                SelectNext();
+                e.Handled = true;
+                break;
+            case Key.F when Keyboard.Modifiers == ModifierKeys.Control:
+                SearchBox.Focus();
+                SearchBox.SelectAll();
+                e.Handled = true;
+                break;
+        }
+    }
+
+    private void InvoiceGrid_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (Keyboard.Modifiers != ModifierKeys.None) return;
+        if (e.Key == Key.Enter)
+        {
+            Accept();
+            e.Handled = true;
+        }
+        else if (e.Key == Key.Delete && !_isPicker && DeleteTile.IsEnabled)
+        {
+            DeleteSelected();
+            e.Handled = true;
+        }
+    }
+
+    private void InvoiceGrid_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+    {
+        // Only a double-click on a row opens it, not one on a column header or the scroll bar.
+        if (ItemsControl.ContainerFromElement(InvoiceGrid, e.OriginalSource as DependencyObject) is DataGridRow) Accept();
+    }
+
+    private void Close_Click(object sender, RoutedEventArgs e) => Close();
+
+    private void Help_Click(object sender, RoutedEventArgs e) =>
+        MessageWindow.ShowInfo(this, "Sales Invoice Manager",
+            "Enter, F8 or double-click : view the selected invoice\n" +
+            "Delete : delete the selected invoice\n" +
+            "Ctrl+F : go to the Search box (Enter searches)\n" +
+            "F3 or -> : next invoice\n" +
+            "! : clear the search and the filters\n" +
+            "Click a column heading to sort by it\n" +
+            "Esc : close");
+
+    // ================= Tool bar actions =================
 
     private void View_Click(object sender, RoutedEventArgs e) => View();
 
     private void View()
     {
-        switch (InvoiceGrid.SelectedItem)
+        switch (SelectedRow)
         {
-            case InvoiceRow { Invoice: { } invoice }:
-                new InvoiceDetailsWindow(invoice) { Owner = this }.ShowDialog();
+            case { Invoice: { } invoice }:
+                new InvoiceDetailsWindow(invoice, Store, _context.Register) { Owner = this }.ShowDialog();
+                Reload();   // payments, delivery or a cancel may have changed on the details screen
                 break;
-            case InvoiceRow { IsHeld: true }:
-                MessageWindow.ShowInfo(this, Title, "This invoice is on hold. Pick it with F7 on the billing screen.");
+            case { Kind: ManagerRowKind.InProgress }:
+                MessageWindow.ShowInfo(this, Title,
+                    "This invoice is still being billed. Close the Sales Invoice Manager to carry on with it.");
+                break;
+            case { Kind: ManagerRowKind.Held }:
+                MessageWindow.ShowInfo(this, Title,
+                    "This invoice is on hold. Pick it up with Pick Held Invoice (F7) on the billing screen.");
                 break;
         }
     }
 
-    private void InvoiceGrid_MouseDoubleClick(object sender, MouseButtonEventArgs e) => Accept();
+    private void CancelInvoice_Click(object sender, RoutedEventArgs e)
+    {
+        if (SelectedInvoice is not { IsCanceled: false } invoice) return;
+        var money = invoice.PaidAmount > 0
+            ? $"\nThe {Format(invoice.PaidAmount)} paid for it is taken back out of the cash register."
+            : "";
+        if (!MessageWindow.Confirm(this, "Cancel Invoice", $"Do you want to cancel invoice {invoice.Number}?{money}")) return;
+        Try(() => Store.CancelInvoice(invoice));
+        Reload();
+    }
+
+    private void MarkDelivered_Click(object sender, RoutedEventArgs e) => SetDelivered(true);
+
+    private void MarkNotDelivered_Click(object sender, RoutedEventArgs e) => SetDelivered(false);
+
+    private void SetDelivered(bool delivered)
+    {
+        if (SelectedInvoice is not { IsCanceled: false } invoice) return;
+        Try(() => invoice.SetDelivered(delivered));
+        Reload();
+    }
+
+    private void Clone_Click(object sender, RoutedEventArgs e)
+    {
+        if (SelectedInvoice is not { } invoice || _context.CloneToBilling is null) return;
+        // The billing screen asks to hold or cancel a bill in progress first; the items then go into a new bill.
+        if (_context.CloneToBilling(invoice)) Close();
+        else Reload();
+    }
+
+    private void Delete_Click(object sender, RoutedEventArgs e) => DeleteSelected();
+
+    private void DeleteSelected()
+    {
+        if (SelectedInvoice is not { } invoice) return;
+        var money = invoice is { IsCanceled: false, PaidAmount: > 0 }
+            ? $"\nThe {Format(invoice.PaidAmount)} paid for it is taken back out of the cash register."
+            : "";
+        if (!MessageWindow.Confirm(this, "Delete Invoice",
+                $"Do you want to delete invoice {invoice.Number}? This cannot be undone.{money}")) return;
+        Try(() => Store.DeleteInvoice(invoice));
+        Reload();
+        FocusGrid(InvoiceGrid);
+    }
 
     private void Missing_Click(object sender, RoutedEventArgs e)
     {
-        // Numbers are given out only when an invoice is saved, so the series has no gaps in this build.
-        var numbers = _rows.Where(r => !r.IsHeld).Select(r => r.Number).ToList();
-        var text = numbers.Count == 0
-            ? "No sales invoices have been saved yet."
-            : $"No missing sales invoice numbers between {numbers.Min()} and {numbers.Max()}.";
+        var prefix = _context.Register.Location.DocumentPrefix;
+        var missing = Store.MissingInvoiceNumbers(prefix);
+        var series = Store.Invoices.Where(i => i.Number.StartsWith($"{prefix}-I", StringComparison.OrdinalIgnoreCase))
+            .Select(i => i.Number).OrderBy(n => n, StringComparer.OrdinalIgnoreCase).ToList();
+        var text = series.Count == 0
+            ? $"No sales invoices have been saved with the prefix {prefix} yet."
+            : missing.Count == 0
+                ? $"There are no missing sales invoice numbers from {series[0]} to {series[^1]}."
+                : $"These sales invoice numbers are missing (deleted):\n{string.Join(", ", missing.Take(40))}" +
+                  (missing.Count > 40 ? $"\nand {missing.Count - 40} more." : "");
         MessageWindow.ShowInfo(this, "Missing Sales Invoice Numbers", text);
     }
 
+    /// <summary>Receives, in cash, everything the selected invoice's customer still owes on their invoices.</summary>
+    private void ReceiveForCustomer_Click(object sender, RoutedEventArgs e)
+    {
+        var row = SelectedRow;
+        var customer = row?.Invoice?.CustomerInfo ?? (row is null ? null : Store.FindCustomer(row.CustomerName));
+        if (customer is null)
+        {
+            MessageWindow.ShowWarning(this, "Receive Payment",
+                "The selected invoice has no registered customer. Select an invoice with a customer.");
+            return;
+        }
+        var due = Store.Invoices.Where(i => i.CustomerInfo == customer && i.PendingAmount > 0)
+            .OrderBy(i => i.SavedAt).ToList();
+        if (due.Count == 0)
+        {
+            MessageWindow.ShowInfo(this, "Receive Payment", $"{customer.Name} has no pending invoices.");
+            return;
+        }
+        var total = due.Sum(i => i.PendingAmount);
+        var register = _context.Register;
+        if (!MessageWindow.Confirm(this, "Receive Payment",
+                $"{customer.Name} owes {Format(total)} on {due.Count} invoice(s): {string.Join(", ", due.Select(i => i.Number))}.\n" +
+                $"Receive {Format(total)} in cash into cash register {register.Name}?")) return;
+        Try(() =>
+        {
+            foreach (var invoice in due) Store.ReceivePayment(invoice, invoice.PendingAmount, register, DateTime.Now);
+        });
+        Reload();
+    }
+
+    /// <summary>
+    /// Deletes every saved invoice the current filters show (dates, status ticks, search). Asks with the count
+    /// first, and needs at least one filter so a click can never empty the whole list.
+    /// </summary>
+    private void DeleteMatching_Click(object sender, RoutedEventArgs e)
+    {
+        var filtered = ApplyDateCheck.IsChecked == true || ClearedCheck.IsChecked == true || PendingCheck.IsChecked == true ||
+                       DeliveredCheck.IsChecked == true || NotDeliveredCheck.IsChecked == true || _searchText.Length > 0;
+        if (!filtered)
+        {
+            MessageWindow.ShowInfo(this, "Delete Sales Invoice With Matching Condition",
+                "Set the condition first: tick Apply Date with a date range, tick a status, or search. " +
+                "The invoices that match are then deleted.");
+            return;
+        }
+        var matching = InvoiceGrid.Items.OfType<ManagerRow>().Select(r => r.Invoice).OfType<SavedInvoice>().ToList();
+        var deletable = matching.Where(i => !i.HasReturns).ToList();
+        if (deletable.Count == 0)
+        {
+            MessageWindow.ShowInfo(this, "Delete Sales Invoice With Matching Condition",
+                matching.Count == 0 ? "No saved invoices match the condition." : "The matching invoices have sales returns, so they cannot be deleted.");
+            return;
+        }
+        var skipped = matching.Count - deletable.Count;
+        if (!MessageWindow.Confirm(this, "Delete Sales Invoice With Matching Condition",
+                $"Do you want to delete the {deletable.Count} invoice(s) that match the condition? This cannot be undone." +
+                (skipped > 0 ? $"\n{skipped} invoice(s) with sales returns are kept." : ""))) return;
+        Try(() =>
+        {
+            foreach (var invoice in deletable) Store.DeleteInvoice(invoice);
+        });
+        Reload();
+    }
+
+    private void MarkHeld_Click(object sender, RoutedEventArgs e)
+    {
+        if (SelectedRow?.Kind != ManagerRowKind.InProgress || _context.HoldInProgress is null) return;
+        _context.HoldInProgress();
+        Reload();
+    }
+
     private void NotBuilt_Click(object sender, RoutedEventArgs e) =>
-        MessageWindow.ShowInfo(this, Title, $"{(sender as Button)?.Tag} is not built yet.");
+        MessageWindow.ShowInfo(this, Title, $"{(sender as Button)?.ToolTip} is not built yet.");
+
+    /// <summary>Runs a store action and shows its refusal (returns on the invoice, already canceled...) as a warning.</summary>
+    private void Try(Action action)
+    {
+        try
+        {
+            action();
+        }
+        catch (InvalidOperationException ex)
+        {
+            MessageWindow.ShowWarning(this, Title, ex.Message);
+        }
+    }
 }

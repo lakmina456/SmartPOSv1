@@ -2,14 +2,17 @@
               xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
               xmlns:v="clr-namespace:SmartPOSv1.Views"
-              Title="Composite Sales Return" Width="1180" Height="800" SizeToContent="Manual" ResizeMode="CanResize">
+              Title="{Binding Title}" Width="1180" Height="800" SizeToContent="Manual" ResizeMode="CanResize">
+    <!-- Reference: 02_Main_Billing/0002 (Composite), 03_Sales_Return/0013 (New Sales Return), 0012 (View Sales Return). -->
     <DockPanel>
-        <!-- Tool bar: item discount, return discount -->
+        <!-- Tool bar: item discount, return discount (light grey "_off" drawings in View Sales Return) -->
         <Border DockPanel.Dock="Top" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,0,0,1" Padding="2,2,2,3">
             <StackPanel Orientation="Horizontal">
-                <Button Style="{StaticResource ToolTile}" Width="34" Height="34" Content="/Assets/Toolbar/rt_item_discount.png"
+                <Button Style="{StaticResource WindowToolTile}" Width="34" Height="34" Content="/Assets/Toolbar/rt_item_discount.png"
+                        Tag="/Assets/Toolbar/rt_item_discount_off.png" IsEnabled="{Binding IsEditable}"
                         ToolTip="Item Discount" Command="{Binding NotBuiltCommand}" CommandParameter="Item Discount"/>
-                <Button Style="{StaticResource ToolTile}" Width="34" Height="34" Content="/Assets/Toolbar/rt_return_discount.png"
+                <Button Style="{StaticResource WindowToolTile}" Width="34" Height="34" Content="/Assets/Toolbar/rt_return_discount.png"
+                        Tag="/Assets/Toolbar/rt_return_discount_off.png" IsEnabled="{Binding IsEditable}"
                         ToolTip="Return Discount" Command="{Binding NotBuiltCommand}" CommandParameter="Return Discount"/>
             </StackPanel>
         </Border>
@@ -31,7 +34,7 @@
 
             <!-- Row 0: location, allow without invoice, help -->
             <StackPanel Grid.ColumnSpan="2" Orientation="Horizontal">
-                <TextBlock Text="Select Business Location :" Style="{StaticResource FieldLabel}"/>
+                <TextBlock x:Name="LocationLabel" Text="Select Business Location :" Style="{StaticResource FieldLabel}"/>
                 <TextBox Width="250" Height="17" Style="{StaticResource EntryTextBox}" IsReadOnly="True" IsTabStop="False"
                          Background="{StaticResource ReadOnlyBackBrush}" Foreground="{StaticResource MutedTextBrush}"
                          Text="{Binding LocationName, Mode=OneWay}"/>
@@ -42,18 +45,18 @@
                     <TextBlock Text="?" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Border>
                 <CheckBox Content="Allow to Return Without Invoice" VerticalAlignment="Center" Margin="-200,0,0,0"
-                          IsChecked="{Binding AllowWithoutInvoice}"/>
+                          IsChecked="{Binding AllowWithoutInvoice}" IsEnabled="{Binding IsEditable}"/>
             </DockPanel>
 
             <!-- Row 1: return number, date -->
             <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal">
-                <TextBlock Text="Sales Return Number :" Style="{StaticResource BoldLabel}"/>
-                <TextBlock Text="{Binding ReturnNumber}" Foreground="{StaticResource LinkBrush}" TextDecorations="Underline"
+                <TextBlock x:Name="NumberLabel" Text="Sales Return Number :" Style="{StaticResource BoldLabel}"/>
+                <TextBlock x:Name="NumberLink" Text="{Binding ReturnNumber}" Foreground="{StaticResource LinkBrush}" TextDecorations="Underline"
                            VerticalAlignment="Center" Margin="6,0,0,0"/>
             </StackPanel>
             <StackPanel Grid.Row="1" Grid.Column="2" Orientation="Horizontal" Margin="-200,0,0,0">
-                <TextBlock Text="Date :" Style="{StaticResource BoldLabel}"/>
-                <TextBlock Text="{Binding ReturnDate, StringFormat=dd/MM/yyyy}" Foreground="{StaticResource LinkBrush}"
+                <TextBlock x:Name="DateLabel" Text="Date :" Style="{StaticResource BoldLabel}"/>
+                <TextBlock x:Name="DateLink" Text="{Binding ReturnDate, StringFormat=dd/MM/yyyy}" Foreground="{StaticResource LinkBrush}"
                            TextDecorations="Underline" VerticalAlignment="Center" Margin="6,0,0,0"/>
             </StackPanel>
 
@@ -102,23 +105,23 @@
                     <RowDefinition Height="26"/>
                 </Grid.RowDefinitions>
                 <TextBlock VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,4,0">
-                    <Hyperlink Command="{Binding NotBuiltCommand}" CommandParameter="Customer lookup">Customer :</Hyperlink>
+                    <Hyperlink Command="{Binding PickCustomerCommand}">Customer :</Hyperlink>
                 </TextBlock>
-                <TextBox Grid.Column="1" Style="{StaticResource EntryTextBox}" Height="17"
+                <TextBox Grid.Column="1" Style="{StaticResource EntryTextBox}" Height="17" IsEnabled="{Binding IsEditable}"
                          Text="{Binding Customer, UpdateSourceTrigger=PropertyChanged}"/>
                 <Button Grid.Column="2" Style="{StaticResource LookupButton}" Width="14" Height="17" Content="..."
-                        Command="{Binding NotBuiltCommand}" CommandParameter="Customer lookup"/>
+                        Command="{Binding PickCustomerCommand}"/>
                 <TextBlock Grid.Row="1" Text="Outstanding Balance :" Style="{StaticResource FieldLabel}"/>
                 <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding OutstandingBalance, StringFormat=N2}" VerticalAlignment="Center"
                            HorizontalAlignment="Right" Foreground="{StaticResource MutedTextBrush}"/>
                 <TextBlock Grid.Row="2" Text="Warehouse :" Style="{StaticResource FieldLabel}"/>
                 <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource EntryTextBox}" Height="17" IsReadOnly="True"
-                         Text="{Binding Warehouse, Mode=OneWay}"/>
+                         IsEnabled="{Binding IsEditable}" Text="{Binding Warehouse, Mode=OneWay}"/>
                 <Button Grid.Row="2" Grid.Column="2" Style="{StaticResource LookupButton}" Width="14" Height="17" Content="..."
-                        Command="{Binding NotBuiltCommand}" CommandParameter="Warehouse lookup"/>
+                        IsEnabled="{Binding IsEditable}" Command="{Binding NotBuiltCommand}" CommandParameter="Warehouse lookup"/>
             </Grid>
 
-            <GroupBox Grid.Row="2" Grid.Column="2" Header="Select Invoice" Style="{StaticResource SectionBox}" Margin="0,2,0,0"
+            <GroupBox x:Name="SelectInvoiceGroup" Grid.Row="2" Grid.Column="2" Header="Select Invoice" Style="{StaticResource SectionBox}" Margin="0,2,0,0"
                       IsEnabled="{Binding AllowWithoutInvoice, Converter={StaticResource InvertBool}}">
                 <Grid Margin="4,2">
                     <Grid.ColumnDefinitions>
@@ -148,29 +151,41 @@
                         <TextBlock Text="Add All&#x0a;Items from&#x0a;Invoice" TextAlignment="Center" FontSize="10"
                                    LineStackingStrategy="BlockLineHeight" LineHeight="12"/>
                     </Button>
-                    <Button Grid.Row="2" Grid.ColumnSpan="4" Content="By Item Name" Style="{StaticResource PlainButton}"
-                            HorizontalAlignment="Center" Padding="14,1" Margin="0,3,0,0" Command="{Binding PickInvoiceCommand}"/>
+                    <StackPanel Grid.Row="2" Grid.ColumnSpan="4" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,3,0,0">
+                        <Button Content="By Item Name" Style="{StaticResource PlainButton}" Padding="14,1"
+                                Command="{Binding PickInvoiceCommand}"/>
+                        <!-- View Sales Return only (0012) -->
+                        <Button Content="Select Item label" Style="{StaticResource PlainButton}" Padding="8,1" Margin="10,0,0,0"
+                                Visibility="{Binding IsViewMode, Converter={StaticResource BoolToVisibility}}"
+                                Command="{Binding NotBuiltCommand}" CommandParameter="Select Item label"/>
+                    </StackPanel>
                 </Grid>
             </GroupBox>
 
             <!-- Row 3: email / mobile -->
             <StackPanel Grid.Row="3" Grid.ColumnSpan="2" Orientation="Horizontal">
                 <TextBlock Text="Customer Email :" Style="{StaticResource FieldLabel}"/>
-                <TextBox Width="158" Height="17" Style="{StaticResource EntryTextBox}"
+                <TextBox Width="158" Height="17" Style="{StaticResource EntryTextBox}" IsReadOnly="{Binding IsViewMode}"
                          Text="{Binding CustomerEmail, UpdateSourceTrigger=PropertyChanged}"/>
-                <CheckBox Content="Send email" VerticalAlignment="Center" Margin="8,0,0,0" IsChecked="{Binding SendEmail}"/>
+                <CheckBox x:Name="SendEmailCheck" Content="Send email" VerticalAlignment="Center" Margin="8,0,0,0" IsChecked="{Binding SendEmail}"/>
+                <Button x:Name="SendEmailButton" Content="Send Email" Style="{StaticResource WinButton}" Margin="8,0,0,0" Visibility="Collapsed"
+                        Command="{Binding NotBuiltCommand}" CommandParameter="Send Email"/>
             </StackPanel>
             <StackPanel Grid.Row="3" Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
                 <TextBlock Text="Customer Mobile Number :" Style="{StaticResource FieldLabel}"/>
-                <TextBox Width="118" Height="17" Style="{StaticResource EntryTextBox}"
+                <TextBox Width="118" Height="17" Style="{StaticResource EntryTextBox}" IsReadOnly="{Binding IsViewMode}"
                          Text="{Binding CustomerMobile, UpdateSourceTrigger=PropertyChanged}"/>
-                <CheckBox Content="Send SMS" VerticalAlignment="Center" Margin="8,0,0,0" IsChecked="{Binding SendSms}"/>
+                <CheckBox x:Name="SendSmsCheck" Content="Send SMS" VerticalAlignment="Center" Margin="8,0,0,0" IsChecked="{Binding SendSms}"/>
+                <Button x:Name="SendSmsButton" Content="Send SMS" Style="{StaticResource WinButton}" Margin="8,0,0,0" Visibility="Collapsed"
+                        Command="{Binding NotBuiltCommand}" CommandParameter="Send SMS"/>
             </StackPanel>
 
             <!-- Row 4: refund mode -->
             <StackPanel Grid.Row="4" Grid.ColumnSpan="3" Orientation="Horizontal" HorizontalAlignment="Right">
-                <RadioButton Content="Issue StoreCredit" Margin="0,0,10,0" VerticalAlignment="Center" IsChecked="{Binding IsStoreCredit}"/>
-                <RadioButton Content="Return Cash" Margin="0,0,10,0" VerticalAlignment="Center" IsChecked="{Binding IsReturnCash}"/>
+                <RadioButton Content="Issue StoreCredit" Margin="0,0,10,0" VerticalAlignment="Center" IsChecked="{Binding IsStoreCredit}"
+                             IsEnabled="{Binding IsEditable}"/>
+                <RadioButton Content="Return Cash" Margin="0,0,10,0" VerticalAlignment="Center" IsChecked="{Binding IsReturnCash}"
+                             IsEnabled="{Binding IsEditable}"/>
                 <RadioButton Content="Issue GiftCard" Margin="0,0,10,0" VerticalAlignment="Center" IsEnabled="False"/>
                 <RadioButton Content="Issue Cheque" Margin="0,0,10,0" VerticalAlignment="Center" IsEnabled="False"/>
                 <RadioButton Content="Bank Transfer" Margin="0,0,10,0" VerticalAlignment="Center" IsEnabled="False"/>
@@ -181,18 +196,19 @@
         <!-- ===== Bottom: action buttons | charges | totals ===== -->
         <Grid DockPanel.Dock="Bottom" Margin="4,4,8,8">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="280"/>
+                <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
 
-            <!-- Cyan touch buttons -->
-            <Grid Width="280" Height="124" VerticalAlignment="Bottom">
+            <!-- Cyan touch buttons (70 px pitch; the fifth, View Batch Quantity, only in View Sales Return) -->
+            <Grid Height="124" VerticalAlignment="Bottom">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
                     <RowDefinition/>
@@ -201,7 +217,7 @@
                 <Button Style="{StaticResource ReturnActionButton}" Content="View Sales&#x0a;Invoice" Margin="2"
                         Command="{Binding ViewSalesInvoiceCommand}"/>
                 <Button Grid.Column="1" Style="{StaticResource ReturnActionButton}" Content="Sales Tax&#x0a;Detail" Margin="2"
-                        IsEnabled="False"/>
+                        Command="{Binding SalesTaxDetailCommand}"/>
                 <Button Grid.Row="1" Style="{StaticResource ReturnActionButton}" Content="Change&#x0a;Quantity" Tag="F2" Margin="2"
                         Command="{Binding ChangeQuantityCommand}"/>
                 <Button Grid.Row="1" Grid.Column="1" Style="{StaticResource ReturnActionButton}" Content="Change&#x0a;Price" Tag="F3"
@@ -210,6 +226,8 @@
                         Margin="2" Command="{Binding RemoveItemCommand}"/>
                 <Button Grid.Row="1" Grid.Column="3" Style="{StaticResource ReturnActionButton}" Content="Show/&#x0a;Hide&#x0a;Taxes" Tag="F11"
                         Margin="2" Command="{Binding ToggleTaxesCommand}"/>
+                <Button Grid.Row="1" Grid.Column="4" Width="66" Style="{StaticResource ReturnActionButton}" Content="View Batch&#x0a;Quantity"
+                        Margin="2" IsEnabled="False" Visibility="{Binding IsViewMode, Converter={StaticResource BoolToVisibility}}"/>
             </Grid>
 
             <!-- Charges and notes -->
@@ -236,18 +254,19 @@
                 <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource NumberTextBox}" Height="17" IsReadOnly="True"
                          Background="{StaticResource ReadOnlyBackBrush}" Text="{Binding PackingCharge, StringFormat=N2, Mode=OneWay}"/>
                 <TextBlock Grid.Row="3" Text="Sales Executive :" Style="{StaticResource FieldLabel}"/>
-                <TextBox Grid.Row="3" Grid.Column="1" Style="{StaticResource EntryTextBox}" Height="17"
+                <TextBox Grid.Row="3" Grid.Column="1" Style="{StaticResource EntryTextBox}" Height="17" IsEnabled="{Binding IsEditable}"
                          Text="{Binding SalesExecutive, UpdateSourceTrigger=PropertyChanged}"/>
                 <Button Grid.Row="3" Grid.Column="2" Style="{StaticResource LookupButton}" Width="14" Height="17" Content="..."
-                        Command="{Binding NotBuiltCommand}" CommandParameter="Sales Executive lookup"/>
+                        IsEnabled="{Binding IsEditable}" Command="{Binding NotBuiltCommand}" CommandParameter="Sales Executive lookup"/>
                 <DockPanel Grid.Row="4" Grid.ColumnSpan="3" Margin="0,4,0,0">
                     <TextBlock DockPanel.Dock="Top" Text="Notes" Margin="0,0,0,2"/>
                     <Button DockPanel.Dock="Right" Style="{StaticResource PlainButton}" Margin="6,0,0,0" Width="56" Height="40"
-                            VerticalAlignment="Top" Padding="0" Command="{Binding NotBuiltCommand}" CommandParameter="Pick Message">
+                            VerticalAlignment="Top" Padding="0" Command="{Binding NotBuiltCommand}" CommandParameter="Pick Message"
+                            IsEnabled="{Binding IsEditable}">
                         <TextBlock Text="Pick&#x0a;Message" TextAlignment="Center"/>
                     </Button>
                     <TextBox Style="{StaticResource EntryTextBox}" Height="40" TextWrapping="Wrap" AcceptsReturn="True"
-                             VerticalScrollBarVisibility="Visible"
+                             VerticalScrollBarVisibility="Visible" IsEnabled="{Binding IsEditable}"
                              Text="{Binding Notes, UpdateSourceTrigger=PropertyChanged}"/>
                 </DockPanel>
             </Grid>
@@ -264,7 +283,8 @@
                         <RowDefinition Height="17"/>
                         <RowDefinition Height="17"/>
                         <RowDefinition Height="17"/>
-                        <RowDefinition Height="17"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <TextBlock Text="Total Amount :" Style="{StaticResource FieldLabel}"/>
                     <Border Grid.Column="1" Background="{StaticResource ReadOnlyBackBrush}" Margin="0,1">
@@ -280,20 +300,33 @@
                                    VerticalAlignment="Center" FontSize="11"/>
                     </Border>
                     <TextBlock Grid.Row="3" Text="Subsidy Amount :" Style="{StaticResource FieldLabel}"/>
-                    <Border Grid.Row="3" Grid.Column="1" Background="{StaticResource ReadOnlyBackBrush}" Margin="0,1">
+                    <Border Grid.Row="3" Grid.Column="1" Background="{StaticResource ReadOnlyBackBrush}" Margin="0,1"
+                            Visibility="{Binding IsEditable, Converter={StaticResource BoolToVisibility}}">
                         <TextBlock Text="{Binding SubsidyAmount, StringFormat=N2}" HorizontalAlignment="Right" Margin="0,0,3,0"
                                    VerticalAlignment="Center" FontSize="11"/>
                     </Border>
-                    <TextBlock Grid.Row="4" Text="Customer Pending Amount :" Style="{StaticResource FieldLabel}"/>
-                    <Border Grid.Row="4" Grid.Column="1" Background="{StaticResource ReadOnlyBackBrush}" Margin="0,1">
+                    <TextBlock Grid.Row="4" Text="Customer Pending Amount :" Style="{StaticResource FieldLabel}" Height="17" Padding="0,2,0,0"
+                               Visibility="{Binding ShowCustomerPending, Converter={StaticResource BoolToVisibility}}"/>
+                    <Border Grid.Row="4" Grid.Column="1" Background="{StaticResource ReadOnlyBackBrush}" Margin="0,1" Height="15"
+                            Visibility="{Binding ShowCustomerPending, Converter={StaticResource BoolToVisibility}}">
                         <TextBlock Text="{Binding CustomerPendingAmount, StringFormat=N2}" HorizontalAlignment="Right" Margin="0,0,3,0"
                                    VerticalAlignment="Center" FontSize="11"/>
                     </Border>
+                    <!-- New Sales Return only (0013) -->
+                    <TextBlock Grid.Row="5" Text="Returnable Amount :" Style="{StaticResource FieldLabel}" Height="17" Padding="0,2,0,0"
+                               Visibility="{Binding ShowReturnableAmount, Converter={StaticResource BoolToVisibility}}"/>
+                    <Border Grid.Row="5" Grid.Column="1" Background="{StaticResource ReadOnlyBackBrush}" Margin="0,1" Height="15"
+                            Visibility="{Binding ShowReturnableAmount, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Text="{Binding ReturnableAmount, StringFormat=N2}" HorizontalAlignment="Right" Margin="0,0,3,0"
+                                   VerticalAlignment="Center" FontSize="11"/>
+                    </Border>
                 </Grid>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,30,0,0">
-                    <Button Content="Accept &amp; Print (F5)" Style="{StaticResource DialogButton}" MinWidth="120" Click="AcceptPrint_Click"/>
-                    <Button Content="Accept (F8)" Style="{StaticResource DialogButton}" MinWidth="60" Click="Accept_Click"/>
-                    <Button Content="Cancel" IsCancel="True" Style="{StaticResource DialogButton}" MinWidth="60"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                    <!-- View Sales Return: "Print (F5)", "Accept (F8)" disabled, "Close" -->
+                    <Button x:Name="PrintButton" Content="Accept &amp; Print (F5)" Style="{StaticResource DialogButton}" MinWidth="120" Click="AcceptPrint_Click"/>
+                    <Button x:Name="AcceptButton" Content="Accept (F8)" Style="{StaticResource DialogButton}" MinWidth="60" Click="Accept_Click"
+                            IsEnabled="{Binding IsEditable}"/>
+                    <Button x:Name="CloseButton" Content="Cancel" IsCancel="True" Style="{StaticResource DialogButton}" MinWidth="60"/>
                 </StackPanel>
             </StackPanel>
         </Grid>
@@ -326,7 +359,8 @@
                 <DataGridTextColumn x:Name="TaxPercentColumn" Header="Tax Percent" Width="84" Binding="{Binding TaxPercent, StringFormat=0.##}" ElementStyle="{StaticResource NumberCell}"/>
                 <DataGridTextColumn Header="Unit Price" Width="90" Binding="{Binding UnitPrice, StringFormat=N2}" ElementStyle="{StaticResource NumberCell}"/>
                 <DataGridTextColumn Header="Qty/Weight" Width="90" Binding="{Binding Quantity, StringFormat=0.###}" ElementStyle="{StaticResource NumberCell}"/>
-                <DataGridTextColumn Header="Amount" Width="100" Binding="{Binding Amount, StringFormat=N2}" ElementStyle="{StaticResource NumberCell}"/>
+                <DataGridTextColumn x:Name="AmountColumn" Header="Amount" Width="100" Binding="{Binding Amount, StringFormat=N2}" ElementStyle="{StaticResource NumberCell}"/>
+                <DataGridTextColumn Header="Search Code" Width="110" Binding="{Binding SearchCode}" ElementStyle="{StaticResource TextCell}"/>
             </DataGrid.Columns>
         </DataGrid>
     </DockPanel>

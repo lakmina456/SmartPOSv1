@@ -1,0 +1,139 @@
+<v:DialogBase x:Class="SmartPOSv1.Views.CustomerManagerWindow"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:v="clr-namespace:SmartPOSv1.Views"
+              Title="Customer Manager" Width="880" Height="448" SizeToContent="Manual" ResizeMode="CanResize" FontSize="11">
+    <!-- Reference: 05_Test_Sale_Workflow/0032 (Customer link on the billing screen), 1019 px wide, 1 px ≈ 1.88 WPF. -->
+    <Window.Resources>
+        <Style x:Key="Tile" TargetType="Button" BasedOn="{StaticResource WindowToolTile}">
+            <Setter Property="Width" Value="34"/>
+            <Setter Property="Height" Value="34"/>
+            <EventSetter Event="Click" Handler="Tile_Click"/>
+        </Style>
+    </Window.Resources>
+    <DockPanel Margin="2,4,2,6">
+        <!-- ===== Tool bar (row 1) ===== -->
+        <DockPanel DockPanel.Dock="Top" Height="38">
+            <Button DockPanel.Dock="Right" Style="{StaticResource HelpTile}" Margin="0,4,10,0" ToolTip="Shortcut keys" Click="Help_Click"/>
+            <StackPanel Orientation="Horizontal">
+                <Button Style="{StaticResource Tile}" Content="/Assets/Toolbar/srm_add.png" Tag="Add Customer"/>
+                <Button Style="{StaticResource Tile}" Content="/Assets/Toolbar/sim_edit.png" Tag="Edit Customer"/>
+                <Button Style="{StaticResource Tile}" Content="/Assets/Toolbar/sim_view.png" Tag="View Customer"/>
+                <Button Style="{StaticResource Tile}" Content="/Assets/Toolbar/sim_delete.png" Tag="Delete Customer"/>
+                <Button Style="{StaticResource Tile}" Content="/Assets/Toolbar/cm_person_edit.png" Tag="Edit Customer Details"/>
+                <Rectangle Width="18"/>
+                <Button Style="{StaticResource Tile}" Content="/Assets/Toolbar/cm_card_add.png" Tag="Add Loyalty Card"/>
+                <Button Style="{StaticResource Tile}" Content="/Assets/Toolbar/cm_card_view.png" Tag="View Loyalty Card"/>
+                <Rectangle Width="18"/>
+                <Button Style="{StaticResource Tile}" Content="/Assets/Toolbar/cm_doc.png" Tag="/Assets/Toolbar/cm_doc_off.png" IsEnabled="False"/>
+                <Button Style="{StaticResource Tile}" Content="/Assets/Toolbar/sim_receive.png" Tag="Receive Payment"/>
+                <Button Style="{StaticResource Tile}" Content="/Assets/Toolbar/cm_people_s.png" Tag="Sales Executive"/>
+                <Rectangle Width="18"/>
+                <Button Style="{StaticResource Tile}" Content="/Assets/Toolbar/cm_chart.png" Tag="/Assets/Toolbar/cm_chart_off.png" IsEnabled="False"/>
+                <Button Style="{StaticResource Tile}" Content="/Assets/Toolbar/cm_copy.png" Tag="/Assets/Toolbar/cm_copy_off.png" IsEnabled="False"/>
+                <Button Style="{StaticResource Tile}" Content="/Assets/Toolbar/cm_check.png" Tag="/Assets/Toolbar/cm_check_off.png" IsEnabled="False"/>
+                <Rectangle Width="18"/>
+                <Button Style="{StaticResource Tile}" Content="/Assets/Toolbar/sim_export_grn.png" Tag="Export Customers"/>
+                <Button Style="{StaticResource Tile}" Content="/Assets/Toolbar/sid_add_label.png" Tag="Print Customer Labels"/>
+                <Button Style="{StaticResource Tile}" Content="/Assets/Toolbar/cm_card_rs.png" Tag="Customer Price List"/>
+            </StackPanel>
+        </DockPanel>
+
+        <!-- ===== Buttons ===== -->
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,6,10,0">
+            <Button Content="OK" Style="{StaticResource DialogButton}" MinWidth="64" Height="22" Click="Accept_Click"/>
+            <Button Content="Cancel" Style="{StaticResource DialogButton}" MinWidth="64" Height="22" IsCancel="True"/>
+        </StackPanel>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="275"/>
+                <ColumnDefinition Width="6"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- ===== Left: Customer Group ===== -->
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Height="40" Margin="0,4,0,0">
+                    <Button Style="{StaticResource Tile}" Content="/Assets/Toolbar/cm_list.png" Tag="Customer Group Manager"/>
+                    <Button Style="{StaticResource Tile}" Content="/Assets/Toolbar/cm_filter.png" Tag="Filter Customer Groups"/>
+                    <Button Style="{StaticResource Tile}" Content="/Assets/Toolbar/cm_tree.png" Tag="Customer Group Tree"/>
+                    <Button Style="{StaticResource Tile}" Content="/Assets/Toolbar/cm_filters.png" Tag="Advanced Filter"/>
+                    <Button Style="{StaticResource Tile}" Content="/Assets/Toolbar/cm_collapse.png" Tag="Collapse All"/>
+                </StackPanel>
+                <TextBlock DockPanel.Dock="Top" Text="Customer Group" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,4,0,4"/>
+                <CheckBox x:Name="ShowAllCheck" DockPanel.Dock="Top" Content="Show All" IsChecked="True" Margin="6,0,0,6" Click="Filter_Changed"/>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,4,6">
+                    <TextBox x:Name="GroupSearchBox" Width="120" Style="{StaticResource FormBox}" Height="18" KeyDown="GroupSearch_KeyDown"/>
+                    <Button Content="Search" Width="50" Height="18" Margin="4,0,0,0" Style="{StaticResource WinButton}" Click="GroupSearch_Click"/>
+                    <Button Content="↑" Width="16" Height="18" Margin="3,0,0,0" Style="{StaticResource WinButton}" Click="GroupReset_Click"/>
+                    <Button Content="→" Width="16" Height="18" Margin="2,0,0,0" Style="{StaticResource WinButton}" Click="GroupNext_Click"/>
+                </StackPanel>
+                <TextBlock x:Name="GroupCountText" DockPanel.Dock="Bottom" HorizontalAlignment="Center" Margin="0,6,0,0" Text="Total Records : 0"/>
+                <DataGrid x:Name="GroupGrid" Style="{StaticResource HdListGrid}" RowHeight="30" FontSize="15" ColumnHeaderHeight="22"
+                          SelectionChanged="GroupGrid_SelectionChanged" BorderThickness="2">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Name" Width="72" Binding="{Binding Name}" FontWeight="Bold" ElementStyle="{StaticResource TextCell}"/>
+                        <DataGridTextColumn Header="Description" Width="*" Binding="{Binding Description}" ElementStyle="{StaticResource TextCell}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+
+            <!-- ===== Right: customers ===== -->
+            <DockPanel Grid.Column="2">
+                <Button DockPanel.Dock="Top" Style="{StaticResource Tile}" HorizontalAlignment="Left" Margin="0,4,0,0"
+                        Content="/Assets/Toolbar/cm_back.png" Tag="Back"/>
+                <Grid DockPanel.Dock="Top" Margin="6,6,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="20"/>
+                        <RowDefinition Height="20"/>
+                        <RowDefinition Height="20"/>
+                        <RowDefinition Height="26"/>
+                    </Grid.RowDefinitions>
+                    <CheckBox x:Name="ShowImagesCheck" Content="Show Images" IsChecked="True" VerticalAlignment="Center" Click="ShowImages_Click"/>
+                    <StackPanel Grid.Row="1" Orientation="Horizontal">
+                        <CheckBox x:Name="PendingOnlyCheck" Content="Show Only Customer With Pending Payment" VerticalAlignment="Center" Click="Filter_Changed"/>
+                        <TextBox x:Name="DaysBox" Width="34" Height="16" Margin="6,0,0,0" Style="{StaticResource FormBox}" Text="0" TextChanged="Days_Changed"/>
+                        <TextBlock Text="Days" VerticalAlignment="Center" Margin="4,0,0,0"/>
+                    </StackPanel>
+                    <StackPanel Grid.Row="2" Orientation="Horizontal">
+                        <RadioButton x:Name="ActiveRadio" Content="Show Active" IsChecked="True" VerticalAlignment="Center" Click="Filter_Changed"/>
+                        <RadioButton x:Name="InactiveRadio" Content="Show Inactive" Margin="12,0,0,0" VerticalAlignment="Center" Click="Filter_Changed"/>
+                        <RadioButton x:Name="BothRadio" Content="Also Show InActive" Margin="12,0,0,0" VerticalAlignment="Center" Click="Filter_Changed"/>
+                    </StackPanel>
+                    <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,6,0" VerticalAlignment="Bottom">
+                        <TextBox x:Name="SearchBox" Width="128" Style="{StaticResource FormBox}" Height="18" KeyDown="Search_KeyDown"
+                                 ToolTip="Search code, name, search code or mobile (Ctrl+F)"/>
+                        <Button Content="Search" Width="50" Height="18" Margin="4,0,0,0" Style="{StaticResource WinButton}" Click="Search_Click"/>
+                        <Button Content="↑" Width="16" Height="18" Margin="3,0,0,0" Style="{StaticResource WinButton}" Click="Reset_Click"/>
+                        <Button Content="→" Width="16" Height="18" Margin="2,0,0,0" Style="{StaticResource WinButton}" Click="Next_Click"/>
+                    </StackPanel>
+                </Grid>
+                <StackPanel DockPanel.Dock="Bottom" Margin="0,4,0,0">
+                    <TextBlock HorizontalAlignment="Center" FontWeight="Bold">
+                        <Hyperlink Click="NextPage_Click">Next Page</Hyperlink>
+                    </TextBlock>
+                    <TextBlock x:Name="CountText" HorizontalAlignment="Center" Text="Showing &quot;0&quot; Records"/>
+                </StackPanel>
+                <DataGrid x:Name="CustomerGrid" Style="{StaticResource HdListGrid}" RowHeight="66" FontSize="17" ColumnHeaderHeight="44"
+                          Margin="0,4,0,0" BorderThickness="2" HorizontalScrollBarVisibility="Visible"
+                          MouseDoubleClick="CustomerGrid_MouseDoubleClick" PreviewKeyDown="CustomerGrid_PreviewKeyDown">
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn x:Name="ImageColumn" Header="Image" Width="98">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Image Source="{Binding PicturePath}" Width="56" Height="56" Margin="2" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn Header="Customer Code" Width="80" Binding="{Binding Code}" FontWeight="Bold" ElementStyle="{StaticResource WrapCell}"/>
+                        <DataGridTextColumn Header="Name" Width="70" Binding="{Binding Name}" FontWeight="Bold" ElementStyle="{StaticResource WrapCell}"/>
+                        <DataGridTextColumn Header="Search Code" Width="66" Binding="{Binding SearchCode}" ElementStyle="{StaticResource WrapCell}"/>
+                        <DataGridTextColumn Header="Customer Group Name" Width="72" Binding="{Binding Group}" FontWeight="Bold" ElementStyle="{StaticResource WrapCell}"/>
+                        <DataGridTextColumn Header="Mobile" Width="120" Binding="{Binding Mobile}" ElementStyle="{StaticResource WrapCell}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </Grid>
+    </DockPanel>
+</v:DialogBase>

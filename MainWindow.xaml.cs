@@ -135,8 +135,9 @@ namespace SmartPOSv1
                     var host = _vm.SuggestionsFromStockSearch ? (FrameworkElement)StockSearchBox : ItemNameBox;
                     SuggestionPopup.PlacementTarget = host;
                     SuggestionPopup.Placement = PlacementMode.Bottom;
-                    SuggestionPopup.HorizontalOffset = _vm.SuggestionsFromStockSearch ? host.ActualWidth - 640 : 0;
-                    SuggestionPopup.Width = Math.Max(ItemNameBox.ActualWidth, 640);
+                    SuggestionPopup.HorizontalOffset = 0;
+                    SuggestionPopup.Width = host.ActualWidth;
+                    SuggestionPicturePopup.PlacementTarget = host;
                     break;
             }
         }

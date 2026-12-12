@@ -35,33 +35,47 @@ and to every change in this repo.
 ## 3. Locked main billing screen (`MainWindow.xaml`)
 
 The main billing screen is complete and approved. Do not change its look unless the user asks.
-Keep these exactly:
+It was re-measured against `HDPOS_Investigation/screenshots/01_Main_Billing_Screen` on 11 Dec 2026
+(screenshots are 1920×1080 shown at 1456 wide, so 1 screenshot px ≈ 1.32 WPF units). Keep these exactly:
 
-- **Header**: left white panel, 1px `#6E6E6E` border. Round red cart badge (`Assets/Toolbar/logo_round.png`)
-  with "SmartPOS v1" under it. Store name Arial 19.5 bold, address and phone Arial 15, then **Login :** and
-  **Cash Register :**. Right panel: Invoice # and Date as blue underlined links. Then Barcode (Alt+B),
-  Item Name (Alt+I, `...`), Search Code (Alt+T, `...`) and Search with Stock. Grey Alt hints at the right
-  edge. Navy `?` help tile.
-- **Toolbar**: 14 image tiles of 42×42 from `Assets/Toolbar/01..14_*.png`, in this order and these groups:
+- **Header**: both panels 100px tall. Left white panel, 1px `#6E6E6E` border. Round red cart badge
+  (`Assets/Toolbar/logo_round.png`, 62px) with "SmartPOS v1" under it. Store name Arial 19.5 bold, address and
+  phone Arial 14.67, then **Login :** and **Cash Register :**. Right panel rows 22/24/24/24: Invoice # link in a
+  fixed 198px slot, then Date link (no Held counter). Then Barcode (Alt+B), Item Name (Alt+I, `...`), Search Code
+  (Alt+T, `...`) and Search with Stock, entry boxes 20px tall (`HeaderEntryTextBox`). Grey Alt hints at the
+  right edge. Navy `?` help tile (`HelpTileBrush` `#0F4F8A`).
+- **Toolbar**: 14 image tiles of 41×41 from `Assets/Toolbar/01..14_*.png`, in this order and these groups:
   [refresh] · [register amount, register transfer, change register] · [sales invoice, sales return,
   receive payment] · [change price, business location] · [purchase price, spot discount, cancel spot] ·
-  [pictorial billing] · [switch user]. Group gap 26px. A disabled tile fades to 42% opacity.
-  The green gear tile (`gear.png`) sits at the right end.
+  [pictorial billing] · [switch user]. Group gap: 24px blank + the tiles' 2px margins. A disabled tile fades to
+  42% opacity. On an empty invoice only purchase price, spot discount and cancel spot are faded; change price
+  stays live. The green gear tile (`gear.png`, 28px) sits top-aligned at the right end, 4px from the right panel.
+  Tile art is our own drawing in `make_icons.py` (flat rounded tile, radius 0.10): coin piles for receive payment
+  and change price, loop arrows for refresh, scalloped stickers for spot / cancel spot. On Linux run
+  `python3 Assets/Toolbar/make_icons.py main` (Liberation Sans fallback); it writes only the 14 tiles + gear,
+  because the dialog glyph tiles need Windows' Segoe MDL2 font.
 - **Invoice grid** (`HdGrid` style): Verdana bold. Column header `#D6E2E2` with grey `#8A9494` text that wraps
   to 2–3 lines. Rows white, selected row pure blue `#0000FE` with white text, empty area `#D3D3D3`.
   Columns: S No., Barcode, Item Name, Qty / Weight, Measuring Unit, Unit Price with Tax, Total with Tax,
-  Item Level Discount Amount. Show Tax Details adds Basic Unit Price, Basic Total Price, Tax Name,
+  Item Level Discount Amount, widths 44/181/*/79/100/189/171/150. Header 58px, header font 14.67,
+  rows 32px, row font 22. Show Tax Details adds Basic Unit Price, Basic Total Price, Tax Name,
   Tax Percent and Total Tax. No empty-state hint. The status text is small, at the grid's bottom-left.
-- **Right panel**, 276px wide. A 3×3 grid of action buttons: Arial bold 11.5, black text, centred, rounded 5,
+  Show Offer Details (F12) is a toggle, not a dialog: it shows a panel under the grid (a 36px line "There are no
+  offers applied to the selected item." and three equal empty 110px boxes, `#A0A0A0` borders) and the button
+  reads Hide Offer Details.
+- **Right panel**, 276px wide. A 3×3 grid (210px tall) of action buttons, about 86×66 with 5px column and 4px
+  row gaps: Arial bold 11.5, black text, centred, rounded 5,
   hard bottom-right shadow. Each caption is broken one word per line, as in the reference
   (`Change&#x0a;Quantity` + `F2`).
   - orange `#F8AB11`: Change Quantity F2 · Remove Item F4 · Show Stock
   - olive `#BEC136`: Hold Invoice F6 · Pick Held Invoice F7 · Cancel Invoice F10
-  - red `#EC5159`: Show/Hide Tax Details · Show Offer Details F12 · Set-Up (16pt)
-- **Totals**: Total `#D9A51E` (white 19pt bold), Discount Amount `#4482B3`, Quantity Total `#696969`
-  (link label). Then Customer (link) and Sales Executive, each with a `...` lookup.
-- **Pay buttons**, lime `#C5DF00`: Express Pay (F5) and Pay Now (F8) are tall. Estimate (F11) sits above
-  Save & Print Estimate (Alt F11).
+  - red `#EC5159`: Show/Hide Tax Details · Show/Hide Offer Details F12 · Set-Up (15pt)
+- **Totals**, right-aligned 6px from the edge: Total `#D9A51E` box 186×36 (white 19pt bold, bold 12 label),
+  14px gap, Discount Amount `#4482B3` 145×22, 5px gap, Quantity Total `#696969` 163×22 (link label).
+  Then, 30px lower, Customer (link) and Sales Executive: 140px boxes 20px tall, rows 28px apart, each with a
+  22px `...` lookup, 20px above the pay buttons.
+- **Pay buttons**, lime `#C5DF00`, 88px block, Arial bold 11: Express Pay (F5) and Pay Now (F8) are tall.
+  Estimate (F11) sits above Save & Print / Estimate (Alt F11, 8.5pt).
 - Entry boxes stay white when focused (blue border only, no yellow fill).
 
 ## 4. Theme and controls
@@ -82,7 +96,21 @@ Keep these exactly:
   Invoice Item Price, Spot Discount, Cash Register Amount Details, Add New Cash Transfer,
   Change Cash Register / Change Business Location (`ChangeRegisterWindow`), Business Location Manager,
   Sales Invoice Manager (also the invoice picker), Invoice Details, Composite Sales Return,
-  Manage Tool Strip Button, Pictorial Billing (maximized window, not a `DialogBase`).
+  Manage Tool Strip Button, Pictorial Billing (maximized window, not a `DialogBase`),
+  Show Tax Definition (`TaxDefinitionWindow`), View Ledger (`ViewLedgerWindow`),
+  Sales Return Manager (`SalesReturnManagerWindow`; New and View return reuse `CompositeSalesReturnWindow` modes),
+  Receive Payment (`ReceivePaymentWindow`), Pay Now (`PayNowWindow`), Returnable Amount (`ReturnableAmountWindow`),
+  Customer Manager picker (`CustomerManagerWindow`), Select Item With Batch (`BatchPickerWindow`).
+- Pay Now and Receive Payment share one set of payment tabs: `Views/PaymentTabs` (UserControl, `TabOrder` picks
+  and orders the tabs) on `ViewModels/PaymentDetailViewModel`. Change a tab there, never in one window only.
+  Their tiles (`srm_*`, `pn_*`, `rp_*`, `bp_*`, `cm_*` and the extra `_off` copies) are drawn by
+  `python3 Assets/Toolbar/make_icons.py flow` (shapes only, any OS).
+- Sales Invoice Manager and Sales Invoice Details (`02_Sales_Invoice_Manager/0007`, `0008`) are maximized
+  `DialogBase` windows with 40px `WindowToolTile` tiles on a 44px pitch and 24px between groups. A disabled tile
+  shows its grey `_off` drawing (Tag), not a faded one. Their tiles are `sim_*.png` (manager) and `sid_*.png`
+  (details), drawn by `python3 Assets/Toolbar/make_icons.py sim` (shapes only, works on any OS). Grid rows: manager
+  61px with 22pt bold text that wraps onto two lines and is cut off (`WrapCell`), details 33px. Opened as a picker
+  from Composite Sales Return, the manager is a normal window with OK (F8) / Cancel and lists saved invoices only.
 - Toolbar tiles come from `BillingViewModel.CreateToolButtons` and the user's tool-strip order
   (`DefaultToolStrip`). Dialog toolbar icons are `dlg_*.png`, tool-strip icons `ts_*.png`,
   product pictures `Assets/Products/<code>.png`, all from `make_icons.py`.

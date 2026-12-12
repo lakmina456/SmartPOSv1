@@ -23,6 +23,35 @@ public sealed class ProductCatalog
         Item("T00084", "8906001200147", "Tomato Ketchup 500g", "Qty", 135.00m, 112.00m, 12m, 0, "TK8812", 300, category: "Grocery"),
     ];
 
+    /// <summary>
+    /// Items sold by batch. Adding one opens Select Item With Batch. The other items have a single batch and are added at once.
+    /// Each item's Stock is the sum of its batches.
+    /// </summary>
+    private readonly Dictionary<string, List<ProductBatch>> _batches = new()
+    {
+        ["T00080"] = [new("569851", DateTime.Today.AddDays(120), 40.00m, 40.00m, 28, 34.00m)],
+        ["T00071"] =
+        [
+            new("569820", DateTime.Today.AddDays(240), 149.00m, 149.00m, 30, 135.00m),
+            new("569833", DateTime.Today.AddDays(300), 149.00m, 155.00m, 12, 138.00m),
+        ],
+        ["T00081"] =
+        [
+            new("MK1212", DateTime.Today.AddDays(2), 62.00m, 62.00m, 40, 55.00m),
+            new("MK1209", DateTime.Today.AddDays(-1), 60.00m, 62.00m, 8, 54.00m),
+            new("MK1201", DateTime.Today.AddDays(-9), 60.00m, 62.00m, 0, 54.00m),
+        ],
+    };
+
+    /// <summary>True when the item is picked by batch (Select Item With Batch opens when it is added).</summary>
+    public bool IsBatchItem(Product product) => _batches.ContainsKey(product.Code);
+
+    /// <summary>Batches of an item, or its one built-in batch for items not sold by batch.</summary>
+    public IReadOnlyList<ProductBatch> BatchesOf(Product product) =>
+        _batches.TryGetValue(product.Code, out var list)
+            ? list
+            : [new ProductBatch(product.BatchNo, product.ExpiryDate, product.Price, product.Mrp, product.Stock, product.Cost)];
+
     private static Product Item(string code, string barcode, string name, string unit, decimal price, decimal cost,
         decimal taxRate, decimal stock, string batch, int shelfLifeDays, decimal? mrp = null, string category = "General") =>
         new(code, barcode, name, unit, price, cost, taxRate, stock)

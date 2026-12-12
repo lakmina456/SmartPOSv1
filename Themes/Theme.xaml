@@ -49,6 +49,13 @@
     <SolidColorBrush x:Key="AltRowBrush" Color="#B0C4DE"/>
     <SolidColorBrush x:Key="ListHeaderBrush" Color="#CFD9DB"/>
     <SolidColorBrush x:Key="PictorialAreaBrush" Color="#E3E3E3"/>
+    <SolidColorBrush x:Key="HelpTileBrush" Color="#0F4F8A"/>
+    <SolidColorBrush x:Key="OfferPanelBorderBrush" Color="#A0A0A0"/>
+    <!-- Sales Invoice Details totals and values (02_Sales_Invoice_Manager/0008) -->
+    <SolidColorBrush x:Key="TaxIncludedBrush" Color="#CB853D"/>
+    <SolidColorBrush x:Key="RoundOffBrush" Color="#7F8000"/>
+    <SolidColorBrush x:Key="ValueBlueBrush" Color="#3E6FD8"/>
+    <SolidColorBrush x:Key="FormValueGreyBrush" Color="#6D6D6D"/>
 
     <!-- ===== Touch action buttons (right panel) ===== -->
     <!-- Content = caption, Tag = shortcut key shown on its own line. Not focusable so the scanner keeps typing into Barcode. -->
@@ -58,7 +65,8 @@
         <Setter Property="FontFamily" Value="{StaticResource ButtonFont}"/>
         <Setter Property="FontWeight" Value="Bold"/>
         <Setter Property="FontSize" Value="11.5"/>
-        <Setter Property="Margin" Value="3,3,4,4"/>
+        <!-- Reference: 86x66 buttons with a 5px column gap and a 4px row gap. -->
+        <Setter Property="Margin" Value="2,2,3,2"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Template">
             <Setter.Value>
@@ -114,18 +122,20 @@
         <Setter Property="Background" Value="{StaticResource ReturnActionBrush}"/>
         <Setter Property="FontWeight" Value="Normal"/>
         <Setter Property="FontSize" Value="11"/>
+        <Setter Property="Margin" Value="3,3,4,4"/>
     </Style>
     <Style x:Key="PayActionButton" TargetType="Button" BasedOn="{StaticResource ActionButton}">
         <Setter Property="Background" Value="{StaticResource PayActionBrush}"/>
-        <Setter Property="FontSize" Value="12.5"/>
+        <Setter Property="FontSize" Value="11"/>
     </Style>
 
     <!-- ===== Toolbar tiles ===== -->
     <!-- Background = tile colour; Content = glyph or drawing. Disabled tiles fade, as in the reference. -->
     <Style x:Key="ToolTile" TargetType="Button">
         <Setter Property="Focusable" Value="False"/>
-        <Setter Property="Width" Value="42"/>
-        <Setter Property="Height" Value="42"/>
+        <!-- Reference: 41px tiles on a 45px pitch inside a group. -->
+        <Setter Property="Width" Value="41"/>
+        <Setter Property="Height" Value="41"/>
         <Setter Property="Margin" Value="2,0"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="ToolTipService.ShowOnDisabled" Value="True"/>
@@ -163,6 +173,61 @@
         <Setter Property="Width" Value="26"/>
         <Setter Property="Height" Value="26"/>
         <Setter Property="Margin" Value="1,0"/>
+    </Style>
+
+    <!-- Tool bar tiles of maximized manager windows (Sales Invoice Manager, Sales Invoice Details):
+         40px tiles on a 44px pitch (reference: 30px on 33.5px at 1456 wide). A disabled tile shows the
+         light grey "_off" drawing named in Tag, as in the reference, instead of fading. -->
+    <Style x:Key="WindowToolTile" TargetType="Button">
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Width" Value="40"/>
+        <Setter Property="Height" Value="40"/>
+        <Setter Property="Margin" Value="2,0"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="ToolTipService.ShowOnDisabled" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid x:Name="Root" Background="Transparent">
+                        <Image x:Name="Img" Source="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}"
+                               RenderOptions.BitmapScalingMode="HighQuality"/>
+                        <Border x:Name="Hover" CornerRadius="5" Margin="1" Background="Transparent"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Hover" Property="Background" Value="#33FFFFFF"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Root" Property="RenderTransform">
+                                <Setter.Value>
+                                    <TranslateTransform X="1" Y="1"/>
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Img" Property="Source" Value="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Cursor" Value="Arrow"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Navy "?" help tile at the top right of manager windows -->
+    <Style x:Key="HelpTile" TargetType="Button">
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Width" Value="18"/>
+        <Setter Property="Height" Value="18"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="VerticalAlignment" Value="Top"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Image Source="/Assets/Toolbar/help_tile.png" RenderOptions.BitmapScalingMode="HighQuality"/>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
     </Style>
 
     <!-- ===== Links, lookup buttons, inputs, labels ===== -->
@@ -228,6 +293,11 @@
             </Trigger>
         </Style.Triggers>
     </Style>
+    <!-- Main screen header boxes (Barcode, Item Name, Search Code...): 20px tall on a 24px row. -->
+    <Style x:Key="HeaderEntryTextBox" TargetType="TextBox" BasedOn="{StaticResource EntryTextBox}">
+        <Setter Property="Height" Value="20"/>
+        <Setter Property="FontSize" Value="12"/>
+    </Style>
     <Style x:Key="NumberTextBox" TargetType="TextBox" BasedOn="{StaticResource EntryTextBox}">
         <Setter Property="TextAlignment" Value="Right"/>
     </Style>
@@ -245,6 +315,52 @@
         <Setter Property="FontSize" Value="12"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
     </Style>
+    <!-- Small form labels of manager and details windows (Microsoft Sans Serif 11, bold, right-aligned) -->
+    <Style x:Key="FormLabel" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="HorizontalAlignment" Value="Right"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Margin" Value="0,0,4,0"/>
+    </Style>
+    <Style x:Key="FormValue" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Margin" Value="7,0,0,0"/>
+        <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+    </Style>
+    <!-- Underlined blue label that opens something (Customer Name, Finance Agency...) -->
+    <Style x:Key="FormLinkLabel" TargetType="Button" BasedOn="{StaticResource LinkButton}">
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="HorizontalAlignment" Value="Right"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Margin" Value="0,0,4,0"/>
+    </Style>
+    <!-- View Ledger labels: Verdana bold, right-aligned -->
+    <Style x:Key="LedgerLabel" TargetType="TextBlock" BasedOn="{StaticResource FormLabel}">
+        <Setter Property="FontFamily" Value="{StaticResource GridFont}"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="Margin" Value="0"/>
+        <Setter Property="TextAlignment" Value="Right"/>
+    </Style>
+    <!-- Small read-only form box (Business Location, Cash Register): grey text on a light grey fill -->
+    <Style x:Key="FormBox" TargetType="TextBox" BasedOn="{StaticResource EntryTextBox}">
+        <Setter Property="Height" Value="20"/>
+        <Setter Property="FontSize" Value="11"/>
+    </Style>
+    <!-- Classic small grey Windows button (Search, Send, "...", View Details) -->
+    <Style x:Key="WinButton" TargetType="Button">
+        <Setter Property="Height" Value="20"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="Padding" Value="4,0"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="HdDatePicker" TargetType="DatePicker">
+        <Setter Property="Height" Value="20"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="Padding" Value="1,0"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
     <Style x:Key="KeyHintText" TargetType="TextBlock">
         <Setter Property="FontSize" Value="10"/>
         <Setter Property="Foreground" Value="{StaticResource KeyHintBrush}"/>
@@ -258,7 +374,7 @@
         <Setter Property="Foreground" Value="{StaticResource GridHeaderTextBrush}"/>
         <Setter Property="FontFamily" Value="{StaticResource GridFont}"/>
         <Setter Property="FontWeight" Value="Bold"/>
-        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="FontSize" Value="14.67"/>
         <Setter Property="Padding" Value="5,2"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="BorderBrush" Value="{StaticResource GridLineBrush}"/>
@@ -266,7 +382,7 @@
         <Setter Property="ContentTemplate">
             <Setter.Value>
                 <DataTemplate>
-                    <TextBlock Text="{Binding}" TextWrapping="Wrap" LineHeight="19"/>
+                    <TextBlock Text="{Binding}" TextWrapping="Wrap" LineHeight="18"/>
                 </DataTemplate>
             </Setter.Value>
         </Setter>
@@ -362,6 +478,21 @@
         <Setter Property="HorizontalAlignment" Value="Right"/>
     </Style>
 
+    <!-- Manager grid cells: long values wrap onto a second line and the rest is cut off, as in the reference -->
+    <Style x:Key="WrapCell" TargetType="TextBlock">
+        <Setter Property="TextWrapping" Value="WrapWithOverflow"/>
+        <Setter Property="LineHeight" Value="26"/>
+        <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
+        <Setter Property="MaxHeight" Value="56"/>
+    </Style>
+    <Style x:Key="WrapNumberCell" TargetType="TextBlock" BasedOn="{StaticResource WrapCell}">
+        <Setter Property="TextAlignment" Value="Right"/>
+        <Setter Property="HorizontalAlignment" Value="Right"/>
+    </Style>
+    <Style x:Key="CenterCell" TargetType="TextBlock" BasedOn="{StaticResource TextCell}">
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+    </Style>
+
     <!-- ===== Totals ===== -->
     <Style x:Key="AmountBox" TargetType="Border">
         <Setter Property="BorderBrush" Value="#50000000"/>
@@ -453,6 +584,92 @@
     <Style TargetType="ToolTip">
         <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
         <Setter Property="FontSize" Value="12"/>
+    </Style>
+
+    <!-- ===== Pay Now / Receive Payment (05_Test_Sale_Workflow/0034, 0044; 04_Receive_Payment/0014) ===== -->
+    <SolidColorBrush x:Key="PendingBrush" Color="#433333"/>
+    <SolidColorBrush x:Key="ReturnableBrush" Color="#A0522E"/>
+    <SolidColorBrush x:Key="ReceivedBrush" Color="#7F8000"/>
+    <SolidColorBrush x:Key="RemainingBrush" Color="#B5870C"/>
+    <SolidColorBrush x:Key="CommissionBrush" Color="#D9A51E"/>
+    <SolidColorBrush x:Key="TenderLineBrush" Color="#8B0000"/>
+    <SolidColorBrush x:Key="EstimateButtonBrush" Color="#00C0BF"/>
+    <SolidColorBrush x:Key="SaveButtonBrush" Color="#7BC015"/>
+    <SolidColorBrush x:Key="CancelButtonBrush" Color="#EC6768"/>
+    <SolidColorBrush x:Key="FillArrowBrush" Color="#6B1F7B"/>
+
+    <!-- Flat coloured button with bold two-line caption (Pay Now: cyan estimate, green save, red cancel). Colour = Background. -->
+    <Style x:Key="TintButton" TargetType="Button">
+        <Setter Property="Height" Value="38"/>
+        <Setter Property="MinWidth" Value="120"/>
+        <Setter Property="Margin" Value="8,0,0,0"/>
+        <Setter Property="FontFamily" Value="{StaticResource ButtonFont}"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Foreground" Value="#202020"/>
+        <Setter Property="Background" Value="{StaticResource SaveButtonBrush}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="#40000000" BorderThickness="1">
+                        <Grid>
+                            <Border x:Name="Overlay" Background="Transparent"/>
+                            <Border x:Name="FocusRing" Margin="2" BorderThickness="1" BorderBrush="Transparent"/>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="6,0">
+                                <ContentPresenter.Resources>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="TextAlignment" Value="Center"/>
+                                    </Style>
+                                </ContentPresenter.Resources>
+                            </ContentPresenter>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Overlay" Property="Background" Value="#30FFFFFF"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Overlay" Property="Background" Value="#25000000"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="FocusRing" Property="BorderBrush" Value="#60000000"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.5"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Purple square with a white left arrow: "put the pending amount here" (Ctrl+P). Grey when disabled. -->
+    <Style x:Key="FillArrowButton" TargetType="Button">
+        <Setter Property="Width" Value="26"/>
+        <Setter Property="Height" Value="26"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd" Background="{StaticResource FillArrowBrush}" BorderBrush="#9AB0E0" BorderThickness="2" CornerRadius="2">
+                        <Path Data="M 2,7 L 8,1 L 8,4.5 L 15,4.5 L 15,9.5 L 8,9.5 L 8,13 Z" Fill="White" Stretch="Uniform" Margin="4"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Background" Value="#A8A8A8"/>
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="#D0D0D0"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Read-only coloured amount box used in Pay Now and Receive Payment (colour = Background). -->
+    <Style x:Key="PayAmountBox" TargetType="Border" BasedOn="{StaticResource AmountBox}">
+        <Setter Property="Height" Value="26"/>
     </Style>
 
     <!-- Common converters -->

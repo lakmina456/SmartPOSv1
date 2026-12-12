@@ -10,11 +10,11 @@ none
 false
 TRACE;DEBUG;NET;NET8_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NETCOREAPP1_0_OR_GREATER;NETCOREAPP1_1_OR_GREATER;NETCOREAPP2_0_OR_GREATER;NETCOREAPP2_1_OR_GREATER;NETCOREAPP2_2_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;WINDOWS7_0_OR_GREATER
 F:\work\SaaS\SmartPOSv1\SmartPOSv1\App.xaml
-18764399443
+271853359123
 
-361817619620
+51-360603121
 198527237166
-MainWindow.xaml;Themes\Theme.xaml;Views\BusinessLocationManagerWindow.xaml;Views\CashRegisterAmountWindow.xaml;Views\CashTransferWindow.xaml;Views\ChangePriceWindow.xaml;Views\ChangeRegisterWindow.xaml;Views\CompositeSalesReturnWindow.xaml;Views\HeldInvoicesWindow.xaml;Views\InvoiceDetailsWindow.xaml;Views\ItemPriceWindow.xaml;Views\ManageToolStripWindow.xaml;Views\MessageWindow.xaml;Views\PictorialBillingWindow.xaml;Views\QuantityWindow.xaml;Views\SalesInvoiceManagerWindow.xaml;Views\SpotDiscountWindow.xaml;Views\StockDetailsWindow.xaml;
+MainWindow.xaml;Themes\Theme.xaml;Views\BatchPickerWindow.xaml;Views\BusinessLocationManagerWindow.xaml;Views\CashRegisterAmountWindow.xaml;Views\CashTransferWindow.xaml;Views\ChangePriceWindow.xaml;Views\ChangeRegisterWindow.xaml;Views\CompositeSalesReturnWindow.xaml;Views\CustomerManagerWindow.xaml;Views\HeldInvoicesWindow.xaml;Views\InvoiceDetailsWindow.xaml;Views\ItemPriceWindow.xaml;Views\ManageToolStripWindow.xaml;Views\MessageWindow.xaml;Views\PaymentTabs.xaml;Views\PayNowWindow.xaml;Views\PictorialBillingWindow.xaml;Views\QuantityWindow.xaml;Views\ReceivePaymentWindow.xaml;Views\ReturnableAmountWindow.xaml;Views\SalesInvoiceManagerWindow.xaml;Views\SalesReturnManagerWindow.xaml;Views\SpotDiscountWindow.xaml;Views\StockDetailsWindow.xaml;Views\TaxDefinitionWindow.xaml;Views\ViewLedgerWindow.xaml;
 
 False
 

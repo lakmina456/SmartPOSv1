@@ -77,16 +77,18 @@ public sealed class DialogService
         return ShowModal(dialog) == true ? dialog.SelectedRegister : null;
     }
 
-    public void ShowSalesInvoiceManager(IReadOnlyList<SavedInvoice> invoices, IReadOnlyList<HeldInvoice> held) =>
-        ShowModal(new SalesInvoiceManagerWindow(invoices, held, isPicker: false));
+    public void ShowSalesInvoiceManager(SalesInvoiceManagerContext context) =>
+        ShowModal(new SalesInvoiceManagerWindow(context, isPicker: false));
 
-    public SavedInvoice? PickSalesInvoice(IReadOnlyList<SavedInvoice> invoices)
+    /// <summary>Sales Invoice Manager as a picker (Composite Sales Return). Lists saved invoices only.</summary>
+    public SavedInvoice? PickSalesInvoice(StoreData store, CashRegisterInfo register)
     {
-        var dialog = new SalesInvoiceManagerWindow(invoices, [], isPicker: true);
+        var dialog = new SalesInvoiceManagerWindow(new SalesInvoiceManagerContext(store, [], register), isPicker: true);
         return ShowModal(dialog) == true ? dialog.SelectedInvoice : null;
     }
 
-    public void ShowInvoiceDetails(SavedInvoice invoice) => ShowModal(new InvoiceDetailsWindow(invoice));
+    public void ShowInvoiceDetails(SavedInvoice invoice, StoreData store, CashRegisterInfo register) =>
+        ShowModal(new InvoiceDetailsWindow(invoice, store, register));
 
     /// <summary>Returns true when the return was accepted.</summary>
     public bool ShowCompositeSalesReturn(SalesReturnViewModel vm) =>
@@ -100,4 +102,38 @@ public sealed class DialogService
     }
 
     public void ShowPictorialBilling(BillingViewModel vm) => ShowModal(new PictorialBillingWindow(vm));
+
+    /// <summary>Customer Manager as a picker (05_Test_Sale_Workflow/0032). Null when cancelled.</summary>
+    public Customer? PickCustomer(StoreData store)
+    {
+        var dialog = new CustomerManagerWindow(store);
+        return ShowModal(dialog) == true ? dialog.Picked : null;
+    }
+
+    public void ShowTaxDefinition(InvoiceLine line) => ShowModal(new TaxDefinitionWindow(line));
+
+    /// <summary>Sales Return Manager (03_Sales_Return/0011). Returns the last save/delete message for the status line.</summary>
+    public string? ShowSalesReturnManager(ProductCatalog catalog, StoreData store, CashRegisterInfo register)
+    {
+        var dialog = new SalesReturnManagerWindow(catalog, this, store, register);
+        ShowModal(dialog);
+        return dialog.LastMessage;
+    }
+
+    /// <summary>Select Item With Batch (05_Test_Sale_Workflow/0026). Null when cancelled.</summary>
+    public ProductBatch? PickBatch(Product product, IReadOnlyList<ProductBatch> batches)
+    {
+        var dialog = new BatchPickerWindow(product, batches);
+        return ShowModal(dialog) == true ? dialog.Picked : null;
+    }
+
+    /// <summary>Pay Now (F8). True when the cashier saved; the choices are in <see cref="PayNowViewModel.Result"/>.</summary>
+    public bool PayNow(PayNowViewModel vm) => ShowModal(new PayNowWindow(vm)) == true;
+
+    /// <summary>Returnable Amount (05_Test_Sale_Workflow/0045) after an invoice with change due is saved.</summary>
+    public void ShowReturnableAmount(string number, decimal finalTotal, decimal received, decimal returnable) =>
+        ShowModal(new ReturnableAmountWindow(number, finalTotal, received, returnable));
+
+    /// <summary>Receive Payment (04_Receive_Payment/0014). True when a receipt was saved.</summary>
+    public bool ReceivePayment(ReceivePaymentViewModel vm) => ShowModal(new ReceivePaymentWindow(vm)) == true;
 }

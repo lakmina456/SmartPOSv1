@@ -52,4 +52,16 @@ public partial class MessageWindow : Window
     /// <summary>One-button information message owned by another dialog.</summary>
     public static void ShowInfo(Window owner, string title, string message) =>
         new MessageWindow(title, message, MessageKind.Info, ["OK"], 0) { Owner = owner }.ShowDialog();
+
+    /// <summary>Warning message owned by another dialog (an action that cannot be done).</summary>
+    public static void ShowWarning(Window owner, string title, string message) =>
+        new MessageWindow(title, message, MessageKind.Warning, ["OK"], 0) { Owner = owner }.ShowDialog();
+
+    /// <summary>Yes / No question owned by another dialog. No is the default, so Enter never deletes by accident.</summary>
+    public static bool Confirm(Window owner, string title, string message)
+    {
+        var window = new MessageWindow(title, message, MessageKind.Question, ["Yes", "No"], 1) { Owner = owner };
+        window.ShowDialog();
+        return window.Choice == 0;
+    }
 }
