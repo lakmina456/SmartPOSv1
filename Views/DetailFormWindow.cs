@@ -199,6 +199,8 @@ public sealed class DetailFormWindow : DialogBase
             }
             var line = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
             var editor = BuildEditor(field);
+            if (field.Label.Length > 0)
+                System.Windows.Automation.AutomationProperties.SetName(editor, field.Label);
             _editors[field] = editor;
             line.Children.Add(editor);
             if (field.Kind == DetailKind.Lookup)

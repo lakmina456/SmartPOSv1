@@ -1,0 +1,9 @@
+﻿
+MAIN|SmartPOS
+SETUP|Set-Up
+SEARCH_REPORTS|SET
+REPORTS|Reports|inv=OK
+SEARCH_BARCODE|SET
+BARCODE|Barcode Printing|inv=OK
+DASH|DashBoard|inv=OK
+DONE

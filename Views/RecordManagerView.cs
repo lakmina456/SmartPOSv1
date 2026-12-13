@@ -172,6 +172,7 @@ public abstract class RecordManagerView : UserControl, ISetUpPage, IManagerView
             ToolTip = toolTip,
         };
         tile.SetResourceReference(StyleProperty, "WindowToolTile");
+        System.Windows.Automation.AutomationProperties.SetName(tile, toolTip);
         tile.Click += click ?? NotBuilt_Click;
         if (strip == 2) ToolRow2.Visibility = Visibility.Visible;
         (strip == 2 ? ToolRow2 : ToolRow).Children.Add(tile);

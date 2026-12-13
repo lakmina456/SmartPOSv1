@@ -32,14 +32,14 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-14, E-043.
+Last updated: 2026-12-14, E-044.
 
 - **Stack:** .NET 8 WPF, MVVM, `SmartPOSv1.csproj`. All data is in memory and resets on every start. No unit tests exist.
-- **Branch:** `main` (working tree dirty after ZIP merges; not committed). E-039 merged `SmartPOSv1-QA2.zip`.
-- **Build:** E-043 `dotnet build` → **0/0** (**verified**).
+- **Branch:** `main` (working tree dirty after ZIP merges; not committed).
+- **Build:** E-044 `dotnet build` → **0/0** (**verified**).
 - **Strategy (user 2026-12-13):** **UI-first.** No database yet.
-- **Post-QA2 UIA (E-043):** Set-Up nav tiles built in code so they stay in the UIA tree after a page opens. Sample pages HIT: Items, Cheques, Credit Card Slips, Measuring Units, Daily Sales, Estimates, Settings→Invoice Settings, Graph. Settings hub Invoice Cancel **verified**. Switch User Confirm Yes→Login **verified** (kasun SetValue not verified).
-- **Estimates:** `Store.Estimates` now seeded (2 rows); `EstimateManagerView` Convert tile still present.
+- **E-044:** Switch User → `kasun` **verified**; Estimate Convert (2→1) **verified**; Reports / Barcode Printing / DashBoard open **verified** (search-nav for Reports).
+- **UIA helpers:** `DetailFormWindow` / Estimate tiles / `RecordManagerView` AddTile now set `AutomationProperties.Name`.
 - **Committed:** still up to `0b48ef6` on `main`.
 - **Main billing:** locked (`MainWindow.xaml`) — do not restyle unless user asks.
 
@@ -47,11 +47,11 @@ Last updated: 2026-12-14, E-043.
 
 Ordered by value. Remove a line when it is done, and mention it in your entry.
 
-0. **Post-E-039 QA (cont):** remaining Set-Up modules not in the E-043 sample (Reports, Barcode, Dashboard, Pay Now print, SIM print tiles) vs live original / screenshots. Reports still floods UIA; walk last.
+0. **Post-E-039 QA (cont):** pixel compare vs HDPOS / screenshots; remaining Set-Up modules not sample-walked; SIM print tiles; Pay Now print path.
 1. **UI Wave A (cont):** visual re-QA 01–08; SIM Edit load-to-billing later. Items/GRN PO/template/batch-expiry depth still deferred.
-2. **UI Wave B (cont):** Switch User Login vs original login screen (SmartPOS uses `DetailFormWindow`; original not compared live). Change login to kasun UIA SetValue not done.
+2. **UI Wave B (cont):** Switch User login chrome vs original (SmartPOS `DetailFormWindow` vs HDPOS login) — not compared live.
 3. **UI Wave C (cont):** Reports Run is sample stand-in.
-4. **UI Wave E:** Settings child field depth vs screenshots; Estimate Convert UIA not re-run after seed.
+4. **UI Wave E:** Settings child field depth vs screenshots.
 5. **Later (user gate):** Database — not started. PDF plain-text stand-in; GiftCard/Cheque/Bank return ledgers deferred.
 6. **Exchange picker / KOT rows:** empty until modules have sample docs.
 7. **Investigation still U:** original GiftCard radio enable rules; Accept/Print on live original only with user OK.
@@ -78,6 +78,7 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 - **Set-Up Title flip (E-038):** same HWND; Title becomes the module name when a page hosts. Wait out `Initializing` before UIA Invoke on main.
 - **CardSlip seed (E-038):** do not gate known Find-slip approvals on `CardSlips.Count == 0` — today's Card seed invoice already adds a generated slip.
+- **UIA script quoting (E-044):** write Invoke/SetValue bodies to a temp .ps1 file; outer PowerShell expands $i inside double-quoted here-strings.
 - **Set-Up nav UIA (E-043):** `ItemsControl` + custom `NavTile` templates drop sibling tiles from the UIA tree after Host shows a DataGrid. Build the tiles in a `WrapPanel` in `ShowNav`. Page dots need unique names (`Set-Up Page 2`), not `2`.
 - **The original is a WinForms app.** Its toolbar tiles are not windows. Read them with MSAA (`IAccessible`);
   UI Automation shows only one pane. The helper is `tools/hdpos-audit/msaa.cs.txt`.
@@ -123,6 +124,21 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
   `Assets/app.ico` only as `ApplicationIcon` in the csproj. Regenerate with `python -I Assets/Toolbar/make_icons.py app`.
 
 ## Entries (newest first)
+
+### E-044  2026-12-14  Cursor (Composer / Grok Build)  Finish E-043 leftovers: kasun switch, Estimate Convert, Reports/Barcode/Dash
+- **Goal:** user asked to fix issues not done after E-043.
+- **Done:**
+  - `DetailFormWindow`: Automation Name = field Label (Login "User Name").
+  - `EstimateManagerView.xaml`: Automation Names on toolbar tiles.
+  - `RecordManagerView.AddTile`: Automation Name = toolTip.
+  - Scripts: fixed `wave_e_switch_user.ps1` (temp .ps1, named Edit SetValue); `wave_e_estimate_convert.ps1`; `wave_e_reports_barcode_dash.ps1` (open Reports via Search to avoid UIA flood).
+- **Checked:**
+  - `dotnet build` → 0/0 (**verified**).
+  - Switch User → Yes → set User Name `kasun` → Login (F8): header Login kasun, status "Switched user to kasun." Shot `switch_after_kasun.png` (**verified**).
+  - Estimate Convert: Confirm Yes → Info OK; Total Records 2→1; leftover `SP-E00001`. Shots `estimate_convert_*.png`, `p3_estimates_after_convert.png` (**verified**). Did not open Sales Invoices to confirm the Credit invoice row.
+  - Reports / Barcode Printing / DashBoard open + shots `p1_reports.png`, `p1_barcode.png`, `dashboard.png` (**verified** open). Report Run / print **not** clicked.
+- **Left over / next:** pixel compare vs original; Settings field depth; SIM / Pay Now print; remaining Set-Up modules.
+- **Gotcha:** outer PowerShell expands `$i` inside `"SET|$i|"` — write Invoke/SetValue scripts to a temp file. Open Reports via Search, not page-1 tile walk.
 
 ### E-043  2026-12-14  Cursor (Composer / Grok Build)  Post-QA2 Set-Up UIA nav + sample walk + Switch User + estimate seed
 - **Goal:** continue after E-039/E-042: QA Set-Up pages, Settings Invoice, Switch User.

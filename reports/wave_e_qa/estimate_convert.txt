@@ -1,0 +1,9 @@
+﻿
+MAIN|SmartPOS
+SETUP|Set-Up
+EST|Estimates|1903066
+CONVERT|OK
+ASK|Convert Estimate To Invoice
+INFO|Convert Estimate To Invoice
+RECORDS|Total Records : 1
+DONE
