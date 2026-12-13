@@ -50,6 +50,10 @@
     <SolidColorBrush x:Key="ListHeaderBrush" Color="#CFD9DB"/>
     <SolidColorBrush x:Key="PictorialAreaBrush" Color="#E3E3E3"/>
     <SolidColorBrush x:Key="HelpTileBrush" Color="#0F4F8A"/>
+    <!-- HDPOS-style busy / access-check loader (Initializing) -->
+    <SolidColorBrush x:Key="InitializingTitleBrush" Color="#3A7ABF"/>
+    <SolidColorBrush x:Key="InitializingBorderBrush" Color="#2F5F94"/>
+    <SolidColorBrush x:Key="InitializingTitleTextBrush" Color="#FFFFFF"/>
     <SolidColorBrush x:Key="OfferPanelBorderBrush" Color="#A0A0A0"/>
     <!-- Sales Invoice Details totals and values (02_Sales_Invoice_Manager/0008) -->
     <SolidColorBrush x:Key="TaxIncludedBrush" Color="#CB853D"/>

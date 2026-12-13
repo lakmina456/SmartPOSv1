@@ -109,6 +109,7 @@ public sealed partial class StoreData
 
     public List<BusinessLocation> Locations { get; }
     public List<SavedInvoice> Invoices { get; } = [];
+    public List<SavedEstimate> Estimates { get; } = [];
     public List<Customer> Customers { get; }
     public List<CustomerGroup> CustomerGroups { get; }
 
@@ -120,6 +121,9 @@ public sealed partial class StoreData
 
     /// <summary>Next invoice serial. A counter, not the list size, so a deleted invoice leaves a gap in the series.</summary>
     public int NextInvoiceNumber { get; private set; } = 1;
+
+    /// <summary>Next estimate serial (Set-Up &gt; Estimates / F11). Gaps stay after delete, same as invoices.</summary>
+    public int NextEstimateNumber { get; private set; } = 1;
 
     public string TakeTransferNumber(BusinessLocation location) => $"{location.DocumentPrefix}-TD{_nextTransferNo++:00000}";
     public string PeekTransferNumber(BusinessLocation location) => $"{location.DocumentPrefix}-TD{_nextTransferNo:00000}";
@@ -314,6 +318,26 @@ public sealed partial class StoreData
 
     public SavedInvoice? FindInvoice(string number) =>
         Invoices.FirstOrDefault(i => i.Number.Equals(number.Trim(), StringComparison.OrdinalIgnoreCase));
+
+    public string PeekEstimateNumber(BusinessLocation location) =>
+        $"{location.DocumentPrefix}-E{NextEstimateNumber:00000}";
+
+    /// <summary>Saves a quotation from the billing screen. Does not move stock or cash.</summary>
+    public SavedEstimate SaveEstimate(string number, IEnumerable<InvoiceLine> lines, decimal invoiceDiscount,
+        string customer, CashRegisterInfo register, DateTime savedAt, string salesExecutive = "", string note = "")
+    {
+        var known = FindCustomer(customer);
+        var estimate = new SavedEstimate(number, savedAt, lines, invoiceDiscount, known?.Name ?? customer.Trim(),
+            register.Name, register.Location.ShopName, salesExecutive.Trim(), note)
+        {
+            CustomerInfo = known,
+        };
+        Estimates.Add(estimate);
+        NextEstimateNumber++;
+        return estimate;
+    }
+
+    public void DeleteEstimate(SavedEstimate estimate) => Estimates.Remove(estimate);
 
     /// <summary>Finds a registered customer by name, code or mobile number (the billing screen's Customer box).</summary>
     public Customer? FindCustomer(string text)

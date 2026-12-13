@@ -25,8 +25,8 @@
             <Button DockPanel.Dock="Right" Style="{StaticResource HelpTile}" ToolTip="Shortcut keys" Click="Help_Click"/>
             <StackPanel Orientation="Horizontal">
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_add.png" Tag="/Assets/Toolbar/im_add_off.png" ToolTip="Add GRN (Insert)" Click="Add_Click"/>
-                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/gr_add_advanced.png" Tag="/Assets/Toolbar/gr_add_advanced_off.png" ToolTip="Add GRN From Purchase Order" Click="NotBuilt_Click"/>
-                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/gr_template.png" Tag="/Assets/Toolbar/gr_template_off.png" ToolTip="Add GRN By Template" Click="NotBuilt_Click"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/gr_add_advanced.png" Tag="/Assets/Toolbar/gr_add_advanced_off.png" ToolTip="Add GRN From Purchase Order" Click="AddFromPo_Click"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/gr_template.png" Tag="/Assets/Toolbar/gr_template_off.png" ToolTip="Add GRN By Template" Click="AddByTemplate_Click"/>
                 <Button x:Name="ViewTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_view.png" Tag="/Assets/Toolbar/sim_view_off.png" ToolTip="View GRN (Enter)" Click="View_Click"/>
                 <Rectangle Width="23"/>
                 <Button x:Name="HeldTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/gr_held.png" Tag="/Assets/Toolbar/gr_held_off.png" ToolTip="Continue Held / Draft GRN" Click="ContinueHeld_Click"/>

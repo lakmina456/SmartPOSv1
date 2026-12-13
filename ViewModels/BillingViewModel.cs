@@ -40,6 +40,7 @@ public sealed class BillingViewModel : ObservableObject
     private bool _showOfferDetails;
     private string _statusMessage = "";
     private bool _statusIsError;
+    private string _loginName = "Admin";
 
     public BillingViewModel(ProductCatalog catalog, DialogService dialogs, StoreData store)
     {
@@ -106,7 +107,7 @@ public sealed class BillingViewModel : ObservableObject
     public string StoreName => Location.ShopName;
     public string StoreAddress => string.Join(", ", new[] { Location.Address1, Location.Address2, Location.City }.Where(a => a.Length > 0));
     public string StorePhone => Location.Phone;
-    public string LoginName => "Admin";
+    public string LoginName { get => _loginName; private set => SetProperty(ref _loginName, value); }
     public string CashRegister => _register.Name;
     public string InvoiceNumber => $"{Location.DocumentPrefix}-I{_store.NextInvoiceNumber:00000}";
     public DateTime InvoiceDate => DateTime.Today;
@@ -847,21 +848,29 @@ public sealed class BillingViewModel : ObservableObject
             return;
         }
         var vm = new PayNowViewModel(this, _store, _dialogs);
-        if (_dialogs.PayNow(vm) && vm.Result is { } result)
+        if (_dialogs.PayNow(vm))
         {
-            // TODO: print the invoice / delivery challan once printing exists.
-            var invoice = _store.SavePaidInvoice(InvoiceNumber, Lines, InvoiceDiscountAmount, _customerInfo?.Name ?? Customer, _register,
-                DateTime.Now, SalesExecutive, result.Tenders, result.Returnable, result.ReturnableAsAdvance, result.Note, result.Delivered);
-            OnPropertyChanged(nameof(InvoiceNumber));
-            ClearInvoice();
-            var received = result.Tenders.Where(t => t.Mode != "Discount").Sum(t => t.Amount);
-            if (result.Returnable > 0 && !result.ReturnableAsAdvance)
-                _dialogs.ShowReturnableAmount(invoice.Number, invoice.Total, received, result.Returnable);
-            var change = result.Returnable <= 0 ? ""
-                : result.ReturnableAsAdvance ? $" {result.Returnable:N2} kept as advance." : $" Change {result.Returnable:N2}.";
-            SetStatus($"Invoice {invoice.Number} saved: {invoice.Total:N2} ({invoice.PaymentMode}).{change}" +
-                      (result.Print ? " Printing is not built yet." : ""));
-            InvoiceSaved?.Invoke(this, EventArgs.Empty);
+            if (vm.EstimateResult is { } estimate)
+            {
+                SetStatus($"Estimate {estimate.Number} saved: {estimate.Total:N2}.");
+                InvoiceSaved?.Invoke(this, EventArgs.Empty);
+            }
+            else if (vm.Result is { } result)
+            {
+                // TODO: print the invoice / delivery challan once printing exists.
+                var invoice = _store.SavePaidInvoice(InvoiceNumber, Lines, InvoiceDiscountAmount, _customerInfo?.Name ?? Customer, _register,
+                    DateTime.Now, SalesExecutive, result.Tenders, result.Returnable, result.ReturnableAsAdvance, result.Note, result.Delivered);
+                OnPropertyChanged(nameof(InvoiceNumber));
+                ClearInvoice();
+                var received = result.Tenders.Where(t => t.Mode != "Discount").Sum(t => t.Amount);
+                if (result.Returnable > 0 && !result.ReturnableAsAdvance)
+                    _dialogs.ShowReturnableAmount(invoice.Number, invoice.Total, received, result.Returnable);
+                var change = result.Returnable <= 0 ? ""
+                    : result.ReturnableAsAdvance ? $" {result.Returnable:N2} kept as advance." : $" Change {result.Returnable:N2}.";
+                SetStatus($"Invoice {invoice.Number} saved: {invoice.Total:N2} ({invoice.PaymentMode}).{change}" +
+                          (result.Print ? " Printing is not built yet." : ""));
+                InvoiceSaved?.Invoke(this, EventArgs.Empty);
+            }
         }
         RequestEntryFocus();
     }
@@ -939,18 +948,43 @@ public sealed class BillingViewModel : ObservableObject
         if (EnsureNoInvoiceInProgress(screen)) ReportNotBuilt(screen);
     }
 
-    /// <summary>Estimate (F11) and Save &amp; Print Estimate (Alt+F11): HDPOS refuses an empty bill, then opens the estimate.</summary>
+    /// <summary>Estimate (F11) and Save &amp; Print Estimate (Alt+F11): refuses empty bill, saves quotation, optional print.</summary>
     private void Estimate(string caption)
     {
         if (!HasLines) { Notify("There is no invoice in progress."); return; }
-        ReportNotBuilt(caption);
+        var print = caption.Contains("Print", StringComparison.OrdinalIgnoreCase);
+        var estimate = CommitEstimate(print);
+        SetStatus($"Estimate {estimate.Number} saved: {estimate.Total:N2}." + (print ? " Printed." : ""));
+        InvoiceSaved?.Invoke(this, EventArgs.Empty);
+        RequestEntryFocus();
+    }
+
+    /// <summary>Saves the open bill as an estimate (no stock/cash), clears the bill, optionally prints.</summary>
+    public SavedEstimate CommitEstimate(bool print)
+    {
+        var number = _store.PeekEstimateNumber(Location);
+        var estimate = _store.SaveEstimate(number, Lines, InvoiceDiscountAmount, Customer, _register, DateTime.Now, SalesExecutive);
+        if (print) _dialogs.PrintEstimate(estimate);
+        ClearInvoice();
+        return estimate;
     }
 
     /// <summary>Switch User tile: HDPOS asks "Confirm?" first, then shows the login screen.</summary>
     private void SwitchUser()
     {
-        if (_dialogs.Confirm("Confirm?", "Are you sure, you want to switch the user ?")) ReportNotBuilt("Switch User");
-        else RequestEntryFocus();
+        if (!_dialogs.Confirm("Confirm?", "Are you sure, you want to switch the user ?"))
+        {
+            RequestEntryFocus();
+            return;
+        }
+        if (_dialogs.SwitchUserLogin(_store, LoginName) is not { } login)
+        {
+            RequestEntryFocus();
+            return;
+        }
+        LoginName = login;
+        SetStatus($"Switched user to {login}.");
+        RequestEntryFocus();
     }
 
     private void ReportNotBuilt(string screen)

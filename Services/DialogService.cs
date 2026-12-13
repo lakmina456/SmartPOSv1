@@ -154,6 +154,37 @@ public sealed class DialogService
 
     public void ShowPictorialBilling(BillingViewModel vm) => ShowModal(new PictorialBillingWindow(vm));
 
+    /// <summary>Switch User login after Confirm. Null when cancelled. Matches an employee login; password checked when set.</summary>
+    public string? SwitchUserLogin(StoreData store, string currentLogin)
+    {
+        var form = new DetailFormWindow("Login",
+        [
+            new DetailSection(null, 0,
+                new DetailField("user", "User Name", currentLogin) { BoxWidth = 180 },
+                new DetailField("password", "Password", "", DetailKind.Password) { BoxWidth = 180 }),
+        ], validate: f =>
+        {
+            var user = f["user"].Value.Trim();
+            if (user.Length == 0) return "Enter a user name.";
+            if (store.Logins.All(l => !l.Name.Equals(user, StringComparison.OrdinalIgnoreCase)))
+                return $"There is no login named {user}.";
+            var employee = store.Employees.FirstOrDefault(e =>
+                e.UserName.Equals(user, StringComparison.OrdinalIgnoreCase));
+            if (employee is { HasPassword: true })
+            {
+                var hash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
+                    System.Text.Encoding.UTF8.GetBytes(f["password"].Value)));
+                if (!hash.Equals(employee.PasswordHash, StringComparison.OrdinalIgnoreCase))
+                    return "The password is not correct.";
+            }
+            return null;
+        }, acceptText: "Login (F8)") { InfoTitle = "Login" };
+        return ShowModal(form) == true ? form["user"].Value.Trim() : null;
+    }
+
+    public void PrintEstimate(SavedEstimate estimate) =>
+        InvoicePrint.ShowEstimateDialog(Owner!, "Print Estimate", estimate);
+
     /// <summary>Customer Manager as a picker (05_Test_Sale_Workflow/0032). Null when cancelled.</summary>
     public Customer? PickCustomer(StoreData store)
     {
@@ -225,5 +256,10 @@ public sealed class DialogService
     public bool ReceivePayment(ReceivePaymentViewModel vm) => ShowModal(new ReceivePaymentWindow(vm)) == true;
 
     /// <summary>Set-Up (06_SetUp_Hub/0047). Maximized unless it was left restored earlier in the session.</summary>
-    public void ShowSetUp(SetUpContext context) => ShowModal(new SetUpWindow(context));
+    /// <summary>Set-Up hub: flashes the HDPOS-style access-check loader, then opens the maximized Set-Up window.</summary>
+    public void ShowSetUp(SetUpContext context)
+    {
+        InitializingWindow.FlashAccess(Owner, "Set-Up");
+        ShowModal(new SetUpWindow(context));
+    }
 }

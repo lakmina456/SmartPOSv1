@@ -554,6 +554,242 @@ public partial class ItemManagerView : UserControl, ISetUpPage
             "Insert : Add New Item\nEnter : Edit Item\nDelete : Delete Item\nCtrl+F : Search\nF3 : Next matching item\n" +
             "Ctrl+PageUp / Ctrl+PageDown : Set-Up pages");
 
-    private void NotBuilt_Click(object sender, RoutedEventArgs e) =>
-        MessageWindow.ShowInfo(Owner, "Items", $"{(sender as Button)?.ToolTip} is not built yet.");
+    // ================= UI shells (Wave A E-032) =================
+
+    private bool RequireItem(string title)
+    {
+        if (Selected is not null) return true;
+        MessageWindow.ShowInfo(Owner, title, "Please select an item.");
+        return false;
+    }
+
+    private void Bom_Click(object sender, RoutedEventArgs e)
+    {
+        if (!RequireItem("Bill Of Material")) return;
+        var item = Selected!;
+        ShowReport("Bill Of Material", $"Components of {item.Name} ({item.Code})",
+            Array.Empty<object>(),
+            [
+                new("Component Code", "Code", 120), new("Component Name", "Name", 220),
+                new("Qty", "Quantity", 80, true), new("Unit", "Unit", 80),
+            ]);
+    }
+
+    private void Scale_Click(object sender, RoutedEventArgs e)
+    {
+        if (!RequireItem("Send to Weighing Scale")) return;
+        MessageWindow.ShowInfo(Owner, "Send to Weighing Scale",
+            $"No weighing scale is configured.\nItem: {Selected!.Name} ({Selected.Code})\nOpen Set-Up > Settings > Weighing Scale when that screen is built.");
+        FocusList();
+    }
+
+    private void SortDefinition_Click(object sender, RoutedEventArgs e)
+    {
+        var rows = new[]
+        {
+            new { Sequence = 1, Field = "Category", Direction = "Ascending" },
+            new { Sequence = 2, Field = "Item Name", Direction = "Ascending" },
+            new { Sequence = 3, Field = "Barcode", Direction = "Ascending" },
+        };
+        ShowReport("Sort Definition", "Default item list sort (edit later when sort manager is built)", rows,
+        [
+            new("Sequence", "Sequence", 80, true), new("Field", "Field", 160), new("Direction", "Direction", 120),
+        ]);
+    }
+
+    private void UploadItems_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new OpenFileDialog
+        {
+            Title = "Upload Items",
+            Filter = "Excel / CSV (*.xlsx;*.csv)|*.xlsx;*.csv|All files (*.*)|*.*",
+        };
+        if (dialog.ShowDialog(Owner) != true) return;
+        MessageWindow.ShowInfo(Owner, "Upload Items",
+            $"Selected: {dialog.FileName}\nImport into the catalog is deferred until the upload parser is built.");
+        FocusList();
+    }
+
+    private void UploadPictures_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new OpenFileDialog
+        {
+            Title = "Upload Item Pictures",
+            Filter = "Images (*.png;*.jpg;*.jpeg;*.bmp)|*.png;*.jpg;*.jpeg;*.bmp|All files (*.*)|*.*",
+            Multiselect = true,
+        };
+        if (dialog.ShowDialog(Owner) != true) return;
+        MessageWindow.ShowInfo(Owner, "Upload Item Pictures",
+            $"{dialog.FileNames.Length} file(s) selected.\nAssigning pictures to items is deferred until picture import is built.");
+        FocusList();
+    }
+
+    private void ItemGroup_Click(object sender, RoutedEventArgs e) =>
+        ShowReport("Item Group", "Item groups (none defined yet)", Array.Empty<object>(),
+        [
+            new("Group Name", "Name", 200), new("Items", "ItemCount", 80, true), new("Description", "Description", 260),
+        ]);
+
+    private void PurchaseReturnHistory_Click(object sender, RoutedEventArgs e)
+    {
+        if (!RequireItem("Purchase Return History")) return;
+        ShowReport("Purchase Return History", $"Purchase returns for {Selected!.Name}",
+            Array.Empty<object>(),
+            [
+                new("Date", "Date", 120), new("PR Number", "Number", 110), new("Supplier", "Supplier", 170),
+                new("Qty", "Quantity", 60, true), new("Amount", "Amount", 100, true),
+            ]);
+    }
+
+    private void PurchaseOrderHistory_Click(object sender, RoutedEventArgs e)
+    {
+        if (!RequireItem("Purchase Order History")) return;
+        ShowReport("Purchase Order History", $"Purchase orders for {Selected!.Name}",
+            Array.Empty<object>(),
+            [
+                new("Date", "Date", 120), new("PO Number", "Number", 110), new("Supplier", "Supplier", 170),
+                new("Qty", "Quantity", 60, true), new("Status", "Status", 100),
+            ]);
+    }
+
+    private void LabelManager_Click(object sender, RoutedEventArgs e)
+    {
+        if (!RequireItem("Label Manager")) return;
+        var item = Selected!;
+        var print = new System.Windows.Controls.PrintDialog();
+        if (print.ShowDialog() != true) { FocusList(); return; }
+        var doc = new System.Windows.Documents.FlowDocument
+        {
+            FontFamily = new System.Windows.Media.FontFamily("Microsoft Sans Serif, Arial"),
+            FontSize = 14,
+            PagePadding = new Thickness(36),
+            PageWidth = print.PrintableAreaWidth,
+            PageHeight = print.PrintableAreaHeight,
+            ColumnWidth = print.PrintableAreaWidth,
+        };
+        doc.Blocks.Add(new System.Windows.Documents.Paragraph(new System.Windows.Documents.Bold(new System.Windows.Documents.Run(item.Name))));
+        doc.Blocks.Add(new System.Windows.Documents.Paragraph(new System.Windows.Documents.Run($"Barcode: {item.Barcode}")));
+        doc.Blocks.Add(new System.Windows.Documents.Paragraph(new System.Windows.Documents.Run($"MRP: {item.Mrp:N2}")));
+        doc.Blocks.Add(new System.Windows.Documents.Paragraph(new System.Windows.Documents.Run($"Price: {item.Price:N2}")));
+        print.PrintDocument(((System.Windows.Documents.IDocumentPaginatorSource)doc).DocumentPaginator, $"Label {item.Code}");
+        FocusList();
+    }
+
+    private void SalesGraph_Click(object sender, RoutedEventArgs e)
+    {
+        if (!RequireItem("Item Sales Graph")) return;
+        var item = Selected!;
+        var rows = _context.Store.Invoices
+            .SelectMany(i => i.Lines.Where(l => l.Product.Code == item.Code).Select(l => new
+            {
+                Date = i.SavedAt.Date,
+                Qty = l.Quantity,
+                Amount = l.LineTotal,
+            }))
+            .GroupBy(r => r.Date)
+            .Select(g => new
+            {
+                Date = g.Key,
+                Quantity = g.Sum(x => x.Qty),
+                Amount = g.Sum(x => x.Amount),
+            })
+            .OrderBy(r => r.Date)
+            .ToList();
+        ShowReport("Item Sales Graph", $"{item.Name}: quantity sold by day (table view until a chart control is added)", rows,
+        [
+            new("Date", "Date", 120, Format: "dd/MM/yyyy"),
+            new("Qty Sold", "Quantity", 100, true, "0.###"),
+            new("Amount", "Amount", 120, true, "N2"),
+        ]);
+    }
+
+    private void MergeItems_Click(object sender, RoutedEventArgs e)
+    {
+        if (!RequireItem("Merge Items")) return;
+        var keep = Selected!;
+        var others = Catalog.AllForManager().Where(p => p.Code != keep.Code)
+            .Select(p => new NameRow($"{p.Code} — {p.Name}")).ToList();
+        if (others.Count == 0)
+        {
+            MessageWindow.ShowInfo(Owner, "Merge Items", "There is no other item to merge into this one.");
+            FocusList();
+            return;
+        }
+        var pick = new PickerWindow("Merge Items — select item to merge away",
+            [new ReportColumn("Item", "Name", 360)],
+            others, o => ((NameRow)o).Name, null)
+        { Owner = Owner };
+        if (pick.ShowDialog() != true || pick.SelectedName is not { } name) { FocusList(); return; }
+        if (!MessageWindow.Confirm(Owner, "Merge Items",
+                $"Merge '{name}' into '{keep.Code} — {keep.Name}'?\nStock and history merge is deferred; this only confirms the UI path."))
+        {
+            FocusList();
+            return;
+        }
+        MessageWindow.ShowInfo(Owner, "Merge Items", "Merge is recorded for UI only. Catalog merge runs when that feature is built.");
+        FocusList();
+    }
+
+    private void ItemVariants_Click(object sender, RoutedEventArgs e)
+    {
+        if (!RequireItem("Item Variants")) return;
+        ShowReport("Item Variants", $"Variants of {Selected!.Name}", Array.Empty<object>(),
+        [
+            new("Variant Code", "Code", 120), new("Variant Name", "Name", 200),
+            new("Barcode", "Barcode", 120), new("Sales Price", "Price", 100, true),
+        ]);
+    }
+
+    private void VariantGroups_Click(object sender, RoutedEventArgs e) =>
+        ShowReport("Variant Groups", "Variant groups (none defined yet)", Array.Empty<object>(),
+        [
+            new("Group Name", "Name", 200), new("Options", "Options", 260),
+        ]);
+
+    private void CustomerPrices_Click(object sender, RoutedEventArgs e)
+    {
+        if (!RequireItem("Customer Wise Item Price")) return;
+        var item = Selected!;
+        var rows = _context.Store.CustomerGroups.Select(g => new
+        {
+            Group = g.Name,
+            DiscountPercent = g.PriceDiscountPercent,
+            Price = Math.Round(item.Price * (1 - g.PriceDiscountPercent / 100m), 2),
+        }).ToList();
+        ShowReport("Customer Wise Item Price", $"{item.Name}: list price {item.Price:N2}", rows,
+        [
+            new("Customer Group", "Group", 160),
+            new("Discount %", "DiscountPercent", 100, true, "0.##"),
+            new("Sales Price", "Price", 120, true, "N2"),
+        ]);
+    }
+
+    private void ExpiryReport_Click(object sender, RoutedEventArgs e)
+    {
+        var rows = Catalog.AllForManager()
+            .SelectMany(p => Catalog.BatchesOf(p).Where(b => b.ExpiryDate is not null).Select(b => new
+            {
+                p.Code,
+                p.Name,
+                b.BatchNo,
+                Expiry = b.ExpiryDate,
+                b.Stock,
+                Expired = b.IsExpired ? "Yes" : "No",
+            }))
+            .OrderBy(r => r.Expiry)
+            .ToList();
+        ShowReport("Item Expiry Report", "Batches with an expiry date", rows,
+        [
+            new("Barcode", "Code", 100), new("Item Name", "Name", 200), new("Batch", "BatchNo", 100),
+            new("Expiry Date", "Expiry", 110, Format: "dd/MM/yyyy"), new("Stock", "Stock", 80, true, "0.###"),
+            new("Expired", "Expired", 70),
+        ]);
+    }
+
+    private void ShowAsTiles_Click(object sender, RoutedEventArgs e)
+    {
+        MessageWindow.ShowInfo(Owner, "Show Items As Tiles",
+            "Tile view is not switched yet. The list grid stays the default until a pictorial item browser is added.");
+        FocusList();
+    }
 }

@@ -166,7 +166,7 @@
                                 <Button Style="{StaticResource DialogToolTile}" Content="/Assets/Toolbar/dlg_select_invert.png"
                                         ToolTip="Invert selection" Click="SelectInvert_Click"/>
                                 <Button Style="{StaticResource DialogToolTile}" Content="/Assets/Toolbar/dlg_find.png"
-                                        ToolTip="Find slip" Click="NotBuilt_Click" Tag="Find slip"/>
+                                        ToolTip="Find slip" Click="FindSlip_Click" Tag="Find slip"/>
                             </StackPanel>
                         </Grid>
                         <DataGrid x:Name="SlipGrid" Style="{StaticResource SmallGrid}" Height="82" Margin="0,4,0,0">

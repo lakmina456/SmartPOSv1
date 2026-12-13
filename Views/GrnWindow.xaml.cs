@@ -1,11 +1,13 @@
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
+using Microsoft.Win32;
 using SmartPOSv1.Models;
 using SmartPOSv1.Services;
 
@@ -976,6 +978,107 @@ public partial class GrnWindow : DialogBase
         }
         _autoSave.Stop();
         base.OnClosing(e);
+    }
+
+    private void PrintBarcode_Click(object sender, RoutedEventArgs e)
+    {
+        if (_lines.Count == 0)
+        {
+            MessageWindow.ShowInfo(this, "Print Barcode Labels", "Add items to the GRN before printing barcode labels.");
+            return;
+        }
+        var print = new PrintDialog();
+        if (print.ShowDialog() != true) return;
+        var doc = new System.Windows.Documents.FlowDocument
+        {
+            FontFamily = new System.Windows.Media.FontFamily("Microsoft Sans Serif, Arial"),
+            FontSize = 14,
+            PagePadding = new Thickness(36),
+            PageWidth = print.PrintableAreaWidth,
+            PageHeight = print.PrintableAreaHeight,
+            ColumnWidth = print.PrintableAreaWidth,
+        };
+        foreach (var line in _lines)
+        {
+            doc.Blocks.Add(new System.Windows.Documents.Paragraph(
+                new System.Windows.Documents.Bold(new System.Windows.Documents.Run(line.ItemName))));
+            doc.Blocks.Add(new System.Windows.Documents.Paragraph(
+                new System.Windows.Documents.Run($"Barcode: {line.Product.Barcode}")));
+            doc.Blocks.Add(new System.Windows.Documents.Paragraph(
+                new System.Windows.Documents.Run($"Qty: {line.Quantity:0.###}  MRP: {line.Mrp:N2}")));
+            doc.Blocks.Add(new System.Windows.Documents.Paragraph(new System.Windows.Documents.Run(" ")));
+        }
+        print.PrintDocument(((System.Windows.Documents.IDocumentPaginatorSource)doc).DocumentPaginator,
+            $"GRN barcodes {_number}");
+    }
+
+    private void Calculator_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            Process.Start(new ProcessStartInfo("calc.exe") { UseShellExecute = true });
+        }
+        catch (Exception ex)
+        {
+            MessageWindow.ShowWarning(this, "Calculator", $"Could not open Calculator: {ex.Message}");
+        }
+    }
+
+    private void ImportExcel_Click(object sender, RoutedEventArgs e)
+    {
+        if (_mode == GrnWindowMode.View)
+        {
+            MessageWindow.ShowInfo(this, "Import Items From Excel", "Import is not available while viewing a GRN.");
+            return;
+        }
+        var dialog = new OpenFileDialog
+        {
+            Title = "Import Items From Excel",
+            Filter = "Excel / CSV (*.xlsx;*.csv)|*.xlsx;*.csv|All files (*.*)|*.*",
+        };
+        if (dialog.ShowDialog(this) != true) return;
+        MessageWindow.ShowInfo(this, "Import Items From Excel",
+            $"Selected: {dialog.FileName}\nParsing rows into this GRN is deferred until the Excel import is built.");
+        BarcodeBox.Focus();
+    }
+
+    private void SetExpiry_Click(object sender, RoutedEventArgs e)
+    {
+        if (_mode == GrnWindowMode.View) return;
+        if (SelectedLine is not { } line)
+        {
+            MessageWindow.ShowInfo(this, "Set Expiry Dates", "Select an item first.");
+            return;
+        }
+        var prompt = new TextPromptWindow("Set Expiry Dates",
+            $"Expiry date for {line.ItemName} (dd/MM/yyyy)", "") { Owner = this };
+        if (prompt.ShowDialog() != true) return;
+        if (string.IsNullOrWhiteSpace(prompt.Value))
+        {
+            MessageWindow.ShowInfo(this, "Set Expiry Dates", "No expiry date entered.");
+            return;
+        }
+        if (!DateTime.TryParseExact(prompt.Value.Trim(), "dd/MM/yyyy", CultureInfo.CurrentCulture,
+                DateTimeStyles.None, out var date) &&
+            !DateTime.TryParse(prompt.Value, CultureInfo.CurrentCulture, DateTimeStyles.None, out date))
+        {
+            MessageWindow.ShowWarning(this, "Set Expiry Dates", "Enter a date as dd/MM/yyyy.");
+            return;
+        }
+        MessageWindow.ShowInfo(this, "Set Expiry Dates",
+            $"Expiry {date:dd/MM/yyyy} for {line.ItemName} noted for UI only. Saving expiry on the GRN line awaits batch support.");
+    }
+
+    private void ItemVariants_Click(object sender, RoutedEventArgs e)
+    {
+        var heading = SelectedLine is { } line
+            ? $"Variants of {line.ItemName} (none defined yet)"
+            : "Item variants (select a line for a named list; none defined yet)";
+        new ListReportWindow("Item Variants", heading,
+        [
+            new ReportColumn("Variant Code", "Code", 120), new ReportColumn("Variant Name", "Name", 200),
+            new ReportColumn("Barcode", "Barcode", 120), new ReportColumn("Sales Price", "Price", 100, true, "N2"),
+        ], Array.Empty<object>()) { Owner = this }.ShowDialog();
     }
 
     private void NotBuilt_Click(object sender, RoutedEventArgs e) =>

@@ -57,40 +57,40 @@
                 <Button x:Name="ViewTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_view.png" Tag="/Assets/Toolbar/sim_view_off.png" ToolTip="View Item" Click="View_Click"/>
                 <Button x:Name="DeleteTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_delete.png" Tag="/Assets/Toolbar/sim_delete_off.png" ToolTip="Delete Item (Delete)" Click="Delete_Click"/>
                 <Rectangle Width="23"/>
-                <Button x:Name="BomTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_bom.png" Tag="/Assets/Toolbar/im_bom_off.png" ToolTip="Bill Of Material" Click="NotBuilt_Click"/>
-                <Button x:Name="ScaleTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_scale.png" Tag="/Assets/Toolbar/im_scale_off.png" ToolTip="Send to Weighing Scale" Click="NotBuilt_Click"/>
-                <Button x:Name="SortTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_sort_def.png" Tag="/Assets/Toolbar/im_sort_def_off.png" ToolTip="Sort Definition" Click="NotBuilt_Click"/>
+                <Button x:Name="BomTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_bom.png" Tag="/Assets/Toolbar/im_bom_off.png" ToolTip="Bill Of Material" Click="Bom_Click"/>
+                <Button x:Name="ScaleTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_scale.png" Tag="/Assets/Toolbar/im_scale_off.png" ToolTip="Send to Weighing Scale" Click="Scale_Click"/>
+                <Button x:Name="SortTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_sort_def.png" Tag="/Assets/Toolbar/im_sort_def_off.png" ToolTip="Sort Definition" Click="SortDefinition_Click"/>
                 <Rectangle Width="23"/>
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_assign_price.png" Tag="/Assets/Toolbar/im_assign_price_off.png" ToolTip="Assign Sales Price to Multiple Items" Click="AssignPrice_Click"/>
                 <Button x:Name="PurchasePriceTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_purchase_price_history.png" Tag="/Assets/Toolbar/im_purchase_price_history_off.png" ToolTip="Purchase Price History" Click="PurchasePriceHistory_Click"/>
                 <Button x:Name="SalesPriceTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_sales_price_history.png" Tag="/Assets/Toolbar/im_sales_price_history_off.png" ToolTip="Sales Price History" Click="SalesPriceHistory_Click"/>
                 <Rectangle Width="23"/>
-                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_upload.png" Tag="/Assets/Toolbar/im_upload_off.png" ToolTip="Upload Items" Click="NotBuilt_Click"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_upload.png" Tag="/Assets/Toolbar/im_upload_off.png" ToolTip="Upload Items" Click="UploadItems_Click"/>
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_export.png" Tag="/Assets/Toolbar/im_export_off.png" ToolTip="Export to Excel" Click="Export_Click"/>
                 <Rectangle Width="23"/>
                 <Button x:Name="StockTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_show_stock.png" Tag="/Assets/Toolbar/im_show_stock_off.png" ToolTip="Show Stock" Click="ShowStock_Click"/>
                 <Button x:Name="BatchTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_batch_detail.png" Tag="/Assets/Toolbar/im_batch_detail_off.png" ToolTip="Batch Detail" Click="BatchDetail_Click"/>
                 <Rectangle Width="23"/>
-                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_item_group.png" Tag="/Assets/Toolbar/im_item_group_off.png" ToolTip="Item Group" Click="NotBuilt_Click"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_item_group.png" Tag="/Assets/Toolbar/im_item_group_off.png" ToolTip="Item Group" Click="ItemGroup_Click"/>
                 <Button x:Name="ChangePriceTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_change_price.png" Tag="/Assets/Toolbar/im_change_price_off.png" ToolTip="Change Price" Click="ChangePrice_Click"/>
                 <Rectangle Width="23"/>
                 <Button x:Name="SalesHistoryTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_sales_history.png" Tag="/Assets/Toolbar/im_sales_history_off.png" ToolTip="Item Sales History" Click="SalesHistory_Click"/>
                 <Button x:Name="ReturnHistoryTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_sales_return_history.png" Tag="/Assets/Toolbar/im_sales_return_history_off.png" ToolTip="Sales Return History" Click="SalesReturnHistory_Click"/>
                 <Rectangle Width="23"/>
                 <Button x:Name="PurchaseHistoryTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_purchase_history.png" Tag="/Assets/Toolbar/im_purchase_history_off.png" ToolTip="Purchase History" Click="PurchaseHistory_Click"/>
-                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_purchase_return_history.png" Tag="/Assets/Toolbar/im_purchase_return_history_off.png" ToolTip="Purchase Return History" Click="NotBuilt_Click"/>
-                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_po_history.png" Tag="/Assets/Toolbar/im_po_history_off.png" ToolTip="Purchase Order History" Click="NotBuilt_Click"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_purchase_return_history.png" Tag="/Assets/Toolbar/im_purchase_return_history_off.png" ToolTip="Purchase Return History" Click="PurchaseReturnHistory_Click"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_po_history.png" Tag="/Assets/Toolbar/im_po_history_off.png" ToolTip="Purchase Order History" Click="PurchaseOrderHistory_Click"/>
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_bulk_update.png" Tag="/Assets/Toolbar/im_bulk_update_off.png" ToolTip="Bulk Update" Click="BulkEdit_Click"/>
-                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_label.png" Tag="/Assets/Toolbar/im_label_off.png" ToolTip="Label Manager" Click="NotBuilt_Click"/>
-                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_graph.png" Tag="/Assets/Toolbar/im_graph_off.png" ToolTip="Item Sales Graph" Click="NotBuilt_Click"/>
-                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_merge.png" Tag="/Assets/Toolbar/im_merge_off.png" ToolTip="Merge Items" Click="NotBuilt_Click"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_label.png" Tag="/Assets/Toolbar/im_label_off.png" ToolTip="Label Manager" Click="LabelManager_Click"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_graph.png" Tag="/Assets/Toolbar/im_graph_off.png" ToolTip="Item Sales Graph" Click="SalesGraph_Click"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_merge.png" Tag="/Assets/Toolbar/im_merge_off.png" ToolTip="Merge Items" Click="MergeItems_Click"/>
                 <Rectangle Width="23"/>
-                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_variants.png" Tag="/Assets/Toolbar/im_variants_off.png" ToolTip="Item Variants" Click="NotBuilt_Click"/>
-                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_variant_groups.png" Tag="/Assets/Toolbar/im_variant_groups_off.png" ToolTip="Variant Groups" Click="NotBuilt_Click"/>
-                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_customer_prices.png" Tag="/Assets/Toolbar/im_customer_prices_off.png" ToolTip="Customer Wise Item Price" Click="NotBuilt_Click"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_variants.png" Tag="/Assets/Toolbar/im_variants_off.png" ToolTip="Item Variants" Click="ItemVariants_Click"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_variant_groups.png" Tag="/Assets/Toolbar/im_variant_groups_off.png" ToolTip="Variant Groups" Click="VariantGroups_Click"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_customer_prices.png" Tag="/Assets/Toolbar/im_customer_prices_off.png" ToolTip="Customer Wise Item Price" Click="CustomerPrices_Click"/>
                 <Rectangle Width="23"/>
-                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_expiry.png" Tag="/Assets/Toolbar/im_expiry_off.png" ToolTip="Item Expiry Report" Click="NotBuilt_Click"/>
-                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_upload_pictures.png" Tag="/Assets/Toolbar/im_upload_pictures_off.png" ToolTip="Upload Item Pictures" Click="NotBuilt_Click"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_expiry.png" Tag="/Assets/Toolbar/im_expiry_off.png" ToolTip="Item Expiry Report" Click="ExpiryReport_Click"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_upload_pictures.png" Tag="/Assets/Toolbar/im_upload_pictures_off.png" ToolTip="Upload Item Pictures" Click="UploadPictures_Click"/>
             </StackPanel>
         </DockPanel>
 
@@ -130,7 +130,7 @@
                 <Grid DockPanel.Dock="Top" Height="40">
                     <StackPanel Orientation="Horizontal">
                         <Button x:Name="PanelTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/cm_back.png" Tag="/Assets/Toolbar/cm_back_off.png" ToolTip="Hide Filter Panel" Click="TogglePanel_Click"/>
-                        <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_tiles_view.png" Tag="/Assets/Toolbar/im_tiles_view_off.png" ToolTip="Show Items As Tiles" Click="NotBuilt_Click"/>
+                        <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_tiles_view.png" Tag="/Assets/Toolbar/im_tiles_view_off.png" ToolTip="Show Items As Tiles" Click="ShowAsTiles_Click"/>
                     </StackPanel>
                 </Grid>
                 <!-- Title, options and search: the grid starts 76 px under the tiles in the reference -->

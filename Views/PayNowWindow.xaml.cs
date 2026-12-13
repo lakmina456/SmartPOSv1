@@ -30,8 +30,17 @@ public partial class PayNowWindow : DialogBase
     }
 
     private void SavePrint_Click(object sender, RoutedEventArgs e) => Save(print: true);
-    private void SaveEstimate_Click(object sender, RoutedEventArgs e) => _vm.NotBuiltCommand.Execute("Save Estimate");
-    private void SavePrintEstimate_Click(object sender, RoutedEventArgs e) => _vm.NotBuiltCommand.Execute("Save & Print Estimate");
+    private void SaveEstimate_Click(object sender, RoutedEventArgs e)
+    {
+        if (!_vm.TrySaveEstimate(print: false)) return;
+        DialogResult = true;
+    }
+
+    private void SavePrintEstimate_Click(object sender, RoutedEventArgs e)
+    {
+        if (!_vm.TrySaveEstimate(print: true)) return;
+        DialogResult = true;
+    }
 
     private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
     {

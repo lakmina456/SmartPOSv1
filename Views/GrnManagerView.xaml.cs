@@ -136,6 +136,42 @@ public partial class GrnManagerView : UserControl, ISetUpPage
 
     private void Add_Click(object sender, RoutedEventArgs e) => Open(null, GrnWindowMode.New);
 
+    /// <summary>UI shell: pick a purchase order (none stored yet). Lines load when Purchase Orders exist.</summary>
+    private void AddFromPo_Click(object sender, RoutedEventArgs e)
+    {
+        var pick = new PickerWindow("Select Purchase Order",
+            [new ReportColumn("PO Number", "Name", 140), new ReportColumn("Supplier / Note", "Name", 220)],
+            new List<NameRow>(), o => ((NameRow)o).Name, null,
+            emptySelectionMessage: "No purchase orders are available yet. Purchase Order module is not built.")
+        { Owner = Owner };
+        if (pick.ShowDialog() != true || pick.SelectedName is not { } po)
+        {
+            FocusList();
+            return;
+        }
+        MessageWindow.ShowInfo(Owner, "Add GRN From Purchase Order",
+            $"PO {po}: loading lines into a new GRN is deferred until Purchase Orders are built.");
+        Open(null, GrnWindowMode.New);
+    }
+
+    /// <summary>UI shell: pick a GRN template (none defined yet).</summary>
+    private void AddByTemplate_Click(object sender, RoutedEventArgs e)
+    {
+        var pick = new PickerWindow("Select GRN Template",
+            [new ReportColumn("Template Name", "Name", 280)],
+            new List<NameRow>(), o => ((NameRow)o).Name, null,
+            emptySelectionMessage: "No GRN templates are defined yet.")
+        { Owner = Owner };
+        if (pick.ShowDialog() != true || pick.SelectedName is not { } name)
+        {
+            FocusList();
+            return;
+        }
+        MessageWindow.ShowInfo(Owner, "Add GRN By Template",
+            $"Template '{name}': applying template lines is deferred until templates are built.");
+        Open(null, GrnWindowMode.New);
+    }
+
     private void View_Click(object sender, RoutedEventArgs e)
     {
         if (Selected is { } grn) Open(grn, GrnWindowMode.View);

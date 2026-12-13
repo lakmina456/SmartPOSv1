@@ -112,3 +112,7 @@ F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\SmartPOSv1.pdb
 F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\SmartPOSv1.genruntimeconfig.cache
 F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\ref\SmartPOSv1.dll
 F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\SmartPOSv1.csproj.Up2Date
+F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\Views\EstimateManagerView.baml
+F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\Views\EstimateManagerView.g.cs
+F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\Views\InitializingWindow.baml
+F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\Views\InitializingWindow.g.cs

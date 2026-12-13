@@ -276,6 +276,34 @@ public partial class CashTransferWindow : DialogBase
             BankAccountBox.Text = account;
     }
 
+    private void FindSlip_Click(object sender, RoutedEventArgs e)
+    {
+        if (_from.CardSlips.Count == 0)
+        {
+            MessageWindow.ShowInfo(this, "Find slip", "There are no card slips in this cash register.");
+            return;
+        }
+        var prompt = new TextPromptWindow("Find slip", "Approval Number", "") { Owner = this };
+        if (prompt.ShowDialog() != true) return;
+        var key = prompt.Value.Trim();
+        if (key.Length == 0)
+        {
+            MessageWindow.ShowInfo(this, "Find slip", "Enter an approval number to find.");
+            return;
+        }
+        var slip = _from.CardSlips.FirstOrDefault(s =>
+            s.ApprovalNumber.Contains(key, StringComparison.OrdinalIgnoreCase));
+        if (slip is null)
+        {
+            MessageWindow.ShowInfo(this, "Find slip", $"No slip matches \"{key}\".");
+            return;
+        }
+        slip.IsSelected = true;
+        SlipGrid.SelectedItem = slip;
+        SlipGrid.ScrollIntoView(slip);
+        UpdateSubmitted();
+    }
+
     private void NotBuilt_Click(object sender, RoutedEventArgs e) =>
         MessageWindow.ShowInfo(this, "Information",
             $"{(sender as FrameworkElement)?.Tag as string ?? "This"} is not built yet.");

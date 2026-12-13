@@ -109,10 +109,26 @@ public sealed class PayNowViewModel : ObservableObject
 
     public PayNowResult? Result { get; private set; }
 
+    /// <summary>Set when Save Estimate / Save &amp; Print Estimate succeeds (bill cleared by billing after close).</summary>
+    public SavedEstimate? EstimateResult { get; private set; }
+
     public ICommand PickCustomerCommand { get; }
     public ICommand NotBuiltCommand { get; }
     public ICommand SpotDiscountCommand { get; }
     public ICommand CancelSpotCommand { get; }
+
+    /// <summary>Save Estimate (F12) / Save &amp; Print Estimate (F11): quotation only, no payment.</summary>
+    public bool TrySaveEstimate(bool print)
+    {
+        Error = "";
+        if (!_billing.HasLines)
+        {
+            Error = "Invoice Quantity is zero.";
+            return false;
+        }
+        EstimateResult = _billing.CommitEstimate(print);
+        return true;
+    }
 
     /// <summary>Spot discount tiles work on the bill behind Pay Now, then the totals here are read again.</summary>
     private void RunOnBill(ICommand command)

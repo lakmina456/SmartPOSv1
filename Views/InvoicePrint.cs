@@ -14,7 +14,16 @@ namespace SmartPOSv1.Views;
 /// </summary>
 public static class InvoicePrint
 {
-    public static void ShowDialog(Window owner, string documentTitle, SavedInvoice invoice)
+    public static void ShowDialog(Window owner, string documentTitle, SavedInvoice invoice) =>
+        Print(owner, documentTitle, invoice.Number, invoice.SavedAt, invoice.Customer, invoice.CashRegister,
+            invoice.PaymentStatus, invoice.Total, invoice.Lines);
+
+    public static void ShowEstimateDialog(Window owner, string documentTitle, SavedEstimate estimate) =>
+        Print(owner, documentTitle, estimate.Number, estimate.SavedAt, estimate.Customer, estimate.CashRegister,
+            "Estimate", estimate.Total, estimate.Lines);
+
+    private static void Print(Window owner, string documentTitle, string number, DateTime savedAt, string customer,
+        string cashRegister, string status, decimal total, IReadOnlyList<InvoiceLine> lines)
     {
         var printDialog = new PrintDialog();
         if (printDialog.ShowDialog() != true) return;
@@ -29,12 +38,12 @@ public static class InvoicePrint
             ColumnWidth = printDialog.PrintableAreaWidth,
         };
         document.Blocks.Add(new Paragraph(new Bold(new Run(documentTitle))) { FontSize = 16, Margin = new Thickness(0, 0, 0, 12) });
-        document.Blocks.Add(Line("Invoice Number:", invoice.Number));
-        document.Blocks.Add(Line("Invoice Date:", invoice.SavedAt.ToString("dd/MM/yyyy HH:mm", CultureInfo.CurrentCulture)));
-        document.Blocks.Add(Line("Customer:", invoice.Customer));
-        document.Blocks.Add(Line("Cash Register:", invoice.CashRegister));
-        document.Blocks.Add(Line("Payment Status:", invoice.PaymentStatus));
-        document.Blocks.Add(Line("Total:", invoice.Total.ToString("N2", CultureInfo.CurrentCulture)));
+        document.Blocks.Add(Line("Number:", number));
+        document.Blocks.Add(Line("Date:", savedAt.ToString("dd/MM/yyyy HH:mm", CultureInfo.CurrentCulture)));
+        document.Blocks.Add(Line("Customer:", customer));
+        document.Blocks.Add(Line("Cash Register:", cashRegister));
+        document.Blocks.Add(Line("Status:", status));
+        document.Blocks.Add(Line("Total:", total.ToString("N2", CultureInfo.CurrentCulture)));
         document.Blocks.Add(new Paragraph(new Bold(new Run("Items"))) { Margin = new Thickness(0, 12, 0, 6) });
 
         var table = new Table { CellSpacing = 0 };
@@ -46,9 +55,9 @@ public static class InvoicePrint
         table.Columns.Add(new TableColumn { Width = new GridLength(80) });
         var group = new TableRowGroup();
         group.Rows.Add(HeaderRow("S", "Barcode", "Item Name", "Qty", "Price", "Total"));
-        for (var i = 0; i < invoice.Lines.Count; i++)
+        for (var i = 0; i < lines.Count; i++)
         {
-            var line = invoice.Lines[i];
+            var line = lines[i];
             group.Rows.Add(DataRow(
                 (i + 1).ToString(CultureInfo.CurrentCulture),
                 line.Product.Code,
@@ -60,7 +69,7 @@ public static class InvoicePrint
         table.RowGroups.Add(group);
         document.Blocks.Add(table);
 
-        printDialog.PrintDocument(((IDocumentPaginatorSource)document).DocumentPaginator, $"{documentTitle} {invoice.Number}");
+        printDialog.PrintDocument(((IDocumentPaginatorSource)document).DocumentPaginator, $"{documentTitle} {number}");
     }
 
     public static string BuildPlainText(SavedInvoice invoice)

@@ -32,13 +32,14 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-13, E-031.
+Last updated: 2026-12-13, E-034.
 
 - **Stack:** .NET 8 WPF, MVVM, `SmartPOSv1.csproj`. All data is in memory and resets on every start. No unit tests exist.
 - **Branch:** `main` (working tree dirty after ZIP merge; not committed).
-- **Build:** E-031 `dotnet build` → **0/0** (**verified**).
+- **Build:** E-034 `dotnet build` → **0/0** (**verified**).
 - **Strategy (user 2026-12-13):** **UI-first.** No database yet.
-- **Wave A:** Payment tabs (E-029) + SIM shells (E-030) + CSR all refund radios + Freight/Packing/Additional Tax editable (E-031).
+- **Wave A:** done through E-032 (Items/GRN shells). **Wave B:** Estimates + Switch User login + Find-slip (E-033).
+- **Initializing loader (E-034):** HDPOS-style blue-caption busy dialog on startup, Set-Up access checks, Backup/Restore steps.
 - **Committed:** still up to `0b48ef6` on `main`. Merge from `SmartPOSv1-QA.zip` is **uncommitted**.
 - **Main billing:** locked (`MainWindow.xaml`) — do not restyle unless user asks.
 
@@ -46,8 +47,8 @@ Last updated: 2026-12-13, E-031.
 
 Ordered by value. Remove a line when it is done, and mention it in your entry.
 
-1. **UI Wave A (cont):** Items/GRN tile stubs; visual re-QA 01–08; SIM Edit load-to-billing later.
-2. **UI Wave B:** Estimate manager; Switch User login; Cash Transfer Find-slip.
+1. **UI Wave A (cont):** visual re-QA 01–08; SIM Edit load-to-billing later. Items/GRN PO/template/batch-expiry depth still deferred.
+2. **UI Wave B (cont):** Estimate → convert-to-invoice / add-from-billing polish; Switch User with bill-in-progress rule if original differs (still U).
 3. **UI Wave C:** Set-Up placeholders (Reports, Barcode, Settings hub, pages 2–4).
 4. **UI Wave D–E:** Settings children; hidden modules.
 5. **Later (user gate):** Database — not started. PDF plain-text stand-in; GiftCard/Cheque/Bank return ledgers deferred.
@@ -115,6 +116,39 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
   Select Denomination → Currency Denominations; To Bank → Select Bank Branch.
 
 ## Entries (newest first)
+
+### E-034  2026-12-13  Cursor (Composer)  HDPOS Initializing loader (startup / Set-Up / backup)
+- **Goal:** Apply original "Initializing" busy dialog (blue caption, white body, no close) to SmartPOS startup, Set-Up access checks, and Backup (user screenshot + enhance).
+- **Done:**
+  - `Views/InitializingWindow.xaml` + `.cs`: Flash / FlashAccess / Run / RunSteps helpers; optional progress bar for backup steps.
+  - Theme keys: `InitializingTitleBrush`, `InitializingBorderBrush`, `InitializingTitleTextBrush`.
+  - `App.xaml` / `App.xaml.cs`: drop `StartupUri`; startup loader then `MainWindow.Show()`.
+  - `DialogService.ShowSetUp`: FlashAccess `"Set-Up"` before hub.
+  - `SetUpWindow.Open`: FlashAccess `"Set-Up - {caption}"` (Databases → `"Database Management"` to match screenshot).
+  - Footer Backup / Restore: RunSteps with percent text, then existing Information boxes (still no real DB file).
+- **Checked:** `dotnet build` → **0/0** (**verified**). Did **not** run the app UI; did **not** side-by-side screenshot crop vs original; did **not** drive live HDPOS.
+- **Left over / next:** Visual QA of loader timing/colours; real backup file when DB lands; Wave C Set-Up placeholders.
+
+### E-033  2026-12-13  Cursor (Composer)  Wave B: Estimates + Switch User + Find-slip
+- **Goal:** Continue UI-first — Wave B Estimate manager, Switch User login, Cash Transfer Find-slip.
+- **Done:**
+  - `Models/SavedEstimate.cs` + `StoreData` `Estimates` / `SaveEstimate` / `DeleteEstimate` / `PeekEstimateNumber` (no stock/cash).
+  - `EstimateManagerView` Set-Up page (0205 columns + View/Delete/Clone/Print/KOT shells); wired in `SetUpWindow`.
+  - Billing F11 / Alt+F11 + Pay Now Save Estimate / Save & Print Estimate → `CommitEstimate` + optional `InvoicePrint.ShowEstimateDialog`.
+  - Switch User: after Confirm → `DialogService.SwitchUserLogin` (`DetailFormWindow` user/password); updates mutable `LoginName`. Password checked only when employee has one (seeded users have none).
+  - Cash Transfer Find-slip: approval-number prompt, select + scroll matching `CardSlip`.
+- **Checked:** `dotnet build` → **0/0** (**verified**). Did **not** run app UI; did **not** compare live HDPOS Switch User / Estimate flows.
+- **Left over / next:** Wave C Set-Up placeholders; visual re-QA; Estimate convert-to-invoice if needed.
+
+### E-032  2026-12-13  Cursor (Composer)  Wave A: Items/GRN tile UI shells
+- **Goal:** Continue UI-first Wave A — replace Items Manager + GRN Manager/Window `NotBuilt` tiles with dialog/report/file shells (no DB).
+- **Done:**
+  - `ItemManagerView.xaml`: Show Items As Tiles → `ShowAsTiles_Click` (other tiles already wired earlier in session).
+  - `ItemManagerView.xaml.cs`: shells already present — BOM, scale, sort, upload items/pictures, item group, PR/PO history, label print, sales graph table, merge picker, variants/groups, customer prices, expiry report, tiles info.
+  - `GrnManagerView.xaml` + `.cs`: Add GRN From Purchase Order / By Template → empty `PickerWindow` + info; Cancel leaves list focused.
+  - `GrnWindow.xaml` + `.cs`: Print Barcode Labels (PrintDialog + FlowDocument), Calculator (`calc.exe`), Import Excel (`OpenFileDialog` + deferred parse), Set Expiry Dates (date prompt, UI-only note — `GrnLine` has no expiry field), Item Variants (`ListReportWindow` empty).
+- **Checked:** `dotnet build` → **0 errors / 0 warnings** (**verified**). Did **not** run the app or compare screenshots to HDPOS; did **not** drive original.
+- **Left over / next:** Wave A visual re-QA; Wave B (Estimate manager, Switch User, Cash Transfer Find-slip); or deeper GRN PO/template when user asks.
 
 ### E-031  2026-12-13  Cursor (Composer)  Wave A: CSR refund radios + charges
 - **Goal:** Continue UI-first Wave A — Composite/New Sales Return refund modes + charges fields.

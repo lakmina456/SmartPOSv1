@@ -155,6 +155,9 @@ public partial class SetUpWindow : Window
     /// <summary>Opens a function: inside the window when built here, in its own window when built earlier, else a placeholder.</summary>
     public void Open(SetUpModule module)
     {
+        // Original flashes Initializing with "Checking for Access to \"Set-Up - …\"" before the function opens.
+        InitializingWindow.FlashAccess(this, $"Set-Up - {AccessAreaName(module)}");
+
         if (_context.OpenExisting.TryGetValue(module.Id, out var openWindow))
         {
             openWindow();
@@ -175,6 +178,13 @@ public partial class SetUpWindow : Window
         ShowNav();
         page.Focus();
     }
+
+    /// <summary>Access-check label for the loader. Databases uses the longer original phrasing from the reference shot.</summary>
+    private static string AccessAreaName(SetUpModule module) => module.Id switch
+    {
+        "databases" => "Database Management",
+        _ => module.Caption,
+    };
 
     /// <summary>
     /// Functions whose screen is a window of its own (the pickers of 07_Items and 08_GRN_Purchase, opened here as
@@ -212,6 +222,7 @@ public partial class SetUpWindow : Window
         "business_location" => new BusinessLocationManagerView(_context.Store) { Register = _context.Register },
         "employees" => new EmployeeManagerView(_context.Store) { Register = _context.Register },
         "access_rights" => new AccessRightsView(_context),
+        "estimates" => new EstimateManagerView(_context),
         _ => new SetUpPlaceholderView(module),
     };
 
@@ -229,11 +240,31 @@ public partial class SetUpWindow : Window
 
     private void Back_Click(object sender, RoutedEventArgs e) => ShowWelcome();
 
-    private void Backup_Click(object sender, RoutedEventArgs e) =>
-        MessageWindow.ShowInfo(this, "Backup Database", "SmartPOS keeps this session's data in memory, so there is no database to back up yet.");
+    private void Backup_Click(object sender, RoutedEventArgs e)
+    {
+        InitializingWindow.RunSteps(this, "Initializing",
+        [
+            ("Preparing backup...", 280, 5),
+            ("Checking data store...", 320, 30),
+            ("Backing up session data... 55%", 360, 55),
+            ("Backing up session data... 85%", 300, 85),
+            ("Finalizing backup...", 260, 100),
+        ]);
+        MessageWindow.ShowInfo(this, "Backup Database",
+            "SmartPOS keeps this session's data in memory, so there is no database file to write yet. Backup will save a real file once a database is connected.");
+    }
 
-    private void Restore_Click(object sender, RoutedEventArgs e) =>
+    private void Restore_Click(object sender, RoutedEventArgs e)
+    {
+        InitializingWindow.RunSteps(this, "Initializing",
+        [
+            ("Preparing restore...", 280, 10),
+            ("Checking for Access to \"Restore Database\"", 340, 40),
+            ("Reading backup...", 320, 70),
+            ("Restore is not available yet...", 280, 100),
+        ]);
         MessageWindow.ShowInfo(this, "Restore Database", "Restoring a database backup is not built yet.");
+    }
 
     private void LoadSample_Click(object sender, RoutedEventArgs e) =>
         MessageWindow.ShowInfo(this, "Load Sample Database", "The sample data is already loaded. Restart SmartPOS to load it again.");
