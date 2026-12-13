@@ -19,12 +19,15 @@ public sealed class PickerWindow : DialogBase
     private readonly DataGrid _grid;
     private readonly TextBox _search;
     private readonly TextBlock _records;
+    private readonly string? _emptySelectionMessage;
 
     /// <param name="searchOf">Text the Search box matches against; defaults to the picked name.</param>
+    /// <param name="emptySelectionMessage">When set, OK with no row shows Information with this body (Manage Document Note).</param>
     public PickerWindow(string title, IReadOnlyList<ReportColumn> columns, IList rows, Func<object, string> nameOf, string? current,
-        Func<object, string>? searchOf = null)
+        Func<object, string>? searchOf = null, string? emptySelectionMessage = null)
     {
         _searchOf = searchOf ?? nameOf;
+        _emptySelectionMessage = emptySelectionMessage;
         Title = title;
         SizeToContent = SizeToContent.Manual;
         Width = Math.Max(360, columns.Sum(c => c.Width) + 40);
@@ -98,7 +101,12 @@ public sealed class PickerWindow : DialogBase
 
     protected override void Accept()
     {
-        if (_grid.SelectedItem is not { } row) return;
+        if (_grid.SelectedItem is not { } row)
+        {
+            if (_emptySelectionMessage is { Length: > 0 })
+                MessageWindow.ShowInfo(this, "Information", _emptySelectionMessage);
+            return;
+        }
         SelectedName = _nameOf(row);
         DialogResult = true;
     }

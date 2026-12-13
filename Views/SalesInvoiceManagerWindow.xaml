@@ -59,7 +59,7 @@
                      ToolTip="Search invoice number, customer, mobile, register, status or amount (Ctrl+F)"
                      KeyDown="SearchBox_KeyDown"/>
             <Button Content="Search" Width="63" Margin="2,0,0,0" Style="{StaticResource WinButton}" Click="Search_Click"/>
-            <Button Content="!" Width="19" Margin="2,0,0,0" Style="{StaticResource WinButton}" ToolTip="Show all invoices (clear the search and the filters)" Click="Reset_Click"/>
+            <Button Content="!" Width="19" Margin="2,0,0,0" Style="{StaticResource WinButton}" ToolTip="Advanced Search" Click="Reset_Click"/>
             <Button Content="-&gt;" Width="21" Margin="2,0,0,0" Style="{StaticResource WinButton}" ToolTip="Next invoice (F3)" Click="Next_Click"/>
         </StackPanel>
 

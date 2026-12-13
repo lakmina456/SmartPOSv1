@@ -260,16 +260,31 @@ public partial class SalesInvoiceManagerWindow : DialogBase
         if (InvoiceGrid.Items.Count > 0) FocusGrid(InvoiceGrid);
     }
 
-    /// <summary>"!" : clears the search and every filter, so all invoices show again.</summary>
+    /// <summary>"!" opens Advanced Search (behaviour_map 13). Clear Search inside that dialog resets filters.</summary>
     private void Reset_Click(object sender, RoutedEventArgs e)
     {
-        _ready = false;
-        SearchBox.Text = _searchText = "";
-        ApplyDateCheck.IsChecked = ClearedCheck.IsChecked = PendingCheck.IsChecked = false;
-        DeliveredCheck.IsChecked = NotDeliveredCheck.IsChecked = WebOrderCheck.IsChecked = false;
-        FromDate.SelectedDate = ToDate.SelectedDate = DateTime.Today;
-        _ready = true;
-        ApplyFilter();
+        var columns = new[]
+        {
+            "Invoice Number", "Customer Name", "Mobile", "Cash Register", "Payment Status",
+            "Invoice Status", "Total", "Business Location", "Sales Executive",
+        };
+        var dialog = new AdvancedSearchWindow("Advanced Search", columns, SearchBox.Text) { Owner = this };
+        if (dialog.ShowDialog() != true) return;
+        if (dialog.Cleared)
+        {
+            _ready = false;
+            SearchBox.Text = _searchText = "";
+            ApplyDateCheck.IsChecked = ClearedCheck.IsChecked = PendingCheck.IsChecked = false;
+            DeliveredCheck.IsChecked = NotDeliveredCheck.IsChecked = WebOrderCheck.IsChecked = false;
+            FromDate.SelectedDate = ToDate.SelectedDate = DateTime.Today;
+            _ready = true;
+            ApplyFilter();
+        }
+        else
+        {
+            SearchBox.Text = _searchText = dialog.SearchText;
+            ApplyFilter();
+        }
         FocusGrid(InvoiceGrid);
     }
 
@@ -286,27 +301,44 @@ public partial class SalesInvoiceManagerWindow : DialogBase
 
     private void InvoiceGrid_SelectionChanged(object sender, SelectionChangedEventArgs e) => UpdateToolBar();
 
-    /// <summary>Tiles that cannot act on the selected row show greyed, as in the reference (In Progress row).</summary>
+    /// <summary>
+    /// Original keeps most tiles enabled even with no row and shows Information/Error on click.
+    /// State-dependent tiles (Delivered / Held) still grey when the selected row cannot use them.
+    /// </summary>
     private void UpdateToolBar()
     {
         var row = SelectedRow;
         var invoice = row?.Invoice;
         var live = invoice is { IsCanceled: false };
-        var any = row is not null;
 
-        ViewTile.IsEnabled = any;
-        CancelTile.IsEnabled = live;
-        DeliveredTile.IsEnabled = live && !invoice!.IsDelivered;
-        NotDeliveredTile.IsEnabled = live && invoice!.IsDelivered;
-        PrintTile.IsEnabled = PrintEstimateTile.IsEnabled = PrintChallanTile.IsEnabled = PdfTile.IsEnabled = any;
-        CloneTile.IsEnabled = invoice is not null && !_isPicker && _context.CloneToBilling is not null;
-        DeleteTile.IsEnabled = invoice is not null;
-        EditTile.IsEnabled = live;
-        ExportTile.IsEnabled = ExportFullTile.IsEnabled = invoice is not null;
-        ReceiveTile.IsEnabled = any;
-        ChangeCustomerTile.IsEnabled = live;
-        InvoiceKotsTile.IsEnabled = any;
+        ViewTile.IsEnabled = true;
+        CancelTile.IsEnabled = true;
+        DeliveredTile.IsEnabled = row is null || (live && !invoice!.IsDelivered);
+        NotDeliveredTile.IsEnabled = true;
+        PrintTile.IsEnabled = PrintEstimateTile.IsEnabled = PrintChallanTile.IsEnabled = PdfTile.IsEnabled = true;
+        CloneTile.IsEnabled = !_isPicker && _context.CloneToBilling is not null;
+        DeleteTile.IsEnabled = true;
+        EditTile.IsEnabled = true;
+        ExportTile.IsEnabled = ExportFullTile.IsEnabled = true;
+        ReceiveTile.IsEnabled = true;
+        ChangeCustomerTile.IsEnabled = true;
+        InvoiceKotsTile.IsEnabled = true;
         MarkHeldTile.IsEnabled = row?.Kind == ManagerRowKind.InProgress && _context.HoldInProgress is not null;
+    }
+
+    /// <summary>Shows the original empty-selection Information/Error box. Returns false when there is no row.</summary>
+    private bool RequireRow(string message, string title = "Information")
+    {
+        if (SelectedRow is not null) return true;
+        MessageWindow.ShowInfo(this, title, message);
+        return false;
+    }
+
+    private bool RequireInvoice(string message, string title = "Information")
+    {
+        if (SelectedInvoice is not null) return true;
+        MessageWindow.ShowInfo(this, title, message);
+        return false;
     }
 
     // ================= Keys and mouse =================
@@ -361,7 +393,7 @@ public partial class SalesInvoiceManagerWindow : DialogBase
             "Delete : delete the selected invoice\n" +
             "Ctrl+F : go to the Search box (Enter searches)\n" +
             "F3 or -> : next invoice\n" +
-            "! : clear the search and the filters\n" +
+            "! : Advanced Search\n" +
             "Click a column heading to sort by it\n" +
             "Esc : close");
 
@@ -371,6 +403,7 @@ public partial class SalesInvoiceManagerWindow : DialogBase
 
     private void View()
     {
+        if (!RequireRow("Please Select Record to View")) return;
         switch (SelectedRow)
         {
             case { Invoice: { } invoice }:
@@ -390,6 +423,7 @@ public partial class SalesInvoiceManagerWindow : DialogBase
 
     private void CancelInvoice_Click(object sender, RoutedEventArgs e)
     {
+        if (!RequireRow("Please Select Record to Cancel")) return;
         if (SelectedInvoice is not { IsCanceled: false } invoice) return;
         var money = invoice.PaidAmount > 0
             ? $"\nThe {Format(invoice.PaidAmount)} paid for it is taken back out of the cash register."
@@ -405,6 +439,10 @@ public partial class SalesInvoiceManagerWindow : DialogBase
 
     private void SetDelivered(bool delivered)
     {
+        if (!RequireRow(delivered
+                ? "Please Select Record to Mark as Delivered."
+                : "Please Select Record to Mark as Not Delivered."))
+            return;
         if (SelectedInvoice is not { IsCanceled: false } invoice) return;
         Try(() => invoice.SetDelivered(delivered));
         Reload();
@@ -412,6 +450,7 @@ public partial class SalesInvoiceManagerWindow : DialogBase
 
     private void Clone_Click(object sender, RoutedEventArgs e)
     {
+        if (!RequireInvoice("Please Select Invoice to Clone")) return;
         if (SelectedInvoice is not { } invoice || _context.CloneToBilling is null) return;
         // The billing screen asks to hold or cancel a bill in progress first; the items then go into a new bill.
         if (_context.CloneToBilling(invoice)) Close();
@@ -422,6 +461,7 @@ public partial class SalesInvoiceManagerWindow : DialogBase
 
     private void DeleteSelected()
     {
+        if (!RequireInvoice("Please Select Invoice to Delete")) return;
         if (SelectedInvoice is not { } invoice) return;
         var money = invoice is { IsCanceled: false, PaidAmount: > 0 }
             ? $"\nThe {Format(invoice.PaidAmount)} paid for it is taken back out of the cash register."
@@ -451,6 +491,7 @@ public partial class SalesInvoiceManagerWindow : DialogBase
     /// <summary>Receives, in cash, everything the selected invoice's customer still owes on their invoices.</summary>
     private void ReceiveForCustomer_Click(object sender, RoutedEventArgs e)
     {
+        if (!RequireRow("Please Select Record to Receive Payment")) return;
         var row = SelectedRow;
         var customer = row?.Invoice?.CustomerInfo ?? (row is null ? null : Store.FindCustomer(row.CustomerName));
         if (customer is null)
@@ -519,8 +560,26 @@ public partial class SalesInvoiceManagerWindow : DialogBase
         Reload();
     }
 
-    private void NotBuilt_Click(object sender, RoutedEventArgs e) =>
-        MessageWindow.ShowInfo(this, Title, $"{(sender as Button)?.ToolTip} is not built yet.");
+    private void NotBuilt_Click(object sender, RoutedEventArgs e)
+    {
+        var tip = (sender as Button)?.ToolTip as string ?? "This";
+        // Match original empty-selection wording for tiles that still are stubs.
+        if (SelectedRow is null)
+        {
+            if (tip.Contains("Export", StringComparison.OrdinalIgnoreCase))
+            {
+                MessageWindow.ShowInfo(this, "Error", "Please select invoice to export item.");
+                return;
+            }
+            if (tip.Contains("Clear Old Shopping Cart", StringComparison.OrdinalIgnoreCase) ||
+                tip.Contains("Change Customer", StringComparison.OrdinalIgnoreCase))
+            {
+                MessageWindow.ShowInfo(this, "Information", "Please Select Invoice to Clone");
+                return;
+            }
+        }
+        MessageWindow.ShowInfo(this, Title, $"{tip} is not built yet.");
+    }
 
     /// <summary>Runs a store action and shows its refusal (returns on the invoice, already canceled...) as a warning.</summary>
     private void Try(Action action)

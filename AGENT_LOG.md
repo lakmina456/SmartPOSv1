@@ -32,18 +32,19 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-13, E-022.
+Last updated: 2026-12-13, E-023.
 
 - **Stack:** .NET 8 WPF, MVVM, `SmartPOSv1.csproj`. All data is in memory and resets on every start. No unit tests exist.
 - **Branch:** `main` (working tree dirty after ZIP merge; not committed).
-- **Build:** `dotnet build` 0 errors / 0 warnings after E-010 merge fixes (**verified**).
+- **Build:** `dotnet build` 0 errors / 0 warnings after E-023 (**verified**).
 - **Committed:** still up to `0b48ef6` on `main`. Merge from `SmartPOSv1-QA.zip` is **uncommitted**.
-- **Behaviour map:** `F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\` (09–25 CLOSED; **09–11 DEEP**).
-- **Parity:** 09 CSR + 10 CR Amount + 11 Cash Transfer applied (**build verified**; UI run **not**).
+- **Behaviour map:** `F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\` (09–25 CLOSED; **09–14 DEEP**).
+- **Parity:** 09–11 prior + E-023 Phase-B for 11–14 (**build verified**; partial UI: Manage CR picker + SRM Advanced Search).
 - **Screens built in SmartPOS:** E-004 screens plus ZIP Set-Up hub, Items/GRN/Stock/Customers/Suppliers/
   Cash Registers/Business Locations/Employees/Access Rights/Make Payments (code-built managers).
 - **Reported "not built yet" on purpose:** Estimate (after empty check), Switch User login, email/SMS,
-  Pick Message, Denomination Calculator. Set-Up hub **is built** (no longer NotBuilt).
+  SIM Print/Edit/KOT/PDF/Export GRN, Cash Transfer Find-slip + Save&Print printing, Empty-mode Manage CR `...`.
+  Set-Up hub **is built**. Cash Transfer Pick Message / Bank Branch pickers **are built** (E-023).
 
 ## Open work (update this block)
 
@@ -52,9 +53,8 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 1. **QA REVIEW.md F33–F60** on the running SmartPOS after this merge (Items, GRN, Stock, Customers…).
 2. **Finish Set-Up Settings children** on original (27 tiles, Cancel only) + optional safe-probe pages 2–4.
 3. **Deepen behaviour_map children** where needed (SIM with row selected, Spot apply→Cancel Spot enable; CSR GiftCard/SMS/Freight still U;
-   CSR By Item Name columns now live-verified in E-019). E-020 ran the E-019 flows in SmartPOS (UIA): they match; open gaps
-   listed in E-020 (Reference Number fill, Warehouse grey, Customer/Email/Mobile not filled from invoice, header clip in By Name grid).
-4. **Parity pass continued:** Receive Payment, Express Pay with lines (09–11 done).
+   CSR By Item Name columns now live-verified in E-019). E-020 gaps still open (customer fill from invoice, etc.).
+4. **Parity pass continued:** Receive Payment, Express Pay with lines; SIM Print/Edit/KOT modules; Cash Transfer Find-slip / print.
 5. **Re-check screens 01 to 08** visually after merge.
 6. **Save flows on original** only with user approval.
 7. **Housekeeping:** commit merge when asked; `.gitignore` for `obj/` / `.vs/` (ask first).
@@ -109,8 +109,10 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
   flip icons). Aim at icon centre — too far right on page 3 can open **View Offer** from the Offers grid.
 - **After a large ZIP merge:** kill every `SmartPOSv1` process and `dotnet clean` before QA; an old process
   still reports "Set-Up is not built yet" even when source has `SetUpCommand`.
-- **WPF modal + UIA Invoke:** invoking "Go Back To Main Screen" from an external PowerShell can deadlock;
-  prefer Esc / `WM_CLOSE` posted to the Set-Up hwnd, or Computer Use click.
+- **WPF modal + UIA Invoke:** invoking a control that opens a modal from an external PowerShell **blocks** until
+  the modal closes (deadlock if the same process must then Cancel). Use a **child PowerShell** for Invoke, then
+  Esc/`WM_CLOSE` / Computer Use to dismiss; or Computer Use for the whole path. Same for Set-Up "Go Back".
+- **Posted Esc to WPF** often fails unless the dialog is really focused; Computer Use Escape works when helpers hold the UI.
 - **Toolbar tile MSAA:** maximize HDPOS before tile click; unmaxed CSR tile Cx/Cy can be ~32000 and miss.
 - **CSR Cancel is dirty-gated:** empty CSR Cancel → main with no Confirm; after Add All / lines → Confirm Exit.
 - **Cash Register Amount Details:** Esc **does** close (E-007/first CLOSED claim that Esc fails was wrong).
@@ -118,6 +120,28 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
   Select Denomination → Currency Denominations; To Bank → Select Bank Branch.
 
 ## Entries (newest first)
+
+### E-023  2026-12-13  Cursor (Composer)  Parity 11–14 Phase B (maps DEEP + safe gaps)
+- **Goal:** Phased parity for behaviour_map 11–14: deepen original maps, implement safe non-module gaps only
+  (no Print/Email/KOT/PDF/Export GRN). Original probes validation-only (2.A).
+- **Original (**verified**):** 12 Esc/Cancel + Register `...` → Manage Cash Register Cancel; 13/14 `!` → Advanced Search
+  Cancel; Esc closes managers. Invoice-in-progress on Change Register **U** (barcode edit not reached). Empty-selection
+  tile strings reused from first-pass 13 probes. Shots under each folder `screenshots/200+` and `deep_probes.txt`.
+- **Done in SmartPOS:**
+  - 11: Bank Branch / Bank Account pickers; Manage Document Note Pick Message (`PickerWindow` empty-OK message);
+    Find-slip + printing remain stubs. Files: `CashTransferWindow.xaml(.cs)`, `PickerWindow.cs`.
+  - 12: Register `...` opens `CashRegisterManagerWindow` picker (was cycle-next). `ChangeRegisterWindow.xaml.cs`.
+  - 13/14: `AdvancedSearchWindow.cs`; `!` opens it; empty-selection Information/Error messages; tiles stay enabled.
+    `SalesInvoiceManagerWindow` / `SalesReturnManagerWindow`.
+  - Maps: 11 gap table; 12–14 README/controls/flows + INDEX → **DEEP**.
+- **Checked:** `dotnet build` 0/0. SmartPOS UIA: Change Register → Manage CR (**verified** shots
+  `behaviour_map/_parity_qa_2026-12-13/12_*.png`). Computer Use: SRM Advanced Search opens (**verified**); Cash Transfer
+  window opens; Pick Message click **not** confirmed on screen. SIM Advanced Search same window class (not separately
+  clicked). Stopped SmartPOS/HDPOS processes started this session.
+- **NOT checked:** Bank path Save; OK on Change Register; SIM empty-filter tile messages live; Cash Transfer Empty-mode
+  Manage CR control; column-scoped Advanced Search filtering (UI only applies search text).
+- **Left over / next:** Receive Payment / Express Pay parity; SIM Print/Edit/KOT; Cash Transfer Find-slip + print;
+  SIM row-selected deep probes.
 
 ### E-022  2026-12-13  Claude Code (Sonnet 5.5)  Current Cash Register Amount: Print built, layout re-measured
 - **Goal:** User asked to finish the missing parts of `behaviour_map/10_Current_Cash_Register_Amount` by comparing with the original.

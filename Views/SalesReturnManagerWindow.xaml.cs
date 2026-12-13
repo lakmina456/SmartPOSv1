@@ -108,8 +108,16 @@ public partial class SalesReturnManagerWindow : DialogBase
 
     private void UpdateTiles()
     {
-        ViewTile.IsEnabled = Selected is not null;
-        DeleteTile.IsEnabled = Selected is not null;
+        // Original keeps tiles enabled with no row and shows Information on click (behaviour_map 14).
+        ViewTile.IsEnabled = true;
+        DeleteTile.IsEnabled = true;
+    }
+
+    private bool RequireReturn(string message)
+    {
+        if (Selected is not null) return true;
+        MessageWindow.ShowInfo(this, "Information", message);
+        return false;
     }
 
     // ================= Tool bar =================
@@ -135,6 +143,7 @@ public partial class SalesReturnManagerWindow : DialogBase
 
     private void View()
     {
+        if (!RequireReturn("Please Select Record to View")) return;
         if (Selected is not { } record) return;
         _dialogs.ShowCompositeSalesReturn(new SalesReturnViewModel(_catalog, _dialogs, _store, _register, record));
         FocusGrid(ReturnGrid);
@@ -142,6 +151,7 @@ public partial class SalesReturnManagerWindow : DialogBase
 
     private void Delete()
     {
+        if (!RequireReturn("Please Select Record to Delete")) return;
         if (Selected is not { } record) return;
         var refund = record.IsCashRefund
             ? record.Date.Date == DateTime.Today ? $"\n{record.ReturnAmount:N2} goes back into {record.CashRegister}." : ""
@@ -175,11 +185,27 @@ public partial class SalesReturnManagerWindow : DialogBase
         FocusGrid(ReturnGrid);
     }
 
+    /// <summary>"!" opens Advanced Search (behaviour_map 14). Clear Search resets date/search filters.</summary>
     private void Reset_Click(object sender, RoutedEventArgs e)
     {
-        SearchBox.Text = "";
-        DateRangeCheck.IsChecked = false;
+        var columns = new[]
+        {
+            "Sales Return Number", "Date", "Inv Number", "Customer Name", "Return Amount",
+            "Total Item Qty", "Refund Mode", "Cash Register",
+        };
+        var dialog = new AdvancedSearchWindow("Advanced Search", columns, SearchBox.Text) { Owner = this };
+        if (dialog.ShowDialog() != true) return;
+        if (dialog.Cleared)
+        {
+            SearchBox.Text = "";
+            DateRangeCheck.IsChecked = false;
+        }
+        else
+        {
+            SearchBox.Text = dialog.SearchText;
+        }
         Refresh();
+        FocusGrid(ReturnGrid);
     }
 
     /// <summary>"->": selects the next return in the list (wraps to the first).</summary>
@@ -252,6 +278,6 @@ public partial class SalesReturnManagerWindow : DialogBase
             "Delete : delete the selected return (its refund is taken back)\n" +
             "Ctrl+F : go to the Search box (Enter searches)\n" +
             "F3 or -> : next return\n" +
-            "! : clear the search and the date range\n" +
+            "! : Advanced Search\n" +
             "Esc : close");
 }

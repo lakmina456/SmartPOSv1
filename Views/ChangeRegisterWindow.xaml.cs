@@ -117,10 +117,12 @@ public partial class ChangeRegisterWindow : DialogBase
     private void RegisterLookup_Click(object sender, RoutedEventArgs e)
     {
         if (_location is null) return;
-        // A location has few registers: step to the next one, as a simple picker.
+        // Original: Cash Register "..." opens Manage Cash Register (behaviour_map 12).
         var current = FindRegister(RegisterBox.Text);
-        var index = current is null ? 0 : (_location.Registers.ToList().IndexOf(current) + 1) % _location.Registers.Count;
-        RegisterBox.Text = _location.Registers[index].Name;
+        var picker = new CashRegisterManagerWindow(_store, isPicker: true, current) { Owner = this };
+        if (picker.ShowDialog() != true || picker.SelectedRegister is not { } register) return;
+        SetLocation(register.Location);
+        RegisterBox.Text = register.Name;
         RegisterBox.Focus();
         RegisterBox.SelectAll();
     }

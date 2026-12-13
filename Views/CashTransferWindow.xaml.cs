@@ -17,10 +17,26 @@ public sealed record CashTransfer(CashRegisterInfo To, decimal Cash, IReadOnlyLi
 /// </summary>
 public partial class CashTransferWindow : DialogBase
 {
+    private static readonly string[] DocumentNotes =
+    [
+        "Cash transferred between registers.",
+        "End of day cash deposit.",
+        "Adjustment cash transfer.",
+        "Petty cash replenishment.",
+    ];
+
+    private static readonly (string Branch, string[] Accounts)[] BankBranches =
+    [
+        ("HDFC - Koramangala Branch", ["Current Account ****1234", "Savings Account ****5678"]),
+        ("ICICI - Bellandur Branch", ["Current Account ****2345", "OD Account ****6789"]),
+        ("SBI - Sarjapur Road Branch", ["Current Account ****3456", "Savings Account ****7890"]),
+    ];
+
     private readonly CashRegisterInfo _from;
     private string _number;
     private DateTime _date;
     private bool _print;
+    private string? _selectedBranch;
 
     public CashTransferWindow(string number, CashRegisterInfo from, IReadOnlyList<BusinessLocation> locations)
     {
@@ -129,8 +145,16 @@ public partial class CashTransferWindow : DialogBase
         ToRegisterCombo.IsEnabled = toRegister;
         // Bank path enabled when not transferring to a register (Empty / bank mode).
         BankBox.IsEnabled = BankLookup.IsEnabled = !toRegister;
-        // Account stays locked until a bank is chosen (still not built).
-        BankAccountBox.IsEnabled = BankAccountLookup.IsEnabled = false;
+        if (toRegister)
+        {
+            _selectedBranch = null;
+            BankBox.Text = "";
+            BankAccountBox.Text = "";
+        }
+        // Account unlocks only after a bank branch is chosen (behaviour_map 11).
+        var hasBranch = !toRegister && _selectedBranch is { Length: > 0 };
+        BankAccountBox.IsEnabled = BankAccountLookup.IsEnabled = hasBranch;
+        if (!hasBranch) BankAccountBox.Text = "";
     }
 
     private void CashBox_TextChanged(object sender, TextChangedEventArgs e) => UpdateSubmitted();
@@ -199,12 +223,58 @@ public partial class CashTransferWindow : DialogBase
 
     private void PickMessage_Click(object sender, RoutedEventArgs e)
     {
-        // Full Manage Document Note not built; HDPOS OK-with-no-selection wording:
-        MessageWindow.ShowInfo(this, "Information", "Please select note.");
+        var rows = DocumentNotes.Select(n => new NameRow(n)).ToList();
+        var dialog = new PickerWindow(
+            "Manage Document Note",
+            [new ReportColumn("Message", "Name", 320)],
+            rows,
+            o => ((NameRow)o).Name,
+            NoteBox.Text.Trim().Length > 0 ? NoteBox.Text.Trim() : null,
+            emptySelectionMessage: "Please select note.")
+        { Owner = this };
+        if (dialog.ShowDialog() == true && dialog.SelectedName is { } note)
+            NoteBox.Text = note;
     }
 
-    private void BankLookup_Click(object sender, RoutedEventArgs e) =>
-        MessageWindow.ShowInfo(this, "Information", "Select Bank Branch is not built yet.");
+    private void BankLookup_Click(object sender, RoutedEventArgs e)
+    {
+        var rows = BankBranches.Select(b => new NameRow(b.Branch)).ToList();
+        var dialog = new PickerWindow(
+            "Select Bank Branch",
+            [new ReportColumn("Bank Branch", "Name", 300)],
+            rows,
+            o => ((NameRow)o).Name,
+            _selectedBranch)
+        { Owner = this };
+        if (dialog.ShowDialog() != true || dialog.SelectedName is not { } branch) return;
+        _selectedBranch = branch;
+        BankBox.Text = branch;
+        BankAccountBox.Text = "";
+        UpdateMode();
+        BankAccountLookup.Focus();
+    }
+
+    private void BankAccountLookup_Click(object sender, RoutedEventArgs e)
+    {
+        if (_selectedBranch is null) return;
+        var accounts = BankBranches.FirstOrDefault(b => b.Branch == _selectedBranch).Accounts
+                       ?? Array.Empty<string>();
+        if (accounts.Length == 0)
+        {
+            MessageWindow.ShowInfo(this, "Information", "No bank accounts are available for the selected branch.");
+            return;
+        }
+        var rows = accounts.Select(a => new NameRow(a)).ToList();
+        var dialog = new PickerWindow(
+            "Select Bank Account",
+            [new ReportColumn("Bank Account", "Name", 280)],
+            rows,
+            o => ((NameRow)o).Name,
+            BankAccountBox.Text.Trim().Length > 0 ? BankAccountBox.Text.Trim() : null)
+        { Owner = this };
+        if (dialog.ShowDialog() == true && dialog.SelectedName is { } account)
+            BankAccountBox.Text = account;
+    }
 
     private void NotBuilt_Click(object sender, RoutedEventArgs e) =>
         MessageWindow.ShowInfo(this, "Information",
