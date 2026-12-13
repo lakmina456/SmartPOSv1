@@ -32,32 +32,31 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-13, E-023.
+Last updated: 2026-12-13, E-026.
 
 - **Stack:** .NET 8 WPF, MVVM, `SmartPOSv1.csproj`. All data is in memory and resets on every start. No unit tests exist.
 - **Branch:** `main` (working tree dirty after ZIP merge; not committed).
-- **Build:** `dotnet build` 0 errors / 0 warnings after E-023 (**verified**).
+- **Build:** unchanged this entry (no SmartPOS code in E-026); last build 0/0 after E-025 (**verified** then).
 - **Committed:** still up to `0b48ef6` on `main`. Merge from `SmartPOSv1-QA.zip` is **uncommitted**.
-- **Behaviour map:** `F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\` (09–25 CLOSED; **09–14 DEEP**).
-- **Parity:** 09–11 prior + E-023 Phase-B for 11–14 (**build verified**; partial UI: Manage CR picker + SRM Advanced Search).
+- **Behaviour map:** 09–25 CLOSED + DEEP; Settings children **27/27** Cancel-only under `25_Set_Up/deep/settings/`.
+- **Parity:** E-023–E-025 Waves 1–2 code; E-026 Wave 3 map-only (Settings deferred in SmartPOS).
 - **Screens built in SmartPOS:** E-004 screens plus ZIP Set-Up hub, Items/GRN/Stock/Customers/Suppliers/
   Cash Registers/Business Locations/Employees/Access Rights/Make Payments (code-built managers).
 - **Reported "not built yet" on purpose:** Estimate (after empty check), Switch User login, email/SMS,
-  SIM Print/Edit/KOT/PDF/Export GRN, Cash Transfer Find-slip + Save&Print printing, Empty-mode Manage CR `...`.
-  Set-Up hub **is built**. Cash Transfer Pick Message / Bank Branch pickers **are built** (E-023).
+  SIM Print/Edit/KOT/PDF/Export GRN, Cash Transfer Find-slip + printing, RP Invert tile, Pictorial SE lookup,
+  **Settings children** (27 dialogs deferred; Reorder + Category Manager already cover two overlaps).
 
 ## Open work (update this block)
 
 Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 1. **QA REVIEW.md F33–F60** on the running SmartPOS after this merge (Items, GRN, Stock, Customers…).
-2. **Finish Set-Up Settings children** on original (27 tiles, Cancel only) + optional safe-probe pages 2–4.
-3. **Deepen behaviour_map children** where needed (SIM with row selected, Spot apply→Cancel Spot enable; CSR GiftCard/SMS/Freight still U;
-   CSR By Item Name columns now live-verified in E-019). E-020 gaps still open (customer fill from invoice, etc.).
-4. **Parity pass continued:** Receive Payment, Express Pay with lines; SIM Print/Edit/KOT modules; Cash Transfer Find-slip / print.
-5. **Re-check screens 01 to 08** visually after merge.
-6. **Save flows on original** only with user approval.
-7. **Housekeeping:** commit merge when asked; `.gitignore` for `obj/` / `.vs/` (ask first).
+2. **Deepen** SIM with row selected; Spot apply→Cancel Spot enable live; CSR GiftCard/SMS/Freight still U.
+3. **SIM Print/Edit/KOT**; Cash Transfer Find-slip + print.
+4. **Re-check screens 01 to 08** visually after merge.
+5. **Save flows on original** only with user approval; housekeeping commit when asked.
+6. **SmartPOS UI QA** of Express Returnable + Pictorial Customer/Pay buttons (build-only in E-025).
+7. Optional later: Settings hub UI in SmartPOS (not Wave work).
 
 ## Where things live
 
@@ -120,6 +119,54 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
   Select Denomination → Currency Denominations; To Bank → Select Bank Branch.
 
 ## Entries (newest first)
+
+### E-026  2026-12-13  Cursor (Composer)  Wave 3 Settings children Cancel-only
+- **Goal:** Wave 3 of 15–25 plan — deepen Settings 27 children Cancel-only; light parity on built overlaps only.
+- **Original (**verified**):** Opened all 27 Settings tiles; inventory + Cancel/Close/Esc. Titles include Invoice Settings,
+  Printer Setting, Currency Setting, Technical/General Settings, Date Format Setting, Backup Setting,
+  Email Setting Manager, Weighing Scale Setting, Code Format, Manage * User Field family, Setup Button Reorder Manager,
+  Cloud sync dialog, Pole Display / User Interface / Online Shop / FA Settings, Category Tree Manager,
+  Send Sms Setting, Additional Licenses, Manage TimeToken User Field. Apply **never** clicked.
+  Artifacts: `behaviour_map/25_Set_Up/deep/settings/` (+ README index). Tools: `wave3_settings_children.ps1`
+  (hub must already be Settings; real mouse_event for tiles; child-job BM_CLICK for Go Back).
+- **SmartPOS:** no new Settings dialogs (deferred). Gap table: Reorder → `SetupReorderWindow`; Category Tree →
+  `CategoryManagerWindow`; rest stay placeholder.
+- **Checked:** live opens for 0–26 (**verified** titles in log). SmartPOS build not re-run (no code).
+- **NOT checked:** Apply inside any child; MSAA check/tab Kind often 0 (use STATIC/BTN + shots).
+- **Gotchas:** `HD::Click(..., true)` and some `Get-HdKids` after open can hang the shell; use child-job /
+  Computer Use Esc / Close. Posted Mouse misses Set-Up icons — mouse_event required.
+- **Left over / next:** QA F33–F60; SIM selected-row deepen; SmartPOS UI QA of E-025 Express/Pictorial.
+
+### E-025  2026-12-13  Cursor (Composer)  Wave 2 Pictorial / Switch User / Express Returnable
+- **Goal:** Wave 2 of 15–25 plan after user "continue".
+- **Done:**
+  - Pictorial: Customer / `...` → `PickCustomerCommand`; Pay Now → `PayNowCommand`; Estimate tiles → `EstimateCommand`
+    ([PictorialBillingWindow.xaml](Views/PictorialBillingWindow.xaml)).
+  - Switch User: Confirm already matched; `DialogService.Confirm` now defaults to **No**; Yes still `ReportNotBuilt` login.
+  - Express Pay: pre-save `ExpressReturnableWindow` (Number, before-roundoff, roundoff 0, Final Total, editable Received,
+    Ctrl+P fill, Returnable Balance); Error if Received &lt; Final; Cancel skips save; OK saves cash with no Confirm
+    ([ExpressReturnableWindow.xaml(.cs)](Views/ExpressReturnableWindow.xaml), DialogService, BillingViewModel).
+  - Maps 21, 22, 24 DEEP + INDEX.
+- **Checked:** `dotnet build` 0/0 (**verified**). No live original re-probe (with-item save already documented; no new DB write).
+  SmartPOS UI of new Returnable / Pictorial buttons **not** driven this entry.
+- **NOT checked:** Received &gt; Final change path in UI; print-on-express; Switch User login; Pictorial SE lookup.
+- **Left over / next:** Wave 3 (Set-Up Settings children Cancel-only).
+
+### E-024  2026-12-13  Cursor (Composer)  Wave 1 parity 15–20 + 23/24 empty
+- **Goal:** Execute Wave 1 of 15–25 plan: deepen maps + Phase-B safe gaps (no Express with-item, no Set-Up Settings).
+- **Original (**verified** via `tools/hdpos-audit/wave1_keys.ps1`):** F3 empty → `There is no item to Change the Price.`;
+  F5 → `Invoice amount is zero.`; F8 → `Invoice Quantity is zero.`; F11 → `There is no invoice in progress.`;
+  Change Business Location opens + Esc; Purchase/Spot/Cancel Spot tiles **DIS** on empty; Receive Payment Save →
+  Information `Please Select 'Customer'.` Shots: 15/202, 17/201.
+- **Done in SmartPOS:** Spot add/cancel refusals use `Notify` Information ([BillingViewModel.cs](ViewModels/BillingViewModel.cs));
+  Receive Payment: Save modal `Please Select 'Customer'.`, Pick Message → Manage Document Note, empty-grid View/Select/Unselect
+  Information strings ([ReceivePaymentViewModel.cs](ViewModels/ReceivePaymentViewModel.cs), window XAML/CS). `DialogService.PickName`
+  optional `emptySelectionMessage`. Maps 15–20, 23, 24(empty) DEEP + INDEX.
+- **Checked:** `dotnet build` 0/0. Original key/tile probes above. SmartPOS UI run of RP Pick Message **not** re-driven this
+  entry (build only). Stopped hung `wave1_deep.ps1` (hd.ps1 cold-load hang); used `wave1_keys.ps1` instead.
+- **NOT checked:** Spot with line → Cancel Spot enable; Express Pay Returnable Amount; Change Location with invoice in progress;
+  RP Invert tile; RP Save with customer.
+- **Left over / next:** Wave 2 (Pictorial, Switch User, Express with lines); Wave 3 (Set-Up Settings children).
 
 ### E-023  2026-12-13  Cursor (Composer)  Parity 11–14 Phase B (maps DEEP + safe gaps)
 - **Goal:** Phased parity for behaviour_map 11–14: deepen original maps, implement safe non-module gaps only

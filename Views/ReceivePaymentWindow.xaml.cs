@@ -25,7 +25,14 @@ public partial class ReceivePaymentWindow : DialogBase
 
     private void Save(bool print)
     {
-        if (_vm.TrySave(print)) DialogResult = true;
+        if (_vm.TrySave(print))
+        {
+            DialogResult = true;
+            return;
+        }
+        // Original refuses with an Information modal, not only a status line (behaviour_map 15).
+        if (!string.IsNullOrWhiteSpace(_vm.Error))
+            MessageWindow.ShowInfo(this, "Information", _vm.Error);
     }
 
     private void SavePrint_Click(object sender, RoutedEventArgs e) => Save(print: true);

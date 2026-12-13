@@ -80,11 +80,12 @@ public sealed class ReceivePaymentViewModel : ObservableObject
         };
 
         PickCustomerCommand = new RelayCommand(PickCustomer);
-        SelectOverdueCommand = new RelayCommand(SelectOverdue, () => Rows.Count > 0);
-        ViewInvoiceCommand = new RelayCommand(() => _dialogs.ShowInvoiceDetails(SelectedRow!.Invoice, _store, _register), () => SelectedRow is not null);
-        SelectAllCommand = new RelayCommand(() => SetAll(true), () => Rows.Count > 0);
-        UnselectAllCommand = new RelayCommand(() => SetAll(false), () => Rows.Any(r => r.IsSelected));
+        SelectOverdueCommand = new RelayCommand(SelectOverdue);
+        ViewInvoiceCommand = new RelayCommand(ViewInvoice);
+        SelectAllCommand = new RelayCommand(SelectAll);
+        UnselectAllCommand = new RelayCommand(UnselectAll);
         AdjustCommand = new RelayCommand(Allocate, () => Rows.Any(r => r.IsSelected));
+        PickMessageCommand = new RelayCommand(PickMessage);
         NotBuiltCommand = new RelayCommand(p => Error = $"{p as string ?? "This"} is not built yet.");
     }
 
@@ -148,6 +149,7 @@ public sealed class ReceivePaymentViewModel : ObservableObject
     public ICommand SelectAllCommand { get; }
     public ICommand UnselectAllCommand { get; }
     public ICommand AdjustCommand { get; }
+    public ICommand PickMessageCommand { get; }
     public ICommand NotBuiltCommand { get; }
 
     /// <summary>Checks and saves the receipt. Returns false with <see cref="Error"/> set when it cannot be saved.</summary>
@@ -155,7 +157,8 @@ public sealed class ReceivePaymentViewModel : ObservableObject
     {
         if (Customer is not { } customer)
         {
-            Error = "Select a customer first.";
+            // behaviour_map 15 / live HDPOS Save (F8) with no customer.
+            Error = "Please Select 'Customer'.";
             return false;
         }
         if (TotalSelectedPayable <= 0)
@@ -222,9 +225,56 @@ public sealed class ReceivePaymentViewModel : ObservableObject
         foreach (var row in Rows) row.IsSelected = selected;
     }
 
+    private void ViewInvoice()
+    {
+        if (Rows.Count == 0) { Info("There is no Invoice in the grid."); return; }
+        if (SelectedRow is null) { Info("There is no Invoice in the grid."); return; }
+        _dialogs.ShowInvoiceDetails(SelectedRow.Invoice, _store, _register);
+    }
+
+    private void SelectAll()
+    {
+        if (Rows.Count == 0) { Info("There is no Invoice in the grid."); return; }
+        SetAll(true);
+    }
+
+    private void UnselectAll()
+    {
+        // Original wording omits "the" for this tile (behaviour_map 15).
+        if (Rows.Count == 0) { Info("There is no Invoice in grid."); return; }
+        SetAll(false);
+    }
+
+    private static readonly string[] DocumentNotes =
+    [
+        "Payment received with thanks.",
+        "Partial payment against pending invoices.",
+        "Advance adjusted against invoices.",
+        "Settlement of outstanding balance.",
+    ];
+
+    private void PickMessage()
+    {
+        var note = _dialogs.PickName("Manage Document Note", "Message", DocumentNotes,
+            Note.Trim().Length > 0 ? Note.Trim() : null,
+            emptySelectionMessage: "Please select note.");
+        if (note is not null) Note = note;
+    }
+
+    private void Info(string message)
+    {
+        var owner = System.Windows.Application.Current?.Windows.OfType<System.Windows.Window>()
+            .FirstOrDefault(w => w.IsActive) ?? System.Windows.Application.Current?.MainWindow;
+        if (owner is not null)
+            Views.MessageWindow.ShowInfo(owner, "Information", message);
+        else
+            Error = message;
+    }
+
     /// <summary>Warning tile: ticks only the invoices pending for more than 30 days (assumed meaning; the reference has no tooltip).</summary>
     private void SelectOverdue()
     {
+        if (Rows.Count == 0) { Info("There is no Invoice in the grid."); return; }
         foreach (var row in Rows) row.IsSelected = row.DaysDue > 30;
         if (!Rows.Any(r => r.IsSelected)) Error = "No invoice has been pending for more than 30 days.";
     }

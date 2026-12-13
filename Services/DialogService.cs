@@ -28,8 +28,9 @@ public sealed class DialogService
 
     public void Info(string title, string message) => Ask(title, message, MessageKind.Info, 0, "OK");
 
+    /// <summary>Yes / No; No is the default (Enter never confirms by accident). Matches MessageWindow.Confirm.</summary>
     public bool Confirm(string title, string message) =>
-        Ask(title, message, MessageKind.Question, 0, "Yes", "No") == 0;
+        Ask(title, message, MessageKind.Question, 1, "Yes", "No") == 0;
 
     public decimal? EnterQuantity(InvoiceLine line)
     {
@@ -170,10 +171,13 @@ public sealed class DialogService
     }
 
     /// <summary>Simple name list picker (warehouse, sales executive, document notes).</summary>
-    public string? PickName(string title, string columnHeader, IReadOnlyList<string> names, string? current)
+    /// <param name="emptySelectionMessage">When set, OK with no row shows Information (Manage Document Note).</param>
+    public string? PickName(string title, string columnHeader, IReadOnlyList<string> names, string? current,
+        string? emptySelectionMessage = null)
     {
         var rows = names.Select(n => new NameRow(n)).ToList();
-        var dialog = new PickerWindow(title, [new ReportColumn(columnHeader, "Name", 280)], rows, o => ((NameRow)o).Name, current);
+        var dialog = new PickerWindow(title, [new ReportColumn(columnHeader, "Name", 280)], rows, o => ((NameRow)o).Name, current,
+            emptySelectionMessage: emptySelectionMessage);
         return ShowModal(dialog) == true ? dialog.SelectedName : null;
     }
 
@@ -198,6 +202,24 @@ public sealed class DialogService
     /// <summary>Returnable Amount (05_Test_Sale_Workflow/0045) after an invoice with change due is saved.</summary>
     public void ShowReturnableAmount(string number, decimal finalTotal, decimal received, decimal returnable) =>
         ShowModal(new ReturnableAmountWindow(number, finalTotal, received, returnable));
+
+    /// <summary>
+    /// Express Pay (F5) Returnable Amount before save. True when OK with Received ≥ Final Total.
+    /// Cancel / Esc returns false and does not save. (behaviour_map/24)
+    /// </summary>
+    public bool ExpressReturnable(string invoiceNumber, decimal finalTotal, out decimal received, out decimal returnable)
+    {
+        var dialog = new ExpressReturnableWindow(invoiceNumber, finalTotal);
+        if (ShowModal(dialog) == true)
+        {
+            received = dialog.Received;
+            returnable = dialog.Returnable;
+            return true;
+        }
+        received = 0;
+        returnable = 0;
+        return false;
+    }
 
     /// <summary>Receive Payment (04_Receive_Payment/0014). True when a receipt was saved.</summary>
     public bool ReceivePayment(ReceivePaymentViewModel vm) => ShowModal(new ReceivePaymentWindow(vm)) == true;

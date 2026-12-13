@@ -564,7 +564,8 @@ public sealed class BillingViewModel : ObservableObject
     {
         if (!HasLines)
         {
-            SetError("Add Spot Discount: add an item first.");
+            // HDPOS greys the tile on empty invoice; if invoked, refuse with Information (E-004).
+            Notify("There is no item to Add Spot Discount.");
             return;
         }
         var linesBeforeTax = Lines.Sum(l => l.BaseTotal);
@@ -590,7 +591,7 @@ public sealed class BillingViewModel : ObservableObject
     {
         if (!HasSpotDiscount)
         {
-            SetError("There is no spot discount on this invoice.");
+            Notify("There is no spot discount on this invoice.");
             return;
         }
         if (_dialogs.Confirm("Cancel Spot Discount", "Remove all spot discounts from this invoice?"))
@@ -811,7 +812,10 @@ public sealed class BillingViewModel : ObservableObject
         RequestEntryFocus();
     }
 
-    /// <summary>Express Pay (F5): saves the invoice as an exact cash payment in one step.</summary>
+    /// <summary>
+    /// Express Pay (F5): Returnable Amount first (cash received), then saves with no Confirm
+    /// (behaviour_map/24). Printing is still a stub once printing exists.
+    /// </summary>
     private void ExpressPay()
     {
         if (!HasLines)
@@ -819,11 +823,17 @@ public sealed class BillingViewModel : ObservableObject
             Notify("Invoice amount is zero.");
             return;
         }
+        if (!_dialogs.ExpressReturnable(InvoiceNumber, Total, out var received, out var returnable))
+        {
+            RequestEntryFocus();
+            return;
+        }
         // TODO: print the receipt once printing exists. Invoices are kept in memory for this session.
         var invoice = _store.SaveInvoice(InvoiceNumber, Lines, InvoiceDiscountAmount, Customer, _register, "Cash", DateTime.Now, SalesExecutive);
         OnPropertyChanged(nameof(InvoiceNumber));
         ClearInvoice();
-        SetStatus($"Invoice {invoice.Number} saved: {invoice.Total:N2} cash.");
+        var change = returnable > 0 ? $" Change {returnable:N2}." : "";
+        SetStatus($"Invoice {invoice.Number} saved: {invoice.Total:N2} cash (received {received:N2}).{change}");
         InvoiceSaved?.Invoke(this, EventArgs.Empty);
         RequestEntryFocus();
     }

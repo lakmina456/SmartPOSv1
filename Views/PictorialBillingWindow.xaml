@@ -212,10 +212,10 @@
                     <RowDefinition Height="24"/>
                 </Grid.RowDefinitions>
                 <Button Content="Customer :" Style="{StaticResource LinkButton}" HorizontalAlignment="Right" Margin="0,0,6,0"
-                        FontSize="11.5" Command="{Binding NotBuiltCommand}" CommandParameter="Customer Manager"/>
+                        FontSize="11.5" Command="{Binding PickCustomerCommand}"/>
                 <TextBox Grid.Column="1" Style="{StaticResource EntryTextBox}" Height="21" Text="{Binding Customer, UpdateSourceTrigger=PropertyChanged}"/>
                 <Button Grid.Column="2" Style="{StaticResource LookupButton}" Margin="3,0,0,0"
-                        Command="{Binding NotBuiltCommand}" CommandParameter="Customer lookup"/>
+                        Command="{Binding PickCustomerCommand}"/>
                 <TextBlock Grid.Row="1" Text="Sales Executive :" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,6,0"
                            FontSize="11.5"/>
                 <TextBox Grid.Row="1" Grid.Column="1" Style="{StaticResource EntryTextBox}" Height="21"
@@ -224,16 +224,16 @@
                         Command="{Binding NotBuiltCommand}" CommandParameter="Sales executive lookup"/>
             </Grid>
 
-            <!-- Pay buttons: four in a row -->
+            <!-- Pay buttons: four in a row (same commands as main billing) -->
             <UniformGrid Grid.Row="7" Rows="1" Columns="4" Height="62">
                 <Button Style="{StaticResource PayActionButton}" Content="Express&#x0a;Pay" Tag="(F5)" FontSize="11.5"
                         Command="{Binding ExpressPayCommand}"/>
                 <Button Style="{StaticResource PayActionButton}" Content="Pay&#x0a;Now" Tag="(F8)" FontSize="11.5"
-                        Command="{Binding NotBuiltCommand}" CommandParameter="Pay Now (F8) payment window"/>
+                        Command="{Binding PayNowCommand}"/>
                 <Button Style="{StaticResource PayActionButton}" Content="Estimate" Tag="(F11)" FontSize="11.5"
-                        Command="{Binding NotBuiltCommand}" CommandParameter="Estimate (F11)"/>
+                        Command="{Binding EstimateCommand}" CommandParameter="Estimate (F11)"/>
                 <Button Style="{StaticResource PayActionButton}" Content="Save &amp;&#x0a;Print&#x0a;Estimate" Tag="(Alt F11)" FontSize="9"
-                        Command="{Binding NotBuiltCommand}" CommandParameter="Save &amp; Print Estimate"/>
+                        Command="{Binding EstimateCommand}" CommandParameter="Save &amp; Print Estimate"/>
             </UniformGrid>
         </Grid>
     </Grid>
