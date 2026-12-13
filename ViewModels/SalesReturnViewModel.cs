@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
+using System.Globalization;
 using System.Media;
 using System.Windows.Input;
 using SmartPOSv1.Infrastructure;
@@ -10,7 +11,7 @@ using SmartPOSv1.Views;
 
 namespace SmartPOSv1.ViewModels;
 
-public enum RefundMode { StoreCredit, Cash }
+public enum RefundMode { StoreCredit, Cash, GiftCard, Cheque, BankTransfer, SaveAdvance }
 
 /// <summary>
 /// Which screen the return form is: Composite Sales Return (billing tool strip), New Sales Return and
@@ -94,6 +95,9 @@ public sealed class SalesReturnViewModel : ObservableObject
     private string _returnNumber = "";
     private DateTime _returnDate;
     private string _warehouse = "";
+    private string _freightChargeText = "0.00";
+    private string _packingChargeText = "0.00";
+    private string _additionalTaxText = "0.00";
 
     private static readonly string[] DocumentNotes =
     [
@@ -163,12 +167,15 @@ public sealed class SalesReturnViewModel : ObservableObject
         _salesExecutive = record.SalesExecutive;
         _notes = record.Notes;
         _allowWithoutInvoice = record.Invoice is null;
-        _refundMode = record.IsCashRefund ? RefundMode.Cash : RefundMode.StoreCredit;
+        _refundMode = ParseRefundMode(record.RefundMode);
+        _freightChargeText = record.FreightCharge.ToString("0.00", CultureInfo.CurrentCulture);
+        _packingChargeText = record.PackingCharge.ToString("0.00", CultureInfo.CurrentCulture);
+        _additionalTaxText = record.AdditionalTax.ToString("0.00", CultureInfo.CurrentCulture);
         _showTaxes = false; // the reference opens with the tax columns hidden
         foreach (var item in record.Items)
             Lines.Add(new ReturnLine(item.Line.Clone(), item.SourceIndex, item.Line.Quantity) { SoldPrice = item.Line.UnitPrice });
         SelectedLine = Lines.FirstOrDefault();
-        Info($"Sales return {record.Number} of {record.Date:dd/MM/yyyy HH:mm}: {record.ReturnAmount:N2} {(record.IsCashRefund ? "paid in cash" : "issued as store credit")}.");
+        Info($"Sales return {record.Number} of {record.Date:dd/MM/yyyy HH:mm}: {record.ReturnAmount:N2} ({record.RefundMode}).");
     }
 
     public SalesReturnMode Mode { get; }
@@ -288,6 +295,30 @@ public sealed class SalesReturnViewModel : ObservableObject
         set { if (value) SetRefundMode(RefundMode.Cash); }
     }
 
+    public bool IsGiftCard
+    {
+        get => _refundMode == RefundMode.GiftCard;
+        set { if (value) SetRefundMode(RefundMode.GiftCard); }
+    }
+
+    public bool IsCheque
+    {
+        get => _refundMode == RefundMode.Cheque;
+        set { if (value) SetRefundMode(RefundMode.Cheque); }
+    }
+
+    public bool IsBankTransfer
+    {
+        get => _refundMode == RefundMode.BankTransfer;
+        set { if (value) SetRefundMode(RefundMode.BankTransfer); }
+    }
+
+    public bool IsSaveAdvance
+    {
+        get => _refundMode == RefundMode.SaveAdvance;
+        set { if (value) SetRefundMode(RefundMode.SaveAdvance); }
+    }
+
     public string BarcodeText { get => _barcodeText; set => SetProperty(ref _barcodeText, value); }
     public string ItemNameText { get => _itemNameText; set => SetProperty(ref _itemNameText, value); }
     public string SearchCodeText { get => _searchCodeText; set => SetProperty(ref _searchCodeText, value); }
@@ -297,19 +328,38 @@ public sealed class SalesReturnViewModel : ObservableObject
 
     public bool ShowTaxes { get => _showTaxes; set => SetProperty(ref _showTaxes, value); }
 
-    public decimal AdditionalTaxAmount => 0;
-    public decimal FreightCharge => 0;
-    public decimal PackingCharge => 0;
-    public string SalesExecutive { get => _salesExecutive; set => SetProperty(ref _salesExecutive, value); }
+    public string AdditionalTaxText
+    {
+        get => _additionalTaxText;
+        set { if (SetProperty(ref _additionalTaxText, value)) RaiseTotals(); }
+    }
 
+    public string FreightChargeText
+    {
+        get => _freightChargeText;
+        set { if (SetProperty(ref _freightChargeText, value)) RaiseTotals(); }
+    }
+
+    public string PackingChargeText
+    {
+        get => _packingChargeText;
+        set { if (SetProperty(ref _packingChargeText, value)) RaiseTotals(); }
+    }
+
+    public decimal AdditionalTaxAmount => ParseMoney(_additionalTaxText);
+    public decimal FreightCharge => ParseMoney(_freightChargeText);
+    public decimal PackingCharge => ParseMoney(_packingChargeText);
+    public string SalesExecutive { get => _salesExecutive; set => SetProperty(ref _salesExecutive, value); }
     /// <summary>With an invoice the executive comes from it and the box and "..." are greyed (live 13/12/2026).</summary>
     public bool CanEditSalesExecutive => IsEditable && !_executiveLocked;
     private bool _executiveLocked;
     public string Notes { get => _notes; set => SetProperty(ref _notes, value); }
 
     public decimal TotalAmount => Lines.Sum(l => l.Amount);
-    public decimal GrandTotal => Math.Round(TotalAmount, 0, MidpointRounding.AwayFromZero);
-    public decimal RoundOffAmount => GrandTotal - TotalAmount;
+    /// <summary>Lines + freight + packing + additional tax, rounded like the original Grand Total.</summary>
+    public decimal ChargesTotal => FreightCharge + PackingCharge + AdditionalTaxAmount;
+    public decimal GrandTotal => Math.Round(TotalAmount + ChargesTotal, 0, MidpointRounding.AwayFromZero);
+    public decimal RoundOffAmount => GrandTotal - (TotalAmount + ChargesTotal);
     public decimal SubsidyAmount => 0;
     public decimal CustomerPendingAmount => 0;
 
@@ -675,14 +725,21 @@ public sealed class SalesReturnViewModel : ObservableObject
             _dialogs.Info("Information", $"Return Cash: the cash register holds only {_register.Cash:N2}.");
             return false;
         }
+        if ((_refundMode is RefundMode.StoreCredit or RefundMode.SaveAdvance) &&
+            string.IsNullOrWhiteSpace(Customer) && _invoice?.CustomerInfo is null)
+        {
+            _dialogs.Info("Information", "Select a customer to issue store credit or save advance amount.");
+            return false;
+        }
 
+        var refundCaption = RefundModeCaption(_refundMode);
         var record = _store.SaveReturn(new SalesReturnRecord
         {
             Number = ReturnNumber,
             Date = ReturnDate.Date == DateTime.Today ? DateTime.Now : ReturnDate,
             Invoice = _invoice,
             Items = Lines.Select(l => new ReturnedItem(l.Line.Clone(), l.SourceIndex)).ToList(),
-            RefundMode = _refundMode == RefundMode.Cash ? "Return Cash" : "Issue StoreCredit",
+            RefundMode = refundCaption,
             CashRegister = _register.Name,
             BusinessLocation = LocationName,
             Warehouse = Warehouse,
@@ -693,10 +750,13 @@ public sealed class SalesReturnViewModel : ObservableObject
             ReferenceNumber = ReferenceNumber.Trim(),
             SalesExecutive = SalesExecutive.Trim(),
             Notes = Notes.Trim(),
+            FreightCharge = FreightCharge,
+            PackingCharge = PackingCharge,
+            AdditionalTax = AdditionalTaxAmount,
         }, _register);
         SavedRecord = record;
-        var refund = _refundMode == RefundMode.Cash ? "paid in cash" : "issued as store credit";
-        SavedMessage = $"Sales return {record.Number} saved: {GrandTotal:N2} {refund}." + (print ? " Printing is not built yet." : "");
+        SavedMessage = $"Sales return {record.Number} saved: {GrandTotal:N2} ({refundCaption})." +
+                       (print ? " Printing is not built yet." : "");
         Accepted?.Invoke(this, EventArgs.Empty);
         return true;
     }
@@ -708,7 +768,34 @@ public sealed class SalesReturnViewModel : ObservableObject
         _refundMode = mode;
         OnPropertyChanged(nameof(IsStoreCredit));
         OnPropertyChanged(nameof(IsReturnCash));
+        OnPropertyChanged(nameof(IsGiftCard));
+        OnPropertyChanged(nameof(IsCheque));
+        OnPropertyChanged(nameof(IsBankTransfer));
+        OnPropertyChanged(nameof(IsSaveAdvance));
     }
+
+    private static string RefundModeCaption(RefundMode mode) => mode switch
+    {
+        RefundMode.Cash => "Return Cash",
+        RefundMode.GiftCard => "Issue GiftCard",
+        RefundMode.Cheque => "Issue Cheque",
+        RefundMode.BankTransfer => "Bank Transfer",
+        RefundMode.SaveAdvance => "Save Advance Amount",
+        _ => "Issue StoreCredit",
+    };
+
+    private static RefundMode ParseRefundMode(string caption) => caption switch
+    {
+        "Return Cash" => RefundMode.Cash,
+        "Issue GiftCard" => RefundMode.GiftCard,
+        "Issue Cheque" => RefundMode.Cheque,
+        "Bank Transfer" => RefundMode.BankTransfer,
+        "Save Advance Amount" => RefundMode.SaveAdvance,
+        _ => RefundMode.StoreCredit,
+    };
+
+    private static decimal ParseMoney(string text) =>
+        decimal.TryParse(text, NumberStyles.Number, CultureInfo.CurrentCulture, out var v) && v > 0 ? v : 0;
 
     private void Lines_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
     {
@@ -726,6 +813,10 @@ public sealed class SalesReturnViewModel : ObservableObject
     private void RaiseTotals()
     {
         OnPropertyChanged(nameof(TotalAmount));
+        OnPropertyChanged(nameof(ChargesTotal));
+        OnPropertyChanged(nameof(AdditionalTaxAmount));
+        OnPropertyChanged(nameof(FreightCharge));
+        OnPropertyChanged(nameof(PackingCharge));
         OnPropertyChanged(nameof(GrandTotal));
         OnPropertyChanged(nameof(RoundOffAmount));
         OnPropertyChanged(nameof(ReturnableAmount));

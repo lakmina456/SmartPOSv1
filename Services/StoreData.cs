@@ -235,8 +235,7 @@ public sealed partial class StoreData
     {
         if (draft.Invoice is { } invoice)
             foreach (var item in draft.Items.Where(i => i.SourceIndex >= 0)) invoice.RecordReturn(item.SourceIndex, item.Line.Quantity);
-        if (draft.IsCashRefund) register.Cash -= draft.ReturnAmount;
-        else if (draft.CustomerInfo is { } customer) customer.StoreCredit += draft.ReturnAmount;
+        ApplyReturnRefund(draft, register, +1);
         _nextReturnNo++;
         Returns.Add(draft);
         MoveReturnStock(draft, +1, draft.Date);
@@ -246,18 +245,34 @@ public sealed partial class StoreData
     /// <summary>Deletes a saved sales return: the items go back on the invoice and the refund is taken back.</summary>
     public void DeleteReturn(SalesReturnRecord record)
     {
-        if (!record.IsCashRefund && record.CustomerInfo is { } customer && customer.StoreCredit < record.ReturnAmount)
+        if (record.IsStoreCreditRefund && record.CustomerInfo is { } customer && customer.StoreCredit < record.ReturnAmount)
             throw new InvalidOperationException(
                 $"The store credit from {record.Number} has already been spent, so the return cannot be deleted.");
+        if (record.IsAdvanceRefund && record.CustomerInfo is { } adv && adv.AdvanceAmount < record.ReturnAmount)
+            throw new InvalidOperationException(
+                $"The advance from {record.Number} has already been spent, so the return cannot be deleted.");
         if (record.Invoice is { } invoice)
             foreach (var item in record.Items.Where(i => i.SourceIndex >= 0)) invoice.UndoReturn(item.SourceIndex, item.Line.Quantity);
-        if (record.IsCashRefund)
-        {
-            if (FindRegister(record.CashRegister) is { } register && record.Date.Date == DateTime.Today) register.Cash += record.ReturnAmount;
-        }
-        else if (record.CustomerInfo is { } c) c.StoreCredit -= record.ReturnAmount;
+        ApplyReturnRefund(record, FindRegister(record.CashRegister), -1);
         Returns.Remove(record);
         MoveReturnStock(record, -1, DateTime.Now);
+    }
+
+    /// <summary>direction +1 pays the refund out; -1 takes it back (delete).</summary>
+    private static void ApplyReturnRefund(SalesReturnRecord record, CashRegisterInfo? register, int direction)
+    {
+        var amount = record.ReturnAmount * direction;
+        if (record.IsCashRefund)
+        {
+            if (register is null) return;
+            if (direction < 0 && record.Date.Date != DateTime.Today) return;
+            register.Cash -= amount; // +1 pays out (cash falls); -1 restores
+            return;
+        }
+        if (record.CustomerInfo is not { } customer) return;
+        if (record.IsStoreCreditRefund) customer.StoreCredit += amount;
+        else if (record.IsAdvanceRefund) customer.AdvanceAmount += amount;
+        // GiftCard / Cheque / Bank Transfer: recorded on the return only until those ledgers exist.
     }
 
     /// <summary>

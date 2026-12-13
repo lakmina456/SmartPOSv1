@@ -59,6 +59,11 @@ public sealed class PaymentDetailViewModel : ObservableObject
     private string _foodCouponText = "";
     private string _foodCouponCommissionText = "0.00";
     private string _discountText = "";
+    private decimal _salesReturnAmount;
+    private decimal _exchangeAmount;
+    private string _exchangeAmountLabel = "Amount Received :";
+    private string _financialAccountAmountText = "";
+    private string _financialAccountName = "";
 
     public PaymentDetailViewModel()
     {
@@ -153,12 +158,52 @@ public sealed class PaymentDetailViewModel : ObservableObject
     // ---- Discount (Receive Payment only) ----
     public string DiscountText { get => _discountText; set => SetText(ref _discountText, value); }
 
+    // ---- Sales Return (Pay Now; amount applied from returns — display only until picker built) ----
+    public decimal SalesReturnAmount
+    {
+        get => _salesReturnAmount;
+        set
+        {
+            if (SetProperty(ref _salesReturnAmount, value)) Recalculate();
+        }
+    }
+
+    // ---- Exchange (Pay Now label "Amount Received :"; Receive Payment "Exchange Amount :") ----
+    public string ExchangeAmountLabel
+    {
+        get => _exchangeAmountLabel;
+        set => SetProperty(ref _exchangeAmountLabel, value);
+    }
+
+    public decimal ExchangeAmount
+    {
+        get => _exchangeAmount;
+        set
+        {
+            if (SetProperty(ref _exchangeAmount, value)) Recalculate();
+        }
+    }
+
+    // ---- Financial Account (Receive Payment) ----
+    public string FinancialAccountAmountText
+    {
+        get => _financialAccountAmountText;
+        set => SetText(ref _financialAccountAmountText, value);
+    }
+
+    public string FinancialAccountName
+    {
+        get => _financialAccountName;
+        set => SetProperty(ref _financialAccountName, value);
+    }
+
     // ---- Totals (right-hand side of the panel) ----
 
     /// <summary>Money taken in: every tender except Discount and Approved Pending.</summary>
     public decimal TotalReceived =>
         Amount(_cashText) + Amount(_cardAmountText) + Amount(_chequeAmountText) + Amount(_storeCreditText) + Amount(_advanceText) +
-        GiftCardTotal + Amount(_bankTransferAmountText) + Amount(_foodCouponText);
+        GiftCardTotal + Amount(_bankTransferAmountText) + Amount(_foodCouponText) +
+        _salesReturnAmount + _exchangeAmount + Amount(_financialAccountAmountText);
 
     public decimal Discount => Amount(_discountText);
     public decimal ApprovedPending => Amount(_approvedPendingText);
@@ -238,6 +283,12 @@ public sealed class PaymentDetailViewModel : ObservableObject
             Narration = _bankAccount.Trim().Length > 0 ? $"To account {_bankAccount.Trim()}" : "",
         });
         Add(Amount(_foodCouponText), new InvoicePayment(at, Amount(_foodCouponText), "Food Coupon"));
+        Add(_salesReturnAmount, new InvoicePayment(at, _salesReturnAmount, "Sales Return"));
+        Add(_exchangeAmount, new InvoicePayment(at, _exchangeAmount, "Exchange"));
+        Add(Amount(_financialAccountAmountText), new InvoicePayment(at, Amount(_financialAccountAmountText), "Financial Account")
+        {
+            Narration = _financialAccountName.Trim(),
+        });
         Add(Discount, new InvoicePayment(at, Discount, "Discount"));
         return list;
     }
@@ -247,6 +298,8 @@ public sealed class PaymentDetailViewModel : ObservableObject
     {
         _cashText = _cardAmountText = _chequeAmountText = _storeCreditText = _advanceText = "";
         _approvedPendingText = _bankTransferAmountText = _foodCouponText = _discountText = "";
+        _financialAccountAmountText = _financialAccountName = "";
+        _salesReturnAmount = _exchangeAmount = 0;
         GiftCards.Clear();
         OnPropertyChanged(string.Empty);
         Recalculate();
@@ -267,6 +320,7 @@ public sealed class PaymentDetailViewModel : ObservableObject
             "BankTransfer" => _bankTransferAmountText,
             "FoodCoupon" => _foodCouponText,
             "Discount" => _discountText,
+            "Finance" => _financialAccountAmountText,
             _ => _cashText,
         };
         var due = Math.Max(0, Payable - (Covered - Amount(current)));
@@ -284,6 +338,7 @@ public sealed class PaymentDetailViewModel : ObservableObject
             case "BankTransfer": BankTransferAmountText = text; break;
             case "FoodCoupon": FoodCouponText = text; break;
             case "Discount": DiscountText = text; break;
+            case "Finance": FinancialAccountAmountText = text; break;
             default: CashText = text; break;
         }
     }
@@ -308,6 +363,8 @@ public sealed class PaymentDetailViewModel : ObservableObject
             ("Cash", Amount(_cashText)), ("Card", Amount(_cardAmountText)), ("Cheque", Amount(_chequeAmountText)),
             ("Store Credit", Amount(_storeCreditText)), ("Advance", Amount(_advanceText)), ("Approved Pending", ApprovedPending),
             ("Gift Card", GiftCardTotal), ("Bank Transfer", Amount(_bankTransferAmountText)), ("Food Coupon", Amount(_foodCouponText)),
+            ("Sales Return", _salesReturnAmount), ("Exchange", _exchangeAmount),
+            ("Financial Account", Amount(_financialAccountAmountText)),
             ("Discount", Discount),
         ];
         return all.Where(t => t.Amount > 0).Select(t => new TenderLine(t.Mode, t.Amount));
@@ -324,6 +381,7 @@ public sealed class PaymentDetailViewModel : ObservableObject
         yield return ("Bank Transfer", _bankTransferAmountText);
         yield return ("Food Coupon", _foodCouponText);
         yield return ("Discount", _discountText);
+        yield return ("Financial Account", _financialAccountAmountText);
     }
 
     private void SetText(ref string field, string value, [CallerMemberName] string? name = null)

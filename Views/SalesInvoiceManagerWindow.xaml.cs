@@ -1,10 +1,14 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Globalization;
+using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
+using System.Windows.Documents;
 using System.Windows.Input;
+using System.Windows.Media;
+using Microsoft.Win32;
 using SmartPOSv1.Models;
 using SmartPOSv1.Services;
 
@@ -560,25 +564,125 @@ public partial class SalesInvoiceManagerWindow : DialogBase
         Reload();
     }
 
-    private void NotBuilt_Click(object sender, RoutedEventArgs e)
+    // ---- Print / Edit / Export / KOT / PDF / Change Customer (UI Wave A, E-030) ----
+
+    private void PrintOriginal_Click(object sender, RoutedEventArgs e) => PrintSelected("Print Original Invoice");
+
+    private void PrintEstimate_Click(object sender, RoutedEventArgs e) => PrintSelected("Print Invoice Estimate");
+
+    private void PrintChallan_Click(object sender, RoutedEventArgs e) => PrintSelected("Print Delivery Challan");
+
+    private void PrintSelected(string documentTitle)
     {
-        var tip = (sender as Button)?.ToolTip as string ?? "This";
-        // Match original empty-selection wording for tiles that still are stubs.
+        if (!RequireInvoice("Please Select Invoice to Clone")) return;
+        if (SelectedInvoice is not { } invoice) return;
+        InvoicePrint.ShowDialog(this, documentTitle, invoice);
+    }
+
+    private void Edit_Click(object sender, RoutedEventArgs e)
+    {
+        if (!RequireInvoice("Please Select Invoice to Clone")) return;
+        if (SelectedInvoice is not { } invoice) return;
+        if (invoice.IsCanceled)
+        {
+            MessageWindow.ShowInfo(this, Title, "A canceled invoice cannot be edited.");
+            return;
+        }
+        // UI shell: open details (same chrome as View). Full in-place edit comes with later billing load.
+        new InvoiceDetailsWindow(invoice, Store, _context.Register) { Owner = this }.ShowDialog();
+        Reload();
+    }
+
+    private void ExportGrn_Click(object sender, RoutedEventArgs e)
+    {
+        if (SelectedInvoice is null)
+        {
+            MessageWindow.ShowInfo(this, "Error", "Please select invoice to export item.");
+            return;
+        }
+        var invoice = SelectedInvoice;
+        var rows = invoice.Lines.Select((l, i) => new
+        {
+            SNo = i + 1,
+            l.Product.Code,
+            l.Product.Name,
+            l.Quantity,
+            Unit = l.Product.Unit,
+            l.UnitPrice,
+            l.LineTotal,
+        }).ToList();
+        CsvExport.Save(this, "Export Sales Invoice Item For GRN",
+            $"GRN_Export_{invoice.Number}.csv",
+            [
+                new ReportColumn("S No.", "SNo", 60, true),
+                new ReportColumn("Barcode", "Code", 120),
+                new ReportColumn("Item Name", "Name", 220),
+                new ReportColumn("Qty", "Quantity", 80, true),
+                new ReportColumn("Unit", "Unit", 80),
+                new ReportColumn("Unit Price", "UnitPrice", 100, true),
+                new ReportColumn("Total", "LineTotal", 100, true),
+            ],
+            rows);
+    }
+
+    private void ClearCart_Click(object sender, RoutedEventArgs e)
+    {
+        if (!RequireInvoice("Please Select Invoice to Clone")) return;
+        if (!MessageWindow.Confirm(this, "Clear Old Shopping Cart",
+                "Clear old shopping cart entries linked to the selected invoice?"))
+            return;
+        MessageWindow.ShowInfo(this, "Clear Old Shopping Cart", "There are no old shopping cart entries.");
+    }
+
+    private void ChangeCustomer_Click(object sender, RoutedEventArgs e)
+    {
+        if (!RequireInvoice("Please Select Invoice to Clone")) return;
+        if (SelectedInvoice is not { IsCanceled: false } invoice) return;
+        var picker = new CustomerManagerWindow(Store) { Owner = this };
+        if (picker.ShowDialog() != true || picker.Picked is not { } customer) return;
+        Try(() => invoice.SetCustomer(customer));
+        Reload();
+    }
+
+    private void InvoiceKots_Click(object sender, RoutedEventArgs e)
+    {
+        if (!RequireInvoice("Please Select Invoice to Clone")) return;
+        new KotListWindow("Show Invoice KOTs", SelectedInvoice!.Number) { Owner = this }.ShowDialog();
+    }
+
+    private void AllKots_Click(object sender, RoutedEventArgs e)
+    {
+        // Original empty-selection also used the Clone wording for this tile (button_audit).
         if (SelectedRow is null)
         {
-            if (tip.Contains("Export", StringComparison.OrdinalIgnoreCase))
-            {
-                MessageWindow.ShowInfo(this, "Error", "Please select invoice to export item.");
-                return;
-            }
-            if (tip.Contains("Clear Old Shopping Cart", StringComparison.OrdinalIgnoreCase) ||
-                tip.Contains("Change Customer", StringComparison.OrdinalIgnoreCase))
-            {
-                MessageWindow.ShowInfo(this, "Information", "Please Select Invoice to Clone");
-                return;
-            }
+            MessageWindow.ShowInfo(this, "Information", "Please Select Invoice to Clone");
+            return;
         }
-        MessageWindow.ShowInfo(this, Title, $"{tip} is not built yet.");
+        new KotListWindow("Show All KOTs", null) { Owner = this }.ShowDialog();
+    }
+
+    private void DownloadPdf_Click(object sender, RoutedEventArgs e)
+    {
+        if (!RequireInvoice("Please Select Invoice to Clone")) return;
+        if (SelectedInvoice is not { } invoice) return;
+        var dialog = new SaveFileDialog
+        {
+            Title = "Download Pdf",
+            FileName = $"{invoice.Number}.pdf",
+            Filter = "PDF file (*.pdf)|*.pdf",
+        };
+        if (dialog.ShowDialog(this) != true) return;
+        try
+        {
+            // UI shell: write a plain-text stand-in until a real PDF template exists.
+            var body = InvoicePrint.BuildPlainText(invoice);
+            File.WriteAllText(dialog.FileName, body);
+            MessageWindow.ShowInfo(this, "Download Pdf", $"Saved to {dialog.FileName}.");
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            MessageWindow.ShowWarning(this, "Download Pdf", $"The file could not be written: {ex.Message}");
+        }
     }
 
     /// <summary>Runs a store action and shows its refusal (returns on the invoice, already canceled...) as a warning.</summary>

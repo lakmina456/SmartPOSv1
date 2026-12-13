@@ -32,31 +32,27 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-13, E-026.
+Last updated: 2026-12-13, E-031.
 
 - **Stack:** .NET 8 WPF, MVVM, `SmartPOSv1.csproj`. All data is in memory and resets on every start. No unit tests exist.
 - **Branch:** `main` (working tree dirty after ZIP merge; not committed).
-- **Build:** unchanged this entry (no SmartPOS code in E-026); last build 0/0 after E-025 (**verified** then).
+- **Build:** E-031 `dotnet build` → **0/0** (**verified**).
+- **Strategy (user 2026-12-13):** **UI-first.** No database yet.
+- **Wave A:** Payment tabs (E-029) + SIM shells (E-030) + CSR all refund radios + Freight/Packing/Additional Tax editable (E-031).
 - **Committed:** still up to `0b48ef6` on `main`. Merge from `SmartPOSv1-QA.zip` is **uncommitted**.
-- **Behaviour map:** 09–25 CLOSED + DEEP; Settings children **27/27** Cancel-only under `25_Set_Up/deep/settings/`.
-- **Parity:** E-023–E-025 Waves 1–2 code; E-026 Wave 3 map-only (Settings deferred in SmartPOS).
-- **Screens built in SmartPOS:** E-004 screens plus ZIP Set-Up hub, Items/GRN/Stock/Customers/Suppliers/
-  Cash Registers/Business Locations/Employees/Access Rights/Make Payments (code-built managers).
-- **Reported "not built yet" on purpose:** Estimate (after empty check), Switch User login, email/SMS,
-  SIM Print/Edit/KOT/PDF/Export GRN, Cash Transfer Find-slip + printing, RP Invert tile, Pictorial SE lookup,
-  **Settings children** (27 dialogs deferred; Reorder + Category Manager already cover two overlaps).
+- **Main billing:** locked (`MainWindow.xaml`) — do not restyle unless user asks.
 
 ## Open work (update this block)
 
 Ordered by value. Remove a line when it is done, and mention it in your entry.
 
-1. **QA REVIEW.md F33–F60** on the running SmartPOS after this merge (Items, GRN, Stock, Customers…).
-2. **Deepen** SIM with row selected; Spot apply→Cancel Spot enable live; CSR GiftCard/SMS/Freight still U.
-3. **SIM Print/Edit/KOT**; Cash Transfer Find-slip + print.
-4. **Re-check screens 01 to 08** visually after merge.
-5. **Save flows on original** only with user approval; housekeeping commit when asked.
-6. **SmartPOS UI QA** of Express Returnable + Pictorial Customer/Pay buttons (build-only in E-025).
-7. Optional later: Settings hub UI in SmartPOS (not Wave work).
+1. **UI Wave A (cont):** Items/GRN tile stubs; visual re-QA 01–08; SIM Edit load-to-billing later.
+2. **UI Wave B:** Estimate manager; Switch User login; Cash Transfer Find-slip.
+3. **UI Wave C:** Set-Up placeholders (Reports, Barcode, Settings hub, pages 2–4).
+4. **UI Wave D–E:** Settings children; hidden modules.
+5. **Later (user gate):** Database — not started. PDF plain-text stand-in; GiftCard/Cheque/Bank return ledgers deferred.
+6. **Exchange picker / KOT rows:** empty until modules have sample docs.
+7. **Investigation still U:** original GiftCard radio enable rules; Accept/Print on live original only with user OK.
 
 ## Where things live
 
@@ -119,6 +115,49 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
   Select Denomination → Currency Denominations; To Bank → Select Bank Branch.
 
 ## Entries (newest first)
+
+### E-031  2026-12-13  Cursor (Composer)  Wave A: CSR refund radios + charges
+- **Goal:** Continue UI-first Wave A — Composite/New Sales Return refund modes + charges fields.
+- **Done:** All six refund radios selectable when editable (StoreCredit / Cash / GiftCard / Cheque / Bank Transfer / Save Advance). Freight, Packing, Additional Tax editable; included in Grand Total. `SalesReturnRecord` stores charges; Save/Delete refund paths handle StoreCredit vs Advance vs Cash; GiftCard/Cheque/Bank recorded only. XAML `CompositeSalesReturnWindow.xaml` + `SalesReturnViewModel.cs` + `StoreData.cs`.
+- **Note:** Live original often left GiftCard+ **DIS** (enable rules still U); UI-first enables them so modes are usable.
+- **Checked:** `dotnet build` 0/0. SmartPOS CSR UI **not** driven this entry.
+- **Left over / next:** Items/GRN tile stubs or Wave B Estimates.
+
+### E-030  2026-12-13  Cursor (Composer)  Wave A: SIM Print/Edit/KOT/PDF shells
+- **Goal:** Continue UI-first Wave A — Sales Invoice Manager stub tiles → real UI shells (no DB).
+- **Done:**
+  - Print Original / Estimate / Challan + Details F7/F8 → Windows `PrintDialog` + FlowDocument (`InvoicePrint.cs`).
+  - Download Pdf → SaveFileDialog + plain-text stand-in file.
+  - Export GRN tiles → CSV via `CsvExport` (empty → Error `Please select invoice to export item.`).
+  - Show Invoice KOTs / Show All KOTs → `KotListWindow` empty grid (empty selection keeps Clone wording).
+  - Change Customer → Customer Manager picker + `SavedInvoice.SetCustomer`.
+  - Clear Old Shopping Cart → Confirm then "no entries".
+  - Edit → opens Invoice Details shell (full load-to-billing later).
+- **Checked:** `dotnet build` 0/0. Live SIM row-selected Print/Edit on original **not** completed (probe hung; killed). SmartPOS UI of new tiles **not** driven.
+- **Left over / next:** CSR polish / Items-GRN tiles / Wave B Estimates.
+
+### E-029  2026-12-13  Cursor (Composer)  Wave A: Pay Now / RP payment tab UI
+- **Goal:** Start UI-first Wave A — finish missing Pay Now / Receive Payment tab bodies (no DB).
+- **Original (**verified** via hdpos-audit):** Pay Now Sales Return = read-only `Amount Received : 0.00`; Exchange = `Amount Received :` + `Select Exchanges` → Information `There is no Exchange.`; RP Exchange = `Exchange Amount :` + Select Exchanges; RP last tab = **Financial Account** (not Finance Agency) with `Amount :` + Ctrl+P + `Select Financial Account :` + `...`. Shots under `behaviour_map/_parity_qa_2026-12-13/pay_*` and `rp_*`. Cancelled test invoice after probe.
+- **Done:** `PaymentTabs.xaml(.cs)`, `PaymentDetailViewModel.cs`, `ReceivePaymentViewModel.cs` — tab UIs + Bank Branch/Account pickers (sample) + Financial Account picker; Select Exchanges matches empty message.
+- **Checked:** `dotnet build` 0/0. SmartPOS UI of new tabs **not** driven this entry.
+- **Left over / next:** Wave A continue (SIM shells / other built-screen chrome) or user pick.
+
+### E-028  2026-12-13  Cursor (Composer)  Phase 0 + UI-first plan (no DB)
+- **Goal:** Phase 0 smoke; user said no database yet — finish all UI/UX like original first; ask for UI plan before building.
+- **Done:** No SmartPOS/HDPOS process found. `dotnet clean` + `dotnet build` → 0/0 (**verified**). Strategy + UI Wave A–E plan delivered in chat. No feature code.
+- **Checked:** Build only. Did **not** launch app or drive UI this entry.
+- **Left over / next:** User picks Wave A start (re-QA 01–08) or jump to first placeholder screen (Reports / Estimates / Settings hub).
+
+### E-027  2026-12-13  Cursor (Composer)  Deep missing-parts report from HDPOS_Investigation
+- **Goal:** User asked to analyse `F:\HDPOS_Files\HDPOS_Investigation` deeply and report what SmartPOS still must implement.
+- **Done:** Read investigation tree (workflow report, screenshots 01–21, `button_audit/`, `behaviour_map/` 09–25 + Set-Up deep 58 + settings 27),
+  SmartPOS `SetUpWindow.CreatePage` / `OpenExisting` / gap lists / AGENT_LOG / `ReportNotBuilt` sites. No code changes.
+- **Checked:** File inventory and cross-map only (**unverified** against running apps this entry).
+- **Verdict (summary):** Investigation maps billing toolbar 09–25 as CLOSED+DEEP; SmartPOS still missing foundation (DB, print),
+  ~59/78 Set-Up modules as placeholders, Settings hub UI, and many tile-level stubs inside "built" screens (SIM print/edit,
+  Estimates, Reports, Barcode Printing, payment Exchange/Finance, email/SMS). Full priority report delivered in chat.
+- **Left over / next:** Pick a priority band and implement; or save report to `reports/` if user wants a file.
 
 ### E-026  2026-12-13  Cursor (Composer)  Wave 3 Settings children Cancel-only
 - **Goal:** Wave 3 of 15–25 plan — deepen Settings 27 children Cancel-only; light parity on built overlaps only.

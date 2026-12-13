@@ -87,6 +87,8 @@ public sealed class ReceivePaymentViewModel : ObservableObject
         AdjustCommand = new RelayCommand(Allocate, () => Rows.Any(r => r.IsSelected));
         PickMessageCommand = new RelayCommand(PickMessage);
         NotBuiltCommand = new RelayCommand(p => Error = $"{p as string ?? "This"} is not built yet.");
+        // Live original Receive Payment Exchange tab labels "Exchange Amount :" (Pay Now uses "Amount Received :").
+        Payment.ExchangeAmountLabel = "Exchange Amount :";
     }
 
     public PaymentDetailViewModel Payment { get; } = new();

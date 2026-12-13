@@ -13,7 +13,7 @@ public sealed class SalesReturnRecord
     public SavedInvoice? Invoice { get; init; }
     public required IReadOnlyList<ReturnedItem> Items { get; init; }
 
-    /// <summary>How the money went back: "Issue StoreCredit" or "Return Cash".</summary>
+    /// <summary>How the money went back: Issue StoreCredit, Return Cash, Issue GiftCard, Issue Cheque, Bank Transfer, Save Advance Amount.</summary>
     public required string RefundMode { get; init; }
     public required string CashRegister { get; init; }
     public string BusinessLocation { get; init; } = "";
@@ -25,11 +25,17 @@ public sealed class SalesReturnRecord
     public string ReferenceNumber { get; init; } = "";
     public string SalesExecutive { get; init; } = "";
     public string Notes { get; init; } = "";
+    public decimal FreightCharge { get; init; }
+    public decimal PackingCharge { get; init; }
+    public decimal AdditionalTax { get; init; }
 
     public string InvoiceNumber => Invoice?.Number ?? "";
     public decimal TotalItemQty => Items.Sum(i => i.Line.Quantity);
     public decimal TotalAmount => Items.Sum(i => i.Line.LineTotal);
-    public decimal ReturnAmount => Math.Round(TotalAmount, 0, MidpointRounding.AwayFromZero);
-    public decimal RoundOff => ReturnAmount - TotalAmount;
+    public decimal ChargesTotal => FreightCharge + PackingCharge + AdditionalTax;
+    public decimal ReturnAmount => Math.Round(TotalAmount + ChargesTotal, 0, MidpointRounding.AwayFromZero);
+    public decimal RoundOff => ReturnAmount - (TotalAmount + ChargesTotal);
     public bool IsCashRefund => RefundMode == "Return Cash";
+    public bool IsStoreCreditRefund => RefundMode == "Issue StoreCredit";
+    public bool IsAdvanceRefund => RefundMode == "Save Advance Amount";
 }

@@ -15,26 +15,26 @@
                 <Button x:Name="DeliveredTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_delivered.png" Tag="/Assets/Toolbar/sim_delivered_off.png" ToolTip="Mark As Delivered" Click="MarkDelivered_Click"/>
                 <Button x:Name="NotDeliveredTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_not_delivered.png" Tag="/Assets/Toolbar/sim_not_delivered_off.png" ToolTip="Mark As Not Delivered" Click="MarkNotDelivered_Click"/>
                 <Rectangle Width="20"/>
-                <Button x:Name="PrintTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_print.png" Tag="/Assets/Toolbar/sim_print_off.png" ToolTip="Print Original Invoice" Click="NotBuilt_Click"/>
-                <Button x:Name="PrintEstimateTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_print_estimate.png" Tag="/Assets/Toolbar/sim_print_estimate_off.png" ToolTip="Print Invoice Estimate" Click="NotBuilt_Click"/>
-                <Button x:Name="PrintChallanTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_print_challan.png" Tag="/Assets/Toolbar/sim_print_challan_off.png" ToolTip="Print Delivery Challan" Click="NotBuilt_Click"/>
+                <Button x:Name="PrintTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_print.png" Tag="/Assets/Toolbar/sim_print_off.png" ToolTip="Print Original Invoice" Click="PrintOriginal_Click"/>
+                <Button x:Name="PrintEstimateTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_print_estimate.png" Tag="/Assets/Toolbar/sim_print_estimate_off.png" ToolTip="Print Invoice Estimate" Click="PrintEstimate_Click"/>
+                <Button x:Name="PrintChallanTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_print_challan.png" Tag="/Assets/Toolbar/sim_print_challan_off.png" ToolTip="Print Delivery Challan" Click="PrintChallan_Click"/>
                 <Rectangle Width="20"/>
                 <Button x:Name="CloneTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_clone.png" Tag="/Assets/Toolbar/sim_clone_off.png" ToolTip="Clone Invoice" Click="Clone_Click"/>
                 <Button x:Name="DeleteTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_delete.png" Tag="/Assets/Toolbar/sim_delete_off.png" ToolTip="Delete Invoice (Delete)" Click="Delete_Click"/>
-                <Button x:Name="EditTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_edit.png" Tag="/Assets/Toolbar/sim_edit_off.png" ToolTip="Edit Sales Invoice" Click="NotBuilt_Click"/>
+                <Button x:Name="EditTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_edit.png" Tag="/Assets/Toolbar/sim_edit_off.png" ToolTip="Edit Sales Invoice" Click="Edit_Click"/>
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_missing.png" Tag="/Assets/Toolbar/sim_missing_off.png" ToolTip="Missing Sales Invoice Numbers" Click="Missing_Click"/>
-                <Button x:Name="ExportTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_export_grn.png" Tag="/Assets/Toolbar/sim_export_grn_off.png" ToolTip="Export Sales Invoice Item For GRN" Click="NotBuilt_Click"/>
-                <Button x:Name="ExportFullTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_export_grn_full.png" Tag="/Assets/Toolbar/sim_export_grn_full_off.png" ToolTip="Complete Export Sales Invoice Item For GRN" Click="NotBuilt_Click"/>
+                <Button x:Name="ExportTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_export_grn.png" Tag="/Assets/Toolbar/sim_export_grn_off.png" ToolTip="Export Sales Invoice Item For GRN" Click="ExportGrn_Click"/>
+                <Button x:Name="ExportFullTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_export_grn_full.png" Tag="/Assets/Toolbar/sim_export_grn_full_off.png" ToolTip="Complete Export Sales Invoice Item For GRN" Click="ExportGrn_Click"/>
                 <Button x:Name="ReceiveTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_receive.png" Tag="/Assets/Toolbar/sim_receive_off.png" ToolTip="Receive Payment For Selected Customer" Click="ReceiveForCustomer_Click"/>
                 <Rectangle Width="20"/>
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_delete_matching.png" Tag="/Assets/Toolbar/sim_delete_matching_off.png" ToolTip="Delete Sales Invoice With Matching Condition" Click="DeleteMatching_Click"/>
-                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_clear_cart.png" Tag="/Assets/Toolbar/sim_clear_cart_off.png" ToolTip="Clear Old Shopping Cart" Click="NotBuilt_Click"/>
-                <Button x:Name="ChangeCustomerTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_change_customer.png" Tag="/Assets/Toolbar/sim_change_customer_off.png" ToolTip="Change Customer" Click="NotBuilt_Click"/>
-                <Button x:Name="InvoiceKotsTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_invoice_kots.png" Tag="/Assets/Toolbar/sim_invoice_kots_off.png" ToolTip="Show Invoice KOTs" Click="NotBuilt_Click"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_clear_cart.png" Tag="/Assets/Toolbar/sim_clear_cart_off.png" ToolTip="Clear Old Shopping Cart" Click="ClearCart_Click"/>
+                <Button x:Name="ChangeCustomerTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_change_customer.png" Tag="/Assets/Toolbar/sim_change_customer_off.png" ToolTip="Change Customer" Click="ChangeCustomer_Click"/>
+                <Button x:Name="InvoiceKotsTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_invoice_kots.png" Tag="/Assets/Toolbar/sim_invoice_kots_off.png" ToolTip="Show Invoice KOTs" Click="InvoiceKots_Click"/>
                 <Rectangle Width="20"/>
-                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_all_kots.png" Tag="/Assets/Toolbar/sim_all_kots_off.png" ToolTip="Show All KOTs" Click="NotBuilt_Click"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_all_kots.png" Tag="/Assets/Toolbar/sim_all_kots_off.png" ToolTip="Show All KOTs" Click="AllKots_Click"/>
                 <Button x:Name="MarkHeldTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_mark_held.png" Tag="/Assets/Toolbar/sim_mark_held_off.png" ToolTip="Mark In Progress Invoice As Held" Click="MarkHeld_Click"/>
-                <Button x:Name="PdfTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_pdf.png" Tag="/Assets/Toolbar/sim_pdf_off.png" ToolTip="Download Pdf" Click="NotBuilt_Click"/>
+                <Button x:Name="PdfTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_pdf.png" Tag="/Assets/Toolbar/sim_pdf_off.png" ToolTip="Download Pdf" Click="DownloadPdf_Click"/>
             </StackPanel>
         </DockPanel>
 

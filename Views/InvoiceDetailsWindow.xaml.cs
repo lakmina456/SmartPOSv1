@@ -62,7 +62,7 @@ public partial class InvoiceDetailsWindow : DialogBase
     }
 
     /// <summary>F8 = Print as Original Invoice, as on the reference button.</summary>
-    protected override void Accept() => NotBuilt("Print as Original Invoice");
+    protected override void Accept() => InvoicePrint.ShowDialog(this, "Print as Original Invoice", _invoice);
 
     private InvoiceDetailLine? SelectedLine => LineGrid.SelectedItem as InvoiceDetailLine;
 
@@ -255,7 +255,8 @@ public partial class InvoiceDetailsWindow : DialogBase
     private void Send_Click(object sender, RoutedEventArgs e) =>
         NotBuilt((sender as Button)?.ToolTip?.ToString() ?? "Send");
 
-    private void PrintChallan_Click(object sender, RoutedEventArgs e) => NotBuilt("Print Delivery Challan");
+    private void PrintChallan_Click(object sender, RoutedEventArgs e) =>
+        InvoicePrint.ShowDialog(this, "Print Delivery Challan", _invoice);
 
     private void Help_Click(object sender, RoutedEventArgs e) =>
         MessageWindow.ShowInfo(this, "Sales Invoice Details",

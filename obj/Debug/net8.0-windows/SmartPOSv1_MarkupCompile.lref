@@ -10,6 +10,7 @@ FF:\work\SaaS\SmartPOSv1\SmartPOSv1\Views\CategoryManagerWindow.xaml;;
 FF:\work\SaaS\SmartPOSv1\SmartPOSv1\Views\ChangePriceWindow.xaml;;
 FF:\work\SaaS\SmartPOSv1\SmartPOSv1\Views\ChangeRegisterWindow.xaml;;
 FF:\work\SaaS\SmartPOSv1\SmartPOSv1\Views\CompositeSalesReturnWindow.xaml;;
+FF:\work\SaaS\SmartPOSv1\SmartPOSv1\Views\ExpressReturnableWindow.xaml;;
 FF:\work\SaaS\SmartPOSv1\SmartPOSv1\Views\GrnWindow.xaml;;
 FF:\work\SaaS\SmartPOSv1\SmartPOSv1\Views\HeldInvoicesWindow.xaml;;
 FF:\work\SaaS\SmartPOSv1\SmartPOSv1\Views\InvoiceDetailsWindow.xaml;;
@@ -33,5 +34,4 @@ FF:\work\SaaS\SmartPOSv1\SmartPOSv1\Views\StockLedgerWindow.xaml;;
 FF:\work\SaaS\SmartPOSv1\SmartPOSv1\Views\TaxDefinitionWindow.xaml;;
 FF:\work\SaaS\SmartPOSv1\SmartPOSv1\Views\TaxManagerWindow.xaml;;
 FF:\work\SaaS\SmartPOSv1\SmartPOSv1\Views\ViewLedgerWindow.xaml;;
-FF:\work\SaaS\SmartPOSv1\SmartPOSv1\Views\ExpressReturnableWindow.xaml;;
 

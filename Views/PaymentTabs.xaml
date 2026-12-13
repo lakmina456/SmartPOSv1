@@ -275,12 +275,12 @@
                 <TextBlock Grid.Row="1" Text="Bank Name :" Style="{StaticResource TabLabel}"/>
                 <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal">
                     <TextBox Style="{StaticResource WideBox}" Width="166" Text="{Binding BankTransferBankName}"/>
-                    <Button Style="{StaticResource LookupButton}" Height="20" IsEnabled="False" ToolTip="Bank list is not built yet"/>
+                    <Button Style="{StaticResource LookupButton}" Height="20" Click="PickBank_Click" ToolTip="Select Bank Branch"/>
                 </StackPanel>
                 <TextBlock Grid.Row="2" Text="BankAccount :" Style="{StaticResource TabLabel}"/>
                 <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal">
                     <TextBox Style="{StaticResource WideBox}" Width="166" Text="{Binding BankAccount}"/>
-                    <Button Style="{StaticResource LookupButton}" Height="20" IsEnabled="False" ToolTip="Bank account list is not built yet"/>
+                    <Button Style="{StaticResource LookupButton}" Height="20" Click="PickBankAccount_Click" ToolTip="Select Bank Account"/>
                 </StackPanel>
                 <TextBlock Grid.Row="3" Text="Transfer Date :" Style="{StaticResource TabLabel}"/>
                 <DatePicker Grid.Row="3" Grid.Column="1" Width="190" HorizontalAlignment="Left" Style="{StaticResource HdDatePicker}"
@@ -328,16 +328,53 @@
             </StackPanel>
         </TabItem>
 
-        <!-- ===== Tabs whose contents the screenshots do not show (0043 shows only the strip) ===== -->
+        <!-- ===== Sales Return (Pay Now; live 2026-12-13: Amount Received read-only until returns applied) ===== -->
         <TabItem x:Name="SalesReturnTab" Header="Sales Return" Tag="SalesReturn">
-            <TextBlock Text="Paying with a sales return is not built yet. Returns issued as store credit can be used on the Store Credit tab."
-                       TextWrapping="Wrap" Foreground="{StaticResource MutedTextBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" IsEnabled="{Binding IsActive}">
+                <TextBlock Text="Amount Received :" Style="{StaticResource TabLabel}"/>
+                <TextBlock Text="{Binding SalesReturnAmount, StringFormat=N2}" Width="160" VerticalAlignment="Center"
+                           FontWeight="Bold" TextAlignment="Right"/>
+            </StackPanel>
         </TabItem>
+
+        <!-- ===== Exchange (Pay Now: Amount Received + Select Exchanges; RP: Exchange Amount label via ViewModel) ===== -->
         <TabItem x:Name="ExchangeTab" Header="Exchange" Tag="Exchange">
-            <TextBlock Text="Exchange is not built yet." Foreground="{StaticResource MutedTextBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" IsEnabled="{Binding IsActive}">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <TextBlock Text="{Binding ExchangeAmountLabel}" Style="{StaticResource TabLabel}"/>
+                    <TextBlock Text="{Binding ExchangeAmount, StringFormat=N2}" Width="160" VerticalAlignment="Center"
+                               FontWeight="Bold" TextAlignment="Right"/>
+                </StackPanel>
+                <Button Content="Select Exchanges" Width="121" Height="23" Margin="0,12,0,0" HorizontalAlignment="Center"
+                        Style="{StaticResource WinButton}" Click="SelectExchanges_Click"/>
+            </StackPanel>
         </TabItem>
-        <TabItem x:Name="FinanceTab" Header="Finance Agency" Tag="Finance">
-            <TextBlock Text="Finance agency payments are not built yet." Foreground="{StaticResource MutedTextBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+        <!-- ===== Financial Account (Receive Payment; live: Amount + Select Financial Account ...) ===== -->
+        <TabItem x:Name="FinanceTab" Header="Financial Account" Tag="Finance">
+            <Grid Margin="10,4" HorizontalAlignment="Center" IsEnabled="{Binding IsActive}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="28"/>
+                    <RowDefinition Height="28"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="Amount :" Style="{StaticResource TabLabel}"/>
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <TextBox x:Name="FinanceBox" Style="{StaticResource AmtBox}" Width="171"
+                             Text="{Binding FinancialAccountAmountText, UpdateSourceTrigger=PropertyChanged}"/>
+                </StackPanel>
+                <ContentPresenter Grid.Column="2" Content="Finance" ContentTemplate="{StaticResource FillArrow}" Margin="0,0,0,0"/>
+                <TextBlock Grid.Row="1" Text="Select Financial Account :" Style="{StaticResource TabLabel}"/>
+                <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal">
+                    <TextBox Style="{StaticResource WideBox}" Width="141" Text="{Binding FinancialAccountName}"/>
+                    <Button Style="{StaticResource LookupButton}" Height="20" Width="30" Content="..."
+                            Click="PickFinancialAccount_Click" ToolTip="Select Financial Account"/>
+                </StackPanel>
+            </Grid>
         </TabItem>
     </TabControl>
 </UserControl>

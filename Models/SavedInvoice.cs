@@ -31,7 +31,7 @@ public sealed class SavedInvoice
     public decimal Total { get; }
     public decimal TaxTotal { get; }
     public decimal QuantityTotal { get; }
-    public string Customer { get; }
+    public string Customer { get; private set; }
     public string CashRegister { get; }
 
     /// <summary>How the invoice was paid at the counter: Cash, Card or Credit (nothing paid yet).</summary>
@@ -40,11 +40,12 @@ public sealed class SavedInvoice
     public decimal InvoiceDiscount { get; }
 
     // ---- Details shown on the Sales Invoice Details screen ----
-    public Customer? CustomerInfo { get; init; }
+    private Customer? _customerInfo;
+    public Customer? CustomerInfo { get => _customerInfo; init => _customerInfo = value; }
     public string BusinessLocation { get; init; } = "";
     public string SalesExecutive { get; init; } = "";
     public string CreatorName { get; init; } = "Admin";
-    public string Note { get; init; } = "";
+    public string Note { get; set; } = "";
     public string ReferenceNumber => Number;
     public string CustomerMobile => CustomerInfo?.Mobile ?? "";
     public string CustomerEmail => CustomerInfo?.Email ?? "";
@@ -99,6 +100,14 @@ public sealed class SavedInvoice
     {
         if (IsCanceled) throw new InvalidOperationException($"Invoice {Number} is canceled.");
         IsDelivered = delivered;
+    }
+
+    /// <summary>Change Customer tile on Sales Invoice Manager (in-memory until DB).</summary>
+    public void SetCustomer(Customer? customer)
+    {
+        if (IsCanceled) throw new InvalidOperationException($"Invoice {Number} is canceled.");
+        _customerInfo = customer;
+        Customer = customer?.Name ?? "";
     }
 
     /// <summary>Net selling price per unit of a line, after its item and invoice discounts.</summary>

@@ -189,16 +189,20 @@
                         Command="{Binding NotBuiltCommand}" CommandParameter="Send SMS"/>
             </StackPanel>
 
-            <!-- Row 4: refund mode -->
+            <!-- Row 4: refund mode (all six selectable when editable; live original often left GiftCard+ DIS — UI-first enables them) -->
             <StackPanel Grid.Row="4" Grid.ColumnSpan="3" Orientation="Horizontal" HorizontalAlignment="Right">
-                <RadioButton Content="Issue StoreCredit" Margin="0,0,10,0" VerticalAlignment="Center" IsChecked="{Binding IsStoreCredit}"
-                             IsEnabled="{Binding IsEditable}"/>
-                <RadioButton Content="Return Cash" Margin="0,0,10,0" VerticalAlignment="Center" IsChecked="{Binding IsReturnCash}"
-                             IsEnabled="{Binding IsEditable}"/>
-                <RadioButton Content="Issue GiftCard" Margin="0,0,10,0" VerticalAlignment="Center" IsEnabled="False"/>
-                <RadioButton Content="Issue Cheque" Margin="0,0,10,0" VerticalAlignment="Center" IsEnabled="False"/>
-                <RadioButton Content="Bank Transfer" Margin="0,0,10,0" VerticalAlignment="Center" IsEnabled="False"/>
-                <RadioButton Content="Save Advance Amount" VerticalAlignment="Center" IsEnabled="False"/>
+                <RadioButton GroupName="RefundMode" Content="Issue StoreCredit" Margin="0,0,10,0" VerticalAlignment="Center"
+                             IsChecked="{Binding IsStoreCredit}" IsEnabled="{Binding IsEditable}"/>
+                <RadioButton GroupName="RefundMode" Content="Return Cash" Margin="0,0,10,0" VerticalAlignment="Center"
+                             IsChecked="{Binding IsReturnCash}" IsEnabled="{Binding IsEditable}"/>
+                <RadioButton GroupName="RefundMode" Content="Issue GiftCard" Margin="0,0,10,0" VerticalAlignment="Center"
+                             IsChecked="{Binding IsGiftCard}" IsEnabled="{Binding IsEditable}"/>
+                <RadioButton GroupName="RefundMode" Content="Issue Cheque" Margin="0,0,10,0" VerticalAlignment="Center"
+                             IsChecked="{Binding IsCheque}" IsEnabled="{Binding IsEditable}"/>
+                <RadioButton GroupName="RefundMode" Content="Bank Transfer" Margin="0,0,10,0" VerticalAlignment="Center"
+                             IsChecked="{Binding IsBankTransfer}" IsEnabled="{Binding IsEditable}"/>
+                <RadioButton GroupName="RefundMode" Content="Save Advance Amount" VerticalAlignment="Center"
+                             IsChecked="{Binding IsSaveAdvance}" IsEnabled="{Binding IsEditable}"/>
             </StackPanel>
         </Grid>
 
@@ -254,14 +258,14 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <TextBlock Text="Additional Tax Amount :" Style="{StaticResource FieldLabel}"/>
-                <TextBlock Grid.Column="1" Text="{Binding AdditionalTaxAmount, StringFormat=N2}" HorizontalAlignment="Right"
-                           VerticalAlignment="Center" Foreground="{StaticResource MutedTextBrush}"/>
+                <TextBox Grid.Column="1" Style="{StaticResource NumberTextBox}" Height="17" IsEnabled="{Binding IsEditable}"
+                         Text="{Binding AdditionalTaxText, UpdateSourceTrigger=PropertyChanged}"/>
                 <TextBlock Grid.Row="1" Text="Freight Charge :" Style="{StaticResource FieldLabel}"/>
-                <TextBox Grid.Row="1" Grid.Column="1" Style="{StaticResource NumberTextBox}" Height="17" IsReadOnly="True"
-                         Background="{StaticResource ReadOnlyBackBrush}" Text="{Binding FreightCharge, StringFormat=N2, Mode=OneWay}"/>
+                <TextBox Grid.Row="1" Grid.Column="1" Style="{StaticResource NumberTextBox}" Height="17" IsEnabled="{Binding IsEditable}"
+                         Text="{Binding FreightChargeText, UpdateSourceTrigger=PropertyChanged}"/>
                 <TextBlock Grid.Row="2" Text="Packing Charge :" Style="{StaticResource FieldLabel}"/>
-                <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource NumberTextBox}" Height="17" IsReadOnly="True"
-                         Background="{StaticResource ReadOnlyBackBrush}" Text="{Binding PackingCharge, StringFormat=N2, Mode=OneWay}"/>
+                <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource NumberTextBox}" Height="17" IsEnabled="{Binding IsEditable}"
+                         Text="{Binding PackingChargeText, UpdateSourceTrigger=PropertyChanged}"/>
                 <TextBlock Grid.Row="3" Text="Sales Executive :" Style="{StaticResource FieldLabel}"/>
                 <TextBox Grid.Row="3" Grid.Column="1" Style="{StaticResource EntryTextBox}" Height="17" IsEnabled="{Binding CanEditSalesExecutive}"
                          Text="{Binding SalesExecutive, UpdateSourceTrigger=PropertyChanged}"/>

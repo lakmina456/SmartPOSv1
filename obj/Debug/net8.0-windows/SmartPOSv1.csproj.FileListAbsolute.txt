@@ -1,3 +1,9 @@
+C:\Users\LENOVO\AppData\Local\Temp\claude\s\047816322241\scratchpad\out\SmartPOSv1.exe
+C:\Users\LENOVO\AppData\Local\Temp\claude\s\047816322241\scratchpad\out\SmartPOSv1.deps.json
+C:\Users\LENOVO\AppData\Local\Temp\claude\s\047816322241\scratchpad\out\SmartPOSv1.runtimeconfig.json
+C:\Users\LENOVO\AppData\Local\Temp\claude\s\047816322241\scratchpad\out\SmartPOSv1.runtimeconfig.dev.json
+C:\Users\LENOVO\AppData\Local\Temp\claude\s\047816322241\scratchpad\out\SmartPOSv1.dll
+C:\Users\LENOVO\AppData\Local\Temp\claude\s\047816322241\scratchpad\out\SmartPOSv1.pdb
 F:\work\SaaS\SmartPOSv1\SmartPOSv1\bin\Debug\net8.0-windows\SmartPOSv1.exe
 F:\work\SaaS\SmartPOSv1\SmartPOSv1\bin\Debug\net8.0-windows\SmartPOSv1.deps.json
 F:\work\SaaS\SmartPOSv1\SmartPOSv1\bin\Debug\net8.0-windows\SmartPOSv1.runtimeconfig.json
@@ -23,6 +29,7 @@ F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\Views\CategoryManage
 F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\Views\ChangePriceWindow.g.cs
 F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\Views\ChangeRegisterWindow.g.cs
 F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\Views\CompositeSalesReturnWindow.g.cs
+F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\Views\ExpressReturnableWindow.g.cs
 F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\Views\GrnManagerView.g.cs
 F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\Views\GrnWindow.g.cs
 F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\Views\HeldInvoicesWindow.g.cs
@@ -69,6 +76,7 @@ F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\Views\CategoryManage
 F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\Views\ChangePriceWindow.baml
 F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\Views\ChangeRegisterWindow.baml
 F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\Views\CompositeSalesReturnWindow.baml
+F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\Views\ExpressReturnableWindow.baml
 F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\Views\GrnWindow.baml
 F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\Views\HeldInvoicesWindow.baml
 F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\Views\InvoiceDetailsWindow.baml
@@ -104,11 +112,3 @@ F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\SmartPOSv1.pdb
 F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\SmartPOSv1.genruntimeconfig.cache
 F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\ref\SmartPOSv1.dll
 F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\SmartPOSv1.csproj.Up2Date
-C:\Users\LENOVO\AppData\Local\Temp\claude\s\047816322241\scratchpad\out\SmartPOSv1.exe
-C:\Users\LENOVO\AppData\Local\Temp\claude\s\047816322241\scratchpad\out\SmartPOSv1.deps.json
-C:\Users\LENOVO\AppData\Local\Temp\claude\s\047816322241\scratchpad\out\SmartPOSv1.runtimeconfig.json
-C:\Users\LENOVO\AppData\Local\Temp\claude\s\047816322241\scratchpad\out\SmartPOSv1.runtimeconfig.dev.json
-C:\Users\LENOVO\AppData\Local\Temp\claude\s\047816322241\scratchpad\out\SmartPOSv1.dll
-C:\Users\LENOVO\AppData\Local\Temp\claude\s\047816322241\scratchpad\out\SmartPOSv1.pdb
-F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\Views\ExpressReturnableWindow.g.cs
-F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\Views\ExpressReturnableWindow.baml
