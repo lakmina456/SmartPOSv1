@@ -80,9 +80,8 @@ public sealed class DialogService
         return ShowModal(dialog) == true ? dialog.Result : null;
     }
 
-    /// <summary>Returns true when the user pressed Print (F5).</summary>
-    public bool ShowCashRegisterAmount(CashRegisterInfo register) =>
-        ShowModal(new CashRegisterAmountWindow(register)) == true;
+    public void ShowCashRegisterAmount(CashRegisterInfo register) =>
+        ShowModal(new CashRegisterAmountWindow(register));
 
     public CashTransfer? CashTransfer(string number, CashRegisterInfo from, IReadOnlyList<BusinessLocation> locations)
     {

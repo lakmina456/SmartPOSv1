@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-13, E-017.
+Last updated: 2026-12-13, E-022.
 
 - **Stack:** .NET 8 WPF, MVVM, `SmartPOSv1.csproj`. All data is in memory and resets on every start. No unit tests exist.
 - **Branch:** `main` (working tree dirty after ZIP merge; not committed).
@@ -42,7 +42,7 @@ Last updated: 2026-12-13, E-017.
 - **Parity:** 09 CSR + 10 CR Amount + 11 Cash Transfer applied (**build verified**; UI run **not**).
 - **Screens built in SmartPOS:** E-004 screens plus ZIP Set-Up hub, Items/GRN/Stock/Customers/Suppliers/
   Cash Registers/Business Locations/Employees/Access Rights/Make Payments (code-built managers).
-- **Reported "not built yet" on purpose:** Estimate (after empty check), Switch User login, printing, email/SMS,
+- **Reported "not built yet" on purpose:** Estimate (after empty check), Switch User login, email/SMS,
   Pick Message, Denomination Calculator. Set-Up hub **is built** (no longer NotBuilt).
 
 ## Open work (update this block)
@@ -118,6 +118,25 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
   Select Denomination → Currency Denominations; To Bank → Select Bank Branch.
 
 ## Entries (newest first)
+
+### E-022  2026-12-13  Claude Code (Sonnet 5.5)  Current Cash Register Amount: Print built, layout re-measured
+- **Goal:** User asked to finish the missing parts of `behaviour_map/10_Current_Cash_Register_Amount` by comparing with the original.
+  Only Print (F5) was missing ("not built yet"). User approved one click on Print in the live original.
+- **Original, live (**verified**):** Print (F5) opens the standard Windows print dialog titled "HDPOSsmartV2.SA - Print" (no preview:
+  "This app doesn't support print preview"; printer list, orientation, print to file, pages). Cancel returns to the dialog, which stays
+  open and enabled. F5 on the dialog does the same. Esc closes the dialog. Shots: `behaviour_map/10_.../screenshots/200..203_*.png`.
+  Closed the print dialog with Cancel. Never pressed its Print button, so **what the original prints is unknown** (no preview).
+- **Done in SmartPOS:** `CashRegisterAmountWindow.xaml.cs`: Print (button and F5) opens a WPF `PrintDialog` and prints a plain
+  table of the dialog's own lines; the window stays open afterwards (was: closed and said "not built yet"). `DialogService.
+  ShowCashRegisterAmount` now returns void; `BillingViewModel.ShowCashRegisterAmount` no longer calls `ReportNotBuilt`.
+  `CashRegisterAmountWindow.xaml`: width 455, label/value columns, row pitch 29/26/30/27/29, font 11.3, footer 24px buttons,
+  Total gap re-measured from `200_parity_open.png`.
+- **Checked:** `dotnet build` 0 errors / 0 warnings. Fresh SmartPOS, UIA invoke on the tile, `PrintWindow` shot compared with the
+  original shot: layout matches within a few px. Posted F5 opened "SmartPOSv1 - Print"; Cancel left the dialog open; Esc closed it (needs the
+  dialog focused, posted keys do nothing without focus). Stopped the SmartPOS and HDPOS processes I started.
+- **NOT checked:** the printed page itself (layout is my own, the original's is unknown); an actual print to a device; sub-pixel layout
+  (title bar height differs, 268 vs 255 outer, from `DialogBase` chrome, not changed); multi-register values after Change Cash Register.
+- **Left over:** if the user prints from the original once (Microsoft Print to PDF) the page layout can be copied.
 
 ### E-021  2026-12-13  Claude Code (Sonnet 5.5)  Fix the five small CSR gaps from E-020
 - **Done:** (1) Reference Number stays blank after an invoice is picked (`SalesReturnViewModel.SelectInvoice`). (2) Warehouse box

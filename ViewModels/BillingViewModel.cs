@@ -624,7 +624,7 @@ public sealed class BillingViewModel : ObservableObject
 
     private void ShowCashRegisterAmount()
     {
-        if (_dialogs.ShowCashRegisterAmount(_register)) ReportNotBuilt("Printing the cash register amount");
+        _dialogs.ShowCashRegisterAmount(_register);
         RequestEntryFocus();
     }
 
