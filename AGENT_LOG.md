@@ -32,28 +32,26 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-13, E-042.
+Last updated: 2026-12-14, E-043.
 
 - **Stack:** .NET 8 WPF, MVVM, `SmartPOSv1.csproj`. All data is in memory and resets on every start. No unit tests exist.
-- **Branch:** `main` (working tree dirty after ZIP merges; not committed). E-039 merged `SmartPOSv1-QA2.zip`; build 0/0 verified, screens NOT re-QA'd.
-- **Build:** E-038 `dotnet build` → **0/0** (**verified**).
+- **Branch:** `main` (working tree dirty after ZIP merges; not committed). E-039 merged `SmartPOSv1-QA2.zip`.
+- **Build:** E-043 `dotnet build` → **0/0** (**verified**).
 - **Strategy (user 2026-12-13):** **UI-first.** No database yet.
-- **Wave A–C:** through E-036. **Loader / icon:** E-034–E-037.
-- **Wave D:** Settings children shells + Invoice child UIA (**verified**). Estimate convert + card-slip seed keys in StoreData.
-- **Wave B Find-slip:** seeded approvals `712345` / `798001`; UIA select **verified**.
-- **Wave E start:** Set-Up `credit_card_slips` → `CreditCardSlipsView`; `measuring_units` → `MeasuringUnitsView`.
-- **Committed:** still up to `0b48ef6` on `main`. Merge from `SmartPOSv1-QA.zip` is **uncommitted**.
+- **Post-QA2 UIA (E-043):** Set-Up nav tiles built in code so they stay in the UIA tree after a page opens. Sample pages HIT: Items, Cheques, Credit Card Slips, Measuring Units, Daily Sales, Estimates, Settings→Invoice Settings, Graph. Settings hub Invoice Cancel **verified**. Switch User Confirm Yes→Login **verified** (kasun SetValue not verified).
+- **Estimates:** `Store.Estimates` now seeded (2 rows); `EstimateManagerView` Convert tile still present.
+- **Committed:** still up to `0b48ef6` on `main`.
 - **Main billing:** locked (`MainWindow.xaml`) — do not restyle unless user asks.
 
 ## Open work (update this block)
 
 Ordered by value. Remove a line when it is done, and mention it in your entry.
 
-0. **Post-E-039 QA:** walk every Set-Up function (pages 1-4), Reports, Barcode Printing, Settings, Dashboard, Pay Now + print, Estimates, SIM print tiles against the live original / screenshots; E-038 shells that QA2 replaced were not re-compared.
+0. **Post-E-039 QA (cont):** remaining Set-Up modules not in the E-043 sample (Reports, Barcode, Dashboard, Pay Now print, SIM print tiles) vs live original / screenshots. Reports still floods UIA; walk last.
 1. **UI Wave A (cont):** visual re-QA 01–08; SIM Edit load-to-billing later. Items/GRN PO/template/batch-expiry depth still deferred.
-2. **UI Wave B (cont):** Switch User Yes→Login vs original (Yes not clicked live). Estimate convert + Find-slip seed/QA done in E-038.
-3. **UI Wave C (cont):** other page-2/4 stubs remain; Reports Run is sample stand-in.
-4. **UI Wave E:** more page-2 modules (Cheques, Measuring Units, …); Settings child field depth vs screenshots; Mark Received on Credit Card Slips needs DB.
+2. **UI Wave B (cont):** Switch User Login vs original login screen (SmartPOS uses `DetailFormWindow`; original not compared live). Change login to kasun UIA SetValue not done.
+3. **UI Wave C (cont):** Reports Run is sample stand-in.
+4. **UI Wave E:** Settings child field depth vs screenshots; Estimate Convert UIA not re-run after seed.
 5. **Later (user gate):** Database — not started. PDF plain-text stand-in; GiftCard/Cheque/Bank return ledgers deferred.
 6. **Exchange picker / KOT rows:** empty until modules have sample docs.
 7. **Investigation still U:** original GiftCard radio enable rules; Accept/Print on live original only with user OK.
@@ -80,6 +78,7 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 - **Set-Up Title flip (E-038):** same HWND; Title becomes the module name when a page hosts. Wait out `Initializing` before UIA Invoke on main.
 - **CardSlip seed (E-038):** do not gate known Find-slip approvals on `CardSlips.Count == 0` — today's Card seed invoice already adds a generated slip.
+- **Set-Up nav UIA (E-043):** `ItemsControl` + custom `NavTile` templates drop sibling tiles from the UIA tree after Host shows a DataGrid. Build the tiles in a `WrapPanel` in `ShowNav`. Page dots need unique names (`Set-Up Page 2`), not `2`.
 - **The original is a WinForms app.** Its toolbar tiles are not windows. Read them with MSAA (`IAccessible`);
   UI Automation shows only one pane. The helper is `tools/hdpos-audit/msaa.cs.txt`.
 - **Window order:** `EnumWindows` lists top-most first. "The front dialog" is the first item, not the last.
@@ -124,6 +123,22 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
   `Assets/app.ico` only as `ApplicationIcon` in the csproj. Regenerate with `python -I Assets/Toolbar/make_icons.py app`.
 
 ## Entries (newest first)
+
+### E-043  2026-12-14  Cursor (Composer / Grok Build)  Post-QA2 Set-Up UIA nav + sample walk + Switch User + estimate seed
+- **Goal:** continue after E-039/E-042: QA Set-Up pages, Settings Invoice, Switch User.
+- **Done:**
+  - Set-Up side tiles / page dots are real `Button`s in `WrapPanel`/`StackPanel` (`SetUpWindow`), not `ItemsControl` DataTemplates. After a manager page opens, UIA was dropping page dots and sibling tiles (only Search/Reorder/selected Items remained).
+  - Page dots named `Set-Up Page n`; footer `Go Back To Main Screen`; search/reorder names; Settings hub `AutomationProperties.Name` on each tile.
+  - Ctrl+F search of functions works with a page already open (was Welcome-only).
+  - Seeded two `Store.Estimates` so `EstimateManagerView` is not empty (QA2 table seed did not fill this list).
+  - Scripts: `tools/hdpos-audit/wave_e_setup_walk.ps1`, `wave_e_switch_user.ps1`. Shots in `reports/wave_e_qa/`.
+- **Checked:**
+  - `dotnet build` → 0/0 (**verified**).
+  - Walk HIT: Items, Cheques (1 cheque), Credit Card Slips, Measuring Units (9 units), Daily Sales, Estimates (2 after seed), Settings, Invoice Settings Cancel, Graph. Go Back **verified**.
+  - Switch User: Confirm? text + No; Yes → Login (Admin) → F8; status "Switched user to Admin" (**verified**). Typing kasun **not done** (script SetValue quoting).
+  - Pixel compare vs HDPOS / investigation shots **not done**. Reports / Barcode / DashBoard **not opened**. Estimate Convert after seed **not clicked**.
+- **Left over / next:** remaining Set-Up modules + Reports UIA; Switch User vs original login chrome; Settings field depth; Estimate Convert UIA.
+- **Gotcha:** `ItemsControl` nav tiles vanish from UIA once Host has a DataGrid. Do not walk Reports first (huge button tree). `Open-Mod | Out-Null` swallows `Log` Write-Output; read the log file.
 
 ### E-042  2026-12-13  Claude Code (Sonnet 5.5)  Express Pay: Returnable Amount dialog restored after the QA2 merge
 - **Bug:** after E-039 F5 saved at once. The QA2 side of the `ExpressPay` conflict had no `ExpressReturnable` call, so the

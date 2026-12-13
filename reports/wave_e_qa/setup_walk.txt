@@ -1,0 +1,17 @@
+﻿
+MAIN|SmartPOS
+SETUP|Set-Up|4916496
+MOD|Items|HIT|Items|page=OK|inv=OK
+MOD|Cheques|HIT|Cheques|page=OK|inv=OK
+MOD|Credit Card Slips|HIT|Credit Card Slips|page=OK|inv=OK
+MOD|Measuring Units|HIT|Measuring Units|page=OK|inv=OK
+MOD|Daily Sales|HIT|Daily Sales|page=OK|inv=OK
+MOD|Estimates|HIT|Estimates|page=OK|inv=OK
+MOD|Settings|HIT|Settings|page=OK|inv=OK
+HUB|Settings
+INVOICE_INVOKE|OK
+CHILD|Invoice Settings
+CHILD|Cancel
+MOD|Graph|HIT|Graph|page=OK|inv=OK
+GOBACK|OK
+DONE

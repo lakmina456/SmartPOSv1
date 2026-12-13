@@ -1131,6 +1131,7 @@ public sealed class SettingsHubView : UserControl
                 BorderBrush = new SolidColorBrush(Color.FromRgb(0x55, 0x55, 0x55)), HorizontalContentAlignment = HorizontalAlignment.Stretch, Padding = new Thickness(0),
                 ToolTip = caption, Focusable = true,
             };
+            System.Windows.Automation.AutomationProperties.SetName(button, caption);
             button.Click += (_, _) => SettingsDialogs.Open(Window.GetWindow(this)!, store, id, rearrange);
             grid.Children.Add(button);
         }

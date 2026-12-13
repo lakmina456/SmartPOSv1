@@ -79,39 +79,20 @@
             <!-- Search (Ctrl+F) and Setup Button Reorder Manager. In search mode a box opens to their left. -->
             <DockPanel DockPanel.Dock="Top" Height="24" Margin="0,2,6,0">
                 <Button DockPanel.Dock="Right" Style="{StaticResource SmallTile}" Content="/Assets/Toolbar/su_reorder.png"
-                        Margin="8,0,0,0" ToolTip="Setup Button Reorder Manager" Click="Reorder_Click"/>
+                        Margin="8,0,0,0" ToolTip="Setup Button Reorder Manager"
+                        AutomationProperties.Name="Setup Button Reorder Manager" Click="Reorder_Click"/>
                 <Button DockPanel.Dock="Right" Style="{StaticResource SmallTile}" Content="/Assets/Toolbar/su_search.png"
-                        ToolTip="Search functions (Ctrl+F)" Click="SearchTile_Click"/>
+                        ToolTip="Search functions (Ctrl+F)" AutomationProperties.Name="Search functions"
+                        Click="SearchTile_Click"/>
                 <TextBox x:Name="SearchBox" HorizontalAlignment="Left" Width="77" Height="16" Margin="55,0,8,0" Padding="0"
                          FontSize="11" BorderBrush="#7A7A7A" Visibility="Collapsed"
                          TextChanged="SearchBox_TextChanged" PreviewKeyDown="SearchBox_PreviewKeyDown"/>
             </DockPanel>
-            <ItemsControl x:Name="PageDots" DockPanel.Dock="Top" Height="38" Margin="0,4,0,0" HorizontalAlignment="Center" Focusable="False">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center"/>
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <Button Style="{StaticResource SetUpPageDot}" Content="{Binding Number}" Tag="{Binding IsCurrentText}"
-                                ToolTip="{Binding ToolTip}" AutomationProperties.Name="{Binding Number}" Click="PageDot_Click"/>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
+            <StackPanel x:Name="PageDots" DockPanel.Dock="Top" Height="38" Margin="0,4,0,0" Orientation="Horizontal"
+                        HorizontalAlignment="Center" Focusable="False"/>
             <!-- A faint network-activity trace sits at the very bottom-left in the reference; it is the shell's, not drawn here. -->
-            <ItemsControl x:Name="NavList" Margin="4,7,0,0" Focusable="False" KeyboardNavigation.DirectionalNavigation="Contained">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <WrapPanel Width="196" Orientation="Horizontal"/>
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <Button Style="{StaticResource NavTile}" Click="NavTile_Click"/>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
+            <WrapPanel x:Name="NavList" Margin="4,7,0,0" Width="196" Focusable="False"
+                       KeyboardNavigation.DirectionalNavigation="Contained"/>
         </DockPanel>
 
         <!-- ================= Open function ================= -->
@@ -129,7 +110,7 @@
         <!-- ================= Footer ================= -->
         <DockPanel Grid.Row="1" Grid.Column="1" Margin="6,6,4,4">
             <Button DockPanel.Dock="Left" Width="29" Height="40" Margin="0,0,8,0" ToolTip="Close the open function"
-                    Cursor="Hand" Click="Back_Click">
+                    AutomationProperties.Name="Close the open function" Cursor="Hand" Click="Back_Click">
                 <Button.Template>
                     <ControlTemplate TargetType="Button">
                         <Border CornerRadius="3" Background="{StaticResource SetUpBackBrush}">
@@ -150,7 +131,7 @@
             <Button DockPanel.Dock="Right" Style="{StaticResource SetUpFooterButton}" Background="{StaticResource SetUpGreenBrush}"
                     Margin="0" Content="About Us" Click="About_Click"/>
             <Button DockPanel.Dock="Right" Style="{StaticResource SetUpFooterButton}" Background="{StaticResource SetUpGreenBrush}"
-                    Margin="0,0,6,0" Click="MainScreen_Click">
+                    Margin="0,0,6,0" Click="MainScreen_Click" AutomationProperties.Name="Go Back To Main Screen">
                 <TextBlock Text="Go Back To&#x0a;Main Screen"/>
             </Button>
             <Button DockPanel.Dock="Right" Style="{StaticResource SetUpFooterButton}" Background="{StaticResource SetUpGreenBrush}"

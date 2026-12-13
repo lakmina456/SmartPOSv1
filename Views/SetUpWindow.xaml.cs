@@ -20,6 +20,7 @@ public sealed record SetUpPageDot(int Number, bool IsCurrent)
 {
     public string IsCurrentText => IsCurrent ? "True" : "False";
     public string ToolTip => $"Page {Number} (Ctrl+PageUp / Ctrl+PageDown)";
+    public string AutomationName => $"Set-Up Page {Number}";
 }
 
 /// <summary>
@@ -55,9 +56,31 @@ public partial class SetUpWindow : Window
     {
         Layout.Page = Math.Clamp(Layout.Page, 0, Layout.PageCount - 1);
         IReadOnlyList<SetUpModule> modules = _searchMode ? Matches(SearchBox.Text) : Layout.PageItems(Layout.Page);
-        NavList.ItemsSource = modules.Select(m => new SetUpNavItem(m, m.Id == _selectedId)).ToList();
+        NavList.Children.Clear();
+        foreach (var item in modules.Select(m => new SetUpNavItem(m, m.Id == _selectedId)))
+        {
+            var button = new Button { DataContext = item, Style = (Style)Resources["NavTile"] };
+            System.Windows.Automation.AutomationProperties.SetName(button, item.Module.Caption);
+            button.Click += NavTile_Click;
+            NavList.Children.Add(button);
+        }
         PageDots.Visibility = _searchMode ? Visibility.Hidden : Visibility.Visible;
-        PageDots.ItemsSource = Enumerable.Range(0, Layout.PageCount).Select(i => new SetUpPageDot(i + 1, i == Layout.Page)).ToList();
+        PageDots.Children.Clear();
+        foreach (var i in Enumerable.Range(0, Layout.PageCount))
+        {
+            var dot = new SetUpPageDot(i + 1, i == Layout.Page);
+            var button = new Button
+            {
+                DataContext = dot,
+                Content = dot.Number,
+                Tag = dot.IsCurrentText,
+                ToolTip = dot.ToolTip,
+                Style = (Style)FindResource("SetUpPageDot"),
+            };
+            System.Windows.Automation.AutomationProperties.SetName(button, dot.AutomationName);
+            button.Click += PageDot_Click;
+            PageDots.Children.Add(button);
+        }
     }
 
     /// <summary>Search looks at the shown functions only (0227: "loyalty" finds nothing while Loyalty Points is hidden).</summary>
@@ -114,8 +137,8 @@ public partial class SetUpWindow : Window
                 SetSearchMode(false);
                 e.Handled = true;
                 break;
-            case Key.Enter when NavList.ItemsSource is IList<SetUpNavItem> { Count: > 0 } items:
-                Open(items[0].Module);
+            case Key.Enter when NavList.Children.Count > 0 && NavList.Children[0] is Button { DataContext: SetUpNavItem first }:
+                Open(first.Module);
                 e.Handled = true;
                 break;
             case Key.Down:
@@ -127,8 +150,7 @@ public partial class SetUpWindow : Window
 
     private void FocusFirstTile()
     {
-        if (NavList.ItemContainerGenerator.ContainerFromIndex(0) is ContentPresenter presenter &&
-            VisualTreeHelperFirst<Button>(presenter) is { } button)
+        if (NavList.Children.Count > 0 && NavList.Children[0] is Button button)
             button.Focus();
     }
 
@@ -301,7 +323,7 @@ public partial class SetUpWindow : Window
     private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
     {
         var ctrl = Keyboard.Modifiers == ModifierKeys.Control;
-        if (ctrl && e.Key == Key.F && Host.Content == WelcomePage)
+        if (ctrl && e.Key == Key.F)
         {
             SetSearchMode(true);
             e.Handled = true;

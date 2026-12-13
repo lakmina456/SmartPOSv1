@@ -110,6 +110,13 @@ public sealed partial class StoreData
         SeedEmployees();
         SeedStockLedger();
         SeedSetUpData();
+        // Billing Estimates page (`EstimateManagerView`) reads `Estimates`, not the TablePage seed rows.
+        SaveEstimate($"{drawer.Location.DocumentPrefix}-E{NextEstimateNumber:00000}",
+            [new InvoiceLine(catalog.FindByCode("T00071")!, 2), new InvoiceLine(catalog.FindByCode("T00080")!, 1)],
+            0, "C00002", drawer, today.AddDays(-4).AddHours(15), note: "Counter quotation");
+        SaveEstimate($"{drawer.Location.DocumentPrefix}-E{NextEstimateNumber:00000}",
+            [new InvoiceLine(catalog.FindByCode("T00077")!, 1), new InvoiceLine(catalog.FindByCode("T00076")!, 2)],
+            0, "C00006", drawer, today.AddHours(9).AddMinutes(30), note: "");
         foreach (var c in Customers) c.SplitName();
         _seeding = false;
     }
