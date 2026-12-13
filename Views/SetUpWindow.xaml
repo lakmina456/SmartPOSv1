@@ -15,6 +15,7 @@
             <Setter Property="Height" Value="76"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="ToolTip" Value="{Binding Module.Caption}"/>
+            <Setter Property="AutomationProperties.Name" Value="{Binding Module.Caption}"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
@@ -94,7 +95,7 @@
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <Button Style="{StaticResource SetUpPageDot}" Content="{Binding Number}" Tag="{Binding IsCurrentText}"
-                                ToolTip="{Binding ToolTip}" Click="PageDot_Click"/>
+                                ToolTip="{Binding ToolTip}" AutomationProperties.Name="{Binding Number}" Click="PageDot_Click"/>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>

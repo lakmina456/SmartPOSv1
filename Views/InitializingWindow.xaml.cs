@@ -3,78 +3,60 @@ using System.Windows.Threading;
 
 namespace SmartPOSv1.Views;
 
+/// <summary>Why the Initializing loader is up — picks one status line; text never changes while shown.</summary>
+public enum BusyKind
+{
+    Startup,
+    AccessCheck,
+    Backup,
+    Restore,
+}
+
 /// <summary>
-/// HDPOS-style busy / access-check loader: blue "Initializing" caption, white body, no close button.
-/// Flash for short access checks; Run for work that updates the status (startup, backup).
+/// HDPOS-style busy loader only: caption stays "Initializing", one status line, no progress bar / multi-step chatter.
 /// </summary>
 public partial class InitializingWindow : Window
 {
-    public InitializingWindow(string caption, string status, bool showProgress = false)
+    private InitializingWindow(string status)
     {
         InitializeComponent();
-        CaptionText.Text = caption;
-        Title = caption;
         StatusText.Text = status;
-        ProgressBar.Visibility = showProgress ? Visibility.Visible : Visibility.Collapsed;
     }
 
-    public string Status
+    /// <summary>One line for the kind. Access checks need <paramref name="area"/> (e.g. Set-Up - Databases).</summary>
+    public static string StatusFor(BusyKind kind, string? area = null) => kind switch
     {
-        get => StatusText.Text;
-        set => StatusText.Text = value;
-    }
+        BusyKind.AccessCheck when !string.IsNullOrWhiteSpace(area) =>
+            $"Checking for Access to \"{area}\"",
+        BusyKind.AccessCheck => "Checking for Access...",
+        BusyKind.Backup => "Please wait...",
+        BusyKind.Restore => "Please wait...",
+        _ => "Please wait...",
+    };
 
-    public double Progress
-    {
-        get => ProgressBar.Value;
-        set
-        {
-            ProgressBar.Visibility = Visibility.Visible;
-            ProgressBar.IsIndeterminate = false;
-            ProgressBar.Value = Math.Clamp(value, 0, 100);
-        }
-    }
+    /// <summary>Brief access-check flash (Set-Up hub / function). No other messages.</summary>
+    public static void FlashAccess(Window? owner, string area, int milliseconds = 350) =>
+        Flash(owner, BusyKind.AccessCheck, area, milliseconds);
 
-    public void SetIndeterminate(bool on)
+    /// <summary>Show loader with one fixed line, wait, close.</summary>
+    public static void Flash(Window? owner, BusyKind kind, string? area = null, int milliseconds = 350)
     {
-        ProgressBar.Visibility = Visibility.Visible;
-        ProgressBar.IsIndeterminate = on;
-    }
-
-    /// <summary>Brief access-check flash, matching "Checking for Access to \"…\"".</summary>
-    public static void FlashAccess(Window? owner, string area, int milliseconds = 380)
-    {
-        var status = $"Checking for Access to \"{area}\"";
-        Flash(owner, "Initializing", status, milliseconds);
-    }
-
-    /// <summary>Shows the loader for a short fixed time, then closes (nested dispatcher frame).</summary>
-    public static void Flash(Window? owner, string caption, string status, int milliseconds = 380)
-    {
-        var window = Create(owner, caption, status, showProgress: false);
+        var window = Create(owner, StatusFor(kind, area));
         window.Show();
-        Wait(window, milliseconds);
+        Wait(milliseconds);
         window.Close();
     }
 
-    /// <summary>
-    /// Shows the loader, runs <paramref name="work"/> on the UI thread with a reporter for status / percent,
-    /// then closes. Use for startup and Backup / Restore.
-    /// </summary>
-    public static void Run(Window? owner, string caption, string firstStatus, Action<Action<string, double?>> work,
-        bool showProgress = false)
+    /// <summary>Show loader, run work once (status stays put), then close. For startup / backup / restore.</summary>
+    public static void While(Window? owner, BusyKind kind, Action work, string? area = null, int? holdMs = null)
     {
-        var window = Create(owner, caption, firstStatus, showProgress);
+        var window = Create(owner, StatusFor(kind, area));
         window.Show();
         Pump();
         try
         {
-            work((status, percent) =>
-            {
-                window.Status = status;
-                if (percent is { } p) window.Progress = p;
-                Pump();
-            });
+            work();
+            if (holdMs is > 0) Wait(holdMs.Value);
         }
         finally
         {
@@ -82,26 +64,9 @@ public partial class InitializingWindow : Window
         }
     }
 
-    /// <summary>Simulated multi-step progress with timed status lines (UI-first; no real I/O).</summary>
-    public static void RunSteps(Window? owner, string caption, IReadOnlyList<(string Status, int Ms, double? Percent)> steps)
+    private static InitializingWindow Create(Window? owner, string status)
     {
-        if (steps.Count == 0) return;
-        var showProgress = steps.Any(s => s.Percent is not null);
-        var window = Create(owner, caption, steps[0].Status, showProgress);
-        if (steps[0].Percent is { } first) window.Progress = first;
-        window.Show();
-        foreach (var step in steps)
-        {
-            window.Status = step.Status;
-            if (step.Percent is { } p) window.Progress = p;
-            Wait(window, step.Ms);
-        }
-        window.Close();
-    }
-
-    private static InitializingWindow Create(Window? owner, string caption, string status, bool showProgress)
-    {
-        var window = new InitializingWindow(caption, status, showProgress);
+        var window = new InitializingWindow(status);
         if (owner is { IsVisible: true })
         {
             window.Owner = owner;
@@ -114,7 +79,7 @@ public partial class InitializingWindow : Window
         return window;
     }
 
-    private static void Wait(Window window, int milliseconds)
+    private static void Wait(int milliseconds)
     {
         if (milliseconds <= 0)
         {
@@ -134,7 +99,6 @@ public partial class InitializingWindow : Window
         };
         timer.Start();
         Dispatcher.PushFrame(frame);
-        _ = window;
     }
 
     private static void Pump() =>

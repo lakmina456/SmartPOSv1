@@ -32,14 +32,14 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-13, E-034.
+Last updated: 2026-12-13, E-037.
 
 - **Stack:** .NET 8 WPF, MVVM, `SmartPOSv1.csproj`. All data is in memory and resets on every start. No unit tests exist.
 - **Branch:** `main` (working tree dirty after ZIP merge; not committed).
-- **Build:** E-034 `dotnet build` → **0/0** (**verified**).
+- **Build:** E-037 `dotnet build` → **0/0** (**verified**).
 - **Strategy (user 2026-12-13):** **UI-first.** No database yet.
-- **Wave A:** done through E-032 (Items/GRN shells). **Wave B:** Estimates + Switch User login + Find-slip (E-033).
-- **Initializing loader (E-034):** HDPOS-style blue-caption busy dialog on startup, Set-Up access checks, Backup/Restore steps.
+- **Wave A–B:** through E-033. **Loader:** E-034/E-035. **Wave C:** Reports / Barcode / Settings hub (E-036).
+- **App icon:** E-037 — `Window.Icon` uses `Assets/logo.png` (256); EXE uses multi-size `Assets/app.ico`.
 - **Committed:** still up to `0b48ef6` on `main`. Merge from `SmartPOSv1-QA.zip` is **uncommitted**.
 - **Main billing:** locked (`MainWindow.xaml`) — do not restyle unless user asks.
 
@@ -48,8 +48,8 @@ Last updated: 2026-12-13, E-034.
 Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 1. **UI Wave A (cont):** visual re-QA 01–08; SIM Edit load-to-billing later. Items/GRN PO/template/batch-expiry depth still deferred.
-2. **UI Wave B (cont):** Estimate → convert-to-invoice / add-from-billing polish; Switch User with bill-in-progress rule if original differs (still U).
-3. **UI Wave C:** Set-Up placeholders (Reports, Barcode, Settings hub, pages 2–4).
+2. **UI Wave B (cont):** Estimate convert-to-invoice; Switch User Yes→Login vs original (Yes not clicked live); Find-slip with slips.
+3. **UI Wave C (cont):** other page-2/4 stubs remain; Reports Run is sample stand-in.
 4. **UI Wave D–E:** Settings children; hidden modules.
 5. **Later (user gate):** Database — not started. PDF plain-text stand-in; GiftCard/Cheque/Bank return ledgers deferred.
 6. **Exchange picker / KOT rows:** empty until modules have sample docs.
@@ -114,8 +114,45 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Cash Register Amount Details:** Esc **does** close (E-007/first CLOSED claim that Esc fails was wrong).
 - **Add New Cash Transfer:** Esc closes (no Confirm); empty Save → `Please specify 'Adjustment Cash Register'.`;
   Select Denomination → Currency Denominations; To Bank → Select Bank Branch.
+- **WPF Window.Icon + .ico:** `BitmapImage` on an `.ico` often loads the 16×16 frame. Taskbar then shows a tiny
+  blurry cart inside the Win11 button. Use `Assets/logo.png` for `AppIcon` / `Window.Icon`; keep multi-size
+  `Assets/app.ico` only as `ApplicationIcon` in the csproj. Regenerate with `python -I Assets/Toolbar/make_icons.py app`.
 
 ## Entries (newest first)
+
+### E-037  2026-12-13  Cursor (Composer)  Fix taskbar app icon (PNG Window.Icon + multi-size ICO)
+- **Goal:** User screenshot — taskbar logo tiny / padded / soft; fix properly and apply elsewhere suitable.
+- **Done:**
+  - Root cause: `Theme.xaml` `AppIcon` was `BitmapImage` on `Assets/app.ico` → WPF picks 16×16 → taskbar upscales.
+  - `AppIcon` + `LogoImage` now load `Assets/logo.png` at 256 (`DecodePixelWidth=256`). Covers MainWindow,
+    DialogWindow style (all dialogs / Set-Up title bar), PictorialBilling.
+  - Regenerated full-bleed `Assets/logo.png` + multi-size `Assets/app.ico` (16/20/24/32/40/48/64/128/256) via
+    new `app_mark` / `write_app_icons` and `python -I Assets/Toolbar/make_icons.py app`.
+  - Documented in `AGENTS.md` §2 and Gotchas.
+- **Checked:** `dotnet build` → **0/0** after killing locked `SmartPOSv1` (**verified**). Asset sizes verified with Pillow.
+  Did **not** capture a live taskbar screenshot after relaunch (user must restart app to see it).
+- **Left over / next:** User restart SmartPOS; if a pinned shortcut still shows old art, unpin/re-pin or clear
+  icon cache. Header `logo_round.png` unchanged (round badge, not taskbar).
+
+### E-036  2026-12-13  Cursor (Composer)  Wave C shells + Wave B/C QA
+- **Goal:** User asked continue + QA. Wave C Reports/Barcode/Settings shells; QA Wave B empty paths vs live HDPOS + SmartPOS.
+- **Done:**
+  - `ReportsManagerView`, `BarcodePrintingView`, `SettingsHubView`; wired in `SetUpWindow`.
+  - `AutomationProperties.Name` on Set-Up nav tiles + page dots.
+  - QA: `tools/hdpos-audit/wave_bc_qa.ps1`, `wave_c_page3_qa.ps1`; artifacts `reports/wave_bc_qa/`.
+- **Checked (verified):**
+  - HDPOS empty F11 → Information `There is no invoice in progress.`; Switch User Confirm? body match → No.
+  - SmartPOS empty F11 / Switch User Confirm+No match.
+  - SmartPOS Set-Up: Reports (sample list), Barcode Printing (`Total Records : 0`), Settings (tile grid), Estimates (`Total Records : 0`).
+  - `dotnet build` → **0/0**.
+- **NOT checked:** F11 with lines / Pay Now Save Estimate; Switch User Yes→Login; Find-slip with card slips; pixel crop vs HDPOS Reports/Settings.
+- **Left over / next:** Wave D Settings children; Estimate convert-to-invoice; Find-slip with slips.
+
+### E-035  2026-12-13  Cursor (Composer)  Initializing loader = busy only (no text spam)
+- **Goal:** User: stop cycling other status texts; loader only; smarter.
+- **Done:** `InitializingWindow` rewritten — caption fixed `Initializing`, one `BusyKind` status (`Please wait...` or access-check line), no ProgressBar / RunSteps. Startup + Backup/Restore use `While` with static text. Set-Up access flash only on first open of a function (re-select instant).
+- **Checked:** `dotnet build` → **0/0** (**verified**). UI not run.
+- **Left over / next:** Visual timing QA vs original flash length.
 
 ### E-034  2026-12-13  Cursor (Composer)  HDPOS Initializing loader (startup / Set-Up / backup)
 - **Goal:** Apply original "Initializing" busy dialog (blue caption, white body, no close) to SmartPOS startup, Set-Up access checks, and Backup (user screenshot + enhance).

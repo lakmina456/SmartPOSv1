@@ -1,0 +1,21 @@
+﻿
+=== HDPOS (safe) ===
+HDPOS|Estimate_F11_empty|TITLE|Information|MSG|There is no invoice in progress.
+HDPOS|SwitchUser_Confirm|TITLE|Confirm?|MSG|Are you sure, you want to switch the user ?
+HDPOS|SwitchUser_No|CLOSED
+=== SmartPOS ===
+SmartPOS|MAIN|3802590
+SmartPOS|Estimate_F11_empty|TITLE|Information|MSG| || There is no invoice in progress. || OK
+SmartPOS|SwitchUser_Confirm|TITLE|Confirm?|MSG| || Are you sure, you want to switch the user ? || Yes || No
+SmartPOS|SwitchUser_No|CLOSED
+SmartPOS|SetUp|TITLE|Set-Up
+SmartPOS|Open|Reports|invoked=True|title=Reports
+SmartPOS|Open|Barcode Printing|invoked=True|title=Barcode Printing
+SmartPOS|Open|Settings|invoked=False|title=Barcode Printing
+SmartPOS|Open|Estimates|invoked=False|title=Barcode Printing
+SmartPOS|SetUp|CLOSED
+=== DONE ===
+
+=== SmartPOS page3 (wave_c_page3_qa) ===
+SETTINGS|title=Settings|shot=05_settings.png
+ESTIMATES|title=Estimates|shot=05_estimates.png|Total Records : 0

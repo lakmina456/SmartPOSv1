@@ -155,8 +155,12 @@ public partial class SetUpWindow : Window
     /// <summary>Opens a function: inside the window when built here, in its own window when built earlier, else a placeholder.</summary>
     public void Open(SetUpModule module)
     {
-        // Original flashes Initializing with "Checking for Access to \"Set-Up - …\"" before the function opens.
-        InitializingWindow.FlashAccess(this, $"Set-Up - {AccessAreaName(module)}");
+        // Loader only on first open of a function (or external window). Re-selecting an already-open page is instant.
+        var needsAccessCheck = _context.OpenExisting.ContainsKey(module.Id)
+            || IsManagerWindow(module.Id)
+            || !_openedPages.ContainsKey(module.Id);
+        if (needsAccessCheck)
+            InitializingWindow.FlashAccess(this, $"Set-Up - {AccessAreaName(module)}");
 
         if (_context.OpenExisting.TryGetValue(module.Id, out var openWindow))
         {
@@ -186,20 +190,22 @@ public partial class SetUpWindow : Window
         _ => module.Caption,
     };
 
+    private static bool IsManagerWindow(string id) =>
+        id is "categories" or "tax_management" or "stock_ledger";
+
     /// <summary>
     /// Functions whose screen is a window of its own (the pickers of 07_Items and 08_GRN_Purchase, opened here as
     /// managers): Categories (0055), Tax Management (0056) and the Stock Ledger (09/0070) for all items.
     /// </summary>
     private bool OpenManagerWindow(string id)
     {
-        Window? window = id switch
+        if (!IsManagerWindow(id)) return false;
+        Window window = id switch
         {
             "categories" => new CategoryManagerWindow(_context.Catalog, isPicker: false),
             "tax_management" => new TaxManagerWindow(_context.Catalog, false),
-            "stock_ledger" => new StockLedgerWindow(_context, null, null),
-            _ => null,
+            _ => new StockLedgerWindow(_context, null, null),
         };
-        if (window is null) return false;
         window.Owner = this;
         window.ShowDialog();
         // The page on show may list what the manager changed (an item's category, a GRN's supplier).
@@ -223,6 +229,9 @@ public partial class SetUpWindow : Window
         "employees" => new EmployeeManagerView(_context.Store) { Register = _context.Register },
         "access_rights" => new AccessRightsView(_context),
         "estimates" => new EstimateManagerView(_context),
+        "reports" => new ReportsManagerView(_context),
+        "barcode_printing" => new BarcodePrintingView(_context),
+        "settings" => new SettingsHubView(_context),
         _ => new SetUpPlaceholderView(module),
     };
 
@@ -242,27 +251,14 @@ public partial class SetUpWindow : Window
 
     private void Backup_Click(object sender, RoutedEventArgs e)
     {
-        InitializingWindow.RunSteps(this, "Initializing",
-        [
-            ("Preparing backup...", 280, 5),
-            ("Checking data store...", 320, 30),
-            ("Backing up session data... 55%", 360, 55),
-            ("Backing up session data... 85%", 300, 85),
-            ("Finalizing backup...", 260, 100),
-        ]);
+        InitializingWindow.While(this, BusyKind.Backup, () => { }, holdMs: 450);
         MessageWindow.ShowInfo(this, "Backup Database",
             "SmartPOS keeps this session's data in memory, so there is no database file to write yet. Backup will save a real file once a database is connected.");
     }
 
     private void Restore_Click(object sender, RoutedEventArgs e)
     {
-        InitializingWindow.RunSteps(this, "Initializing",
-        [
-            ("Preparing restore...", 280, 10),
-            ("Checking for Access to \"Restore Database\"", 340, 40),
-            ("Reading backup...", 320, 70),
-            ("Restore is not available yet...", 280, 100),
-        ]);
+        InitializingWindow.While(this, BusyKind.Restore, () => { }, holdMs: 450);
         MessageWindow.ShowInfo(this, "Restore Database", "Restoring a database backup is not built yet.");
     }
 

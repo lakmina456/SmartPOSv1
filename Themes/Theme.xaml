@@ -12,8 +12,12 @@
     <FontFamily x:Key="ButtonFont">Arial</FontFamily>
     <FontFamily x:Key="GridFont">Verdana</FontFamily>
     <FontFamily x:Key="IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
-    <BitmapImage x:Key="AppIcon" UriSource="pack://application:,,,/Assets/app.ico"/>
-    <BitmapImage x:Key="LogoImage" UriSource="pack://application:,,,/Assets/logo.png"/>
+    <!-- Window.Icon must be a PNG: BitmapImage on .ico often picks the 16x16 frame and the
+         taskbar shows a tiny blurry cart. Assets/app.ico stays as ApplicationIcon for the EXE. -->
+    <BitmapImage x:Key="AppIcon" UriSource="pack://application:,,,/Assets/logo.png"
+                 DecodePixelWidth="256" CacheOption="OnLoad"/>
+    <BitmapImage x:Key="LogoImage" UriSource="pack://application:,,,/Assets/logo.png"
+                 DecodePixelWidth="256" CacheOption="OnLoad"/>
 
     <!-- Surfaces and text -->
     <SolidColorBrush x:Key="WindowBrush" Color="#FFFFFF"/>

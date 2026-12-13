@@ -1,8 +1,10 @@
-"""Draws the billing-screen toolbar tiles (modes: main, sim, flow, setup), dialog tool bar tiles, gear button, round logo and the
-Pictorial Billing product pictures (written to ../Products).
+"""Draws the billing-screen toolbar tiles (modes: main, sim, flow, setup, app), dialog tool bar tiles,
+gear button, round logo, Windows app icon (../app.ico + ../logo.png) and the Pictorial Billing
+product pictures (written to ../Products).
 
 Original artwork in the style of classic retail POS tool strips: a coloured, slightly glossy rounded
 tile with a full-colour pictogram. Run with: python -I make_icons.py  (writes PNGs next to this file).
+App / taskbar icons: python -I make_icons.py app
 """
 import math
 import os
@@ -294,6 +296,79 @@ def logo_round():
     for x in (0.45, 0.67):
         d.ellipse((*P(x - 0.045, 0.66), *P(x + 0.045, 0.75)), fill=wh)
     return im
+
+
+def app_mark(size, *, simple=False):
+    """Full-bleed Windows app mark: red rounded plate + white cart.
+
+    Drawn edge-to-edge (tiny margin) so the taskbar / Explorer tile does not look like a
+    padded favicon. ``simple`` thickens the cart for 16–24px sizes.
+    """
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+
+    def u(x, y):
+        return (x * size, y * size)
+
+    m = size * 0.015
+    radius = size * (0.16 if size >= 48 else 0.14)
+    d.rounded_rectangle((m, m, size - m, size - m), radius=radius, fill=rgb("#B11F24"))
+    # Slight top face so the plate matches logo_round without eating into the cart.
+    inset = size * 0.03
+    d.rounded_rectangle(
+        (m + inset, m + inset, size - m - inset, size - m - size * 0.08),
+        radius=radius * 0.85,
+        fill=rgb("#C4363A"),
+    )
+    wh = rgb("#FFFFFF")
+    stroke = max(2, int(size * (0.10 if simple else 0.07)))
+    thin = max(1, int(stroke * 0.55))
+
+    # Handle + basket frame (unit coords keep the cart large on the plate).
+    d.line([u(0.20, 0.30), u(0.30, 0.30), u(0.38, 0.64), u(0.78, 0.64)],
+           fill=wh, width=stroke, joint="curve")
+    basket = [u(0.32, 0.36), u(0.82, 0.36), u(0.76, 0.58), u(0.36, 0.58)]
+    d.polygon(basket, outline=wh, width=stroke)
+    if not simple:
+        for x in (0.44, 0.56, 0.68):
+            d.line([u(x, 0.36), u(x - 0.015, 0.58)], fill=wh, width=thin)
+        d.line([u(0.34, 0.47), u(0.78, 0.47)], fill=wh, width=thin)
+    wheel_r = 0.055 if simple else 0.048
+    for x in (0.44, 0.70):
+        d.ellipse([u(x - wheel_r, 0.68), u(x + wheel_r, 0.68 + 2 * wheel_r)], fill=wh)
+    return im
+
+
+def write_app_icons():
+    """Write Assets/logo.png (window / WPF Icon) and Assets/app.ico (EXE ApplicationIcon).
+
+    WPF BitmapImage on an .ico often picks the 16x16 frame, which makes the taskbar icon tiny
+    and blurry. Window.Icon must use the PNG; the multi-size ICO is for the compiled EXE.
+    """
+    assets = os.path.normpath(os.path.join(OUT, ".."))
+    os.makedirs(assets, exist_ok=True)
+    # Master PNG for Window.Icon / in-app use (sharp at any DPI).
+    logo = app_mark(1024).resize((256, 256), Image.LANCZOS)
+    logo_path = os.path.join(assets, "logo.png")
+    logo.save(logo_path, format="PNG")
+
+    # Windows shell sizes (taskbar, Explorer, Alt+Tab, shortcuts).
+    ico_sizes = (16, 20, 24, 32, 40, 48, 64, 128, 256)
+    frames = []
+    for sz in ico_sizes:
+        if sz <= 24:
+            frames.append(app_mark(sz * 8, simple=True).resize((sz, sz), Image.LANCZOS))
+        else:
+            frames.append(app_mark(sz * 4).resize((sz, sz), Image.LANCZOS))
+    ico_path = os.path.join(assets, "app.ico")
+    # Largest first; Pillow embeds every frame listed in sizes=.
+    frames[-1].save(
+        ico_path,
+        format="ICO",
+        sizes=[(s, s) for s in ico_sizes],
+        append_images=frames[:-1],
+    )
+    return logo_path, ico_path, ico_sizes
 
 
 # ---------------------------------------------------------------------------------------------
@@ -1879,6 +1954,10 @@ def stock_customer_tiles():
 
 if __name__ == "__main__":
     import sys
+    if "app" in sys.argv[1:]:  # EXE + window icon (any OS): Assets/app.ico + Assets/logo.png
+        logo_path, ico_path, sizes = write_app_icons()
+        print("wrote", logo_path, "and", ico_path, "sizes", ",".join(str(s) for s in sizes))
+        sys.exit(0)
     if "setup" in sys.argv[1:]:  # Set-Up hub function tiles and Products/no_image.png (any OS)
         written = setup_tiles()
         managers = manager_tiles()
