@@ -679,6 +679,200 @@ customer, for example SP-I00004).
 
 ---
 
+## F61. Report data: reports, groups, sticker settings (14, 16)
+- **What changed:** new report model (`ReportDefinition`, `ReportGroup`, `ReportKind`, `ReportParameter`) and sticker model (`StickerSheetSetting`, `StickerLine`). `ReportCatalog` seeds 27 groups and about 45 reports (the 0097 first page in order, the SalesInvoice group, grid reports, 11 sticker designs), and does clone ("Copy of X", "Copy (n) of X"), validate, export / import XML and reload system reports. `StoreData` gains `Reports`, `StickerSheets` and `SaveStickerSheet`.
+- **Files:** `Models/Reports.cs`, `Services/ReportCatalog.cs`, `Services/StoreData.Reports.cs`
+- **Test:** clone Sales Invoice_Grocery twice: "Copy of" and "Copy (2) of" must sit under it; export one and import the file: it comes back as "Copy of ..."; delete a system report and Reload System Reports: it returns.
+- **Severity if wrong:** Medium
+- **Status:** untested (no .NET here).
+
+---
+
+## F62. Layout engine and sample layouts
+- **What changed:** `ReportEngine.cs` parses the layout XML of 0108 / 0109 (`LayoutDocument`), evaluates field expressions (`ReportExpression`), draws pages as WPF canvases (`ReportRenderer.Render`, `RenderStickers`) with fonts, lines, rectangles, images, Code 128 barcodes and amount in words. `ReportLayouts` holds the Grocery 3 inch, Loyalty MRP 3 inch, A4 and text invoice layouts, the sticker layout and a generated A4 grid layout, all with SmartPOS sample data. `ReportQueries` builds invoice, sticker and grid report records.
+- **Files:** `Services/ReportEngine.cs`, `Services/ReportLayouts.cs`, `Services/ReportQueries.cs`
+- **Test:** preview a seeded invoice with each invoice report: header, every line, totals and amount in words must show and nothing may overlap; break the XML in Set Layout XML: a warning must name the problem.
+- **Severity if wrong:** High
+- **Status:** untested (no .NET here).
+
+---
+
+## F63. Report printing service
+- **What changed:** `ReportPrinting` lists local and network printers, prints pages as a FixedDocument (optionally one job per page) and turns text-report pages into plain text. PDF uses the "Microsoft Print to PDF" printer.
+- **Files:** `Services/ReportPrinting.cs`
+- **Test:** print a report to Microsoft Print to PDF and open the file; print a two-page grid report with a real printer.
+- **Severity if wrong:** Medium
+- **Status:** untested (no .NET here).
+
+---
+
+## F64. Report Manager page and Report Navigator (0097-0100, 0115, 0127, 0137)
+- **What changed:** Set-Up > Reports is now a code-built page: 16 tiles in groups 4 / 1 / 2 / 4 / 2 / 1 / 2, the Report Def Groups tree, five filters, 27 reports a page with Previous / Next Page, hot keys Ctrl+Shift+F1..F12. Run, New, Modify, Delete, Clone, Export, Import, group tiles, Activate / Deactivate and Reload work; New Script Report and Linked Folders say not built. The same view in picker mode is the Report Navigator. `RecordManagerView` gets a virtual `RecordsCaption`.
+- **Files:** `Views/ReportManagerView.cs`, `Views/RecordManagerView.cs`, `Views/SetUpWindow.xaml.cs`
+- **Test:** open Set-Up > Reports and compare with 0097 at 1920 x 1080; pick the SalesInvoice group (0098) and page to the end (0100); search "stock": every page is searched and the caption reads "Total Records : n".
+- **Severity if wrong:** High
+- **Status:** untested (no .NET here).
+
+---
+
+## F65. Set Parameter Values / Choose Report Action and the report runner (0101, 0128, 0132)
+- **What changed:** the run dialog with the five small tiles, the parameter row with a Sales Invoice picker, Printer, Preview Report, Print Report (F8) and Cancel. `ReportRunner` gets the data, picks the layout (own, or the A4 grid layout), previews, prints and sets Last Run Date; `PrintInvoice`, `PreviewInvoice` and `PdfInvoice` serve the invoice entry points.
+- **Files:** `Views/ReportParameterWindow.cs`
+- **Test:** run Sales Invoice_Grocery with a seeded invoice number: Preview opens the 3 inch invoice; leave the number empty: a warning; run a grid report: the result grid opens.
+- **Severity if wrong:** High
+- **Status:** untested (no .NET here).
+
+---
+
+## F66. Print preview window (0102, 0103, 0129, 0138)
+- **What changed:** maximized preview with print tile, zoom box, 1 / 2 / 3 / 4 / 6 page buttons, Close and a Page box; grey ground, shadowed pages, Auto zoom fits the window (roll receipts fit their width).
+- **Files:** `Views/PrintPreviewWindow.cs`
+- **Test:** preview a 3 inch invoice and an A4 grid report; try every zoom and the page buttons; PageUp / PageDown and Ctrl+P.
+- **Severity if wrong:** Medium
+- **Status:** untested (no .NET here).
+
+---
+
+## F67. Report result grid (0133)
+- **What changed:** read-only grid of a grid report with a Save menu that writes CSV; decimals right-aligned with two places, dates dd/MM/yyyy.
+- **Files:** `Views/ReportResultWindow.cs`
+- **Test:** run Date Wise Profit Analysis Report-Graph and save it; open the CSV in Excel.
+- **Severity if wrong:** Low
+- **Status:** untested (no .NET here).
+
+---
+
+## F68. Modify Report (0104, 0126)
+- **What changed:** New / Modify Report form: name, format with Define Layout / Change / Add Image, Search Code, Hot Key, the three checks, description, DB objects tree, object and column lists, parameters, search conditions, sort, join / group by / having; Update (F8) validates name and hot key through the catalog. The query parts are stored but do not change the rows.
+- **Files:** `Views/ModifyReportWindow.cs`
+- **Test:** rename a copy and give it a hot key used elsewhere: refused; untick Define Layout and Update: asks, then the report shows as Grid.
+- **Severity if wrong:** Medium
+- **Status:** untested (no .NET here).
+
+---
+
+## F69. Report Layout Designer and Layout Xml forms (0105-0114, 0116-0125, 0238, 0239)
+- **What changed:** maximized designer: menu Show / Set Layout XML and Remove Layout, bands, draggable elements, field lists, Report / Page / Element property grids, Unit of Measurement fixed to Pixel. Layout Xml shows the XML read-only (640 x 520) or takes pasted XML (Layout Xml Input Form, 330 x 190).
+- **Files:** `Views/ReportLayoutDesignerWindow.cs`, `Views/LayoutXmlWindow.cs`
+- **Test:** follow folder 15: clone Grocery, Set Layout XML with a changed layout, Save, Update, preview: the preview must use the new layout.
+- **Severity if wrong:** High
+- **Status:** untested (no .NET here).
+
+---
+
+## F70. Report and barcode tile icons
+- **What changed:** `make_icons.py reports` draws 27 rp_ and bp_ tiles with `_off` copies plus the 32 px preview printer. The eight sticker form tiles use the 0135 colours (red, teal, orange, yellow, yellow, grey, teal, grey); `bp_po_import`, `bp_invoice_import` and `bp_set_dates` are new. Pre-existing rp_alert, rp_select_all, rp_unselect_all, rp_adjust and bp_add_batch are unchanged. No HDPOS image was copied.
+- **Files:** `Assets/Toolbar/make_icons.py`, new PNG files in `Assets/Toolbar/`
+- **Test:** compare the Report Manager and sticker form tile strips with 0097 and 0135; greyed tiles must use the `_off` picture.
+- **Severity if wrong:** Low
+- **Status:** untested (no .NET here).
+
+---
+
+## F71. Barcode Printing page (0134)
+- **What changed:** Set-Up > Barcode Printing is a code-built page listing sticker sheet settings (Name, Description) with New, Modify, View, Delete and Design Sticker Layout.
+- **Files:** `Views/BarcodePrintingView.cs`, `Views/SetUpWindow.xaml.cs`
+- **Test:** open the page: "Total Records : 0"; add a setting: it appears; Delete asks first.
+- **Severity if wrong:** Medium
+- **Status:** untested (no .NET here).
+
+---
+
+## F72. Sticker sheet form (0135-0139)
+- **What changed:** Add / Modify / View Sticker Sheet Setting at 935 x 682 with eight tiles, names, design picker (Report Navigator on Stickers), Add Item by barcode, name or search code (batch picker when asked), margins, blank stickers, stickers per row, separate print jobs, Fill Field1, the item grid, Total Sticker Quantity, Printer, Print Preview (F5), Print, Save (F8), Cancel. Imports from GRN, stock transfer, sales invoice and CSV. Saving without a design shows "You need to select a 'Sticker Layout'."
+- **Files:** `Views/StickerSheetWindow.cs`
+- **Test:** scan a barcode twice: quantity 2; Save with no design: the 0136 message; pick "Sticker -  48mmX24mm", Print Preview: the item's name, barcode and price, two copies; set Stickers In one Row to 2 and Blank Stickers to 1 and preview again.
+- **Severity if wrong:** High
+- **Status:** untested (no .NET here).
+
+---
+
+## F73. Invoice and barcode print entry points
+- **What changed:** Sales Invoices' Print Original Invoice and Download Pdf tiles, Invoice Details' F8 and Pay Now's Print use the default invoice report (Pay Now prints straight to the default printer and the status says whether it printed). GRN's and Manage Stock's Print Barcode Labels open the sticker form filled with the items.
+- **Files:** `Views/SalesInvoiceManagerWindow.xaml(.cs)`, `Views/InvoiceDetailsWindow.xaml.cs`, `Services/DialogService.cs`, `ViewModels/BillingViewModel.cs`, `Views/GrnWindow.xaml(.cs)`, `Views/ManageStockView.xaml(.cs)`, `Models/SavedInvoice.cs`, `Services/StoreData.cs`
+- **Test:** make a sale with Pay Now and Print ticked; open Sales Invoices, select it, Print and Download Pdf; open a GRN and Print Barcode Labels.
+- **Severity if wrong:** High
+- **Status:** untested (no .NET here).
+
+## F74. Settings store and billing behaviour (0168-0204)
+- **What changed:** New `AppSettings` keeps every setting the Settings dialogs show, with the reference's values as defaults. The billing screen now reads: negative stock warning, price below purchase price warning, expired batch warning, Use Customer Group Price, Is Customer Mandatory, Number of invoices to print, Show Returnable Amount PopUp, Express Pay warning, Print Invoice In Express Pay (on by default) and the Express Pay payment mode / ask for mode.
+- **Files:** `Models/AppSettings.cs`, `Services/StoreData.SetUp.cs`, `ViewModels/BillingViewModel.cs`
+- **Test:** untick Use Customer Group Price and pick a group customer (prices must not change); tick Is Customer Mandatory and press Pay Now with no customer (Error box); set invoices to print to 2 and Pay Now with Print; Express Pay with the warning on and off.
+- **Severity if wrong:** High (touches the locked billing flow)
+- **Status:** untested (no .NET here).
+
+## F75. Declarative list pages for Set-Up
+- **What changed:** `TablePageView` draws a list page (tiles, filters, grid, add/edit form) from a `TablePageSpec`; `SetUpListSpecs` holds 22 pages (Financial Accounts, Sortings, Purchase Orders and Returns, Offers, Banks, Bank Accounts, Document Notes, Estimates, Deliveries, SMS, Databases, Access Requests, Schedules, Tax Structures, Companies, Event Logs, Time Token, Credit Notes, Supplier Cheques, Time In/Out, Drill Downs) plus the User Field and Email Setting pages. Rows live in `StoreData` tables, some seeded.
+- **Files:** `Models/SetUpRecords.cs`, `Views/TablePageView.cs`, `Views/SetUpListSpecs.cs`, `Views/SetUpForms.cs`
+- **Test:** open each of those Set-Up buttons; add, edit and delete a row; use the search box and filters; check tiles that are not built say so.
+- **Severity if wrong:** Medium
+- **Status:** untested (no .NET here).
+
+## F76. Set-Up page 2 screens (0140-0157)
+- **What changed:** Item Locations, Reorder Management, Cheques (deposit, return, clear, receive, bounced, lost), Transfer Cash, Financial Transactions, Stock Transactions, Credit Card Slips and Measuring Units pages, built from the store's own items, stock moves, invoices and cash register.
+- **Files:** `Views/SetUpPages2.cs`, `Views/SetUpForms.cs`
+- **Test:** open each page from Set-Up page 2; check counts match the sales and stock you entered; transfer cash and see the register balance change.
+- **Severity if wrong:** Medium
+- **Status:** untested (no .NET here).
+
+## F77. Set-Up page 3 screens (0158-0167, 0205-0212)
+- **What changed:** Tax Management (tax overrides per item), Daily Sales, Item Profit & Loss, Purchase Orders, Offers, Estimates and Deliveries (undelivered invoices, Mark As Delivered).
+- **Files:** `Views/SetUpPages34.cs`, `Views/SetUpListSpecs.cs`
+- **Test:** open each page; filter Daily Sales by date; mark an invoice delivered and see it leave the Deliveries list.
+- **Severity if wrong:** Medium
+- **Status:** untested (no .NET here).
+
+## F78. Set-Up page 4 statements, Collections and Price Lists (0213-0226)
+- **What changed:** Balance Sheet, Profit and Loss and Trial Balance (`StatementView`, figures from the store), Collections, Price Lists.
+- **Files:** `Views/SetUpPages34.cs`, `Services/StoreData.SetUp.cs`
+- **Test:** make two sales and a GRN, open the statements and check totals add up.
+- **Severity if wrong:** Medium
+- **Status:** untested (no .NET here).
+
+## F79. Graph Manager and chart control
+- **What changed:** `ChartControl` draws bar, line, area and pie charts (3D option); Graph Manager keeps saved graphs and opens Graph View with its settings.
+- **Files:** `Views/ChartControl.cs`, `Views/SetUpPages34.cs`
+- **Test:** add a graph, view it, change chart type and 3D; resize the window.
+- **Severity if wrong:** Low
+- **Status:** untested (no .NET here).
+
+## F80. Settings hub and 21 settings dialogs
+- **What changed:** Settings button opens a 27-button hub (0168). Each dialog is described as data and drawn by `SettingsWindow` with tabs, groups, live samples, Apply (F8) and Cancel (Esc). Also Category Tree Manager and Additional Licenses windows; User Field and Email pages reuse the list framework.
+- **Files:** `Views/SettingsDialogs.cs`
+- **Test:** open every hub button; change a value, Apply, reopen and see it kept; Cancel and see it not kept; check sample texts change as you type; Esc closes.
+- **Severity if wrong:** Medium
+- **Status:** untested (no .NET here).
+
+## F81. DashBoard window (0228, 0229)
+- **What changed:** Set-Up's DashBoard opens a resizable window with three graphs and an item sales grid built from the store's sales and stock; F5 refreshes, Esc closes.
+- **Files:** `Views/DashboardAboutWindows.cs`
+- **Test:** make sales, open DashBoard, compare figures with Daily Sales; maximize; press F5.
+- **Severity if wrong:** Medium
+- **Status:** untested (no .NET here).
+
+## F82. About Us window (0230)
+- **What changed:** Set-Up's About Us opens a SmartPOS-branded window with License Agreement, contact lines (placeholders), product version and Computer Id; Esc closes.
+- **Files:** `Views/DashboardAboutWindows.cs`
+- **Test:** open About Us and License Agreement; press Esc.
+- **Severity if wrong:** Low
+- **Status:** untested (no .NET here).
+
+## F83. Set-Up routing for pages 2-4 and Settings
+- **What changed:** `SetUpWindow` sends each new module id to its page, falls back to `SetUpListSpecs` for list pages, keeps the placeholder for the rest; Reorder is now a method so the hub's Rearrange can call it; Tax Management is a page instead of a manager window.
+- **Files:** `Views/SetUpWindow.xaml.cs`
+- **Test:** click every button on Set-Up pages 1-4; none should crash; unbuilt ones show "not built yet".
+- **Severity if wrong:** High
+- **Status:** untested (no .NET here).
+
+## F84. Set-Up pages 2-4 and Settings icons
+- **What changed:** 46 new redrawn tile icons and their greyed copies (cheque actions, bank reconcile, accounts, tax, database tools, 27 Settings hub icons) via `python3 Assets/Toolbar/make_icons.py setup2`.
+- **Files:** `Assets/Toolbar/make_icons.py`, `Assets/Toolbar/*.png`
+- **Test:** look at each new page's tiles and the Settings hub; icons must load (no blank squares).
+- **Severity if wrong:** Low
+- **Status:** untested (no .NET here).
+
+---
+
 ## Known gaps the author already reported (not bugs in this pass)
 
 - Dialog windows (Change Price, Spot Discount, Held Invoice, Manage Tool Strip and others) were **not**
@@ -702,6 +896,10 @@ customer, for example SP-I00004).
 - Sales Return / Receive Payment / test sale pass: estimates, Denomination Calculator, delivery challan, printing,
   the Pay Now Sales Return / Exchange / Finance tabs, Item Stock Details paging and the autocomplete's
   fill-in of the rest of the name are not built. See the three new gap lists in `reports/`.
+
+- Set-Up pages 2-4 / Settings / DashBoard pass: most settings are saved but change nothing yet; printing, PDF,
+  email, SMS, cloud sync and database tools are not built. See `reports/setup-page2-gap-list.md`,
+  `setup-page3-gap-list.md`, `setup-page4-gap-list.md`, `settings-gap-list.md` and `dashboard-about-gap-list.md`.
 
 ## Where else to look for missed bugs
 

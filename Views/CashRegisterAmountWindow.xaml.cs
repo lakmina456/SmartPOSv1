@@ -60,8 +60,8 @@ public partial class CashRegisterAmountWindow : DialogBase
         var document = new FlowDocument { FontFamily = new FontFamily("Microsoft Sans Serif, Arial"), FontSize = 14, PagePadding = new Thickness(48) };
         document.Blocks.Add(new Paragraph(new Bold(new Run(Title))) { FontSize = 18 });
         var table = new Table { CellSpacing = 0 };
-        table.Columns.Add(new TableColumn { Width = new GridLength(260) });
-        table.Columns.Add(new TableColumn());
+        table.Columns.Add(new System.Windows.Documents.TableColumn { Width = new GridLength(260) });
+        table.Columns.Add(new System.Windows.Documents.TableColumn());
         var rows = new TableRowGroup();
         foreach (var (label, value) in lines)
         {

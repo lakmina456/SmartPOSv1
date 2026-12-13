@@ -405,6 +405,18 @@ public partial class SalesInvoiceManagerWindow : DialogBase
 
     private void View_Click(object sender, RoutedEventArgs e) => View();
 
+    /// <summary>Print Original Invoice: the Set Parameter Values window of the default invoice report with this invoice's number (14_Reports/0101).</summary>
+    private void Print_Click(object sender, RoutedEventArgs e)
+    {
+        if (SelectedInvoice is { } invoice) ReportRunner.PrintInvoice(this, Store, invoice, _context.Register);
+    }
+
+    /// <summary>Download Pdf: prints the invoice to "Microsoft Print to PDF", which asks where to save the file.</summary>
+    private void Pdf_Click(object sender, RoutedEventArgs e)
+    {
+        if (SelectedInvoice is { } invoice) ReportRunner.PdfInvoice(this, Store, invoice);
+    }
+
     private void View()
     {
         if (!RequireRow("Please Select Record to View")) return;

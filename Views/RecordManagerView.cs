@@ -162,7 +162,7 @@ public abstract class RecordManagerView : UserControl, ISetUpPage, IManagerView
     // ================= Building =================
 
     /// <summary>A 40 px tile. needsRow: disabled while nothing is selected (or while enabled says so).</summary>
-    protected Button AddTile(string icon, string toolTip, RoutedEventHandler? click, bool needsRow = false,
+    protected Button AddTile(string icon, string toolTip, RoutedEventHandler? click = null, bool needsRow = false,
         Func<object?, bool>? enabled = null, int strip = 1)
     {
         var tile = new Button
@@ -288,6 +288,9 @@ public abstract class RecordManagerView : UserControl, ISetUpPage, IManagerView
     /// <summary>Records counted in "Total Records" (Manage Stock leaves out its "All" row, the others count all).</summary>
     protected virtual int CountOf(IReadOnlyList<object> rows) => rows.Count;
 
+    /// <summary>Text under the list; the Report Manager shows "Showing \"27\" Records" for a page (14_Reports/0097).</summary>
+    protected virtual string RecordsCaption(int count) => $"Total Records : {count}";
+
     public virtual void Refresh() => Reload(Selected);
 
     public void Reload(object? keep = null)
@@ -297,7 +300,7 @@ public abstract class RecordManagerView : UserControl, ISetUpPage, IManagerView
         _rows = rows.ToList();
         Grid.ItemsSource = _rows;
         Grid.SelectedItem = keep is not null && _rows.Contains(keep) ? keep : _rows.FirstOrDefault();
-        RecordsText.Text = $"Total Records : {CountOf(_rows)}";
+        RecordsText.Text = RecordsCaption(CountOf(_rows));
         UpdateTiles();
     }
 

@@ -75,7 +75,8 @@ public sealed class ProductCatalog
     ];
 
     /// <summary>Measuring units offered by the item form and the GRN (Sales / Purchase Measuring Unit).</summary>
-    public IReadOnlyList<MeasuringUnit> Units { get; } =
+    /// <summary>Editable in Set-Up > Measuring Units (17_SetUp_Page2/0156).</summary>
+    public List<MeasuringUnit> Units { get; } =
     [
         new("Box", "Box of items", 0),
         new("Dozen", "12 pieces", 0),

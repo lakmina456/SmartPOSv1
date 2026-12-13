@@ -112,7 +112,7 @@
             <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/gr_from_invoice.png" Tag="/Assets/Toolbar/gr_from_invoice_off.png" ToolTip="Add Items From Purchase Invoice" IsEnabled="False"/>
             <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/gr_variants_grey.png" Tag="/Assets/Toolbar/gr_variants_grey_off.png" ToolTip="Add Item Variants" IsEnabled="False"/>
             <Button x:Name="PriceHistoryTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_purchase_price_history.png" Tag="/Assets/Toolbar/im_purchase_price_history_off.png" ToolTip="Purchase Price History" Click="PriceHistory_Click"/>
-            <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/gr_barcode.png" Tag="/Assets/Toolbar/gr_barcode_off.png" ToolTip="Print Barcode Labels" Click="PrintBarcode_Click"/>
+            <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/gr_barcode.png" Tag="/Assets/Toolbar/gr_barcode_off.png" ToolTip="Print Barcode Labels" Click="PrintBarcodes_Click"/>
             <Button x:Name="RenumberTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/gr_renumber.png" Tag="/Assets/Toolbar/gr_renumber_off.png" ToolTip="Sort Items By Name And Renumber" Click="Renumber_Click"/>
             <Rectangle Width="25"/>
             <Button x:Name="StockTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_show_stock.png" Tag="/Assets/Toolbar/im_show_stock_off.png" ToolTip="Show Stock" Click="ShowStock_Click"/>

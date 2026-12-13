@@ -101,6 +101,14 @@ public partial class ManageStockView : UserControl, ISetUpPage
         Reload(Selected?.Product);
     }
 
+    /// <summary>Print Barcode Labels: the sticker sheet form of Barcode Printing with the selected items, one sticker each.</summary>
+    private void PrintBarcodes_Click(object sender, RoutedEventArgs e)
+    {
+        var items = StockGrid.SelectedItems.OfType<ItemStockRow>().Select(r => (r.Product, 1m)).ToList();
+        if (items.Count == 0) return;
+        StickerSheetWindow.OpenForItems(Owner, _context.Store, items, _context.Register);
+    }
+
     private void HideCorrection_Click(object sender, RoutedEventArgs e) => ReloadWarehouses(SelectedWarehouse);
 
     private void WarehouseSearch_Click(object sender, RoutedEventArgs e)

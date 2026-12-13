@@ -1,0 +1,1040 @@
+using System.Collections;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Media;
+using SmartPOSv1.Models;
+using SmartPOSv1.Services;
+
+namespace SmartPOSv1.Views;
+
+// Set-Up pages 3 and 4 (18_SetUp_Page3, 20_SetUp_Page4) pages worked out from the store's own data: Tax Management
+// 0159, Daily Sales 0165, Profit & Loss 0166, Balance Sheet 0213/0214, Collections 0215, Price Lists 0217 and
+// Graph 0221. All built in code (no XAML).
+
+/// <summary>The left pane of a two-pane page: a bold header, an optional search row, a list and its record count.</summary>
+public sealed class SidePane
+{
+    public DockPanel Root { get; } = new();
+    public DataGrid Grid { get; } = new() { HeadersVisibility = DataGridHeadersVisibility.Column };
+    public TextBlock Count { get; } = new() { HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 4, 0, 6) };
+    public StackPanel Tiles { get; } = new() { Orientation = Orientation.Horizontal, Margin = new Thickness(2) };
+    public TextBox? Search { get; }
+    private IList _all = Array.Empty<object>();
+    private Func<object, string>? _searchText;
+
+    public SidePane(string header, bool search, bool tiles = false)
+    {
+        Grid.SetResourceReference(FrameworkElement.StyleProperty, "HdListGrid");
+        var title = new TextBlock { Text = header, FontWeight = FontWeights.Bold, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 3, 0, 6) };
+        DockPanel.SetDock(title, Dock.Top);
+        Root.Children.Add(title);
+        if (tiles)
+        {
+            DockPanel.SetDock(Tiles, Dock.Top);
+            Root.Children.Add(Tiles);
+        }
+        if (search)
+        {
+            Search = new TextBox { Width = 90, Height = 18 };
+            Search.SetResourceReference(FrameworkElement.StyleProperty, "FormBox");
+            Search.KeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.Enter) Filter(); };
+            var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(4, 0, 4, 4) };
+            row.Children.Add(Search);
+            foreach (var (text, width, clear) in new[] { ("Search", 44.0, false), ("!", 14.0, true) })
+            {
+                var b = new Button { Content = text, Width = width, Margin = new Thickness(3, 0, 0, 0) };
+                b.SetResourceReference(FrameworkElement.StyleProperty, "WinButton");
+                b.Click += (_, _) => { if (clear) Search.Text = ""; Filter(); };
+                row.Children.Add(b);
+            }
+            DockPanel.SetDock(row, Dock.Top);
+            Root.Children.Add(row);
+        }
+        DockPanel.SetDock(Count, Dock.Bottom);
+        Root.Children.Add(Count);
+        Root.Children.Add(Grid);
+    }
+
+    public void Column(string header, string path, double width, bool number = false, string? format = null)
+    {
+        var binding = new Binding(path);
+        if (format is not null) binding.StringFormat = format;
+        var column = new DataGridTextColumn { Header = header, Binding = binding, Width = width };
+        if (number) column.ElementStyle = new Style(typeof(TextBlock)) { Setters = { new Setter(TextBlock.TextAlignmentProperty, TextAlignment.Right) } };
+        Grid.Columns.Add(column);
+    }
+
+    public Button Tile(string icon, string tip, RoutedEventHandler click)
+    {
+        var tile = FormBits.Tile(icon, tip, click);
+        Tiles.Children.Add(tile);
+        return tile;
+    }
+
+    /// <summary>Shows the rows, keeps the selected one where it can, and sets "Total Records : n".</summary>
+    public void Show(IList rows, Func<object, string>? searchText = null)
+    {
+        _all = rows;
+        _searchText = searchText;
+        Filter();
+    }
+
+    private void Filter()
+    {
+        var keep = Grid.SelectedItem;
+        var term = Search?.Text.Trim() ?? "";
+        var rows = _all.Cast<object>().Where(r => term.Length == 0 || _searchText is null || _searchText(r).Contains(term, StringComparison.OrdinalIgnoreCase)).ToList();
+        Grid.ItemsSource = rows;
+        Grid.SelectedItem = keep is not null && rows.Contains(keep) ? keep : rows.FirstOrDefault();
+        Count.Text = $"Total Records : {rows.Count}";
+    }
+}
+
+/// <summary>Shared bits of the report pages: the "Select Business Location [...]" box and a green total.</summary>
+internal static class PageBits
+{
+    public static (TextBox Box, Button Dots) LocationPicker(StackPanel row, StoreData store, Window? owner, Action changed, bool company = false)
+    {
+        row.Children.Add(new TextBlock { Text = company ? "Select Company" : "Select Business Location", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 5, 0) });
+        var box = new TextBox { Width = 190, Height = 18, IsReadOnly = true };
+        box.SetResourceReference(FrameworkElement.StyleProperty, "FormBox");
+        row.Children.Add(box);
+        var dots = FormBits.Dots((_, _) =>
+        {
+            var names = company
+                ? store.Locations.Select(l => l.CompanyName).Concat(store.Table("companies").Select(c => c.Text("CompanyName"))).Where(n => n.Length > 0).Distinct().ToList()
+                : store.Locations.Select(l => l.ShopName).ToList();
+            var rows = names.Select(n => new NameRow(n)).ToList();
+            var picker = new PickerWindow(company ? "Select Company" : "Select Business Location", [new ReportColumn(company ? "Company Name" : "Business Location Name", "Name", 260)],
+                rows, r => ((NameRow)r).Name, box.Text) { Owner = owner ?? Window.GetWindow(box) };
+            if (picker.ShowDialog() == true) { box.Text = picker.SelectedName ?? ""; changed(); }
+        });
+        dots.Margin = new Thickness(2, 0, 8, 0);
+        row.Children.Add(dots);
+        return (box, dots);
+    }
+
+    public static Button ViewDetails(StackPanel row, Action click)
+    {
+        var button = new Button { Content = "View Details", Width = 82, Margin = new Thickness(8, 0, 0, 0) };
+        button.SetResourceReference(FrameworkElement.StyleProperty, "WinButton");
+        button.Click += (_, _) => click();
+        row.Children.Add(button);
+        return button;
+    }
+
+    public static Hyperlink NextPage(DockPanel body, Action click)
+    {
+        var link = new Hyperlink(new Run("Next Page"));
+        link.Click += (_, _) => click();
+        var text = new TextBlock(link) { HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 4, 0, 0) };
+        DockPanel.SetDock(text, Dock.Bottom);
+        body.Children.Insert(0, text);
+        return link;
+    }
+}
+
+// NameRow (one name in a picker) is declared in ItemFormWindow.xaml.cs.
+
+// ===================================================================== Tax Management (0159)
+
+/// <summary>A tax of the Taxes list of Tax Management: its default rate and this location's override.</summary>
+public sealed record TaxOverrideRow(TaxDefinition Tax, decimal? Override)
+{
+    public string DisplayName => Tax.Name;
+    public string DefaultValue => Tax.Percent.ToString("0.##");
+    public string OverrideValue => Override?.ToString("0.##") ?? "";
+}
+
+/// <summary>
+/// Tax Management (0159): "Business Locations" on the left (Business Location Name, Document Prefix), "Taxes" on the
+/// right (Display Name, Default Value, Override Value). An override value is the rate a location uses in place of the
+/// tax's default. Add opens the tax master (the earlier Tax Manager window); edit / view / delete work on the override.
+/// </summary>
+public sealed class TaxManagementView : RecordManagerView
+{
+    private readonly SidePane _locations = new("Business Locations", search: false);
+
+    public TaxManagementView(StoreData store) : base(store, false, 1)
+    {
+        AddTile("im_add", "Add Tax (Insert)", (_, _) => Add());
+        AddTile("sim_edit", "Edit Override Value", (_, _) => { if (Selected is { } r) Edit((TaxOverrideRow)r); }, needsRow: true);
+        AddTile("sim_view", "View Tax (Enter)", (_, _) => { if (Selected is { } r) Open(r); }, needsRow: true);
+        AddTile("sim_delete", "Remove Override Value (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true);
+        AddGap();
+        AddTile("tx_sync", "Copy These Override Values To All Business Locations", (_, _) => CopyToAll());
+        AddTile("tx_percent", "Clear All Override Values Of This Business Location", (_, _) => ClearAll());
+        _locations.Column("Business Location Name", "ShopName", 150);
+        _locations.Column("Document Prefix", "DocumentPrefix", 80);
+        _locations.Grid.SelectionChanged += (_, _) => Reload();
+        LeftPane.Width = 250;
+        LeftPane.Child = _locations.Root;
+        LeftPane.Visibility = Visibility.Visible;
+        FilterPanel.Children.Add(new TextBlock { Text = "Taxes", FontWeight = FontWeights.Bold, HorizontalAlignment = HorizontalAlignment.Center });
+        AddColumn("Display Name", "DisplayName", 200);
+        AddColumn("Default Value", "DefaultValue", 100, CellKind.Number);
+        AddColumn("Override Value", "OverrideValue", 100, CellKind.Number);
+        _locations.Show(store.Locations);
+        Reload();
+    }
+
+    protected override string Title => "Tax Management";
+    private BusinessLocation? Location => _locations.Grid.SelectedItem as BusinessLocation;
+    private string Key(BusinessLocation l, TaxDefinition t) => $"{l.ShopName}|{t.Name}";
+
+    protected override IEnumerable<object> LoadRows() => Location is not { } loc ? []
+        : TaxCatalog.All.Select(t => new TaxOverrideRow(t, Store.TaxOverrides.TryGetValue(Key(loc, t), out var v) ? v : null));
+
+    protected override string SearchTextOf(object row) => ((TaxOverrideRow)row).DisplayName;
+
+    protected override void Add()
+    {
+        new TaxManagerWindow(Store.Catalog, false) { Owner = Owner }.ShowDialog();
+        Reload(Selected);
+    }
+
+    private void Edit(TaxOverrideRow row)
+    {
+        if (Location is not { } loc) return;
+        var form = new DetailFormWindow("Edit Override Value",
+        [
+            new DetailSection(null, 0, new DetailField("loc", "Business Location", loc.ShopName) { ReadOnly = true },
+                new DetailField("tax", "Display Name", row.DisplayName) { ReadOnly = true },
+                new DetailField("def", "Default Value", row.DefaultValue) { ReadOnly = true },
+                new DetailField("value", "Override Value", row.OverrideValue, DetailKind.Number) { Suffix = "%" }),
+        ], validate: f => f.Text("value").Length > 0 && (f["value"].Number < 0 || f["value"].Number > 100) ? "Override Value must be between 0 and 100." : null) { Owner = Owner };
+        if (form.ShowDialog() != true) return;
+        if (form.Text("value").Length == 0) Store.TaxOverrides.Remove(Key(loc, row.Tax));
+        else Store.TaxOverrides[Key(loc, row.Tax)] = form["value"].Number;
+        Store.LogEvent("TAX_OVERRIDE", "Edit Tax Override", $"{loc.ShopName}: {row.DisplayName} = {(form.Text("value").Length == 0 ? "default" : form.Text("value"))}.");
+        Reload();
+        SelectWhere(o => ((TaxOverrideRow)o).Tax == row.Tax);
+    }
+
+    protected override void Open(object row)
+    {
+        var r = (TaxOverrideRow)row;
+        new DetailFormWindow("View Tax",
+        [
+            new DetailSection(null, 0, new DetailField("tax", "Display Name", r.DisplayName), new DetailField("def", "Default Value", r.DefaultValue),
+                new DetailField("value", "Override Value", r.OverrideValue), new DetailField("parts", "Taxes In Structure", string.Join(", ", r.Tax.Parts))),
+        ], readOnly: true) { Owner = Owner }.ShowDialog();
+    }
+
+    protected override void Delete(object row)
+    {
+        var r = (TaxOverrideRow)row;
+        if (Location is not { } loc) return;
+        if (r.Override is null) { MessageWindow.ShowInfo(Owner, "Information", "This tax has no override value at this business location."); return; }
+        Store.TaxOverrides.Remove(Key(loc, r.Tax));
+        Reload();
+    }
+
+    private void CopyToAll()
+    {
+        if (Location is not { } loc) return;
+        foreach (var other in Store.Locations.Where(l => l != loc))
+            foreach (var tax in TaxCatalog.All)
+            {
+                if (Store.TaxOverrides.TryGetValue(Key(loc, tax), out var v)) Store.TaxOverrides[Key(other, tax)] = v;
+                else Store.TaxOverrides.Remove(Key(other, tax));
+            }
+        MessageWindow.ShowInfo(Owner, "Information", $"The override values of {loc.ShopName} now apply at every business location.");
+    }
+
+    private void ClearAll()
+    {
+        if (Location is not { } loc) return;
+        foreach (var tax in TaxCatalog.All) Store.TaxOverrides.Remove(Key(loc, tax));
+        Reload();
+    }
+}
+
+// ===================================================================== Daily Sales (0165)
+
+/// <summary>
+/// Daily Sales (0165): item-wise sales of a business location: Select Business Location [...], Time Range, From, To,
+/// View Details and the green "Total Amount". Without Time Range the page shows today; with it, From to To.
+/// </summary>
+public sealed class DailySalesView : RecordManagerView
+{
+    private readonly TextBox _location;
+    private readonly CheckBox _range;
+    private readonly DatePicker _from, _to;
+    private readonly TextBlock _total;
+
+    public DailySalesView(StoreData store) : base(store, false, 2)
+    {
+        AddTile("rp_excel", "Export To Excel", (_, _) => Export());
+        AddTile("sim_print", "Print", null);
+        AddGap();
+        AddTile("refresh", "Refresh", (_, _) => Reload(Selected));
+        var row = AddFilterRow();
+        (_location, _) = PageBits.LocationPicker(row, store, null, () => Reload());
+        _range = AddCheck(row, "Time Range", left: 4);
+        AddLabel(row, "From");
+        _from = AddDate(row, DateTime.Today);
+        AddLabel(row, "To", left: 6);
+        _to = AddDate(row, DateTime.Today);
+        PageBits.ViewDetails(row, () => Reload());
+        _total = new TextBlock { FontWeight = FontWeights.Bold, Foreground = new SolidColorBrush(Color.FromRgb(0x1E, 0x8B, 0x22)), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(14, 0, 0, 0) };
+        row.Children.Add(_total);
+        _range.Click += (_, _) => UpdateDates();
+        UpdateDates();
+        AddColumn("Barcode", "Barcode", 90);
+        AddColumn("Item Name", "ItemName", 170);
+        AddColumn("Search Code", "SearchCode", 80);
+        AddColumn("Category", "Category", 100);
+        AddColumn("Sales Quantity", "SalesQuantity", 70, CellKind.Number, "0.###");
+        AddColumn("Sales Amount", "SalesAmount", 80, CellKind.Number, "N2");
+        AddColumn("Return Quantity", "ReturnQuantity", 70, CellKind.Number, "0.###");
+        AddColumn("Return Amount", "ReturnAmount", 80, CellKind.Number, "N2");
+        AddColumn("Total Amount", "TotalAmount", 80, CellKind.Number, "N2");
+        AddColumn("Total Quantity", "TotalQuantity", 70, CellKind.Number, "0.###");
+        Reload();
+    }
+
+    protected override string Title => "Daily Sales";
+
+    private void UpdateDates() => _from.IsEnabled = _to.IsEnabled = _range.IsChecked == true;
+
+    private (DateTime From, DateTime To) Dates() => _range.IsChecked == true
+        ? (_from.SelectedDate ?? DateTime.Today, _to.SelectedDate ?? DateTime.Today) : (DateTime.Today, DateTime.Today);
+
+    private List<StoreData.ItemSalesRow> Data()
+    {
+        var (from, to) = Dates();
+        return Store.ItemSales(from, to, _location.Text.Length > 0 ? _location.Text : null)
+            .Where(r => r.SalesQuantity != 0 || r.ReturnQuantity != 0).ToList();
+    }
+
+    protected override IEnumerable<object> LoadRows()
+    {
+        var rows = Data();
+        _total.Text = $"Total Amount : {rows.Sum(r => r.TotalAmount):N2}";
+        return rows;
+    }
+
+    protected override string SearchTextOf(object row) => row is StoreData.ItemSalesRow r ? $"{r.Barcode} {r.ItemName} {r.SearchCode} {r.Category}" : "";
+
+    private void Export() => CsvExport.Save(Owner, Title, "DailySales.csv",
+    [
+        new ReportColumn("Barcode", "Barcode", 90), new ReportColumn("Item Name", "ItemName", 170), new ReportColumn("Search Code", "SearchCode", 80),
+        new ReportColumn("Category", "Category", 100), new ReportColumn("Sales Quantity", "SalesQuantity", 70, true), new ReportColumn("Sales Amount", "SalesAmount", 80, true, "N2"),
+        new ReportColumn("Return Quantity", "ReturnQuantity", 70, true), new ReportColumn("Return Amount", "ReturnAmount", 80, true, "N2"),
+        new ReportColumn("Total Amount", "TotalAmount", 80, true, "N2"), new ReportColumn("Total Quantity", "TotalQuantity", 70, true),
+    ], Rows);
+}
+
+// ===================================================================== Profit & Loss item-wise (0166)
+
+/// <summary>
+/// Profit &amp; Loss (0166): every item with its sales, returns and purchases between From and To at a business
+/// location, and the Sale Purchase Difference; items with no activity show zeros. Paged 25 ("Showing "25"
+/// Records", Next Page).
+/// </summary>
+public sealed class ItemProfitLossView : RecordManagerView
+{
+    private const int PageSize = 25;
+    private readonly TextBox _location;
+    private readonly DatePicker _from, _to;
+    private int _pages = 1;
+
+    public ItemProfitLossView(StoreData store) : base(store, false, 2)
+    {
+        ToolRow.Visibility = Visibility.Collapsed;
+        var row = AddFilterRow();
+        (_location, _) = PageBits.LocationPicker(row, store, null, () => { _pages = 1; Reload(); });
+        AddLabel(row, "From");
+        _from = AddDate(row, new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1));
+        AddLabel(row, "To", left: 6);
+        _to = AddDate(row, DateTime.Today);
+        PageBits.ViewDetails(row, () => { _pages = 1; Reload(); });
+        PageBits.NextPage(Body, () => { _pages++; Reload(Selected); });
+        AddColumn("Name", "Name", 160);
+        AddColumn("Barcode", "Barcode", 90);
+        AddColumn("Uf Brand", "Brand", 80);
+        AddColumn("Uf Type", "ItemType", 70);
+        AddColumn("Sale Purchase Difference", "SalePurchaseDifference", 90, CellKind.Number, "N2");
+        AddColumn("Total Sales Quantity", "SalesQuantity", 70, CellKind.Number, "0.###");
+        AddColumn("Total Sales", "SalesAmount", 80, CellKind.Number, "N2");
+        AddColumn("Total Sales Return Quantity", "ReturnQuantity", 80, CellKind.Number, "0.###");
+        AddColumn("Total Sales Return", "ReturnAmount", 80, CellKind.Number, "N2");
+        AddColumn("Total Received Quantity", "ReceivedQuantity", 80, CellKind.Number, "0.###");
+        AddColumn("Total Purchase", "PurchaseAmount", 80, CellKind.Number, "N2");
+        Reload();
+    }
+
+    protected override string Title => "Profit & Loss";
+
+    protected override IEnumerable<object> LoadRows()
+    {
+        var active = Store.ItemSales(_from.SelectedDate ?? DateTime.Today, _to.SelectedDate ?? DateTime.Today, _location.Text.Length > 0 ? _location.Text : null)
+            .ToDictionary(r => r.Item.Code);
+        return Store.Catalog.All().OrderBy(p => p.Name)
+            .Select(p => active.TryGetValue(p.Code, out var r) ? r : new StoreData.ItemSalesRow(p, 0, 0, 0, 0, 0, 0, Store.Catalog.DefaultWarehouse))
+            .Take(_pages * PageSize);
+    }
+
+    protected override string SearchTextOf(object row) => row is StoreData.ItemSalesRow r ? $"{r.Name} {r.Barcode} {r.Brand} {r.ItemType}" : "";
+    protected override string RecordsCaption(int count) => $"Showing \"{count}\" Records";
+}
+
+// ===================================================================== Balance Sheet (0213, 0214)
+
+/// <summary>
+/// Balance Sheet (0213, 0214): Profit And Loss / Balance Sheet / Trial Balance, Select Company [...], Use FIFO To Get
+/// Stock Value, Time Range, From, To and View Details. The page stays empty until View Details. Two lists (Name,
+/// Amount) side by side, each with "Total Records", and under them the balancing line (Net Profit / Net Loss) and
+/// the Total of each side.
+/// </summary>
+public sealed class StatementView : RecordManagerView
+{
+    private readonly RadioButton _pl, _bs, _tb;
+    private readonly CheckBox _range, _fifo;
+    private readonly DatePicker _from, _to;
+    private readonly TextBox _company;
+    private readonly DataGrid _right = new() { HeadersVisibility = DataGridHeadersVisibility.Column };
+    private readonly TextBlock _rightCount = new() { HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 4, 0, 6) };
+    private readonly TextBlock _leftNet = new(), _leftTotal = new(), _rightNet = new(), _rightTotal = new();
+    private bool _shown;
+
+    public StatementView(StoreData store) : base(store, false, 1)
+    {
+        ToolRow.Visibility = Visibility.Collapsed;
+        var row1 = AddFilterRow();
+        _pl = AddRadio(row1, "kind", "Profit And Loss", true);
+        _bs = AddRadio(row1, "kind", "Balance Sheet");
+        _tb = AddRadio(row1, "kind", "Trial Balance");
+        var row2 = AddFilterRow();
+        (_company, _) = PageBits.LocationPicker(row2, store, null, () => { }, company: true);
+        _company.Text = store.Locations[0].CompanyName;
+        _fifo = AddCheck(row2, "Use FIFO To Get Stock Value", left: 4);
+        _range = AddCheck(row2, "Time Range");
+        AddLabel(row2, "From");
+        _from = AddDate(row2, new DateTime(DateTime.Today.Year, 1, 1));
+        AddLabel(row2, "To", left: 6);
+        _to = AddDate(row2, DateTime.Today);
+        PageBits.ViewDetails(row2, () => { _shown = true; Reload(); });
+        _range.Click += (_, _) => _from.IsEnabled = _to.IsEnabled = _range.IsChecked == true;
+        _from.IsEnabled = _to.IsEnabled = false;
+
+        AddColumn("Name", "Name", 260);
+        AddColumn("Amount", "AmountText", 120, CellKind.Number);
+        _right.SetResourceReference(StyleProperty, "HdListGrid");
+        _right.Columns.Add(new DataGridTextColumn { Header = "Name", Binding = new Binding("Name"), Width = 260 });
+        _right.Columns.Add(new DataGridTextColumn { Header = "Amount", Binding = new Binding("AmountText"), Width = 120,
+            ElementStyle = new Style(typeof(TextBlock)) { Setters = { new Setter(TextBlock.TextAlignmentProperty, TextAlignment.Right) } } });
+
+        var right = new DockPanel { Margin = new Thickness(6, 0, 0, 0) };
+        var rightTotals = Totals(_rightNet, _rightTotal);
+        DockPanel.SetDock(rightTotals, Dock.Bottom);
+        DockPanel.SetDock(_rightCount, Dock.Bottom);
+        right.Children.Add(rightTotals);
+        right.Children.Add(_rightCount);
+        right.Children.Add(_right);
+        DockPanel.SetDock(right, Dock.Right);
+        Body.Children.Insert(0, right);
+        Body.SizeChanged += (_, _) => right.Width = Math.Max(100, Body.ActualWidth / 2 - 3);
+        var leftTotals = Totals(_leftNet, _leftTotal);
+        DockPanel.SetDock(leftTotals, Dock.Bottom);
+        Body.Children.Insert(Body.Children.IndexOf(RecordsText), leftTotals);
+        foreach (var radio in new[] { _pl, _bs, _tb }) radio.Click += (_, _) => { _shown = false; Reload(); };
+        Reload();
+    }
+
+    private static StackPanel Totals(TextBlock net, TextBlock total)
+    {
+        var panel = new StackPanel { Margin = new Thickness(8, 0, 8, 4) };
+        net.FontWeight = total.FontWeight = FontWeights.Bold;
+        panel.Children.Add(net);
+        panel.Children.Add(total);
+        return panel;
+    }
+
+    protected override string Title => _bs.IsChecked == true ? "Balance Sheet" : _tb.IsChecked == true ? "Trial Balance" : "Profit And Loss";
+
+    protected override IEnumerable<object> LoadRows()
+    {
+        _leftNet.Text = _leftTotal.Text = _rightNet.Text = _rightTotal.Text = "";
+        if (!_shown)
+        {
+            _right.ItemsSource = null;
+            _rightCount.Text = "Total Records : 0";
+            return [];
+        }
+        var from = _range.IsChecked == true ? _from.SelectedDate ?? DateTime.Today : DateTime.MinValue;
+        var to = _range.IsChecked == true ? _to.SelectedDate ?? DateTime.Today : DateTime.Today;
+        List<StatementLine> left, right;
+        if (_pl.IsChecked == true)
+        {
+            var (l, r, profit) = Store.ProfitAndLoss(from, to);
+            left = l; right = r;
+            _leftNet.Text = profit >= 0 ? $"Net Profit : {profit:N2}" : "Net Profit :";
+            _rightNet.Text = profit < 0 ? $"Net Loss : {-profit:N2}" : "Net Loss :";
+            _leftTotal.Text = $"Total : {left.Sum(x => x.Amount) + Math.Max(0, profit):N2}";
+            _rightTotal.Text = $"Total : {right.Sum(x => x.Amount) + Math.Max(0, -profit):N2}";
+        }
+        else if (_bs.IsChecked == true)
+        {
+            (left, right) = Store.BalanceSheet(from, to);
+            _leftTotal.Text = $"Total : {left.Sum(x => x.Amount):N2}";
+            _rightTotal.Text = $"Total : {right.Sum(x => x.Amount):N2}";
+        }
+        else
+        {
+            (left, right) = Store.TrialBalance(from, to);
+            var gap = left.Sum(x => x.Amount) - right.Sum(x => x.Amount);
+            _leftNet.Text = gap < 0 ? $"Difference : {-gap:N2}" : "";
+            _rightNet.Text = gap > 0 ? $"Difference : {gap:N2}" : "";
+            _leftTotal.Text = $"Total Debit : {left.Sum(x => x.Amount):N2}";
+            _rightTotal.Text = $"Total Credit : {right.Sum(x => x.Amount):N2}";
+        }
+        _right.ItemsSource = right;
+        _rightCount.Text = $"Total Records : {right.Count}";
+        return left;
+    }
+
+    protected override string SearchTextOf(object row) => ((StatementLine)row).Name;
+}
+
+// ===================================================================== Collections (0215)
+
+/// <summary>
+/// Collections (0215): "Object Type" on the left (Item, Customer); "Collection List" on the right (Collection Name,
+/// Display Index, Show On Website, Description, Is Quick Collection). A collection holds items or customers, picked
+/// with the first tile after the gap.
+/// </summary>
+public sealed class CollectionsView : RecordManagerView
+{
+    private const string Table = "collections";
+    private readonly SidePane _types = new("Object Type", search: true);
+
+    public CollectionsView(StoreData store) : base(store, false, 2)
+    {
+        AddTile("im_add", "Add Collection (Insert)", (_, _) => Add());
+        AddTile("sim_edit", "Edit Collection", (_, _) => { if (Selected is SetUpRecord r) Edit(r, false); }, needsRow: true);
+        AddTile("sim_view", "View Collection (Enter)", (_, _) => { if (Selected is { } r) Open(r); }, needsRow: true);
+        AddTile("sim_delete", "Delete Collection (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true);
+        AddTile("cm_copy", "Copy Collection", (_, _) => { if (Selected is SetUpRecord r) Copy(r); }, needsRow: true);
+        AddGap();
+        AddTile("im_item_group", "Add Objects To Collection", (_, _) => { if (Selected is SetUpRecord r) AddMember(r); }, needsRow: true);
+        AddTile("cm_list", "Objects In Collection", (_, _) => { if (Selected is SetUpRecord r) ShowMembers(r); }, needsRow: true);
+        AddTile("im_sort_def", "Renumber Display Index", (_, _) => Renumber());
+        _types.Column("Object Name", "Name", 180);
+        _types.Grid.SelectionChanged += (_, _) => Reload();
+        _types.Show(new[] { new NameRow("Item"), new NameRow("Customer") }, r => ((NameRow)r).Name);
+        LeftPane.Width = 200;
+        LeftPane.Child = _types.Root;
+        LeftPane.Visibility = Visibility.Visible;
+        FilterPanel.Children.Add(new TextBlock { Text = "Collection List", FontWeight = FontWeights.Bold, HorizontalAlignment = HorizontalAlignment.Center });
+        AddColumn("Collection Name", "[CollectionName]", 160);
+        AddColumn("Display Index", "[DisplayIndex]", 80, CellKind.Number);
+        AddColumn("Show On Website", "[ShowOnWebsite]", 90, CellKind.Center);
+        AddColumn("Description", "[Description]", 200);
+        AddColumn("Is Quick Collection", "[IsQuickCollection]", 100, CellKind.Center);
+        Reload();
+    }
+
+    protected override string Title => "Collections";
+    private string Type => (_types.Grid.SelectedItem as NameRow)?.Name ?? "Item";
+
+    protected override IEnumerable<object> LoadRows() =>
+        Store.Table(Table).Where(r => r.Text("ObjectType") == Type).OrderBy(r => r.Number("DisplayIndex"));
+
+    protected override string SearchTextOf(object row) => row is SetUpRecord r ? $"{r.Text("CollectionName")} {r.Text("Description")}" : "";
+
+    protected override void Add()
+    {
+        var record = new SetUpRecord(Table);
+        record["ObjectType"] = Type;
+        record["DisplayIndex"] = Store.Table(Table).Where(r => r.Text("ObjectType") == Type).Select(r => r.Number("DisplayIndex")).DefaultIfEmpty(0).Max() + 1;
+        record["ShowOnWebsite"] = false;
+        record["IsQuickCollection"] = false;
+        record["Description"] = "";
+        Edit(record, true);
+    }
+
+    private void Edit(SetUpRecord record, bool isNew, bool readOnly = false)
+    {
+        var form = new DetailFormWindow(readOnly ? "View Collection" : isNew ? "Add Collection" : "Edit Collection",
+        [
+            new DetailSection(null, 0,
+                new DetailField("type", "Object Type", record.Text("ObjectType")) { ReadOnly = true },
+                new DetailField("name", "Collection Name", record.Text("CollectionName")) { Required = true },
+                new DetailField("index", "Display Index", record.Number("DisplayIndex").ToString("0"), DetailKind.Number),
+                new DetailField("web", "Show On Website", record.Flag("ShowOnWebsite").ToString(), DetailKind.Check),
+                new DetailField("quick", "Is Quick Collection", record.Flag("IsQuickCollection").ToString(), DetailKind.Check),
+                new DetailField("desc", "Description", record.Text("Description"), DetailKind.Multiline)),
+        ], readOnly, f => Store.Table(Table).Any(r => r != record && r.Text("ObjectType") == record.Text("ObjectType")
+            && string.Equals(r.Text("CollectionName"), f.Text("name"), StringComparison.OrdinalIgnoreCase)) ? "A collection with this name already exists." : null) { Owner = Owner };
+        if (form.ShowDialog() != true || readOnly) return;
+        record["CollectionName"] = form.Text("name");
+        record["DisplayIndex"] = Math.Max(0, form["index"].Number);
+        record["ShowOnWebsite"] = form.Checked("web");
+        record["IsQuickCollection"] = form.Checked("quick");
+        record["Description"] = form.Text("desc");
+        if (isNew) Store.Table(Table).Add(record);
+        Reload();
+        SelectWhere(o => o == record);
+    }
+
+    protected override void Open(object row) => Edit((SetUpRecord)row, false, readOnly: true);
+
+    protected override void Delete(object row)
+    {
+        var r = (SetUpRecord)row;
+        if (!MessageWindow.Confirm(Owner, "Delete Collection", $"Delete the collection \"{r.Text("CollectionName")}\"?")) return;
+        Store.Table(Table).Remove(r);
+        Reload();
+    }
+
+    private void Copy(SetUpRecord source)
+    {
+        var copy = source.Clone();
+        var name = $"{source.Text("CollectionName")} - Copy";
+        for (var n = 2; Store.Table(Table).Any(r => r.Text("ObjectType") == source.Text("ObjectType") && r.Text("CollectionName") == name); n++)
+            name = $"{source.Text("CollectionName")} - Copy {n}";
+        copy["CollectionName"] = name;
+        copy["Members"] = new List<string>(Members(source));
+        Store.Table(Table).Add(copy);
+        Reload();
+        SelectWhere(o => o == copy);
+    }
+
+    private static List<string> Members(SetUpRecord r)
+    {
+        if (r.Raw("Members") is not List<string> list) { list = []; r["Members"] = list; }
+        return list;
+    }
+
+    private void AddMember(SetUpRecord r)
+    {
+        var members = Members(r);
+        IList rows;
+        IReadOnlyList<ReportColumn> columns;
+        Func<object, string> nameOf;
+        if (r.Text("ObjectType") == "Customer")
+        {
+            rows = Store.Customers.Where(c => !members.Contains(c.Name)).ToList();
+            columns = [new ReportColumn("Customer Name", "Name", 200), new ReportColumn("Mobile", "Mobile", 110)];
+            nameOf = o => ((Customer)o).Name;
+        }
+        else
+        {
+            rows = Store.Catalog.All().Where(p => !members.Contains(p.Code)).ToList();
+            columns = [new ReportColumn("Barcode", "Barcode", 100), new ReportColumn("Item Name", "Name", 220)];
+            nameOf = o => ((Product)o).Code;
+        }
+        var picker = new PickerWindow($"Add To {r.Text("CollectionName")}", columns, rows, nameOf, null) { Owner = Owner };
+        if (picker.ShowDialog() != true || picker.SelectedName is not { Length: > 0 } picked) return;
+        members.Add(picked);
+        MessageWindow.ShowInfo(Owner, "Information", $"Added. The collection now holds {members.Count} object(s).");
+    }
+
+    private void ShowMembers(SetUpRecord r)
+    {
+        var members = Members(r);
+        if (r.Text("ObjectType") == "Customer")
+            ShowList("Objects In Collection", r.Text("CollectionName"), [new ReportColumn("Customer Name", "Name", 220), new ReportColumn("Mobile", "Mobile", 110)],
+                Store.Customers.Where(c => members.Contains(c.Name)).ToList());
+        else
+            ShowList("Objects In Collection", r.Text("CollectionName"), [new ReportColumn("Barcode", "Barcode", 100), new ReportColumn("Item Name", "Name", 220), new ReportColumn("Category", "Category", 120)],
+                Store.Catalog.All().Where(p => members.Contains(p.Code)).ToList());
+    }
+
+    private void Renumber()
+    {
+        var index = 1;
+        foreach (var r in Store.Table(Table).Where(r => r.Text("ObjectType") == Type).OrderBy(r => r.Number("DisplayIndex")).ToList())
+            r["DisplayIndex"] = (decimal)index++;
+        Reload(Selected);
+    }
+}
+
+// ===================================================================== Price Lists (0217)
+
+/// <summary>An item of a price list with the list's prices beside the item's own.</summary>
+public sealed record PriceListItemRow(Product Item, decimal Basic, decimal WithTax, decimal ListMrp)
+{
+    public string BasicSalesPrice => Basic.ToString("N2");
+    public string SalesPriceWithTax => WithTax.ToString("N2");
+    public string Mrp => ListMrp.ToString("N2");
+    public string DefaultBasicSalesPrice => Item.PriceBeforeTax.ToString("N2");
+    public string DefaultSalesPriceWithTax => DefaultWithTax(Item).ToString("N2");
+    public string DefaultMrp => Item.Mrp.ToString("N2");
+    public string Name => Item.Name;
+    public string Barcode => Item.Barcode;
+    public string CategoryName => Item.Category;
+    public string SearchCode => Item.SearchCode;
+
+    public static decimal DefaultWithTax(Product p) => p.PriceIncludesTax ? p.Price : Math.Round(p.Price * (1 + p.TaxRate / 100m), 2);
+}
+
+/// <summary>
+/// Price Lists (0217): "PriceLists" on the left (Name, Is Fixed Margin Percentage) with its own add / edit / view /
+/// delete tiles; "Items" on the right with the list's and the item's own prices, paged 25. A fixed-margin list covers
+/// every item at its price less the margin; another list holds chosen items at prices typed in. A list tied to a
+/// customer group sets that group's discount, which the bill uses for its customers.
+/// </summary>
+public sealed class PriceListsView : RecordManagerView
+{
+    private const string Table = "price_lists";
+    private const int PageSize = 25;
+    private readonly SidePane _lists = new("PriceLists", search: false, tiles: true);
+    private int _pages = 1;
+
+    public PriceListsView(StoreData store) : base(store, false, 2)
+    {
+        _lists.Tile("im_add", "Add Price List", (_, _) => EditList(null));
+        _lists.Tile("sim_edit", "Edit Price List", (_, _) => { if (List is { } l) EditList(l); });
+        _lists.Tile("sim_view", "View Price List", (_, _) => { if (List is { } l) EditList(l, readOnly: true); });
+        _lists.Tile("sim_delete", "Delete Price List", (_, _) => DeleteList());
+        _lists.Column("Name", "[Name]", 140);
+        _lists.Column("Is Fixed Margin Percentage", "[IsFixedMarginPercentage]", 100);
+        _lists.Grid.SelectionChanged += (_, _) => { _pages = 1; Reload(); };
+        LeftPane.Width = 260;
+        LeftPane.Child = _lists.Root;
+        LeftPane.Visibility = Visibility.Visible;
+        FilterPanel.Children.Add(new TextBlock { Text = "Items", FontWeight = FontWeights.Bold, HorizontalAlignment = HorizontalAlignment.Center });
+        AddTile("im_add", "Add Item To Price List (Insert)", (_, _) => Add());
+        AddTile("sim_delete", "Remove Item From Price List (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true);
+        AddGap();
+        AddTile("rp_excel", "Export To Excel", (_, _) => Export());
+        AddTile("refresh", "Refresh", (_, _) => Reload(Selected));
+        PageBits.NextPage(Body, () => { _pages++; Reload(Selected); });
+        AddColumn("Basic Sales Price", "BasicSalesPrice", 80, CellKind.Number);
+        AddColumn("Sales Price With Tax", "SalesPriceWithTax", 80, CellKind.Number);
+        AddColumn("MRP", "Mrp", 70, CellKind.Number);
+        AddColumn("Default Basic Sales Price", "DefaultBasicSalesPrice", 80, CellKind.Number);
+        AddColumn("Default Sales Price With Tax", "DefaultSalesPriceWithTax", 80, CellKind.Number);
+        AddColumn("Default MRP", "DefaultMrp", 70, CellKind.Number);
+        AddColumn("Name", "Name", 150);
+        AddColumn("Barcode", "Barcode", 90);
+        AddColumn("Category Name", "CategoryName", 100);
+        AddColumn("Search Code", "SearchCode", 70);
+        ShowLists();
+    }
+
+    protected override string Title => "Price Lists";
+    private SetUpRecord? List => _lists.Grid.SelectedItem as SetUpRecord;
+
+    private void ShowLists()
+    {
+        _lists.Show(Store.Table(Table).ToList());
+        Reload();
+    }
+
+    private static Dictionary<string, decimal> Prices(SetUpRecord list)
+    {
+        if (list.Raw("Items") is not Dictionary<string, decimal> d) { d = []; list["Items"] = d; }
+        return d;
+    }
+
+    protected override IEnumerable<object> LoadRows()
+    {
+        if (List is not { } list) return [];
+        IEnumerable<PriceListItemRow> rows;
+        if (list.Flag("IsFixedMarginPercentage"))
+        {
+            var keep = (100m - list.Number("MarginPercent")) / 100m;
+            rows = Store.Catalog.All().OrderBy(p => p.Name).Select(p => new PriceListItemRow(p, Math.Round(p.PriceBeforeTax * keep, 2),
+                Math.Round(PriceListItemRow.DefaultWithTax(p) * keep, 2), p.Mrp));
+        }
+        else
+        {
+            var prices = Prices(list);
+            rows = Store.Catalog.All().Where(p => prices.ContainsKey(p.Code)).OrderBy(p => p.Name).Select(p =>
+            {
+                var withTax = prices[p.Code];
+                var basic = p.PriceIncludesTax || p.TaxRate == 0 ? Math.Round(withTax / (1 + p.TaxRate / 100m), 2) : withTax;
+                return new PriceListItemRow(p, basic, withTax, p.Mrp);
+            });
+        }
+        return rows.Take(_pages * PageSize);
+    }
+
+    protected override string SearchTextOf(object row) => row is PriceListItemRow r ? $"{r.Name} {r.Barcode} {r.SearchCode} {r.CategoryName}" : "";
+    protected override string RecordsCaption(int count) => $"Showing \"{count}\" Records";
+
+    private void EditList(SetUpRecord? list, bool readOnly = false)
+    {
+        var isNew = list is null;
+        list ??= new SetUpRecord(Table);
+        var groups = new List<string> { "" };
+        groups.AddRange(Store.CustomerGroups.Select(g => g.Name));
+        var form = new DetailFormWindow(readOnly ? "View Price List" : isNew ? "Add Price List" : "Edit Price List",
+        [
+            new DetailSection(null, 0,
+                new DetailField("name", "Name", list.Text("Name")) { Required = true },
+                new DetailField("fixed", "Is Fixed Margin Percentage", (isNew || list.Flag("IsFixedMarginPercentage")).ToString(), DetailKind.Check),
+                new DetailField("margin", "Margin Percentage", list.Number("MarginPercent").ToString("0.##"), DetailKind.Number) { Suffix = "%", EnabledBy = "fixed" },
+                new DetailField("group", "Customer Group", list.Text("CustomerGroup"), DetailKind.Combo) { Options = groups }),
+        ], readOnly, f =>
+            Store.Table(Table).Any(r => r != list && string.Equals(r.Text("Name"), f.Text("name"), StringComparison.OrdinalIgnoreCase)) ? "A price list with this name already exists."
+            : f["margin"].Number is < 0 or > 100 ? "Margin Percentage must be between 0 and 100."
+            : f.Text("group").Length > 0 && !f.Checked("fixed") ? "Only a fixed-margin price list can be tied to a customer group."
+            : f.Text("group").Length > 0 && Store.Table(Table).Any(r => r != list && r.Text("CustomerGroup") == f.Text("group")) ? "Another price list is already tied to this customer group."
+            : null) { Owner = Owner };
+        if (form.ShowDialog() != true || readOnly) return;
+        list["Name"] = form.Text("name");
+        list["IsFixedMarginPercentage"] = form.Checked("fixed");
+        list["MarginPercent"] = form["margin"].Number;
+        list["CustomerGroup"] = form.Text("group");
+        if (isNew) Store.Table(Table).Add(list);
+        // The bill prices a customer of the group with the group's discount (BillingViewModel), so the list's margin
+        // becomes that discount.
+        var index = Store.CustomerGroups.FindIndex(g => g.Name == form.Text("group"));
+        if (index >= 0 && form.Checked("fixed"))
+            Store.CustomerGroups[index] = Store.CustomerGroups[index] with { PriceDiscountPercent = form["margin"].Number };
+        ShowLists();
+        _lists.Grid.SelectedItem = list;
+    }
+
+    private void DeleteList()
+    {
+        if (List is not { } list) return;
+        if (!MessageWindow.Confirm(Owner, "Delete Price List", $"Delete the price list \"{list.Text("Name")}\"?")) return;
+        Store.Table(Table).Remove(list);
+        ShowLists();
+    }
+
+    protected override void Add()
+    {
+        if (List is not { } list) return;
+        if (list.Flag("IsFixedMarginPercentage"))
+        {
+            MessageWindow.ShowInfo(Owner, "Information", "A fixed-margin price list covers every item. Untick Is Fixed Margin Percentage to choose items and their prices.");
+            return;
+        }
+        var prices = Prices(list);
+        var picker = new PickerWindow("Select Item", [new ReportColumn("Barcode", "Barcode", 100), new ReportColumn("Item Name", "Name", 220), new ReportColumn("Price", "Price", 80, true, "N2")],
+            Store.Catalog.All().Where(p => !prices.ContainsKey(p.Code)).ToList(), o => ((Product)o).Code, null) { Owner = Owner };
+        if (picker.ShowDialog() != true || Store.Catalog.FindByCode(picker.SelectedName ?? "") is not { } item) return;
+        var form = new DetailFormWindow("Price List Price",
+        [
+            new DetailSection(null, 0, new DetailField("item", "Item Name", item.Name) { ReadOnly = true },
+                new DetailField("price", "Sales Price With Tax", PriceListItemRow.DefaultWithTax(item).ToString("0.00"), DetailKind.Number) { Required = true }),
+        ], validate: f => f["price"].Number <= 0 ? "Sales Price With Tax must be more than 0." : null) { Owner = Owner };
+        if (form.ShowDialog() != true) return;
+        prices[item.Code] = form["price"].Number;
+        Reload();
+        SelectWhere(o => ((PriceListItemRow)o).Item == item);
+    }
+
+    protected override void Delete(object row)
+    {
+        if (List is not { } list) return;
+        if (list.Flag("IsFixedMarginPercentage"))
+        {
+            MessageWindow.ShowInfo(Owner, "Information", "A fixed-margin price list covers every item, so an item cannot be removed from it.");
+            return;
+        }
+        Prices(list).Remove(((PriceListItemRow)row).Item.Code);
+        Reload();
+    }
+
+    private void Export() => CsvExport.Save(Owner, Title, "PriceList.csv",
+    [
+        new ReportColumn("Name", "Name", 150), new ReportColumn("Barcode", "Barcode", 90), new ReportColumn("Basic Sales Price", "BasicSalesPrice", 80, true),
+        new ReportColumn("Sales Price With Tax", "SalesPriceWithTax", 80, true), new ReportColumn("MRP", "Mrp", 70, true),
+        new ReportColumn("Default Sales Price With Tax", "DefaultSalesPriceWithTax", 80, true),
+    ], Rows);
+}
+
+// ===================================================================== Graph (0221)
+
+/// <summary>
+/// Graph (0221): the graph definitions with the "Graph Def Group" tree on the left (All and the groups). Run asks the
+/// parameters (0224) and opens the graph (0226) drawn from the store's own figures. Inactive graphs show only with
+/// Show Inactive Graphs Also; a group shows its own graphs, or with Show All Graphs Under Graph Group, all of them.
+/// </summary>
+public sealed class GraphManagerView : RecordManagerView
+{
+    private static readonly (string Source, string Caption)[] Sources =
+    [
+        ("BrandSales", "Brand Wise Sales"), ("BrandStock", "Brand Wise Stock"), ("RegisterAmounts", "Cash Register Amounts"),
+        ("CategoryStock", "Category Wise Stock"), ("DateProfit", "Date Wise Profit Analysis"),
+    ];
+    private static readonly string[] Kinds = ["Bar", "Column", "StackedColumn", "Area", "Pie", "Funnel"];
+    private readonly TreeView _tree = new() { BorderThickness = new Thickness(0) };
+    private readonly CheckBox _inactive, _allUnder;
+
+    public GraphManagerView(StoreData store) : base(store, false, 1)
+    {
+        AddTile("im_add", "Add Graph (Insert)", (_, _) => Add());
+        AddTile("sim_edit", "Edit Graph", (_, _) => { if (Selected is GraphDefinition g) Edit(g); }, needsRow: true);
+        AddTile("sim_delete", "Delete Graph (Delete)", (_, _) => { if (Selected is { } g) Delete(g); }, needsRow: true);
+        AddTile("cm_copy", "Copy Graph", (_, _) => { if (Selected is GraphDefinition g) Copy(g); }, needsRow: true);
+        AddGap();
+        AddTile("rp_run", "Run Graph (F5)", (_, _) => { if (Selected is GraphDefinition g) Run(g); }, needsRow: true);
+        AddGap();
+        AddTile("rp_group_new", "Add Graph Group", (_, _) => EditGroup(null));
+        AddTile("rp_group_edit", "Rename Graph Group", (_, _) => EditGroup(Group), enabled: _ => Group != "All");
+        AddTile("rp_group_remove", "Delete Graph Group", (_, _) => DeleteGroup(), enabled: _ => Group != "All");
+        AddTile("rp_remove_from_group", "Remove Graph From Group", (_, _) => { if (Selected is GraphDefinition g) { g.Group = "All"; Reload(); } },
+            enabled: r => r is GraphDefinition { Group: not "All" });
+        AddGap();
+        AddTile("rp_activate", "Activate Graph", (_, _) => SetActive(true), enabled: r => r is GraphDefinition { IsActive: false });
+        AddTile("rp_deactivate", "Deactivate Graph", (_, _) => SetActive(false), enabled: r => r is GraphDefinition { IsActive: true });
+
+        var pane = new DockPanel();
+        var header = new TextBlock { Text = "Graph Def Group", FontWeight = FontWeights.Bold, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 3, 0, 6) };
+        DockPanel.SetDock(header, Dock.Top);
+        pane.Children.Add(header);
+        pane.Children.Add(_tree);
+        _tree.SelectedItemChanged += (_, _) => { Reload(); UpdateTiles(); };
+        LeftPane.Width = 180;
+        LeftPane.Child = pane;
+        LeftPane.Visibility = Visibility.Visible;
+
+        var row = AddFilterRow();
+        _inactive = AddCheck(row, "Show Inactive Graphs Also", left: 4);
+        _allUnder = AddCheck(row, "Show All Graphs Under Graph Group", left: 10);
+        AddColumn("Search Code", "SearchCode", 80);
+        AddColumn("Hot Key", "HotKey", 60);
+        AddColumn("Name", "Name", 180);
+        AddColumn("Last Run Date", "LastRunDate", 90, format: "dd/MM/yyyy");
+        AddColumn("Run Count", "RunCount", 60, CellKind.Number);
+        AddColumn("Last Update Date", "LastUpdateDate", 90, format: "dd/MM/yyyy");
+        AddColumn("Creation Date", "CreationDate", 90, format: "dd/MM/yyyy");
+        AddColumn("Is Active", "IsActiveText", 60, CellKind.Center);
+        AddColumn("Creator Name", "CreatorName", 90);
+        AddColumn("Description", "Description", 200);
+        Grid.KeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.F5 && Selected is GraphDefinition g) { e.Handled = true; Run(g); } };
+        LoadTree();
+    }
+
+    protected override string Title => "Graph";
+    private List<SetUpRecord> GroupRows => Store.Table("graph_groups");
+    private string Group => (_tree.SelectedItem as TreeViewItem)?.Header as string ?? "All";
+
+    private void LoadTree(string? select = null)
+    {
+        _tree.Items.Clear();
+        var root = new TreeViewItem { Header = "All", IsExpanded = true };
+        foreach (var name in GroupRows.Select(r => r.Text("Name")).Concat(Store.Graphs.Select(g => g.Group)).Where(n => n != "All").Distinct().OrderBy(n => n))
+            root.Items.Add(new TreeViewItem { Header = name });
+        _tree.Items.Add(root);
+        var target = root.Items.OfType<TreeViewItem>().FirstOrDefault(i => (string)i.Header == select) ?? root;
+        target.IsSelected = true;
+        Reload();
+    }
+
+    protected override IEnumerable<object> LoadRows() => Store.Graphs
+        .Where(g => _inactive.IsChecked == true || g.IsActive)
+        .Where(g => Group == "All" || _allUnder.IsChecked == true || g.Group == Group)
+        .OrderBy(g => g.Name);
+
+    protected override string SearchTextOf(object row) => row is GraphDefinition g ? $"{g.Name} {g.SearchCode} {g.HotKey} {g.Description}" : "";
+
+    protected override void Add() => Edit(null);
+
+    private void Edit(GraphDefinition? graph)
+    {
+        var groups = new List<string> { "All" };
+        groups.AddRange(GroupRows.Select(r => r.Text("Name")).Concat(Store.Graphs.Select(g => g.Group)).Where(n => n != "All").Distinct().OrderBy(n => n));
+        var form = new DetailFormWindow(graph is null ? "Add Graph" : "Edit Graph",
+        [
+            new DetailSection(null, 0,
+                new DetailField("name", "Name", graph?.Name ?? "") { Required = true, BoxWidth = 240 },
+                new DetailField("code", "Search Code", graph?.SearchCode ?? ""),
+                new DetailField("hot", "Hot Key", graph?.HotKey ?? ""),
+                new DetailField("source", "Data", Sources.FirstOrDefault(s => s.Source == graph?.Source).Caption ?? Sources[0].Caption, DetailKind.Combo) { Options = Sources.Select(s => s.Caption).ToList(), BoxWidth = 240 },
+                new DetailField("kind", "Chart Type", graph?.ChartType ?? "Bar", DetailKind.Combo) { Options = Kinds },
+                new DetailField("group", "Graph Group", graph?.Group ?? Group, DetailKind.Combo) { Options = groups },
+                new DetailField("desc", "Description", graph?.Description ?? "", DetailKind.Multiline) { BoxWidth = 240 }),
+        ], validate: f =>
+            Store.Graphs.Any(g => g != graph && string.Equals(g.Name, f.Text("name"), StringComparison.OrdinalIgnoreCase)) ? "A graph with this name already exists."
+            : f.Text("hot").Length > 0 && Store.Graphs.Any(g => g != graph && string.Equals(g.HotKey, f.Text("hot"), StringComparison.OrdinalIgnoreCase)) ? "Another graph already uses this hot key."
+            : null) { Owner = Owner };
+        if (form.ShowDialog() != true) return;
+        var source = Sources.First(s => s.Caption == form.Text("source")).Source;
+        if (graph is null)
+        {
+            graph = new GraphDefinition { Name = form.Text("name"), Source = source, ChartType = form.Text("kind") };
+            Store.Graphs.Add(graph);
+        }
+        graph.Name = form.Text("name");
+        graph.SearchCode = form.Text("code");
+        graph.HotKey = form.Text("hot");
+        graph.Source = source;
+        graph.ChartType = form.Text("kind");
+        graph.Group = form.Text("group");
+        graph.Description = form.Text("desc");
+        graph.LastUpdateDate = DateTime.Today;
+        Reload();
+        SelectWhere(o => o == graph);
+    }
+
+    protected override void Delete(object row)
+    {
+        var g = (GraphDefinition)row;
+        if (!MessageWindow.Confirm(Owner, "Delete Graph", $"Delete the graph \"{g.Name}\"?")) return;
+        Store.Graphs.Remove(g);
+        Reload();
+    }
+
+    private void Copy(GraphDefinition g)
+    {
+        var name = $"{g.Name} - Copy";
+        for (var n = 2; Store.Graphs.Any(x => x.Name == name); n++) name = $"{g.Name} - Copy {n}";
+        var copy = new GraphDefinition { Name = name, Source = g.Source, ChartType = g.ChartType, Group = g.Group, Description = g.Description, SearchCode = g.SearchCode };
+        Store.Graphs.Add(copy);
+        Reload();
+        SelectWhere(o => o == copy);
+    }
+
+    private void Run(GraphDefinition g)
+    {
+        if (!g.IsActive) { MessageWindow.ShowInfo(Owner, "Information", "This graph is inactive. Activate it to run it."); return; }
+        if (GraphParameterWindow.Ask(Owner, Store, g) is not { } p) return;
+        g.LastRunDate = DateTime.Today;
+        g.RunCount++;
+        Reload(g);
+        new GraphViewWindow(GraphEngine.Build(Store, g, p), g.ChartType) { Owner = Owner }.ShowDialog();
+    }
+
+    private void SetActive(bool active)
+    {
+        if (Selected is not GraphDefinition g) return;
+        g.IsActive = active;
+        g.LastUpdateDate = DateTime.Today;
+        Reload(active || _inactive.IsChecked == true ? g : null);
+    }
+
+    private void EditGroup(string? current)
+    {
+        var form = new DetailFormWindow(current is null ? "Add Graph Group" : "Rename Graph Group",
+            [new DetailSection(null, 0, new DetailField("name", "Group Name", current ?? "") { Required = true })],
+            validate: f => string.Equals(f.Text("name"), "All", StringComparison.OrdinalIgnoreCase)
+                || (f.Text("name") != current && (GroupRows.Any(r => string.Equals(r.Text("Name"), f.Text("name"), StringComparison.OrdinalIgnoreCase))
+                    || Store.Graphs.Any(g => string.Equals(g.Group, f.Text("name"), StringComparison.OrdinalIgnoreCase))))
+                ? "A graph group with this name already exists." : null) { Owner = Owner };
+        if (form.ShowDialog() != true) return;
+        var name = form.Text("name");
+        if (current is null) Store.AddRow("graph_groups", ("Name", name));
+        else
+        {
+            foreach (var r in GroupRows.Where(r => r.Text("Name") == current)) r["Name"] = name;
+            if (GroupRows.All(r => r.Text("Name") != name)) Store.AddRow("graph_groups", ("Name", name));
+            foreach (var g in Store.Graphs.Where(g => g.Group == current)) g.Group = name;
+        }
+        LoadTree(name);
+    }
+
+    private void DeleteGroup()
+    {
+        var group = Group;
+        if (group == "All") return;
+        if (Store.Graphs.Any(g => g.Group == group))
+        {
+            MessageWindow.ShowInfo(Owner, "Information", "This group still holds graphs. Move them out of it first.");
+            return;
+        }
+        GroupRows.RemoveAll(r => r.Text("Name") == group);
+        LoadTree();
+    }
+}

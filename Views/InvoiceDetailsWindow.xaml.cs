@@ -62,7 +62,7 @@ public partial class InvoiceDetailsWindow : DialogBase
     }
 
     /// <summary>F8 = Print as Original Invoice, as on the reference button.</summary>
-    protected override void Accept() => InvoicePrint.ShowDialog(this, "Print as Original Invoice", _invoice);
+    protected override void Accept() => ReportRunner.PrintInvoice(this, _store, _invoice, _register);
 
     private InvoiceDetailLine? SelectedLine => LineGrid.SelectedItem as InvoiceDetailLine;
 

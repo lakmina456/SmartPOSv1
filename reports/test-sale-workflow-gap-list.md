@@ -27,7 +27,7 @@ change → main screen is empty with the next invoice number.
 | 0046 | Main after save | Grid, customer and sales executive cleared; invoice number moves to the next one; status line says what was saved. |
 
 ## Still different / guessed
-- Estimates (F11/F12 in Pay Now), the Denomination Calculator tile, delivery challan and all printing are not built; they say so.
+- Estimates (F11/F12 in Pay Now), the Denomination Calculator tile, and the delivery challan are not built; they say so. (13 Dec: Pay Now's Print prints the invoice with the default invoice report on the default printer; see `reports-gap-list.md`.)
 - Sales Return, Exchange and Finance tabs in Pay Now say "not built yet"; their contents aren't visible.
 - Approved Pending finance-agency fields are shown disabled (no finance agencies in sample data).
 - Round Off is always 0.00.

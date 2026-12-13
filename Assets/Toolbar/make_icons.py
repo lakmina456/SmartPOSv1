@@ -1952,6 +1952,179 @@ def stock_customer_tiles():
     return t
 
 
+# ---- Reports (rp_) and Barcode Printing (bp_) tiles, 14_Reports / 16_Barcode_Printing; each with _off ----
+def _folder(d, x0=0.10, y0=0.22, x1=0.78, y1=0.78):
+    _G(d, [(x0, y0), (x0 + 0.24, y0), (x0 + 0.30, y0 + 0.08), (x1, y0 + 0.08), (x1, y1), (x0, y1)], "#D9A520", "#8A6408")
+    _R(d, x0, y0 + 0.16, x1, y1, "#F2C744", "#8A6408", 2)
+
+
+def _sticker_sheet(d, x0, y0, x1, y1):
+    _R(d, x0, y0, x1, y1, "#FFFFFF", "#555555", 2)
+    w, h = (x1 - x0) / 2, (y1 - y0) / 3
+    for i in range(2):
+        for j in range(3):
+            cx, cy = x0 + w * i, y0 + h * j
+            _R(d, cx + 0.02, cy + 0.02, cx + w - 0.02, cy + h - 0.02, "#EAF2FB", "#8AA0B8", 1)
+            for k in range(5):
+                xx = cx + 0.04 + k * (w - 0.08) / 5
+                _R(d, xx, cy + 0.04, xx + (0.012 if k % 2 else 0.022), cy + h - 0.05, "#111111")
+
+
+def report_tiles():
+    t = {}
+    im, d = _tt("#A8C63A"); _doc(d, 0.16, 0.14, 0.58, 0.66, 3); _doc(d, 0.38, 0.34, 0.82, 0.86, 3); t["rp_clone"] = im
+    im, d = _tt("#F59A23"); _E(d, 0.16, 0.16, 0.84, 0.84, "#FFFFFF", "#B5650C", 4)
+    _G(d, [(0.42, 0.32), (0.68, 0.50), (0.42, 0.68)], "#E2731A"); t["rp_run"] = im
+    im, d = _tt("#E8E8E8"); _doc(d, 0.16, 0.12, 0.62, 0.84, 4); _A(d, 0.74, 0.18, 0.74, 0.86, RED, 0.08); t["rp_export"] = im
+    im, d = _tt("#E8E8E8"); _doc(d, 0.16, 0.12, 0.62, 0.84, 4); _A(d, 0.74, 0.86, 0.74, 0.18, RED, 0.08); t["rp_import"] = im
+    im, d = _tt("#E8E8E8"); _folder(d); _R(d, 0.62, 0.50, 0.70, 0.90, "#36A84A"); _R(d, 0.46, 0.66, 0.86, 0.74, "#36A84A"); t["rp_group_new"] = im
+    im, d = _tt("#E8E8E8"); _folder(d); _pencil(d, 0.56, 0.86, 0.88, 0.50, "#2D7FD8", 0.08); t["rp_group_edit"] = im
+    im, d = _tt("#E8E8E8"); _folder(d); _R(d, 0.48, 0.64, 0.90, 0.76, "#D7262E"); t["rp_group_remove"] = im
+    im, d = _tt("#F5C518"); cross_mark(d, 0.26, 0.26, 0.74, 0.74, "#6A4A00", 0.13); t["rp_remove_from_group"] = im
+    im, d = _tt("#3A3A3A"); check_mark(d, 0.22, 0.28, 0.80, 0.76, WHITE, 0.11); t["rp_activate"] = im
+    im, d = _tt("#7A3FA8"); _E(d, 0.20, 0.20, 0.80, 0.80, None, "#FFFFFF", 9); _L(d, [(0.30, 0.70), (0.70, 0.30)], WHITE, 0.08); t["rp_deactivate"] = im
+    im, d = _tt("#4DAA2C"); _doc(d, 0.20, 0.12, 0.80, 0.88, 5, colours=("#2D7FD8", "#36A84A", "#E86A1A")); t["rp_script"] = im
+    im, d = _tt("#F59A23")
+    arrow_arc(d, S * 0.5, S * 0.5, S * 0.25, 200, 340, S * 0.09, rgb(WHITE)); arrow_arc(d, S * 0.5, S * 0.5, S * 0.25, 20, 160, S * 0.09, rgb(WHITE)); t["rp_reload"] = im
+    im, d = _tt("#9FD3F2")
+    for y in (0.26, 0.42, 0.58, 0.74):
+        _L(d, [(0.20, y), (0.80, y)], "#2A6EA8", 0.05)
+    t["rp_linked"] = im
+    # The five small tiles of Set Parameter Values (14_Reports/0101).
+    im, d = _tt("#FFFFFF"); plain_doc(d, 0.20, 0.10, 0.80, 0.90); _R(d, 0.14, 0.52, 0.74, 0.76, "#D7262E"); text_mark(d, (0.44, 0.64), "PDF", 0.17, WHITE); t["rp_pdf"] = im
+    im, d = _tt("#FFFFFF"); _table(d, "#2E8B3E", "#E6F4E8", "down"); t["rp_excel"] = im
+    im, d = _tt("#FFFFFF"); _envelope(d); _R(d, 0.50, 0.56, 0.90, 0.78, "#D7262E"); text_mark(d, (0.70, 0.67), "PDF", 0.12, WHITE); t["rp_mail_pdf"] = im
+    im, d = _tt("#FFFFFF"); plain_doc(d, 0.20, 0.10, 0.80, 0.90); text_mark(d, (0.48, 0.62), "TXT", 0.17, "#2D3A8A"); t["rp_txt"] = im
+    im, d = _tt("#FFFFFF"); _R(d, 0.30, 0.10, 0.70, 0.90, "#3A3A3A", None, 2, 0.06); _R(d, 0.34, 0.18, 0.66, 0.70, "#9FD3F2"); text_mark(d, (0.50, 0.44), "SMS", 0.11, "#1A3A8A"); t["rp_sms"] = im
+    # Barcode Printing (16_Barcode_Printing/0134, 0135).
+    # Eight tiles in the colours of 0135: red, teal, orange, yellow, yellow, grey, teal, grey.
+    im, d = _tt("#C9C9C9"); _R(d, 0.18, 0.14, 0.82, 0.86, "#FFFFFF", "#666666", 3); text_mark(d, (0.50, 0.50), "$$", 0.34, "#C8202A"); t["bp_designer"] = im
+    im, d = _tt("#D7262E"); _R(d, 0.18, 0.42, 0.82, 0.58, "#FFFFFF"); t["bp_remove_item"] = im
+    im, d = _tt("#86DDD3"); truck(d); t["bp_grn_import"] = im
+    im, d = _tt("#F07A22"); _R(d, 0.40, 0.14, 0.86, 0.66, "#1E1E1E"); _sticker_sheet(d, 0.48, 0.20, 0.80, 0.60); _A(d, 0.12, 0.74, 0.52, 0.74, "#FFFFFF", 0.09); t["bp_transfer_import"] = im
+    im, d = _tt("#F2C21B"); _R(d, 0.16, 0.20, 0.84, 0.80, "#E7D24A", "#3A3A3A", 3); _R(d, 0.16, 0.20, 0.84, 0.34, "#6A8A1A")
+    for y in (0.46, 0.58, 0.70):
+        _L(d, [(0.24, y), (0.76, y)], "#3A3A3A", 0.02)
+    t["bp_po_import"] = im
+    im, d = _tt("#F2C21B"); _R(d, 0.34, 0.12, 0.86, 0.74, "#E048A8", "#8A2A6A", 2); _A(d, 0.12, 0.70, 0.54, 0.70, "#FFFFFF", 0.09); t["bp_invoice_import"] = im
+    im, d = _tt("#DCDCDC"); _calendar(d); check_mark(d, 0.46, 0.52, 0.80, 0.86, "#111111", 0.08); t["bp_set_dates"] = im
+    im, d = _tt("#86DDD3"); _table(d, "#F0882A", "#E6F4E8", "up"); t["bp_excel_import"] = im
+    im, d = _tt("#86DDD3"); _table(d, "#F0882A", "#FFFFFF"); t["bp_excel_template"] = im
+    for name, img in t.items():
+        finish(img, f"{name}.png")
+        finish(greyed(img), f"{name}_off.png")
+    # Print preview tool bar (14_Reports/0102): the printer, 32 px.
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    printer(d, rgb("#333333"), rgb("#FFFFFF")); finish(im, "rp_preview_print.png", 32); finish(greyed(im), "rp_preview_print_off.png", 32)
+    return t
+
+
+# ---- Set-Up pages 2-4, Settings hub, DashBoard (17_SetUp_Page2 .. 21_Dashboard_About): same style, each with _off ----
+def _gear_shape(d, cx, cy, r_out, r_in, hole, fill, bg):
+    pts = []
+    for i in range(48):
+        a = math.radians(i * 7.5)
+        r = r_out if (i // 3) % 2 == 0 else r_in
+        pts.append(P(cx + r * math.cos(a), cy + r * math.sin(a)))
+    d.polygon(pts, fill=rgb(fill))
+    _E(d, cx - hole, cy - hole, cx + hole, cy + hole, bg)
+
+
+def _refresh(d, colour, r=0.26, w=0.10):
+    arrow_arc(d, S * 0.5, S * 0.5, S * r, 200, 340, S * w, rgb(colour)); arrow_arc(d, S * 0.5, S * 0.5, S * r, 20, 160, S * w, rgb(colour))
+
+
+def _sg(draw):
+    """A Settings hub icon (19_Settings/0168): a blue square with a white or coloured mark."""
+    im, d = _tt("#1E64C8"); draw(d); return im
+
+
+def setup2_tiles():
+    t = {}
+    # Cheques (0142): deposit, return, clear, receive, bounced, lost.
+    im, d = _tt("#BFE6F7"); _cheque(d, 0.10, 0.20, 0.62, 0.50); _house(d, "#2D3A8A", "#FFFFFF", "#2D3A8A"); t["chq_deposit"] = im
+    im, d = _tt("#8E6CC0"); _cheque(d, 0.24, 0.20, 0.86, 0.50); _A(d, 0.80, 0.70, 0.18, 0.70, "#FFFFFF", 0.09); t["chq_return"] = im
+    im, d = _tt("#9EE0D8"); _cheque(d, 0.12, 0.18, 0.74, 0.48); check_mark(d, 0.40, 0.50, 0.84, 0.86, "#1E7A2E", 0.09); t["chq_clear"] = im
+    im, d = _tt("#C6D63A"); _cheque(d, 0.12, 0.18, 0.74, 0.48); _A(d, 0.16, 0.70, 0.80, 0.70, "#1E6A1E", 0.09); t["chq_receive"] = im
+    im, d = _tt("#F2A3C9"); _cheque(d, 0.12, 0.18, 0.74, 0.48); cross_mark(d, 0.48, 0.52, 0.84, 0.88, "#C8202A", 0.09); t["chq_bounced"] = im
+    im, d = _tt("#F5C518"); _cheque(d, 0.12, 0.18, 0.74, 0.48); text_mark(d, (0.66, 0.70), "?", 0.40, "#8A1A1A"); t["chq_lost"] = im
+    # Bank Accounts (bank reconciliation) and Financial Accounts (0144) tiles.
+    im, d = _tt("#E8E8E8"); _doc(d, 0.12, 0.12, 0.52, 0.80, 4); _doc(d, 0.48, 0.20, 0.88, 0.88, 4); check_mark(d, 0.30, 0.50, 0.70, 0.86, "#1E7A2E", 0.08); t["bk_reconcile"] = im
+    im, d = _tt("#F2C744"); _doc(d, 0.16, 0.12, 0.62, 0.84, 4); _A(d, 0.76, 0.86, 0.76, 0.18, "#1E7A2E", 0.08); t["fa_import"] = im
+    im, d = _tt("#F2C744"); _doc(d, 0.16, 0.12, 0.62, 0.84, 4); _A(d, 0.76, 0.18, 0.76, 0.86, RED, 0.08); t["fa_export"] = im
+    im, d = _tt("#F59A23"); _R(d, 0.20, 0.12, 0.80, 0.88, "#8A1A1A", "#4A0A0A", 3, 0.03); _R(d, 0.30, 0.20, 0.74, 0.80, "#FFFFFF")
+    for y in (0.32, 0.44, 0.56, 0.68):
+        _L(d, [(0.36, y), (0.68, y)], "#555555", 0.025)
+    t["fa_ledger"] = im
+    im, d = _tt("#86DDD3"); _A(d, 0.14, 0.22, 0.48, 0.50, "#2D3A8A", 0.07); _A(d, 0.14, 0.78, 0.48, 0.50, "#2D3A8A", 0.07); _A(d, 0.46, 0.50, 0.88, 0.50, RED, 0.09); t["fa_merge"] = im
+    # Tax Management (18_SetUp_Page3/0159): copy the overrides to every location, clear all overrides.
+    im, d = _tt("#FFFFFF"); _refresh(d, RED, 0.27, 0.11); t["tx_sync"] = im
+    im, d = _tt("#F5C518"); text_mark(d, (0.50, 0.50), "%", 0.62, "#B11F24"); t["tx_percent"] = im
+    # DashBoard (21_Dashboard_About/0228): panel graphs, period, refresh; per panel zoom, copy, layout.
+    im, d = _tt("#E8E8E8"); plain_doc(d, 0.20, 0.10, 0.80, 0.90); _bars(d, 0.28, 0.80, ("#2D7FD8", "#36A84A", "#E86A1A", "#D7262E"), 0.09); t["db_report"] = im
+    im, d = _tt("#A8D21A"); _gear_shape(d, 0.5, 0.5, 0.38, 0.29, 0.12, "#3D6B08", "#A8D21A"); t["db_gear"] = im
+    im, d = _tt("#36A84A"); _refresh(d, WHITE); t["db_refresh"] = im
+    im, d = _tt("#FFFFFF"); _magnifier(d, 0.42, 0.40, 0.22, "#2D3A8A"); _R(d, 0.32, 0.37, 0.52, 0.43, "#2D3A8A"); _R(d, 0.39, 0.30, 0.45, 0.50, "#2D3A8A"); t["db_zoom"] = im
+    im, d = _tt("#FFFFFF"); _doc(d, 0.14, 0.12, 0.58, 0.68, 3); _doc(d, 0.40, 0.32, 0.86, 0.88, 3); t["db_copy"] = im
+    im, d = _tt("#FFFFFF"); _R(d, 0.14, 0.14, 0.86, 0.86, "#FFFFFF", "#3A3A3A", 3)
+    _R(d, 0.18, 0.18, 0.48, 0.48, "#2D7FD8"); _R(d, 0.52, 0.18, 0.82, 0.48, "#36A84A"); _R(d, 0.18, 0.52, 0.48, 0.82, "#F59A23"); _R(d, 0.52, 0.52, 0.82, 0.82, "#D7262E"); t["db_layout"] = im
+
+    # Settings hub (0168): 27 blue squares.
+    def invoice(d): _doc(d, 0.24, 0.14, 0.76, 0.86, 5, "#FFFFFF", "#1E64C8")
+    def printer_(d): printer(d, rgb("#FFFFFF"), rgb("#1E64C8"))
+    def currency(d): _E(d, 0.16, 0.16, 0.84, 0.84, "#D7262E", "#FFFFFF", 5); text_mark(d, (0.50, 0.50), "$", 0.46, WHITE)
+    def technical(d):
+        _L(d, [(0.22, 0.22), (0.78, 0.78)], WHITE, 0.10); _L(d, [(0.78, 0.22), (0.22, 0.78)], WHITE, 0.08)
+        _E(d, 0.12, 0.12, 0.34, 0.34, WHITE); _E(d, 0.18, 0.18, 0.28, 0.28, "#1E64C8")
+    def general(d): _gear_shape(d, 0.5, 0.5, 0.36, 0.27, 0.11, "#FFFFFF", "#1E64C8")
+    def date(d): _calendar(d); _clock(d, 0.70, 0.70, 0.16, "#FFFFFF", "#1E64C8", "#1E64C8")
+    def backup(d): _R(d, 0.14, 0.14, 0.86, 0.86, "#FFFFFF"); arrow_arc(d, S * 0.52, S * 0.54, S * 0.22, 300, 160, S * 0.09, rgb("#C8202A"))
+    def email(d): _envelope(d, "#F2E3B0", "#8A6408")
+    def scale(d): _R(d, 0.12, 0.28, 0.88, 0.72, "#FFFFFF", "#555555", 2); _R(d, 0.20, 0.36, 0.80, 0.64, "#3A3A3A"); text_mark(d, (0.50, 0.50), "3.50", 0.18, "#7ED957")
+    def code(d):
+        _R(d, 0.12, 0.22, 0.88, 0.78, "#FFFFFF")
+        for i, w in enumerate((0.02, 0.04, 0.02, 0.03, 0.05, 0.02, 0.03, 0.02, 0.04, 0.02, 0.03)):
+            x = 0.18 + i * 0.058
+            _R(d, x, 0.28, x + w, 0.72, "#111111")
+    def fa_fields(d): _R(d, 0.14, 0.24, 0.86, 0.78, "#F2C744", "#8A6408", 3); _R(d, 0.24, 0.36, 0.50, 0.50, "#FFFFFF"); _R(d, 0.24, 0.56, 0.76, 0.66, "#FFFFFF")
+    def item_fields(d): _bars(d, 0.20, 0.82, ("#D7262E", "#36A84A", "#D7262E"), 0.12, (0.36, 0.56, 0.24)); _R(d, 0.66, 0.44, 0.86, 0.50, WHITE)
+    def customer_fields(d): _person(d, 0.34, 0.30, 0.80, "#F2C744"); _person(d, 0.64, 0.44, 0.80, "#7ED957")
+    def supplier_fields(d): truck(d)
+    def ci_fields(d): _G(d, [(0.20, 0.70), (0.40, 0.30), (0.60, 0.70)], "#F2C744"); _E(d, 0.44, 0.44, 0.80, 0.80, "#D7262E"); _R(d, 0.56, 0.16, 0.82, 0.42, "#36A84A")
+    def rearrange(d):
+        for i, c in enumerate(("#D7262E", "#36A84A", "#F2C744", "#2D7FD8")):
+            _R(d, 0.18, 0.14 + i * 0.18, 0.44, 0.28 + i * 0.18, c)
+        _A(d, 0.66, 0.16, 0.66, 0.86, WHITE, 0.09)
+    def cloud(d):
+        _E(d, 0.18, 0.40, 0.48, 0.70, WHITE); _E(d, 0.34, 0.28, 0.70, 0.64, WHITE); _E(d, 0.54, 0.40, 0.84, 0.70, WHITE); _R(d, 0.34, 0.50, 0.70, 0.70, WHITE)
+        _A(d, 0.06, 0.56, 0.42, 0.56, "#D7262E", 0.10)
+    def pole(d): _R(d, 0.20, 0.20, 0.80, 0.80, "#1E64C8", WHITE, 7)
+    def ui(d):
+        for (x, y), c in zip(((0.18, 0.18), (0.52, 0.18), (0.18, 0.52), (0.52, 0.52)), ("#F2C744", "#E048A8", "#36A84A", "#9FD3F2")):
+            _R(d, x, y, x + 0.30, y + 0.30, c)
+    def shop(d):
+        _E(d, 0.16, 0.16, 0.84, 0.84, "#F2C744", "#8A6408", 4); _E(d, 0.34, 0.16, 0.66, 0.84, None, "#8A6408", 3)
+        _L(d, [(0.16, 0.50), (0.84, 0.50)], "#8A6408", 0.025); _L(d, [(0.22, 0.32), (0.78, 0.32)], "#8A6408", 0.02); _L(d, [(0.22, 0.68), (0.78, 0.68)], "#8A6408", 0.02)
+    def fa_setting(d): _R(d, 0.16, 0.30, 0.84, 0.80, "#C8902A", "#6A4A0A", 3); _R(d, 0.16, 0.22, 0.84, 0.38, "#E0B04A", "#6A4A0A", 3); _R(d, 0.42, 0.42, 0.58, 0.56, "#6A4A0A")
+    def category_tree(d): _tree_nodes(d, ("#D7262E", "#36A84A", "#F2C744"), "#FFFFFF")
+    def sms(d): _R(d, 0.30, 0.10, 0.70, 0.90, "#3A3A3A", None, 2, 0.06); _R(d, 0.34, 0.18, 0.66, 0.70, "#9FD3F2"); _envelope(d, "#FFFFFF", "#1E64C8")
+    def appointment(d): _calendar(d, "2")
+    def licenses(d): _key(d, WHITE, "#FFFFFF")
+    def employee(d): _person(d, 0.50, 0.34, 1.10, "#FFFFFF")
+    def time_token(d): _clock(d, 0.50, 0.50, 0.32, "#F5C518", "#8A6408", "#3A3A3A")
+    for name, draw in (("invoice", invoice), ("printer", printer_), ("currency", currency), ("technical", technical), ("general", general),
+                       ("date", date), ("backup", backup), ("email", email), ("scale", scale), ("code", code), ("fa_fields", fa_fields),
+                       ("item_fields", item_fields), ("customer_fields", customer_fields), ("supplier_fields", supplier_fields),
+                       ("ci_fields", ci_fields), ("rearrange", rearrange), ("cloud", cloud), ("pole", pole), ("ui", ui), ("shop", shop),
+                       ("fa_setting", fa_setting), ("category_tree", category_tree), ("sms", sms), ("appointment", appointment),
+                       ("licenses", licenses), ("employee_fields", employee), ("time_token", time_token)):
+        t[f"sg_{name}"] = _sg(draw)
+    for name, img in t.items():
+        finish(img, f"{name}.png")
+        finish(greyed(img), f"{name}_off.png")
+    return t
+
+
 if __name__ == "__main__":
     import sys
     if "app" in sys.argv[1:]:  # EXE + window icon (any OS): Assets/app.ico + Assets/logo.png
@@ -1964,6 +2137,14 @@ if __name__ == "__main__":
         more = stock_customer_tiles()
         print("wrote", len(written), "set-up tiles,", len(managers) * 2 + 2, "manager tiles,", len(more) * 2 + 1,
               "stock / customer / access rights tiles and Products/no_image.png")
+        sys.exit(0)
+    if "setup2" in sys.argv[1:]:  # Set-Up pages 2-4, Settings hub and DashBoard tiles (any OS)
+        written = setup2_tiles()
+        print("wrote", len(written) * 2, "set-up page 2-4 / settings / dashboard tiles")
+        sys.exit(0)
+    if "reports" in sys.argv[1:]:  # Reports and Barcode Printing tiles (any OS)
+        written = report_tiles()
+        print("wrote", len(written) * 2 + 2, "report / barcode tiles")
         sys.exit(0)
     if "flow" in sys.argv[1:]:  # sales return / Pay Now / Receive Payment / Customer Manager tiles (any OS)
         written = flow_tiles()

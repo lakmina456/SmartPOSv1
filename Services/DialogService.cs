@@ -262,4 +262,19 @@ public sealed class DialogService
         InitializingWindow.FlashAccess(Owner, "Set-Up");
         ShowModal(new SetUpWindow(context));
     }
+
+    /// <summary>
+    /// Pay Now's Print: prints the saved invoice with the default sales invoice report (Set-Up > Reports) on the default
+    /// printer. Gives false when it could not print; the reason has been shown.
+    /// </summary>
+    public bool PrintInvoice(StoreData store, SavedInvoice invoice)
+    {
+        if (Owner is not { } owner) return false;
+        if (ReportRunner.InvoiceReport(store) is not { } report)
+        {
+            MessageWindow.ShowWarning(owner, "Print", "There is no active sales invoice report with a layout. Activate one in Set-Up > Reports.");
+            return false;
+        }
+        return ReportRunner.Print(owner, store, report, invoice.Number, ReportPrinting.DefaultPrinter());
+    }
 }

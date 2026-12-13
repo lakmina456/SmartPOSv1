@@ -95,6 +95,12 @@ public sealed partial class StoreData
         AddSeedInvoice(catalog, drawer, today.AddHours(11).AddMinutes(5), "Cash", "", null, ("T00073", 2), ("T00075", 1));
         drawer.ChequeCount = 1;
         drawer.ChequeAmount = 1175m;
+        // Known approvals for Cash Transfer Find-slip QA (Wave B). Today's Card seed
+        // already adds a generated slip, so Count==0 never ran — always ensure these keys.
+        if (!drawer.CardSlips.Any(s => s.ApprovalNumber == "712345"))
+            drawer.CardSlips.Add(new CardSlip("712345", today.AddHours(10).AddMinutes(41), 450.00m));
+        if (!drawer.CardSlips.Any(s => s.ApprovalNumber == "798001"))
+            drawer.CardSlips.Add(new CardSlip("798001", today.AddHours(11).AddMinutes(5), 275.50m));
 
         // Two earlier sales returns (Sales Return Manager). Neither touches today's drawer.
         AddSeedReturn(Invoices[3], today.AddDays(-178).AddHours(10).AddMinutes(15), "Issue StoreCredit", (0, 1m), (2, 2m));
@@ -103,6 +109,7 @@ public sealed partial class StoreData
         SeedPurchases(catalog);
         SeedEmployees();
         SeedStockLedger();
+        SeedSetUpData();
         foreach (var c in Customers) c.SplitName();
         _seeding = false;
     }
@@ -171,6 +178,8 @@ public sealed partial class StoreData
                 invoice.AddPayment(tender with { Amount = Math.Min(kept, invoice.PendingAmount), InRegister = intoRegister });
         }
         if (returnableAsAdvance && returnable > 0 && known is not null) known.AdvanceAmount += returnable;
+        invoice.TenderedAmount = tenders.Where(t => t.Mode != "Discount").Sum(t => t.Amount);
+        invoice.ChangeDue = returnableAsAdvance ? 0 : Math.Max(0, returnable);
         if (!delivered) invoice.SetDelivered(false);
         return invoice;
     }

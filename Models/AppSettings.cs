@@ -1,0 +1,141 @@
+using System.Globalization;
+
+namespace SmartPOSv1.Models;
+
+/// <summary>
+/// The values of every Settings dialog (Set-Up > Settings, 19_Settings/0168-0204), kept by key for this session.
+/// Defaults are the values the reference screenshots show. The settings the app acts on have typed properties below;
+/// the others are saved and shown again but change nothing yet (see reports/settings-gap-list.md).
+/// </summary>
+public sealed class AppSettings
+{
+    private readonly Dictionary<string, string> _values = new(StringComparer.OrdinalIgnoreCase);
+
+    public AppSettings()
+    {
+        foreach (var (key, value) in Defaults) _values[key] = value;
+    }
+
+    public event EventHandler? Changed;
+
+    public string Get(string key, string fallback = "") => _values.TryGetValue(key, out var v) ? v : fallback;
+    public bool Flag(string key) => Get(key) == bool.TrueString;
+    public decimal Number(string key) =>
+        decimal.TryParse(Get(key), NumberStyles.Number, CultureInfo.CurrentCulture, out var n) ? n : 0;
+
+    public void Set(string key, string value) => _values[key] = value;
+
+    /// <summary>Saves a dialog's values at once and tells the screens that read them.</summary>
+    public void Apply(IEnumerable<KeyValuePair<string, string>> values)
+    {
+        foreach (var (k, v) in values) _values[k] = v;
+        Changed?.Invoke(this, EventArgs.Empty);
+    }
+
+    // ---- Invoice Settings (0169) the billing screen acts on ----
+    public bool WarnNegativeStock => Flag("inv.warn_negative_stock");
+    public bool WarnPriceBelowPurchase => Flag("inv.warn_price_below_purchase");
+    public bool WarnExpired => Flag("inv.warn_expired");
+    public bool UseCustomerGroupPrice => Flag("inv.use_group_price");
+    public bool IsCustomerMandatory => Flag("inv.customer_mandatory");
+    public int InvoicesToPrint => Math.Max(1, (int)Number("inv.invoices_to_print"));
+    public bool ShowReturnablePopup => Flag("inv.show_returnable_popup");
+    public bool ShowExpressPayWarning => Flag("inv.express_warning");
+    public bool PrintInExpressPay => Flag("inv.express_print");
+    public bool ExpressReturnablePopup => Flag("inv.express_returnable_popup");
+    public string ExpressPayMode => Get("inv.express_mode", "Cash");
+    public bool AskExpressPayMode => Flag("inv.express_ask_mode");
+
+    // ---- Currency (0174) and Date (0185) ----
+    public int AmountDecimals => (int)Number("cur.decimals");
+    public bool IndianGrouping => Get("cur.grouping") == "indian";
+    public string CurrencySymbol => Get("cur.symbol");
+    public bool SymbolRight => Get("cur.position") == "right";
+    public string DateFormat => Get("date.format", "dd/MM/yyyy");
+    public string TimeFormat => Get("date.time", "hh:mm tt");
+
+    // ---- General (0177) ----
+    public bool RemindBackup => Flag("gen.remind_backup");
+
+    /// <summary>12,34,56,789.00 (Indian) or 123,456,789.00, with the symbol on its side, as the Currency Setting sample.</summary>
+    public string FormatAmount(decimal value, int? decimals = null)
+    {
+        var places = decimals ?? AmountDecimals;
+        var number = IndianGrouping ? IndianFormat(value, places) : value.ToString("N" + places, CultureInfo.InvariantCulture);
+        var symbol = CurrencySymbol;
+        return symbol.Length == 0 ? number : SymbolRight ? $"{number} {symbol}" : $"{symbol} {number}";
+    }
+
+    public static string IndianFormat(decimal value, int places)
+    {
+        var negative = value < 0;
+        var text = Math.Abs(value).ToString("F" + places, CultureInfo.InvariantCulture);
+        var parts = text.Split('.');
+        var whole = parts[0];
+        var grouped = whole.Length <= 3 ? whole : whole[..^3];
+        if (whole.Length > 3)
+        {
+            var head = grouped;
+            var groups = new List<string>();
+            while (head.Length > 2) { groups.Insert(0, head[^2..]); head = head[..^2]; }
+            if (head.Length > 0) groups.Insert(0, head);
+            grouped = string.Join(",", groups) + "," + whole[^3..];
+        }
+        var result = parts.Length > 1 ? grouped + "." + parts[1] : grouped;
+        return negative ? "-" + result : result;
+    }
+
+    private static readonly (string, string)[] Defaults =
+    [
+        // Invoice Settings, Page1 (0169)
+        ("inv.warn_negative_stock", "True"), ("inv.warn_price_below_purchase", "True"), ("inv.warn_expired", "False"),
+        ("inv.accept_barcode", "True"), ("inv.accept_alt_barcode", "True"), ("inv.warn_not_found", "True"),
+        ("inv.invoices_to_print", "1"), ("inv.receipts_to_print", "1"), ("inv.use_group_price", "True"),
+        ("inv.show_mu_column", "True"), ("inv.default_payment_mode", "Cash"), ("inv.show_returnable_popup", "True"),
+        ("inv.round_off", "0.01"), ("inv.finance_agency", "True"), ("inv.show_express", "True"), ("inv.express_print", "True"),
+        ("inv.express_mode", "Cash"), ("inv.express_returnable_popup", "True"), ("inv.card_commission", "0"),
+        ("inv.mark_down_percent", "0"),
+        // Page2 (0170, 0171)
+        ("inv.exec_commission_with_charges", "True"), ("inv.max_items_removed", "0"), ("inv.hold_days", "1"),
+        ("inv.purchase_price_add_percent", "0"), ("inv.pictorial_scan", "True"), ("inv.first_control", "Barcode"),
+        ("inv.drawer_commands", "27,112,48,55,121"),
+        // Currency (0174)
+        ("cur.decimals", "2"), ("cur.grouping", "indian"), ("cur.price_decimals", "2"), ("cur.qty_decimals", "2"),
+        ("cur.symbol", ""), ("cur.position", "right"), ("cur.special_symbol", ""), ("cur.special_position", "right"),
+        ("cur.font", "Verdana, 8.25, style=Regular"),
+        // Technical (0175, 0176)
+        ("tech.pictures", "database"), ("tech.quality", "medium"), ("tech.cache", "True"), ("tech.cache_folder", "ImageCache"),
+        ("tech.cache_size", "1000"), ("tech.cache_days", "30"), ("tech.barcode", "code128"), ("tech.log_days", "30"),
+        ("tech.delete_log_days", "30"), ("tech.keep_log", "False"),
+        // General (0177-0184)
+        ("gen.idle_minutes", "9999"), ("gen.startup", "Billing Window"), ("gen.remind_backup", "True"),
+        ("gen.fy_day", "01"), ("gen.fy_month", "04"), ("gen.numpad", "none"), ("gen.scale_prefix_len", "0"),
+        ("gen.scale_prefix", "W"), ("gen.scale_includes_prefix", "True"), ("gen.scale_item_len", "6"), ("gen.scale_qty_len", "6"),
+        ("gen.scale_qty_decimals", "3"), ("gen.scale_checksum", "0"), ("gen.scale_total_len", "12"),
+        ("gen.image_selection_box", "True"), ("gen.advance_tax", "True"), ("gen.emp_autocomplete", "True"),
+        ("gen.receive_payment_enforce", "True"), ("gen.grn_duplicate_supplier_no", "True"), ("gen.zero_mrp", "True"),
+        ("gen.markup", "0"), ("gen.phone_length", "10"), ("gen.credit_limit", "0"), ("gen.search_delay", "500"),
+        ("gen.doc_round_off", "0.01"), ("gen.regional_font", "Verdana, 8.25, style=Regular"), ("gen.receipts", "1"),
+        ("gen.receipt_returnable", "True"), ("gen.return_days", "0"), ("gen.camera", "True"), ("gen.customer_item", "True"),
+        // Date (0185), Backup (0186)
+        ("date.format", "dd/MM/yyyy"), ("date.time", "hh:mm tt"),
+        ("bak.on_close", "True"), ("bak.keep", "10"), ("bak.folder", @"C:\SmartPOS\Backup"),
+        // Weighing scale (0188), pole display (0197)
+        ("ws.port", "COM1"), ("ws.baud", "110"), ("ws.data_bits", "5"), ("ws.parity", "Even"), ("ws.stop_bits", "1"),
+        ("ws.handshake", "None"), ("ws.allow_change", "True"),
+        ("pd.port", "COM1"), ("pd.baud", "9600"), ("pd.data_bits", "8"), ("pd.parity", "None"), ("pd.stop_bits", "1"),
+        ("pd.handshake", "None"), ("pd.welcome", "Welcome"), ("pd.thanks", "Thank you"), ("pd.total", "Total"),
+        ("pd.balance", "Balance"), ("pd.wait", "5"), ("pd.line1", "[ITEMNAME]"), ("pd.line2", "[QTY] x [PRICE] = [TOTAL]"),
+        // Code format (0189)
+        ("code.type", "Advance Booking"), ("code.prefix", "-AB"), ("code.min_length", "5"), ("code.start", "00001"),
+        // User Interface (0198)
+        ("ui.normal_back", "White"), ("ui.normal_text", "Black"), ("ui.alt_back", "SteelBlue"), ("ui.alt_text", "White"),
+        ("ui.sel_back", "Navy"), ("ui.sel_text", "White"), ("ui.empty_back", "WhiteSmoke"), ("ui.header_text", "Black"),
+        ("ui.header_back", "Gainsboro"), ("ui.header_font", "Verdana, 12, style=Bold"), ("ui.cell_font", "Verdana, 18, style=Bold"),
+        ("ui.tool_size", "40"), ("ui.resize_columns", "True"), ("ui.remember_sizes", "True"),
+        // Online shop (0199), FA settings (0200)
+        ("shop.url", ""), ("shop.prefix", "ONLC"), ("shop.start", "1"),
+        ("fa.purchase", "Purchase A/c"), ("fa.sales", "Sales A/c"), ("fa.purchase_return", "Purchase A/c"),
+        ("fa.sales_return", "Sales A/c"), ("fa.exchange", "Purchase A/c"),
+    ];
+}

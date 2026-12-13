@@ -116,7 +116,9 @@ F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\Views\EstimateManage
 F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\Views\EstimateManagerView.g.cs
 F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\Views\InitializingWindow.baml
 F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\Views\InitializingWindow.g.cs
-F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\Views\BarcodePrintingView.baml
-F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\Views\ReportsManagerView.baml
-F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\Views\BarcodePrintingView.g.cs
-F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\Views\ReportsManagerView.g.cs
+C:\Users\LENOVO\AppData\Local\Temp\claude\s\966981698218\scratchpad\out\SmartPOSv1.exe
+C:\Users\LENOVO\AppData\Local\Temp\claude\s\966981698218\scratchpad\out\SmartPOSv1.deps.json
+C:\Users\LENOVO\AppData\Local\Temp\claude\s\966981698218\scratchpad\out\SmartPOSv1.runtimeconfig.json
+C:\Users\LENOVO\AppData\Local\Temp\claude\s\966981698218\scratchpad\out\SmartPOSv1.runtimeconfig.dev.json
+C:\Users\LENOVO\AppData\Local\Temp\claude\s\966981698218\scratchpad\out\SmartPOSv1.dll
+C:\Users\LENOVO\AppData\Local\Temp\claude\s\966981698218\scratchpad\out\SmartPOSv1.pdb

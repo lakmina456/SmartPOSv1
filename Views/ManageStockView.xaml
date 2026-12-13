@@ -34,7 +34,7 @@
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/st_undo.png" Tag="/Assets/Toolbar/st_undo_off.png" ToolTip="Undo Stock Correction" IsEnabled="False"/>
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/st_redo.png" Tag="/Assets/Toolbar/st_redo_off.png" ToolTip="Redo Stock Correction" IsEnabled="False"/>
                 <Rectangle Width="23"/>
-                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/gr_barcode.png" Tag="/Assets/Toolbar/gr_barcode_off.png" ToolTip="Print Barcode Labels" Click="NotBuilt_Click"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/gr_barcode.png" Tag="/Assets/Toolbar/gr_barcode_off.png" ToolTip="Print Barcode Labels" Click="PrintBarcodes_Click"/>
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/st_transfer.png" Tag="/Assets/Toolbar/st_transfer_off.png" ToolTip="Warehouse To Warehouse Stock Transfer (F7)" Click="Transfer_Click"/>
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/st_stock_in.png" Tag="/Assets/Toolbar/st_stock_in_off.png" ToolTip="Stock Transfer Request" Click="NotBuilt_Click"/>
                 <Rectangle Width="23"/>

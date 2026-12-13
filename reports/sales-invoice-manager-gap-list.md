@@ -48,7 +48,7 @@ Measurements: 0007/0008 are 1456 px wide (1 px ≈ 1.32 WPF units), 0009/0010 ar
 - **Picker mode** (Composite Sales Return): normal-size window "Select Sales Invoice" with OK (F8) / Cancel, saved invoices only. Picking a canceled invoice is refused on the return screen.
 
 ### Still differs, and why
-- **Print, Edit, Export for GRN, Clear Old Shopping Cart, Change Customer, KOTs, Download Pdf:** show "… is not built yet." There is no printing, KOT or web-cart module yet.
+- **Edit, Export for GRN, Clear Old Shopping Cart, Change Customer, KOTs:** show "… is not built yet." There is no KOT or web-cart module yet. (13 Dec: Print Original Invoice and Download Pdf now print with the default invoice report; see `reports-gap-list.md`.)
 - **Web Order** always gives an empty list: there are no web orders in this build.
 - **Hold Invoice Note** is blank: holding a bill doesn't ask for a note yet.
 - **Assumed columns past Mobile Number:** the reference is cut off after Mobile Number. Payment Mode, Sales Executive and Business Location were added as likely extras. Remove them if the real screen differs.
@@ -83,7 +83,7 @@ Measurements: 0007/0008 are 1456 px wide (1 px ≈ 1.32 WPF units), 0009/0010 ar
 - **Esc / Cancel** closes. The manager list refreshes afterwards, so a payment or delivery change shows there.
 
 ### Still differs, and why
-- **Print Delivery Challan (F7), Print as Original Invoice (F8), Send (email/SMS), Export for GRN, Return Selected Item, View Composite Sales Return, Show Item Manager, Change Customer, KOTs, time token, customer item:** "not built yet".
+- **Print Delivery Challan (F7), Send (email/SMS), Export for GRN, Return Selected Item, View Composite Sales Return, Show Item Manager, Change Customer, KOTs, time token, customer item:** "not built yet". (13 Dec: Print as Original Invoice (F8) now opens Set Parameter Values for the invoice.)
 - **Estimate Number, ABD Number, Finance Agency, Loyalty Points, commissions, freight/packing, delivery slot:** shown empty or 0.00, because the app doesn't record them.
 - **Item Sales Executive** shows the invoice's sales executive (no per-item executive yet).
 - **Offers box** always says there are no offers (no offer engine yet).

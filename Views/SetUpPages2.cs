@@ -1,0 +1,1040 @@
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using SmartPOSv1.Models;
+using SmartPOSv1.Services;
+
+namespace SmartPOSv1.Views;
+
+// Set-Up page 2 (17_SetUp_Page2) pages that are worked out from the store's own data rather than kept as a plain
+// list: Item Locations 0141, Cheques 0142, Transfer Cash 0143, Financial Transactions 0145/0146, Reorder Management
+// 0149, Stock Transactions 0150, Credit Card Slips 0155 and Measuring Units 0156. All built in code (no XAML).
+
+/// <summary>An item row of the warehouse / item pages (0141, 0149).</summary>
+public sealed record WarehouseItemRow(Product Item, string Warehouse, string LocationName, decimal Maximum, decimal ReorderQty, decimal WebShopMinimum)
+{
+    public string Name => Item.Name;
+    public string Barcode => Item.Barcode;
+    public string Description => Item.Description;
+    public string PurchaseUnit => Item.PurchaseUnit.Length > 0 ? Item.PurchaseUnit : Item.Unit;
+    public string SalesUnit => Item.Unit;
+    public string SearchCode => Item.SearchCode;
+    public string Category => Item.Category;
+    public string Brand => Item.Brand;
+    public string ItemType => Item.ItemType;
+    public decimal? MinimumQuantity => Item.ReorderLevel > 0 ? Item.ReorderLevel : null;
+    public decimal? MaximumQuantity => Maximum > 0 ? Maximum : null;
+    public decimal? ReOrderQuantity => ReorderQty > 0 ? ReorderQty : null;
+    public decimal? WebShopMinimumQuantity => WebShopMinimum > 0 ? WebShopMinimum : null;
+}
+
+/// <summary>
+/// The warehouse / item pages (Item Locations 0141, Reorder Management 0149): the "Warehouses" pane on the left
+/// (Business Location Name, Warehouse Name, Is Default, its own search box and "Total Records"), and "Items" on the
+/// right with two "Show items with / without ..." checks, paged 25 at a time ("Showing "25" Records", Next Page).
+/// </summary>
+public abstract class WarehouseItemPage : RecordManagerView
+{
+    private const int PageSize = 25;
+    private readonly DataGrid _warehouses;
+    private readonly TextBlock _warehouseCount;
+    private readonly TextBox _warehouseSearch;
+    private CheckBox? _with, _without;
+    private int _pages = 1;
+
+    protected WarehouseItemPage(StoreData store, string withText, string withoutText) : base(store, false, 4)
+    {
+        var pane = new DockPanel();
+        var header = new TextBlock { Text = "Warehouses", FontWeight = FontWeights.Bold, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 3, 0, 8) };
+        _warehouseSearch = new TextBox { Width = 60, Height = 18 };
+        _warehouseSearch.SetResourceReference(StyleProperty, "FormBox");
+        _warehouseSearch.KeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.Enter) LoadWarehouses(); };
+        var searchRow = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(4, 0, 4, 4) };
+        searchRow.Children.Add(_warehouseSearch);
+        foreach (var (text, width, action) in new (string, double, Action)[]
+                 { ("Search", 44, LoadWarehouses), ("!", 14, () => { _warehouseSearch.Text = ""; LoadWarehouses(); }), ("->", 16, LoadWarehouses) })
+        {
+            var b = new Button { Content = text, Width = width, Margin = new Thickness(3, 0, 0, 0) };
+            b.SetResourceReference(StyleProperty, "WinButton");
+            b.Click += (_, _) => action();
+            searchRow.Children.Add(b);
+        }
+        _warehouses = new DataGrid { FontSize = 20, RowHeight = 90, ColumnHeaderHeight = 30, HeadersVisibility = DataGridHeadersVisibility.Column };
+        _warehouses.SetResourceReference(StyleProperty, "HdListGrid");
+        _warehouses.Columns.Add(new DataGridTextColumn { Header = "Business Location Name", Binding = new Binding("Location.ShopName"), Width = 120, ElementStyle = Wrap() });
+        _warehouses.Columns.Add(new DataGridTextColumn { Header = "Warehouse Name", Binding = new Binding("Name"), Width = 120, ElementStyle = Wrap() });
+        _warehouses.Columns.Add(new DataGridTextColumn { Header = "Is Default", Binding = new Binding("IsDefault") { Converter = YesNo.Instance }, Width = 70 });
+        _warehouses.SelectionChanged += (_, _) => { _pages = 1; Reload(Selected); };
+        _warehouseCount = new TextBlock { HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 4, 0, 6) };
+        DockPanel.SetDock(header, Dock.Top);
+        DockPanel.SetDock(searchRow, Dock.Top);
+        DockPanel.SetDock(_warehouseCount, Dock.Bottom);
+        pane.Children.Add(header);
+        pane.Children.Add(searchRow);
+        pane.Children.Add(_warehouseCount);
+        pane.Children.Add(_warehouses);
+        LeftPane.Width = 250;
+        LeftPane.Child = pane;
+        LeftPane.Visibility = Visibility.Visible;
+
+        FilterPanel.Children.Add(new TextBlock { Text = "Items", FontWeight = FontWeights.Bold, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 0, 0, 4) });
+        var row1 = AddFilterRow();
+        _with = AddCheck(row1, withText, left: 4);
+        var row2 = AddFilterRow();
+        _without = AddCheck(row2, withoutText, left: 4);
+
+        var link = new System.Windows.Documents.Hyperlink(new System.Windows.Documents.Run("Next Page"));
+        link.Click += (_, _) => { _pages++; Reload(Selected); };
+        var next = new TextBlock(link) { HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 4, 0, 0) };
+        DockPanel.SetDock(next, Dock.Bottom);
+        Body.Children.Insert(0, next);
+        LoadWarehouses();
+    }
+
+    private Style Wrap()
+    {
+        var style = new Style(typeof(TextBlock), (Style)FindResource("WrapCell"));
+        return style;
+    }
+
+    private void LoadWarehouses()
+    {
+        var text = _warehouseSearch.Text.Trim();
+        var list = Store.Warehouses.Where(w => !w.IsAllRow && (text.Length == 0 || w.Name.Contains(text, StringComparison.OrdinalIgnoreCase)
+            || w.Location.ShopName.Contains(text, StringComparison.OrdinalIgnoreCase))).ToList();
+        var keep = _warehouses.SelectedItem;
+        _warehouses.ItemsSource = list;
+        _warehouses.SelectedItem = keep is not null && list.Contains(keep) ? keep : list.FirstOrDefault();
+        _warehouseCount.Text = $"Total Records : {list.Count}";
+    }
+
+    protected Warehouse? CurrentWarehouse => _warehouses.SelectedItem as Warehouse;
+
+    /// <summary>True when the item has the page's value (a location / a reorder quantity) in the warehouse.</summary>
+    protected abstract bool HasValue(WarehouseItemRow row);
+
+    protected override IEnumerable<object> LoadRows()
+    {
+        if (CurrentWarehouse is not { } warehouse) return [];
+        var rows = Catalog.All().Select(p =>
+        {
+            Store.ItemLocations.TryGetValue($"{warehouse.Name}|{p.Code}", out var rack);
+            Store.ReorderExtras.TryGetValue(p.Code, out var extra);
+            return new WarehouseItemRow(p, warehouse.Name, rack ?? "", extra.Maximum, extra.ReorderQty, extra.WebShopMinimum);
+        });
+        var with = _with?.IsChecked == true;
+        var without = _without?.IsChecked == true;
+        if (with != without) rows = rows.Where(r => HasValue(r) == with);
+        // Items with a value first, as the reference lists them.
+        return rows.OrderByDescending(HasValue).ThenBy(r => r.Name).Take(PageSize * _pages).Cast<object>();
+    }
+
+    protected override void FilterChanged()
+    {
+        _pages = 1;
+        base.FilterChanged();
+    }
+
+    protected override string RecordsCaption(int count) => $"Showing \"{count}\" Records";
+
+    protected override string SearchTextOf(object row) => row is WarehouseItemRow r ? $"{r.Name} {r.Barcode} {r.SearchCode} {r.Category} {r.Brand} {r.LocationName}" : "";
+
+    protected override void ResetFilters()
+    {
+        if (_with is not null) _with.IsChecked = false;
+        if (_without is not null) _without.IsChecked = false;
+    }
+}
+
+/// <summary>Item Locations (0141): the rack / shelf of each item in each warehouse ("First Floor").</summary>
+public sealed class ItemLocationsView : WarehouseItemPage
+{
+    public ItemLocationsView(StoreData store) : base(store, "Show Items With Location", "Show Items Without Location")
+    {
+        AddTile("im_add", "Set Item Location (Insert)", (_, _) => Add(), needsRow: true);
+        AddTile("sim_delete", "Remove Item Location (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true);
+        AddTile("st_columns", "Set Location For Many Items", (_, _) => SetForMany());
+        AddTile("st_label_edit", "Print Location Labels");
+        AddColumn("Location Name", "LocationName", 115);
+        AddColumn("Name", "Name", 110);
+        AddColumn("Barcode", "Barcode", 88);
+        AddColumn("Description", "Description", 110);
+        AddColumn("Purchase Measuring Unit", "PurchaseUnit", 150);
+        AddColumn("Sales Measuring Unit", "SalesUnit", 135);
+        AddColumn("Search Code", "SearchCode", 106);
+        AddColumn("Category Name", "Category", 110);
+        AddColumn("Uf Brand", "Brand", 110);
+        AddColumn("Uf Type", "ItemType", 110);
+        Reload();
+    }
+
+    protected override string Title => "Item Locations";
+    protected override bool HasValue(WarehouseItemRow row) => row.LocationName.Length > 0;
+
+    protected override void Add()
+    {
+        if (Selected is not WarehouseItemRow row) return;
+        var form = new DetailFormWindow("Set Item Location",
+        [
+            new DetailSection(null, 0,
+                new DetailField("item", "Item Name", row.Name) { ReadOnly = true, BoxWidth = 240 },
+                new DetailField("wh", "Warehouse Name", row.Warehouse) { ReadOnly = true, BoxWidth = 240 },
+                new DetailField("loc", "Location Name", row.LocationName) { Required = true, BoxWidth = 240 }),
+        ]) { Owner = Owner };
+        if (form.ShowDialog() != true) return;
+        Store.ItemLocations[$"{row.Warehouse}|{row.Item.Code}"] = form.Text("loc");
+        Store.LogEvent("ITEM_LOCATION", "Set Item Location", $"{row.Name} in {row.Warehouse}: {form.Text("loc")}.");
+        Reload();
+        SelectWhere(o => ((WarehouseItemRow)o).Item.Code == row.Item.Code);
+    }
+
+    protected override void Open(object row) => Add();
+
+    protected override void Delete(object row)
+    {
+        var r = (WarehouseItemRow)row;
+        if (r.LocationName.Length == 0) { MessageWindow.ShowInfo(Owner, Title, $"{r.Name} has no location in {r.Warehouse}."); return; }
+        if (!MessageWindow.Confirm(Owner, Title, $"Remove the location of {r.Name} in {r.Warehouse}?")) return;
+        Store.ItemLocations.Remove($"{r.Warehouse}|{r.Item.Code}");
+        Reload();
+    }
+
+    private void SetForMany()
+    {
+        if (CurrentWarehouse is not { } warehouse) return;
+        var form = new DetailFormWindow("Set Location For Many Items",
+        [
+            new DetailSection(null, 0,
+                new DetailField("cat", "Category Name", "", DetailKind.Combo) { Options = Catalog.All().Select(p => p.Category).Distinct().Order().ToList(), Required = true },
+                new DetailField("loc", "Location Name", "") { Required = true, BoxWidth = 220 },
+                new DetailField("keep", "Keep locations already set", bool.TrueString, DetailKind.Check)),
+        ]) { Owner = Owner };
+        if (form.ShowDialog() != true) return;
+        var count = 0;
+        foreach (var p in Catalog.All().Where(p => p.Category == form.Text("cat")))
+        {
+            var key = $"{warehouse.Name}|{p.Code}";
+            if (form.Checked("keep") && Store.ItemLocations.ContainsKey(key)) continue;
+            Store.ItemLocations[key] = form.Text("loc");
+            count++;
+        }
+        MessageWindow.ShowInfo(Owner, Title, $"{count} item(s) now have location {form.Text("loc")} in {warehouse.Name}.");
+        Reload();
+    }
+}
+
+/// <summary>Reorder Management (0149): minimum (the item's reorder level), maximum, reorder and web shop quantities.</summary>
+public sealed class ReorderManagementView : WarehouseItemPage
+{
+    public ReorderManagementView(StoreData store) : base(store, "Show items with Reorder Quantity", "Show items without Reorder Quantity")
+    {
+        AddTile("im_add", "Set Reorder Quantity (Insert)", (_, _) => Add(), needsRow: true);
+        AddTile("sim_delete", "Clear Reorder Quantity (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true);
+        AddTile("st_columns", "Set Reorder Quantity For Many Items", (_, _) => SetForMany());
+        AddTile("st_label_edit", "Items Below Reorder Level", (_, _) => ShowBelow());
+        AddColumn("Name", "Name", 110);
+        AddColumn("Barcode", "Barcode", 88);
+        AddColumn("Minimum Quantity", "MinimumQuantity", 135, CellKind.Number, "0.###");
+        AddColumn("Maximum Quantity", "MaximumQuantity", 135, CellKind.Number, "0.###");
+        AddColumn("Re Order Quantity", "ReOrderQuantity", 95, CellKind.Number, "0.###");
+        AddColumn("Minimum Quantity Required For Web Shop", "WebShopMinimumQuantity", 160, CellKind.Number, "0.###");
+        AddColumn("Sales Measuring Unit", "SalesUnit", 115);
+        AddColumn("Search Code", "SearchCode", 100);
+        AddColumn("Category Name", "Category", 95);
+        AddColumn("Uf Brand", "Brand", 110);
+        Reload();
+    }
+
+    protected override string Title => "Reorder Management";
+    protected override bool HasValue(WarehouseItemRow row) => row.MinimumQuantity is not null || row.ReOrderQuantity is not null;
+
+    protected override void Add()
+    {
+        if (Selected is not WarehouseItemRow row) return;
+        var form = new DetailFormWindow("Set Reorder Quantity",
+        [
+            new DetailSection(null, 0,
+                new DetailField("item", "Item Name", row.Name) { ReadOnly = true, BoxWidth = 240 },
+                new DetailField("min", "Minimum Quantity", Num(row.MinimumQuantity), DetailKind.Number),
+                new DetailField("max", "Maximum Quantity", Num(row.MaximumQuantity), DetailKind.Number),
+                new DetailField("reorder", "Re Order Quantity", Num(row.ReOrderQuantity), DetailKind.Number),
+                new DetailField("web", "Minimum Quantity Required For Web Shop", Num(row.WebShopMinimumQuantity), DetailKind.Number)),
+        ], validate: f =>
+        {
+            var min = f["min"].Number; var max = f["max"].Number;
+            if (min < 0 || max < 0 || f["reorder"].Number < 0 || f["web"].Number < 0) return "Quantities cannot be negative.";
+            return max > 0 && max < min ? "Maximum Quantity cannot be less than Minimum Quantity." : null;
+        }) { Owner = Owner };
+        if (form.ShowDialog() != true) return;
+        Save(row.Item, form["min"].Number, form["max"].Number, form["reorder"].Number, form["web"].Number);
+        Reload();
+        SelectWhere(o => ((WarehouseItemRow)o).Item.Code == row.Item.Code);
+    }
+
+    private static string Num(decimal? value) => value is { } v ? v.ToString("0.###") : "";
+
+    private void Save(Product item, decimal min, decimal max, decimal reorder, decimal web)
+    {
+        // The minimum is the item's reorder level, so the billing screen's stock warnings and Items Below Reorder Level use it.
+        if (item.ReorderLevel != min) Catalog.Replace(item, item with { ReorderLevel = min });
+        Store.ReorderExtras[item.Code] = (max, reorder, web);
+    }
+
+    protected override void Open(object row) => Add();
+
+    protected override void Delete(object row)
+    {
+        var r = (WarehouseItemRow)row;
+        if (!MessageWindow.Confirm(Owner, Title, $"Clear the reorder quantities of {r.Name}?")) return;
+        Save(r.Item, 0, 0, 0, 0);
+        Reload();
+    }
+
+    private void SetForMany()
+    {
+        var form = new DetailFormWindow("Set Reorder Quantity For Many Items",
+        [
+            new DetailSection(null, 0,
+                new DetailField("cat", "Category Name", "", DetailKind.Combo) { Options = Catalog.All().Select(p => p.Category).Distinct().Order().ToList(), Required = true },
+                new DetailField("min", "Minimum Quantity", "", DetailKind.Number) { Required = true },
+                new DetailField("max", "Maximum Quantity", "", DetailKind.Number),
+                new DetailField("reorder", "Re Order Quantity", "", DetailKind.Number)),
+        ]) { Owner = Owner };
+        if (form.ShowDialog() != true) return;
+        var items = Catalog.All().Where(p => p.Category == form.Text("cat")).ToList();
+        foreach (var p in items)
+        {
+            Store.ReorderExtras.TryGetValue(p.Code, out var extra);
+            Save(p, form["min"].Number, form["max"].Number, form["reorder"].Number, extra.WebShopMinimum);
+        }
+        MessageWindow.ShowInfo(Owner, Title, $"Reorder quantities set for {items.Count} item(s).");
+        Reload();
+    }
+
+    private void ShowBelow()
+    {
+        var rows = Catalog.All().Where(p => p.ReorderLevel > 0 && p.Stock <= p.ReorderLevel).ToList();
+        ShowList("Items Below Reorder Level", $"{rows.Count} item(s) are at or below their minimum quantity.",
+            [new("Name", "Name", 220), new("Barcode", "Barcode", 100), new("Stock", "Stock", 80, true, "0.###"), new("Minimum Quantity", "ReorderLevel", 110, true, "0.###")], rows);
+    }
+}
+
+/// <summary>Bool → "Yes" / "No" for grid columns bound to bool properties.</summary>
+public sealed class YesNo : IValueConverter
+{
+    public static readonly YesNo Instance = new();
+    public object Convert(object value, Type t, object p, System.Globalization.CultureInfo c) => value is true ? "Yes" : "No";
+    public object ConvertBack(object value, Type t, object p, System.Globalization.CultureInfo c) => Binding.DoNothing;
+}
+
+/// <summary>
+/// Cheques (0142): every cheque taken on a bill, with six status tiles and six status checks (no check ticked shows
+/// all). Columns as 0142: Business Location, Customer Name, Cheque Number, Cheque Date, Cheque Status, Cheque Amount,
+/// Received Cheques Bank Name, Deposited Bank Name, Last Updated Date, Note.
+/// </summary>
+public sealed class ChequesView : RecordManagerView
+{
+    private readonly List<(CheckBox Box, string Status)> _checks = [];
+
+    public ChequesView(StoreData store) : base(store, false, 4)
+    {
+        AddTile("chq_deposit", "Deposit Cheque To Bank", (_, _) => SetStatus("Deposited To Bank"), needsRow: true);
+        AddTile("chq_return", "Return Cheque To Customer", (_, _) => SetStatus("Returned To Customer"), needsRow: true);
+        AddTile("chq_clear", "Mark Cheque As Cleared", (_, _) => SetStatus("Cleared"), needsRow: true);
+        AddTile("chq_receive", "Mark Cheque As Received", (_, _) => SetStatus("Received"), needsRow: true);
+        AddTile("chq_bounced", "Mark Cheque As Bounced", (_, _) => SetStatus("Bounced"), needsRow: true);
+        AddTile("chq_lost", "Mark Cheque As Lost", (_, _) => SetStatus("Lost"), needsRow: true);
+        var row1 = AddFilterRow();
+        var row2 = AddFilterRow();
+        foreach (var (row, status, left) in new[] { (row1, "Deposited To Bank", 4.0), (row1, "Received", 0.0), (row1, "Bounced", 0.0),
+                     (row2, "Returned To Customer", 4.0), (row2, "Cleared", 0.0), (row2, "Lost", 0.0) })
+            _checks.Add((AddCheck(row, status, left: left, width: status.Length > 10 ? 130 : 70), status));
+        AddColumn("Business Location", "BusinessLocation", 135);
+        AddColumn("Customer Name", "CustomerName", 135);
+        AddColumn("Cheque Number", "ChequeNumber", 125);
+        AddColumn("Cheque Date", "ChequeDate", 95, format: "dd/MM/yyyy");
+        AddColumn("Cheque Status", "ChequeStatus", 115);
+        AddColumn("Cheque Amount", "ChequeAmount", 125, CellKind.Number, "N2");
+        AddColumn("Received Cheques Bank Name", "ReceivedBankName", 150);
+        AddColumn("Deposited Bank Name", "DepositedBankName", 165);
+        AddColumn("Last Updated Date", "LastUpdatedDate", 95, format: "dd/MM/yyyy");
+        AddColumn("Note", "Note", 220);
+        Reload();
+    }
+
+    protected override string Title => "Cheques";
+
+    protected override IEnumerable<object> LoadRows()
+    {
+        IEnumerable<ChequeRecord> rows = Store.SyncCheques();
+        var on = _checks.Where(c => c.Box.IsChecked == true).Select(c => c.Status).ToList();
+        if (on.Count > 0) rows = rows.Where(c => on.Contains(c.ChequeStatus));
+        return rows.OrderByDescending(c => c.ChequeDate);
+    }
+
+    protected override string SearchTextOf(object row) => row is ChequeRecord c ? $"{c.CustomerName} {c.ChequeNumber} {c.ReceivedBankName} {c.Note}" : "";
+
+    protected override void ResetFilters()
+    {
+        foreach (var (box, _) in _checks) box.IsChecked = false;
+    }
+
+    protected override void Open(object row)
+    {
+        var c = (ChequeRecord)row;
+        new DetailFormWindow("View Cheque",
+        [
+            new DetailSection(null, 0,
+                new DetailField("loc", "Business Location", c.BusinessLocation), new DetailField("cust", "Customer Name", c.CustomerName),
+                new DetailField("no", "Cheque Number", c.ChequeNumber), new DetailField("date", "Cheque Date", c.ChequeDate.ToString("dd/MM/yyyy")),
+                new DetailField("amount", "Cheque Amount", c.ChequeAmount.ToString("N2")), new DetailField("status", "Cheque Status", c.ChequeStatus),
+                new DetailField("bank", "Received Cheques Bank Name", c.ReceivedBankName), new DetailField("dep", "Deposited Bank Name", c.DepositedBankName),
+                new DetailField("note", "Note", c.Note, DetailKind.Multiline) { BoxWidth = 300 }),
+        ], readOnly: true) { Owner = Owner }.ShowDialog();
+    }
+
+    /// <summary>Which status a cheque can move to from where it stands.</summary>
+    private static string? Problem(string from, string to) => (from, to) switch
+    {
+        _ when from == to => $"The cheque is already {to.ToLowerInvariant()}.",
+        ("Cleared", _) => "A cleared cheque cannot change.",
+        (_, "Deposited To Bank") when from is not ("Received" or "Bounced") => "Only a received or bounced cheque can be deposited.",
+        (_, "Cleared" or "Bounced") when from != "Deposited To Bank" => "Deposit the cheque to a bank first.",
+        (_, "Returned To Customer" or "Lost") when from is "Deposited To Bank" => "A cheque in the bank cannot be returned or lost.",
+        _ => null,
+    };
+
+    private void SetStatus(string status)
+    {
+        if (Selected is not ChequeRecord c) return;
+        if (Problem(c.ChequeStatus, status) is { } why) { MessageWindow.ShowWarning(Owner, "Error", why); return; }
+        if (status == "Deposited To Bank")
+        {
+            var banks = Store.Table("bank_accounts").Select(a => $"{a.Text("BankName")} - {a.Text("BankAccountNumber")}").ToList();
+            if (banks.Count == 0) { MessageWindow.ShowWarning(Owner, "Error", "Add a bank account in Set-Up > Bank Accounts first."); return; }
+            var form = new DetailFormWindow("Deposit Cheque To Bank",
+                [new DetailSection(null, 0, new DetailField("bank", "Deposited Bank Name", banks[0], DetailKind.Combo) { Options = banks, BoxWidth = 260 })],
+                acceptText: "OK (F8)") { Owner = Owner };
+            if (form.ShowDialog() != true) return;
+            c.DepositedBankName = form.Text("bank");
+        }
+        else if (!MessageWindow.Confirm(Owner, Title, $"Mark cheque {c.ChequeNumber} ({c.ChequeAmount:N2}) as {status.ToLowerInvariant()}?")) return;
+        c.ChequeStatus = status;
+        c.LastUpdatedDate = DateTime.Now;
+        c.Note += $"\n- {status} on {DateTime.Now:dd/MM/yyyy hh:mm tt}";
+        Store.LogEvent("CHEQUE_STATUS", "Change Cheque Status", $"Cheque {c.ChequeNumber} of {c.CustomerName}: {status}.");
+        Reload(c);
+    }
+}
+
+/// <summary>A row of Transfer Cash (0143).</summary>
+public sealed record CashTransferRow(CashTransferRecord Record)
+{
+    public string TransferNumber => Record.Number;
+    public string Status => "Approved";
+    public DateTime Date => Record.Date;
+    public string Creator => "Admin";
+    public string FromRegister => Record.FromRegister;
+    public string ToRegister => Record.ToRegister;
+    public decimal Amount => Record.Amount;
+    public string ReasonToReject => "";
+    public string Note => "";
+    public string IsDeletable => "No";
+    public string StartEndRegister => "";
+}
+
+/// <summary>Transfer Cash (0143): the cash transfers between registers; Add opens Cash Transfer (the billing screen's one).</summary>
+public sealed class TransferCashView : RecordManagerView
+{
+    private readonly CheckBox _pending, _approved, _rejected;
+
+    public TransferCashView(StoreData store, CashRegisterInfo? register) : base(store, false, 3)
+    {
+        Register = register;
+        AddTile("im_add", "Transfer Cash (Insert)", (_, _) => Add());
+        AddTile("sim_view", "View Transfer (Enter)", (_, _) => { if (Selected is { } r) Open(r); }, needsRow: true);
+        AddTile("sim_delete", "Delete Transfer (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true);
+        var row = AddFilterRow();
+        _pending = AddCheck(row, "Show Pending", true, left: 4, width: 110);
+        _approved = AddCheck(row, "Show Approved", true, width: 110);
+        _rejected = AddCheck(row, "Show Rejected", true, width: 110);
+        AddColumn("Transfer Number", "TransferNumber", 160);
+        AddColumn("Status", "Status", 110);
+        AddColumn("Date", "Date", 110, format: "dd/MM/yyyy hh:mm tt");
+        AddColumn("Creator", "Creator", 115);
+        AddColumn("From Cash Register", "FromRegister", 160);
+        AddColumn("To Cash Register", "ToRegister", 135);
+        AddColumn("Amount", "Amount", 110, CellKind.Number, "N2");
+        AddColumn("Reason To Reject", "ReasonToReject", 110);
+        AddColumn("Note", "Note", 45);
+        AddColumn("Is Deletable", "IsDeletable", 100);
+        AddColumn("Start /End Cash Register", "StartEndRegister", 200);
+        Reload();
+    }
+
+    protected override string Title => "Transfer Cash";
+
+    // Transfers are approved when saved in SmartPOS (no approval step), so only "Show Approved" changes the list.
+    protected override IEnumerable<object> LoadRows() => _approved?.IsChecked == true
+        ? Store.CashTransfers.OrderByDescending(t => t.Date).Select(t => new CashTransferRow(t)) : [];
+
+    protected override string SearchTextOf(object row) => row is CashTransferRow r ? $"{r.TransferNumber} {r.FromRegister} {r.ToRegister}" : "";
+
+    protected override void ResetFilters() { _pending.IsChecked = _approved.IsChecked = _rejected.IsChecked = true; }
+
+    protected override void Add()
+    {
+        var from = Register ?? Store.Locations[0].Registers[0];
+        var dialog = new CashTransferWindow(Store.PeekTransferNumber(from.Location), from, Store.Locations) { Owner = Owner };
+        if (dialog.ShowDialog() != true || dialog.Result is not { } result) return;
+        try
+        {
+            var number = Store.SaveCashTransfer(from, result.To, result.Cash, result.Slips);
+            Store.LogEvent("CASH_TRANSFER", "Transfer Cash", $"{number}: {result.Cash:N2} from {from.Name} to {result.To.Name}.");
+        }
+        catch (InvalidOperationException ex) { MessageWindow.ShowWarning(Owner, "Error", ex.Message); }
+        Reload();
+    }
+
+    protected override void Open(object row)
+    {
+        var r = (CashTransferRow)row;
+        new DetailFormWindow("View Cash Transfer",
+        [
+            new DetailSection(null, 0, new DetailField("no", "Transfer Number", r.TransferNumber), new DetailField("date", "Date", r.Date.ToString("dd/MM/yyyy hh:mm tt")),
+                new DetailField("from", "From Cash Register", r.FromRegister), new DetailField("to", "To Cash Register", r.ToRegister),
+                new DetailField("amount", "Amount", r.Amount.ToString("N2")), new DetailField("status", "Status", r.Status)),
+        ], readOnly: true) { Owner = Owner }.ShowDialog();
+    }
+
+    protected override void Delete(object row) =>
+        MessageWindow.ShowWarning(Owner, "Error", "An approved cash transfer cannot be deleted. Transfer the cash back instead.");
+}
+
+/// <summary>
+/// Financial Transactions (0145, 0146): the postings of every saved document plus journal entries, with From / To,
+/// Apply Time Range, View Details, the documents / transactions radios, Show Related Transactions, company, business
+/// location and financial account filters, paged 25 ("Showing "26" Records").
+/// </summary>
+public sealed class FinancialTransactionsView : RecordManagerView
+{
+    private const int PageSize = 25;
+    private readonly DatePicker _from, _to;
+    private readonly CheckBox _timeRange, _related;
+    private readonly RadioButton _documents, _transactions;
+    private readonly ComboBox _company, _location, _account;
+    private int _pages = 1;
+
+    public FinancialTransactionsView(StoreData store) : base(store, false, 3)
+    {
+        AddTile("im_add", "Add Journal Entry (Insert)", (_, _) => Add());
+        AddTile("sim_delete", "Delete Journal Entry (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true);
+        AddTile("ts_cheque_fa", "Cheque Transactions", (_, _) => { _related!.IsChecked = false; _account!.Text = "Cheques In Hand"; FilterChanged(); });
+        AddTile("pk_ledger", "Financial Account Ledger", (_, _) => ShowLedger(), needsRow: true);
+        AddTile("cm_check", "Trial Balance", (_, _) => ShowTrialBalance());
+        AddTile("cm_doc", "Export Financial Transactions", (_, _) => CsvExport.Save(Owner, "Financial Transactions", "FinancialTransactions.csv",
+            [new("Business Location", "BusinessLocation", 0), new("Transaction Type", "TransactionType", 0), new("Account Name", "AccountName", 0),
+             new("Transaction Date", "TransactionDate", 0, false, "dd/MM/yyyy HH:mm"), new("Credit Amount", "CreditAmount", 0, true, "0.00"),
+             new("Debit Amount", "DebitAmount", 0, true, "0.00"), new("Narration Text", "NarrationText", 0), new("Document Number", "DocumentNumber", 0)], Rows));
+
+        var row1 = AddFilterRow();
+        AddLabel(row1, "From :", left: 14);
+        _from = AddDate(row1, DateTime.Today);
+        AddLabel(row1, "To :", left: 8);
+        _to = AddDate(row1, DateTime.Today);
+        _timeRange = AddCheck(row1, "Apply Time Range", left: 8);
+        var details = new Button { Content = "View Details", Width = 72, Margin = new Thickness(6, 0, 0, 0) };
+        details.SetResourceReference(StyleProperty, "WinButton");
+        details.Click += (_, _) => { if (Selected is { } r) Open(r); };
+        row1.Children.Add(details);
+        var row2 = AddFilterRow();
+        _documents = AddRadio(row2, "fa", "Show FA Transaction Documents", left: 14);
+        _transactions = AddRadio(row2, "fa", "Show FA Transactions", true);
+        _related = AddCheck(row2, "Show Related Transactions", left: 20);
+        var row3 = AddFilterRow();
+        AddLabel(row3, "Select Company :", left: 40);
+        _company = Combo(row3, Store.Locations.Select(l => l.CompanyName).Distinct());
+        AddLabel(row3, "Select Business Location :", left: 10);
+        _location = Combo(row3, Store.Locations.Select(l => l.ShopName));
+        var row4 = AddFilterRow();
+        AddLabel(row4, "Select Financial Account :", left: 6);
+        _account = Combo(row4, Store.Table("financial_accounts").Select(a => a.Text("AccountName")).Order());
+        FilterPanel.Height = 92;
+
+        AddColumn("Business Location", "BusinessLocation", 120);
+        AddColumn("Transaction Type", "TransactionType", 120);
+        AddColumn("Account Name", "AccountName", 82);
+        AddColumn("Transaction Date", "TransactionDate", 100, format: "dd/MM/yyyy hh:mm tt");
+        AddColumn("Credit Amount", "CreditAmount", 100, CellKind.Number, "N2");
+        AddColumn("Debit Amount", "DebitAmount", 95, CellKind.Number, "N2");
+        AddColumn("Narration Text", "NarrationText", 335);
+        AddColumn("Cheque Date", "ChequeDate", 95);
+        AddColumn("Cheque Number", "ChequeNumber", 110);
+        AddColumn("Document Number", "DocumentNumber", 130);
+
+        var link = new System.Windows.Documents.Hyperlink(new System.Windows.Documents.Run("Next Page"));
+        link.Click += (_, _) => { _pages++; Reload(Selected); };
+        var next = new TextBlock(link) { HorizontalAlignment = HorizontalAlignment.Center };
+        DockPanel.SetDock(next, Dock.Bottom);
+        Body.Children.Insert(0, next);
+        Reload();
+    }
+
+    private ComboBox Combo(StackPanel row, IEnumerable<string> items)
+    {
+        var box = new ComboBox { Width = 170, Height = 18, IsEditable = true, FontSize = 11 };
+        box.Items.Add("");
+        foreach (var item in items) box.Items.Add(item);
+        box.SelectionChanged += (_, _) => { if (IsLoaded) FilterChanged(); };
+        box.LostFocus += (_, _) => FilterChanged();
+        row.Children.Add(box);
+        return box;
+    }
+
+    protected override string Title => "Financial Transactions";
+
+    protected override IEnumerable<object> LoadRows()
+    {
+        IEnumerable<FaPosting> rows = Store.FaPostings();
+        var from = _from.SelectedDate ?? DateTime.Today;
+        var to = (_to.SelectedDate ?? DateTime.Today).AddDays(1);
+        if (_timeRange.IsChecked == true) rows = rows.Where(p => p.TransactionDate >= from && p.TransactionDate < to);
+        else rows = rows.Where(p => p.TransactionDate.Date >= from.Date && p.TransactionDate.Date < to);
+        if (_location.Text.Length > 0) rows = rows.Where(p => p.BusinessLocation == _location.Text);
+        if (_company.Text.Length > 0)
+        {
+            var shops = Store.Locations.Where(l => l.CompanyName == _company.Text).Select(l => l.ShopName).ToHashSet();
+            rows = rows.Where(p => shops.Contains(p.BusinessLocation));
+        }
+        if (_account.Text.Length > 0)
+        {
+            var account = _account.Text;
+            var matches = rows.Where(p => p.AccountName.StartsWith(account, StringComparison.OrdinalIgnoreCase)).ToList();
+            // Show Related Transactions: the other side of each matching document as well.
+            rows = _related.IsChecked == true ? rows.Where(p => matches.Any(m => m.DocumentNumber == p.DocumentNumber)) : matches;
+        }
+        if (_documents.IsChecked == true)
+            rows = rows.GroupBy(p => (p.DocumentNumber, p.TransactionType)).Select(g => g.First() with
+            {
+                AccountName = $"{g.Count()} posting(s)", CreditAmount = g.Sum(p => p.CreditAmount), DebitAmount = g.Sum(p => p.DebitAmount),
+            });
+        return rows.OrderByDescending(p => p.TransactionDate).Take(PageSize * _pages).Cast<object>();
+    }
+
+    protected override void FilterChanged()
+    {
+        _pages = 1;
+        base.FilterChanged();
+    }
+
+    protected override string RecordsCaption(int count) => $"Showing \"{count}\" Records";
+
+    protected override string SearchTextOf(object row) => row is FaPosting p ? $"{p.AccountName} {p.NarrationText} {p.DocumentNumber} {p.TransactionType}" : "";
+
+    protected override void ResetFilters()
+    {
+        _from.SelectedDate = _to.SelectedDate = DateTime.Today;
+        _timeRange.IsChecked = _related.IsChecked = false;
+        _transactions.IsChecked = true;
+        _company.Text = _location.Text = _account.Text = "";
+    }
+
+    protected override void Open(object row)
+    {
+        var p = (FaPosting)row;
+        var lines = Store.FaPostings().Where(x => x.DocumentNumber == p.DocumentNumber).ToList();
+        ShowList($"Financial Transaction - {p.DocumentNumber}", $"{p.TransactionType} {p.DocumentNumber}: Debit {lines.Sum(x => x.DebitAmount):N2}, Credit {lines.Sum(x => x.CreditAmount):N2}",
+            [new("Account Name", "AccountName", 220), new("Debit Amount", "DebitAmount", 110, true, "N2"), new("Credit Amount", "CreditAmount", 110, true, "N2"),
+             new("Narration Text", "NarrationText", 320)], lines);
+    }
+
+    /// <summary>A journal entry: one debit and one credit posting of the same amount, numbered JV00001...</summary>
+    protected override void Add()
+    {
+        var accounts = Store.Table("financial_accounts").Select(a => a.Text("AccountName")).Order().ToList();
+        var form = new DetailFormWindow("Add Journal Entry",
+        [
+            new DetailSection(null, 0,
+                new DetailField("loc", "Business Location", Store.Locations[0].ShopName, DetailKind.Combo) { Options = Store.Locations.Select(l => l.ShopName).ToList(), BoxWidth = 240 },
+                new DetailField("date", "Transaction Date", DetailField.DateText(DateTime.Today), DetailKind.Date),
+                new DetailField("dr", "Debit Account", "", DetailKind.Combo) { Options = accounts, Required = true, BoxWidth = 240 },
+                new DetailField("cr", "Credit Account", "", DetailKind.Combo) { Options = accounts, Required = true, BoxWidth = 240 },
+                new DetailField("amount", "Amount", "", DetailKind.Number) { Required = true },
+                new DetailField("note", "Narration Text", "", DetailKind.Multiline) { BoxWidth = 300 }),
+        ], validate: f => f.Text("dr") == f.Text("cr") ? "Debit Account and Credit Account must differ."
+            : f["amount"].Number <= 0 ? "Amount must be more than zero." : null) { Owner = Owner };
+        if (form.ShowDialog() != true) return;
+        var number = Store.NextNumber("fa_manual", "JV");
+        var date = (form["date"].Date ?? DateTime.Today).Add(DateTime.Now.TimeOfDay);
+        var amount = form["amount"].Number;
+        var note = form.Text("note").Length > 0 ? form.Text("note") : $"Journal entry {number}";
+        Store.AddRow("fa_manual", ("BusinessLocation", form.Text("loc")), ("TransactionType", "JOURNAL"), ("AccountName", form.Text("dr")),
+            ("TransactionDate", date), ("CreditAmount", 0m), ("DebitAmount", amount), ("NarrationText", note), ("DocumentNumber", number));
+        Store.AddRow("fa_manual", ("BusinessLocation", form.Text("loc")), ("TransactionType", "JOURNAL"), ("AccountName", form.Text("cr")),
+            ("TransactionDate", date), ("CreditAmount", amount), ("DebitAmount", 0m), ("NarrationText", note), ("DocumentNumber", number));
+        Store.LogEvent("FA_JOURNAL", "Add Journal Entry", $"{number}: {amount:N2} from {form.Text("cr")} to {form.Text("dr")}.");
+        Reload();
+    }
+
+    protected override void Delete(object row)
+    {
+        var p = (FaPosting)row;
+        if (p.TransactionType != "JOURNAL")
+        {
+            MessageWindow.ShowWarning(Owner, "Error", $"This transaction was posted by {p.DocumentNumber}; it changes only with that document.");
+            return;
+        }
+        if (!MessageWindow.Confirm(Owner, Title, $"Delete journal entry {p.DocumentNumber} (both postings)?")) return;
+        Store.Table("fa_manual").RemoveAll(r => r.Text("DocumentNumber") == p.DocumentNumber);
+        Reload();
+    }
+
+    private void ShowLedger()
+    {
+        if (Selected is not FaPosting p) return;
+        var lines = Store.FaPostings().Where(x => x.AccountName == p.AccountName).ToList();
+        ShowList($"Financial Account Ledger - {p.AccountName}", $"Balance {lines.Sum(x => x.DebitAmount - x.CreditAmount):N2} Dr",
+            [new("Transaction Date", "TransactionDate", 150, false, "dd/MM/yyyy hh:mm tt"), new("Transaction Type", "TransactionType", 120),
+             new("Debit Amount", "DebitAmount", 110, true, "N2"), new("Credit Amount", "CreditAmount", 110, true, "N2"), new("Narration Text", "NarrationText", 300)], lines);
+    }
+
+    private void ShowTrialBalance()
+    {
+        var (left, right) = Store.TrialBalance(DateTime.MinValue, DateTime.Today);
+        var rows = left.Select(l => new { Account = l.Name, Debit = l.Amount, Credit = 0m })
+            .Concat(right.Select(r => new { Account = r.Name, Debit = 0m, Credit = r.Amount })).ToList();
+        ShowList("Trial Balance", $"Debit {left.Sum(l => l.Amount):N2}, Credit {right.Sum(r => r.Amount):N2}",
+            [new("Account Name", "Account", 260), new("Debit", "Debit", 120, true, "N2"), new("Credit", "Credit", 120, true, "N2")], rows);
+    }
+}
+
+/// <summary>A stock move with its item and warehouse (Stock Transactions 0150).</summary>
+public sealed record StockTransactionRow(StockMove Move, Product? Item, string WarehouseName)
+{
+    public string Name => Item?.Name ?? Move.ItemCode;
+    public string Barcode => Item?.Barcode ?? "";
+    public DateTime Date => Move.Date;
+    public string TransactionType => Move.DocumentType.Length > 0 ? Move.DocumentType : "STOCK";
+    public decimal StockIn => Move.StockIn;
+    public decimal StockOut => Move.StockOut;
+    public string BatchNumber => "";
+    public DateTime? ExpiryDate => Item?.ExpiryDate;
+    public string Narration => Move.Narration;
+    public string Category => Item?.Category ?? "";
+}
+
+/// <summary>
+/// Stock Transactions (0150): company / warehouse / item boxes, the three "Show ... Transactions" checks, From / To,
+/// Apply Time Range, View Details; a category tree pane on the left; paged 25.
+/// </summary>
+public sealed class StockTransactionsView : RecordManagerView
+{
+    private const int PageSize = 25;
+    private readonly TextBox _company, _warehouse, _item;
+    private readonly CheckBox _corrections, _dumps, _transfers, _timeRange;
+    private readonly DatePicker _from, _to;
+    private readonly TreeView _categories;
+    private int _pages = 1;
+
+    public StockTransactionsView(StoreData store) : base(store, false, 3)
+    {
+        var row1 = AddFilterRow();
+        AddLabel(row1, "Company :", left: 30);
+        _company = Box(row1, Store.Locations[0].ShopName);
+        _corrections = AddCheck(row1, "Show Stock Correction Transactions", left: 14);
+        var row2 = AddFilterRow();
+        AddLabel(row2, "Warehouse :", left: 24);
+        _warehouse = Box(row2, "");
+        _dumps = AddCheck(row2, "Show Dump Stock Transactions", left: 14);
+        var row3 = AddFilterRow();
+        AddLabel(row3, "Item :", left: 52);
+        _item = Box(row3, "");
+        _transfers = AddCheck(row3, "Show Stock Transfer Transactions", left: 14);
+        var row4 = AddFilterRow();
+        AddLabel(row4, "From :", left: 46);
+        _from = AddDate(row4, DateTime.Today);
+        AddLabel(row4, "To :", left: 8);
+        _to = AddDate(row4, DateTime.Today);
+        _timeRange = AddCheck(row4, "Apply Time Range", left: 8);
+        var details = new Button { Content = "View Details", Width = 72 };
+        details.SetResourceReference(StyleProperty, "WinButton");
+        details.Click += (_, _) => { if (Selected is { } r) Open(r); };
+        row4.Children.Add(details);
+
+        // ----- category tree pane (0150 left) -----
+        var pane = new DockPanel();
+        var tools = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(2) };
+        foreach (var (icon, tip, action) in new (string, string, Action)[]
+                 {
+                     ("cm_list", "Show All Categories", () => SelectCategory(null)), ("cm_filter", "Filter By Category", () => FilterChanged()),
+                     ("pb_category", "Expand All", () => SetExpanded(true)), ("pb_filter", "Collapse All", () => SetExpanded(false)),
+                     ("cm_collapse", "Clear Category Filter", () => SelectCategory(null)),
+                 })
+        {
+            var b = new Button { Content = $"/Assets/Toolbar/{icon}.png", Tag = $"/Assets/Toolbar/{icon}_off.png", ToolTip = tip, Width = 30, Height = 30 };
+            b.SetResourceReference(StyleProperty, "WindowToolTile");
+            b.Click += (_, _) => action();
+            tools.Children.Add(b);
+        }
+        var treeRow = new StackPanel { Margin = new Thickness(4, 2, 4, 4) };
+        treeRow.Children.Add(new TextBlock { Text = "Select Category Tree :" });
+        var treeBox = new StackPanel { Orientation = Orientation.Horizontal };
+        var treeName = new TextBox { Width = 80, Text = "Default", IsReadOnly = true };
+        treeName.SetResourceReference(StyleProperty, "FormBox");
+        var apply = new Button { Content = "Apply", Width = 40, Margin = new Thickness(26, 0, 0, 0) };
+        apply.SetResourceReference(StyleProperty, "WinButton");
+        apply.Click += (_, _) => FilterChanged();
+        treeBox.Children.Add(treeName);
+        treeBox.Children.Add(apply);
+        treeRow.Children.Add(treeBox);
+        _categories = new TreeView { BorderThickness = new Thickness(0) };
+        foreach (var cat in Catalog.All().Select(p => p.Category).Where(c => c.Length > 0).Distinct().Order())
+            _categories.Items.Add(new TreeViewItem { Header = cat, Tag = cat });
+        _categories.SelectedItemChanged += (_, _) => FilterChanged();
+        DockPanel.SetDock(tools, Dock.Top);
+        DockPanel.SetDock(treeRow, Dock.Top);
+        pane.Children.Add(tools);
+        pane.Children.Add(treeRow);
+        pane.Children.Add(_categories);
+        LeftPane.Width = 125;
+        LeftPane.Child = pane;
+        LeftPane.Visibility = Visibility.Visible;
+
+        AddColumn("Name", "Name", 85);
+        AddColumn("Barcode", "Barcode", 75);
+        AddColumn("Warehouse Name", "WarehouseName", 82);
+        AddColumn("Date", "Date", 95, format: "dd/MM/yyyy hh:mm tt");
+        AddColumn("Transaction Type", "TransactionType", 140);
+        AddColumn("Transaction Stock In", "StockIn", 125, CellKind.Number, "0.###");
+        AddColumn("Transaction Stock Out", "StockOut", 125, CellKind.Number, "0.###");
+        AddColumn("Batch Number", "BatchNumber", 100);
+        AddColumn("Expiry Date", "ExpiryDate", 95, format: "dd/MM/yyyy hh:mm tt");
+        AddColumn("Narration", "Narration", 260);
+
+        var link = new System.Windows.Documents.Hyperlink(new System.Windows.Documents.Run("Next Page"));
+        link.Click += (_, _) => { _pages++; Reload(Selected); };
+        var next = new TextBlock(link) { HorizontalAlignment = HorizontalAlignment.Center };
+        DockPanel.SetDock(next, Dock.Bottom);
+        Body.Children.Insert(0, next);
+        Reload();
+    }
+
+    private TextBox Box(StackPanel row, string text)
+    {
+        var box = new TextBox { Width = 100, Text = text, Height = 18 };
+        box.SetResourceReference(StyleProperty, "FormBox");
+        box.KeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.Enter) FilterChanged(); };
+        row.Children.Add(box);
+        var dots = new Button { Content = "...", Width = 18, Height = 18, Margin = new Thickness(2, 0, 0, 0) };
+        dots.SetResourceReference(StyleProperty, "WinButton");
+        dots.Click += (_, _) => FilterChanged();
+        row.Children.Add(dots);
+        return box;
+    }
+
+    private void SetExpanded(bool expanded)
+    {
+        foreach (var item in _categories.Items.OfType<TreeViewItem>()) item.IsExpanded = expanded;
+    }
+
+    private void SelectCategory(string? category)
+    {
+        foreach (var item in _categories.Items.OfType<TreeViewItem>()) item.IsSelected = category is not null && (string)item.Tag == category;
+        FilterChanged();
+    }
+
+    protected override string Title => "Stock Transactions";
+
+    protected override IEnumerable<object> LoadRows()
+    {
+        var items = Catalog.All().ToDictionary(p => p.Code);
+        IEnumerable<StockTransactionRow> rows = Catalog.StockMoves.Select(m => new StockTransactionRow(m, items.GetValueOrDefault(m.ItemCode), Catalog.WarehouseOf(m)));
+        var from = _from?.SelectedDate ?? DateTime.Today;
+        var to = (_to?.SelectedDate ?? DateTime.Today).AddDays(1);
+        rows = _timeRange?.IsChecked == true ? rows.Where(r => r.Date >= from && r.Date < to) : rows.Where(r => r.Date.Date >= from.Date && r.Date < to);
+        // 0150 lists transfers with the three checks clear, so the checks narrow the list to their kinds and none shows all.
+        var kinds = new List<string>();
+        if (_corrections?.IsChecked == true) kinds.Add("STOCK CORRECTION");
+        if (_dumps?.IsChecked == true) kinds.Add("DUMP STOCK");
+        if (_transfers?.IsChecked == true) kinds.Add("STOCK TRANSFER");
+        if (kinds.Count > 0) rows = rows.Where(r => kinds.Contains(r.TransactionType));
+        if (_warehouse is { Text.Length: > 0 }) rows = rows.Where(r => r.WarehouseName.Contains(_warehouse.Text.Trim(), StringComparison.OrdinalIgnoreCase));
+        if (_item is { Text.Length: > 0 }) rows = rows.Where(r => r.Name.Contains(_item.Text.Trim(), StringComparison.OrdinalIgnoreCase) || r.Barcode == _item.Text.Trim());
+        if (_categories?.SelectedItem is TreeViewItem { Tag: string category }) rows = rows.Where(r => r.Category == category);
+        return rows.OrderByDescending(r => r.Date).Take(PageSize * _pages).Cast<object>();
+    }
+
+    protected override void FilterChanged()
+    {
+        _pages = 1;
+        base.FilterChanged();
+    }
+
+    protected override string RecordsCaption(int count) => $"Showing \"{count}\" Records";
+
+    protected override string SearchTextOf(object row) => row is StockTransactionRow r ? $"{r.Name} {r.Barcode} {r.TransactionType} {r.Narration}" : "";
+
+    protected override void Open(object row)
+    {
+        var r = (StockTransactionRow)row;
+        new DetailFormWindow("View Stock Transaction",
+        [
+            new DetailSection(null, 0, new DetailField("name", "Name", r.Name), new DetailField("wh", "Warehouse Name", r.WarehouseName),
+                new DetailField("date", "Date", r.Date.ToString("dd/MM/yyyy hh:mm tt")), new DetailField("type", "Transaction Type", r.TransactionType),
+                new DetailField("doc", "Document Number", r.Move.DocumentNumber), new DetailField("in", "Transaction Stock In", r.StockIn.ToString("0.###")),
+                new DetailField("out", "Transaction Stock Out", r.StockOut.ToString("0.###")), new DetailField("note", "Narration", r.Narration, DetailKind.Multiline) { BoxWidth = 300 }),
+        ], readOnly: true) { Owner = Owner }.ShowDialog();
+    }
+}
+
+/// <summary>
+/// Credit Card Slips (0155): every card slip in every register. Tiles: Mark Settled (grey tick), Mark Received, Transfer
+/// Slips, Change Status, View. Columns as 0155.
+/// </summary>
+public sealed class CreditCardSlipsView : RecordManagerView
+{
+    public CreditCardSlipsView(StoreData store) : base(store, false, 2)
+    {
+        AddTile("cm_check", "Mark Slip As Settled", (_, _) => SetStatus("Settled"), needsRow: true);
+        AddTile("cu_loyalty_check", "Mark Slip As Received", (_, _) => SetStatus("Received"), needsRow: true);
+        AddGap();
+        AddTile("pk_transfer", "Transfer Slips To Another Cash Register", (_, _) => MessageWindow.ShowInfo(Owner, Title,
+            "Card slips move with Transfer Cash (Set-Up > Transfer Cash): tick the slips there."));
+        AddTile("pk_register_txn", "Settled Slips Summary", (_, _) => Summary());
+        AddTile("sim_view", "View Slip (Enter)", (_, _) => { if (Selected is { } r) Open(r); }, needsRow: true);
+        AddColumn("Card Holder Name", "CardHolderName", 100);
+        AddColumn("Approval Number", "ApprovalNumber", 100);
+        AddColumn("Bank Name", "BankName", 103);
+        AddColumn("Date", "Date", 87, format: "dd/MM/yyyy hh:mm");
+        AddColumn("Amount", "Amount", 82, CellKind.Number, "N2");
+        AddColumn("Status", "Status", 82);
+        AddColumn("Register Number", "RegisterNumber", 103);
+        AddColumn("Register Name", "RegisterName", 125);
+        AddColumn("Location Name", "LocationName", 125);
+        AddColumn("Login Name", "LoginName", 125);
+        Reload();
+    }
+
+    protected override string Title => "Credit Card Slips";
+    protected override IEnumerable<object> LoadRows() => Store.CardSlipRows();
+    protected override string SearchTextOf(object row) => row is StoreData.CardSlipRow r ? $"{r.CardHolderName} {r.ApprovalNumber} {r.BankName} {r.RegisterName}" : "";
+
+    private void SetStatus(string status)
+    {
+        if (Selected is not StoreData.CardSlipRow r) return;
+        if (r.Status == status) { MessageWindow.ShowInfo(Owner, Title, $"The slip is already {status.ToLowerInvariant()}."); return; }
+        Store.CardSlipStatus[r.ApprovalNumber] = status;
+        Store.LogEvent("CARD_SLIP", "Change Card Slip Status", $"Card slip {r.ApprovalNumber} ({r.Amount:N2}): {status}.");
+        Reload();
+        SelectWhere(o => ((StoreData.CardSlipRow)o).ApprovalNumber == r.ApprovalNumber);
+    }
+
+    private void Summary()
+    {
+        var rows = Store.CardSlipRows();
+        MessageWindow.ShowInfo(Owner, Title,
+            $"Received: {rows.Count(r => r.Status == "Received")} slip(s), {rows.Where(r => r.Status == "Received").Sum(r => r.Amount):N2}\n" +
+            $"Settled: {rows.Count(r => r.Status == "Settled")} slip(s), {rows.Where(r => r.Status == "Settled").Sum(r => r.Amount):N2}");
+    }
+
+    protected override void Open(object row)
+    {
+        var r = (StoreData.CardSlipRow)row;
+        new DetailFormWindow("View Card Slip",
+        [
+            new DetailSection(null, 0, new DetailField("holder", "Card Holder Name", r.CardHolderName), new DetailField("approval", "Approval Number", r.ApprovalNumber),
+                new DetailField("bank", "Bank Name", r.BankName), new DetailField("date", "Date", r.Date.ToString("dd/MM/yyyy hh:mm tt")),
+                new DetailField("amount", "Amount", r.Amount.ToString("N2")), new DetailField("status", "Status", r.Status),
+                new DetailField("register", "Register Name", $"{r.RegisterNumber} - {r.RegisterName}"), new DetailField("loc", "Location Name", r.LocationName)),
+        ], readOnly: true) { Owner = Owner }.ShowDialog();
+    }
+}
+
+/// <summary>A measuring unit row (0156): Name, Sort Index, Color.</summary>
+public sealed record MeasuringUnitRow(MeasuringUnit Unit, int SortIndex, string Color)
+{
+    public string Name => Unit.Name;
+}
+
+/// <summary>
+/// Measuring Units (0156): Show Images; add / edit / delete / two layout tiles; Name, Sort Index, Color. A unit in
+/// use by an item cannot be deleted or renamed away.
+/// </summary>
+public sealed class MeasuringUnitsView : RecordManagerView
+{
+    public MeasuringUnitsView(StoreData store) : base(store, false, 1)
+    {
+        AddTile("im_add", "Add Measuring Unit (Insert)", (_, _) => Add());
+        AddTile("sim_edit", "Edit Measuring Unit", (_, _) => { if (Selected is { } r) Edit((MeasuringUnitRow)r); }, needsRow: true);
+        AddTile("sim_delete", "Delete Measuring Unit (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true);
+        AddTile("st_columns", "Show / Hide Columns");
+        AddTile("st_report", "Measuring Unit Report", (_, _) => ShowList("Measuring Units", "Items per measuring unit",
+            [new("Name", "Name", 160), new("Items", "Count", 80, true)],
+            Rows.Cast<MeasuringUnitRow>().Select(u => new { u.Name, Count = Catalog.All().Count(p => p.Unit == u.Name) }).ToList()));
+        AddTile("im_tiles_view", "Show As Tiles");
+        var row = AddFilterRow();
+        AddCheck(row, "Show Images", left: 4);
+        AddColumn("Name", "Name", 520, sortAscending: true);
+        AddColumn("Sort Index", "SortIndex", 80, CellKind.Number);
+        AddColumn("Color", "Color", 200);
+        Grid.FontSize = 18;
+        Reload();
+    }
+
+    protected override string Title => "Measuring Units";
+
+    protected override IEnumerable<object> LoadRows() => Catalog.Units.Select(u =>
+    {
+        Store.UnitExtras.TryGetValue(u.Name, out var extra);
+        return new MeasuringUnitRow(u, extra.SortIndex, extra.Color);
+    }).OrderBy(r => r.Name, StringComparer.OrdinalIgnoreCase);
+
+    protected override string SearchTextOf(object row) => ((MeasuringUnitRow)row).Name;
+
+    protected override void Add() => Edit(null);
+    protected override void Open(object row) => Edit((MeasuringUnitRow)row, readOnly: true);
+
+    private void Edit(MeasuringUnitRow? row, bool readOnly = false)
+    {
+        var form = new DetailFormWindow(row is null ? "Add Measuring Unit" : readOnly ? "View Measuring Unit" : "Edit Measuring Unit",
+        [
+            new DetailSection(null, 0,
+                new DetailField("name", "Name", row?.Name ?? "") { Required = true },
+                new DetailField("desc", "Description", row?.Unit.Description ?? "") { BoxWidth = 240 },
+                new DetailField("dec", "Decimal Places", (row?.Unit.DecimalPlaces ?? 0).ToString(), DetailKind.Number),
+                new DetailField("sort", "Sort Index", (row?.SortIndex ?? 0).ToString(), DetailKind.Number),
+                new DetailField("color", "Color", row?.Color ?? "", DetailKind.Combo) { Options = ["", "Red", "Green", "Blue", "Orange", "Purple", "Grey"] }),
+        ], readOnly, validate: f =>
+        {
+            var name = f.Text("name");
+            if (Catalog.Units.Any(u => u != row?.Unit && u.Name.Equals(name, StringComparison.OrdinalIgnoreCase))) return $"Measuring unit {name} already exists.";
+            if (f["dec"].Number is < 0 or > 4) return "Decimal Places must be 0 to 4.";
+            if (row is not null && !row.Name.Equals(name, StringComparison.OrdinalIgnoreCase) && Catalog.All().Any(p => p.Unit == row.Name || p.PurchaseUnit == row.Name))
+                return $"{row.Name} is used by items, so it cannot be renamed.";
+            return null;
+        }) { Owner = Owner };
+        if (form.ShowDialog() != true || readOnly) return;
+        var unit = new MeasuringUnit(form.Text("name"), form.Text("desc"), (int)form["dec"].Number);
+        if (row is null) Catalog.Units.Add(unit);
+        else
+        {
+            Catalog.Units[Catalog.Units.IndexOf(row.Unit)] = unit;
+            Store.UnitExtras.Remove(row.Name);
+        }
+        Store.UnitExtras[unit.Name] = ((int)form["sort"].Number, form.Text("color"));
+        Store.LogEvent("MEASURING_UNIT", row is null ? "Add Measuring Unit" : "Edit Measuring Unit", $"Measuring unit {unit.Name} saved.");
+        Reload();
+        SelectWhere(o => ((MeasuringUnitRow)o).Name == unit.Name);
+    }
+
+    protected override void Delete(object row)
+    {
+        var r = (MeasuringUnitRow)row;
+        var used = Catalog.All().Count(p => p.Unit == r.Name || p.PurchaseUnit == r.Name);
+        if (used > 0) { MessageWindow.ShowWarning(Owner, "Error", $"{r.Name} is used by {used} item(s), so it cannot be deleted."); return; }
+        if (!MessageWindow.Confirm(Owner, Title, $"Delete measuring unit {r.Name}?")) return;
+        Catalog.Units.Remove(r.Unit);
+        Store.UnitExtras.Remove(r.Name);
+        Reload();
+    }
+}

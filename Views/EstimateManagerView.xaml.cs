@@ -59,7 +59,8 @@ public partial class EstimateManagerView : UserControl, ISetUpPage
     private void UpdateTiles()
     {
         var on = Selected is not null;
-        ViewTile.IsEnabled = DeleteTile.IsEnabled = CloneTile.IsEnabled = PrintTile.IsEnabled = KotTile.IsEnabled = on;
+        ViewTile.IsEnabled = DeleteTile.IsEnabled = CloneTile.IsEnabled = ConvertTile.IsEnabled =
+            PrintTile.IsEnabled = KotTile.IsEnabled = on;
     }
 
     private void FocusList()
@@ -164,6 +165,28 @@ public partial class EstimateManagerView : UserControl, ISetUpPage
             _context.Register, DateTime.Now, estimate.SalesExecutive, estimate.Note);
         _context.Messages.Add($"Estimate {clone.Number} cloned from {estimate.Number}.");
         Reload(clone);
+        FocusList();
+    }
+
+    /// <summary>UI shell: save as a Credit invoice from the estimate lines, then remove the estimate.</summary>
+    private void Convert_Click(object sender, RoutedEventArgs e)
+    {
+        if (Selected is not { } estimate) return;
+        if (!MessageWindow.Confirm(Owner, "Convert Estimate To Invoice",
+                $"Convert estimate {estimate.Number} to a sales invoice?\nPayment stays Credit until Pay Now / Receive Payment."))
+        {
+            FocusList();
+            return;
+        }
+        var invoice = Store.SaveInvoice(
+            $"{_context.Register.Location.DocumentPrefix}-I{Store.NextInvoiceNumber:00000}",
+            estimate.Lines, estimate.InvoiceDiscount, estimate.Customer, _context.Register, "Credit",
+            DateTime.Now, estimate.SalesExecutive, paidAmount: 0, intoRegister: false);
+        Store.DeleteEstimate(estimate);
+        _context.Messages.Add($"Estimate converted to invoice {invoice.Number}.");
+        MessageWindow.ShowInfo(Owner, "Convert Estimate To Invoice",
+            $"Invoice {invoice.Number} created (Credit / pending). Open Sales Invoices to view it.");
+        Reload();
         FocusList();
     }
 

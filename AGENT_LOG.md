@@ -32,14 +32,16 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-13, E-037.
+Last updated: 2026-12-13, E-042.
 
 - **Stack:** .NET 8 WPF, MVVM, `SmartPOSv1.csproj`. All data is in memory and resets on every start. No unit tests exist.
-- **Branch:** `main` (working tree dirty after ZIP merge; not committed).
-- **Build:** E-037 `dotnet build` → **0/0** (**verified**).
+- **Branch:** `main` (working tree dirty after ZIP merges; not committed). E-039 merged `SmartPOSv1-QA2.zip`; build 0/0 verified, screens NOT re-QA'd.
+- **Build:** E-038 `dotnet build` → **0/0** (**verified**).
 - **Strategy (user 2026-12-13):** **UI-first.** No database yet.
-- **Wave A–B:** through E-033. **Loader:** E-034/E-035. **Wave C:** Reports / Barcode / Settings hub (E-036).
-- **App icon:** E-037 — `Window.Icon` uses `Assets/logo.png` (256); EXE uses multi-size `Assets/app.ico`.
+- **Wave A–C:** through E-036. **Loader / icon:** E-034–E-037.
+- **Wave D:** Settings children shells + Invoice child UIA (**verified**). Estimate convert + card-slip seed keys in StoreData.
+- **Wave B Find-slip:** seeded approvals `712345` / `798001`; UIA select **verified**.
+- **Wave E start:** Set-Up `credit_card_slips` → `CreditCardSlipsView`; `measuring_units` → `MeasuringUnitsView`.
 - **Committed:** still up to `0b48ef6` on `main`. Merge from `SmartPOSv1-QA.zip` is **uncommitted**.
 - **Main billing:** locked (`MainWindow.xaml`) — do not restyle unless user asks.
 
@@ -47,10 +49,11 @@ Last updated: 2026-12-13, E-037.
 
 Ordered by value. Remove a line when it is done, and mention it in your entry.
 
+0. **Post-E-039 QA:** walk every Set-Up function (pages 1-4), Reports, Barcode Printing, Settings, Dashboard, Pay Now + print, Estimates, SIM print tiles against the live original / screenshots; E-038 shells that QA2 replaced were not re-compared.
 1. **UI Wave A (cont):** visual re-QA 01–08; SIM Edit load-to-billing later. Items/GRN PO/template/batch-expiry depth still deferred.
-2. **UI Wave B (cont):** Estimate convert-to-invoice; Switch User Yes→Login vs original (Yes not clicked live); Find-slip with slips.
+2. **UI Wave B (cont):** Switch User Yes→Login vs original (Yes not clicked live). Estimate convert + Find-slip seed/QA done in E-038.
 3. **UI Wave C (cont):** other page-2/4 stubs remain; Reports Run is sample stand-in.
-4. **UI Wave D–E:** Settings children; hidden modules.
+4. **UI Wave E:** more page-2 modules (Cheques, Measuring Units, …); Settings child field depth vs screenshots; Mark Received on Credit Card Slips needs DB.
 5. **Later (user gate):** Database — not started. PDF plain-text stand-in; GiftCard/Cheque/Bank return ledgers deferred.
 6. **Exchange picker / KOT rows:** empty until modules have sample docs.
 7. **Investigation still U:** original GiftCard radio enable rules; Accept/Print on live original only with user OK.
@@ -75,6 +78,8 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 ## Gotchas (learned the hard way)
 
+- **Set-Up Title flip (E-038):** same HWND; Title becomes the module name when a page hosts. Wait out `Initializing` before UIA Invoke on main.
+- **CardSlip seed (E-038):** do not gate known Find-slip approvals on `CardSlips.Count == 0` — today's Card seed invoice already adds a generated slip.
 - **The original is a WinForms app.** Its toolbar tiles are not windows. Read them with MSAA (`IAccessible`);
   UI Automation shows only one pane. The helper is `tools/hdpos-audit/msaa.cs.txt`.
 - **Window order:** `EnumWindows` lists top-most first. "The front dialog" is the first item, not the last.
@@ -119,6 +124,95 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
   `Assets/app.ico` only as `ApplicationIcon` in the csproj. Regenerate with `python -I Assets/Toolbar/make_icons.py app`.
 
 ## Entries (newest first)
+
+### E-042  2026-12-13  Claude Code (Sonnet 5.5)  Express Pay: Returnable Amount dialog restored after the QA2 merge
+- **Bug:** after E-039 F5 saved at once. The QA2 side of the `ExpressPay` conflict had no `ExpressReturnable` call, so the
+  Returnable Amount dialog (behaviour_map/24) was never shown. Found by pressing F5 on the merged build.
+- **Fix:** `BillingViewModel.ExpressPay` asks `_dialogs.ExpressReturnable` before saving when mode is Cash and the new
+  `AppSettings.ExpressReturnablePopup` (`inv.express_returnable_popup`, default True, Settings > Invoice) is on. Cancel / Esc keeps
+  the invoice open. Status line now says received and change. `ExpressReturnableWindow.xaml` retuned to the reference shot
+  (Number not bold, 150px boxes, row spacing, centred OK/Cancel, window 410 wide so the Ctrl+P arrow is not clipped).
+- **Checked (SmartPOS only, window-targeted, built into the scratchpad because the user's own SmartPOS held `bin`):** F5 shows
+  the dialog; 20 on a 46 total gives the Error box and the dialog stays; Esc closes it and keeps the invoice; 100 + F8 saves and
+  shows "Received 100.00, change 45.00". `dotnet build` 0/0.
+- **NOT checked:** pixel compare with the original's dialog; Ctrl+P; the Card mode and "ask mode" paths; the original's real
+  behaviour when the popup setting is off. F5 now also opens the PDF "Save Print Output As" box because QA2 defaults
+  `inv.express_print` to True and the default printer here is a PDF printer.
+
+### E-039  2026-12-13  Claude Code (Sonnet 5.5)  Merge of SmartPOSv1-QA2.zip (Claude thread's Reports / Barcode / Set-Up 2-4 / Settings pass)
+- **Goal:** merge the other agent's updated UI zip into this tree, then QA.
+- **How:** 3-way merge, base = `SmartPOSv1-QA.zip` (E-010 merge point), theirs = `SmartPOSv1-QA2.zip`, ours = this tree.
+  192 new/unchanged-by-us files copied in (Reports engine, Set-Up pages 2-4, `TablePageView`, `AppSettings`, charts,
+  dashboard/about, ~150 new tiles, `reports/` gap lists). 11 files merged by `git merge-file` (CRLF normalised, BOM kept).
+- **Conflicts resolved:** `SetUpWindow.xaml.cs` (QA2 routing + our `EstimateManagerView`; `OpenManagerWindow` now
+  returns false when no window), `DialogService.ShowSetUp` (our `InitializingWindow.FlashAccess` kept, QA2 `PrintInvoice`
+  kept), `BillingViewModel.PayNow` (our estimate branch kept, QA2 print/returnable body kept), `InvoiceDetailsWindow.Accept`
+  and the SIM / GRN tiles (QA2 `ReportRunner.PrintInvoice` replaces our `InvoicePrint.ShowDialog`; SIM estimate/challan
+  tiles now call `PrintEstimate_Click` / `PrintChallan_Click`).
+- **Superseded by QA2 and removed (copies kept outside the repo, session scratchpad only):** our `BarcodePrintingView`,
+  `ReportsManagerView`, `SettingsHubView`/`SettingsChildWindow`/`PosSettings`, `CreditCardSlipsView`, `MeasuringUnitsView`
+  and `StoreData.Settings`. QA2's equivalents (`AppSettings`, `SettingsDialogs`, `SetUpPages2.cs`, `ReportManagerView`,
+  `BarcodePrintingView` in `.cs`) are now live. **Lost with them:** E-038 Settings-child shells and Find-slip-free
+  Credit Card Slips shell behaviour (QA2's pages replace them; not re-compared).
+- **Build fixes needed after merge (name clashes):** `Path` ambiguity in `ReportEngine.cs`, `TableColumn` in
+  `CashRegisterAmountWindow` / `InvoicePrint`, `AddTile` click made optional, two nullable warnings in `SetUpPages2.cs`.
+- **Checked:** `dotnet build --no-incremental` -> 0 errors, 0 warnings (verified). App starts, main screen draws, Set-Up opens,
+  Items page draws with pictures (UIA + PrintWindow, SmartPOS only).
+- **NOT checked:** no screen compared against the live original or the screenshots yet. The UIA walk of the side tiles was
+  unreliable (side buttons vanish from the UIA tree once a page is open; the access-check flash swallows invokes), so
+  Reports, Barcode Printing, Settings, Dashboard, page 2-4 screens, Pay Now/Print, Estimates, Find-slip, Switch User are all
+  **unverified after the merge**. Regression risk is highest where both agents touched the same area: `PayNow`, SIM print
+  tiles, Set-Up routing, `Credit Card Slips`, `Measuring Units`, `Estimates`.
+
+### E-041  2026-12-13  Claude (claude.ai project thread) [imported from SmartPOSv1-QA2.zip, was E-008]  Screen folders 17 to 21: Set-Up pages 2-4, Settings, DashBoard, About
+- **Goal:** the user asked to build every screen of folders 17_SetUp_Page2, 18_SetUp_Page3, 19_Settings,
+  20_SetUp_Page4 and 21_Dashboard_About to match the screenshots, working with the store data.
+- **Done:** `AppSettings` (every setting, reference values as defaults) and billing wiring for ten of them; a
+  declarative list page (`TablePageView` + `SetUpListSpecs`, 22 pages plus user-field and email pages); page 2
+  screens (`SetUpPages2.cs`), page 3 and 4 screens and graphs (`SetUpPages34.cs`, `ChartControl.cs`); the Settings
+  hub and dialogs as data (`SettingsDialogs.cs`); DashBoard and About Us (`DashboardAboutWindows.cs`); routing in
+  `SetUpWindow`; 46 redrawn tiles (`make_icons.py setup2`). Details in REVIEW.md F74-F84 and the five new gap
+  lists `reports/setup-page2-`, `setup-page3-`, `setup-page4-`, `settings-` and `dashboard-about-gap-list.md`.
+- **Checked:** brackets balance in every new .cs file (string-aware script; two hits were `pack://` URLs); no
+  duplicate type names (one found and removed: `NameRow`); every StoreData / Catalog member the new code calls
+  exists; no BOM; tile pictures exist and were looked at. **Not checked:** compile, run, look. No .NET SDK here.
+- **Left over / next:** Open work item 0d. Most settings are saved but have no effect yet; the settings gap list
+  names the ten that act on billing.
+
+### E-040  2026-12-13  Claude (claude.ai project thread) [imported from SmartPOSv1-QA2.zip, was E-007]  Screen folders 14 to 16: Reports, invoice layouts, Barcode Printing
+- **Goal:** the user asked to build every screen of folders 14_Reports, 15_XML4_Invoice_Format_Test and
+  16_Barcode_Printing to match the screenshots, working with the store data.
+- **Done:** report and sticker models with a seeded catalog (27 groups, about 45 reports, 11 sticker designs);
+  a layout engine that reads the reference's layout XML and draws pages; printing through WPF print queues;
+  Report Manager, Report Navigator, Set Parameter Values, Print preview, result grid, Modify Report, layout
+  designer and Layout Xml forms; Barcode Printing page and sticker sheet form with GRN / transfer / invoice / CSV
+  imports; Set-Up routing; invoice printing from Sales Invoices, Invoice Details and Pay Now; Print Barcode Labels
+  from GRN and Manage Stock; 27 redrawn tiles. Details in REVIEW.md F61-F73 and `reports/reports-gap-list.md`,
+  `invoice-layout-gap-list.md`, `barcode-printing-gap-list.md`.
+- **Checked:** XAML parses as XML; brackets balance in every .cs file (string-aware script); no duplicate type
+  names; every static member the new code calls on the report classes exists; tile pictures exist and were
+  looked at. **Not checked:** compile, run, look. No .NET SDK in that environment.
+- **Left over / next:** Open work item 0c. The XML4 layout from the reference is not shipped (it holds a real
+  shop's details). Query parts of Modify Report do not change rows. Purchase-order import, script reports,
+  linked folders, Mail PDF and SMS are not built.
+
+### E-038  2026-12-13  Cursor (Composer / Grok Build)  Wave D Settings children + Find-slip QA + Credit Card Slips shell
+- **Goal:** continue UI-first: Settings children, then Wave B Find-slip with slips, then next Set-Up shell.
+- **Done:**
+  - Wave D already in tree: `Models/PosSettings.cs`, `Views/SettingsChildWindow.cs`, hub → child Apply/Cancel; Estimate convert in `EstimateManagerView`; card-slip seed intent in `StoreData`.
+  - Fixed seed: `712345` / `798001` now always ensured (Card seed invoice filled `CardSlips` so `Count==0` never ran).
+  - `CashTransferWindow.xaml`: `AutomationProperties.Name` on slip tool tiles (Find slip / select all / …).
+  - `Views/CreditCardSlipsView.cs` + `SetUpWindow` case `credit_card_slips` — list slips across registers; Mark Received / matching = Information shells.
+  - `Views/MeasuringUnitsView.cs` + `measuring_units` case — lists `ProductCatalog.Units`; Add/Modify/Delete = Information shells.
+  - QA scripts: `tools/hdpos-audit/wave_d_settings_qa.ps1` (wait for Initializing + Set-Up title flip), `wave_b_findslip_qa.ps1`.
+- **Checked:**
+  - `dotnet build` → 0/0 (**verified**), including Measuring Units wire-up.
+  - Wave D UIA: MAIN→Set-Up→page 3→Settings→Invoice Settings→Cancel; shot `reports/wave_bc_qa/06_invoice_settings.png` (**verified**).
+  - Find-slip UIA: open Cash Transfer → Find slip → `712345` → row checked, Submitted Card Amount 450.00; shots `07_…` / `08_findslip_selected.png` (**verified**). Earlier false-green used generated slip `787109` only.
+  - Credit Card Slips: Set-Up page 2 → title `Credit Card Slips`; shot `09_credit_card_slips.png` (**verified** open). Go Back UIA name miss (newline caption) — closed via process kill; not a product bug.
+  - Measuring Units: build only — open/UIA **not done**.
+- **Left over / next:** Switch User Yes→Login live compare; more page-2 shells (Cheques, …); Settings field parity vs HDPOS screenshots; Measuring Units open QA; do not claim Mark Received works.
+- **Gotcha:** Set-Up HWND keeps same handle; Title flips `Set-Up` → module name when a page hosts. Wait out FlashAccess `Initializing` before UIA Invoke on main. Modal UIA Invoke still needs child PowerShell.
 
 ### E-037  2026-12-13  Cursor (Composer)  Fix taskbar app icon (PNG Window.Icon + multi-size ICO)
 - **Goal:** User screenshot — taskbar logo tiny / padded / soft; fix properly and apply elsewhere suitable.

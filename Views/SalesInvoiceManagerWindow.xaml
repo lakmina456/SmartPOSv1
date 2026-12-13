@@ -15,7 +15,7 @@
                 <Button x:Name="DeliveredTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_delivered.png" Tag="/Assets/Toolbar/sim_delivered_off.png" ToolTip="Mark As Delivered" Click="MarkDelivered_Click"/>
                 <Button x:Name="NotDeliveredTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_not_delivered.png" Tag="/Assets/Toolbar/sim_not_delivered_off.png" ToolTip="Mark As Not Delivered" Click="MarkNotDelivered_Click"/>
                 <Rectangle Width="20"/>
-                <Button x:Name="PrintTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_print.png" Tag="/Assets/Toolbar/sim_print_off.png" ToolTip="Print Original Invoice" Click="PrintOriginal_Click"/>
+                <Button x:Name="PrintTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_print.png" Tag="/Assets/Toolbar/sim_print_off.png" ToolTip="Print Original Invoice" Click="Print_Click"/>
                 <Button x:Name="PrintEstimateTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_print_estimate.png" Tag="/Assets/Toolbar/sim_print_estimate_off.png" ToolTip="Print Invoice Estimate" Click="PrintEstimate_Click"/>
                 <Button x:Name="PrintChallanTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_print_challan.png" Tag="/Assets/Toolbar/sim_print_challan_off.png" ToolTip="Print Delivery Challan" Click="PrintChallan_Click"/>
                 <Rectangle Width="20"/>
@@ -34,7 +34,7 @@
                 <Rectangle Width="20"/>
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_all_kots.png" Tag="/Assets/Toolbar/sim_all_kots_off.png" ToolTip="Show All KOTs" Click="AllKots_Click"/>
                 <Button x:Name="MarkHeldTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_mark_held.png" Tag="/Assets/Toolbar/sim_mark_held_off.png" ToolTip="Mark In Progress Invoice As Held" Click="MarkHeld_Click"/>
-                <Button x:Name="PdfTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_pdf.png" Tag="/Assets/Toolbar/sim_pdf_off.png" ToolTip="Download Pdf" Click="DownloadPdf_Click"/>
+                <Button x:Name="PdfTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_pdf.png" Tag="/Assets/Toolbar/sim_pdf_off.png" ToolTip="Download Pdf" Click="Pdf_Click"/>
             </StackPanel>
         </DockPanel>
 

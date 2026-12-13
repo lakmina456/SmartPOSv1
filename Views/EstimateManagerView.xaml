@@ -13,6 +13,8 @@
                         Tag="/Assets/Toolbar/sim_delete_off.png" ToolTip="Delete Estimate (Delete)" Click="Delete_Click"/>
                 <Button x:Name="CloneTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_clone.png"
                         Tag="/Assets/Toolbar/sim_clone_off.png" ToolTip="Clone Estimate" Click="Clone_Click"/>
+                <Button x:Name="ConvertTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_edit.png"
+                        Tag="/Assets/Toolbar/sim_edit_off.png" ToolTip="Convert Estimate To Invoice" Click="Convert_Click"/>
                 <Rectangle Width="20"/>
                 <Button x:Name="PrintTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_print_estimate.png"
                         Tag="/Assets/Toolbar/sim_print_estimate_off.png" ToolTip="Print Estimate" Click="Print_Click"/>

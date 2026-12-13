@@ -1,0 +1,7 @@
+﻿
+MAIN|SmartPOS
+SETUP|Set-Up|5770338
+HUB|Settings|5770338
+CHILD|Invoice Settings|3671590
+CHILD|Cancel|CLOSED
+DONE

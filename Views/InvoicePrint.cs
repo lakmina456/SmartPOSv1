@@ -47,12 +47,12 @@ public static class InvoicePrint
         document.Blocks.Add(new Paragraph(new Bold(new Run("Items"))) { Margin = new Thickness(0, 12, 0, 6) });
 
         var table = new Table { CellSpacing = 0 };
-        table.Columns.Add(new TableColumn { Width = new GridLength(40) });
-        table.Columns.Add(new TableColumn { Width = new GridLength(100) });
-        table.Columns.Add(new TableColumn());
-        table.Columns.Add(new TableColumn { Width = new GridLength(60) });
-        table.Columns.Add(new TableColumn { Width = new GridLength(80) });
-        table.Columns.Add(new TableColumn { Width = new GridLength(80) });
+        table.Columns.Add(new System.Windows.Documents.TableColumn { Width = new GridLength(40) });
+        table.Columns.Add(new System.Windows.Documents.TableColumn { Width = new GridLength(100) });
+        table.Columns.Add(new System.Windows.Documents.TableColumn());
+        table.Columns.Add(new System.Windows.Documents.TableColumn { Width = new GridLength(60) });
+        table.Columns.Add(new System.Windows.Documents.TableColumn { Width = new GridLength(80) });
+        table.Columns.Add(new System.Windows.Documents.TableColumn { Width = new GridLength(80) });
         var group = new TableRowGroup();
         group.Rows.Add(HeaderRow("S", "Barcode", "Item Name", "Qty", "Price", "Total"));
         for (var i = 0; i < lines.Count; i++)

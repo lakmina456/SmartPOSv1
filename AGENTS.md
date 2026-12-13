@@ -122,6 +122,24 @@ It was re-measured against `HDPOS_Investigation/screenshots/01_Main_Billing_Scre
   View GRN (`GrnWindow`, maximized `DialogBase`), list reports (`ListReportWindow`), and the code-only
   `FieldFormWindow`, `TextPromptWindow` (both in `FieldFormWindow.cs`) and `PickerWindow` for small forms and lists.
   Their tiles (`su_*`, `im_*`, `gr_*` and `_off` copies) are drawn by `python3 Assets/Toolbar/make_icons.py setup`.
+- Reports and Barcode Printing (`14_Reports`, `15_XML4_Invoice_Format_Test`, `16_Barcode_Printing`) are Set-Up
+  pages built in code: `ReportManagerView` (also the Report Navigator picker, `ReportNavigatorWindow`) and
+  `BarcodePrintingView`. Their dialogs: `ReportParameterWindow` (Set Parameter Values / Choose Report Action),
+  `PrintPreviewWindow` (maximized, not a `DialogBase`), `ReportResultWindow`, `ModifyReportWindow`,
+  `ReportLayoutDesignerWindow` (maximized), `LayoutXmlWindow` (Layout Xml / Layout Xml Input Form) and
+  `StickerSheetWindow` (Add / Modify / View Sticker Sheet Setting, F5 preview, F8 save). Run, preview and print a
+  report only through `ReportRunner` (in `ReportParameterWindow.cs`) and `Services/ReportPrinting.cs`, and draw
+  pages only through `ReportRenderer` (`Services/ReportEngine.cs`), so a saved layout changes every preview.
+  Sample layouts (`Services/ReportLayouts.cs`) use SmartPOS data only. Their tiles (`rp_*`, `bp_*`) are drawn by
+  `python3 Assets/Toolbar/make_icons.py reports`.
+- Set-Up pages 2 to 4, Settings and DashBoard (`17_SetUp_Page2` to `21_Dashboard_About`): a simple list page is a
+  `TablePageSpec` in `Views/SetUpListSpecs.cs` drawn by `Views/TablePageView.cs`; add a spec there rather than a new
+  view. Other pages are in `Views/SetUpPages2.cs` and `Views/SetUpPages34.cs` (shared `SidePane`, `PageBits`), charts
+  in `Views/ChartControl.cs`. Every settings dialog is data in `Views/SettingsDialogs.cs` (`SDialog` / `STab` /
+  `SGroup` / `SCheck`...) drawn by `SettingsWindow`; values live in `Models/AppSettings.cs` (keys like
+  `inv.customer_mandatory`), so read a setting through `StoreData.Settings`, never a copy. DashBoard and About Us
+  are in `Views/DashboardAboutWindows.cs`. Their tiles (`chq_*`, `fa_*`, `tx_*`, `db_*`, `sg_*`) are drawn by
+  `python3 Assets/Toolbar/make_icons.py setup2`.
 - Pay Now and Receive Payment share one set of payment tabs: `Views/PaymentTabs` (UserControl, `TabOrder` picks
   and orders the tabs) on `ViewModels/PaymentDetailViewModel`. Change a tab there, never in one window only.
   Their tiles (`srm_*`, `pn_*`, `rp_*`, `bp_*`, `cm_*` and the extra `_off` copies) are drawn by

@@ -409,7 +409,8 @@ public sealed class BillingViewModel : ObservableObject
             }
         }
         var catalogPrice = batch?.SalesPrice ?? product.Price;
-        var price = _store.GroupOf(_customerInfo).PriceFor(catalogPrice);
+        // Invoice Settings > Use Customer Group Price (19_Settings/0169): off, every customer pays the catalog price.
+        var price = PriceFor(_customerInfo, catalogPrice);
         var batchNo = batch?.BatchNo ?? product.BatchNo;
 
         // Same item, same batch, same price and no spot discount: add to the existing line.
@@ -432,9 +433,15 @@ public sealed class BillingViewModel : ObservableObject
         }
         SelectedLine = line;
 
+        // The three warnings of Invoice Settings > Warnings (19_Settings/0169).
+        var settings = _store.Settings;
         var stock = batch?.Stock ?? product.Stock;
-        if (stock < Lines.Where(l => l.Product.Code == product.Code && l.BatchNo == batchNo).Sum(l => l.Quantity))
+        if (settings.WarnNegativeStock && stock < Lines.Where(l => l.Product.Code == product.Code && l.BatchNo == batchNo).Sum(l => l.Quantity))
             SetError($"{product.Name}: only {stock:0.##} {product.Unit} in stock{(batch is null ? "" : $" in batch {batch.BatchNo}")}.");
+        else if (settings.WarnPriceBelowPurchase && product.Cost > 0 && line.UnitPrice < product.Cost)
+            SetError($"{product.Name}: sales price {line.UnitPrice:N2} is less than the purchase price {product.Cost:N2}.");
+        else if (settings.WarnExpired && line.ExpiryDate is { } expiry && expiry.Date < DateTime.Today)
+            SetError($"{product.Name}: expired on {expiry:dd/MM/yyyy}.");
         else
             SetStatus($"Added {product.Name} at {line.UnitPrice:N2}.");
         RequestEntryFocus();
@@ -457,6 +464,7 @@ public sealed class BillingViewModel : ObservableObject
     {
         var oldGroup = _store.GroupOf(_customerInfo);
         var newGroup = _store.GroupOf(customer);
+        if (!_store.Settings.UseCustomerGroupPrice) oldGroup = newGroup;   // group prices are off: nothing to re-price
         _customerInfo = customer;
         if (!keepText)
         {
@@ -476,6 +484,19 @@ public sealed class BillingViewModel : ObservableObject
             SetStatus(oldGroup != newGroup && HasLines
                 ? $"Customer {customer.Name} selected: {newGroup.Name} prices applied."
                 : $"Customer {customer.Name} selected ({newGroup.Name}).");
+    }
+
+    /// <summary>The price a customer pays for a catalog price: the group's price when Use Customer Group Price is on.</summary>
+    private decimal PriceFor(Customer? customer, decimal catalogPrice) =>
+        _store.Settings.UseCustomerGroupPrice ? _store.GroupOf(customer).PriceFor(catalogPrice) : catalogPrice;
+
+    /// <summary>Invoice Settings > Is Customer Mandatory (0169): a bill cannot be saved without a customer.</summary>
+    private bool CustomerMissing()
+    {
+        if (!_store.Settings.IsCustomerMandatory || _customerInfo is not null || Customer.Trim().Length > 0) return false;
+        Notify("Please select a customer. Customer is mandatory for an invoice.", "Error");
+        RequestEntryFocus();
+        return true;
     }
 
     /// <summary>Returns the selected line, or reports that one is needed.</summary>
@@ -824,17 +845,35 @@ public sealed class BillingViewModel : ObservableObject
             Notify("Invoice amount is zero.");
             return;
         }
-        if (!_dialogs.ExpressReturnable(InvoiceNumber, Total, out var received, out var returnable))
+        if (CustomerMissing()) return;
+        // Invoice Settings > Invoice Express Pay Settings (19_Settings/0169).
+        var settings = _store.Settings;
+        if (settings.ShowExpressPayWarning && !_dialogs.Confirm("Express Pay", $"Save this invoice of {Total:N2} as paid in full by {settings.ExpressPayMode}?"))
         {
             RequestEntryFocus();
             return;
         }
-        // TODO: print the receipt once printing exists. Invoices are kept in memory for this session.
-        var invoice = _store.SaveInvoice(InvoiceNumber, Lines, InvoiceDiscountAmount, Customer, _register, "Cash", DateTime.Now, SalesExecutive);
+        var mode = settings.ExpressPayMode;
+        if (settings.AskExpressPayMode)
+        {
+            var choice = _dialogs.Ask("Express Pay", "Payment mode for this invoice :", MessageKind.Question, 0, "Cash", "Card", "Cancel");
+            if (choice == 2) { RequestEntryFocus(); return; }
+            mode = choice == 1 ? "Card" : "Cash";
+        }
+        // Returnable Amount (behaviour_map/24): cash received before the save; Cancel / Esc keeps the invoice open.
+        decimal received = 0, returnable = 0;
+        var asked = mode == "Cash" && settings.ExpressReturnablePopup;
+        if (asked && !_dialogs.ExpressReturnable(InvoiceNumber, Total, out received, out returnable))
+        {
+            RequestEntryFocus();
+            return;
+        }
+        var invoice = _store.SaveInvoice(InvoiceNumber, Lines, InvoiceDiscountAmount, Customer, _register, mode, DateTime.Now, SalesExecutive);
         OnPropertyChanged(nameof(InvoiceNumber));
         ClearInvoice();
-        var change = returnable > 0 ? $" Change {returnable:N2}." : "";
-        SetStatus($"Invoice {invoice.Number} saved: {invoice.Total:N2} cash (received {received:N2}).{change}");
+        var printed = settings.PrintInExpressPay && PrintCopies(invoice);
+        var change = !asked ? "" : returnable > 0 ? $" Received {received:N2}, change {returnable:N2}." : $" Received {received:N2}.";
+        SetStatus($"Invoice {invoice.Number} saved: {invoice.Total:N2} {mode.ToLowerInvariant()}.{change}{(printed ? " Sent to the printer." : "")}");
         InvoiceSaved?.Invoke(this, EventArgs.Empty);
         RequestEntryFocus();
     }
@@ -847,6 +886,7 @@ public sealed class BillingViewModel : ObservableObject
             Notify("Invoice Quantity is zero.");
             return;
         }
+        if (CustomerMissing()) return;
         var vm = new PayNowViewModel(this, _store, _dialogs);
         if (_dialogs.PayNow(vm))
         {
@@ -857,22 +897,34 @@ public sealed class BillingViewModel : ObservableObject
             }
             else if (vm.Result is { } result)
             {
-                // TODO: print the invoice / delivery challan once printing exists.
                 var invoice = _store.SavePaidInvoice(InvoiceNumber, Lines, InvoiceDiscountAmount, _customerInfo?.Name ?? Customer, _register,
                     DateTime.Now, SalesExecutive, result.Tenders, result.Returnable, result.ReturnableAsAdvance, result.Note, result.Delivered);
                 OnPropertyChanged(nameof(InvoiceNumber));
                 ClearInvoice();
                 var received = result.Tenders.Where(t => t.Mode != "Discount").Sum(t => t.Amount);
-                if (result.Returnable > 0 && !result.ReturnableAsAdvance)
+                if (result.Returnable > 0 && !result.ReturnableAsAdvance && _store.Settings.ShowReturnablePopup)
                     _dialogs.ShowReturnableAmount(invoice.Number, invoice.Total, received, result.Returnable);
                 var change = result.Returnable <= 0 ? ""
                     : result.ReturnableAsAdvance ? $" {result.Returnable:N2} kept as advance." : $" Change {result.Returnable:N2}.";
+                var printed = result.Print && PrintCopies(invoice);
                 SetStatus($"Invoice {invoice.Number} saved: {invoice.Total:N2} ({invoice.PaymentMode}).{change}" +
-                          (result.Print ? " Printing is not built yet." : ""));
+                          (printed ? " Sent to the printer." : result.Print ? " It was not printed." : ""));
                 InvoiceSaved?.Invoke(this, EventArgs.Empty);
             }
         }
         RequestEntryFocus();
+    }
+
+    /// <summary>Prints the invoice as many times as Invoice Settings > Number of invoices to print (0169) says.</summary>
+    private bool PrintCopies(SavedInvoice invoice)
+    {
+        var printed = false;
+        for (var copy = 0; copy < _store.Settings.InvoicesToPrint; copy++)
+        {
+            if (!_dialogs.PrintInvoice(_store, invoice)) break;
+            printed = true;
+        }
+        return printed;
     }
 
     /// <summary>Tool strip "Sales Return" (03_Sales_Return/0011).</summary>

@@ -326,6 +326,18 @@ public partial class GrnWindow : DialogBase
             $"No item has the search code \"{text}\".", SearchCodeBox);
     }
 
+    /// <summary>Print Barcode Labels: the sticker sheet form of Barcode Printing with this GRN's items, one sticker per unit received.</summary>
+    private void PrintBarcodes_Click(object sender, RoutedEventArgs e)
+    {
+        var items = _lines.Where(l => l.Quantity > 0).Select(l => (l.Product, l.Quantity)).ToList();
+        if (items.Count == 0)
+        {
+            MessageWindow.ShowInfo(this, Title, "Add an item to print its barcode labels.");
+            return;
+        }
+        StickerSheetWindow.OpenForItems(this, _context.Store, items, _context.Register);
+    }
+
     private void ItemName_Click(object sender, RoutedEventArgs e) =>
         AddFromMatches(Catalog.AllForManager(), "There are no items.", ItemNameBox, alwaysPick: true);
 

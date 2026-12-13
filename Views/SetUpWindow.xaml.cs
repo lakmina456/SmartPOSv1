@@ -39,6 +39,8 @@ public partial class SetUpWindow : Window
     {
         InitializeComponent();
         _context = context;
+        // The list pages of 17-20 (SetUpListSpecs) reach the billing register and catalog through this.
+        SetUpContextHolder.Context = context;
         WindowState = context.Layout.Maximized ? WindowState.Maximized : WindowState.Normal;
         PreviewKeyDown += Window_PreviewKeyDown;
         Closing += (_, _) => _context.Layout.Maximized = WindowState == WindowState.Maximized;
@@ -141,7 +143,10 @@ public partial class SetUpWindow : Window
         return null;
     }
 
-    private void Reorder_Click(object sender, RoutedEventArgs e)
+    private void Reorder_Click(object sender, RoutedEventArgs e) => Reorder();
+
+    /// <summary>The Setup Button Reorder Manager, also opened by Settings > Rearrange (0168).</summary>
+    private void Reorder()
     {
         var dialog = new SetupReorderWindow(Layout) { Owner = this };
         if (dialog.ShowDialog() != true) return;
@@ -191,21 +196,22 @@ public partial class SetUpWindow : Window
     };
 
     private static bool IsManagerWindow(string id) =>
-        id is "categories" or "tax_management" or "stock_ledger";
+        id is "categories" or "stock_ledger";
 
     /// <summary>
     /// Functions whose screen is a window of its own (the pickers of 07_Items and 08_GRN_Purchase, opened here as
-    /// managers): Categories (0055), Tax Management (0056) and the Stock Ledger (09/0070) for all items.
+    /// managers): Categories (0055) and the Stock Ledger (09/0070) for all items. Tax Management is now the page of
+    /// 18_SetUp_Page3/0159, whose Add tile opens the tax manager of 0056.
     /// </summary>
     private bool OpenManagerWindow(string id)
     {
-        if (!IsManagerWindow(id)) return false;
-        Window window = id switch
+        Window? window = id switch
         {
             "categories" => new CategoryManagerWindow(_context.Catalog, isPicker: false),
-            "tax_management" => new TaxManagerWindow(_context.Catalog, false),
-            _ => new StockLedgerWindow(_context, null, null),
+            "stock_ledger" => new StockLedgerWindow(_context, null, null),
+            _ => null,
         };
+        if (window is null) return false;
         window.Owner = this;
         window.ShowDialog();
         // The page on show may list what the manager changed (an item's category, a GRN's supplier).
@@ -229,9 +235,26 @@ public partial class SetUpWindow : Window
         "employees" => new EmployeeManagerView(_context.Store) { Register = _context.Register },
         "access_rights" => new AccessRightsView(_context),
         "estimates" => new EstimateManagerView(_context),
-        "reports" => new ReportsManagerView(_context),
+        "reports" =>new ReportManagerView(_context.Store, _context) { Register = _context.Register },
         "barcode_printing" => new BarcodePrintingView(_context),
-        "settings" => new SettingsHubView(_context),
+        // 17_SetUp_Page2 to 20_SetUp_Page4 (F74-F79).
+        "item_locations" => new ItemLocationsView(_context.Store),
+        "cheques" => new ChequesView(_context.Store),
+        "transfer_cash" => new TransferCashView(_context.Store, _context.Register),
+        "financial_transactions" => new FinancialTransactionsView(_context.Store),
+        "reorder_manager" => new ReorderManagementView(_context.Store),
+        "stock_transactions" => new StockTransactionsView(_context.Store),
+        "credit_card_slips" => new CreditCardSlipsView(_context.Store),
+        "measuring_units" => new MeasuringUnitsView(_context.Store),
+        "tax_management" => new TaxManagementView(_context.Store),
+        "daily_sales" => new DailySalesView(_context.Store),
+        "profit_loss" => new ItemProfitLossView(_context.Store),
+        "balance_sheet" => new StatementView(_context.Store),
+        "collections" => new CollectionsView(_context.Store),
+        "price_lists" => new PriceListsView(_context.Store),
+        "graph" => new GraphManagerView(_context.Store),
+        "settings" => new SettingsHubView(_context.Store, Reorder),
+        _ when SetUpListSpecs.Get(module.Id) is { } spec => new TablePageView(_context.Store, spec),
         _ => new SetUpPlaceholderView(module),
     };
 
@@ -266,10 +289,10 @@ public partial class SetUpWindow : Window
         MessageWindow.ShowInfo(this, "Load Sample Database", "The sample data is already loaded. Restart SmartPOS to load it again.");
 
     private void Dashboard_Click(object sender, RoutedEventArgs e) =>
-        MessageWindow.ShowInfo(this, "DashBoard", "DashBoard is not built yet.");
+        new DashboardWindow(_context.Store) { Owner = this }.ShowDialog();
 
     private void About_Click(object sender, RoutedEventArgs e) =>
-        MessageWindow.ShowInfo(this, "About Us", "SmartPOS v1\nPoint of sale for retail stores.");
+        new AboutWindow { Owner = this }.ShowDialog();
 
     private void MainScreen_Click(object sender, RoutedEventArgs e) => Close();
 

@@ -28,7 +28,7 @@ Not built or run, so **untested** until built on Windows. Screenshots are 1019 p
 
 ## Still different / guessed
 - The Transfer Stock tiles have no tooltips in the reference; all their names are guesses: Add, View, Export Stock Transfers To Excel, Delete, Add Stock Transfer Request (not built), Receive Stock Transfer Request (not built), Add Dump Stock (not built), Continue Held Stock Transfer, Import Stock Transfer From Excel (not built), Export Stock Transfer Items To Excel, Container Transfer / Driver Details.
-- Manage Stock tiles that are not built: Import Stock From Excel, Dump Stock, Print Barcode Labels, Stock Transfer Request, Purchase Return, Transfer Stock To Another Business Location, Label Designer, Print Labels For Listed Stock. Undo / Redo Stock Correction stay greyed, as in 0068.
+- Manage Stock tiles that are not built: Import Stock From Excel, Dump Stock, Stock Transfer Request, Purchase Return, Transfer Stock To Another Business Location, Label Designer, Print Labels For Listed Stock. Undo / Redo Stock Correction stay greyed, as in 0068. (13 Dec: Print Barcode Labels opens the sticker sheet form with the selected items; see `barcode-printing-gap-list.md`.)
 - Stock form tiles not built: Import Items From Excel, Create New Item, Scan Items With Mobile Phone. Printing and sending a transfer by email are not built.
 - Stock Drill Down: Edit Item and Find Item In Item Manager are not built; only the Default category tree exists.
 - Warehouse Management: no radio is chosen in 0076; Show All is the default (it matches the 3 rows listed there).

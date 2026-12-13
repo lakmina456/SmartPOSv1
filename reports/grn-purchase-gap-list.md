@@ -41,12 +41,12 @@ Not built or run, so **untested** until built on Windows. 0061-0065 are 1456 px 
 
 ## Still different / guessed
 - Only "Add GRN" shows a tooltip in the reference. The other GRN Manager tile names are guesses: Add GRN From Purchase Order and Add GRN By Template (not built), View, Continue Held / Draft GRN, Delete, Edit, Pay Supplier, Show / Hide Columns, GRN Note.
-- New GRN tool bar names are guesses: Remove Selected Item, Pick Held GRN, Add Items From Purchase Invoice (grey), Add Item Variants (grey), Purchase Price History, Print Barcode Labels (not built), Sort Items By Name And Renumber, Show Stock, Calculator (not built), Import Items From Excel (not built), Set Expiry Dates (not built), Create New Item, Item Variants (not built), Measuring Unit Conversion (grey), Label Manager (grey), Set Sales Price By Markup Percent, Apply Item Discount To All Items, Set Sales Price Equal To MRP For All Items.
+- New GRN tool bar names are guesses: Remove Selected Item, Pick Held GRN, Add Items From Purchase Invoice (grey), Add Item Variants (grey), Purchase Price History, Print Barcode Labels (13 Dec: opens the sticker sheet form with the GRN's items), Sort Items By Name And Renumber, Show Stock, Calculator (not built), Import Items From Excel (not built), Set Expiry Dates (not built), Create New Item, Item Variants (not built), Measuring Unit Conversion (grey), Label Manager (grey), Set Sales Price By Markup Percent, Apply Item Discount To All Items, Set Sales Price Equal To MRP For All Items.
 - Show Only Pending is taken to mean draft GRNs; Show Only Held means held GRNs.
 - The GRN Manager's columns after Total Tax Amount are cut off in the reference; Supplier Invoice Number, Pending Amount, Due Date and Receiving Employee are guesses.
 - Scanning an item already on the GRN adds 1 to its quantity instead of a second line (not visible in the reference).
 - In 0065 some cells stay white on the selected row (S No, Barcode, Item Name, Invoice Level Discount, Tax Name, Effective Rate); SmartPOS copies the look, and the editable cells are Qty, Unit Price Before Tax, Item Level Discount, Effective Rate, Sales Price and MRP (Tax Name is changed by double-click).
-- Purchase orders, templates, printing, barcode labels, expiry dates, Excel import and variants are not built; their controls are grey or say so.
+- Purchase orders, templates, printing, expiry dates, Excel import and variants are not built; their controls are grey or say so.
 - Supplier tiles after Delete are guesses (Supplier Statement, Export Suppliers to Excel, Supplier Ledger, Mail (not built), GRN History, Purchase Order History (not built), Supplier Payment History, Merge Suppliers (not built)).
 - Cash register tiles after Delete are guesses; Edit Cash Register is not built; Show Adjusted lists none.
 - The small Add / Edit / View forms of suppliers and cash registers do not appear in the screenshots.

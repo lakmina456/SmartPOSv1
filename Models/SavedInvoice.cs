@@ -39,6 +39,12 @@ public sealed class SavedInvoice
 
     public decimal InvoiceDiscount { get; }
 
+    /// <summary>Money handed over at the counter (all tenders but Discount), printed as Tendered-AMT on the bill (14_Reports/0103).</summary>
+    public decimal TenderedAmount { get; set; }
+
+    /// <summary>Change given back in cash (the returnable balance not kept as advance), printed as Change Due.</summary>
+    public decimal ChangeDue { get; set; }
+
     // ---- Details shown on the Sales Invoice Details screen ----
     private Customer? _customerInfo;
     public Customer? CustomerInfo { get => _customerInfo; init => _customerInfo = value; }
