@@ -767,8 +767,10 @@
                                 </RadialGradientBrush>
                             </Ellipse.Fill>
                         </Ellipse>
-                        <TextBlock Margin="0,0,2,2" Text="{TemplateBinding Content}" Foreground="White" FontFamily="{StaticResource ButtonFont}"
-                                   FontWeight="Bold" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <!-- Binding (not TemplateBinding) so int/string Content both show as white page numbers. -->
+                        <TextBlock Margin="0,0,2,2" Foreground="White" FontFamily="{StaticResource ButtonFont}"
+                                   FontWeight="Bold" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                   Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}"/>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="Tag" Value="True">

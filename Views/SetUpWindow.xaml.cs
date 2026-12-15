@@ -59,7 +59,15 @@ public partial class SetUpWindow : Window
         NavList.Children.Clear();
         foreach (var item in modules.Select(m => new SetUpNavItem(m, m.Id == _selectedId)))
         {
-            var button = new Button { DataContext = item, Style = (Style)Resources["NavTile"] };
+            var button = new Button
+            {
+                DataContext = item,
+                Style = (Style)FindResource("NavTile"),
+                Width = 98,
+                Height = 76,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Top,
+            };
             System.Windows.Automation.AutomationProperties.SetName(button, item.Module.Caption);
             button.Click += NavTile_Click;
             NavList.Children.Add(button);
@@ -72,7 +80,7 @@ public partial class SetUpWindow : Window
             var button = new Button
             {
                 DataContext = dot,
-                Content = dot.Number,
+                Content = dot.Number.ToString(),
                 Tag = dot.IsCurrentText,
                 ToolTip = dot.ToolTip,
                 Style = (Style)FindResource("SetUpPageDot"),

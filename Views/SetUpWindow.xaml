@@ -90,9 +90,10 @@
             </DockPanel>
             <StackPanel x:Name="PageDots" DockPanel.Dock="Top" Height="38" Margin="0,4,0,0" Orientation="Horizontal"
                         HorizontalAlignment="Center" Focusable="False"/>
-            <!-- A faint network-activity trace sits at the very bottom-left in the reference; it is the shell's, not drawn here. -->
-            <WrapPanel x:Name="NavList" Margin="4,7,0,0" Width="196" Focusable="False"
-                       KeyboardNavigation.DirectionalNavigation="Contained"/>
+            <!-- Fixed 2 columns (98px NavTile × 2). UniformGrid so layout cannot collapse to 1 column. -->
+            <UniformGrid x:Name="NavList" Columns="2" Width="196" Margin="0,7,0,0"
+                         HorizontalAlignment="Left" VerticalAlignment="Top" Focusable="False"
+                         KeyboardNavigation.DirectionalNavigation="Contained"/>
         </DockPanel>
 
         <!-- ================= Open function ================= -->

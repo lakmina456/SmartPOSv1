@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-14, E-044.
+Last updated: 2026-12-15, E-046.
 
 - **Stack:** .NET 8 WPF, MVVM, `SmartPOSv1.csproj`. All data is in memory and resets on every start. No unit tests exist.
 - **Branch:** `main` (working tree dirty after ZIP merges; not committed).
@@ -124,6 +124,19 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
   `Assets/app.ico` only as `ApplicationIcon` in the csproj. Regenerate with `python -I Assets/Toolbar/make_icons.py app`.
 
 ## Entries (newest first)
+
+### E-046  2026-12-15  Cursor (Composer / Grok Build)  Set-Up page dots show 1–4
+- **Goal:** user shot — green/red page balls with no numbers.
+- **Cause:** `SetUpPageDot` used `TemplateBinding Content` onto `TextBlock.Text`; int Content did not convert, so labels stayed blank.
+- **Done:** bind with `{Binding Content, RelativeSource=TemplatedParent}`; set `Content = Number.ToString()` in `ShowNav`.
+- **Checked:** build 0/0; crop `reports/wave_e_qa/setup_page_dots_crop.png` (**verified** numbers visible).
+
+### E-045  2026-12-15  Cursor (Composer / Grok Build)  Fix Set-Up nav back to 2 columns
+- **Goal:** user shot — side tiles in one column; previously two.
+- **Cause:** E-043 replaced `ItemsControl`+`WrapPanel` with a direct `WrapPanel` that had `Margin=4` inside the 196px column. Available width fell under 196 (two × 98px tiles), so wrap became 1 column. An `ItemsControl` retry still failed because each item's `ContentPresenter` stretches to full line width.
+- **Done:** `NavList` is a `UniformGrid Columns="2" Width="196"`; tiles still built in code with UIA names.
+- **Checked:** `dotnet build` 0/0; shot `reports/wave_e_qa/setup_nav_2col_wide.png` shows Items|GRN, Manage Stock|Transfer Stock, … (**verified**).
+- **Left over / next:** same as E-044 open work.
 
 ### E-044  2026-12-14  Cursor (Composer / Grok Build)  Finish E-043 leftovers: kasun switch, Estimate Convert, Reports/Barcode/Dash
 - **Goal:** user asked to fix issues not done after E-043.
