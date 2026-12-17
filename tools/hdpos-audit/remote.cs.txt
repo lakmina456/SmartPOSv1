@@ -1,0 +1,103 @@
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using System.Text;
+
+// Read-only cross-process helpers for the ORIGINAL (WinForms) app: tab captions and rects, combo box items.
+// They SendMessage the standard common-control queries with a buffer allocated in the target process and read
+// it back. Nothing is changed in the target, no input is generated.
+public static class RemoteQ
+{
+    [DllImport("user32.dll")] static extern int GetWindowThreadProcessId(IntPtr h, out int pid);
+    [DllImport("user32.dll")] static extern IntPtr SendMessage(IntPtr h, uint m, IntPtr w, IntPtr l);
+    [DllImport("kernel32.dll")] static extern IntPtr OpenProcess(int acc, bool inh, int pid);
+    [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr h);
+    [DllImport("kernel32.dll")] static extern IntPtr VirtualAllocEx(IntPtr p, IntPtr a, UIntPtr sz, int type, int prot);
+    [DllImport("kernel32.dll")] static extern bool VirtualFreeEx(IntPtr p, IntPtr a, UIntPtr sz, int type);
+    [DllImport("kernel32.dll")] static extern bool ReadProcessMemory(IntPtr p, IntPtr a, byte[] b, int n, out IntPtr rd);
+    [DllImport("kernel32.dll")] static extern bool WriteProcessMemory(IntPtr p, IntPtr a, byte[] b, int n, out IntPtr wr);
+    [DllImport("kernel32.dll")] static extern bool IsWow64Process(IntPtr p, out bool wow);
+
+    const int ACC = 0x0008 | 0x0010 | 0x0020 | 0x0400; // VM_OPERATION | VM_READ | VM_WRITE | QUERY_INFORMATION
+
+    static bool Is32(IntPtr proc)
+    {
+        if (!Environment.Is64BitOperatingSystem) return true;
+        bool w; IsWow64Process(proc, out w); return w;
+    }
+
+    [DllImport("user32.dll")] static extern bool PostMessage(IntPtr h, uint m, IntPtr w, IntPtr l);
+    // Open / close a combo's drop-down list (posted, so it never blocks). Used to screenshot the list.
+    public static void Drop(long cb, bool show) { PostMessage(new IntPtr(cb), 0x014F, (IntPtr)(show ? 1 : 0), IntPtr.Zero); }
+
+    public static int TabCount(long tab) { return (int)SendMessage(new IntPtr(tab), 0x1304, IntPtr.Zero, IntPtr.Zero); }
+    public static int TabSel(long tab) { return (int)SendMessage(new IntPtr(tab), 0x130B, IntPtr.Zero, IntPtr.Zero); }
+
+    // "index|caption|l,t,r,b" (rect in tab-control client coords)
+    public static List<string> Tabs(long tab)
+    {
+        var res = new List<string>(); var h = new IntPtr(tab); int pid; GetWindowThreadProcessId(h, out pid);
+        IntPtr proc = OpenProcess(ACC, false, pid); if (proc == IntPtr.Zero) return res;
+        try
+        {
+            bool x86 = Is32(proc); int n = TabCount(tab);
+            IntPtr mem = VirtualAllocEx(proc, IntPtr.Zero, (UIntPtr)4096, 0x3000, 4);
+            try
+            {
+                for (int i = 0; i < n; i++)
+                {
+                    IntPtr wr, rd;
+                    // rect
+                    var z = new byte[16]; WriteProcessMemory(proc, mem, z, 16, out wr);
+                    SendMessage(h, 0x130A, (IntPtr)i, mem);
+                    var rb = new byte[16]; ReadProcessMemory(proc, mem, rb, 16, out rd);
+                    string rect = BitConverter.ToInt32(rb, 0) + "," + BitConverter.ToInt32(rb, 4) + "," + BitConverter.ToInt32(rb, 8) + "," + BitConverter.ToInt32(rb, 12);
+                    // caption: TCITEMW at mem+64, text buffer at mem+512
+                    IntPtr item = new IntPtr(mem.ToInt64() + 64), txt = new IntPtr(mem.ToInt64() + 512);
+                    var ti = new byte[x86 ? 28 : 40];
+                    BitConverter.GetBytes(1).CopyTo(ti, 0); // TCIF_TEXT
+                    if (x86) { BitConverter.GetBytes((int)txt.ToInt64()).CopyTo(ti, 12); BitConverter.GetBytes(256).CopyTo(ti, 16); }
+                    else { BitConverter.GetBytes(txt.ToInt64()).CopyTo(ti, 16); BitConverter.GetBytes(256).CopyTo(ti, 24); }
+                    WriteProcessMemory(proc, item, ti, ti.Length, out wr);
+                    WriteProcessMemory(proc, txt, new byte[512], 512, out wr);
+                    SendMessage(h, 0x133C, (IntPtr)i, item);
+                    var tb = new byte[512]; ReadProcessMemory(proc, txt, tb, 512, out rd);
+                    string cap = Encoding.Unicode.GetString(tb); int z0 = cap.IndexOf('\0'); if (z0 >= 0) cap = cap.Substring(0, z0);
+                    res.Add(i + "|" + cap + "|" + rect);
+                }
+            }
+            finally { VirtualFreeEx(proc, mem, UIntPtr.Zero, 0x8000); }
+        }
+        finally { CloseHandle(proc); }
+        return res;
+    }
+
+    // Items of a COMBOBOX; first entry "SEL=<index>".
+    public static List<string> Combo(long cb)
+    {
+        var res = new List<string>(); var h = new IntPtr(cb); int pid; GetWindowThreadProcessId(h, out pid);
+        IntPtr proc = OpenProcess(ACC, false, pid); if (proc == IntPtr.Zero) return res;
+        try
+        {
+            int n = (int)SendMessage(h, 0x146, IntPtr.Zero, IntPtr.Zero);
+            res.Add("SEL=" + (int)SendMessage(h, 0x147, IntPtr.Zero, IntPtr.Zero));
+            if (n <= 0 || n > 500) return res;
+            IntPtr mem = VirtualAllocEx(proc, IntPtr.Zero, (UIntPtr)4096, 0x3000, 4);
+            try
+            {
+                for (int i = 0; i < n; i++)
+                {
+                    IntPtr wr, rd;
+                    WriteProcessMemory(proc, mem, new byte[2048], 2048, out wr);
+                    SendMessage(h, 0x148, (IntPtr)i, mem);
+                    var b = new byte[2048]; ReadProcessMemory(proc, mem, b, 2048, out rd);
+                    string s = Encoding.Unicode.GetString(b); int z0 = s.IndexOf('\0'); if (z0 >= 0) s = s.Substring(0, z0);
+                    res.Add(s);
+                }
+            }
+            finally { VirtualFreeEx(proc, mem, UIntPtr.Zero, 0x8000); }
+        }
+        finally { CloseHandle(proc); }
+        return res;
+    }
+}

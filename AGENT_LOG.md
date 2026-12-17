@@ -125,6 +125,29 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 ## Entries (newest first)
 
+### E-047  2026-12-17  Cursor (Grok Build)  Deep capture of the original's Settings hub (19_Settings_Deep)
+- **Goal:** user wants the Settings screens rebuilt exactly; first investigate every tile of the original and store it in
+  `HDPOS_Investigation`. (Also: user asked me to discard the unpushed commit `e6b7ff9` "database foundation"; done with
+  `git reset --hard origin/main`, recoverable via reflog. Working tree was clean before that.)
+- **Done (investigation only, no app code changed):**
+  - New tools in `tools/hdpos-audit/`: `remote.cs.txt` (read-only tab captions/rects and combo reads via `SendMessage` with
+    remote buffers), `settings_deep_capture.ps1` (every tab of every tile: PNG, controls table with x/y/w/h, tick state read
+    from pixels because the original's check boxes are owner-drawn, combo drop-down PNGs), `settings_children_capture.ps1`
+    (child dialogs, one level), `settings_dependencies.ps1` (click each check / radio, diff enabled state, click back, Cancel).
+  - Output: `F:\HDPOS_Files\HDPOS_Investigation\screenshots\19_Settings_Deep\` with `INDEX.md`, per tile folder `NN_<Tile>\`
+    (`NOTES.md`, `controls.json`, `CHILD_DIALOGS.md`, `DEPENDENCIES.md`, PNGs). All 27 tiles done; 135 PNGs.
+- **Checked:** **verified**: re-opened Invoice and General after the dependency pass and compared every control's text, enabled
+  and tick state with the first capture: 0 differences (Cancel discards). Only window-targeted posted messages and PrintWindow
+  were used; Apply / OK / Save / Delete / Sync / Reset / Import / Export were never clicked. HDPOS was minimised at the start; I
+  restored and maximised it and left it on the Settings hub.
+- **NOT checked:** grandchild dialogs, file/folder dialogs beyond Browse For Folder, Rearrange horizontal scroll state, tab order,
+  tooltips, exact fonts/colours (read from PNGs), effect of Apply.
+- **Gotchas:** original check boxes are `BUTTON` windows that report as `push` (owner-drawn); `BM_GETCHECK` is useless, use the
+  blue-pixel test in the scripts. `Additional Licenses` has no Cancel; close it with `WM_SYSCOMMAND SC_CLOSE` (`[HD]::Sys(h,0xF060)`).
+  A posted click on a tile's caption `STATIC` opens the tile (no double click needed). Combo item text is not readable with
+  `CB_GETLBTEXT` (owner data), so the drop-down is screenshotted via `CB_SHOWDROPDOWN`.
+- **Left over / next:** rebuild Settings pages in SmartPOS from these notes (Open work item 4); compare against `Views/SettingsDialogs.cs`.
+
 ### E-046  2026-12-15  Cursor (Composer / Grok Build)  Set-Up page dots show 1–4
 - **Goal:** user shot — green/red page balls with no numbers.
 - **Cause:** `SetUpPageDot` used `TemplateBinding Content` onto `TextBlock.Text`; int Content did not convert, so labels stayed blank.
