@@ -156,6 +156,6 @@
             <Button x:Name="CloneButton" Canvas.Left="484" Canvas.Top="705" Width="119" Height="25" MinWidth="0" Margin="0" Padding="0" FontSize="11" Style="{StaticResource DialogButton}" Content="Create &amp; Clone (F6)" Click="Clone_Click"/>
             <Button x:Name="ContinueButton" Canvas.Left="615" Canvas.Top="705" Width="135" Height="25" MinWidth="0" Margin="0" Padding="0" FontSize="11" Style="{StaticResource DialogButton}" Content="Create &amp; Continue (F7)" Click="Continue_Click"/>
             <Button x:Name="CreateButton" Canvas.Left="756" Canvas.Top="705" Width="79" Height="25" MinWidth="0" Margin="0" Padding="0" FontSize="11" Style="{StaticResource DialogButton}" Content="Create (F8)" Click="Accept_Click"/>
-            <Button x:Name="CancelButton" Canvas.Left="843" Canvas.Top="705" Width="78" Height="25" MinWidth="0" Margin="0" Padding="0" FontSize="11" Style="{StaticResource DialogButton}" Content="Cancel" Click="Cancel_Click"/>
+            <Button x:Name="CancelButton" Canvas.Left="843" Canvas.Top="705" Width="78" Height="25" MinWidth="0" Margin="0" Padding="0" FontSize="11" Style="{StaticResource DialogButton}" Content="Cancel" IsCancel="True" Click="Cancel_Click"/>
     </Canvas>
 </v:DialogBase>

@@ -50,3 +50,6 @@ Not built or run, so **untested** until built on Windows. 0061-0065 are 1456 px 
 - Supplier tiles after Delete are guesses (Supplier Statement, Export Suppliers to Excel, Supplier Ledger, Mail (not built), GRN History, Purchase Order History (not built), Supplier Payment History, Merge Suppliers (not built)).
 - Cash register tiles after Delete are guesses; Edit Cash Register is not built; Show Adjusted lists none.
 - The small Add / Edit / View forms of suppliers and cash registers do not appear in the screenshots.
+
+### Billing, dialogs and printing pass (17 Dec 2026, compiled 0 errors / 0 warnings, not run)
+- Closed: Save & Print on a GRN prints a GOODS RECEIVED NOTE slip (F120). GRN Manager, Purchase Orders and Purchase Returns can also be put on the billing tool strip (F123).

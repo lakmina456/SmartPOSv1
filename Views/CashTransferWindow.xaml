@@ -160,17 +160,17 @@
                             </StackPanel>
                             <StackPanel Grid.RowSpan="2" Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                                 <Button Style="{StaticResource DialogToolTile}" Content="/Assets/Toolbar/dlg_select_all.png"
-                                        ToolTip="Select all slips" Click="SelectAll_Click"
-                                        AutomationProperties.Name="Select all slips"/>
+                                        ToolTip="Select All" Click="SelectAll_Click"
+                                        AutomationProperties.Name="Select All"/>
                                 <Button Style="{StaticResource DialogToolTile}" Content="/Assets/Toolbar/dlg_unselect_all.png"
-                                        ToolTip="Clear selection" Click="SelectNone_Click"
-                                        AutomationProperties.Name="Clear selection"/>
+                                        ToolTip="Unselect All" Click="SelectNone_Click"
+                                        AutomationProperties.Name="Unselect All"/>
                                 <Button Style="{StaticResource DialogToolTile}" Content="/Assets/Toolbar/dlg_select_invert.png"
-                                        ToolTip="Invert selection" Click="SelectInvert_Click"
-                                        AutomationProperties.Name="Invert selection"/>
+                                        ToolTip="Invert Selection" Click="SelectInvert_Click"
+                                        AutomationProperties.Name="Invert Selection"/>
                                 <Button Style="{StaticResource DialogToolTile}" Content="/Assets/Toolbar/dlg_find.png"
-                                        ToolTip="Find slip" Click="FindSlip_Click" Tag="Find slip"
-                                        AutomationProperties.Name="Find slip"/>
+                                        ToolTip="Show Additional Transaction Detail" Click="TransactionDetail_Click"
+                                        AutomationProperties.Name="Show Additional Transaction Detail"/>
                             </StackPanel>
                         </Grid>
                         <DataGrid x:Name="SlipGrid" Style="{StaticResource SmallGrid}" Height="82" Margin="0,4,0,0">

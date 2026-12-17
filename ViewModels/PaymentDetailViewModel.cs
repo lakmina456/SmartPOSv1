@@ -72,9 +72,29 @@ public sealed class PaymentDetailViewModel : ObservableObject
         RemoveGiftCardCommand = new RelayCommand(RemoveGiftCard, () => SelectedGiftCard is not null);
         GiftCards.CollectionChanged += (_, e) =>
         {
-            if (e.NewItems is not null) foreach (GiftCardRow row in e.NewItems) row.PropertyChanged += (_, _) => Recalculate();
+            if (e.NewItems is not null)
+                foreach (GiftCardRow row in e.NewItems)
+                    row.PropertyChanged += (_, args) =>
+                    {
+                        if (args.PropertyName == nameof(GiftCardRow.Number)) LookUpGiftCard(row);
+                        Recalculate();
+                    };
             Recalculate();
         };
+    }
+
+    /// <summary>
+    /// Set by Pay Now and Receive Payment: checks a gift card number against Set-Up > Gift Cards and gives
+    /// (ok, message, balance). When set, a typed number fills the row's Amount with the card's balance and
+    /// <see cref="Validate"/> refuses a card that is not found, locked, inactive, expired or short of money.
+    /// </summary>
+    public Func<string, (bool Ok, string Message, decimal Balance)>? GiftCardLookup { get; set; }
+
+    private void LookUpGiftCard(GiftCardRow row)
+    {
+        if (GiftCardLookup is null || row.Number.Trim().Length == 0) return;
+        var check = GiftCardLookup(row.Number.Trim());
+        row.Amount = check.Ok ? check.Balance : 0;
     }
 
     // ---- Set by the owning window ----
@@ -232,6 +252,16 @@ public sealed class PaymentDetailViewModel : ObservableObject
             return "Enter a valid commission percent.";
         if (GiftCards.Any(g => g.UsedAmount < 0)) return "Gift card used amount cannot be less than 0.";
         if (GiftCards.Any(g => g.UsedAmount > 0 && g.Number.Trim().Length == 0)) return "Enter the gift card number.";
+        if (GiftCardLookup is not null)
+        {
+            foreach (var group in GiftCards.Where(g => g.UsedAmount > 0).GroupBy(g => g.Number.Trim(), StringComparer.OrdinalIgnoreCase))
+            {
+                var check = GiftCardLookup(group.Key);
+                if (!check.Ok) return check.Message;
+                var used = group.Sum(g => g.UsedAmount);
+                if (used > check.Balance) return $"Gift card {group.Key} has only {check.Balance:N2} left.";
+            }
+        }
 
         if (Customer is null && (Amount(_storeCreditText) > 0 || Amount(_advanceText) > 0 || ApprovedPending > 0))
             return "Select a customer to use store credit, advance amount or approved pending.";

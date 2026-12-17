@@ -23,6 +23,7 @@ namespace SmartPOSv1
             var catalog = new ProductCatalog();
             _vm = new BillingViewModel(catalog, new DialogService(), new StoreData(catalog));
             _vm.EntryFocusRequested += (_, _) => FocusBarcode();
+            _vm.SelectEntryTextRequested += (_, _) => Dispatcher.BeginInvoke(() => { BarcodeBox.Focus(); BarcodeBox.SelectAll(); });
             _vm.PropertyChanged += ViewModel_PropertyChanged;
             DataContext = _vm;
             Loaded += (_, _) => FocusBarcode();

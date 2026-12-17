@@ -32,16 +32,17 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-15, E-046.
+Last updated: 2026-12-17, E-054.
 
 - **Stack:** .NET 8 WPF, MVVM, `SmartPOSv1.csproj`. All data is in memory and resets on every start. No unit tests exist.
 - **Branch:** `main` (working tree dirty after ZIP merges; not committed).
-- **Build:** E-044 `dotnet build` → **0/0** (**verified**).
+- **Build:** E-053 `dotnet build` → **0/0** (**verified**, merged tree incl. E-048..E-052 code).
 - **Strategy (user 2026-12-13):** **UI-first.** No database yet.
 - **E-044:** Switch User → `kasun` **verified**; Estimate Convert (2→1) **verified**; Reports / Barcode Printing / DashBoard open **verified** (search-nav for Reports).
 - **UIA helpers:** `DetailFormWindow` / Estimate tiles / `RecordManagerView` AddTile now set `AutomationProperties.Name`.
 - **Committed:** still up to `0b48ef6` on `main`.
 - **Main billing:** locked (`MainWindow.xaml`) — do not restyle unless user asks.
+- **E-047:** the 20 hidden Set-Up functions have pages (layout inferred, no HDPOS screenshot); **unverified** (not built).
 
 ## Open work (update this block)
 
@@ -51,7 +52,7 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 1. **UI Wave A (cont):** visual re-QA 01–08; SIM Edit load-to-billing later. Items/GRN PO/template/batch-expiry depth still deferred.
 2. **UI Wave B (cont):** Switch User login chrome vs original (SmartPOS `DetailFormWindow` vs HDPOS login) — not compared live.
 3. **UI Wave C (cont):** Reports Run is sample stand-in.
-4. **UI Wave E:** Settings child field depth vs screenshots.
+4. **UI Wave E:** Settings rebuilt from `19_Settings_Deep` (E-052); compare each dialog by eye on Windows and open the grandchild dialogs.
 5. **Later (user gate):** Database — not started. PDF plain-text stand-in; GiftCard/Cheque/Bank return ledgers deferred.
 6. **Exchange picker / KOT rows:** empty until modules have sample docs.
 7. **Investigation still U:** original GiftCard radio enable rules; Accept/Print on live original only with user OK.
@@ -124,6 +125,128 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
   `Assets/app.ico` only as `ApplicationIcon` in the csproj. Regenerate with `python -I Assets/Toolbar/make_icons.py app`.
 
 ## Entries (newest first)
+
+### E-054  2026-12-17  Claude Code (Sonnet 5.5)  QA of the merged build against the live original (main billing + Pay Now)
+- **Method:** started `HDPOSsmartV2.SA.exe` and SmartPOS side by side; posted keys/clicks to each window handle only
+  (`tools/hdpos-audit/hd.ps1`, UIA Invoke for SmartPOS); `PrintWindow` captures. Never clicked Save, Delete, Post, Cancel
+  Invoice or Estimate in the original. Both processes stopped afterwards (the original's unsaved in-progress invoice was dropped).
+- **Parity OK (verified live):** F8 / F4 / F5 / F2 / F11 on an empty invoice show the same `Information` text as the original
+  ("Invoice Quantity is zero.", "There is no item to remove.", "Invoice amount is zero.", "There is no item to Change the
+  Quantity.", "There is no invoice in progress."). F12 offer panel (text, 3 boxes). Pay Now layout, fields, tabs, tile row, buttons.
+- **Gaps (original -> SmartPOS -> fix):**
+  1. Show Tax Details: original keeps column widths and scrolls the grid sideways; SmartPOS squeezes all 13 columns
+     ("S N", "Qt y", "12...", "GS..."). Pre-existing, not from the merge. Fix: fixed widths + horizontal scroll when tax columns are on.
+  2. F2 on an item that is not in `ProductCatalog._batches` (e.g. T00072): original opens "Change Item Quantity"; SmartPOS
+     opens "Enter Batch Quantity" (`BillingViewModel.ChangeQuantity` always calls `EnterQuantity`). Fix: call
+     `DialogService.ChangeItemQuantity` unless `IsBatchItem` (the Sales Return VM already does this).
+  3. Pay Now: caption "Total  Before roundoff :" and "Total Received  Amount :" lose their first letter ("otal"); the Customer box is grey,
+     in the original it is white.
+  4. Item Stock Details: original has an extra unlabeled box plus `Search`, `!` and `->` buttons and no batch/expiry columns
+     for a non-batch item; SmartPOS has Search only. (Row height also differs; stock numbers are sample data.)
+  5. F10 on an empty invoice: neither app shows a box (the posted key reaches neither). Not a gap, but not proven for a real F10.
+- **Not checked:** printing, saving a sale, F3 Change Price field-by-field (shots captured, not compared), Hold/Pick Held, Express Pay,
+  customer/price list, Settings dialogs in the original. The original showed an extra T00084 line the moment T00071 was added; I did not add it and cannot explain it.
+
+### E-053  2026-12-17  Claude Code (Sonnet 5.5)  Merged SmartPOSv1-2026-12-17-settings.zip and smoke-tested on Windows
+- **Goal:** merge the other agent's updated codebase (E-048..E-052) into this repo, then QA against the original.
+- **Done:** three-way merge, base `3093525` (the zip's origin), ours HEAD `c491da0`, theirs the zip. Compared with line
+  endings ignored (the zip is CRLF, many "differences" were noise, 116+ PNGs pixel-identical). Only 3 files changed on both
+  sides: `Themes/Theme.xaml`, `Views/SetUpWindow.xaml`, `Views/SetUpWindow.xaml.cs`; the conflicts (Theme `LineHeight`,
+  `TextFormattingMode`, `CreatePage` -> static `BuildPage`) were settled in favour of the zip, and our own page-dot
+  `Binding` fix and UniformGrid nav in HEAD were kept. All other zip changes copied over: 13 new Views/Services files,
+  `tools/settings-layout/`, 12 new/changed icons, gap lists, REVIEW.md, AGENTS.md. `AGENT_LOG.md` taken from the zip
+  (it already contains HEAD's E-047 unchanged). Nothing committed.
+- **Checked (verified):** `dotnet build` 0 errors, 0 warnings. SmartPOS launched; every Set-Up function on pages 1-4
+  (52 pages) opened by UIA with no crash and no error box. Settings hub and Settings > Invoice (Page1) compared with
+  `19_Settings_Deep/01_Invoice/0001`: layout, captions, defaults and colours match. Main billing screen unchanged vs
+  AGENTS.md section 3. Test sale T00071 -> batch picker -> Pay Now opens with Round Off row, as in `05_Test_Sale_Workflow/0034`.
+- **Not checked:** the live original (`HDPOSsmartV2.SA.exe`) was not started or driven. Other 47 Settings dialogs and
+  grandchild dialogs, the 20 hidden Set-Up modules (not on default nav), Save & Print / printing, gift card, coupon,
+  loyalty and round off in a saved sale, Pictorial Billing changes, Express Pay.
+- **Found:** Invoice Settings: the caption "Ask For Email Template On Every Send Email to" is clipped; the original
+  continues "Customer.". Our screenshots through `win.cs.txt` come out cropped at about 1480 px on this DPI (tool limit, not an app bug).
+
+### E-052  2026-12-17  Claude (claude.ai project thread)  Settings dialogs rebuilt from the 19_Settings_Deep capture
+- **Goal:** the user added the deep Settings capture (E-047, Cursor) and asked that every Settings interface and its
+  logic match it exactly.
+- **Done:** REVIEW.md F126 to F131. New generator `tools/settings-layout/` (`settings_gen.py`, `capture.py`,
+  `classify.py`, `combos.json`, `overrides.json`, output report `keys.tsv`) writes `Views/SettingsLayouts.cs`
+  (48 layouts: 16 form tiles and 32 child dialogs, captured coordinates, defaults, combo lists, enable rules, popups).
+  New renderer `Views/SettingsForms.cs` (`SettingsFormWindow`, `SettingsData`). `SettingsDialogs.Open` sends the form
+  tiles there; manager windows got the captured sizes; user field columns the captured widths; `AppSettings` defaults
+  follow the capture. Reference-product names replaced by SmartPOS wording or live values. Gap list
+  `reports/settings-gap-list.md` has a new deep-pass section; AGENTS.md describes the generator.
+- **Checked:** the whole project **compiled** on Linux (same recipe as E-051): 0 errors, 0 warnings. The generator
+  reports no unused override and no unmatched enable rule except two "..." buttons that sit inside gated pick boxes.
+  **Not checked:** running anything (WPF cannot run on Linux); layouts by eye against the PNGs.
+- **Left over:** see the deep-pass list in `reports/settings-gap-list.md` (InProgress / Complete tabs empty,
+  grandchild dialogs not opened, font and folder dialogs replaced, most new settings change nothing yet). The old
+  `SDialog` data in `SettingsDialogs.cs` and `AdditionalLicensesWindow` are now unused fallbacks. Nothing was
+  committed or pushed.
+
+### E-051 [renumbered at merge, was E-048]  2026-12-15 to 2026-12-17  Claude (claude.ai project thread)  Billing, dialogs, printing and UI review fixes
+- **Goal:** the user asked to fix every gap in `reports/hdpos-coverage.md` and `reports/ui-review.md` so the screens
+  match HDPOS exactly: missing pickers and dialogs, Save & Print, gift cards / coupons / loyalty / round off in billing,
+  offers / price lists / location tax, the 37 tool strip catalogue buttons.
+- **Done:** REVIEW.md F88 to F125. Message boxes restyled; unknown barcode box; crash handler; dialogs fit small
+  screens; Sales Executive, Item Manager and Category Tree pickers; Pictorial Billing tool bar; Credit Card Transaction
+  Detail; Manage Document Note; Denomination Calculator; location tax and price lists in billing; gift card payment and
+  sales return gift card refund; round off on save; loyalty earning from settings, Redeem / Adjust Loyalty Points;
+  Apply Coupon To Invoice; Receive Payment Manager and Invert Invoice Selection; `Views/DocumentPrint.cs` slips for
+  receive payment, sales return, cash transfer, GRN, stock documents and payment vouchers; 30 tool strip catalogue
+  buttons wired (`SetUpWindow.BuildPage` static, `PageHostWindow`). New icon `rp_invert` in `make_icons.py`.
+  Merged E-047's pending notes (REVIEW F97 to F106, setup-hub gap notes, coverage hidden-module rows). Gap lists and
+  `hdpos-coverage.md` updated.
+- **Checked:** the whole project **compiled** on Linux (dotnet-sdk-8.0 8.0.134 from Ubuntu plus the
+  Microsoft.NET.Sdk.WindowsDesktop folder from Microsoft's 8.0.428 package, `dotnet build -p:EnableWindowsTargeting=true`):
+  0 errors, 0 warnings after every change. **Not checked:** running anything (WPF cannot run on Linux), printing,
+  layouts by eye. All behaviour is unverified until built and opened on Windows.
+- **Left over:** offers are not applied in billing (the reference keeps no discount rule on an offer); seven tool strip
+  buttons still say "not built yet"; a held invoice drops an applied coupon; Expiry Warning (BM-5); slip layouts are our
+  own. Nothing was committed or pushed.
+
+### E-050 [renumbered at merge, was E-047]  2026-12-15  Claude (claude.ai project thread)  Set-Up hidden functions (20 placeholder pages)
+- **Goal:** the user asked for every interface to match the HDPOS investigation; the 20 Set-Up functions hidden by
+  default (Gift Cards, Coupons, Loyalty Points, Round Offs, Packages, Exchange Items, Finance Agencies, Penalties,
+  Appointments, Dining Tables, Customer Receipts, Make Plans, Customer Items, Data Movement, Make & Break, Notes,
+  Labels, CR Sessions, Wish Lists, Transfer Data) still opened the "not built yet" placeholder.
+- **Done:** new `Services/StoreData.HiddenModules.cs` (tables, lazy sample rows, billing API for gift cards, coupons,
+  loyalty, round off, exchange, CR sessions, penalties, make & break), `Views/HiddenModuleSpecs.cs` (one list page
+  per function on TablePageView), `Views/HiddenModuleForms.cs` (Issue / Recharge Gift Card, loyalty forms,
+  appointment, reserve table, start session, labels, manual make, shared `DocumentWindow` for item-line documents,
+  `LoyaltySettingWindow`). One line in `SetUpWindow.xaml.cs` `CreatePage` routes the 20 ids. No new icons.
+- **Reference:** HDPOS_Investigation has **no screenshot** of any of the 20 (hidden in V2), so every layout is
+  inferred from the reference database fields and, for gift cards and loyalty, the vendor tutorials in `ref_text/`.
+- **Checked:** Roslyn parse of the 4 files: 0 syntax errors; Roslyn type check of the project without WPF: no errors
+  in the new code apart from missing WPF types (it caught a duplicate `FindRegister`, fixed). **Not checked:**
+  build, run, XAML (no WindowsDesktop SDK here). All of it is **unverified** until built on Windows.
+- **Left over / next:** REVIEW entries and gap notes are in `reports/pending-setup-modules-notes.md` for merging.
+  Billing does not call the new API yet. Print tiles, Sell Package, Data Movement and Transfer Data actions say
+  "not built yet".
+
+### E-049 [renumbered at merge, was E-046]  2026-12-14  Claude (claude.ai project thread)  Pull of 3093525; HDPOS unchanged
+- **Goal:** the user pushed new work to both repos and asked to get the latest.
+- **Done:** backed up the working copy (`backups/SmartPOSv1-*-20261214-1710*`), reset to `origin/main` = `3093525`
+  (E-043/E-044 by Cursor) and laid the 13 Dec docs back on top (REVIEW F85, `merge-report.md`, gap-list notes,
+  `behaviour-map-gap-list.md`). Only clash: this file, where both sides had used E-043; the local one is now E-045.
+  Added REVIEW F86, notes in four gap lists and a new top section in `reports/merge-report.md`.
+- **Checked:** 116 + 136 PNGs flagged modified on the mount are pixel-identical to git (sync noise). HDPOS_Investigation
+  `ls-remote` shows only `main` = `5fd7380` (13 Dec), so nothing new there. **Not checked:** compile, run (no .NET).
+- **Left over / next:** Ctrl+F in Set-Up now always opens function search (E-043), so embedded pages that have their
+  own Ctrl+F list search (Items, GRN, Estimates, RecordManagerView pages, Access Rights) no longer get it. Decide which
+  the original does with a page open; see REVIEW F86.
+
+### E-048 [renumbered at merge, was E-045]  2026-12-13  Claude (claude.ai project thread)  Pull of dcb8967 and HDPOS 5fd7380; behaviour-map gap list
+- **Note:** written as E-043 on 13 Dec but never pushed; renumbered after upstream used E-043/E-044.
+- **Goal:** the user updated both repos and asked to get the latest and merge with the local work.
+- **Done:** backed up the local tree; found it identical to `SmartPOSv1-QA.zip`, which E-039 already merged, so the
+  working copy became plain `dcb8967` (no code change). Read `HDPOS_Investigation/behaviour_map` (5fd7380) and wrote
+  `reports/behaviour-map-gap-list.md` (BM-1 to BM-14, Set-Up deep tile table, Settings labels) plus notes in nine
+  gap lists; `reports/merge-report.md`; REVIEW.md F85.
+- **Checked:** file-by-file compare of local vs upstream (589 identical, 32 newer upstream, 0 local-only); gap items
+  by reading code and text search only. **Not checked:** compile, run, look (no .NET SDK there).
+- **Left over / next:** BM-1 (CSR F3 MRP message), BM-2/BM-3 (Add All focus and second press), then the missing
+  Set-Up tile names in the gap list.
 
 ### E-047  2026-12-17  Cursor (Grok Build)  Deep capture of the original's Settings hub (19_Settings_Deep)
 - **Goal:** user wants the Settings screens rebuilt exactly; first investigate every tile of the original and store it in

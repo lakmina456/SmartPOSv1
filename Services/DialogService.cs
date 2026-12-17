@@ -28,9 +28,9 @@ public sealed class DialogService
 
     public void Info(string title, string message) => Ask(title, message, MessageKind.Info, 0, "OK");
 
-    /// <summary>Yes / No; No is the default (Enter never confirms by accident). Matches MessageWindow.Confirm.</summary>
+    /// <summary>Yes / No with Yes as the default button, as in the reference (button_audit 02/007). Matches MessageWindow.Confirm.</summary>
     public bool Confirm(string title, string message) =>
-        Ask(title, message, MessageKind.Question, 1, "Yes", "No") == 0;
+        Ask(title, message, MessageKind.Question, 0, "Yes", "No") == 0;
 
     public decimal? EnterQuantity(InvoiceLine line)
     {
@@ -69,7 +69,7 @@ public sealed class DialogService
         return ShowModal(dialog) == true ? dialog.SelectedInvoice : null;
     }
 
-    public void ShowStock(Product product, string warehouse, Func<string, string, Product?> lookup) =>
+    public void ShowStock(Product? product, string warehouse, Func<string, string, Product?> lookup) =>
         ShowModal(new StockDetailsWindow(product, warehouse, lookup));
 
     public void ShowItemPrice(InvoiceLine line, IEnumerable<InvoiceLine> lines, decimal invoiceSales) =>
@@ -81,12 +81,26 @@ public sealed class DialogService
         return ShowModal(dialog) == true ? dialog.Result : null;
     }
 
+    /// <summary>Manage Document Note picker (Pick Message); the picked note's text, or null.</summary>
+    public string? PickDocumentNote(StoreData store, string noteType)
+    {
+        var dialog = new DocumentNoteManagerWindow(store, noteType);
+        return ShowModal(dialog) == true ? dialog.PickedNote : null;
+    }
+
+    /// <summary>Currency Denominations as Pay Now's Denomination Calculator; the counted total, or null on Cancel.</summary>
+    public decimal? CountDenominations(decimal initial)
+    {
+        var dialog = new CurrencyDenominationsWindow(initial);
+        return ShowModal(dialog) == true ? dialog.Total : null;
+    }
+
     public void ShowCashRegisterAmount(CashRegisterInfo register) =>
         ShowModal(new CashRegisterAmountWindow(register));
 
-    public CashTransfer? CashTransfer(string number, CashRegisterInfo from, IReadOnlyList<BusinessLocation> locations)
+    public CashTransfer? CashTransfer(string number, CashRegisterInfo from, IReadOnlyList<BusinessLocation> locations, StoreData? store = null)
     {
-        var dialog = new CashTransferWindow(number, from, locations);
+        var dialog = new CashTransferWindow(number, from, locations, store);
         return ShowModal(dialog) == true ? dialog.Result : null;
     }
 
@@ -182,8 +196,34 @@ public sealed class DialogService
         return ShowModal(form) == true ? form["user"].Value.Trim() : null;
     }
 
+    /// <summary>Prints a document slip on the default printer (Save &amp; Print of documents without a report layout).</summary>
+    public bool PrintSlip(string title, string number, DateTime at, IReadOnlyList<(string Label, string Value)> fields,
+        DocumentPrint.SlipTable? table = null, IReadOnlyList<(string Label, string Value)>? totals = null, string? footer = null,
+        double titleSize = 15) =>
+        DocumentPrint.Print(Owner, title, number, at, fields, table, totals, footer, titleSize);
+
+    /// <summary>Shows any dialog over the active window.</summary>
+    public bool? ShowDialog(Window dialog) => ShowModal(dialog);
+
+    /// <summary>A Set-Up page in a window of its own (Invoice Estimate Manager from Pictorial Billing).</summary>
+    public void ShowPage(System.Windows.FrameworkElement page, string title) => ShowModal(new PageHostWindow(page, title));
+
     public void PrintEstimate(SavedEstimate estimate) =>
         InvoicePrint.ShowEstimateDialog(Owner!, "Print Estimate", estimate);
+
+    /// <summary>Item Manager in picker mode (Item Name / Search Code "...", Pictorial Item "..."). Null when cancelled.</summary>
+    public Product? PickItem(StoreData store, ProductCatalog catalog, string search = "")
+    {
+        var dialog = new ItemPickerWindow(store, catalog, search);
+        return ShowModal(dialog) == true ? dialog.Picked : null;
+    }
+
+    /// <summary>Employee Manager in picker mode (Sales Executive "..."). Null when cancelled.</summary>
+    public Employee? PickEmployee(StoreData store)
+    {
+        var dialog = new EmployeeManagerWindow(store);
+        return ShowModal(dialog) == true ? dialog.Picked : null;
+    }
 
     /// <summary>Customer Manager as a picker (05_Test_Sale_Workflow/0032). Null when cancelled.</summary>
     public Customer? PickCustomer(StoreData store)

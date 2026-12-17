@@ -41,6 +41,7 @@ public sealed class PayNowViewModel : ObservableObject
         _customerEmail = billing.CustomerInfo?.Email ?? "";
         _customerMobile = billing.CustomerInfo?.Mobile ?? "";
         Payment.Customer = billing.CustomerInfo;
+        Payment.GiftCardLookup = number => _store.CheckGiftCard(number) is var c ? (c.Ok, c.Message, c.Balance) : default;
         Payment.AvailableCredit = AvailableCreditLimit;
         Payment.Payable = Total;
         Payment.TotalsChanged += (_, _) =>
@@ -50,9 +51,24 @@ public sealed class PayNowViewModel : ObservableObject
         };
 
         PickCustomerCommand = new RelayCommand(PickCustomer);
+        PickSalesExecutiveCommand = new RelayCommand(() =>
+        {
+            if (_dialogs.PickEmployee(_store) is { } employee) SalesExecutive = employee.Name;
+            OnPropertyChanged(nameof(SalesExecutive));
+        });
         SpotDiscountCommand = new RelayCommand(() => RunOnBill(_billing.AddSpotDiscountCommand), () => _billing.HasLines);
         CancelSpotCommand = new RelayCommand(() => RunOnBill(_billing.CancelSpotDiscountCommand), () => _billing.HasSpotDiscount);
         NotBuiltCommand = new RelayCommand(p => Error = $"{p as string ?? "This"} is not built yet.");
+        PickMessageCommand = new RelayCommand(() =>
+        {
+            if (_dialogs.PickDocumentNote(_store, "Sales Invoice") is { } note) Note = note;
+        });
+        DenominationCalculatorCommand = new RelayCommand(() =>
+        {
+            var current = decimal.TryParse(Payment.CashText, out var cash) ? cash : 0;
+            if (_dialogs.CountDenominations(current) is { } counted)
+                Payment.CashText = counted.ToString("0.00", System.Globalization.CultureInfo.CurrentCulture);
+        });
     }
 
     public PaymentDetailViewModel Payment { get; } = new();
@@ -76,8 +92,11 @@ public sealed class PayNowViewModel : ObservableObject
     // ---- Invoice Info ----
     public decimal TotalBeforeRoundOff => _billing.Total;
 
-    /// <summary>The reference shows 0.00 on a 209.54 bill, so totals are not rounded.</summary>
-    public decimal RoundOffAmount => 0;
+    /// <summary>
+    /// Settings > Invoice "Round Off" (inv.round_off): the total rounded to the nearest multiple, minus the total. The
+    /// sample value 0.01 leaves totals as they are, which matches the reference's 0.00 on a 209.54 bill.
+    /// </summary>
+    public decimal RoundOffAmount => _store.RoundOffFor(_billing.Total);
 
     public decimal Total => TotalBeforeRoundOff + RoundOffAmount;
     public decimal QuantityTotal => _billing.QuantityTotal;
@@ -113,7 +132,10 @@ public sealed class PayNowViewModel : ObservableObject
     public SavedEstimate? EstimateResult { get; private set; }
 
     public ICommand PickCustomerCommand { get; }
+    public ICommand PickSalesExecutiveCommand { get; }
     public ICommand NotBuiltCommand { get; }
+    public ICommand PickMessageCommand { get; }
+    public ICommand DenominationCalculatorCommand { get; }
     public ICommand SpotDiscountCommand { get; }
     public ICommand CancelSpotCommand { get; }
 

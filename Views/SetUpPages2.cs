@@ -485,7 +485,7 @@ public sealed class TransferCashView : RecordManagerView
     protected override void Add()
     {
         var from = Register ?? Store.Locations[0].Registers[0];
-        var dialog = new CashTransferWindow(Store.PeekTransferNumber(from.Location), from, Store.Locations) { Owner = Owner };
+        var dialog = new CashTransferWindow(Store.PeekTransferNumber(from.Location), from, Store.Locations, Store) { Owner = Owner };
         if (dialog.ShowDialog() != true || dialog.Result is not { } result) return;
         try
         {
@@ -902,6 +902,8 @@ public sealed class CreditCardSlipsView : RecordManagerView
             "Card slips move with Transfer Cash (Set-Up > Transfer Cash): tick the slips there."));
         AddTile("pk_register_txn", "Settled Slips Summary", (_, _) => Summary());
         AddTile("sim_view", "View Slip (Enter)", (_, _) => { if (Selected is { } r) Open(r); }, needsRow: true);
+        AddTile("sd_find", "Show Additional Transaction Detail",
+            (_, _) => new CreditCardTransactionDetailWindow { Owner = Owner }.ShowDialog(), needsRow: true);
         AddColumn("Card Holder Name", "CardHolderName", 100);
         AddColumn("Approval Number", "ApprovalNumber", 100);
         AddColumn("Bank Name", "BankName", 103);

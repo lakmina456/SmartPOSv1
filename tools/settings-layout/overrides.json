@@ -1,0 +1,510 @@
+{
+  "_replace_text": {
+    "HDPayroll Component:": "Payroll Component:",
+    "HDCRM Component:": "CRM Component:",
+    "Warn To Change HDAdmin Password": "Warn To Change Admin Password"
+  },
+  "invoice": {
+    "invoice@440,234": {
+      "key": "inv.add_quantity_total"
+    },
+    "invoice@131,165": {
+      "key": "cd.welcome",
+      "def": "Welcome"
+    },
+    "invoice@19,134": {
+      "pages": [
+        "InProgress",
+        "Complete"
+      ]
+    },
+    "invoice@227,341": {
+      "act": "color:cd.text_color"
+    },
+    "invoice@256,344": {
+      "ro": true
+    },
+    "invoice@30,341": {
+      "act": "font:cd.font"
+    },
+    "invoice@335,101": {
+      "act": "cdcopy"
+    }
+  },
+  "invoice.select_tax_definition": {
+    "invoice.select_tax_definition@536,38": {
+      "key": "inv.tax_picker.search"
+    },
+    "invoice.select_tax_definition@8,69": {
+      "act": "rows:taxes",
+      "cols": [
+        "Tax Name|Name|360",
+        "Tax %|Percent|120",
+        "Type|Type|200"
+      ]
+    },
+    "invoice.select_tax_definition@8,707": {
+      "sample": "count"
+    },
+    "invoice.select_tax_definition@603,728": {
+      "kind": "Green"
+    },
+    "invoice.select_tax_definition@684,728": {
+      "kind": "Green"
+    }
+  },
+  "printer.report_navigator": {
+    "printer.report_navigator@597,102": {
+      "key": "prn.report_picker.search"
+    },
+    "printer.report_navigator@210,133": {
+      "act": "rows:reports",
+      "cols": [
+        "Report Name|Name|260",
+        "Report Group|Group|150",
+        "Description|Description|220"
+      ]
+    },
+    "printer.report_navigator@469,456": {
+      "sample": "shown"
+    },
+    "printer.report_navigator@683,476": {
+      "kind": "Green"
+    },
+    "printer.report_navigator@764,476": {
+      "kind": "Green"
+    }
+  },
+  "currency": {
+    "currency@51,103": {
+      "radio_key": "cur.grouping",
+      "val": "indian",
+      "checked": true
+    },
+    "currency@51,135": {
+      "val": "western"
+    },
+    "currency@235,429": {
+      "radio_key": "cur.special_position",
+      "val": "left"
+    },
+    "currency@284,429": {
+      "val": "right",
+      "checked": true
+    },
+    "currency@113,166": {
+      "sample": "cur.amount",
+      "bold": true
+    },
+    "currency@395,101": {
+      "sample": "cur.price",
+      "bold": true
+    },
+    "currency@395,177": {
+      "sample": "cur.qty",
+      "bold": true
+    },
+    "currency@232,280": {
+      "sample": "cur.symbol",
+      "bold": true
+    },
+    "currency@233,460": {
+      "sample": "cur.special",
+      "bold": true
+    },
+    "currency@230,364": {
+      "sample": "value:cur.font"
+    },
+    "currency@232,399": {
+      "act": "font:cur.font"
+    }
+  },
+  "technical": {
+    "technical@39,345": {
+      "key": "tech.db_folder"
+    },
+    "technical@37,428": {
+      "key": "tech.temp_folder"
+    },
+    "technical@185,522": {
+      "key": "tech.rebuild_days",
+      "def": "7",
+      "num": true
+    },
+    "technical@861,120": {
+      "act": "folder:tech.cache_folder"
+    },
+    "technical@491,344": {
+      "act": "folder:tech.db_folder"
+    },
+    "technical@491,427": {
+      "act": "folder:tech.temp_folder"
+    }
+  },
+  "general": {
+    "general@251,141": {
+      "key": "gen.warn_admin_password"
+    },
+    "general@162,230": {
+      "key": "gen.back_days",
+      "num": true
+    },
+    "general@150,478": {
+      "sample": "scale_length"
+    }
+  },
+  "date": {
+    "date@93,89": {
+      "sample": "date"
+    },
+    "date@93,156": {
+      "sample": "time"
+    }
+  },
+  "backup": {
+    "backup@102,107": {
+      "sample": "value:bak.folder",
+      "text": "C:\\ProgramData\\SmartPOS\\BackUp"
+    },
+    "backup@15,133": {
+      "act": "folder:bak.folder"
+    }
+  },
+  "scale": {
+    "scale@86,68": {
+      "key": "ws.enabled"
+    },
+    "scale@154,106": {
+      "key": "ws.port"
+    },
+    "scale@120,150": {
+      "key": "ws.baud"
+    },
+    "scale@43,311": {
+      "radio_key": "ws.two_way",
+      "val": "True"
+    }
+  },
+  "code_format": {
+    "code_format@139,110": {
+      "key": "code.location",
+      "text": "",
+      "def": ""
+    },
+    "code_format@140,84": {
+      "sample": "code",
+      "text": ""
+    },
+    "code_format@140,139": {
+      "sample": "code.prefix",
+      "text": ""
+    },
+    "code_format@143,286": {
+      "sample": "code",
+      "text": ""
+    },
+    "code_format@145,308": {
+      "sample": "code.barcode",
+      "text": ""
+    },
+    "_extra": [
+      "F(K.Label, \"\", 195, 418, 80, 13, sample: \"code.year\")"
+    ]
+  },
+  "code_format.business_location_manager": {
+    "code_format.business_location_manager@467,88": {
+      "key": "code.location_picker.search"
+    },
+    "code_format.business_location_manager@8,119": {
+      "act": "rows:locations",
+      "cols": [
+        "Business Location|Name|360",
+        "Prefix|Prefix|120"
+      ]
+    },
+    "code_format.business_location_manager@8,456": {
+      "sample": "count"
+    }
+  },
+  "code_format.change_fiscal_year": {
+    "code_format.change_fiscal_year@138,68": {
+      "key": "code.fiscal_year"
+    },
+    "_extra": [
+      "F(K.Label, \"\", 138, 39, 120, 13, sample: \"code.year\")"
+    ]
+  },
+  "cloud.online_shop_server_url": {
+    "cloud.online_shop_server_url@23,62": {
+      "key": "shop.url"
+    }
+  },
+  "pole": {
+    "pole@121,114": {
+      "key": "pd.baud"
+    },
+    "pole@171,309": {
+      "def": "Welcome."
+    },
+    "pole@171,335": {
+      "def": "Thank You!"
+    },
+    "pole@171,361": {
+      "def": "Total"
+    },
+    "pole@171,387": {
+      "def": "Balance"
+    },
+    "pole@171,413": {
+      "def": "7",
+      "num": true
+    },
+    "pole@178,460": {
+      "def": "[Name]"
+    },
+    "pole@178,486": {
+      "def": "[Price:FormatString=SysCurrency]"
+    },
+    "pole@178,549": {
+      "key": "pd.measured_line1",
+      "def": "[Name]"
+    },
+    "pole@178,575": {
+      "key": "pd.measured_line2",
+      "def": "[TotalAmount:FormatString=SysCurrency] ([Price:FormatString=SysCurrency] / [MeasuringUnit])"
+    }
+  },
+  "ui": {
+    "ui@214,49": {
+      "act": "color:ui.normal_back"
+    },
+    "ui@214,77": {
+      "act": "color:ui.normal_text"
+    },
+    "ui@214,106": {
+      "act": "color:ui.alt_back"
+    },
+    "ui@214,134": {
+      "act": "color:ui.alt_text"
+    },
+    "ui@214,160": {
+      "act": "color:ui.sel_back"
+    },
+    "ui@214,187": {
+      "act": "color:ui.sel_text"
+    },
+    "ui@214,213": {
+      "act": "color:ui.empty_back"
+    },
+    "ui@446,49": {
+      "act": "color:ui.header_text"
+    },
+    "ui@446,77": {
+      "act": "color:ui.header_back"
+    },
+    "ui@430,111": {
+      "sample": "font:ui.header_font"
+    },
+    "ui@431,174": {
+      "sample": "font:ui.cell_font"
+    },
+    "ui@446,139": {
+      "act": "font:ui.header_font"
+    },
+    "ui@446,199": {
+      "act": "font:ui.cell_font"
+    },
+    "ui@525,242": {
+      "act": "set:ui.tool_size=25"
+    },
+    "ui@579,232": {
+      "act": "set:ui.tool_size=50"
+    },
+    "ui@654,223": {
+      "act": "set:ui.tool_size=75"
+    },
+    "ui@8,323": {
+      "act": "ui.preview"
+    },
+    "ui@511,52": {
+      "def": "True"
+    },
+    "ui@491,81": {
+      "def": "True"
+    }
+  },
+  "fa_setting": {
+    "fa_setting@28,93": {
+      "key": "fa.purchase",
+      "ro": true
+    },
+    "fa_setting@28,149": {
+      "key": "fa.sales",
+      "ro": true
+    },
+    "fa_setting@28,207": {
+      "key": "fa.purchase_return",
+      "ro": true
+    },
+    "fa_setting@28,263": {
+      "key": "fa.sales_return",
+      "ro": true
+    },
+    "fa_setting@28,312": {
+      "key": "fa.exchange",
+      "ro": true
+    },
+    "fa_setting@354,92": {
+      "act": "fa:fa.purchase"
+    },
+    "fa_setting@354,147": {
+      "act": "fa:fa.sales"
+    },
+    "fa_setting@354,206": {
+      "act": "fa:fa.purchase_return"
+    },
+    "fa_setting@354,261": {
+      "act": "fa:fa.sales_return"
+    },
+    "fa_setting@354,311": {
+      "act": "fa:fa.exchange"
+    }
+  },
+  "licenses": {
+    "licenses@312,43": {
+      "key": "lic.computer_id_view",
+      "sample": "computer_id",
+      "ro": true,
+      "text": ""
+    },
+    "licenses@227,76": {
+      "key": "lic.payroll"
+    },
+    "licenses@227,124": {
+      "key": "lic.crm"
+    },
+    "licenses@518,72": {
+      "key": "lic.payroll",
+      "act": "license:Payroll Component"
+    },
+    "licenses@518,120": {
+      "key": "lic.crm",
+      "act": "license:CRM Component"
+    }
+  },
+  "sms": {
+    "sms@85,94": {
+      "key": "sms.port"
+    },
+    "sms@127,139": {
+      "key": "sms.baud"
+    },
+    "sms@335,102": {
+      "key": "sms.gateway"
+    },
+    "sms@335,206": {
+      "key": "sms.url"
+    },
+    "sms@335,312": {
+      "key": "sms.post_template"
+    },
+    "sms@528,379": {
+      "key": "sms.gateway_country_code"
+    },
+    "sms@528,403": {
+      "key": "sms.gateway_mobile_length"
+    },
+    "sms@528,478": {
+      "key": "sms.byte_stream"
+    },
+    "sms@528,502": {
+      "key": "sms.break_english"
+    },
+    "sms@528,528": {
+      "key": "sms.break_other"
+    },
+    "sms@528,575": {
+      "key": "sms.password"
+    },
+    "sms@334,100": {
+      "key": "sms.promo_gateway"
+    },
+    "sms@334,203": {
+      "key": "sms.promo_url"
+    },
+    "sms@334,271": {
+      "key": "sms.promo_post"
+    },
+    "sms@334,309": {
+      "key": "sms.promo_post_template"
+    },
+    "sms@527,349": {
+      "key": "sms.promo_content_type"
+    },
+    "sms@527,373": {
+      "key": "sms.promo_country_code"
+    },
+    "sms@527,399": {
+      "key": "sms.promo_mobile_length"
+    },
+    "sms@527,424": {
+      "key": "sms.promo_unicode_format"
+    },
+    "sms@527,450": {
+      "key": "sms.promo_english_format"
+    },
+    "sms@527,478": {
+      "key": "sms.promo_byte_stream"
+    },
+    "sms@527,502": {
+      "key": "sms.promo_break_english"
+    },
+    "sms@527,528": {
+      "key": "sms.promo_break_other"
+    },
+    "sms@527,549": {
+      "key": "sms.promo_user"
+    },
+    "sms@527,576": {
+      "key": "sms.promo_password"
+    }
+  },
+  "online_shop": {
+    "online_shop@151,394": {
+      "key": "shop.slot1_from"
+    },
+    "online_shop@272,394": {
+      "key": "shop.slot1_to"
+    },
+    "online_shop@151,421": {
+      "key": "shop.slot2_from"
+    },
+    "online_shop@273,421": {
+      "key": "shop.slot2_to"
+    },
+    "online_shop@151,449": {
+      "key": "shop.slot3_from"
+    },
+    "online_shop@273,449": {
+      "key": "shop.slot3_to"
+    },
+    "online_shop@151,476": {
+      "key": "shop.slot4_from"
+    },
+    "online_shop@273,476": {
+      "key": "shop.slot4_to"
+    },
+    "online_shop@361,393": {
+      "act": "clear:shop.slot1_from,shop.slot1_to"
+    },
+    "online_shop@361,420": {
+      "act": "clear:shop.slot2_from,shop.slot2_to"
+    },
+    "online_shop@361,448": {
+      "act": "clear:shop.slot3_from,shop.slot3_to"
+    },
+    "online_shop@361,475": {
+      "act": "clear:shop.slot4_from,shop.slot4_to"
+    }
+  }
+}

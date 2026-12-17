@@ -135,9 +135,15 @@ It was re-measured against `HDPOS_Investigation/screenshots/01_Main_Billing_Scre
 - Set-Up pages 2 to 4, Settings and DashBoard (`17_SetUp_Page2` to `21_Dashboard_About`): a simple list page is a
   `TablePageSpec` in `Views/SetUpListSpecs.cs` drawn by `Views/TablePageView.cs`; add a spec there rather than a new
   view. Other pages are in `Views/SetUpPages2.cs` and `Views/SetUpPages34.cs` (shared `SidePane`, `PageBits`), charts
-  in `Views/ChartControl.cs`. Every settings dialog is data in `Views/SettingsDialogs.cs` (`SDialog` / `STab` /
-  `SGroup` / `SCheck`...) drawn by `SettingsWindow`; values live in `Models/AppSettings.cs` (keys like
-  `inv.customer_mandatory`), so read a setting through `StoreData.Settings`, never a copy. DashBoard and About Us
+  in `Views/ChartControl.cs`. The Settings tiles that are forms (Invoice, Printer, Currency, Technical, General, Date,
+  Backup, Weighing Scale, Code Format, Cloud, Pole Display, User Interface, Online Shop, FA Setting, SMS, Additional
+  Licenses) and their child dialogs are drawn by `SettingsFormWindow` (`Views/SettingsForms.cs`) from
+  `Views/SettingsLayouts.cs`, which `tools/settings-layout/settings_gen.py` generates from
+  `HDPOS_Investigation/screenshots/19_Settings_Deep` (captured window coordinates, enable rules, popups). Never edit
+  `SettingsLayouts.cs` by hand: change `tools/settings-layout/overrides.json` (keys, actions, samples, SmartPOS texts)
+  and run the generator again. The manager tiles (Email, the eight Fields pages, Rearrange, Category Tree) stay in
+  `Views/SettingsDialogs.cs`; the old `SDialog` data there is only a fallback. Values live in `Models/AppSettings.cs`
+  (keys like `inv.customer_mandatory`), so read a setting through `StoreData.Settings`, never a copy. DashBoard and About Us
   are in `Views/DashboardAboutWindows.cs`. Their tiles (`chq_*`, `fa_*`, `tx_*`, `db_*`, `sg_*`) are drawn by
   `python3 Assets/Toolbar/make_icons.py setup2`.
 - Pay Now and Receive Payment share one set of payment tabs: `Views/PaymentTabs` (UserControl, `TabOrder` picks

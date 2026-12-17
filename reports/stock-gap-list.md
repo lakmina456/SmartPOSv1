@@ -34,3 +34,6 @@ Not built or run, so **untested** until built on Windows. Screenshots are 1019 p
 - Warehouse Management: no radio is chosen in 0076; Show All is the default (it matches the 3 rows listed there).
 - Scanning an item already on a correction adds 1 to its count (not visible in the reference).
 - Stock ledger printing is not built.
+
+### Billing, dialogs and printing pass (17 Dec 2026, compiled 0 errors / 0 warnings, not run)
+- Closed: stock correction and stock transfer print a slip on save and print (F120). Sending a transfer by email is still not built.

@@ -56,7 +56,9 @@ internal static class FormBits
         var b = new Button
         {
             ToolTip = tip, Width = 34, Height = 34, Margin = new Thickness(0, 0, 3, 0), Padding = new Thickness(1),
-            Content = new Image { Source = new System.Windows.Media.Imaging.BitmapImage(new Uri($"pack://application:,,,/Assets/Toolbar/{icon}.png")) },
+            // WindowToolTile binds its Image to Content (a path string) and its disabled image to Tag, like RecordManagerView.AddTile.
+            Content = $"/Assets/Toolbar/{icon}.png",
+            Tag = $"/Assets/Toolbar/{icon}_off.png",
         };
         b.SetResourceReference(FrameworkElement.StyleProperty, "WindowToolTile");
         b.Click += click;

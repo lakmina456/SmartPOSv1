@@ -164,9 +164,15 @@ public sealed partial class StoreData
             SalesExecutive = salesExecutive.Trim(),
             Note = note.Trim(),
         };
+        invoice.ApplyRoundOff(RoundOffFor(invoice.Total));
+        if (invoice.RoundOff != 0)
+            RecordRoundOff(savedAt, invoice.RoundOff, $"Round off on Sales Invoice {number}", "Customer", invoice.Customer, number);
         Invoices.Add(invoice);
         NextInvoiceNumber++;
         MoveInvoiceStock(invoice, -1, "SALES", savedAt);
+        // Gift cards pay in full (no change comes off them), so their balance goes down by the tender.
+        foreach (var tender in tenders.Where(t => t.Mode == "Gift Card" && t.GiftCardNumber.Length > 0))
+            UseGiftCard(tender.GiftCardNumber, tender.Amount, number, savedAt);
 
         // Change comes out of the cash tendered first; only what stays with the shop is recorded against the invoice.
         var change = returnable;
@@ -185,6 +191,7 @@ public sealed partial class StoreData
                 invoice.AddPayment(tender with { Amount = Math.Min(kept, invoice.PendingAmount), InRegister = intoRegister });
         }
         if (returnableAsAdvance && returnable > 0 && known is not null) known.AdvanceAmount += returnable;
+        if (known is not null) RefreshLoyaltyPoints(known);
         invoice.TenderedAmount = tenders.Where(t => t.Mode != "Discount").Sum(t => t.Amount);
         invoice.ChangeDue = returnableAsAdvance ? 0 : Math.Max(0, returnable);
         if (!delivered) invoice.SetDelivered(false);
@@ -225,9 +232,12 @@ public sealed partial class StoreData
     /// where it belongs. Money left over after the invoices is the returnable balance; it can be kept as the customer's advance.
     /// </summary>
     public string ReceiveCustomerPayment(Customer customer, IReadOnlyList<(SavedInvoice Invoice, decimal Amount)> allocations,
-        IReadOnlyList<InvoicePayment> tenders, CashRegisterInfo register, DateTime at, decimal returnable, bool returnableAsAdvance)
+        IReadOnlyList<InvoicePayment> tenders, CashRegisterInfo register, DateTime at, decimal returnable, bool returnableAsAdvance,
+        string note = "")
     {
         var receipt = TakeReceiptNumber(register.Location);
+        foreach (var tender in tenders.Where(t => t.Mode == "Gift Card" && t.GiftCardNumber.Length > 0))
+            UseGiftCard(tender.GiftCardNumber, tender.Amount, receipt, at);
         foreach (var tender in tenders) ApplyTender(register, tender, customer, at);
         if (returnable > 0)
         {
@@ -243,6 +253,8 @@ public sealed partial class StoreData
                 ReceiptNumber = receipt,
                 InRegister = singleCash,
             });
+        Receipts.Add(new CustomerReceipt(receipt, at, customer, register, tenders, allocations.Where(a => a.Amount > 0).ToList(),
+            returnable, returnableAsAdvance, note));
         return receipt;
     }
 
@@ -271,6 +283,9 @@ public sealed partial class StoreData
         if (record.IsAdvanceRefund && record.CustomerInfo is { } adv && adv.AdvanceAmount < record.ReturnAmount)
             throw new InvalidOperationException(
                 $"The advance from {record.Number} has already been spent, so the return cannot be deleted.");
+        if (record.IsGiftCardRefund && FindGiftCard(record.GiftCardNumber) is { } card && card.Number("GiftCardBalance") < card.Number("GiftCardAmount"))
+            throw new InvalidOperationException(
+                $"Gift card {record.GiftCardNumber} from {record.Number} has already been used, so the return cannot be deleted.");
         if (record.Invoice is { } invoice)
             foreach (var item in record.Items.Where(i => i.SourceIndex >= 0)) invoice.UndoReturn(item.SourceIndex, item.Line.Quantity);
         ApplyReturnRefund(record, FindRegister(record.CashRegister), -1);
@@ -279,9 +294,22 @@ public sealed partial class StoreData
     }
 
     /// <summary>direction +1 pays the refund out; -1 takes it back (delete).</summary>
-    private static void ApplyReturnRefund(SalesReturnRecord record, CashRegisterInfo? register, int direction)
+    private void ApplyReturnRefund(SalesReturnRecord record, CashRegisterInfo? register, int direction)
     {
         var amount = record.ReturnAmount * direction;
+        if (record.IsGiftCardRefund)
+        {
+            // Issue GiftCard: a new gift card for the return amount (Set-Up > Gift Cards); deleting the return removes it again.
+            if (direction > 0)
+            {
+                if (record.GiftCardNumber.Length == 0) record.GiftCardNumber = NewGiftCardCode();
+                IssueGiftCard(record.GiftCardNumber, record.ReturnAmount, "Sales Return Gift Card",
+                    record.BusinessLocation.Length > 0 ? record.BusinessLocation : Locations[0].ShopName, record.Date, null, record.Number);
+            }
+            else if (FindGiftCard(record.GiftCardNumber) is { } issued)
+                HiddenTable(HiddenTables.GiftCards).Remove(issued);
+            return;
+        }
         if (record.IsCashRefund)
         {
             if (register is null) return;
@@ -292,7 +320,7 @@ public sealed partial class StoreData
         if (record.CustomerInfo is not { } customer) return;
         if (record.IsStoreCreditRefund) customer.StoreCredit += amount;
         else if (record.IsAdvanceRefund) customer.AdvanceAmount += amount;
-        // GiftCard / Cheque / Bank Transfer: recorded on the return only until those ledgers exist.
+        // Cheque / Bank Transfer: recorded on the return only until those ledgers exist.
     }
 
     /// <summary>
@@ -382,6 +410,8 @@ public sealed partial class StoreData
     {
         invoice.Cancel(DateTime.Now);
         ReverseRegisterMoney(invoice);
+        RefundGiftCards(invoice);
+        if (invoice.CustomerInfo is { } customer) RefreshLoyaltyPoints(customer);
         MoveInvoiceStock(invoice, +1, "SALES CANCEL", invoice.CanceledAt ?? DateTime.Now);
     }
 
@@ -392,6 +422,7 @@ public sealed partial class StoreData
         if (!invoice.IsCanceled)
         {
             ReverseRegisterMoney(invoice);
+            RefundGiftCards(invoice);
             MoveInvoiceStock(invoice, +1, "SALES DELETE", DateTime.Now);
         }
         Invoices.Remove(invoice);
@@ -438,6 +469,14 @@ public sealed partial class StoreData
                 entries.Add(new LedgerEntry(record.Date, 0, record.ReturnAmount, $"Cash refund for {record.Number}", "Payment Refund"));
         }
         return entries.OrderBy(e => e.Date).ToList();
+    }
+
+    /// <summary>A cancelled or deleted invoice puts what its gift cards paid back on them.</summary>
+    private void RefundGiftCards(SavedInvoice invoice)
+    {
+        foreach (var payment in invoice.Payments.Where(p => p.Mode == "Gift Card" && p.GiftCardNumber.Length > 0 && p.ReceiptNumber.Length == 0))
+            if (FindGiftCard(payment.GiftCardNumber) is not null)
+                RefundToGiftCard(payment.GiftCardNumber, payment.Amount, invoice.Number, DateTime.Now);
     }
 
     private void ReverseRegisterMoney(SavedInvoice invoice)

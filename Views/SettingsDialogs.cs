@@ -340,9 +340,10 @@ public static class SettingsDialogs
     {
         switch (id)
         {
-            case "email": new TablePageWindow(store, SetUpListSpecs.EmailSettings(), 760, 420) { Owner = owner }.ShowDialog(); return;
-            case "fa_fields": Fields(owner, store, "fa_user_fields", "Manage FA User Field"); return;
-            case "item_fields": Fields(owner, store, "item_user_fields", "Manage Item User Field", item: true); return;
+            // Sizes of the manager windows are the captured ones (19_Settings_Deep/*/NOTES.md), frame included.
+            case "email": new TablePageWindow(store, SetUpListSpecs.EmailSettings(), 713, 573) { Owner = owner }.ShowDialog(); return;
+            case "fa_fields": Fields(owner, store, "fa_user_fields", "Manage FA User Field", width: 904, height: 448); return;
+            case "item_fields": Fields(owner, store, "item_user_fields", "Manage Item User Field", item: true, width: 898, height: 442); return;
             case "customer_fields": Fields(owner, store, "customer_user_fields", "Manage Customer User Field"); return;
             case "supplier_fields": Fields(owner, store, "supplier_user_fields", "Manage Supplier User Field"); return;
             case "customer_item_fields": Fields(owner, store, "customer_item_user_fields", "Manage Customer Item User Field"); return;
@@ -353,15 +354,16 @@ public static class SettingsDialogs
                 if (rearrange is null) MessageWindow.ShowInfo(owner, "Information", "Open Rearrange from Set-Up > Settings.");
                 else rearrange();
                 return;
-            case "category_tree": new CategoryTreeWindow(store) { Owner = owner }.ShowDialog(); return;
-            case "licenses": new AdditionalLicensesWindow() { Owner = owner }.ShowDialog(); return;
+            case "category_tree": new CategoryTreeWindow(store) { Owner = owner, Width = 830, Height = 464 }.ShowDialog(); return;
         }
+        // Every other tile is drawn from its 19_Settings_Deep capture (Views/SettingsLayouts.cs, Views/SettingsForms.cs).
+        if (SettingsFormWindow.Open(owner, store, id)) return;
         if (Dialog(store, id) is { } dialog) new SettingsWindow(store, dialog) { Owner = owner }.ShowDialog();
         else MessageWindow.ShowInfo(owner, "Information", "This setting is not built yet.");
     }
 
-    private static void Fields(Window owner, StoreData store, string table, string title, bool item = false) =>
-        new TablePageWindow(store, SetUpListSpecs.UserFields(table, title, item), 980, 460) { Owner = owner }.ShowDialog();
+    private static void Fields(Window owner, StoreData store, string table, string title, bool item = false, double width = 768, double height = 411) =>
+        new TablePageWindow(store, SetUpListSpecs.UserFields(table, title, item), width, height) { Owner = owner }.ShowDialog();
 
     /// <summary>12,34,56,789.00 with the dialog's current choices (0174).</summary>
     private static string Amount(Func<string, string> v, string decimalsKey, string symbolKey = "", string positionKey = "")
@@ -938,9 +940,14 @@ public sealed class CategoryTreeWindow : DialogBase
     private readonly ListBox _available = new(), _selected = new();
     private List<string> _order = [];
 
-    public CategoryTreeWindow(StoreData store)
+    private readonly bool _isPicker;
+
+    /// <param name="isPicker">Category Tree picker (Pictorial Billing's Category "...", the Item Manager picker's tree
+    /// tile): OK (F8) / Cancel at the bottom instead of Close, and OK returns the selected tree.</param>
+    public CategoryTreeWindow(StoreData store, bool isPicker = false)
     {
         _store = store;
+        _isPicker = isPicker;
         Title = "Category Tree Manager";
         Width = 560; Height = 300;
         SizeToContent = SizeToContent.Manual;
@@ -977,9 +984,9 @@ public sealed class CategoryTreeWindow : DialogBase
         var parts = new UIElement[] { _trees.Root, Titled("Available Fields :", _available), add, Titled("Selected Order :", _selected), side };
         for (var i = 0; i < parts.Length; i++) { Grid.SetColumn(parts[i], i); lists.Children.Add(parts[i]); }
 
-        var close = FormBits.Green("Close", 70, (_, _) => Close(), cancel: true);
-        close.HorizontalAlignment = HorizontalAlignment.Right;
-        close.Margin = new Thickness(4);
+        var close = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(4) };
+        if (isPicker) close.Children.Add(FormBits.Green("OK (F8)", 70, (_, _) => Accept()));
+        close.Children.Add(FormBits.Green(isPicker ? "Cancel" : "Close", 70, (_, _) => Close(), cancel: true));
         var root = new DockPanel();
         DockPanel.SetDock(tools, Dock.Top);
         DockPanel.SetDock(close, Dock.Bottom);
@@ -1057,7 +1064,18 @@ public sealed class CategoryTreeWindow : DialogBase
         _trees.Grid.SelectedItem = tree;
     }
 
-    protected override void Accept() => Save();
+    /// <summary>Picker mode: the tree picked with OK, and its field order (for example Category > Brand > Type).</summary>
+    public string? PickedTree { get; private set; }
+    public IReadOnlyList<string> PickedOrder { get; private set; } = [];
+
+    protected override void Accept()
+    {
+        if (!_isPicker) { Save(); return; }
+        if (Tree is not { } tree) { MessageWindow.ShowInfo(this, "Information", "Please select a category tree."); return; }
+        PickedTree = tree.Text("Name");
+        PickedOrder = tree.Raw("Order") is List<string> order ? [.. order] : ["Category"];
+        DialogResult = true;
+    }
 }
 
 /// <summary>Additional Licenses (0203): this computer's id and a key box with Apply for each add-on component.</summary>

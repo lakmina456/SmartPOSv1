@@ -61,7 +61,10 @@ public sealed partial class StoreData
         foreach (var invoice in Invoices.Where(i => i.CustomerInfo == customer || i.Customer == customer.Name))
         {
             if (customer.EnrollmentDate is { } since && invoice.SavedAt.Date < since.Date) continue;
-            var points = Math.Floor(invoice.Total / LoyaltyAmountPerPoint);
+            // Set-Up > Loyalty Points: the active setting's invoice and flat ranges; without one, 1 point per 100.
+            var points = ActiveLoyaltySetting(invoice.SavedAt, customer.Group) is not null
+                ? Math.Floor(LoyaltyPointsFor(invoice.Total, invoice.SavedAt, customer.Group))
+                : Math.Floor(invoice.Total / LoyaltyAmountPerPoint);
             if (points <= 0) continue;
             list.Add(new LoyaltyTransaction(invoice.BusinessLocation.Length > 0 ? invoice.BusinessLocation : Locations[0].ShopName,
                 customer.Name, invoice.SavedAt, points, 0, 0, $"Points earned on invoice {invoice.Number}"));
@@ -69,7 +72,40 @@ public sealed partial class StoreData
                 list.Add(new LoyaltyTransaction(invoice.BusinessLocation.Length > 0 ? invoice.BusinessLocation : Locations[0].ShopName,
                     customer.Name, invoice.CanceledAt ?? invoice.SavedAt, 0, points, 0, $"Points taken back: invoice {invoice.Number} cancelled"));
         }
+        list.AddRange(_loyaltyMoves.Where(t => t.Customer == customer).Select(t => t.Transaction));
         return list.OrderBy(t => t.Date).ToList();
+    }
+
+    /// <summary>Redemptions and adjustments made in Customer Manager; invoices give the rest of the transactions.</summary>
+    private readonly List<(Customer Customer, LoyaltyTransaction Transaction)> _loyaltyMoves = [];
+
+    /// <summary>
+    /// Customer Manager "Redeem Loyalty Points": turns points into store credit at the Loyalty Redemption Setting's
+    /// rate (Set-Up > Loyalty Points), which Pay Now's Store Credit tab then spends. Returns the store credit added.
+    /// </summary>
+    public decimal RedeemLoyaltyPoints(Customer customer, decimal points, DateTime at)
+    {
+        if (CannotRedeemLoyalty(customer, points) is { } reason) throw new InvalidOperationException(reason);
+        var credit = StoreCreditForPoints(points);
+        if (credit <= 0) throw new InvalidOperationException($"{points:0.##} points are worth no store credit at the redemption setting's rate.");
+        customer.StoreCredit += credit;
+        _loyaltyMoves.Add((customer, new LoyaltyTransaction(Locations[0].ShopName, customer.Name, at, 0, 0, points,
+            $"Redeemed for {credit:N2} store credit")));
+        RefreshLoyaltyPoints(customer);
+        return credit;
+    }
+
+    /// <summary>Customer Manager "Adjust Loyalty Points": adds (plus) or takes away (minus) points, with a reason.</summary>
+    public void AdjustLoyaltyPoints(Customer customer, decimal change, string reason, DateTime at)
+    {
+        if (!customer.IsLoyaltyEnrolled) throw new InvalidOperationException($"{customer.Name} is not enrolled for loyalty points.");
+        if (change == 0) throw new InvalidOperationException("Enter the points to add (plus) or take away (minus).");
+        if (change < 0 && -change > customer.LoyaltyPoints)
+            throw new InvalidOperationException($"{customer.Name} has only {customer.LoyaltyPoints:0.##} points, so {-change:0.##} cannot be taken away.");
+        var narration = reason.Trim().Length > 0 ? $"Adjusted: {reason.Trim()}" : "Adjusted";
+        _loyaltyMoves.Add((customer, new LoyaltyTransaction(Locations[0].ShopName, customer.Name, at,
+            change > 0 ? change : 0, change < 0 ? -change : 0, 0, narration)));
+        RefreshLoyaltyPoints(customer);
     }
 
     public void RefreshLoyaltyPoints(Customer customer) =>

@@ -478,12 +478,13 @@ public static class SetUpListSpecs
         var s = new TablePageSpec(table, title, "User Field").Std();
         s.Gap().Tile("st_columns", "Rearrange User Fields").Tile("rp_reload", "Refresh User Field Definition");
         if (item) s.Tile("st_export", "Export User Field Values").Tile("st_import", "Import User Field Values");
-        s.Col("Field Name", "FieldName", 150, required: true);
+        // Column widths: 19_Settings_Deep/11_FA_Fields grid header (Field Name 120 ... Current Definition Date about 100).
+        s.Col("Field Name", "FieldName", 120, required: true);
         if (item) s.Col("Display Text", "DisplayText", 140);
-        s.Col("Field Type", "FieldType", 120, options: ["Text", "Number", "Date", "Yes / No", "Lookup Value"], def: "Text")
-            .Col("Display Index", "DisplayIndex", 100, CellKind.Number).Col("Is New Field", "IsNewField", 100, CellKind.Center, edit: null, def: true)
-            .Col("Rename Field Name", "RenameFieldName", 140).Col("Current Version", "CurrentVersion", 110, CellKind.Number, edit: null, def: 1m)
-            .Col("Current Definition Date", "CurrentDefinitionDate", 160, format: D, edit: null, def: DateTime.Today);
+        s.Col("Field Type", "FieldType", 122, options: ["Text", "Number", "Date", "Yes / No", "Lookup Value"], def: "Text")
+            .Col("Display Index", "DisplayIndex", 139, CellKind.Number).Col("Is New Field", "IsNewField", 128, CellKind.Center, edit: null, def: true)
+            .Col("Rename Field Name", "RenameFieldName", 120).Col("Current Version", "CurrentVersion", 158, CellKind.Number, edit: null, def: 1m)
+            .Col("Current Definition Date", "CurrentDefinitionDate", 100, format: D, edit: null, def: DateTime.Today);
         return s;
     }
 

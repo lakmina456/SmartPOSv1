@@ -100,11 +100,11 @@ public sealed class AppSettings
         ("inv.purchase_price_add_percent", "0"), ("inv.pictorial_scan", "True"), ("inv.first_control", "Barcode"),
         ("inv.drawer_commands", "27,112,48,55,121"),
         // Currency (0174)
-        ("cur.decimals", "2"), ("cur.grouping", "indian"), ("cur.price_decimals", "2"), ("cur.qty_decimals", "2"),
+        ("cur.decimals", "2"), ("cur.grouping", "indian"), ("cur.price_decimals", ""), ("cur.qty_decimals", ""),
         ("cur.symbol", ""), ("cur.position", "right"), ("cur.special_symbol", ""), ("cur.special_position", "right"),
         ("cur.font", "Verdana, 8.25, style=Regular"),
         // Technical (0175, 0176)
-        ("tech.pictures", "database"), ("tech.quality", "medium"), ("tech.cache", "True"), ("tech.cache_folder", "ImageCache"),
+        ("tech.pictures", "database"), ("tech.quality", "low"), ("tech.cache", "True"), ("tech.cache_folder", "ImageCache"),
         ("tech.cache_size", "1000"), ("tech.cache_days", "30"), ("tech.barcode", "code128"), ("tech.log_days", "30"),
         ("tech.delete_log_days", "30"), ("tech.keep_log", "False"),
         // General (0177-0184)
@@ -120,18 +120,19 @@ public sealed class AppSettings
         // Date (0185), Backup (0186)
         ("date.format", "dd/MM/yyyy"), ("date.time", "hh:mm tt"),
         ("bak.on_close", "True"), ("bak.keep", "10"), ("bak.folder", @"C:\SmartPOS\Backup"),
-        // Weighing scale (0188), pole display (0197)
-        ("ws.port", "COM1"), ("ws.baud", "110"), ("ws.data_bits", "5"), ("ws.parity", "Even"), ("ws.stop_bits", "1"),
+        // Weighing scale, pole display: 19_Settings_Deep/08_Weighing_Scale and 18_Pole_Display (the values their enable rules show)
+        ("ws.port", "COM3"), ("ws.baud", "2400"), ("ws.data_bits", "8"), ("ws.parity", "None"), ("ws.stop_bits", "1"),
         ("ws.handshake", "None"), ("ws.allow_change", "True"),
-        ("pd.port", "COM1"), ("pd.baud", "9600"), ("pd.data_bits", "8"), ("pd.parity", "None"), ("pd.stop_bits", "1"),
-        ("pd.handshake", "None"), ("pd.welcome", "Welcome"), ("pd.thanks", "Thank you"), ("pd.total", "Total"),
-        ("pd.balance", "Balance"), ("pd.wait", "5"), ("pd.line1", "[ITEMNAME]"), ("pd.line2", "[QTY] x [PRICE] = [TOTAL]"),
+        ("pd.port", "COM3"), ("pd.baud", "9600"), ("pd.data_bits", "8"), ("pd.parity", "None"), ("pd.stop_bits", "1"),
+        ("pd.handshake", "None"), ("pd.welcome", "Welcome."), ("pd.thanks", "Thank You!"), ("pd.total", "Total"),
+        ("pd.balance", "Balance"), ("pd.wait", "7"), ("pd.line1", "[Name]"), ("pd.line2", "[Price:FormatString=SysCurrency]"),
+        ("pd.measured_line1", "[Name]"), ("pd.measured_line2", "[TotalAmount:FormatString=SysCurrency] ([Price:FormatString=SysCurrency] / [MeasuringUnit])"),
         // Code format (0189)
         ("code.type", "Advance Booking"), ("code.prefix", "-AB"), ("code.min_length", "5"), ("code.start", "00001"),
-        // User Interface (0198)
-        ("ui.normal_back", "White"), ("ui.normal_text", "Black"), ("ui.alt_back", "SteelBlue"), ("ui.alt_text", "White"),
-        ("ui.sel_back", "Navy"), ("ui.sel_text", "White"), ("ui.empty_back", "WhiteSmoke"), ("ui.header_text", "Black"),
-        ("ui.header_back", "Gainsboro"), ("ui.header_font", "Verdana, 12, style=Bold"), ("ui.cell_font", "Verdana, 18, style=Bold"),
+        // User Interface: 19_Settings_Deep/19_User_Interface screenshot
+        ("ui.normal_back", "#FFFFFF"), ("ui.normal_text", "#000000"), ("ui.alt_back", "#B0C4DE"), ("ui.alt_text", "#000000"),
+        ("ui.sel_back", "#0000FF"), ("ui.sel_text", "#FFFFFF"), ("ui.empty_back", "#D3D3D3"), ("ui.header_text", "#808080"),
+        ("ui.header_back", "#D7E2E4"), ("ui.header_font", "Verdana, 12, style=Bold"), ("ui.cell_font", "Verdana, 18, style=Bold"),
         ("ui.tool_size", "40"), ("ui.resize_columns", "True"), ("ui.remember_sizes", "True"),
         // Online shop (0199), FA settings (0200)
         ("shop.url", ""), ("shop.prefix", "ONLC"), ("shop.start", "1"),

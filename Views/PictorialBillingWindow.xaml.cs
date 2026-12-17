@@ -20,14 +20,17 @@ public partial class PictorialBillingWindow : Window
     private readonly BillingViewModel _vm;
     private List<Product> _filtered = [];
     private int _page;
-    private string? _category;
+    private readonly List<string> _levelValues = [];
+    private readonly System.Collections.ObjectModel.ObservableCollection<FilterOption> _filterOptions = [];
+    private IReadOnlyList<string> _order = ["Category", "Brand", "Type"];
+    private int _level;
 
     public PictorialBillingWindow(BillingViewModel vm)
     {
         InitializeComponent();
         _vm = vm;
         DataContext = vm;
-        CategoryBar.ItemsSource = vm.ProductCategories;
+        _order = vm.CategoryTreeOrder("Default");
         vm.InvoiceSaved += Vm_InvoiceSaved;
         Closed += (_, _) => vm.InvoiceSaved -= Vm_InvoiceSaved;
         Filter();
@@ -45,8 +48,10 @@ public partial class PictorialBillingWindow : Window
     private void Filter()
     {
         var q = SearchBox.Text.Trim();
+        var ticked = _filterOptions.Where(o => o.IsChecked).Select(o => o.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
         IEnumerable<Product> items = _vm.Products.Where(p =>
-            (_category is null || p.Category == _category) &&
+            Enumerable.Range(0, _levelValues.Count).All(i => string.Equals(FieldOf(p, _order[i]), _levelValues[i], StringComparison.OrdinalIgnoreCase)) &&
+            (ticked.Count == 0 || ticked.Contains(FieldOf(p, _order[0]))) &&
             (q.Length == 0 || p.Name.Contains(q, StringComparison.OrdinalIgnoreCase) || p.Code.Contains(q, StringComparison.OrdinalIgnoreCase)));
         items = DisplayByCombo.SelectedIndex switch
         {
@@ -95,25 +100,118 @@ public partial class PictorialBillingWindow : Window
         AddProduct(p);
     }
 
-    private void ShowAll_Click(object sender, RoutedEventArgs e)
+    // ================= Hierarchy filter (behaviour_map/21) =================
+
+    /// <summary>Show Hierarchy Filter: the 200-wide panel with the ticked list of the current level (Category first).</summary>
+    private void ToggleFilterPanel_Click(object sender, RoutedEventArgs e)
     {
-        _category = null;
+        FilterPanel.Visibility = FilterPanel.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+        if (FilterPanel.Visibility == Visibility.Visible) FillFilterList();
+    }
+
+    /// <summary>Show Categories by level: the strip of the first level's values (Category in the Default tree).</summary>
+    private void Categories_Click(object sender, RoutedEventArgs e)
+    {
+        if (CategoryBar.Visibility == Visibility.Visible && _level == 0)
+        {
+            CategoryBar.Visibility = Visibility.Collapsed;
+            return;
+        }
+        _level = 0;
+        _levelValues.Clear();
+        ShowLevelBar();
+    }
+
+    /// <summary>The next level of the tree under the value picked on the strip (Brand within a Category, then Type).</summary>
+    private void SubCategories_Click(object sender, RoutedEventArgs e)
+    {
+        if (_levelValues.Count == 0)
+        {
+            MessageWindow.ShowInfo(this, "Information", $"Please select a {_order[0]} first.");
+            return;
+        }
+        if (_level + 1 >= _order.Count) return;
+        _level++;
+        ShowLevelBar();
+    }
+
+    private void ShowLevelBar()
+    {
+        CategoryBar.ItemsSource = ItemsAboveLevel().Select(p => FieldOf(p, _order[_level])).Where(v => v.Length > 0)
+            .Distinct(StringComparer.OrdinalIgnoreCase).Order(StringComparer.OrdinalIgnoreCase).ToList();
+        CategoryBar.Visibility = Visibility.Visible;
+    }
+
+    private void Category_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as Button)?.Content is not string value) return;
+        while (_levelValues.Count > _level) _levelValues.RemoveAt(_levelValues.Count - 1);
+        _levelValues.Add(value);
+        Filter();
+    }
+
+    /// <summary>Items that match the values picked on the levels above the current one.</summary>
+    private IEnumerable<Product> ItemsAboveLevel() =>
+        _vm.Products.Where(p => Enumerable.Range(0, Math.Min(_level, _levelValues.Count))
+            .All(i => string.Equals(FieldOf(p, _order[i]), _levelValues[i], StringComparison.OrdinalIgnoreCase)));
+
+    private static string FieldOf(Product p, string field) => field switch
+    {
+        "Brand" => p.Brand,
+        "Type" => p.ItemType,
+        "Unit" => p.Unit,
+        _ => p.Category,
+    };
+
+    private void FillFilterList()
+    {
+        LevelHeading.Text = _order[0];
+        var ticked = _filterOptions.Where(o => o.IsChecked).Select(o => o.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        _filterOptions.Clear();
+        foreach (var name in _vm.Products.Select(p => FieldOf(p, _order[0])).Where(v => v.Length > 0)
+                     .Distinct(StringComparer.OrdinalIgnoreCase).Order(StringComparer.OrdinalIgnoreCase))
+            _filterOptions.Add(new FilterOption(name) { IsChecked = ticked.Contains(name) });
+        FilterList.ItemsSource = _filterOptions;
+    }
+
+    private void FilterOption_Click(object sender, RoutedEventArgs e) => Filter();
+
+    /// <summary>Refresh Filters: reloads the panel's list from the catalog (items added in Set-Up show up).</summary>
+    private void RefreshFilters_Click(object sender, RoutedEventArgs e)
+    {
+        FillFilterList();
+        Filter();
+    }
+
+    /// <summary>Unselect All: clears every tick and the picked levels, so all items show again.</summary>
+    private void UnselectAll_Click(object sender, RoutedEventArgs e)
+    {
+        foreach (var o in _filterOptions) o.IsChecked = false;
+        _levelValues.Clear();
+        _level = 0;
         SearchBox.Text = "";
         CategoryBar.Visibility = Visibility.Collapsed;
         Filter();
     }
 
-    private void Categories_Click(object sender, RoutedEventArgs e) =>
-        CategoryBar.Visibility = CategoryBar.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
-
-    private void Category_Click(object sender, RoutedEventArgs e)
+    /// <summary>"..." beside Select Category Tree: Category Tree Manager as a picker (behaviour_map/21).</summary>
+    private void TreeLookup_Click(object sender, RoutedEventArgs e)
     {
-        _category = (sender as Button)?.Content as string;
-        Filter();
+        if (_vm.PickCategoryTree() is { } picked) TreeBox.Text = picked.Tree;
     }
 
-    private void SubCategories_Click(object sender, RoutedEventArgs e) =>
-        MessageWindow.ShowInfo(this, Title, "Sub categories are not built yet.");
+    /// <summary>Apply: the picked tree's field order becomes the levels of the filter panel and the strip.</summary>
+    private void ApplyTree_Click(object sender, RoutedEventArgs e)
+    {
+        _order = _vm.CategoryTreeOrder(TreeBox.Text);
+        if (_order.Count == 0) _order = ["Category"];
+        _levelValues.Clear();
+        _level = 0;
+        foreach (var o in _filterOptions) o.IsChecked = false;
+        if (FilterPanel.Visibility == Visibility.Visible) FillFilterList();
+        if (CategoryBar.Visibility == Visibility.Visible) ShowLevelBar();
+        Filter();
+    }
 
     private void SizeCombo_SelectionChanged(object sender, SelectionChangedEventArgs e) =>
         TileWidth = SizeCombo.SelectedIndex switch { 1 => 132.0, 2 => 72.0, _ => 96.0 };
@@ -154,11 +252,13 @@ public partial class PictorialBillingWindow : Window
         ItemNameBox.Clear();
     }
 
+    /// <summary>Item "..." (behaviour_map/21): Item Manager opens as a picker; the picked item is added.</summary>
     private void ItemLookup_Click(object sender, RoutedEventArgs e)
     {
-        SearchBox.Text = ItemNameBox.Text.Trim();
-        Filter();
-        ProductList.Focus();
+        if (_vm.PickItem(ItemNameBox.Text.Trim()) is not { } product) return;
+        AddProduct(product);
+        ItemNameBox.Clear();
+        ItemNameBox.Focus();
     }
 
     // ================= Keys and closing =================

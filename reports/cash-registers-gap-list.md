@@ -28,3 +28,14 @@ Not built or run, so **untested** until built on Windows. Screenshots are 1019 p
 - A register cannot be renamed on Edit, because saved invoices keep the register's name.
 - Transaction columns past the right edge of 0082 (Company Name, Narration, Document Number) are guesses.
 - Printing the cash register amount is not built.
+
+### From the behaviour map (13 Dec 2026, unverified)
+- Cash Transfer: Save & Print does not print (BM-6); the empty-mode `...` that opens Manage Cash Register is missing (BM-7). Set-Up Cash Registers lacks a "Mark as Not In Use" tile name. Details in `behaviour-map-gap-list.md`.
+
+### From the coverage check (15 Dec 2026, unverified)
+- Missing: Credit Card Transaction Detail dialog (from Cash Transfer and Credit Card Slips).
+Full table: `hdpos-coverage.md`.
+
+### Billing, dialogs and printing pass (17 Dec 2026, compiled 0 errors / 0 warnings, not run)
+- Closed: Cash Transfer Save & Print prints a CASH TRANSFER slip (BM-6, F125); Credit Card Transaction Detail opens from Cash Transfer and Credit Card Slips (F110). CR Sessions opens from the tool strip's Start / End / Open Cash Register (F123).
+- Still open: the empty-mode `...` (BM-7); one select set for cheques and card slips.

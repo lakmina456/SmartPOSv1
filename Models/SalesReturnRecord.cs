@@ -29,6 +29,9 @@ public sealed class SalesReturnRecord
     public decimal PackingCharge { get; init; }
     public decimal AdditionalTax { get; init; }
 
+    /// <summary>Issue GiftCard: the gift card the refund was put on (Set-Up &gt; Gift Cards); empty for other refunds.</summary>
+    public string GiftCardNumber { get; set; } = "";
+
     public string InvoiceNumber => Invoice?.Number ?? "";
     public decimal TotalItemQty => Items.Sum(i => i.Line.Quantity);
     public decimal TotalAmount => Items.Sum(i => i.Line.LineTotal);
@@ -38,4 +41,5 @@ public sealed class SalesReturnRecord
     public bool IsCashRefund => RefundMode == "Return Cash";
     public bool IsStoreCreditRefund => RefundMode == "Issue StoreCredit";
     public bool IsAdvanceRefund => RefundMode == "Save Advance Amount";
+    public bool IsGiftCardRefund => RefundMode == "Issue GiftCard";
 }

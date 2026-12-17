@@ -25,3 +25,7 @@ Not built or run, so **untested** until built on Windows. Screenshots are 1019 p
 - The reference shows no tooltips for this screen; all tile names are guesses from their icons.
 - Not built: Customer Documents, Sales Executive, Redeem / Adjust Loyalty Points, Import Customers, Print Customer Labels, the four email / SMS tiles, Customer Offers, Customer Group Tree, Advanced Filter.
 - Columns after Telephone Number are past the right edge of 0084 (guesses).
+
+### Billing, dialogs and printing pass (17 Dec 2026, compiled 0 errors / 0 warnings, not run)
+- Closed: Redeem Loyalty Points (points to store credit at Set-Up > Loyalty Points' rate) and Adjust Loyalty Points (plus or minus with a reason), both shown in Loyalty Transaction Details (F121). Their small forms are our own; the reference does not open them.
+- Changed: points earned come from the active loyalty setting (F116).

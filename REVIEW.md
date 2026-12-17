@@ -871,6 +871,447 @@ customer, for example SP-I00004).
 - **Severity if wrong:** Low
 - **Status:** untested (no .NET here).
 
+## F85. Merge of upstream dcb8967 with the local folders 09-21 work (13 Dec 2026)
+- **What changed:** the working copy moved to `origin/main` = `dcb8967`. No code was changed by the merge: the local
+  tree equalled the last QA zip, which upstream E-039 had already merged and built. 589 of the 621 local files are
+  identical upstream; the other 32 are newer upstream and were taken as is. Added `reports/behaviour-map-gap-list.md`
+  (gaps BM-1 to BM-14 and a Set-Up tile table from the HDPOS behaviour map) and short notes in nine gap lists.
+- **Files:** `reports/merge-report.md`, `reports/behaviour-map-gap-list.md`, `reports/*-gap-list.md`, `REVIEW.md`, `AGENT_LOG.md`
+- **Test:** `dotnet build` should still give 0 errors (nothing in code changed since your E-042 build). Then check
+  BM-1 to BM-3 in Composite Sales Return against the original.
+- **Severity if wrong:** High (if a local screen were lost); see the merge report for the file-by-file check.
+- **Status:** untested here (no .NET).
+
+---
+
+## F86. Pull of upstream 3093525 (14 Dec 2026)
+- **What changed:** the working copy moved to `origin/main` = `3093525` (your E-043 and E-044). Upstream code
+  changes: Set-Up side tiles and page dots are built in code (`SetUpWindow.ShowNav`) instead of `ItemsControl`
+  templates, so UI Automation keeps them; page dots are named `Set-Up Page n`; Automation names on the search,
+  reorder, footer and back buttons, `DetailFormWindow` editors, Estimate tiles, `RecordManagerView` tiles and Settings
+  hub tiles; Ctrl+F opens function search with a page already open (was Welcome page only); two seeded estimates in
+  `StoreData.cs`; new `tools/hdpos-audit/wave_e_*.ps1` scripts and `reports/wave_e_qa/` shots. The local 13 Dec docs
+  (F85, merge report, gap-list notes) were laid back on top. No code was changed by this merge.
+- **Files:** `AGENT_LOG.md` (clash: both sides had an E-043; the local one is now E-045, plus E-046),
+  `reports/merge-report.md`, `reports/setup-hub-gap-list.md`, `reports/setup-page3-gap-list.md`,
+  `reports/main-billing-gap-list.md`, `reports/behaviour-map-gap-list.md`, `REVIEW.md`
+- **Test:** `dotnet build` should give 0/0 as in your E-044. Then: (1) open Set-Up, open Items, press Ctrl+F. The
+  window-level handler in `SetUpWindow.Window_PreviewKeyDown` now marks Ctrl+F handled before the page sees it, so
+  the Item Manager search box no longer takes focus; the same goes for GRN Manager, Estimates, Access Rights and every
+  `RecordManagerView` page. Check which one the original does with a page open and keep that. (2) Arrow keys and
+  Enter in Set-Up search mode still open the first match. (3) Page dots still turn red for the current page.
+- **Severity if wrong:** Medium (list search shortcut lost on Set-Up pages).
+- **Status:** untested here (no .NET). Code is upstream's, unchanged.
+
+---
+
+## F87. HDPOS screen coverage report (15 Dec 2026)
+- **What changed:** new `reports/hdpos-coverage.md`, a check of every HDPOS screenshot (folders 01 to 21), the 20
+  hidden Set-Up modules and 25 dialogs from the behaviour map and button audit against SmartPOSv1. Each row names the
+  SmartPOSv1 file, how it opens, a status (Built / Partial / Placeholder / Missing) and what is missing. Result:
+  242 screenshots = 131 Built, 111 Partial, none Missing; 20 hidden modules Placeholder; 9 dialogs Missing (Employee
+  and Item Manager pickers, Category Tree picker, Invoice Estimate Manager, Print Invoice As Token, Credit Card
+  Transaction Detail, Expiry Warning, Denomination Calculator, Receive Payment Manager). Ends with a ranked list of
+  what is left to build. Short notes added to the main-billing, receive-payment, setup-hub, test-sale-workflow,
+  sales-return, cash-registers and dashboard-about gap lists. No app code changed.
+- **Files:** `reports/hdpos-coverage.md`, the seven gap lists above, `REVIEW.md`
+- **Test:** spot-check a few rows on Windows: open each screen the way the "How it opens" column says and press the
+  buttons named in "What's missing"; they should say "not built yet" or be absent. Check that Set-Up > Receive
+  Payments opens the entry window (marked Missing manager).
+- **Severity if wrong:** Low (report only).
+- **Status:** static reading of the code; nothing built or run here (no .NET).
+
+---
+
+## Billing, dialogs, printing and hidden modules pass (15 to 17 Dec 2026): entries F88 to F125
+
+These entries were compiled, which earlier passes could not do: the .NET 8 SDK with the Windows Desktop SDK was set
+up on Linux and `dotnet build -p:EnableWindowsTargeting=true` built the whole project (C# and XAML) with 0 errors and
+0 warnings after every change. Nothing could be run, so behaviour is still untested until checked on Windows.
+F97 to F106 are the hidden Set-Up functions, merged from `reports/pending-setup-modules-notes.md` (Fa to Fj).
+
+## F88. Message boxes restyled to match the original
+- **What changed:** `MessageWindow` gets Error and Plain kinds, Windows system icons, regular (not bold) text, `_Yes` / `_No` with Y and N keys, Esc = No. Confirm boxes default to Yes everywhere (DialogService and the two sales return confirms); the bill-in-progress warning uses the Plain kind.
+- **Files:** `Views/MessageWindow.xaml(.cs)`, `Services/DialogService.cs`, `ViewModels/SalesReturnViewModel.cs`
+- **Test:** Cancel Invoice on a bill: the box shows the question icon, normal-weight text, Yes focused; press N: nothing happens; press Y: the bill clears. Esc on a Yes/No box answers No.
+- **Severity if wrong:** Medium (every confirm box)
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F89. Unknown barcode or search code shows a message box
+- **What changed:** When Invoice Settings > warn when not found is on, an unknown barcode or code shows an Information box as well as the status text; the typed text stays and is selected so it can be retyped. Not For Sale / inactive items and "select an item first" also show a box (ui-review 1.1).
+- **Files:** `ViewModels/BillingViewModel.cs` (`SelectEntryTextRequested`), `MainWindow.xaml.cs`
+- **Test:** Type 99999 in Barcode, Enter: Information box; after OK the 99999 is selected in the box.
+- **Severity if wrong:** Medium
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F90. Show Stock on an empty invoice
+- **What changed:** Show Stock with no line opens Item Stock Details empty, as HDPOS does, instead of refusing.
+- **Files:** `Views/StockDetailsWindow.xaml.cs`, `ViewModels/BillingViewModel.cs`
+- **Test:** Empty bill, press Show Stock: the window opens with no item.
+- **Severity if wrong:** Low
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F91. Save & Print Estimate caption no longer clipped
+- **What changed:** Theme `ActionButton` loses `LineHeight=14`, which cut the second line (ui-review 1.3).
+- **Files:** `Themes/Theme.xaml`
+- **Test:** Main screen: "Save & Print Estimate" shows both lines in full.
+- **Severity if wrong:** Low
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F92. Dialog text rendering
+- **What changed:** `DialogWindow` style uses `TextFormattingMode=Display`, so small dialog text is crisp like the original.
+- **Files:** `Themes/Theme.xaml`
+- **Test:** Open any dialog at 100% scaling: text is not blurred.
+- **Severity if wrong:** Low
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F93. Item form Cancel closes on Esc
+- **What changed:** Item form's Cancel button is `IsCancel=True`.
+- **Files:** `Views/ItemFormWindow.xaml`
+- **Test:** Set-Up > Items > Add, press Esc: the form closes.
+- **Severity if wrong:** Low
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F94. Set-Up form tiles show their greyed image
+- **What changed:** `FormBits.Tile` sets Content to the icon path and Tag to the `_off` path, as WindowToolTile expects, so disabled tiles grey out.
+- **Files:** `Views/SetUpForms.cs`
+- **Test:** Open a Set-Up form with a disabled tile: it shows the grey icon.
+- **Severity if wrong:** Low
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F95. Crash handler
+- **What changed:** `App.xaml.cs` catches unhandled UI exceptions: writes `%LocalAppData%\SmartPOSv1\error.log`, shows an Error box and keeps the app open.
+- **Files:** `App.xaml.cs`
+- **Test:** Hard to trigger by hand; check the handler is registered at start and the log folder is created on first error.
+- **Severity if wrong:** Medium (a hidden crash could leave bad data)
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F96. Dialogs fit small screens
+- **What changed:** `DialogBase.FitToScreen` wraps the content in a shrink-only Viewbox when a dialog is bigger than the work area.
+- **Files:** `Views/DialogBase.cs`
+- **Test:** At 1366x768, open Pay Now and Item Picker: both fit on screen, scaled down; at 1920x1080 they are full size.
+- **Severity if wrong:** Medium (could shrink dialogs that should not shrink)
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F97. Hidden Set-Up functions: data, sample rows and billing API
+- **What changed:** new `Services/StoreData.HiddenModules.cs` (partial StoreData): table names, lazy sample rows (two gift cards, two coupons, loyalty redemption setting and a default loyalty setting, a package, an exchange, a finance agency, a penalty, an appointment, six dining tables, a customer item and receipt, a make plan, a make record, a note, three labels, a closed CR session, a wish list), the billing API above, and `DocLine` (one item line of these documents). Sample-row creation writes no event log entries.
+- **Files:** see What changed; merged from `reports/pending-setup-modules-notes.md`
+- **Test:** open Set-Up, show the hidden functions, open Gift Cards: GC24110001 (5,000.00, balance 3,750.00) and GC24120002 (2,000.00, expires in 180 days) are listed. Event Log has no entries from opening it.
+- **Severity if wrong:** Medium
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F98. Set-Up routes the 20 hidden functions to their pages (hidden Set-Up functions)
+- **What changed:** `Views/SetUpWindow.xaml.cs` `CreatePage` (now `BuildPage`): one line before the placeholder sends the 20 ids to `HiddenModuleSpecs.Get(id, store)`; the placeholder page is now only for ids nothing builds.
+- **Files:** see What changed; merged from `reports/pending-setup-modules-notes.md`
+- **Test:** each of the 20 tiles opens a list page with a tool strip, not "This Set-Up function is not built yet in SmartPOS."
+- **Severity if wrong:** Medium
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F99. Gift Cards page (hidden Set-Up functions)
+- **What changed:** `HiddenModuleSpecs.GiftCards` + `HiddenModuleForms.GiftCard / RechargeGiftCard / GiftCardTransactions`. Tiles: Issue Gift Card (Insert), View (Enter), Delete, Recharge Gift Card, Lock / Unlock, Gift Card Transactions, Print (not built). Filters All / Active / Expired / Locked / Used Up and Show In Date Range on issue date. Footer shows total balance.
+- **Files:** see What changed; merged from `reports/pending-setup-modules-notes.md`
+- **Test:** Insert: Issue Gift Card shows Item Name, Gift Card Price (read-only), Gift Card Value, Gift Card Number with Get code, Has Expiry / Expiry Days (greyed until ticked), Print Gift Card, OK. Get code fills GC<yyMM><nnnn>; OK with an empty value or a used number shows the error. Recharge: pick a card, Amount Received 500, Cash, Save, Yes: balance goes up by 500 and the register's cash goes up by 500 (check Manage Cash Register). Card needs an approval number and adds a card slip. Lock the card: Recharge then refuses it. Delete GC24110001: refused (used). Delete a new unused card: asks, then removes it.
+- **Severity if wrong:** Medium
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F100. Coupons page (hidden Set-Up functions)
+- **What changed:** `HiddenModuleSpecs.Coupons` + `GenerateCoupons`, `CouponUsage`. Columns Coupon Number (CPN series), Coupon Name, Description, Created On, Status, Allowed Use Count, Used Count, Offer, For Customer. Tiles: Add / Edit / View / Delete, Generate Coupons, Coupon Usage History, Activate, Deactivate, Print (not built). Filters All / Active / Inactive / Used, date range.
+- **Files:** see What changed; merged from `reports/pending-setup-modules-notes.md`
+- **Test:** Add a coupon (number is filled, read-only), Generate 5 coupons: five new CPN numbers appear. Deactivate one: Status Inactive. A used coupon (none in the sample until billing records one) cannot be deleted.
+- **Severity if wrong:** Medium
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F101. Loyalty Points page (hidden Set-Up functions)
+- **What changed:** `HiddenModuleSpecs.LoyaltyPoints` + `LoyaltyRedemption`, `LoyaltySetting`, `CheckLoyaltyPoints`, new `LoyaltySettingWindow`. List of loyalty settings with their ranges; footer shows the redemption setting. Tiles: Add / Edit / View / Delete, Set Loyalty Redemption Setting, Check Loyalty Points, Activate, Deactivate. Adding a setting when no redemption setting exists first asks Yes / No and opens Loyalty Redemption Setting (Create), as the tutorial.
+- **Files:** see What changed; merged from `reports/pending-setup-modules-notes.md`
+- **Test:** Set Loyalty Redemption Setting: 100 / 1000, "Loyalty Points Expire After" greyed until "Have Expiration Date" is ticked. Add: Add New Loyalty Settings with name, Is Default, Is Active, dates, referral points, preference weightage, customer groups, the two range grids with Add Row / Remove Row. Make a setting with invoice ranges 0 -> 0.01 and 1000 -> 0.02 and flat range 1000 -> 10, tick Is Default, Save: Check Loyalty Points for 1,000 gives 20 (1,000 x 0.01 + 10), for 1,500 gives 40. Deleting the default setting is refused.
+- **Severity if wrong:** Medium
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F102. Round Offs page (hidden Set-Up functions)
+- **What changed:** `HiddenModuleSpecs.RoundOffs`: kept round offs plus those on saved GRNs and sales returns (Source column), Add / Edit / View / Delete for manual ones only, Round Off Settings tile shows the two settings, filters All / Manual / GRN / Sales Return, date range, footer total.
+- **Files:** see What changed; merged from `reports/pending-setup-modules-notes.md`
+- **Test:** Add a round off of -0.25 with a narration: listed as Manual. Edit or delete a GRN row: refused with "This round off belongs to GRN ...".
+- **Severity if wrong:** Medium
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F103. Item-line documents: Packages, Exchange Items, Customer Receipts, Make Plans, Wish Lists (hidden Set-Up functions)
+- **What changed:** new `DocumentWindow` (header fields in two columns, Barcode / Item Name entry with "...", item grid, Remove Selected Item, totals, Save (F8) / Cancel) with a `DocSpec` per page. Packages: paid / free qty, discount, effective unit price, Activate / Deactivate, Sold Packages list (empty until billing sells one), Sell Package (not built). Exchange Items: items at cost, total and pending amount, cannot delete once used. Customer Receipts: lines are the chosen customer's Customer Items. Make Plans: status Planned / In Progress / Done, Mark Done tile. Wish Lists: price, qty, note, added on.
+- **Files:** see What changed; merged from `reports/pending-setup-modules-notes.md`
+- **Test:** Packages > Add: type part of an item name, Enter: the item is added (picker when several match); edit Paid Qty 4, Free Qty 1: Total Qty 5, Effective Unit Price = Total / 5. Save with no item: "Please add at least one item." Cancel after editing a saved package leaves its lines unchanged.
+- **Severity if wrong:** Medium
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F104. Finance Agencies, Penalties, Customer Items, Notes (hidden Set-Up functions)
+- **What changed:** plain list pages (Add / Edit / View / Delete). Finance agency names must be unique; Penalties have a Check Penalty tile; customer items get a CI number and cannot be deleted once on a receipt.
+- **Files:** see What changed; merged from `reports/pending-setup-modules-notes.md`
+- **Test:** Penalties > select the sample (Wholesale, 30 days term, 2% a month, simple) > Check Penalty: 10,000 pending, 75 days gives 200.00 (45 days late = 1 full month); 95 days gives 400.00. Notes > Add: date and login fill themselves.
+- **Severity if wrong:** Medium
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F105. Appointments, Dining Tables, CR Sessions (hidden Set-Up functions)
+- **What changed:** Appointments form with date, start and end time (clash check per employee), Mark Completed, Mark No Show and Cancel (each asks a reason), filters by status, Today Only, date range. Dining Tables: Reserve Table (customer, date, time), Mark Occupied / Free, Release, filters Free / Occupied / Reserved, unique table number per location. CR Sessions: Start Session (register, employee, opening amount, add to drawer), End Session (keeps the drawer total), View, Open / Closed filter.
+- **Files:** see What changed; merged from `reports/pending-setup-modules-notes.md`
+- **Test:** add two appointments for one employee at overlapping times: the second is refused. Start a session on 02 - Counter One with 1,000 and "Add ... To Cash Register" ticked: the register's cash goes up by 1,000; starting a second one on the same register is refused; End Session closes it.
+- **Severity if wrong:** Medium
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F106. Make & Break, Labels, Data Movement, Transfer Data (hidden Set-Up functions)
+- **What changed:** Make & Break: Manual Make (item, qty, warehouse, made by) adds stock and keeps the record; Cancel puts the stock back; filters Make / Break / Cancelled. Labels: Add Labels (prefix, start, count; refuses used numbers), Edit status / warehouse, Find Missing Label Numbers, Print (not built), sold labels cannot be deleted. Data Movement and Transfer Data: list, filters and View; Export / Import and Send / Receive tiles say "not built yet" (there is no database to move).
+- **Files:** see What changed; merged from `reports/pending-setup-modules-notes.md`
+- **Test:** Manual Make 3 of an item: Item Manager stock goes up by 3; Cancel: back down by 3. Add 5 labels SN...001-005, delete 003, Find Missing: lists 003.
+- **Severity if wrong:** Medium
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F107. Sales Executive picker (Employee Manager as a picker)
+- **What changed:** The `...` beside Sales Executive on the billing screen, Pay Now, Pictorial Billing and the sales return screens opens Employee Manager as a picker (OK F8 / Cancel); inactive employees cannot be picked (button_audit 01/034).
+- **Files:** `Views/EmployeeManagerView.cs`, `Services/DialogService.cs` (`PickEmployee`), `ViewModels/BillingViewModel.cs`, `ViewModels/PayNowViewModel.cs`, `MainWindow.xaml`, `Views/PayNowWindow.xaml`
+- **Test:** Click the Sales Executive `...`: the picker opens; double-click an employee: the name fills in.
+- **Severity if wrong:** Medium
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F108. Item Manager picker from the main screen
+- **What changed:** The `...` beside Item Name and Search Code (and Pictorial Billing's Item `...`) opens the new Item Manager picker: three tiles, Show Images, search row, big bold rows, Next Page, Showing "20" Records, OK / Cancel (behaviour_map/23).
+- **Files:** `Views/ItemPickerWindow.cs` (new), `MainWindow.xaml`, `ViewModels/BillingViewModel.cs`
+- **Test:** Click Item Name `...`, search "rice", Enter on a row: the item is added to the bill.
+- **Severity if wrong:** Medium
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F109. Pictorial Billing tool bar and filters
+- **What changed:** Pictorial Billing gets Show Hierarchy Filter (ticked list panel), Show Categories by level, Show Next Level, Refresh Filters, Unselect All, the Category Tree `...` picker with Apply, and Invoice Estimate, Print Invoice As Token and Sales Return tiles. Category Tree Manager has a picker mode (OK / Cancel).
+- **Files:** `Views/PictorialBillingWindow.xaml(.cs)`, `Views/SettingsDialogs.cs`, `ViewModels/BillingViewModel.cs` (`OpenInvoiceEstimates`, `PrintInvoiceAsToken`), `Views/PageHostWindow.cs` (new)
+- **Test:** Open Pictorial Billing, tick a category in the filter panel: only its items show; Unselect All: all items return. Invoice Estimate opens Invoice Estimate Manager in its own window.
+- **Severity if wrong:** Medium
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F110. Credit Card Transaction Detail and Cash Transfer tiles
+- **What changed:** New read-only Credit Card Transaction Detail window (button_audit 11/019), opened by Show Additional Transaction Detail in Add New Cash Transfer (replaces the old Find slip tile) and in Set-Up > Credit Card Slips. Cash Transfer tile tooltips now read Select All / Unselect All / Invert Selection.
+- **Files:** `Views/CreditCardTransactionDetailWindow.cs` (new), `Views/CashTransferWindow.xaml(.cs)`, `Views/SetUpPages2.cs`
+- **Test:** Cash Transfer > select a slip > Show Additional Transaction Detail: the window shows its captions with empty values and one Close button.
+- **Severity if wrong:** Low
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F111. Manage Document Note (Pick Message)
+- **What changed:** Pick Message in Add New Cash Transfer, Pay Now, Make Payment and Receive Payment opens Manage Document Note (Add / Edit / View / Delete, search, Note Text column, OK / Close). OK with no row: "Please select note." The notes are Set-Up > Document Notes.
+- **Files:** `Views/DocumentNoteManagerWindow.cs` (new), `Services/DialogService.cs`, `ViewModels/PayNowViewModel.cs`, `ViewModels/ReceivePaymentViewModel.cs`, `Views/MakePaymentsView.cs`, `Views/CashTransferWindow.xaml.cs`
+- **Test:** Pay Now > Pick Message > Add a note > OK: the note text fills Pay Now's note box and shows in Set-Up > Document Notes.
+- **Severity if wrong:** Low
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F112. Denomination Calculator in Pay Now
+- **What changed:** Pay Now's Denomination Calculator tile opens the denomination count and puts the total in the Cash box.
+- **Files:** `ViewModels/PayNowViewModel.cs`, `Views/PayNowWindow.xaml`
+- **Test:** Pay Now > Denomination Calculator > 2 x 1000 > OK: Cash shows 2,000.00.
+- **Severity if wrong:** Low
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F113. Location tax override applied in billing
+- **What changed:** A new invoice line takes the business location's own tax percent from Set-Up > Tax Management when one is set (`InvoiceLine.TaxRateOverride`, `StoreData.LocationTaxRate`).
+- **Files:** `Models/InvoiceLine.cs`, `Services/StoreData.Billing.cs` (new), `ViewModels/BillingViewModel.cs`
+- **Test:** Set a location rate for VAT in Tax Management, add a VAT item: the line's tax uses the location rate.
+- **Severity if wrong:** Medium (wrong tax on a bill)
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F114. Gift cards as a payment
+- **What changed:** Pay Now and Receive Payment's Gift Card tab: look up a card (balance, locked, expired), use part of its balance; on save the card balance goes down (`UseGiftCard`); cancelling or deleting the invoice gives it back.
+- **Files:** `ViewModels/PaymentDetailViewModel.cs`, `ViewModels/PayNowViewModel.cs`, `ViewModels/ReceivePaymentViewModel.cs`, `Services/StoreData.cs`
+- **Test:** Pay 500 with GC24110001: its balance drops from 3,750.00 to 3,250.00 in Set-Up > Gift Cards; cancel the invoice: back to 3,750.00. Using more than the balance is refused.
+- **Severity if wrong:** High (money)
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F115. Round off on saved invoices
+- **What changed:** Saving an invoice applies the round off setting (`RoundOffFor`), stores it on the invoice (`SavedInvoice.ApplyRoundOff`) and records it (`RecordRoundOff`), so Set-Up > Round Offs lists it.
+- **Files:** `Models/SavedInvoice.cs`, `Services/StoreData.cs`, `ViewModels/PayNowViewModel.cs`
+- **Test:** With round off to 1.00 on, sell 99.60: the invoice total is 100.00 and Round Offs shows +0.40.
+- **Severity if wrong:** High (totals)
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F116. Loyalty points from Set-Up > Loyalty Points
+- **What changed:** Points earned per invoice now come from the active loyalty setting's ranges (1 point per 100 only when no setting runs).
+- **Files:** `Services/StoreData.Customers.cs`
+- **Test:** Make a setting as in the Loyalty Points entry above; sell 1,000 to an enrolled customer: Loyalty Transaction Details shows 20 points.
+- **Severity if wrong:** Medium
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F117. Receive Payment Manager in Set-Up
+- **What changed:** Set-Up > Receive Payments now opens a list of saved receive payments (behaviour_map/25 deep p1_07): new-payment tile, Delete and Cancel Receive Payment, date range, search, Total Records. Cancel gives the money back and keeps the row as Canceled; Delete also removes it. Receipts are kept by `StoreData.Receipts`. The tool strip's Receive Payments still opens the entry window.
+- **Files:** `Views/ReceivePaymentManagerView.cs` (new), `Services/StoreData.Receipts.cs` (new), `Services/StoreData.cs`, `Views/SetUpWindow.xaml.cs`, `ViewModels/BillingViewModel.cs`
+- **Test:** Take a receive payment of 1,000 cash, open Set-Up > Receive Payments: it is listed; Cancel it: the invoice is pending again and the register's cash drops by 1,000.
+- **Severity if wrong:** High (money)
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F118. Invert Invoice Selection in Receive Payment
+- **What changed:** New tile after Unselect All (icon `rp_invert`, drawn in `make_icons.py`): flips the tick on every invoice; with no invoice: "There is no Invoice in the grid." (BM-9).
+- **Files:** `Views/ReceivePaymentWindow.xaml`, `ViewModels/ReceivePaymentViewModel.cs`, `Assets/Toolbar/make_icons.py`, `Assets/Toolbar/rp_invert(_off).png`
+- **Test:** Pick a customer with three invoices, tick one, Invert: the other two are ticked.
+- **Severity if wrong:** Low
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F119. Sales return refund as a gift card
+- **What changed:** Refund mode Issue GiftCard now issues a real gift card for the refund (`SalesReturnRecord.GiftCardNumber`), shown in the save message. Deleting the return removes the card; it is refused if the card was already used.
+- **Files:** `Models/SalesReturnRecord.cs`, `Services/StoreData.cs`, `ViewModels/SalesReturnViewModel.cs`
+- **Test:** Return 250 with Issue GiftCard: a new GC card of 250 appears in Set-Up > Gift Cards; spend 10 of it, then delete the return: refused.
+- **Severity if wrong:** High (money)
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F120. Save & Print prints on every document screen
+- **What changed:** New `Views/DocumentPrint` prints a receipt-width slip on the default printer. Used by Receive Payment, Composite Sales Return (Accept & Print and Print in view mode), Cash Transfer, GRN, stock correction and transfer, and Make Payment (payment voucher). The save message adds "Printed." when it printed.
+- **Files:** `Views/DocumentPrint.cs` (new), `ViewModels/ReceivePaymentViewModel.cs`, `ViewModels/SalesReturnViewModel.cs`, `ViewModels/BillingViewModel.cs`, `Views/GrnWindow.xaml.cs`, `Views/StockDocumentWindow.xaml.cs`, `Views/MakePaymentsView.cs`, `Services/DialogService.cs`
+- **Test:** With a printer (or Microsoft Print to PDF) as default, Save & Print a GRN: a slip titled GOODS RECEIVED NOTE prints with the items and totals.
+- **Severity if wrong:** Medium
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F121. Redeem and Adjust Loyalty Points
+- **What changed:** Customer Manager's Redeem Loyalty Points turns points into store credit at the redemption setting's rate (refuses below the minimum or without a setting); Adjust Loyalty Points adds or takes away points with a reason. Both show in Loyalty Transaction Details. `FormField` gets a `ReadOnly` flag for the information rows.
+- **Files:** `Services/StoreData.Customers.cs`, `Views/CustomerManagerView.cs`, `Views/FieldFormWindow.cs`
+- **Test:** Enrolled customer with 1,200 points, redemption 100 / 1000: redeem 1,200: store credit +12.00, points 0; Pay Now's Store Credit tab can use it. Adjust +50 "birthday": points 50.
+- **Severity if wrong:** High (money)
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F122. Apply Coupon To Invoice
+- **What changed:** Tool strip button Apply Coupon To Invoice asks for the coupon number, checks it (status, uses left, the customer it is for), then opens Spot Discount for the discount; the reason reads "Coupon CPN... (offer)". When the bill is saved (Pay Now or Express Pay) the use is recorded on the coupon (Used Count +1, Coupon Usage History). Cancel Spot Discount drops the coupon. The offer's discount is typed by the cashier because offers keep no discount rule in the reference.
+- **Files:** `ViewModels/BillingViewModel.cs`
+- **Test:** Add Apply Coupon To Invoice to the tool strip, apply CPN0001 with 5% on a bill, pay: the coupon shows Used Count 1 and status Used; applying it again: "has been used 1 time(s)".
+- **Severity if wrong:** Medium
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F123. Tool strip catalogue buttons work
+- **What changed:** The 37 Manage Tool Strip Button catalogue buttons now act: manager buttons open their Set-Up page in a window of its own (GRN, Purchase Orders, Purchase Returns, Gift Cards, Daily Sales, Dining Tables, Receive Payment Manager, Customer Receipts, Customer Items, FA transactions, Appointments, Packages, Time Token, Time In Time Out, Transfer Stock, CR Sessions for start / end / open register, Notes, Labels); Invoice Estimate, Print Invoice As Token, Simple Change Price, View Purchase Price History, Show Tax Structure Detail and Apply Coupon reuse billing's commands; Calculator and On Screen Keyboard start calc.exe and osk.exe. Still "not built yet": Add Invoice Item Note, Add Money To Cash Register, Create Invoice From Excel, Additional Licenses, Break Invoice Item, Currency Calculator, Apply Offer on Complete Sales Invoice. `SetUpWindow.BuildPage` is now static so pages can open outside Set-Up; `PageHostWindow` / `ShowPage` take any FrameworkElement.
+- **Files:** `ViewModels/BillingViewModel.cs`, `Views/SetUpWindow.xaml.cs`, `Views/PageHostWindow.cs`, `Services/DialogService.cs`
+- **Test:** Manage Tool Strip Button: add GRN Manager and Calculator; GRN Manager opens the GRN list in a window, Close returns to the bill; Calculator opens Windows Calculator.
+- **Severity if wrong:** Medium
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F124. Price lists applied in billing
+- **What changed:** With Use Customer Group Price on, an item in a Set-Up > Price Lists list that is not fixed margin and belongs to the customer's group sells at that list's price; otherwise the group margin applies as before (fixed-margin lists set that margin). Changing the customer re-prices lines that were at the old group's price.
+- **Files:** `Services/StoreData.Billing.cs` (`PriceListPrice`), `ViewModels/BillingViewModel.cs`
+- **Test:** Make a non-fixed list for Wholesale with Rice at 180, pick a Wholesale customer, add Rice: 180.00. Switch to a walk-in: back to the catalog price.
+- **Severity if wrong:** High (prices)
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+---
+
+## F125. Set-Up opens Receive Payments as a page; cash transfer print
+- **What changed:** Set-Up's receive_payments route goes to `ReceivePaymentManagerView` instead of `OpenExisting`; Cash Transfer Save & Print prints a CASH TRANSFER slip (from / to, card slips, cash, total, note).
+- **Files:** `Views/SetUpWindow.xaml.cs`, `ViewModels/BillingViewModel.cs`
+- **Test:** Cash Transfer with Print ticked: slip prints and the status adds "Printed."
+- **Severity if wrong:** Low
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+## F126. Settings dialogs drawn from the 19_Settings_Deep capture
+- **What changed:** the 16 form tiles of Set-Up > Settings (Invoice, Printer, Currency, Technical, General, Date, Backup, Weighing Scale, Code Format, Cloud, Pole Display, User Interface, Online Shop, FA Setting, SMS, Additional Licenses) now open `SettingsFormWindow`, which places every captured control at its captured window position and size (frame included, client origin 3,26): tabs and pages, group boxes, labels, check boxes, radio buttons, text and memo boxes, pick boxes with "...", combo lists read from the combo shots, time / date spinners, buttons and tiles. Captions, tick states and default values are the captured ones. `Views/SettingsLayouts.cs` is generated by `tools/settings-layout/settings_gen.py` (48 layouts, 448 keyed controls); `overrides.json` holds the hand choices (setting keys, actions, live samples, SmartPOS texts).
+- **Files:** `Views/SettingsForms.cs` (new), `Views/SettingsLayouts.cs` (new, generated), `Views/SettingsDialogs.cs`, `tools/settings-layout/*` (new)
+- **Test:** open each tile; compare the window size, every control's place and text with `19_Settings_Deep/<tile>/NOTES.md` and its PNGs. Apply (F8) saves and writes an event log line; Cancel / Esc closes without saving; the Help button shows the keys.
+- **Severity if wrong:** Medium
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+## F127. Settings child dialogs and buttons
+- **What changed:** every captured child dialog opens from its button: Search with Stock Settings, Select Tax Definition (Invoice and General tax picks), Report Navigator (the five Printer picks), Business Location Manager (Code Format and Online Shop location picks), Change Fiscal Year, Online Shop Server URL (Cloud > Change...), Pole Display Advanced Settings, and the seven Online Shop dialogs (Manage Feature Item, Category Display Index, Banner Settings, Logo Setting, Fields For Item Search, Payment Gateway Settings, Gateway Transaction Manager). Picker dialogs list SmartPOS data (taxes, business locations, active reports) with Search / ! / ->, "Total Records" and double-click or OK to pick. Units and cash registers use the normal picker. FA Setting > Change... asks "Are you sure, you want to change 'FA'?" (as the captured Confirm) and then picks a financial account. Folder buttons open a folder dialog; font buttons a font list; colour squares a colour list; the three User Interface tool-size tiles set 25 / 50 / 75; Clear empties a delivery slot; Additional Licenses Apply shows the captured licence errors.
+- **Files:** `Views/SettingsForms.cs`, `tools/settings-layout/overrides.json`, `tools/settings-layout/settings_gen.py`
+- **Test:** click each "...", Change..., Advance Settings... and Online Shop button; pick a row; the value shows in the box and is saved with the parent's Apply.
+- **Severity if wrong:** Medium
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+## F128. Settings enable / disable rules and popups from the capture
+- **What changed:** each control's enabled state follows `dependencies.json` of its tile (156 gated controls), for example SMS device / gateway / POST settings per tab, Pole Display and Weighing Scale port settings, Technical cache and Auto Rebuild Index, General back-date radios, Online Shop delivery pincode button, Invoice customer display. The three captured popups show on tick: Use Only Manual Discount (Information, the tick stays off), Allow Parent Child Relationship In Item Fields (Question) and Using Fiscal Printer (Confirm); No leaves the box unticked.
+- **Files:** `Views/SettingsLayouts.cs`, `Views/SettingsForms.cs`
+- **Test:** tick and untick each source control listed in the tile's DEPENDENCIES.md; the listed controls go on and off.
+- **Severity if wrong:** Medium
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+## F129. Settings defaults follow the capture
+- **What changed:** defaults in `AppSettings` changed to the captured values: unit price / quantity decimals empty, picture quality Low, weighing scale COM3 / 2400 / 8 / None, pole display COM3 and texts "Welcome.", "Thank You!", wait 7, line templates `[Name]` / `[Price:FormatString=SysCurrency]` and the measured-item lines, User Interface colours (#FFFFFF, #000000, #B0C4DE, #000000, #0000FF, #FFFFFF, #D3D3D3, #808080, #D7E2E4). Factory Reset in User Interface puts these back. Keys the app reads (currency, date, invoice warnings) are unchanged.
+- **Files:** `Models/AppSettings.cs`, `Views/SettingsForms.cs`
+- **Test:** open Currency, Technical, Weighing Scale, Pole Display, User Interface on a fresh start and compare with the shots.
+- **Severity if wrong:** Low
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+## F130. Settings manager windows: captured sizes and columns
+- **What changed:** Email Setting Manager opens at 713 x 573, Manage FA User Field 904 x 448, Manage Item User Field 898 x 442, the other user field managers 768 x 411, Category Tree 830 x 464. User field columns take the captured widths (Field Name 120, Field Type 122, Display Index 139, Is New Field 128, Rename Field Name 120, Current Version 158, Current Definition Date 100).
+- **Files:** `Views/SettingsDialogs.cs`, `Views/SetUpListSpecs.cs`
+- **Test:** open each manager tile and compare the size and grid header with the capture.
+- **Severity if wrong:** Low
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
+## F131. SmartPOS names in the Settings dialogs
+- **What changed:** texts that carried the reference product's name are shown with SmartPOS wording or live values: "Warn To Change Admin Password", "Payroll Component:" and "CRM Component:", the backup folder (live value), the Code Format sample code, prefix and location (worked out from the current location and choices), the computer id (this computer's id), and the User Interface preview grid (SmartPOS sample rows).
+- **Files:** `tools/settings-layout/overrides.json`, `Views/SettingsLayouts.cs`, `Views/SettingsForms.cs`
+- **Test:** search the Settings dialogs for the reference product's name; none should show.
+- **Severity if wrong:** Low
+- **Status:** compiled here with 0 errors and 0 warnings (Linux build with the Windows Desktop SDK, `EnableWindowsTargeting`); never run, so untested until built and opened on Windows.
+
 ---
 
 ## Known gaps the author already reported (not bugs in this pass)
@@ -900,6 +1341,16 @@ customer, for example SP-I00004).
 - Set-Up pages 2-4 / Settings / DashBoard pass: most settings are saved but change nothing yet; printing, PDF,
   email, SMS, cloud sync and database tools are not built. See `reports/setup-page2-gap-list.md`,
   `setup-page3-gap-list.md`, `setup-page4-gap-list.md`, `settings-gap-list.md` and `dashboard-about-gap-list.md`.
+
+- Billing / dialogs / printing pass (F88-F125): offers are still not applied in billing (the reference keeps no
+  discount rule on an offer, so F12 Offer Details stays empty and coupons take a typed discount); seven tool strip
+  catalogue buttons still say "not built yet" (F123); a held invoice drops an applied coupon; printed slips use our own
+  layout because the reference shows no printout. See `reports/main-billing-gap-list.md`.
+
+- Settings deep pass (F126-F131): Customer Display "InProgress" and "Complete" tabs were not captured and are empty;
+  grandchild dialogs (Add / View user field, Item Unique name Template, banner and gateway sub-dialogs) are generated
+  but not opened; the system Font and Browse For Folder dialogs are replaced by a font list and the Windows folder
+  dialog; most new settings are saved but change nothing in the app yet. See `reports/settings-gap-list.md`.
 
 ## Where else to look for missed bugs
 

@@ -354,3 +354,20 @@ public sealed class EmployeeManagerView : RecordManagerView
             new ReportColumn("Mobile Number", "Mobile", 0), new ReportColumn("E Mail", "Email", 0),
         ], Rows);
 }
+
+/// <summary>
+/// Employee Manager as a picker (button_audit 01/034, behaviour_map/23): the "..." beside Sales Executive on the
+/// billing screen, Pay Now, Pictorial Billing and the sales return screens. OK (F8) / Cancel; inactive employees
+/// cannot be picked.
+/// </summary>
+public sealed class EmployeeManagerWindow : ManagerHostWindow
+{
+    private readonly EmployeeManagerView _view;
+
+    public EmployeeManagerWindow(StoreData store) : this(new EmployeeManagerView(store, isPicker: true)) { }
+
+    private EmployeeManagerWindow(EmployeeManagerView view) : base(view, "Employee Manager", 1000, 600, isPicker: true) => _view = view;
+
+    /// <summary>The employee picked with OK.</summary>
+    public Employee? Picked => DialogResult == true ? _view.SelectedEmployee : null;
+}

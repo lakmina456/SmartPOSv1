@@ -37,3 +37,8 @@ change → main screen is empty with the next invoice number.
 - Pay Now "Available Credit Limit" was clipped; the user widened its label column to 130 (AGENT_LOG E-003). Kept.
 - Pay Now with zero quantity, Express Pay with zero amount and Estimate on an empty bill now open the original's
   message boxes (AGENT_LOG E-004).
+
+### From the coverage check (15 Dec 2026, unverified)
+- Pay Now: Denomination Calculator and Pick Message say "not built yet"; Sales Executive `...` is disabled; Sales Return, Exchange and Finance tabs say "not built yet".
+- Gift Card tab is drawn, but the Gift Cards module is a placeholder; F12 Offer Details is always empty because billing never applies offers.
+Full table: `hdpos-coverage.md`.

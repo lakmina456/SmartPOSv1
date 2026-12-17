@@ -15,6 +15,8 @@ public sealed class FormField(string label, string value = "", FieldKind kind = 
     public string Value { get; set; } = value;
     public FieldKind Kind { get; } = kind;
     public bool Required { get; } = required;
+    /// <summary>Shown for information only (greyed, cannot be typed in), like a customer's current points.</summary>
+    public bool ReadOnly { get; init; }
     public bool IsChecked => Value == bool.TrueString;
     public decimal Number => decimal.TryParse(Value, NumberStyles.Number, CultureInfo.CurrentCulture, out var n) ? n : 0;
 }
@@ -64,9 +66,10 @@ public sealed class FieldFormWindow : DialogBase
                     Text = field.Value,
                     Height = 22,
                     VerticalContentAlignment = VerticalAlignment.Center,
-                    IsReadOnly = readOnly,
+                    IsReadOnly = readOnly || field.ReadOnly,
+                    Focusable = !field.ReadOnly || readOnly,
                     TextAlignment = field.Kind == FieldKind.Number ? TextAlignment.Right : TextAlignment.Left,
-                    Background = readOnly ? Brushes.Gainsboro : Brushes.White,
+                    Background = readOnly || field.ReadOnly ? Brushes.Gainsboro : Brushes.White,
                 };
             Grid.SetRow(editor, i);
             Grid.SetColumn(editor, 1);
@@ -94,7 +97,7 @@ public sealed class FieldFormWindow : DialogBase
 
         Loaded += (_, _) =>
         {
-            if (!readOnly && _editors.FirstOrDefault() is TextBox first) { first.Focus(); first.SelectAll(); }
+            if (!readOnly && _editors.OfType<TextBox>().FirstOrDefault(t => !t.IsReadOnly) is { } first) { first.Focus(); first.SelectAll(); }
         };
     }
 

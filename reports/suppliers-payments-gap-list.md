@@ -25,3 +25,6 @@ Not built or run, so **untested** until built on Windows. Screenshots are 1019 p
 - Not built: Upload Suppliers, both mail tiles, Purchase Order History, Merge Suppliers, Pick Message, printing the payment voucher, the Cheque / BankTransfer / Discount / Credit Notes tabs' own actions.
 - Only the Cash tab shows in 0090; the Financial Account tab's content is a guess.
 - Columns after Address 1 are past the right edge of 0087 (guesses).
+
+### Billing, dialogs and printing pass (17 Dec 2026, compiled 0 errors / 0 warnings, not run)
+- Closed: Pick Message in Make Payment (F111) and printing the payment voucher (F120).

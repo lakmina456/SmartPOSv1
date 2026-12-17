@@ -13,15 +13,24 @@
 
         <!-- ================= Left: picture tiles ================= -->
         <DockPanel>
-            <!-- Tool bar: show all, categories, sub-categories -->
-            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="4,4,0,2">
-                <Button Style="{StaticResource ToolTile}" Width="34" Height="34" Content="/Assets/Toolbar/pb_filter.png"
-                        ToolTip="Show all items" Click="ShowAll_Click"/>
-                <Button Style="{StaticResource ToolTile}" Width="34" Height="34" Content="/Assets/Toolbar/pb_category.png"
-                        ToolTip="Categories" Click="Categories_Click"/>
-                <Button Style="{StaticResource ToolTile}" Width="34" Height="34" Content="/Assets/Toolbar/pb_subcategory.png"
-                        ToolTip="Sub Categories" Click="SubCategories_Click"/>
-            </StackPanel>
+            <!-- Tool bar (behaviour_map/21): hierarchy filter panel, categories by level, the next level.
+                 At the right, Select Category Tree with "..." (Category Tree Manager) and Apply. -->
+            <DockPanel DockPanel.Dock="Top" Margin="4,4,4,2">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Select Category Tree :" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                    <TextBox x:Name="TreeBox" Style="{StaticResource EntryTextBox}" Width="99" Height="20" Text="Default" IsReadOnly="True"/>
+                    <Button Style="{StaticResource LookupButton}" Margin="1,0,0,0" ToolTip="Category Tree Manager" Click="TreeLookup_Click"/>
+                    <Button Content="Apply" Style="{StaticResource PlainButton}" Width="48" Height="22" Margin="2,0,0,0" Click="ApplyTree_Click"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <Button Style="{StaticResource ToolTile}" Width="34" Height="34" Content="/Assets/Toolbar/pb_filter.png"
+                            ToolTip="Show Hierarchy Filter" Click="ToggleFilterPanel_Click"/>
+                    <Button Style="{StaticResource ToolTile}" Width="34" Height="34" Content="/Assets/Toolbar/pb_category.png"
+                            ToolTip="Show Categories by level" Click="Categories_Click"/>
+                    <Button Style="{StaticResource ToolTile}" Width="34" Height="34" Content="/Assets/Toolbar/pb_subcategory.png"
+                            ToolTip="Show Next Level" Click="SubCategories_Click"/>
+                </StackPanel>
+            </DockPanel>
 
             <DockPanel DockPanel.Dock="Top" Margin="6,6,6,4">
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
@@ -68,6 +77,31 @@
                 </TextBlock>
                 <TextBlock x:Name="RecordsText" HorizontalAlignment="Center"/>
             </StackPanel>
+
+            <!-- Hierarchy filter panel (200 wide in the reference): Refresh Filters / Unselect All, then the Category list -->
+            <DockPanel x:Name="FilterPanel" DockPanel.Dock="Left" Width="200" Visibility="Collapsed" Margin="0,0,3,0">
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Height="25" Margin="4,0,0,0">
+                    <Button Width="16" Height="16" ToolTip="Refresh Filters" Click="RefreshFilters_Click" Focusable="False" Cursor="Hand">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button"><Image Source="/Assets/Toolbar/im_small_refresh.png"/></ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                    <Button Width="16" Height="16" Margin="4,0,0,0" ToolTip="Unselect All" Click="UnselectAll_Click" Focusable="False" Cursor="Hand">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button"><Image Source="/Assets/Toolbar/im_small_clear.png"/></ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                </StackPanel>
+                <TextBlock x:Name="LevelHeading" DockPanel.Dock="Top" Text="Category" Margin="6,2,0,2"/>
+                <ListBox x:Name="FilterList" Margin="6,0,4,4" Height="109" VerticalAlignment="Top"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <CheckBox Content="{Binding Name}" IsChecked="{Binding IsChecked}" Margin="0,1" Click="FilterOption_Click"/>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
 
             <Border BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,1,1,1" Background="{StaticResource PictorialAreaBrush}">
                 <ListBox x:Name="ProductList" Background="Transparent" BorderThickness="0" Padding="2"
@@ -135,12 +169,13 @@
                 <StackPanel Orientation="Horizontal">
                     <Button Style="{StaticResource ToolTile}" Width="34" Height="34" Content="/Assets/Toolbar/05_sales_invoice.png"
                             ToolTip="Sales Invoice" Command="{Binding SalesInvoiceManagerCommand}"/>
-                    <Button Style="{StaticResource ToolTile}" Width="34" Height="34" Content="/Assets/Toolbar/02_register_amount.png"
-                            ToolTip="Current Cash Register Amount" Command="{Binding ShowCashRegisterAmountCommand}"/>
-                    <Button Style="{StaticResource ToolTile}" Width="34" Height="34" Content="/Assets/Toolbar/03_register_transfer.png"
-                            ToolTip="Cash Register Transfer Document" Command="{Binding CashTransferCommand}"/>
+                    <!-- behaviour_map/21: Sales Invoice, Invoice Estimate, Print Invoice As Token, Sales Return -->
+                    <Button Style="{StaticResource ToolTile}" Width="34" Height="34" Content="/Assets/Toolbar/pb_estimate.png"
+                            ToolTip="Invoice Estimate" Command="{Binding InvoiceEstimateManagerCommand}"/>
+                    <Button Style="{StaticResource ToolTile}" Width="34" Height="34" Content="/Assets/Toolbar/pb_token.png"
+                            ToolTip="Print Invoice As Token" Command="{Binding PrintInvoiceAsTokenCommand}"/>
                     <Button Style="{StaticResource ToolTile}" Width="34" Height="34" Content="/Assets/Toolbar/06_sales_return.png"
-                            ToolTip="Composite Sales Return" Command="{Binding CompositeSalesReturnCommand}"/>
+                            ToolTip="Sales Return" Command="{Binding SalesReturnManagerCommand}"/>
                 </StackPanel>
             </DockPanel>
 
@@ -221,7 +256,7 @@
                 <TextBox Grid.Row="1" Grid.Column="1" Style="{StaticResource EntryTextBox}" Height="21"
                          Text="{Binding SalesExecutive, UpdateSourceTrigger=PropertyChanged}"/>
                 <Button Grid.Row="1" Grid.Column="2" Style="{StaticResource LookupButton}" Margin="3,0,0,0"
-                        Command="{Binding NotBuiltCommand}" CommandParameter="Sales executive lookup"/>
+                        Command="{Binding PickSalesExecutiveCommand}"/>
             </Grid>
 
             <!-- Pay buttons: four in a row (same commands as main billing) -->

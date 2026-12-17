@@ -1,5 +1,57 @@
 # SmartPOSv1 Settings: gap list
 
+## Deep pass, 17 Dec 2026 (against `HDPOS_Investigation/screenshots/19_Settings_Deep`, REVIEW F126-F131)
+
+Not run, so **untested** until built and opened on Windows. The project compiles here with 0 errors and 0 warnings.
+Form tiles and their child dialogs are now drawn by `SettingsFormWindow` from the generated `Views/SettingsLayouts.cs`
+(captured window coordinates). The older table below (13 Dec, `19_Settings`) describes the earlier `SDialog` version,
+which is now only a fallback.
+
+| Tile | Capture | SmartPOSv1 now |
+|---|---|---|
+| 01 Invoice | 821 x 796, Page1-3 + Customer Display Settings | same layout; Search with Stock Settings and Select Tax Definition open; Use Only Manual Discount popup |
+| 02 Printer | 508 x 234, five report picks | same; each "..." opens Report Navigator listing SmartPOS reports |
+| 03 Currency | 586 x 537 | same; live samples for amount, price, quantity and both symbols; Change Font opens a font list |
+| 04 Technical | 994 x 604, Application / Database | same; folder "..." buttons; cache and Auto Rebuild Index rules |
+| 05 General | 891 x 678, eight tabs | same; tax picks open Select Tax Definition, unit picks list units; two captured popups |
+| 06 Date | 268 x 222 | same; live date and time samples |
+| 07 Backup | 577 x 209 | same; folder shows the saved folder, Change... opens the Windows folder dialog |
+| 08 Email | 713 x 573 manager | `EmailSettings()` page at the captured size |
+| 09 Weighing Scale | 327 x 412 | same; port settings follow "Weighing scale used while selling" |
+| 10 Code Format | 450 x 442 | same; sample code worked out; location "..." opens Business Location Manager; Change opens Change Fiscal Year |
+| 11-15, 24, 26, 27 Fields | 904 x 448, 898 x 442, 768 x 411 managers | `UserFields(...)` pages at the captured sizes and column widths |
+| 16 Rearrange | 900 x 730 | the Setup Button Reorder Manager built earlier (size not changed) |
+| 17 Cloud | 494 x 459 | same; Change... opens Online Shop Server URL (saved as `shop.url`) |
+| 18 Pole Display | 520 x 666 | same; Advance Settings... opens Pole Display Advanced Settings |
+| 19 User Interface | 847 x 605 | same; colour squares, font buttons, tool-size tiles, Factory Reset, SmartPOS preview grid |
+| 20 Online Shop | 577 x 557 | same; seven child dialogs open; delivery slot Clear buttons |
+| 21 FA Setting | 466 x 407 | same; Change... asks the captured Confirm, then picks an account |
+| 22 Category Tree | 830 x 464 | `CategoryTreeWindow` at the captured size |
+| 23 SMS | 684 x 652, three tabs | same; device, gateway and POST rules per tab |
+| 25 Additional Licenses | 609 x 205 | same; Apply shows the licence errors |
+
+### Guessed or not built (deep pass)
+- Customer Display "InProgress" and "Complete" tabs: the capture shows only the tab headers, so these pages are empty.
+- Pole Display measured-item lines: which captured value belongs to which of the two lower boxes is a guess
+  (`[Name]` first, the total / price / unit template second).
+- Code Format sample: the order location prefix + template + document prefix + number, and the template tokens
+  (dd, MMM, CASHREGISTER, FISCAL YEAR) are worked out by us; the capture shows one sample only.
+- The system Font dialog and Browse For Folder are not copied: a font list (437 x 348) and the Windows folder dialog
+  are used. Font size and style are kept as they were.
+- Picker columns (tax name / % / type, location / prefix, report name / group / description) are ours; the capture
+  shows the grids empty.
+- Report Navigator's "Report Def Groups" list and its filter boxes are drawn but do not filter yet.
+- Grandchild dialogs (Add / View user field, Item Unique name Template, No Selection, banner and payment gateway
+  sub-dialogs) are generated in `SettingsLayouts.cs` but not opened; the Fields managers keep their own add form.
+- Buttons whose work is not built (Delete All Cache, Update all picture location, CleanUp Logs, Reduce Database Size,
+  Rebuild Indexes Now, Sync Data / Images, Refresh Preview, Take Picture and the like) say "... is not built
+  yet." Customer Display Apply only reports the chosen register.
+- Fonts and tab order were not captured; the dialogs use the app font at 11 and the order of the capture's table.
+- Most new settings are saved but change nothing in the app yet (only the keys listed under "Settings the app now acts
+  on" below are read).
+
+## First pass, 13 Dec 2026
+
 Compared on 13 Dec 2026 against `HDPOS_Investigation/screenshots/19_Settings/` (0168-0204).
 
 Not built or run, so **untested** until built on Windows. Shots are 1456 px wide (1 px ≈ 1.32 WPF units).
@@ -54,3 +106,6 @@ Cancel / Esc closes without saving.
 - Additional Licenses (0203): the Computer Id is worked out from the computer's name; no key is ever accepted.
 - Change Logo, Change Font, Install Sql Server, Convert Database To SQL, Sync and the eShop buttons say "not built yet".
 - Long tabs (General > Application, Invoice > Page1) scroll where the reference fits on screen, because WPF text is slightly wider.
+
+### From the behaviour map (13 Dec 2026, unverified)
+- All 27 Settings children from `behaviour_map/25_Set_Up/deep/settings` have their titles and nearly every label in SmartPOS. Not found: `Copy setup layout from "login"`, `Apply date to existing records`, `Add all quantity in invoice for total quantity`, the Online Shop support sentence, and branded lines left out on purpose. Details in `behaviour-map-gap-list.md`.

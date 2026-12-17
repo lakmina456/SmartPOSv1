@@ -54,3 +54,14 @@ Measurements: shots are 1019 px wide (1 px ≈ 1.88 WPF units).
 ### Closed upstream (merged 12 Dec 2026)
 - "Show In Date Range" in the Sales Return Manager was clipped; the user narrowed the search box (120), Search
   button (70) and date pickers (104) to fit it (AGENT_LOG E-003). The merge kept those widths.
+
+### From the behaviour map (13 Dec 2026, unverified)
+- Composite Sales Return live pass: F3 above MRP shows our own message, not `New MRP cannot be less than New Sales Price.` (BM-1); Add All does not move focus to Barcode (BM-2); a second Add All re-adds and shows a status line where the original does nothing (BM-3); printing and Composite Print / Email / SMS are still stubs (BM-4, BM-8). Details in `behaviour-map-gap-list.md`.
+
+### From the coverage check (15 Dec 2026, unverified)
+- Missing: Expiry Warning when an expired batch is added (BM-5).
+Full table: `hdpos-coverage.md`.
+
+### Billing, dialogs and printing pass (17 Dec 2026, compiled 0 errors / 0 warnings, not run)
+- Closed: Accept & Print and Print in view mode print a SALES RETURN slip (F120). Refund mode Issue GiftCard issues a real gift card; deleting the return removes it, refused once the card is used (F119).
+- Still open: Expiry Warning (BM-5), BM-1 to BM-3, Select Item label, Send Email / SMS.

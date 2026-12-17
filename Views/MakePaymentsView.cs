@@ -325,7 +325,7 @@ public sealed class MakePaymentWindow : DialogBase
         note.Children.Add(noteLabel);
         var pick = new Button { Width = 58, Height = 34, Margin = new Thickness(6, 0, 0, 0), Content = new TextBlock { Text = "Pick\nMessage", TextAlignment = TextAlignment.Center } };
         pick.SetResourceReference(StyleProperty, "WinButton");
-        pick.Click += (_, _) => MessageWindow.ShowInfo(this, "Pick Message", "Pick Message is not built yet.");
+        pick.Click += (_, _) => { if (DocumentNoteManagerWindow.Pick(this, _store, "Purchase Order") is { } picked) _note.Text = picked; };
         DockPanel.SetDock(pick, Dock.Right);
         note.Children.Add(pick);
         note.Children.Add(_note);
@@ -552,8 +552,21 @@ public sealed class MakePaymentWindow : DialogBase
             MessageWindow.ShowWarning(this, Title, ex.Message);
             return;
         }
-        if (print) MessageWindow.ShowInfo(this, Title, $"{Saved!.Number} is saved. Printing the payment voucher is not built yet.");
+        if (print) PrintVoucher(Saved!);
         DialogResult = true;
+    }
+
+    /// <summary>Save &amp; Print (F5): the payment voucher on the default printer as a slip (Views/DocumentPrint).</summary>
+    private void PrintVoucher(SupplierPayment payment)
+    {
+        var rows = payment.Allocations.Select(a => (IReadOnlyList<string>)[a.GrnNumber, DocumentPrint.Money(a.Amount)]).ToList();
+        var totals = new List<(string, string)> { ("Amount Paid", DocumentPrint.Money(payment.Amount)), ("Mode", payment.Mode) };
+        if (payment.AdvanceAmount != 0) totals.Add(("Advance", DocumentPrint.Money(payment.AdvanceAmount)));
+        DocumentPrint.Print(this, "PAYMENT VOUCHER", payment.Number, payment.Date,
+            [("Supplier", payment.SupplierName), ("Business Location", payment.BusinessLocation), ("Cash Register", payment.CashRegister),
+             ("Cheque Number", payment.ChequeNumber), ("Bank", payment.BankName)],
+            rows.Count > 0 ? new DocumentPrint.SlipTable(["GRN Number", ">Amount"], rows) : null, totals,
+            payment.Narration.Length > 0 ? payment.Narration : null);
     }
 
     private void OnKey(object sender, KeyEventArgs e)

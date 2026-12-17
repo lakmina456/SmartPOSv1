@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using SmartPOSv1.Models;
+using SmartPOSv1.Services;
 using MouseEventArgs = System.Windows.Input.MouseButtonEventArgs;
 
 namespace SmartPOSv1.Views;
@@ -38,9 +39,12 @@ public partial class CashTransferWindow : DialogBase
     private bool _print;
     private string? _selectedBranch;
 
-    public CashTransferWindow(string number, CashRegisterInfo from, IReadOnlyList<BusinessLocation> locations)
+    private readonly StoreData? _store;
+
+    public CashTransferWindow(string number, CashRegisterInfo from, IReadOnlyList<BusinessLocation> locations, StoreData? store = null)
     {
         InitializeComponent();
+        _store = store ?? SetUpContextHolder.Store;
         _from = from;
         _number = number;
         _date = DateTime.Today;
@@ -223,6 +227,11 @@ public partial class CashTransferWindow : DialogBase
 
     private void PickMessage_Click(object sender, RoutedEventArgs e)
     {
+        if (_store is not null)
+        {
+            if (DocumentNoteManagerWindow.Pick(this, _store, "Sales Invoice") is { } picked) NoteBox.Text = picked;
+            return;
+        }
         var rows = DocumentNotes.Select(n => new NameRow(n)).ToList();
         var dialog = new PickerWindow(
             "Manage Document Note",
@@ -276,33 +285,10 @@ public partial class CashTransferWindow : DialogBase
             BankAccountBox.Text = account;
     }
 
-    private void FindSlip_Click(object sender, RoutedEventArgs e)
-    {
-        if (_from.CardSlips.Count == 0)
-        {
-            MessageWindow.ShowInfo(this, "Find slip", "There are no card slips in this cash register.");
-            return;
-        }
-        var prompt = new TextPromptWindow("Find slip", "Approval Number", "") { Owner = this };
-        if (prompt.ShowDialog() != true) return;
-        var key = prompt.Value.Trim();
-        if (key.Length == 0)
-        {
-            MessageWindow.ShowInfo(this, "Find slip", "Enter an approval number to find.");
-            return;
-        }
-        var slip = _from.CardSlips.FirstOrDefault(s =>
-            s.ApprovalNumber.Contains(key, StringComparison.OrdinalIgnoreCase));
-        if (slip is null)
-        {
-            MessageWindow.ShowInfo(this, "Find slip", $"No slip matches \"{key}\".");
-            return;
-        }
-        slip.IsSelected = true;
-        SlipGrid.SelectedItem = slip;
-        SlipGrid.ScrollIntoView(slip);
-        UpdateSubmitted();
-    }
+    // "Show Additional Transaction Detail" (button_audit 11/019): the card terminal data of the slip. Slips entered by
+    // hand carry none, so the window shows its captions with empty values, as the reference does.
+    private void TransactionDetail_Click(object sender, RoutedEventArgs e) =>
+        new CreditCardTransactionDetailWindow { Owner = this }.ShowDialog();
 
     private void NotBuilt_Click(object sender, RoutedEventArgs e) =>
         MessageWindow.ShowInfo(this, "Information",

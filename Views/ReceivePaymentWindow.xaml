@@ -198,6 +198,8 @@
                             ToolTip="Select All Invoices" Command="{Binding SelectAllCommand}"/>
                     <Button Style="{StaticResource Tile}" Content="/Assets/Toolbar/rp_unselect_all.png" Tag="/Assets/Toolbar/rp_unselect_all_off.png"
                             ToolTip="Unselect All Invoices" Command="{Binding UnselectAllCommand}"/>
+                    <Button Style="{StaticResource Tile}" Content="/Assets/Toolbar/rp_invert.png" Tag="/Assets/Toolbar/rp_invert_off.png"
+                            ToolTip="Invert Invoice Selection" Command="{Binding InvertSelectionCommand}"/>
                     <Button Style="{StaticResource Tile}" Content="/Assets/Toolbar/rp_adjust.png" Tag="/Assets/Toolbar/rp_adjust_off.png"
                             ToolTip="Adjust Amount Over Selected Invoices" Command="{Binding AdjustCommand}"/>
                 </StackPanel>

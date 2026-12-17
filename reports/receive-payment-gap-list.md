@@ -30,3 +30,14 @@ Not built or run, so **untested** until built on Windows. Shot is 1019 px wide (
   170 / 170 / 120 / 135 and the Current Payable Amount box 76 wide. The merge kept those widths.
 - Still open from the user's log: toolbar tiles are grey with no customer; check each tile's enabled state in
   `HDPOS_Investigation/button_audit/screenshots/15_Window_Receive_Payment.md`.
+
+### From the behaviour map (13 Dec 2026, unverified)
+- Invert Invoice Selection tile is missing (BM-9) and Save & Print does not print (BM-10). Set-Up Receive Payments page lacks Delete and Cancel Receive Payment tiles (deep pass table). Details in `behaviour-map-gap-list.md`.
+
+### From the coverage check (15 Dec 2026, unverified)
+- Missing: Receive Payment Manager. Set-Up > Receive Payments opens the entry window straight away; the original opens a list with Delete Receive Payment, Cancel Receive Payment, Show In Date Range and search.
+Full table: `hdpos-coverage.md`.
+
+### Billing, dialogs and printing pass (17 Dec 2026, compiled 0 errors / 0 warnings, not run)
+- Closed: Receive Payment Manager behind Set-Up > Receive Payments with Delete / Cancel Receive Payment, date range and search (F117); the list's columns are our own (the deep pass names no columns).
+- Closed: Invert Invoice Selection (BM-9, F118); Save & Print prints a receipt slip (BM-10, F120); Pick Message opens Manage Document Note (F111); Gift Card tab takes a real card (F114).

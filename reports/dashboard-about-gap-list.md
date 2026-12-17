@@ -23,3 +23,7 @@ Not built or run, so **untested** until built on Windows. Shots are 1456 px wide
 - The DashBoard period is the last 30 days until changed (guess; the shot does not show it).
 - About Us shows SmartPOS's own names. Email `support@smartpos.example` and website `https://www.smartpos.example` are placeholders until the user gives real ones.
 - Computer Id is worked out from the computer's name, so it differs from the reference's.
+
+### From the coverage check (15 Dec 2026, unverified)
+- DashBoard tile icons are probably blank (ui-review 4.1); About Us is built.
+Full table: `hdpos-coverage.md`.

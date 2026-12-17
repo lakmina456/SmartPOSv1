@@ -41,3 +41,9 @@ Not built or run, so **untested** until built on Windows. Shots are 1456 px wide
 - Offers are saved and listed; billing does not apply them yet.
 - SMS, Databases, Schedules, Access Requests and Companies are lists with seeded rows; sending SMS, changing database, running schedules and approving requests are not built (their tiles say so).
 - Estimates is a list with seeded rows that can be edited; converting one to an invoice, printing, PDF, email and SMS are not built, and the billing screen's Estimate key is still "not built yet".
+
+### From the behaviour map (13 Dec 2026, unverified)
+- Set-Up deep pass, page 3: tile names not found for Databases (3), Daily Sales (3), Offers (3), Schedules (2), Tax Structures (2), Banks (Manage Bank Reconciliation), Companies (Manage Logins), SMS (Reply). Full table in `behaviour-map-gap-list.md`.
+
+### Closed or changed upstream (14 Dec 2026, 3093525, unverified here)
+- Estimates opens `EstimateManagerView` with two seeded estimates; Convert Estimate To Invoice was run on Windows (2 rows to 1, E-044). The line above about converting not being built is out of date. Printing, PDF, email and SMS are still not built.

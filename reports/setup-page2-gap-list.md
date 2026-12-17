@@ -46,3 +46,6 @@ Tiles are redrawn shapes in `Assets/Toolbar/make_icons.py` (sections `setup2` an
 - Purchase orders do not create a GRN yet.
 - Columns cut off at the right edge of 0145 / 0146 and 0150 are guesses (marked in the view files).
 - Item Locations and Reorder Management values live only for the session, like all data.
+
+### From the behaviour map (13 Dec 2026, unverified)
+- Set-Up deep pass, page 2: tile names not found for Cheques (5 actions), Credit Card Slips (all 5), Financial Accounts (6), Financial Transactions (4), Stock Transactions (5), Purchase Returns (3), Measuring Units (3) and others. Full table in `behaviour-map-gap-list.md`.

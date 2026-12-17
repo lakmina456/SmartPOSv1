@@ -61,8 +61,8 @@ public sealed class CustomerManagerView : RecordManagerView
         AddTile("cm_people_s", "Sales Executive", null);
         AddGap();
         AddTile("cu_loyalty", "Loyalty Transaction Details", (_, _) => LoyaltyDetails(), enabled: Enrolled);
-        AddTile("cu_redeem", "Redeem Loyalty Points", NotBuilt_Click, enabled: Enrolled);
-        AddTile("cu_loyalty_check", "Adjust Loyalty Points", NotBuilt_Click, enabled: Enrolled);
+        AddTile("cu_redeem", "Redeem Loyalty Points", (_, _) => RedeemPoints(), enabled: Enrolled);
+        AddTile("cu_loyalty_check", "Adjust Loyalty Points", (_, _) => AdjustPoints(), enabled: Enrolled);
         AddGap();
         AddTile("sim_export_grn", "Export Customers", (_, _) => Export());
         AddTile("cu_import", "Import Customers", null);
@@ -507,6 +507,63 @@ public sealed class CustomerManagerView : RecordManagerView
     {
         if (SelectedCustomer is not { IsLoyaltyEnrolled: true } c) return;
         new LoyaltyTransactionWindow(Store, c) { Owner = Owner }.ShowDialog();
+    }
+
+    /// <summary>
+    /// Redeem Loyalty Points: points to store credit at Set-Up > Loyalty Points' redemption rate. The reference
+    /// screenshots do not open this tile, so the form follows the other small SmartPOS forms.
+    /// </summary>
+    private void RedeemPoints()
+    {
+        if (SelectedCustomer is not { IsLoyaltyEnrolled: true } c) return;
+        var reason = c.LoyaltyPoints <= 0 ? $"{c.Name} has no loyalty points to redeem." : Store.CannotRedeemLoyalty(c, c.LoyaltyPoints);
+        if (reason is not null)
+        {
+            MessageWindow.ShowWarning(Owner, "Redeem Loyalty Points", reason);
+            return;
+        }
+        var fields = new List<FormField>
+        {
+            new("Customer", c.Name) { ReadOnly = true }, new("Current Loyalty Points", c.LoyaltyPoints.ToString("0.##")) { ReadOnly = true },
+            new("Points To Redeem", c.LoyaltyPoints.ToString("0.##"), FieldKind.Number, required: true),
+        };
+        var form = new FieldFormWindow("Redeem Loyalty Points", fields,
+            validate: f => Store.CannotRedeemLoyalty(c, f[2].Number) ?? (Store.StoreCreditForPoints(f[2].Number) <= 0 ? "These points are worth no store credit." : null))
+            { Owner = Owner };
+        if (form.ShowDialog() != true) return;
+        try
+        {
+            var points = fields[2].Number;
+            var credit = Store.RedeemLoyaltyPoints(c, points, DateTime.Now);
+            var message = $"{points:0.##} loyalty points of {c.Name} redeemed for {credit:N2} store credit.";
+            Context?.Messages.Add(message);
+            MessageWindow.ShowInfo(Owner, "Redeem Loyalty Points", message);
+        }
+        catch (InvalidOperationException ex) { MessageWindow.ShowWarning(Owner, "Redeem Loyalty Points", ex.Message); }
+        Reload(c);
+    }
+
+    /// <summary>Adjust Loyalty Points: plus adds points, minus takes them away; the reason shows in the transaction details.</summary>
+    private void AdjustPoints()
+    {
+        if (SelectedCustomer is not { IsLoyaltyEnrolled: true } c) return;
+        var fields = new List<FormField>
+        {
+            new("Customer", c.Name) { ReadOnly = true }, new("Current Loyalty Points", c.LoyaltyPoints.ToString("0.##")) { ReadOnly = true },
+            new("Points (+ add, - take away)", "", FieldKind.Number, required: true), new("Reason", ""),
+        };
+        var form = new FieldFormWindow("Adjust Loyalty Points", fields,
+            validate: f => f[2].Number == 0 ? "Enter the points to add (plus) or take away (minus)."
+                : f[2].Number < 0 && -f[2].Number > c.LoyaltyPoints ? $"{c.Name} has only {c.LoyaltyPoints:0.##} points." : null)
+            { Owner = Owner };
+        if (form.ShowDialog() != true) return;
+        try
+        {
+            Store.AdjustLoyaltyPoints(c, fields[2].Number, fields[3].Value, DateTime.Now);
+            Context?.Messages.Add($"Loyalty points of {c.Name} adjusted by {fields[2].Number:+0.##;-0.##}.");
+        }
+        catch (InvalidOperationException ex) { MessageWindow.ShowWarning(Owner, "Adjust Loyalty Points", ex.Message); }
+        Reload(c);
     }
 
     private void ReceivePayment()

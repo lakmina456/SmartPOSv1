@@ -935,13 +935,34 @@ public partial class GrnWindow : DialogBase
                 GrnStatus.Held => $"GRN {saved.Number} held.",
                 _ => $"GRN {saved.Number} saved in draft.",
             });
-            if (print) MessageWindow.ShowInfo(this, "Save & Print", $"GRN {saved.Number} is saved. Printing a GRN is not built yet.");
+            if (print && PrintGrn(saved)) _context.Messages[^1] += " Printed.";
             DialogResult = true;
         }
         catch (InvalidOperationException ex)
         {
             MessageWindow.ShowWarning(this, Title, ex.Message);
         }
+    }
+
+    /// <summary>Save &amp; Print (F5): the GRN on the default printer as a slip (Views/DocumentPrint).</summary>
+    private bool PrintGrn(Grn grn)
+    {
+        var rows = grn.Lines.Select(l => (IReadOnlyList<string>)[l.ItemName, DocumentPrint.Qty(l.Quantity),
+            DocumentPrint.Money(l.UnitPriceAfterTax), DocumentPrint.Money(l.SubTotalAfterTax)]).ToList();
+        var totals = new List<(string, string)>
+        {
+            ("Sub Total Before Tax", DocumentPrint.Money(grn.SubTotalBeforeTax)),
+            ("Total Tax", DocumentPrint.Money(grn.TotalTax)),
+        };
+        if (grn.InvoiceDiscountAmount != 0) totals.Add(("Invoice Discount", DocumentPrint.Money(grn.InvoiceDiscountAmount)));
+        if (grn.AdditionalCharges != 0) totals.Add(("Additional Charges", DocumentPrint.Money(grn.AdditionalCharges)));
+        if (grn.RoundOff != 0) totals.Add(("Round Off", DocumentPrint.Money(grn.RoundOff)));
+        if (grn.SupplierAdvanceUsed != 0) totals.Add(("Advance Used", DocumentPrint.Money(grn.SupplierAdvanceUsed)));
+        totals.Add(("Grand Total", DocumentPrint.Money(grn.GrandTotal)));
+        return DocumentPrint.Print(this, "GOODS RECEIVED NOTE", grn.Number, grn.Date,
+            [("Supplier", grn.SupplierName), ("Supplier Invoice", grn.SupplierInvoiceNumber), ("Business Location", grn.BusinessLocation),
+             ("Warehouse", grn.Warehouse), ("Received By", grn.ReceivingEmployee), ("Paid In Cash", grn.IsPaymentByCash ? grn.CashRegister : "")],
+            new DocumentPrint.SlipTable(["Item", ">Qty", ">Rate", ">Amount"], rows), totals, grn.Note.Length > 0 ? grn.Note : null);
     }
 
     /// <summary>Cash an edited GRN gives back to the register before it is saved again.</summary>

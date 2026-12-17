@@ -1,13 +1,24 @@
 using System.Media;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media;
+using System.Windows.Input;
+using System.Windows.Interop;
+using System.Windows.Media.Imaging;
 
 namespace SmartPOSv1.Views;
 
-public enum MessageKind { Info, Question, Warning }
+/// <summary>
+/// Info: the classic "i" icon (Information boxes). Question: the "?" icon (Confirm). Warning: the "!" icon.
+/// Error: no icon, as the reference's Error box (button_audit 01/004). Plain: bold text and no icon, as the
+/// "Change Business Location Warning Message" box (button_audit 02/014).
+/// </summary>
+public enum MessageKind { Info, Question, Warning, Error, Plain }
 
-/// <summary>Small prompt with a bold message and one button per choice.</summary>
+/// <summary>
+/// Message box in the reference's style: regular text beside the classic Windows icon, sized to the text, one
+/// button per choice centred below. "Yes" / "No" get access keys (Y / N), as the reference's underlined &amp;Yes / &amp;No.
+/// </summary>
 public partial class MessageWindow : Window
 {
     public MessageWindow(string title, string message, MessageKind kind, IReadOnlyList<string> buttons, int defaultIndex)
@@ -15,34 +26,58 @@ public partial class MessageWindow : Window
         InitializeComponent();
         Title = title;
         MessageText.Text = message;
-        (GlyphText.Text, GlyphText.Foreground) = kind switch
-        {
-            MessageKind.Warning => ("", new SolidColorBrush(Color.FromRgb(0xE0, 0x8A, 0x00))),
-            MessageKind.Question => ("", new SolidColorBrush(Color.FromRgb(0x00, 0x5A, 0xB5))),
-            _ => ("", new SolidColorBrush(Color.FromRgb(0x00, 0x5A, 0xB5))),
-        };
+        // Callers that only pass a title of "Error" get the reference's Error box (no icon).
+        if (kind == MessageKind.Info && title == "Error") kind = MessageKind.Error;
+        if (kind == MessageKind.Plain) MessageText.FontWeight = FontWeights.Bold;
+        IconImage.Source = SystemIcon(kind);
+        if (IconImage.Source is null) IconImage.Visibility = Visibility.Collapsed;
 
+        var accessKeys = new Dictionary<Key, Button>();
         for (var i = 0; i < buttons.Count; i++)
         {
             var index = i;
+            var caption = buttons[i];
             var button = new Button
             {
-                Content = buttons[i],
+                // "_Yes" shows Y underlined when Alt is held, like the reference's &Yes.
+                Content = caption is "Yes" or "No" ? "_" + caption : caption,
                 Style = (Style)FindResource("PlainButton"),
                 IsDefault = i == defaultIndex,
                 IsCancel = buttons.Count == 1,
             };
             button.Click += (_, _) => { Choice = index; DialogResult = true; };
             ButtonPanel.Children.Add(button);
+            if (caption == "Yes") accessKeys[Key.Y] = button;
+            if (caption == "No") accessKeys[Key.N] = button;
             if (i == defaultIndex) Loaded += (_, _) => button.Focus();
         }
 
-        if (kind == MessageKind.Warning) Loaded += (_, _) => SystemSounds.Exclamation.Play();
+        Loaded += (_, _) =>
+        {
+            switch (kind)
+            {
+                case MessageKind.Warning: SystemSounds.Exclamation.Play(); break;
+                case MessageKind.Error: SystemSounds.Hand.Play(); break;
+                case MessageKind.Question: SystemSounds.Question.Play(); break;
+            }
+        };
         PreviewKeyDown += (_, e) =>
         {
-            if (e.Key != System.Windows.Input.Key.Escape) return;
-            DialogResult = false;
-            e.Handled = true;
+            if (e.Key == Key.Escape)
+            {
+                // Esc answers No on a Yes / No question (as a Windows message box), and closes any other box.
+                if (accessKeys.TryGetValue(Key.N, out var no)) Choice = ButtonPanel.Children.IndexOf(no);
+                DialogResult = false;
+                e.Handled = true;
+                return;
+            }
+            // Y / N press Yes / No without Alt, as in a Windows message box.
+            if ((Keyboard.Modifiers & ~ModifierKeys.Alt) == ModifierKeys.None && accessKeys.TryGetValue(e.Key, out var target))
+            {
+                Choice = ButtonPanel.Children.IndexOf(target);
+                DialogResult = true;
+                e.Handled = true;
+            }
         };
     }
 
@@ -57,11 +92,40 @@ public partial class MessageWindow : Window
     public static void ShowWarning(Window owner, string title, string message) =>
         new MessageWindow(title, message, MessageKind.Warning, ["OK"], 0) { Owner = owner }.ShowDialog();
 
-    /// <summary>Yes / No question owned by another dialog. No is the default, so Enter never deletes by accident.</summary>
+    /// <summary>Yes / No question owned by another dialog. Yes is the default button, as in the reference (02/007).</summary>
     public static bool Confirm(Window owner, string title, string message)
     {
-        var window = new MessageWindow(title, message, MessageKind.Question, ["Yes", "No"], 1) { Owner = owner };
+        var window = new MessageWindow(title, message, MessageKind.Question, ["Yes", "No"], 0) { Owner = owner };
         window.ShowDialog();
         return window.Choice == 0;
+    }
+
+    // ---- The classic Windows icons (not Segoe MDL2, which older Windows lacks; ui-review 5.7) ----
+
+    private const int IdiQuestion = 32514, IdiExclamation = 32515, IdiAsterisk = 32516;
+
+    [DllImport("user32.dll")]
+    private static extern IntPtr LoadIcon(IntPtr instance, IntPtr iconName);
+
+    private static BitmapSource? SystemIcon(MessageKind kind)
+    {
+        var id = kind switch
+        {
+            MessageKind.Info => IdiAsterisk,
+            MessageKind.Question => IdiQuestion,
+            MessageKind.Warning => IdiExclamation,
+            _ => 0,
+        };
+        if (id == 0) return null;
+        try
+        {
+            var handle = LoadIcon(IntPtr.Zero, (IntPtr)id);
+            return handle == IntPtr.Zero ? null
+                : Imaging.CreateBitmapSourceFromHIcon(handle, Int32Rect.Empty, BitmapSizeOptions.FromWidthAndHeight(32, 32));
+        }
+        catch (Exception)
+        {
+            return null;   // no icon rather than no message
+        }
     }
 }

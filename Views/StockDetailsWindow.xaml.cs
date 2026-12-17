@@ -13,12 +13,14 @@ public partial class StockDetailsWindow : DialogBase
     private readonly Func<string, string, Product?> _lookup;
 
     /// <param name="lookup">Finds an item by (barcode, item name); either may be empty.</param>
-    public StockDetailsWindow(Product product, string warehouse, Func<string, string, Product?> lookup)
+    /// <param name="product">The item to show; null opens the window empty, as HDPOS does for Show Stock on an empty invoice.</param>
+    public StockDetailsWindow(Product? product, string warehouse, Func<string, string, Product?> lookup)
     {
         InitializeComponent();
         _warehouse = warehouse;
         _lookup = lookup;
-        Display(product);
+        if (product is not null) Display(product);
+        else RecordsText.Text = "Total Records : 0";
         BarcodeBox.KeyDown += SearchBox_KeyDown;
         ItemNameBox.KeyDown += SearchBox_KeyDown;
         Loaded += (_, _) => BarcodeBox.Focus();

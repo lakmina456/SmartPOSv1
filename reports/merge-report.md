@@ -1,3 +1,132 @@
+# Merge report: upstream 3093525 (14 Dec 2026)
+
+**Status: untested in this environment** (no .NET SDK). Your AGENT_LOG E-044 records `dotnet build` 0/0 for this code.
+
+## Result in one line
+
+The working copy is now `origin/main` = `3093525` with only documents on top. No code clash; one log clash.
+
+## What was new
+
+| Repo | New since last pull |
+|---|---|
+| SmartPOSv1 | 2 commits: `a1de5d9` (Set-Up tiles and page dots built in code so UI Automation sees them, Ctrl+F search with a page open, two seeded estimates) and `3093525` (Automation names on form fields, Estimate tiles, `RecordManagerView` tiles and Settings hub tiles; Switch User and Estimate Convert verified). 82 files: 7 source files, 4 `wave_e_*.ps1` audit scripts, `reports/wave_e_qa/` shots and logs, rebuilt `bin`/`obj`. |
+| HDPOS_Investigation | Nothing. `git ls-remote` shows one branch, `main` = `5fd7380` (13 Dec 23:43 +0530), which this folder already had. No tags or other branches. |
+
+## Local state before the pull
+
+- SmartPOSv1: 128 files flagged modified. 116 PNGs (Assets, reports) are pixel-identical to git: sync noise on this
+  shared folder. The 12 text files were the 13 Dec merge docs (REVIEW F85, `merge-report.md`, nine gap-list notes, an
+  AGENT_LOG entry) plus the untracked `reports/behaviour-map-gap-list.md`. Backed up to
+  `backups/SmartPOSv1-local-20261214-1710/` and `backups/SmartPOSv1-full-20261214-1710.tgz` (no bin/obj).
+- HDPOS_Investigation: 1,455 image files flagged modified (1,211 PNG, 242 JPG, 2 WebP), no text changes; a 300-file
+  sample of the PNGs is pixel-identical. Left as is.
+
+## How the clash was settled
+
+- Only `AGENT_LOG.md` changed on both sides. Both had written an entry called E-043 (yours on 14 Dec, the local one on
+  13 Dec, never pushed). Your file was taken whole; the local entry was added back as **E-045** with a note, and this
+  merge is **E-046**. "Last updated" now says E-046.
+- Every other local doc applied cleanly on top of `3093525`.
+
+## Something to check (not changed)
+
+`SetUpWindow.Window_PreviewKeyDown` now takes Ctrl+F for function search on every page. Pages with their own
+Ctrl+F list search (Items, GRN, Estimates, Access Rights, all `RecordManagerView` pages) never see the key now.
+Details and test steps in REVIEW F86.
+
+## Files added or changed by this merge
+
+`AGENT_LOG.md` (E-045, E-046), `REVIEW.md` (F86), this report, and notes in `setup-hub-gap-list.md`,
+`setup-page3-gap-list.md`, `main-billing-gap-list.md`, `behaviour-map-gap-list.md`.
+
+---
+
+# Merge report: upstream dcb8967 + local folders 09-21 work (13 Dec 2026)
+
+**Status: untested in this environment.** Nothing was compiled or run here (no .NET SDK). Your own AGENT_LOG
+E-038/E-039 record `dotnet build` 0/0 on Windows for this upstream code.
+
+## Result in one line
+
+The working copy is now exactly `origin/main` = `dcb8967`, with no local code changes left on top. Every local
+screen built in this channel since the 12 Dec merge was already inside your upstream commits, so there was
+nothing left to lay back on top. Only the documents listed under "Files added by this merge" are new.
+
+## Starting point
+
+| Side | State |
+|---|---|
+| Local | HEAD `b251f71` plus 624 uncommitted changes: folders 09-13 screens, Reports / layouts / barcode printing (REVIEW F61-F73), Set-Up pages 2-4 / Settings / DashBoard / About (F74-F84), gap lists |
+| Upstream | `origin/main` = `dcb8967`, 13 new commits from `0b48ef6` to `dcb8967` (E-005 to E-042 in AGENT_LOG): behaviour-map parity for 09-24, Wave A-E UI work, Initializing loader, taskbar icon fix, and E-039 "Merge of SmartPOSv1-QA2.zip" |
+
+## How the clashes were settled
+
+1. **The local tree was byte-for-byte the last QA zip** (`exports/SmartPOSv1-QA.zip`, 13 Dec 11:59): `diff -r` found no difference.
+2. **Upstream E-039 merged that same zip** (you called it `SmartPOSv1-QA2.zip`), fixed the name clashes it caused
+   (`Path` in `ReportEngine.cs`, `TableColumn`, optional `AddTile` click, two nullable warnings) and built 0/0.
+3. Of the 621 files the local work touched, all 621 also changed upstream:
+   - **589 are identical** on both sides.
+   - **32 differ, and upstream is the newer version in every case.** Upstream started from the local copy and
+     kept building. Each line removed going from local to upstream was read: they are rewrites (for example the
+     `NotBuilt_Click` tiles now call real handlers, `PickerWindow` gained a constructor), not lost features.
+     Spot checks: the Sales Invoice Manager `!` reset, store-credit refunds, Receive Payment selection commands,
+     Set-Up Backup / Reports routing, Change Price, Print Challan, `AppIcon`, Cheque Transactions and the page dots
+     are all still present upstream.
+   - **0 local-only files.** Nothing from the local work is missing upstream.
+4. Decision: take upstream for all 32. Settled per file:
+
+| File | Kept | Why |
+|---|---|---|
+| `AGENTS.md` | upstream | adds the app / taskbar icon rule (E-037) |
+| `AGENT_LOG.md` | upstream (+ E-043 added by this merge) | entries E-005 to E-042 |
+| `Assets/Toolbar/make_icons.py` | upstream | adds the `app` target for `logo.png` / `app.ico` |
+| `Models/AppSettings.cs`, `Models/SavedInvoice.cs` | upstream | estimate and customer fields used by Wave B |
+| `Services/DialogService.cs`, `Services/StoreData.cs`, `Services/ReportEngine.cs` | upstream | E-039 build fixes, estimates, find-slip seeds, Switch User login |
+| `Themes/Theme.xaml` | upstream | PNG `AppIcon` instead of `.ico` (taskbar fix) |
+| `ViewModels/BillingViewModel.cs`, `ViewModels/ReceivePaymentViewModel.cs` | upstream | E-039 PayNow merge, Express Pay returnable, RP validation |
+| `Views/` (21 files: Set-Up, Items, GRN, SIM, Sales Return, pickers, managers) | upstream | Wave A-E handlers replace the local "not built" stubs |
+
+The local deletions (`Views/BusinessLocationManagerWindow.*`, `Views/CustomerManagerWindow.*`) were made upstream too.
+
+## What was not merged
+
+- `bin/` and `obj/`: upstream commits them; this merge did not change or add any. The zip leaves them out.
+- Images: after writing to the shared folder, about 100 PNGs show as modified in `git status` although their
+  pixels are identical (checked with Pillow). This is the file store rewriting them, not a change. The zip is built
+  from the clean git tree, so it carries the exact upstream bytes.
+
+## HDPOS_Investigation
+
+Fast-forwarded from `e944a48` to `5fd7380` (2 commits). Upstream only added files (1,041 new, nothing changed or
+deleted): `behaviour_map/` (entries 09-25, Set-Up deep pass, 27 Settings children), `button_audit` windows 18-19,
+`MASTER_INVESTIGATION_PROMPT.md`. The 780 local image files that showed as modified were left as they were (same
+file-store effect as above); a copy is in the backup.
+
+## Backups (outside the repos)
+
+`/mnt/project-files/backups/` (13 Dec 18:20):
+- `SmartPOSv1-full-20261213-1820.tgz`: the whole folder with `.git`, without `bin`/`obj`, as it was before the merge.
+- `SmartPOSv1-tracked-20261213-1820.diff`, `SmartPOSv1-status-20261213-1820.txt`
+- `HDPOS-modified-files-20261213-1820.tgz`, `HDPOS-status-20261213-1820.txt`
+
+## Behaviour map: what the merged app does not match yet
+
+See `reports/behaviour-map-gap-list.md` (new). Short version:
+- Composite Sales Return (live pass 13 Dec): F3 above MRP shows our own wording, not `New MRP cannot be less than New Sales Price.`; Add All does not move focus to Barcode; a second Add All re-adds and shows a status line where the original does nothing; printing is still a stub.
+- Still stubs from the map's own gap tables: Cash Transfer and Receive Payment Save & Print printing, Receive Payment Invert Invoice Selection, Cash Transfer empty-mode Manage Cash Register `...`, Pictorial Sub categories and Sales Executive `...`.
+- Set-Up deep pass: about 150 toolbar tile names from the original's 58 modules are not found anywhere in the SmartPOS source (table in the new gap list). Settings: all 27 dialogs and nearly every label are present.
+
+## Files added by this merge
+
+- `reports/merge-report.md` (this section), `reports/behaviour-map-gap-list.md`
+- Notes added to `reports/sales-return-gap-list.md`, `receive-payment-gap-list.md`, `cash-registers-gap-list.md`,
+  `main-billing-gap-list.md`, `setup-hub-gap-list.md`, `setup-page2-gap-list.md`, `setup-page3-gap-list.md`,
+  `setup-page4-gap-list.md`, `settings-gap-list.md`
+- `REVIEW.md` F85, `AGENT_LOG.md` E-043
+
+---
+
 # Merge report: upstream b251f71 + local Set-Up / Items / GRN work (12 Dec 2026)
 
 **Status: untested.** Nothing here was compiled or run (no .NET SDK in this environment). Build on Windows first.

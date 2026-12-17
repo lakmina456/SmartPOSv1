@@ -27,7 +27,7 @@
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sid_add_label.png" Tag="/Assets/Toolbar/sid_add_label_off.png"
                         ToolTip="Add Label" IsEnabled="False"/>
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/pn_calculator.png" Tag="/Assets/Toolbar/pn_calculator.png"
-                        ToolTip="Denomination Calculator" Command="{Binding NotBuiltCommand}" CommandParameter="Denomination Calculator"/>
+                        ToolTip="Denomination Calculator" Command="{Binding DenominationCalculatorCommand}"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="40,0,0,0">
                 <TextBlock Text="Invoice Number :" Style="{StaticResource BigLabel}"/>
@@ -92,7 +92,7 @@
                 <TextBlock Grid.Column="4" Text="Sales Executive :" Style="{StaticResource BoxLabel}"/>
                 <TextBox x:Name="SalesExecutiveBox" Grid.Column="5" Style="{StaticResource FormBox}"
                          Text="{Binding SalesExecutive, UpdateSourceTrigger=PropertyChanged}"/>
-                <Button Grid.Column="6" Style="{StaticResource LookupButton}" Height="20" IsEnabled="False" ToolTip="Sales executive list is not built yet"/>
+                <Button Grid.Column="6" Style="{StaticResource LookupButton}" Height="20" Command="{Binding PickSalesExecutiveCommand}"/>
                 <TextBlock Grid.Column="7" Text="Alt+S" Style="{StaticResource KeyHintText}" VerticalAlignment="Center" Margin="10,0,0,0"/>
                 <TextBlock Grid.Row="1" Grid.Column="4" Text="Customer Email :" Style="{StaticResource BoxLabel}"/>
                 <TextBox Grid.Row="1" Grid.Column="5" Style="{StaticResource FormBox}" Text="{Binding CustomerEmail}"/>
@@ -221,7 +221,7 @@
                     <TextBlock Text="Note :" VerticalAlignment="Top" Margin="2,2,0,0"/>
                     <TextBox Grid.Column="1" Text="{Binding Note}" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Visible"/>
                     <Button Grid.Column="2" Margin="6,0,6,6" Style="{StaticResource WinButton}" Height="44"
-                            Command="{Binding NotBuiltCommand}" CommandParameter="Pick Message">
+                            Command="{Binding PickMessageCommand}">
                         <TextBlock Text="Pick&#x0a;Message" TextAlignment="Center"/>
                     </Button>
                     <StackPanel Grid.Column="3" Margin="8,0,0,0">

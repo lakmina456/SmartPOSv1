@@ -44,3 +44,25 @@ Built and checked on Windows by the user's agent (AGENT_LOG E-003, E-004), again
 - Set-Up opens even with a bill in progress (the merge also removed the local in-progress check in `OpenSetUp`).
 - Still open from the user's log: re-drive screens 01 to 08 in SmartPOS after these fixes; compare Show Tax Details
   and Show Offer Details with the audit shots `006` and `008` in `HDPOS_Investigation/button_audit/`.
+
+### From the behaviour map (13 Dec 2026, unverified)
+- Pictorial Billing: Sub categories, Sales Executive `...` and Print Invoice As Token are not built (BM-11 to BM-13). Switch User, Estimate and Express Pay empty paths now match the map. Details in `behaviour-map-gap-list.md`.
+
+### Closed or changed upstream (14 Dec 2026, 3093525, unverified here)
+- Switch User: Yes opens the login, and logging in as `kasun` changes the header (E-044, verified on Windows). The login window is SmartPOS's own form, not yet compared with the original login.
+- Estimate (F11) saves estimates that show in Set-Up > Estimates and can be converted to an invoice.
+
+### From the coverage check (15 Dec 2026, unverified)
+- Missing: Sales Executive picker (Employee Manager has no picker mode) and the Item Manager picker behind Item Name / Search Code `...`.
+- Missing: Credit Card Transaction Detail (Show Additional Transaction Detail in Cash Transfer); Cash Transfer has one select set where the original has one for cheques and one for card slips.
+- The 37 extra tool strip buttons can be added but each says "not built yet".
+- Holding (F6) asks for no Hold Invoice Note, so that column stays blank in the manager.
+Full table: `hdpos-coverage.md`.
+
+### Billing, dialogs and printing pass (17 Dec 2026, compiled 0 errors / 0 warnings, not run)
+- Closed: Sales Executive picker (F107), Item Manager picker behind Item Name / Search Code `...` (F108), unknown barcode box (F89), Save & Print Estimate caption (F91), Credit Card Transaction Detail (F110), Pictorial Billing sub categories / Sales Executive / Print Invoice As Token / Invoice Estimate (F109).
+- Closed: 30 of the 37 extra tool strip buttons now open their screen (F123). Still "not built yet": Add Invoice Item Note, Add Money To Cash Register, Create Invoice From Excel, Additional Licenses, Break Invoice Item, Currency Calculator, Apply Offer on Complete Sales Invoice.
+- Closed: location tax override (F113), price lists for the customer's group (F124), gift card payment (F114), round off (F115), coupons (F122, the discount is typed on Spot Discount).
+- Still open: offers are not applied and F12 Offer Details stays empty. The reference keeps no discount rule on an offer (Add New Offer 0161 has type, dates and weightage only), so there is nothing to compute from; capture the offer detail screen to build it.
+- Still open: a held invoice (F6) drops an applied coupon; Hold Invoice Note is still not asked.
+- Our own layout: the printed slips (DocumentPrint) and the coupon number form; the reference shows neither.

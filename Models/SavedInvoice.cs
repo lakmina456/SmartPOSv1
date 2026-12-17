@@ -28,7 +28,7 @@ public sealed class SavedInvoice
     public string Number { get; }
     public DateTime SavedAt { get; }
     public IReadOnlyList<InvoiceLine> Lines { get; }
-    public decimal Total { get; }
+    public decimal Total { get; private set; }
     public decimal TaxTotal { get; }
     public decimal QuantityTotal { get; }
     public string Customer { get; private set; }
@@ -60,8 +60,17 @@ public sealed class SavedInvoice
     /// <summary>Item (spot) discounts plus the invoice discount.</summary>
     public decimal DiscountTotal => Lines.Sum(l => l.Discount) + InvoiceDiscount;
 
-    /// <summary>Saved bills are rounded to the paisa/cent, so there is no round-off in this build.</summary>
-    public decimal RoundOff => 0;
+    /// <summary>Round off added to the total when it was saved (Settings > Invoice "Round Off"); 0 when the setting is 0.01.</summary>
+    public decimal RoundOff { get; private set; }
+
+    /// <summary>Adds the round off to the total. Only while nothing is paid yet (right after saving).</summary>
+    public void ApplyRoundOff(decimal amount)
+    {
+        if (amount == 0) return;
+        if (_payments.Count > 0) throw new InvalidOperationException($"Invoice {Number} already has payments.");
+        RoundOff += amount;
+        Total += amount;
+    }
 
     // ---- Status (changed from the Sales Invoice Manager) ----
     public bool IsCanceled { get; private set; }
@@ -90,6 +99,9 @@ public sealed class SavedInvoice
         if (payment.Amount <= 0) throw new InvalidOperationException("A payment must be above 0.");
         _payments.Add(payment);
     }
+
+    /// <summary>Takes payments off again (Cancel / Delete Receive Payment).</summary>
+    public void RemovePayments(Predicate<InvoicePayment> match) => _payments.RemoveAll(match);
 
     /// <summary>When the invoice was canceled, or null.</summary>
     public DateTime? CanceledAt { get; private set; }

@@ -22,6 +22,26 @@ public abstract class DialogBase : Window
                 e.Handled = true;
             }
         };
+        Loaded += (_, _) => FitToScreen();
+    }
+
+    /// <summary>
+    /// Small screens and Windows scaling (ui-review 3): when the dialog is taller or wider than the screen's work area,
+    /// its content is scaled down to fit and the window is centred on the work area. Nothing changes when it fits,
+    /// so at 1920x1080 and 100% every dialog keeps its HDPOS size.
+    /// </summary>
+    private void FitToScreen()
+    {
+        var area = SystemParameters.WorkArea;
+        if (Content is not UIElement content || content is Viewbox) return;
+        if (ActualHeight <= area.Height && ActualWidth <= area.Width) return;
+        Content = null;
+        Content = new Viewbox { Stretch = System.Windows.Media.Stretch.Uniform, StretchDirection = StretchDirection.DownOnly, Child = content };
+        SizeToContent = SizeToContent.Manual;
+        Width = Math.Min(ActualWidth, area.Width);
+        Height = Math.Min(ActualHeight, area.Height);
+        Left = area.Left + (area.Width - Width) / 2;
+        Top = area.Top + (area.Height - Height) / 2;
     }
 
     /// <summary>Validates input and closes with DialogResult = true when valid.</summary>

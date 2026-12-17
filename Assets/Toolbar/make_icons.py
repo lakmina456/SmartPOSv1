@@ -970,6 +970,19 @@ def t_doc_mark(bg, paper, marks):
     return im
 
 
+def t_doc_invert(bg, paper):
+    """Invert Invoice Selection (behaviour_map/15 tile 5): a ticked and a crossed line with a two-way arrow (original drawing)."""
+    im = tile(bg); d = ImageDraw.Draw(im)
+    plain_doc(d, 0.16, 0.14, 0.66, 0.86, paper)
+    check_mark(d, 0.24, 0.24, 0.50, 0.44, RED, 0.06)
+    cross_mark(d, 0.26, 0.56, 0.48, 0.76, BLACK, 0.06)
+    c = rgb("#1F5FBF"); w = int(S * 0.06)
+    d.line((*P(0.80, 0.28), *P(0.80, 0.72)), fill=c, width=w)
+    d.polygon([P(0.70, 0.34), P(0.80, 0.18), P(0.90, 0.34)], fill=c)
+    d.polygon([P(0.70, 0.66), P(0.80, 0.82), P(0.90, 0.66)], fill=c)
+    return im
+
+
 def t_batch_add():
     im = tile("#BFE3F5"); d = ImageDraw.Draw(im)
     for i, c in enumerate(("#E2231A", "#36A84A", "#2D7FD8", "#F7A823")):
@@ -1127,6 +1140,7 @@ def flow_tiles():
         "rp_select_all": t_doc_mark("#F3E8A0", "#FFFFFF", ("check",)),
         "rp_unselect_all": t_doc_mark("#7FE0D0", "#FFFFFF", ("cross",)),
         "rp_adjust": t_doc_mark("#C8DE1A", "#FFFFFF", ("check", "cross")),
+        "rp_invert": t_doc_invert("#F7C98B", "#FFFFFF"),
         "bp_add_batch": t_batch_add(),
         "cm_person_edit": t_person_edit(),
         "cm_card_add": t_card_add(),
@@ -2125,6 +2139,21 @@ def setup2_tiles():
     return t
 
 
+# ---- Item Manager picker (ip_) and other picker / dialog tiles added with the missing dialogs (any OS) ----
+def picker_tiles():
+    t = {}
+    im, d = _tt("#D6EE50"); _tree_nodes(d, colours=("#E2231A", "#7FE0D0", "#F5A04A")); t["ip_tree"] = im
+    im, d = _tt("#D6EE50"); _R(d, 0.20, 0.18, 0.30, 0.82, "#8A1A9A"); _A(d, 0.32, 0.50, 0.84, 0.50, "#8A1A9A", 0.10); t["ip_panel"] = im
+    # Pictorial Billing right tiles: Invoice Estimate (yellow, sheet with a question mark), Print Invoice As Token (teal, ticket)
+    im, d = _tt("#F5C518"); _doc(d, 0.22, 0.14, 0.70, 0.86, 4); _E(d, 0.52, 0.52, 0.86, 0.86, "#2D7FD8", "#1A4A80"); text_mark(d, (0.69, 0.69), "?", 0.22, "#FFFFFF"); t["pb_estimate"] = im
+    im, d = _tt("#7FE0D0"); _R(d, 0.14, 0.30, 0.86, 0.70, "#F5A04A", "#8A5A12", 3, 0.04)
+    _E(d, 0.08, 0.42, 0.20, 0.58, "#7FE0D0"); _E(d, 0.80, 0.42, 0.92, 0.58, "#7FE0D0"); text_mark(d, (0.50, 0.50), "12", 0.22, "#333333"); t["pb_token"] = im
+    for name, img in t.items():
+        finish(img, f"{name}.png")
+        finish(greyed(img), f"{name}_off.png")
+    return t
+
+
 if __name__ == "__main__":
     import sys
     if "app" in sys.argv[1:]:  # EXE + window icon (any OS): Assets/app.ico + Assets/logo.png
@@ -2149,6 +2178,10 @@ if __name__ == "__main__":
     if "flow" in sys.argv[1:]:  # sales return / Pay Now / Receive Payment / Customer Manager tiles (any OS)
         written = flow_tiles()
         print("wrote", len(written) * 2, "flow tiles, disabled copies and Customers/person.png")
+        sys.exit(0)
+    if "pickers" in sys.argv[1:]:  # Item Manager picker and the other added dialog tiles (any OS)
+        written = picker_tiles()
+        print("wrote", len(written) * 2, "picker tiles")
         sys.exit(0)
     if "sim" in sys.argv[1:]:  # Sales Invoice Manager / Details tiles only (shape-drawn, any OS)
         written = write_sales_invoice_tiles()

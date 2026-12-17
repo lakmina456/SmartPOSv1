@@ -140,7 +140,7 @@ public sealed class SalesReturnViewModel : ObservableObject
         NotBuiltCommand = new RelayCommand(p => _dialogs.Info("Information", $"{p as string ?? "This action"} is not built yet."));
         PickCustomerCommand = new RelayCommand(PickCustomer, () => IsEditable);
         SalesTaxDetailCommand = new RelayCommand(ShowSalesTaxDetail, () => Lines.Count > 0);
-        PrintCommand = new RelayCommand(() => _dialogs.Info("Information", "Printing is not built yet."));
+        PrintCommand = new RelayCommand(PrintCurrent);
         EditDocumentCommand = new RelayCommand(EditDocument, () => IsEditable);
         EditSalesReturnTaxCommand = new RelayCommand(EditSalesReturnTax, () => IsEditable);
         ChangeSalesReturnTaxCommand = new RelayCommand(ChangeSalesReturnTax, () => IsEditable);
@@ -454,13 +454,31 @@ public sealed class SalesReturnViewModel : ObservableObject
         SelectedLine = Lines.FirstOrDefault();
         if (Lines.Count == 0) Error($"Every item on {_invoice.Number} has already been returned.");
         else Info($"Added {Lines.Count} item(s) from {_invoice.Number}.");
+        WarnExpired(Lines);
+    }
+
+    /// <summary>
+    /// Expiry Warning (behaviour_map/09 README, messages): one Warning box per added item whose batch expiry date is
+    /// before today. The wording and punctuation are copied from the reference, including the doubled quotes.
+    /// </summary>
+    private void WarnExpired(IEnumerable<ReturnLine> lines)
+    {
+        foreach (var line in lines.ToList())
+        {
+            if (line.Line.ExpiryDate is not { } expiry || expiry.Date >= DateTime.Today) continue;
+            var days = (DateTime.Today - expiry.Date).Days;
+            _dialogs.Ask("Warning",
+                $"Item \"{line.Line.Product.Name}\" with Barcode \"{line.Line.Product.Barcode}\" has an expiry date of " +
+                $"\"{expiry.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture)}\" this is \"{days}\"\"days\" earlier than today.",
+                MessageKind.Warning, 0, "OK");
+        }
     }
 
     private ReturnLine FromInvoice(int index, decimal quantity)
     {
         var sold = _invoice!.Lines[index];
         var price = _invoice.NetUnitPrice(index);
-        var line = new InvoiceLine(sold.Product, quantity) { UnitPrice = price, Mrp = sold.Mrp };
+        var line = new InvoiceLine(sold.Product, quantity) { UnitPrice = price, Mrp = sold.Mrp, BatchNo = sold.BatchNo, ExpiryDate = sold.ExpiryDate };
         return new ReturnLine(line, index, _invoice.ReturnableQuantity(index)) { SoldPrice = price };
     }
 
@@ -581,7 +599,7 @@ public sealed class SalesReturnViewModel : ObservableObject
         // HDPOS Confirm Delete: Are you sure, you want to remove "<name>" from list?
         if (_dialogs.Ask("Confirm Delete",
                 $"Are you sure, you want to remove \"{line.ItemName}\" from list?",
-                MessageKind.Question, 1, "Yes", "No") != 0)
+                MessageKind.Question, 0, "Yes", "No") != 0)
             return;
         var index = Lines.IndexOf(line);
         Lines.Remove(line);
@@ -655,17 +673,12 @@ public sealed class SalesReturnViewModel : ObservableObject
         Info($"Warehouse {name} selected.");
     }
 
+    /// <summary>Sales Executive "...": the same Employee Manager picker as the billing screen.</summary>
     private void PickSalesExecutive()
     {
-        var names = _store.EmployeeNames.ToList();
-        if (names.Count == 0)
-        {
-            _dialogs.Info("Information", "No employees are set up yet.");
-            return;
-        }
-        if (_dialogs.PickName("Select Employee", "Employee Name", names, SalesExecutive) is not { } name) return;
-        SalesExecutive = name;
-        Info($"Sales executive {name} selected.");
+        if (_dialogs.PickEmployee(_store) is not { } employee) return;
+        SalesExecutive = employee.Name;
+        Info($"Sales executive {employee.Name} selected.");
     }
 
     private void PickMessage()
@@ -681,7 +694,7 @@ public sealed class SalesReturnViewModel : ObservableObject
         var body = Mode == SalesReturnMode.New
             ? "Are you sure, you want to cancel sales return?"
             : "Are you sure, you want to cancel composite sales return?";
-        return _dialogs.Ask("Confirm Exit", body, MessageKind.Question, 1, "Yes", "No") == 0;
+        return _dialogs.Ask("Confirm Exit", body, MessageKind.Question, 0, "Yes", "No") == 0;
     }
 
     private void PickCustomer()
@@ -711,7 +724,7 @@ public sealed class SalesReturnViewModel : ObservableObject
     {
         if (IsViewMode)
         {
-            if (print) _dialogs.Info("Information", "Printing is not built yet.");
+            if (print) PrintCurrent();
             return false;
         }
         if (Lines.Count == 0)
@@ -755,10 +768,44 @@ public sealed class SalesReturnViewModel : ObservableObject
             AdditionalTax = AdditionalTaxAmount,
         }, _register);
         SavedRecord = record;
+        var printed = print && PrintReturn(record);
         SavedMessage = $"Sales return {record.Number} saved: {GrandTotal:N2} ({refundCaption})." +
-                       (print ? " Printing is not built yet." : "");
+                       (record.GiftCardNumber.Length > 0 ? $" Gift card {record.GiftCardNumber} issued." : "") +
+                       (printed ? " Printed." : "");
         Accepted?.Invoke(this, EventArgs.Empty);
         return true;
+    }
+
+    // ================= Printing =================
+
+    /// <summary>Print / Accept &amp; Print: the saved return (view mode) as a slip on the default printer.</summary>
+    private void PrintCurrent()
+    {
+        var record = Record ?? SavedRecord;
+        if (record is null)
+        {
+            _dialogs.Info("Information", "Save the sales return before printing it.");
+            return;
+        }
+        PrintReturn(record);
+    }
+
+    /// <summary>The sales return slip: number, invoice, customer, items, charges, refund (Views/DocumentPrint).</summary>
+    private bool PrintReturn(SalesReturnRecord record)
+    {
+        var rows = record.Items.Select(i => (IReadOnlyList<string>)[i.Line.Product.Name, Views.DocumentPrint.Qty(i.Line.Quantity),
+            Views.DocumentPrint.Money(i.Line.LineTotal)]).ToList();
+        var totals = new List<(string, string)> { ("Total Amount", Views.DocumentPrint.Money(record.TotalAmount)) };
+        if (record.ChargesTotal != 0) totals.Add(("Charges", Views.DocumentPrint.Money(record.ChargesTotal)));
+        if (record.RoundOff != 0) totals.Add(("Round Off", Views.DocumentPrint.Money(record.RoundOff)));
+        totals.Add(("Return Amount", Views.DocumentPrint.Money(record.ReturnAmount)));
+        totals.Add(("Refund", record.RefundMode));
+        if (record.GiftCardNumber.Length > 0) totals.Add(("Gift Card", record.GiftCardNumber));
+        return _dialogs.PrintSlip("SALES RETURN", record.Number, record.Date,
+            [("Invoice", record.InvoiceNumber), ("Customer", record.Customer), ("Cash Register", record.CashRegister),
+             ("Reference", record.ReferenceNumber)],
+            new Views.DocumentPrint.SlipTable(["Item", ">Qty", ">Amount"], rows), totals,
+            record.Notes.Length > 0 ? record.Notes : null);
     }
 
     // ================= Helpers =================

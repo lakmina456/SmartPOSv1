@@ -37,3 +37,6 @@ Not built or run, so **untested** until built on Windows. Shots are 1456 px wide
 - Collections' last three tiles and Price Lists' two left-pane tiles are guesses at what the reference tiles do.
 - Price lists are not applied by billing except through the Wholesale customer group discount.
 - Time Token, Credit Note, Supplier Cheque, Time In Time Out and Drill Downs are lists with seeded rows; their own actions say "not built yet" where the app has no matching behaviour.
+
+### From the behaviour map (13 Dec 2026, unverified)
+- Set-Up deep pass, page 4: tile names not found for Time Token (7), Supplier Cheque (6), Time In Time Out (4), Price Lists (4), Collections (4), Graph (4), Drill Downs (3), Credit Note (2), Event Logs (Event Setting). Full table in `behaviour-map-gap-list.md`.

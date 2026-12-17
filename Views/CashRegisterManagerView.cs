@@ -239,7 +239,7 @@ public sealed class CashRegisterManagerView : RecordManagerView
             MessageWindow.ShowWarning(Owner, "Transfer Cash", $"{from.Name} is disabled, so cash cannot be transferred from it.");
             return;
         }
-        var window = new CashTransferWindow(Store.PeekTransferNumber(from.Location), from, Store.Locations) { Owner = Owner };
+        var window = new CashTransferWindow(Store.PeekTransferNumber(from.Location), from, Store.Locations, Store) { Owner = Owner };
         if (window.ShowDialog() != true || window.Result is not { } transfer) return;
         try
         {

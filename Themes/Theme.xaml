@@ -89,8 +89,8 @@
                         <Border x:Name="Overlay" CornerRadius="5" Margin="1" Background="Transparent"/>
                         <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="4,2">
                             <TextBlock Text="{TemplateBinding Content}" TextAlignment="Center" TextWrapping="Wrap"
-                                       FontSize="{TemplateBinding FontSize}" LineHeight="14"/>
-                            <TextBlock x:Name="KeyText" Text="{TemplateBinding Tag}" TextAlignment="Center" FontSize="{TemplateBinding FontSize}" LineHeight="14"/>
+                                       FontSize="{TemplateBinding FontSize}"/>
+                            <TextBlock x:Name="KeyText" Text="{TemplateBinding Tag}" TextAlignment="Center" FontSize="{TemplateBinding FontSize}"/>
                         </StackPanel>
                     </Grid>
                     <ControlTemplate.Triggers>
@@ -527,6 +527,8 @@
         <Setter Property="SizeToContent" Value="WidthAndHeight"/>
         <Setter Property="Icon" Value="{StaticResource AppIcon}"/>
         <Setter Property="UseLayoutRounding" Value="True"/>
+        <!-- Sharp classic Windows text, as MainWindow and HDPOS dialogs use (ui-review 5.1). -->
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
     </Style>
 
     <!-- Green dialog button, e.g. "OK (F8)" / "Cancel" -->

@@ -112,7 +112,7 @@
                     <TextBlock Grid.Row="2" Text="Item Name :" Style="{StaticResource FieldLabel}"/>
                     <DockPanel Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="4">
                         <Button DockPanel.Dock="Right" Style="{StaticResource LookupButton}" Margin="4,0,0,0" Height="20"
-                                Command="{Binding BrowseItemsCommand}" ToolTip="List all items"/>
+                                Command="{Binding BrowseItemsCommand}" CommandParameter="name" ToolTip="Item Manager"/>
                         <TextBox x:Name="ItemNameBox" Style="{StaticResource HeaderEntryTextBox}" TabIndex="1"
                                  Text="{Binding ItemNameQuery, UpdateSourceTrigger=PropertyChanged}"
                                  PreviewKeyDown="SuggestionHost_PreviewKeyDown"/>
@@ -123,7 +123,7 @@
                     <TextBlock Grid.Row="3" Text="Search Code :" Style="{StaticResource FieldLabel}"/>
                     <DockPanel Grid.Row="3" Grid.Column="1">
                         <Button DockPanel.Dock="Right" Style="{StaticResource LookupButton}" Margin="4,0,0,0" Height="20"
-                                Command="{Binding AddByCodeCommand}" ToolTip="Add the item with this code"/>
+                                Command="{Binding BrowseItemsCommand}" CommandParameter="code" ToolTip="Item Manager"/>
                         <TextBox x:Name="SearchCodeBox" Style="{StaticResource HeaderEntryTextBox}" TabIndex="2"
                                  Text="{Binding SearchCodeText, UpdateSourceTrigger=PropertyChanged}">
                             <TextBox.InputBindings>
@@ -375,7 +375,7 @@
                 <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource HeaderEntryTextBox}"
                          Text="{Binding SalesExecutive, UpdateSourceTrigger=PropertyChanged}"/>
                 <Button Grid.Row="2" Grid.Column="2" Style="{StaticResource LookupButton}" Width="22" Height="18" Margin="3,0,0,0"
-                        Command="{Binding NotBuiltCommand}" CommandParameter="Sales executive lookup"/>
+                        Command="{Binding PickSalesExecutiveCommand}"/>
             </Grid>
 
             <!-- Payment buttons -->

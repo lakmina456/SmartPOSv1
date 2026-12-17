@@ -249,42 +249,52 @@ public partial class SetUpWindow : Window
         return true;
     }
 
-    private FrameworkElement CreatePage(SetUpModule module) => module.Id switch
+    private FrameworkElement CreatePage(SetUpModule module) => BuildPage(module, _context, OpenById, Reorder);
+
+    /// <summary>
+    /// The page of a Set-Up function. Static so the billing screen's tool strip can open one in a window of its own
+    /// (Views/PageHostWindow): GRN Manager, Gift Card Manager, Daily Sales Manager and the other catalogue buttons.
+    /// </summary>
+    public static FrameworkElement BuildPage(SetUpModule module, SetUpContext context, Action<string>? openById = null, Action? reorder = null) => module.Id switch
     {
-        "items" => new ItemManagerView(_context, OpenById),
-        "grn" => new GrnManagerView(_context),
-        "manage_stock" => new ManageStockView(_context),
-        "transfer_stock" => new TransferStockView(_context),
-        "warehouses" => new WarehouseManagerView(_context.Store) { Register = _context.Register },
-        "cash_registers" => new CashRegisterManagerView(_context.Store, isPicker: false, _context.Register) { Register = _context.Register, Context = _context },
-        "customers" => new CustomerManagerView(_context.Store) { Register = _context.Register, Context = _context },
-        "suppliers" => new SupplierManagerView(_context.Store) { Register = _context.Register },
-        "make_payments" => new MakePaymentsView(_context),
-        "customer_groups" => new CustomerGroupManagerView(_context.Store) { Register = _context.Register },
-        "business_location" => new BusinessLocationManagerView(_context.Store) { Register = _context.Register },
-        "employees" => new EmployeeManagerView(_context.Store) { Register = _context.Register },
-        "access_rights" => new AccessRightsView(_context),
-        "estimates" => new EstimateManagerView(_context),
-        "reports" =>new ReportManagerView(_context.Store, _context) { Register = _context.Register },
-        "barcode_printing" => new BarcodePrintingView(_context),
+        "items" => new ItemManagerView(context, openById ?? (_ => { })),
+        "grn" => new GrnManagerView(context),
+        "manage_stock" => new ManageStockView(context),
+        "transfer_stock" => new TransferStockView(context),
+        "warehouses" => new WarehouseManagerView(context.Store) { Register = context.Register },
+        "cash_registers" => new CashRegisterManagerView(context.Store, isPicker: false, context.Register) { Register = context.Register, Context = context },
+        "customers" => new CustomerManagerView(context.Store) { Register = context.Register, Context = context },
+        "suppliers" => new SupplierManagerView(context.Store) { Register = context.Register },
+        "make_payments" => new MakePaymentsView(context),
+        // behaviour_map/25_Set_Up/deep/p1_07: a list of saved receive payments, not the entry window.
+        "receive_payments" => new ReceivePaymentManagerView(context),
+        "customer_groups" => new CustomerGroupManagerView(context.Store) { Register = context.Register },
+        "business_location" => new BusinessLocationManagerView(context.Store) { Register = context.Register },
+        "employees" => new EmployeeManagerView(context.Store) { Register = context.Register },
+        "access_rights" => new AccessRightsView(context),
+        "estimates" => new EstimateManagerView(context),
+        "reports" =>new ReportManagerView(context.Store, context) { Register = context.Register },
+        "barcode_printing" => new BarcodePrintingView(context),
         // 17_SetUp_Page2 to 20_SetUp_Page4 (F74-F79).
-        "item_locations" => new ItemLocationsView(_context.Store),
-        "cheques" => new ChequesView(_context.Store),
-        "transfer_cash" => new TransferCashView(_context.Store, _context.Register),
-        "financial_transactions" => new FinancialTransactionsView(_context.Store),
-        "reorder_manager" => new ReorderManagementView(_context.Store),
-        "stock_transactions" => new StockTransactionsView(_context.Store),
-        "credit_card_slips" => new CreditCardSlipsView(_context.Store),
-        "measuring_units" => new MeasuringUnitsView(_context.Store),
-        "tax_management" => new TaxManagementView(_context.Store),
-        "daily_sales" => new DailySalesView(_context.Store),
-        "profit_loss" => new ItemProfitLossView(_context.Store),
-        "balance_sheet" => new StatementView(_context.Store),
-        "collections" => new CollectionsView(_context.Store),
-        "price_lists" => new PriceListsView(_context.Store),
-        "graph" => new GraphManagerView(_context.Store),
-        "settings" => new SettingsHubView(_context.Store, Reorder),
-        _ when SetUpListSpecs.Get(module.Id) is { } spec => new TablePageView(_context.Store, spec),
+        "item_locations" => new ItemLocationsView(context.Store),
+        "cheques" => new ChequesView(context.Store),
+        "transfer_cash" => new TransferCashView(context.Store, context.Register),
+        "financial_transactions" => new FinancialTransactionsView(context.Store),
+        "reorder_manager" => new ReorderManagementView(context.Store),
+        "stock_transactions" => new StockTransactionsView(context.Store),
+        "credit_card_slips" => new CreditCardSlipsView(context.Store),
+        "measuring_units" => new MeasuringUnitsView(context.Store),
+        "tax_management" => new TaxManagementView(context.Store),
+        "daily_sales" => new DailySalesView(context.Store),
+        "profit_loss" => new ItemProfitLossView(context.Store),
+        "balance_sheet" => new StatementView(context.Store),
+        "collections" => new CollectionsView(context.Store),
+        "price_lists" => new PriceListsView(context.Store),
+        "graph" => new GraphManagerView(context.Store),
+        "settings" => new SettingsHubView(context.Store, reorder ?? (() => { })),
+        _ when SetUpListSpecs.Get(module.Id) is { } spec => new TablePageView(context.Store, spec),
+        // The 20 functions hidden by default (Gift Cards, Coupons, Loyalty Points, Round Offs...): Views/HiddenModuleSpecs.cs.
+        _ when HiddenModuleSpecs.Get(module.Id, context.Store) is { } hidden => new TablePageView(context.Store, hidden),
         _ => new SetUpPlaceholderView(module),
     };
 

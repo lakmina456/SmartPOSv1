@@ -60,6 +60,21 @@ public sealed class InvoiceLine : ObservableObject
         set { if (SetProperty(ref _discount, value)) OnAmountsChanged(); }
     }
 
+    private decimal? _taxRateOverride;
+
+    /// <summary>
+    /// Set-Up > Tax Management: the business location's own percent for the item's sales tax, or null to use the
+    /// item's rate. Prices include tax, so the override changes the tax inside the price, not the price.
+    /// </summary>
+    public decimal? TaxRateOverride
+    {
+        get => _taxRateOverride;
+        set { if (SetProperty(ref _taxRateOverride, value)) OnAmountsChanged(); }
+    }
+
+    /// <summary>Tax percent this line is worked out with.</summary>
+    public decimal TaxRate => _taxRateOverride ?? Product.TaxRate;
+
     public decimal GrossAmount => Quantity * UnitPrice;
     public decimal LineTotal => GrossAmount - Discount;
     public decimal BasePrice => RemoveTax(UnitPrice);
@@ -76,6 +91,10 @@ public sealed class InvoiceLine : ObservableObject
     public IReadOnlyList<TaxComponentLine> TaxBreakdown()
     {
         var parts = Product.TaxComponents;
+        if (_taxRateOverride is { } rate)
+            parts = Product.TaxRate > 0 && parts.Count > 0
+                ? parts.Select(p => (p.Name, Math.Round(p.Percent * rate / Product.TaxRate, 4))).ToList()
+                : [(Product.SalesTaxName, rate)];
         var result = new List<TaxComponentLine>(parts.Count);
         var left = TaxAmount;
         for (var i = 0; i < parts.Count; i++)
@@ -89,9 +108,9 @@ public sealed class InvoiceLine : ObservableObject
     }
 
     public InvoiceLine Clone() =>
-        new(Product, Quantity) { UnitPrice = UnitPrice, Mrp = Mrp, Discount = Discount, BatchNo = BatchNo, ExpiryDate = ExpiryDate, CatalogPrice = CatalogPrice };
+        new(Product, Quantity) { UnitPrice = UnitPrice, Mrp = Mrp, Discount = Discount, BatchNo = BatchNo, ExpiryDate = ExpiryDate, CatalogPrice = CatalogPrice, TaxRateOverride = TaxRateOverride };
 
-    private decimal RemoveTax(decimal amountWithTax) => Math.Round(amountWithTax / (1 + Product.TaxRate / 100m), 2);
+    private decimal RemoveTax(decimal amountWithTax) => Math.Round(amountWithTax / (1 + TaxRate / 100m), 2);
 
     private void OnAmountsChanged()
     {

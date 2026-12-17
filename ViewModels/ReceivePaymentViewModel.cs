@@ -73,6 +73,7 @@ public sealed class ReceivePaymentViewModel : ObservableObject
         _dialogs = dialogs;
         _register = register;
         ReceiptNumber = store.PeekReceiptNumber(register.Location);
+        Payment.GiftCardLookup = number => _store.CheckGiftCard(number) is var c ? (c.Ok, c.Message, c.Balance) : default;
         Payment.TotalsChanged += (_, _) =>
         {
             Error = "";
@@ -84,6 +85,7 @@ public sealed class ReceivePaymentViewModel : ObservableObject
         ViewInvoiceCommand = new RelayCommand(ViewInvoice);
         SelectAllCommand = new RelayCommand(SelectAll);
         UnselectAllCommand = new RelayCommand(UnselectAll);
+        InvertSelectionCommand = new RelayCommand(InvertSelection);
         AdjustCommand = new RelayCommand(Allocate, () => Rows.Any(r => r.IsSelected));
         PickMessageCommand = new RelayCommand(PickMessage);
         NotBuiltCommand = new RelayCommand(p => Error = $"{p as string ?? "This"} is not built yet.");
@@ -152,6 +154,7 @@ public sealed class ReceivePaymentViewModel : ObservableObject
     public ICommand UnselectAllCommand { get; }
     public ICommand AdjustCommand { get; }
     public ICommand PickMessageCommand { get; }
+    public ICommand InvertSelectionCommand { get; }
     public ICommand NotBuiltCommand { get; }
 
     /// <summary>Checks and saves the receipt. Returns false with <see cref="Error"/> set when it cannot be saved.</summary>
@@ -181,12 +184,14 @@ public sealed class ReceivePaymentViewModel : ObservableObject
         Allocate();
         var allocations = Rows.Where(r => r.IsSelected && r.AdjustedAmount > 0).Select(r => (r.Invoice, r.AdjustedAmount)).ToList();
         var returnable = Payment.ReturnableBalance;
-        var receipt = _store.ReceiveCustomerPayment(customer, allocations, Payment.BuildTenders(DateTime.Now), _register, DateTime.Now,
-            returnable, SaveReturnableAsAdvance && returnable > 0);
+        var tenders = Payment.BuildTenders(DateTime.Now);
+        var receipt = _store.ReceiveCustomerPayment(customer, allocations, tenders, _register, DateTime.Now,
+            returnable, SaveReturnableAsAdvance && returnable > 0, Note.Trim());
         var received = allocations.Sum(a => a.AdjustedAmount);
+        var printed = print && PrintReceipt(receipt, customer.Name, allocations, tenders, returnable);
         SavedMessage = $"Payment {receipt} saved: {received:N2} received from {customer.Name}" +
                        (returnable > 0 ? SaveReturnableAsAdvance ? $", {returnable:N2} kept as advance." : $", give back {returnable:N2}." : ".") +
-                       (print ? " Printing is not built yet." : "");
+                       (printed ? " Printed." : "");
         return true;
     }
 
@@ -240,6 +245,13 @@ public sealed class ReceivePaymentViewModel : ObservableObject
         SetAll(true);
     }
 
+    /// <summary>Invert Invoice Selection (behaviour_map/15 tile 5): ticked rows untick and the others tick.</summary>
+    private void InvertSelection()
+    {
+        if (Rows.Count == 0) { Info("There is no Invoice in the grid."); return; }
+        foreach (var row in Rows) row.IsSelected = !row.IsSelected;
+    }
+
     private void UnselectAll()
     {
         // Original wording omits "the" for this tile (behaviour_map 15).
@@ -247,20 +259,23 @@ public sealed class ReceivePaymentViewModel : ObservableObject
         SetAll(false);
     }
 
-    private static readonly string[] DocumentNotes =
-    [
-        "Payment received with thanks.",
-        "Partial payment against pending invoices.",
-        "Advance adjusted against invoices.",
-        "Settlement of outstanding balance.",
-    ];
+    /// <summary>Save &amp; Print (F5): the receipt on the default printer, as a slip (number, customer, invoices, tenders).</summary>
+    private bool PrintReceipt(string receipt, string customer, IReadOnlyList<(SavedInvoice Invoice, decimal AdjustedAmount)> allocations,
+        IReadOnlyList<InvoicePayment> tenders, decimal returnable)
+    {
+        var rows = allocations.Select(a => (IReadOnlyList<string>)[a.Invoice.Number, Views.DocumentPrint.Money(a.AdjustedAmount)]).ToList();
+        var totals = new List<(string, string)> { ("Total Received", Views.DocumentPrint.Money(tenders.Sum(t => t.Amount))) };
+        totals.AddRange(tenders.Select(t => (t.Mode, Views.DocumentPrint.Money(t.Amount))));
+        if (returnable > 0) totals.Add((SaveReturnableAsAdvance ? "Kept As Advance" : "Returnable", Views.DocumentPrint.Money(returnable)));
+        return _dialogs.PrintSlip("RECEIPT", receipt, DateTime.Now,
+            [("Customer", customer), ("Cash Register", _register.Name)],
+            new Views.DocumentPrint.SlipTable(["Invoice Number", ">Amount"], rows), totals, Note.Trim().Length > 0 ? Note.Trim() : null);
+    }
 
+    // Pick Message opens Manage Document Note over Set-Up > Document Notes (behaviour_map/11 021_pick_message.png).
     private void PickMessage()
     {
-        var note = _dialogs.PickName("Manage Document Note", "Message", DocumentNotes,
-            Note.Trim().Length > 0 ? Note.Trim() : null,
-            emptySelectionMessage: "Please select note.");
-        if (note is not null) Note = note;
+        if (_dialogs.PickDocumentNote(_store, "Sales Invoice") is { } note) Note = note;
     }
 
     private void Info(string message)

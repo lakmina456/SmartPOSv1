@@ -1,0 +1,449 @@
+layout	key	kind	captured text	enabled when
+invoice	inv.warn_negative_stock	check	'Show warning for negative stock'	
+invoice	inv.warn_price_below_purchase	check	'Show warning when sales price is less than purchase price'	
+invoice	inv.warn_expired	check	'Show warning when item expiration date is earlier than today'	
+invoice	inv.show_mu_column	check	'Show Measuring Unit Column'	
+invoice	inv.show_description	check	'Show Item Description In Column'	
+invoice	inv.show_mrp	check	'Show MRP Column'	
+invoice	inv.show_images	check	'Show Item Images in Main Invoice Screen '	
+invoice	inv.ask_quantity	check	'Always ask for quantity once item is added to the invoice'	
+invoice	inv.ask_price	check	'Always ask for price change once item is added to the invoic'	
+invoice	inv.mark_down	check	'Mark price down by % by default'	inv.ask_price
+invoice	inv.ask_print_format	check	'Ask For Print Format And  Printer On Every Print.   Ask For '	
+invoice	inv.ask_hold_note	check	'Ask For Hold Note'	
+invoice	inv.price_on_enter	check	'Change Price On Enter Key'	
+invoice	inv.accept_search_code	check	'Accept Search Code in Item Name'	
+invoice	inv.accept_barcode	check	'Accept Barcode in Item Name'	
+invoice	inv.accept_alt_barcode	check	'Accept Alternative Barcode in Item Name'	
+invoice	inv.warn_not_found	check	'Warn when item not found on POS Main'	
+invoice	inv.invoices_to_print	text	'1'	
+invoice	inv.receipts_to_print	text	'1'	
+invoice	inv.total_before_discount	check	'Show Invoice Total Before Discount'	
+invoice	inv.basic_amount	check	'Show Basic Amount While Billing'	
+invoice	inv.add_quantity_total	check	'Add all quantity in invoice for total quantity'	
+invoice	inv.zero_total	check	'Allow Invoice OR Advance Booking with Zero Grand Total'	
+invoice	inv.zero_booking	check	'Allow Advance Booking Document With Zero Booking Amount'	
+invoice	inv.default_payment_mode	combo	'Cash'	
+invoice	inv.show_returnable_popup	check	'Show Returnable Amount PopUp'	
+invoice	inv.close_returnable_after_print	check	'Close Returnable Amount Popup After Printing Invoice From Pa'	
+invoice	inv.round_off	text	'0.01'	
+invoice	inv.additional_tax	check	'Apply Additional Tax '	
+invoice	inv.default_additional_tax	pick	''	
+invoice	inv.additional_charges	check	'Apply Additional Charges '	
+invoice	inv.finance_agency	check	'Is Use Finance Agency'	
+invoice	inv.customer_mandatory	check	'Is Customer Mandatory'	
+invoice	inv.customer_mandatory_register	check	''	inv.customer_mandatory
+invoice	inv.use_group_price	check	'Use Customer Group Price'	
+invoice	inv.email_customer	check	'Email Invoice to Customer'	
+invoice	inv.always_email	check	'Always Send Email'	
+invoice	inv.sms_customer	check	'SMS Invoice To Customer'	
+invoice	inv.card_commission_from_customer	check	'Collect Credit Card and Food Coupon Commission Expense From '	
+invoice	inv.card_commission	text	'0'	inv.card_commission_from_customer
+invoice	inv.show_express	check	'Show Express Pay Button'	
+invoice	inv.express_warning	check	'Show Invoice Express Pay Warning'	
+invoice	inv.express_print	check	'Print Invoice In Express Pay '	
+invoice	inv.express_mode	combo	'Cash'	
+invoice	inv.express_ask_mode	check	'Ask for payment mode in Express Pay'	
+invoice	inv.express_returnable_popup	check	'Show Express Pay Returnable Amount PopUp'	
+invoice	inv.offer_details	check	'Show Offer Details'	
+invoice	inv.hold_note_panel	check	'Show Hold Note Panel'	
+invoice	inv.dining_panel	check	'Show Dining Table Panel'	
+invoice	inv.table_available	check	'Mark Table as Available On Invoice Complete'	
+invoice	inv.attachment	check	'Use Attachment in Sales Invoice'	
+invoice	inv.exec_mandatory	check	'Is Sales Executive Mandatory'	
+invoice	inv.exec_commission_with_charges	check	'Calculate Sales Executive Commission on Grand Total with   A'	
+invoice	inv.exec_item_panel	check	'Show Invoice Item Level Sales Executive Panel'	
+invoice	inv.exec_invoice_level	check	'Show Invoice Level Sales Executive Also'	inv.exec_item_panel
+invoice	inv.exec_commission_invoice	check	'Apply Commission to Sales Invoice'	inv.exec_invoice_level
+invoice	inv.exec_commission_items	check	'Apply Commission only for Items without Item Level Executive'	inv.exec_invoice_level
+invoice	inv.ask_delivery	check	'Ask For Invoice Delivery Information'	
+invoice	inv.label_compulsory	check	'Is item label Compulsory at the time of Sales Invoice and Sa'	
+invoice	inv.subsidy	check	'Offer Subsidy'	
+invoice	inv.max_items_removed	text	'0'	
+invoice	inv.hold_days	text	'1'	
+invoice	inv.purchase_price_add_percent	text	'0'	
+invoice	inv.token_delete	check	'Delete Attached Tokens when Invoice is Cancelled'	
+invoice	inv.token_hold	check	'Print Token on Hold  Invoice'	
+invoice	inv.token_removed	check	'Print Token for Removed Items'	
+invoice	inv.pictorial_scan	check	'Allow to Scan or Search Item'	
+invoice	inv.manual_discount	check	'Use Only Manual Discount'	
+invoice	inv.discount_line	check	'Add Every Invoice Item as a New Line Item'	inv.manual_discount
+invoice	inv.upi	check	'Use UPI Payment Mode'	
+invoice	inv.offers_current_terminal	check	'Apply All Offers on Invoice Completion on Current Terminal'	
+invoice	inv.offers_all_terminals	check	'Apply All Offers on Invoice Completion on All Terminal'	
+invoice	inv.first_control	combo	'Barcode'	
+invoice	inv.cash_drawer	check	'Use Cash Register'	
+invoice	inv.drawer_on_receipt	check	'Open Cash Register when Printing Receipts'	inv.cash_drawer
+invoice	inv.drawer_commands	text	''	
+invoice	inv.denomination_detail	check	'Show Denomination Detail in Cash Register Amount Details Win'	
+invoice	inv.register_start_required	check	'Cash Register Start is required to make Invoice'	
+invoice	inv.ask_denomination	check	'Ask for denomination for cash payment at the time of invoice'	
+invoice	inv.no_tax_abroad	check	'Do not apply Tax for out of Country'	
+invoice	inv.mpesa	check	'Use M-Pesa Payment Mode'	
+invoice	inv.show_hsn	check	'Show HSN Code While Billing'	
+invoice	inv.whatsapp	check	'Use WhatsApp Message'	
+invoice	inv.zatca	check	'Enable ZATCA E-Invoice Uploading'	
+invoice	cd.enabled	check	'Enable Customer Facing Display'	
+invoice	cd.copy_from	pick	''	
+invoice	cd.welcome	memo	'Welcome'	cd.enabled
+invoice	cd.show_welcome	check	'Show Welcome Message'	cd.enabled
+invoice	cd.show_shop	check	'Show Shop Information'	cd.enabled
+invoice	cd.text_color	text	''	cd.enabled
+invoice	cd.scope	radio	'Set As System Default'	
+invoice	cd.scope	radio	'Set For Only My Machine'	
+invoice.search_with_stock_settings	inv.search_with.category	check	'Category'	
+invoice.search_with_stock_settings	inv.search_with.barcode	check	'Barcode'	
+invoice.search_with_stock_settings	inv.search_with.searchcode	check	'Searchcode'	
+invoice.search_with_stock_settings	inv.search_with.name	check	'Name'	
+invoice.search_with_stock_settings	inv.search_with.stock	check	'Stock'	
+invoice.search_with_stock_settings	inv.search_with.sales_price	check	'Sales Price'	
+invoice.search_with_stock_settings	inv.search_with.mrp	check	'MRP'	
+invoice.search_with_stock_settings	inv.search_with.user_fields	check	'User Fields'	
+invoice.search_with_stock_settings	inv.search_with.itemlocation	check	'ItemLocation'	
+invoice.search_with_stock_settings	inv.search_with.category_x	check	'Category'	
+invoice.search_with_stock_settings	inv.search_with.barcode_x	check	'Barcode'	
+invoice.search_with_stock_settings	inv.search_with.exact_match	check	'Exact Match'	
+invoice.search_with_stock_settings	inv.search_with.searchcode_x	check	'Searchcode'	
+invoice.search_with_stock_settings	inv.search_with.exact_match_x	check	'Exact Match'	
+invoice.search_with_stock_settings	inv.search_with.name_x	check	'Name'	
+invoice.search_with_stock_settings	inv.search_with.user_fields_x	check	'User Fields'	
+invoice.search_with_stock_settings	inv.search_with.itemlocation_x	check	'ItemLocation'	
+invoice.search_with_stock_settings	inv.search_with.show_zero_item_stock	check	'Show Zero Item Stock.'	
+invoice.select_tax_definition	inv.tax_picker.search	text	''	
+printer	prn.fa_ledger	pick	'Ledger_Page_Laser'	
+printer	prn.stock_ledger	pick	'Stock Transaction Ledger_Laser'	
+printer	prn.combined_ledger	pick	'Advance Ledger Details_Laser'	
+printer	prn.store_credit	pick	'Store Credit Transaction_Laser'	
+printer	prn.bank_reconciliation	pick	'Bank Reconciliation_Laser'	
+printer.report_navigator	prn.report_navig.show_inactive_reports_also	check	'Show Inactive Reports Also'	
+printer.report_navigator	prn.report_navig.show_all_reports_under_report_group	check	'Show All Reports Under report group'	
+printer.report_navigator	prn.report_navig.show_only_text_reports	check	'Show Only Text Reports'	
+printer.report_navigator	prn.report_navig.show_only_laser_printer_reports	check	'Show Only Laser Printer Reports'	
+printer.report_navigator	prn.report_navig.show_images	check	'Show Images'	
+printer.report_navigator	prn.report_picker.search	text	''	
+currency	cur.decimals	text	'2'	
+currency	cur.grouping	radio	'##,##,##,##0.00'	
+currency	cur.grouping	radio	'###,###,##0.00'	
+currency	cur.price_decimals	text	''	
+currency	cur.qty_decimals	text	''	
+currency	cur.symbol	text	''	
+currency	cur.position	radio	'Left'	
+currency	cur.position	radio	'Right'	
+currency	cur.special_symbol	text	''	
+currency	cur.special_position	radio	'Left'	
+currency	cur.special_position	radio	'Right'	
+technical	tech.pictures	radio	'Maintain pictures in database'	
+technical	tech.pictures	radio	'Maintain pictures as files'	
+technical	tech.cache	check	'Use Picture Cache ( for better performance )'	
+technical	tech.cache_folder	text	'ImageCache'	tech.cache
+technical	tech.cache_size	text	'1000'	tech.cache
+technical	tech.cache_days	text	'30'	tech.cache
+technical	tech.quality	radio	'Low Resolution'	
+technical	tech.quality	radio	'Medium Resolution'	
+technical	tech.quality	radio	'High Resolution'	
+technical	tech.stock_thread	check	'Update stock of invoice in separate thread'	
+technical	tech.stock_by_transactions	check	'Show stock in stock manager using stock transactions'	
+technical	tech.register_by_transactions	check	'Show amount in cash register manager using cash register tra'	
+technical	tech.send_thread	check	'Send Invoice SMS and Email on Separate Thread'	
+technical	tech.collection_cache	check	'Use cache for collection offers'	
+technical	tech.barcode	radio	'Code 39'	
+technical	tech.barcode	radio	'Code 128'	
+technical	tech.log_days	text	'30'	
+technical	tech.keep_log	check	'Keep Database Log'	
+technical	tech.delete_log_days	text	'30'	
+technical	tech.keep_delete_log	check	'Keep Delete Action Log'	
+technical	tech.db_folder	text	''	
+technical	tech.temp_folder	text	''	
+technical	tech.auto_rebuild_index	check	'Auto Rebuild Index'	
+technical	tech.rebuild_days	text	''	tech.auto_rebuild_index
+general	gen.idle_minutes	text	'9999'	
+general	gen.startup	combo	'Billing Window'	
+general	gen.warn_admin_password	check	'Warn To Change HDAdmin Password'	
+general	gen.warn_sqlite	check	'Warn to change SQLite Database to SQL Server'	
+general	gen.remind_backup	check	'Remind Database Backup'	
+general	gen.login_password	check	'Login Only With Password'	
+general	gen.fy_day	date	'01'	
+general	gen.fy_month	date	'04'	
+general	gen.max_back_date	check	'Use Max Back Date Period'	
+general	gen.back_mode	radio	'Number of Days'	
+general	gen.back_days	text	''	gen.back_mode==days
+general	gen.back_mode	radio	'Calendar Date of Month'	
+general	gen.back_day_of_month	text	''	gen.back_mode==month
+general	gen.numpad	radio	'Show When Keyboard is Not Connected'	
+general	gen.numpad	radio	'Always Show'	
+general	gen.numpad	radio	'Never Show'	
+general	gen.scale_prefix_len	combo	'0'	
+general	gen.scale_prefix	text	'W'	
+general	gen.scale_includes_prefix	check	'Barcode Includes Prefix'	
+general	gen.scale_item_len	combo	'6'	
+general	gen.scale_qty_len	combo	'6'	
+general	gen.scale_qty_decimals	combo	'3'	
+general	gen.scale_checksum	combo	'0'	
+general	gen.scale_preset	combo	'For Phoenix Scales'	
+general	gen.image_selection_box	check	'Show Image with Selection Box'	
+general	gen.advance_tax	check	'Support Advance Tax Structure'	
+general	gen.amc	check	'Enable AMC Management'	
+general	gen.advance_booking	check	'Enable Advance booking Management'	
+general	gen.container_transfer	check	'Use Container Stock Transfer'	
+general	gen.card_terminals	check	'Use Multiple Credit Card Terminals'	
+general	gen.card_types	check	'Use Multiple Types of Credit Cards'	
+general	gen.coupon_types	check	'Use Multiple Types of Food Coupons'	
+general	gen.jiomoney	check	'Enable JioMoney Interface'	
+general	gen.paytm	check	'Enable Paytm Interface'	
+general	gen.india_gst	check	'Use India GST'	
+general	gen.loading_document	check	'Use Loading Document'	
+general	gen.fa_narration_numbers	check	'Include Invoice Number and Reference Number    in Invoice FA'	
+general	gen.gstr1	check	'Generate GSTR1 JSON'	
+general	gen.rtl	check	'Use Right To Left Layout'	
+general	gen.translate	check	'Apply Translation'	
+general	gen.collect_untranslated	check	'Collect All Untranslated Text'	
+general	gen.collect_all	check	'Collect All Application Text'	!gen.collect_untranslated
+general	gen.receive_payment_enforce	check	'Enforce Advance Checkbox while Receiving Advance'	
+general	gen.master_register_only	check	'Allow Cash Transfer to Only Master Cash Register'	
+general	gen.bolt	check	'Enable Card Connect Bolt Device'	
+general	gen.pine_labs	check	'Enable Pine Labs Device'	
+general	gen.woocommerce	check	'Enable WooCommerce'	
+general	gen.emp_autocomplete	check	'Select Employee By AutoComplete'	
+general	gen.e_invoice	check	'Enable E-Invoice Uploading'	
+general	gen.pine_labs_qr	check	'Enable Pine Labs Device For QR Code and Card'	
+general	gen.grn_duplicate_supplier_no	check	'Allow Duplicate Supplier Invoice Number in GRN'	
+general	gen.zero_mrp	check	'Allow Zero MRP'	
+general	gen.alt_barcode	check	'Use Alternate Barcode In Items'	
+general	gen.category_prefix	check	'Use Category Barcode Prefix'	
+general	gen.reset_prefix	check	'Reset Prefix Number For Category'	
+general	gen.parent_child	check	'Allow Parent Child Relationship In Item Fields'	
+general	gen.markup	text	'0'	
+general	gen.default_sales_tax	pick	''	
+general	gen.default_purchase_tax	pick	''	
+general	gen.default_purchase_unit	pick	''	
+general	gen.default_sales_unit	pick	''	
+general	gen.secondary_unit	check	'Use Secondary Measuring Unit'	
+general	gen.secondary_purchase_unit	pick	'Qty'	gen.secondary_unit
+general	gen.secondary_sales_unit	pick	'Qty'	gen.secondary_unit
+general	gen.warn_return_supplier	check	'Show Purchase Return Warning For Wrong Supplier'	
+general	gen.warn_transfer_negative	check	'Show Warning of Negative Stock While Doing Stock Transfer'	
+general	gen.made_by_compulsory	check	'Made By Is Compulsory In Make && Break'	
+general	gen.exchange_customer	check	'Customer Is Compulsory For Exchange'	
+general	gen.receipts	text	'1'	
+general	inv.show_returnable_popup	check	'Show Returnable Amount PopUp '	
+general	gen.return_days	text	'0'	
+general	gen.phone_length	text	'10'	
+general	gen.focus_mobile	check	'Keep Focus on Mobile Textbox for Customer'	
+general	gen.customer_warehouse	check	'Allow To Associate Customer With Warehouse '	
+general	gen.credit_limit	text	'0'	
+general	gen.search_delay	text	'500'	
+general	gen.remember_group	check	'Remember Last Selected Customer Group'	
+general	gen.return_negative_stock	check	'Allow Negative Stock In Purchase Return'	
+general	gen.penalty_credit	check	'Consider Penalty in Credit Limit'	
+general	gen.penalty_fraction	check	'Consider Fractional Days In Penalty Calculation'	
+general	gen.cheque_manual	check	'Issued Checks are Cleared Manually'	
+general	gen.grn_discount_no_effect	check	'Allow to Add Discount in GRN with No Effect on Purchase Pric'	
+general	gen.grn_charges_supplier	check	'Allow to Pay Additional Charges in GRN to Supplier'	
+general	gen.loyalty_all	check	'Show Combined Loyalty Points From All Companies'	
+general	gen.credit_all	check	'Show Combined Store Credit From All Companies'	
+general	gen.loyalty_otp	check	'Enforce OTP for Loyalty Points Redemption'	
+general	gen.doc_round_off	text	'0.01'	
+general	gen.round_off_item_price	check	'In case of Round off difference, give preference to Item Pri'	
+general	gen.fiscal_printer	check	'Using Fiscal Printer'	
+general	gen.camera	check	'Use Attached Camera'	
+general	inv.zatca	check	'Enable ZATCA E-Invoice Uploading'	
+general	gen.label_transfer	check	'Ask for Labels in Stock Transfer'	
+general	gen.label_transfer_compulsory	check	'Item label is compulsory at the time of Stock Transfer'	gen.label_transfer
+general	gen.label_current_warehouse	check	'Scanning with Label Allow only From Current Warehouse'	
+general	gen.label_invoice	check	'Item label is compulsory at the time of Sales Invoice and Sa'	
+general	gen.label_partial	check	'Allow to search label using partial match.'	
+general	gen.transit	check	'Allow To Keep Stock In Transit'	
+general	gen.inter_company	check	'Allow Stock Transactions Between Companies'	
+general	gen.receive_transit	check	'Receive Stock in Transit of Current Location'	gen.transit
+general	gen.customer_item	check	'New Customer Item must be created on every Customer Receipt'	
+date	date.format	combo	'dd/MM/yyyy'	
+date	date.time	combo	'hh:mm tt'	
+backup	bak.on_close	check	'Backup on Application is Close'	
+backup	bak.keep	text	'10'	
+scale	ws.enabled	check	'&Weighing scale used while selling'	
+scale	ws.port	combo	'COM3'	ws.enabled
+scale	ws.baud	combo	'110'	ws.enabled
+scale	ws.data_bits	combo	'5'	ws.enabled
+scale	ws.parity	combo	'Even'	ws.enabled
+scale	ws.stop_bits	combo	'1'	ws.enabled
+scale	ws.handshake	combo	'None'	ws.enabled
+scale	ws.two_way	radio	'Needs 2 Way Communication to Get Weight'	ws.enabled
+scale	ws.allow_change	check	'Allow to Change Weight'	
+code_format	code.type	combo	'Advance Booking'	
+code_format	code.location	pick	'Hyper Drive Grocery Store'	
+code_format	code.template	combo	''	
+code_format	code.prefix	text	'-AB'	
+code_format	code.min_length	text	'5'	
+code_format	code.start	text	'00001'	
+code_format.business_location_manager	code.location_picker.search	text	''	
+code_format.change_fiscal_year	code.fiscal_year	text	''	
+cloud.online_shop_server_url	shop.url	text	''	
+pole	pd.enabled	check	'&VFD used while selling'	
+pole	pd.port	combo	'COM3'	pd.enabled
+pole	pd.baud	combo	'110'	pd.enabled
+pole	pd.data_bits	combo	'5'	pd.enabled
+pole	pd.parity	combo	'Even'	pd.enabled
+pole	pd.stop_bits	combo	'1'	pd.enabled
+pole	pd.handshake	combo	'None'	pd.enabled
+pole	pd.welcome	text	''	pd.enabled
+pole	pd.thanks	text	''	pd.enabled
+pole	pd.total	text	''	pd.enabled
+pole	pd.balance	text	''	pd.enabled
+pole	pd.wait	text	''	pd.enabled
+pole	pd.line1	text	''	pd.enabled
+pole	pd.line2	text	''	pd.enabled
+pole	pd.measured_line1	text	''	pd.enabled
+pole	pd.measured_line2	text	''	pd.enabled
+pole.pole_display_advanced_settings	pd.pole_display.regional_language_encoding	combo	'ASCII'	
+pole.pole_display_advanced_settings	pd.pole_display.code_page	text	'0'	
+pole.pole_display_advanced_settings	pd.pole_display.clear_display	text	''	
+pole.pole_display_advanced_settings	pd.pole_display.move_to_start_of_1st_line	text	''	
+pole.pole_display_advanced_settings	pd.pole_display.move_to_start_of_2nd_line	text	''	
+pole.pole_display_advanced_settings	pd.pole_display.original_text	text	''	
+pole.pole_display_advanced_settings	pd.pole_display.replace_with_text	text	''	
+pole.pole_display_advanced_settings	pd.pole_display.send_text	text	''	
+pole.pole_display_advanced_settings	pd.pole_display.send_text_to_1st_line	text	''	
+pole.pole_display_advanced_settings	pd.pole_display.send_text_to_2nd_line	text	''	
+pole.pole_display_advanced_settings	pd.pole_display.send_command_bytes	text	''	
+ui	ui.resize_columns	check	'Allow To Resize and Reorder Columns in Search Grids'	
+ui	ui.remember_sizes	check	'Remember Column Sizes and Order After Application Close'	
+ui	ui.tool_size	text	'40'	
+ui	ui.factory_reset	check	'Factory Reset'	
+online_shop	shop.location	pick	''	
+online_shop	shop.register	pick	''	
+online_shop	shop.enquiry_email	memo	''	
+online_shop	shop.prefix	text	'ONLC'	
+online_shop	shop.start	text	'1'	
+online_shop	shop.hide_out_of_stock	check	'Do not show out of stock item on eShop'	
+online_shop	shop.search_start	check	'Allow Item Search From Starting Character of the Field'	
+online_shop	shop.sort	combo	'Item Index'	
+online_shop	shop.left_stock	check	'Show Left Stock'	
+online_shop	shop.main_categories	text	''	
+online_shop	shop.menu_categories	text	''	
+online_shop	shop.minimum_sales_invoice_amount	text	''	
+online_shop	shop.disable_e_commerce	check	'Disable E-Commerce'	
+online_shop	shop.create_estimate_on_sales_complete	check	'Create estimate on sales complete '	
+online_shop	shop.enable_delivery_charges_setting	check	'Enable Delivery Charges Setting'	
+online_shop	shop.delivery_offset	text	''	
+online_shop	shop.maximum_delivery_in_slot	text	''	
+online_shop	shop.slot1_from	date	'12:00 AM'	
+online_shop	shop.slot1_to	date	'12:00 AM'	
+online_shop	shop.slot2_from	date	'12:00 AM'	
+online_shop	shop.slot2_to	date	'12:00 AM'	
+online_shop	shop.slot3_from	date	'12:00 AM'	
+online_shop	shop.slot3_to	date	'12:00 AM'	
+online_shop	shop.slot4_from	date	'12:00 AM'	
+online_shop	shop.slot4_to	date	'12:00 AM'	
+online_shop.manage_feature_item	shop.manage_featu.show_images	check	'Show Images'	
+online_shop.manage_feature_item	shop.manage_featu.field_646_86	text	''	
+online_shop.banner_settings	shop.banner_setti.banner_preview	text	''	
+online_shop.banner_settings	shop.banner_setti.field_461_150	text	''	
+online_shop.banner_settings	shop.banner_setti.field_461_268	text	''	
+online_shop.banner_settings	shop.banner_setti.field_461_378	text	''	
+online_shop.banner_settings	shop.banner_setti.field_459_490	text	''	
+online_shop.banner_settings	shop.banner_setti.field_461_602	text	''	
+online_shop.online_shop_logo_setting	shop.online_shop.online_shop_logo_setting	radio	'Show In Left Corner'	
+online_shop.online_shop_logo_setting	shop.online_shop.display_width	text	''	
+online_shop.online_shop_logo_setting	shop.online_shop.online_shop_logo_setting	radio	'Show as top banner'	
+online_shop.online_shop_logo_setting	shop.online_shop.display_height	text	''	
+online_shop.payment_gateway_settings	shop.payment_gate.accept_cheques	check	'Accept Cheques'	
+online_shop.payment_gateway_settings	shop.payment_gate.accept_cheques_x	check	'Accept Cheques'	
+online_shop.payment_gateway_settings	shop.payment_gate.accept_cheques_2	check	'Accept Cheques'	
+online_shop.payment_gateway_settings	shop.payment_gate.accept_cash_on_delivery	check	'Accept Cash On Delivery'	
+online_shop.payment_gateway_settings	shop.payment_gate.accept_cash_on_delivery_x	check	'Accept Cash On Delivery'	
+online_shop.payment_gateway_settings	shop.payment_gate.accept_cash_on_delivery_2	check	'Accept Cash On Delivery'	
+online_shop.payment_gateway_settings	shop.payment_gate.allow_bank_to_bank_transfer_neft	check	'Allow Bank to Bank Transfer (NEFT)'	
+online_shop.payment_gateway_settings	shop.payment_gate.allow_bank_to_bank_transfer_neft_x	check	'Allow Bank to Bank Transfer (NEFT)'	
+online_shop.payment_gateway_settings	shop.payment_gate.allow_bank_to_bank_transfer_neft_2	check	'Allow Bank to Bank Transfer (NEFT)'	
+online_shop.payment_gateway_settings	shop.payment_gate.allow_pay_and_collect_at_store_p_a_c_s	check	"Allow 'Pay And Collect at Store (P.A.C.S.)'"	
+online_shop.payment_gateway_settings	shop.payment_gate.allow_pay_and_collect_at_store_p_a_c_s_x	check	"Allow 'Pay And Collect at Store (P.A.C.S.)'"	
+online_shop.payment_gateway_settings	shop.payment_gate.allow_pay_and_collect_at_store_p_a_c_s_2	check	"Allow 'Pay And Collect at Store (P.A.C.S.)'"	
+online_shop.payment_gateway_settings	shop.payment_gate.payment_gateway	combo	'None'	
+online_shop.payment_gateway_settings	shop.payment_gate.payment_gateway_x	combo	'None'	
+online_shop.payment_gateway_settings	shop.payment_gate.payment_gateway_2	combo	'None'	
+online_shop.gateway_transaction_manager	shop.gateway_tran.field_583_85	text	''	
+fa_setting	fa.purchase	text	'Purchase A/c'	
+fa_setting	fa.sales	text	'Sales A/c'	
+fa_setting	fa.purchase_return	text	'Purchase A/c'	
+fa_setting	fa.sales_return	text	'Sales A/c'	
+fa_setting	fa.exchange	text	'Purchase A/c'	
+sms	sms.device	check	'SMS device is attached to this computer'	
+sms	sms.port	combo	'COM3'	sms.device
+sms	sms.baud	combo	'110'	sms.device
+sms	sms.data_bits	combo	'5'	sms.device
+sms	sms.parity	combo	'Even'	sms.device
+sms	sms.stop_bits	combo	'1'	sms.device
+sms	sms.handshake	combo	'None'	sms.device
+sms	sms.check_seconds	text	'60'	sms.device
+sms	sms.country_code	text	'0'	sms.device
+sms	sms.mobile_length	text	'10'	sms.device
+sms	sms.out_days	text	'30'	sms.device
+sms	sms.retry	text	'3'	sms.device
+sms	sms.max_english	text	'140'	sms.device
+sms	sms.max_other	text	'70'	sms.device
+sms	sms.in_days	text	'30'	sms.device
+sms	sms.gateway	check	'Use SMS gateway for outgoing'	
+sms	sms.url	memo	''	sms.gateway
+sms	sms.post	check	'Use http POST call'	sms.gateway
+sms	sms.post_template	memo	''	sms.gateway
+sms	sms.content_type	text	''	sms.gateway
+sms	sms.gateway_country_code	text	'91'	sms.gateway
+sms	sms.gateway_mobile_length	text	'10'	sms.gateway
+sms	sms.unicode_format	text	''	sms.gateway
+sms	sms.english_format	text	''	sms.gateway
+sms	sms.byte_stream	check	''	sms.gateway
+sms	sms.break_english	check	''	sms.gateway
+sms	sms.break_other	check	''	sms.gateway
+sms	sms.user	text	''	sms.gateway
+sms	sms.password	text	''	sms.gateway
+sms	sms.promo_gateway	check	'Use SMS gateway for outgoing'	
+sms	sms.promo_url	memo	''	sms.promo_gateway
+sms	sms.promo_post	check	'Use http POST call'	sms.promo_gateway
+sms	sms.promo_post_template	memo	''	sms.promo_gateway
+sms	sms.promo_content_type	text	''	sms.promo_gateway
+sms	sms.promo_country_code	text	'91'	sms.promo_gateway
+sms	sms.promo_mobile_length	text	'10'	sms.promo_gateway
+sms	sms.promo_unicode_format	text	''	sms.promo_gateway
+sms	sms.promo_english_format	text	''	sms.promo_gateway
+sms	sms.promo_byte_stream	check	''	sms.promo_gateway
+sms	sms.promo_break_english	check	''	sms.promo_gateway
+sms	sms.promo_break_other	check	''	sms.promo_gateway
+sms	sms.promo_user	text	''	sms.promo_gateway
+sms	sms.promo_password	text	''	sms.promo_gateway
+licenses	lic.computer_id_view	text	'9WDG9K3TX'	
+licenses	lic.payroll	text	''	
+licenses	lic.crm	text	''	
+fa_fields.add_new_fa_user_field	uf.add_new_fa_u.field_name	text	''	
+fa_fields.add_new_fa_user_field	uf.add_new_fa_u.field_type	combo	''	
+fa_fields.add_new_fa_user_field	uf.add_new_fa_u.display_index	text	'1'	
+item_fields.add_new_item_user_field	uf.add_new_item.field_name	text	''	
+item_fields.add_new_item_user_field	uf.add_new_item.field_type	combo	''	
+item_fields.add_new_item_user_field	uf.add_new_item.display_index	text	'3'	
+item_fields.add_new_item_user_field	uf.add_new_item.display_on_page	check	'Display On Page'	
+item_fields.view_item_user_field	uf.view_item_us.field_name	text	'Brand'	
+item_fields.view_item_user_field	uf.view_item_us.field_type	combo	'Lookup Value'	
+item_fields.view_item_user_field	uf.view_item_us.display_index	text	'1'	
+item_fields.view_item_user_field	uf.view_item_us.rename_field_name	text	''	
+item_fields.view_item_user_field	uf.view_item_us.display_on_page	check	'Display On Page'	
+item_fields.view_item_user_field	uf.view_item_us.display_as_filter	check	'Display As Filter'	
+item_fields.view_item_user_field	uf.view_item_us.select_for_oneup	check	'Select For Oneup'	
+item_fields.item_unique_name_template	uf.item_unique.field_16_69	text	'[ufBrand] [Name]'	
+customer_fields.add_new_customer_user_field	uf.add_new_cust.field_name	text	''	
+customer_fields.add_new_customer_user_field	uf.add_new_cust.field_type	combo	''	
+customer_fields.add_new_customer_user_field	uf.add_new_cust.display_index	text	'1'	
+supplier_fields.add_new_supplier_user_field	uf.add_new_supp.field_name	text	''	
+supplier_fields.add_new_supplier_user_field	uf.add_new_supp.field_type	combo	''	
+supplier_fields.add_new_supplier_user_field	uf.add_new_supp.display_index	text	'1'	
+customer_item_fields.add_new_customer_item_user_fie	uf.add_new_cust.field_name	text	''	
+customer_item_fields.add_new_customer_item_user_fie	uf.add_new_cust.field_type	combo	''	
+customer_item_fields.add_new_customer_item_user_fie	uf.add_new_cust.display_index	text	'1'	
+appointment_fields.add_new_appointment_user_field	uf.add_new_appo.field_name	text	''	
+appointment_fields.add_new_appointment_user_field	uf.add_new_appo.field_type	combo	''	
+appointment_fields.add_new_appointment_user_field	uf.add_new_appo.display_index	text	'1'	
+appointment_fields.add_new_appointment_user_field	uf.add_new_appo.consider_for_availability_check	check	'Consider for Availability check'	
+employee_fields.add_new_employee_user_field	uf.add_new_empl.field_name	text	''	
+employee_fields.add_new_employee_user_field	uf.add_new_empl.field_type	combo	''	
+employee_fields.add_new_employee_user_field	uf.add_new_empl.display_index	text	'1'	
+time_token_fields.add_new_timetoken_user_field	uf.add_new_time.field_name	text	''	
+time_token_fields.add_new_timetoken_user_field	uf.add_new_time.field_type	combo	''	
+time_token_fields.add_new_timetoken_user_field	uf.add_new_time.display_index	text	'3'	

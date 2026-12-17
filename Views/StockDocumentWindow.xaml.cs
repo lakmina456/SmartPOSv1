@@ -602,10 +602,28 @@ public partial class StockDocumentWindow : DialogBase
             return;
         }
         var notes = new List<string>();
-        if (print) notes.Add("Printing is not built yet.");
+        if (print) PrintDocument(Saved);
         if (!IsCorrection && SendEmailCheck.IsChecked == true) notes.Add("Sending the transfer by email is not built yet.");
         if (notes.Count > 0) MessageWindow.ShowInfo(this, Title, $"{Saved.Number} is {Saved.StatusText.ToLowerInvariant()}. " + string.Join(" ", notes));
         DialogResult = true;
+    }
+
+    /// <summary>Save &amp; Print / Hold &amp; Print: the document on the default printer as a slip (Views/DocumentPrint).</summary>
+    private void PrintDocument(StockDocument document)
+    {
+        var rows = IsCorrection
+            ? document.Lines.Select(l => (IReadOnlyList<string>)[l.ItemName, DocumentPrint.Qty(l.SystemStock), DocumentPrint.Qty(l.Quantity),
+                DocumentPrint.Qty(l.MissingStock)]).ToList()
+            : document.Lines.Select(l => (IReadOnlyList<string>)[l.ItemName, DocumentPrint.Qty(l.Quantity)]).ToList();
+        string[] headers = IsCorrection ? ["Item", ">System", ">Actual", ">Missing"] : ["Item", ">Qty"];
+        DocumentPrint.Print(this, document.TypeText.ToUpperInvariant(), document.Number, document.Date,
+            IsCorrection
+                ? [("Business Location", document.BusinessLocation), ("Warehouse", document.FromWarehouse), ("Corrected By", document.Employee), ("Status", document.StatusText)]
+                : [("Business Location", document.BusinessLocation), ("From", document.FromWarehouse), ("To", document.ToWarehouse),
+                   ("Received By", document.Employee), ("Status", document.StatusText)],
+            new DocumentPrint.SlipTable(headers, rows),
+            [("Total Quantity", DocumentPrint.Qty(document.Lines.Sum(l => l.Quantity)))],
+            document.Comment.Length > 0 ? document.Comment : null);
     }
 
     /// <summary>The reference's Error box (0072): Send Error to Support Team... / Close.</summary>
