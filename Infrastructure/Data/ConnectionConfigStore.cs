@@ -18,17 +18,17 @@ public static class ConnectionConfigStore
     };
 
     public static string ConfigPath =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SmartPOSv1", "connection.json");
+        System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SmartPOSv1", "connection.json");
 
     public static DbOptions Load()
     {
         var path = ConfigPath;
-        if (!File.Exists(path))
+        if (!System.IO.File.Exists(path))
             return new DbOptions();
 
         try
         {
-            var dto = JsonSerializer.Deserialize<ConnectionDto>(File.ReadAllText(path), JsonOptions);
+            var dto = JsonSerializer.Deserialize<ConnectionDto>(System.IO.File.ReadAllText(path), JsonOptions);
             if (dto is null) return new DbOptions();
 
             var options = new DbOptions
@@ -57,8 +57,8 @@ public static class ConnectionConfigStore
     public static void Save(DbOptions options)
     {
         ArgumentNullException.ThrowIfNull(options);
-        var folder = Path.GetDirectoryName(ConfigPath)!;
-        Directory.CreateDirectory(folder);
+        var folder = System.IO.Path.GetDirectoryName(ConfigPath)!;
+        System.IO.Directory.CreateDirectory(folder);
 
         var dto = new ConnectionDto
         {
@@ -76,7 +76,7 @@ public static class ConnectionConfigStore
                 ? null
                 : Protect(options.Password),
         };
-        File.WriteAllText(ConfigPath, JsonSerializer.Serialize(dto, JsonOptions), Encoding.UTF8);
+        System.IO.File.WriteAllText(ConfigPath, JsonSerializer.Serialize(dto, JsonOptions), Encoding.UTF8);
     }
 
     private static string Protect(string plain)

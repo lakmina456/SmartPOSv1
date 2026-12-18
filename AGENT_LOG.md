@@ -32,16 +32,15 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-18, E-055.
+Last updated: 2026-12-18, E-056.
 
-- **Stack:** .NET 8 WPF, MVVM, `SmartPOSv1.csproj`. All data is still in memory and resets on every start. No unit tests exist. **No app DB code yet** (Phase 1 analysis only).
-- **Branch:** `main` (working tree dirty after ZIP merges; not committed).
-- **Build:** E-053 `dotnet build` → **0/0** (**verified**, merged tree incl. E-048..E-052 code). E-055 did not rebuild.
-- **Strategy:** UI-first continues; **database Phase 1 complete** (analysis/reports only). Phase 2 design next after user review.
-- **SQL Server (local):** `.\SQLEXPRESS` = SQL Server 2012 SP4 Express 11.0.7001 — **verified**. Original catalog `HDPOSsmartV2.2026.11.12` (903 tables) used **metadata-only** (no business rows, no writes). Leftover empty `SmartPOSv1` DB (11 tables, 2026-12-16) — user chose drop-and-rebuild in Phase 3 after `.bak`.
-- **DB Phase 1 subset:** **133 keep / 770 skip**; deliverables under `reports/db-analysis.md` + CSVs + `reports/db-metadata/`.
-- **E-044:** Switch User → `kasun` **verified**; Estimate Convert (2→1) **verified**; Reports / Barcode Printing / DashBoard open **verified** (search-nav for Reports).
-- **UIA helpers:** `DetailFormWindow` / Estimate tiles / `RecordManagerView` AddTile now set `AutomationProperties.Name`.
+- **Stack:** .NET 8 WPF, MVVM, `SmartPOSv1.csproj` + `Microsoft.Data.SqlClient`. Billing data still in-memory until Phase 3 slices; **Phase 2 DB foundation is in code**.
+- **Branch:** `main` (working tree dirty; not committed).
+- **Build:** E-056 `dotnet build` → **0/0** (**verified**).
+- **Strategy:** UI-first continues; DB Phase 1 analysis + **Phase 2 design/infrastructure done**. Phase 3 = vertical table slices + StoreData write wiring.
+- **SQL Server (local):** `.\SQLEXPRESS` 2012 SP4. New DB **`SmartPOS`** created; migration `0001` (`SchemaVersion`, `ConfigSettings`) applied via sqlcmd — **verified**. Leftover empty `SmartPOSv1` still present — drop only with user OK + `.bak`.
+- **DB Phase 1 subset:** **133 keep / 770 skip** (`reports/db-analysis.md`).
+- **E-044:** Switch User → `kasun` **verified**; Estimate Convert (2→1) **verified**; Reports / Barcode Printing / DashBoard open **verified**.
 - **Committed:** still up to `0b48ef6` on `main`.
 - **Main billing:** locked (`MainWindow.xaml`) — do not restyle unless user asks.
 - **E-047:** the 20 hidden Set-Up functions have pages (layout inferred, no HDPOS screenshot); **unverified** (not built).
@@ -50,7 +49,7 @@ Last updated: 2026-12-18, E-055.
 
 Ordered by value. Remove a line when it is done, and mention it in your entry.
 
-0. **Database Phase 2 (next):** design `Infrastructure/Data/**`, migrator, repos, connection options — after user reviews Phase 1 reports. Then Phase 3 slices; drop/recreate `SmartPOSv1` only with user OK + `.bak` first.
+0. **Database Phase 3 (next):** vertical slices from `reports/db-analysis.md` §9 — users → locations → items → customers → sales → …; wire `StoreData` writes through repositories. Ask before dropping leftover `SmartPOSv1`. Interactive first-run connection dialog / `DialogService.ConfigureDatabase()` smoke not UI-tested this session.
 1. **Post-E-039 QA (cont):** pixel compare vs HDPOS / screenshots; remaining Set-Up modules not sample-walked; SIM print tiles; Pay Now print path.
 2. **UI Wave A (cont):** visual re-QA 01–08; SIM Edit load-to-billing later. Items/GRN PO/template/batch-expiry depth still deferred.
 3. **UI Wave B (cont):** Switch User login chrome vs original (SmartPOS `DetailFormWindow` vs HDPOS login) — not compared live.
@@ -73,6 +72,7 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 | Dialog opening | `Services/DialogService.cs` |
 | In-memory data | `Services/StoreData.cs`, `Services/ProductCatalog.cs` |
 | DB Phase 1 analysis | `reports/db-analysis.md`, `reports/db-*.csv`, `reports/db-metadata/`; builder `tools/db_phase1_build.py` |
+| DB Phase 2 layer | `Infrastructure/Data/**`, `Views/DatabaseConnectionWindow.cs`, `docs/database.md`, `reports/db-phase2-design.md` |
 | Icon generator | `Assets/Toolbar/make_icons.py` |
 | Tools that drive the ORIGINAL app | `tools/hdpos-audit/` (see its README.md) |
 | Original app (the authority on behaviour) | `C:\ProgramData\HDPOSsmartV2.SA\HDPOSsmartV2.SA.exe` |
@@ -132,8 +132,30 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
   Held/Estimate are Status columns on `SalesInvoices`, not separate tables.
 - **Leftover empty `SmartPOSv1` DB** on `.\SQLEXPRESS` (created 2026-12-16, 11 tables, script not in repo). User chose
   drop-and-rebuild in Phase 3; take `.bak` first. Never write to `HDPOSsmartV2.2026.11.12`.
+- **WPF + `Path`:** in WPF projects `Path` can fail to bind to `System.IO.Path` in some compile passes — use `System.IO.Path` /
+  `System.IO.File` fully qualified in data-layer code (E-056).
+- **Active DB name is `SmartPOS`** (E-056). Do not migrate into leftover `SmartPOSv1` or the original HDPOS catalog.
 
 ## Entries (newest first)
+
+### E-056  2026-12-18  Cursor (Composer / Grok Build)  Database Phase 2 — ADO.NET foundation + migrator + connection dialog
+- **Goal:** Implement Phase 2 design layer from the master prompt / Phase 1 plan: native SQL Client, migrator, options,
+  repos ports, DPAPI config, connection dialog, docs — without wiring full StoreData persistence yet.
+- **Done:**
+  - Packages: `Microsoft.Data.SqlClient` 5.2.2, `System.Security.Cryptography.ProtectedData` 8.0.0; embed `Migrations/*.sql`.
+  - `Infrastructure/Data/**`: `DbOptions`, `SqlConnectionFactory`, `ConnectionConfigStore`, `DbMigrator`, `UnitOfWork`,
+    `DatabaseSession` / `DatabaseBootstrap`, `PasswordHasher`, `DocumentNumberAllocator`, `SettingsRepository`,
+    repository contract stubs.
+  - Migration `0001_schema_version.sql` → `SchemaVersion` + `ConfigSettings`.
+  - `Views/DatabaseConnectionWindow.cs` (DialogBase, theme keys); `DialogService.ConfigureDatabase()`;
+    `MainWindow` optional attach; `AppSettings.Snapshot()`.
+  - Docs: `docs/database.md`, `reports/db-phase2-design.md`.
+- **Checked:** `dotnet build` → **0/0** (**verified**). Created DB `SmartPOS` and applied `0001` with `sqlcmd` on
+  `.\SQLEXPRESS` — SchemaVersion row 1 + ConfigSettings columns **verified**. Did **not** drive the WPF connection
+  dialog or full C# `DbMigrator.Migrate()` in-process this session. Did **not** drop leftover `SmartPOSv1`. Did **not**
+  read/write original HDPOS business data.
+- **Left over / next:** Phase 3 slice 2+ (users/locations/items…); interactive connection smoke; optional Settings
+  Technical hook; ask before dropping `SmartPOSv1`.
 
 ### E-055  2026-12-18  Cursor (Composer / Grok Build)  Database Phase 1 analysis (no code, no DB writes)
 - **Goal:** Implement Phase 1 of the SQL Server 2012 persistence plan: inventory SmartPOS data, extract original
