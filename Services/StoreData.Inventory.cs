@@ -1,3 +1,4 @@
+using SmartPOSv1.Infrastructure.Data;
 using SmartPOSv1.Models;
 
 namespace SmartPOSv1.Services;
@@ -296,8 +297,31 @@ public sealed partial class StoreData
             to.CardSlips.Add(slip);
         }
         var documentNo = TakeTransferNumber(from.Location);
-        CashTransfers.Add(new CashTransferRecord(documentNo, DateTime.Now, from.Name, to.Name, cash));
+        var record = new CashTransferRecord(documentNo, DateTime.Now, from.Name, to.Name, cash);
+        CashTransfers.Add(record);
+        PersistCashTransfer(record, slips);
+        PersistRegisterState(from);
+        PersistRegisterState(to);
         return documentNo;
+    }
+
+    /// <summary>Writes one register's money and card slips to the database when a session is attached.</summary>
+    public void PersistRegisterState(CashRegisterInfo register)
+    {
+        if (_seeding) return;
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        try { session.Cash.SaveRegisterStateAsync(register).GetAwaiter().GetResult(); }
+        catch (Exception ex) { throw new InvalidOperationException("Could not save the cash register to the database.\n" + ex.Message, ex); }
+    }
+
+    private void PersistCashTransfer(CashTransferRecord transfer, IReadOnlyList<CardSlip> slips)
+    {
+        if (_seeding) return;
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        try { session.Cash.UpsertTransferAsync(transfer, slips).GetAwaiter().GetResult(); }
+        catch (Exception ex) { throw new InvalidOperationException("Could not save the cash transfer to the database.\n" + ex.Message, ex); }
     }
 
     /// <summary>Adds a cash register (Add New Cash Register, 0083). The first register of a location is its main one.</summary>
@@ -408,6 +432,7 @@ public sealed partial class StoreData
                 : employee.Designation == "Store Keeper" ? "Store Keepers" : "Cashiers", employee.Code));
         if (!isNew && oldName != employee.Name)
             foreach (var d in StockDocuments.Where(d => d.Employee == oldName)) d.Employee = employee.Name;
+        PersistEmployee(employee);
     }
 
     public void DeleteEmployee(Employee employee)
@@ -417,6 +442,8 @@ public sealed partial class StoreData
         Employees.Remove(employee);
         Logins.RemoveAll(l => l.EmployeeCode == employee.Code);
         AccessRights.RemoveAll(a => Logins.All(l => l.Name != a.Login) && a.Login != "Admin");
+        try { DatabaseSession.Current?.Users.DeleteEmployeeAsync(employee.Code).GetAwaiter().GetResult(); }
+        catch (Exception ex) { throw new InvalidOperationException("Could not delete the employee in the database.\n" + ex.Message, ex); }
     }
 
     // ================= Access rights (0096) =================
@@ -442,7 +469,24 @@ public sealed partial class StoreData
             AccessRights.Add(rule);
         }
         rule.Allowed = allowed;
+        PersistAccessRights();
         return rule;
+    }
+
+    private void PersistEmployee(Employee employee)
+    {
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        try { session.Users.UpsertEmployeeAsync(employee).GetAwaiter().GetResult(); }
+        catch (Exception ex) { throw new InvalidOperationException("Could not save the employee to the database.\n" + ex.Message, ex); }
+    }
+
+    private void PersistAccessRights()
+    {
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        try { session.Users.ReplaceAccessRightsAsync(AccessRights).GetAwaiter().GetResult(); }
+        catch (Exception ex) { throw new InvalidOperationException("Could not save access rights to the database.\n" + ex.Message, ex); }
     }
 
     /// <summary>

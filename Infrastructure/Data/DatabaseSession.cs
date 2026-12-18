@@ -15,6 +15,13 @@ public sealed class DatabaseSession
     public IDbConnectionFactory Factory { get; }
     public DbMigrator Migrator { get; }
     public ISettingsRepository Settings { get; }
+    public IUserRepository Users { get; }
+    public IRegisterRepository Registers { get; }
+    public IItemRepository Items { get; }
+    public ICustomerRepository Customers { get; }
+    public IInvoiceRepository Invoices { get; }
+    public ICashRepository Cash { get; }
+    public ISalesReturnRepository SalesReturns { get; }
     public int SchemaVersion { get; private set; }
 
     private DatabaseSession(DbOptions options)
@@ -23,6 +30,13 @@ public sealed class DatabaseSession
         Factory = new SqlConnectionFactory(options);
         Migrator = new DbMigrator(Factory);
         Settings = new SettingsRepository(Factory);
+        Users = new UserRepository(Factory);
+        Registers = new RegisterRepository(Factory);
+        Items = new ItemRepository(Factory);
+        Customers = new CustomerRepository(Factory);
+        Invoices = new InvoiceRepository(Factory);
+        Cash = new CashRepository(Factory);
+        SalesReturns = new SalesReturnRepository(Factory);
     }
 
     public static DatabaseSession? TryAttach(DbOptions options)

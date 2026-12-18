@@ -721,8 +721,13 @@ public sealed class CustomerGroupManagerView : RecordManagerView
         {
             Store.CustomerGroups[Store.CustomerGroups.IndexOf(group)] = saved;
             // Customers refer to their group by name, so a rename moves them with it.
-            foreach (var c in Store.Customers.Where(c => c.Group == group.Name)) c.Group = saved.Name;
+            foreach (var c in Store.Customers.Where(c => c.Group == group.Name))
+            {
+                c.Group = saved.Name;
+                Store.SaveCustomer(c, isNew: false);
+            }
         }
+        Store.PersistCustomerGroups();
         Reload(saved);
     }
 
@@ -739,6 +744,7 @@ public sealed class CustomerGroupManagerView : RecordManagerView
         }
         if (!MessageWindow.Confirm(Owner, "Delete Customer Group", $"Delete customer group {group.Name}?")) return;
         Store.CustomerGroups.Remove(group);
+        Store.PersistCustomerGroups();
         Reload();
     }
 }

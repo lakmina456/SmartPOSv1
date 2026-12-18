@@ -1,0 +1,492 @@
+using Microsoft.Data.SqlClient;
+using SmartPOSv1.Models;
+using SmartPOSv1.Services;
+
+namespace SmartPOSv1.Infrastructure.Data.Repositories;
+
+public interface IInvoiceRepository
+{
+    Task<bool> HasAnyDocumentsAsync(CancellationToken cancellationToken = default);
+    Task<SalesDocumentSnapshot> LoadAllAsync(ProductCatalog catalog, CancellationToken cancellationToken = default);
+    Task ReplaceAllAsync(
+        IEnumerable<SavedInvoice> invoices,
+        IEnumerable<SavedEstimate> estimates,
+        IEnumerable<HeldInvoice> held,
+        CancellationToken cancellationToken = default);
+    Task UpsertSalesInvoiceAsync(SavedInvoice invoice, CancellationToken cancellationToken = default);
+    Task UpsertEstimateAsync(SavedEstimate estimate, CancellationToken cancellationToken = default);
+    Task UpsertHeldAsync(HeldInvoice held, CancellationToken cancellationToken = default);
+    Task DeleteDocumentAsync(string invoiceNumber, CancellationToken cancellationToken = default);
+    Task SyncDocumentSeriesAsync(string prefix, int nextInvoice, int nextEstimate, CancellationToken cancellationToken = default);
+}
+
+public sealed record SalesDocumentSnapshot(
+    IReadOnlyList<SavedInvoice> Invoices,
+    IReadOnlyList<SavedEstimate> Estimates,
+    IReadOnlyList<HeldInvoice> Held,
+    int NextInvoiceNumber,
+    int NextEstimateNumber);
+
+public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRepository
+{
+    public async Task<bool> HasAnyDocumentsAsync(CancellationToken cancellationToken = default)
+    {
+        await using var connection = await factory.CreateOpenConnectionAsync(cancellationToken).ConfigureAwait(false);
+        await using var cmd = connection.CreateCommand();
+        cmd.CommandText = "SELECT CASE WHEN EXISTS (SELECT 1 FROM dbo.SalesInvoices) THEN 1 ELSE 0 END";
+        cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
+        return Convert.ToInt32(await cmd.ExecuteScalarAsync(cancellationToken).ConfigureAwait(false)) == 1;
+    }
+
+    public async Task<SalesDocumentSnapshot> LoadAllAsync(ProductCatalog catalog, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(catalog);
+        await using var connection = await factory.CreateOpenConnectionAsync(cancellationToken).ConfigureAwait(false);
+
+        var headers = new List<HeaderRow>();
+        await using (var cmd = connection.CreateCommand())
+        {
+            cmd.CommandText = """
+                SELECT InvoiceNumber, DocumentType, SavedAt, CustomerCode, CustomerName, CashRegisterName, BusinessLocationName,
+                       SalesExecutive, CreatorName, PaymentMode, InvoiceDiscount, SpotDiscountPercent, SpotDiscountAmount, SpotDiscountReason,
+                       Total, TaxTotal, QuantityTotal, RoundOff, TenderedAmount, ChangeDue, Note, IsCanceled, CanceledAt, IsDelivered
+                FROM dbo.SalesInvoices ORDER BY SavedAt, InvoiceNumber
+                """;
+            cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
+            await using var reader = await cmd.ExecuteReaderAsync(cancellationToken).ConfigureAwait(false);
+            while (await reader.ReadAsync(cancellationToken).ConfigureAwait(false))
+            {
+                headers.Add(new HeaderRow(
+                    SqlUtil.Str(reader, 0), SqlUtil.Str(reader, 1), reader.GetDateTime(2),
+                    reader.IsDBNull(3) ? null : reader.GetString(3), SqlUtil.Str(reader, 4),
+                    SqlUtil.Str(reader, 5), SqlUtil.Str(reader, 6), SqlUtil.Str(reader, 7), SqlUtil.Str(reader, 8),
+                    SqlUtil.Str(reader, 9), SqlUtil.Dec(reader, 10),
+                    reader.IsDBNull(11) ? null : reader.GetDecimal(11),
+                    reader.IsDBNull(12) ? null : reader.GetDecimal(12),
+                    SqlUtil.Str(reader, 13),
+                    SqlUtil.Dec(reader, 14), SqlUtil.Dec(reader, 15), SqlUtil.Dec(reader, 16), SqlUtil.Dec(reader, 17),
+                    SqlUtil.Dec(reader, 18), SqlUtil.Dec(reader, 19),
+                    reader.IsDBNull(20) ? "" : reader.GetString(20),
+                    SqlUtil.Bit(reader, 21), SqlUtil.Date(reader, 22), SqlUtil.Bit(reader, 23)));
+            }
+        }
+
+        var linesByInvoice = new Dictionary<string, List<LineRow>>(StringComparer.OrdinalIgnoreCase);
+        await using (var cmd = connection.CreateCommand())
+        {
+            cmd.CommandText = """
+                SELECT InvoiceNumber, LineIndex, ItemCode, ItemName, Barcode, MeasuringUnit, Quantity, UnitPrice, MRP,
+                       CatalogPrice, Discount, TaxRate, TaxRateOverride, BatchNumber, ExpiryDate, ReturnedQuantity
+                FROM dbo.InvoiceItems ORDER BY InvoiceNumber, LineIndex
+                """;
+            cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
+            await using var reader = await cmd.ExecuteReaderAsync(cancellationToken).ConfigureAwait(false);
+            while (await reader.ReadAsync(cancellationToken).ConfigureAwait(false))
+            {
+                var number = reader.GetString(0);
+                if (!linesByInvoice.TryGetValue(number, out var list))
+                    linesByInvoice[number] = list = [];
+                list.Add(new LineRow(
+                    SqlUtil.Int(reader, 1), SqlUtil.Str(reader, 2), SqlUtil.Str(reader, 3), SqlUtil.Str(reader, 4),
+                    SqlUtil.Str(reader, 5), SqlUtil.Dec(reader, 6), SqlUtil.Dec(reader, 7), SqlUtil.Dec(reader, 8),
+                    SqlUtil.Dec(reader, 9), SqlUtil.Dec(reader, 10), SqlUtil.Dec(reader, 11),
+                    reader.IsDBNull(12) ? null : reader.GetDecimal(12),
+                    SqlUtil.Str(reader, 13), SqlUtil.Date(reader, 14), SqlUtil.Dec(reader, 15)));
+            }
+        }
+
+        var paymentsByInvoice = new Dictionary<string, List<PaymentRow>>(StringComparer.OrdinalIgnoreCase);
+        await using (var cmd = connection.CreateCommand())
+        {
+            cmd.CommandText = """
+                SELECT InvoiceNumber, PaymentIndex, PaidAt, Amount, Mode, BankName, ChequeNumber, GiftCardNumber,
+                       Narration, CardHolderName, ApprovalNumber, ReceiptNumber, InRegister
+                FROM dbo.InvoicePayments ORDER BY InvoiceNumber, PaymentIndex
+                """;
+            cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
+            await using var reader = await cmd.ExecuteReaderAsync(cancellationToken).ConfigureAwait(false);
+            while (await reader.ReadAsync(cancellationToken).ConfigureAwait(false))
+            {
+                var number = reader.GetString(0);
+                if (!paymentsByInvoice.TryGetValue(number, out var list))
+                    paymentsByInvoice[number] = list = [];
+                list.Add(new PaymentRow(
+                    SqlUtil.Int(reader, 1), reader.GetDateTime(2), SqlUtil.Dec(reader, 3), SqlUtil.Str(reader, 4),
+                    SqlUtil.Str(reader, 5), SqlUtil.Str(reader, 6), SqlUtil.Str(reader, 7), SqlUtil.Str(reader, 8),
+                    SqlUtil.Str(reader, 9), SqlUtil.Str(reader, 10), SqlUtil.Str(reader, 11), SqlUtil.Bit(reader, 12)));
+            }
+        }
+
+        var invoices = new List<SavedInvoice>();
+        var estimates = new List<SavedEstimate>();
+        var held = new List<HeldInvoice>();
+
+        foreach (var header in headers)
+        {
+            var lineRows = linesByInvoice.GetValueOrDefault(header.Number) ?? [];
+            var lines = lineRows.OrderBy(l => l.LineIndex).Select(l => ToLine(catalog, l)).ToList();
+            if (header.DocumentType.Equals("Held", StringComparison.OrdinalIgnoreCase))
+            {
+                SpotDiscount? spot = null;
+                if (header.SpotPercent is not null || header.SpotAmount is not null)
+                    spot = new SpotDiscount(header.SpotPercent, header.SpotAmount ?? 0, header.SpotReason);
+                held.Add(new HeldInvoice(lines, header.CustomerName, header.SalesExecutive, header.CashRegister, spot,
+                    header.Number, header.SavedAt));
+                continue;
+            }
+
+            if (header.DocumentType.Equals("Estimate", StringComparison.OrdinalIgnoreCase))
+            {
+                estimates.Add(new SavedEstimate(header.Number, header.SavedAt, lines, header.InvoiceDiscount,
+                    header.CustomerName, header.CashRegister, header.BusinessLocation, header.SalesExecutive, header.Note));
+                continue;
+            }
+
+            var invoice = new SavedInvoice(header.Number, header.SavedAt, lines, header.InvoiceDiscount,
+                header.CustomerName, header.CashRegister, header.PaymentMode)
+            {
+                BusinessLocation = header.BusinessLocation,
+                SalesExecutive = header.SalesExecutive,
+                CreatorName = header.CreatorName,
+                Note = header.Note,
+            };
+            if (header.RoundOff != 0) invoice.ApplyRoundOff(header.RoundOff);
+            invoice.TenderedAmount = header.TenderedAmount;
+            invoice.ChangeDue = header.ChangeDue;
+            if (!header.IsDelivered) invoice.SetDelivered(false);
+            if (paymentsByInvoice.TryGetValue(header.Number, out var pays))
+            {
+                foreach (var p in pays.OrderBy(x => x.PaymentIndex))
+                {
+                    invoice.AddPayment(new InvoicePayment(p.PaidAt, p.Amount, p.Mode)
+                    {
+                        BankName = p.BankName,
+                        ChequeNumber = p.ChequeNumber,
+                        GiftCardNumber = p.GiftCardNumber,
+                        Narration = p.Narration,
+                        CardHolderName = p.CardHolderName,
+                        ApprovalNumber = p.ApprovalNumber,
+                        ReceiptNumber = p.ReceiptNumber,
+                        InRegister = p.InRegister,
+                    });
+                }
+            }
+            // Payments before cancel: AddPayment refuses canceled invoices.
+            if (header.IsCanceled) invoice.Cancel(header.CanceledAt);
+            invoice.RestoreReturnedQuantities(lineRows.OrderBy(l => l.LineIndex).Select(l => l.ReturnedQuantity).ToList());
+            invoices.Add(invoice);
+        }
+
+        var nextInvoice = await ReadSeriesAsync(connection, "SalesInvoice", cancellationToken).ConfigureAwait(false);
+        var nextEstimate = await ReadSeriesAsync(connection, "Estimate", cancellationToken).ConfigureAwait(false);
+        if (nextInvoice <= 0)
+            nextInvoice = invoices.Select(ParseTrailingNumber).DefaultIfEmpty(0).Max() + 1;
+        if (nextEstimate <= 0)
+            nextEstimate = estimates.Select(e => ParseTrailingNumber(e.Number)).DefaultIfEmpty(0).Max() + 1;
+
+        return new SalesDocumentSnapshot(invoices, estimates, held, (int)Math.Min(int.MaxValue, nextInvoice),
+            (int)Math.Min(int.MaxValue, nextEstimate));
+    }
+
+    public async Task ReplaceAllAsync(
+        IEnumerable<SavedInvoice> invoices,
+        IEnumerable<SavedEstimate> estimates,
+        IEnumerable<HeldInvoice> held,
+        CancellationToken cancellationToken = default)
+    {
+        await using var uow = await UnitOfWork.BeginAsync(factory, cancellationToken).ConfigureAwait(false);
+        await ExecAsync(uow, "DELETE FROM dbo.InvoicePayments", cancellationToken).ConfigureAwait(false);
+        await ExecAsync(uow, "DELETE FROM dbo.InvoiceItems", cancellationToken).ConfigureAwait(false);
+        await ExecAsync(uow, "DELETE FROM dbo.SalesInvoices", cancellationToken).ConfigureAwait(false);
+
+        foreach (var invoice in invoices)
+            await InsertSalesAsync(uow, invoice, cancellationToken).ConfigureAwait(false);
+        foreach (var estimate in estimates)
+            await InsertEstimateAsync(uow, estimate, cancellationToken).ConfigureAwait(false);
+        foreach (var h in held)
+            await InsertHeldAsync(uow, h, cancellationToken).ConfigureAwait(false);
+
+        await uow.CommitAsync(cancellationToken).ConfigureAwait(false);
+    }
+
+    public async Task UpsertSalesInvoiceAsync(SavedInvoice invoice, CancellationToken cancellationToken = default)
+    {
+        await using var uow = await UnitOfWork.BeginAsync(factory, cancellationToken).ConfigureAwait(false);
+        await DeleteDocumentCoreAsync(uow, invoice.Number, cancellationToken).ConfigureAwait(false);
+        await InsertSalesAsync(uow, invoice, cancellationToken).ConfigureAwait(false);
+        await uow.CommitAsync(cancellationToken).ConfigureAwait(false);
+    }
+
+    public async Task UpsertEstimateAsync(SavedEstimate estimate, CancellationToken cancellationToken = default)
+    {
+        await using var uow = await UnitOfWork.BeginAsync(factory, cancellationToken).ConfigureAwait(false);
+        await DeleteDocumentCoreAsync(uow, estimate.Number, cancellationToken).ConfigureAwait(false);
+        await InsertEstimateAsync(uow, estimate, cancellationToken).ConfigureAwait(false);
+        await uow.CommitAsync(cancellationToken).ConfigureAwait(false);
+    }
+
+    public async Task UpsertHeldAsync(HeldInvoice held, CancellationToken cancellationToken = default)
+    {
+        await using var uow = await UnitOfWork.BeginAsync(factory, cancellationToken).ConfigureAwait(false);
+        await DeleteDocumentCoreAsync(uow, held.HoldKey, cancellationToken).ConfigureAwait(false);
+        await InsertHeldAsync(uow, held, cancellationToken).ConfigureAwait(false);
+        await uow.CommitAsync(cancellationToken).ConfigureAwait(false);
+    }
+
+    public async Task DeleteDocumentAsync(string invoiceNumber, CancellationToken cancellationToken = default)
+    {
+        await using var uow = await UnitOfWork.BeginAsync(factory, cancellationToken).ConfigureAwait(false);
+        await DeleteDocumentCoreAsync(uow, invoiceNumber, cancellationToken).ConfigureAwait(false);
+        await uow.CommitAsync(cancellationToken).ConfigureAwait(false);
+    }
+
+    public async Task SyncDocumentSeriesAsync(string prefix, int nextInvoice, int nextEstimate, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await factory.CreateOpenConnectionAsync(cancellationToken).ConfigureAwait(false);
+        await UpsertSeriesAsync(connection, null, "SalesInvoice", prefix, nextInvoice, cancellationToken).ConfigureAwait(false);
+        await UpsertSeriesAsync(connection, null, "Estimate", prefix, nextEstimate, cancellationToken).ConfigureAwait(false);
+    }
+
+    private async Task InsertSalesAsync(UnitOfWork uow, SavedInvoice invoice, CancellationToken cancellationToken)
+    {
+        await InsertHeaderAsync(uow, invoice.Number, "Sales", invoice.SavedAt, invoice.CustomerInfo?.Code, invoice.Customer,
+            invoice.CashRegister, invoice.BusinessLocation, invoice.SalesExecutive, invoice.CreatorName, invoice.PaymentMode,
+            invoice.InvoiceDiscount, null, null, "", invoice.Total, invoice.TaxTotal, invoice.QuantityTotal, invoice.RoundOff,
+            invoice.TenderedAmount, invoice.ChangeDue, invoice.Note, invoice.IsCanceled, invoice.CanceledAt, invoice.IsDelivered,
+            cancellationToken).ConfigureAwait(false);
+
+        for (var i = 0; i < invoice.Lines.Count; i++)
+            await InsertLineAsync(uow, invoice.Number, i, invoice.Lines[i], invoice.ReturnedQuantity(i), cancellationToken)
+                .ConfigureAwait(false);
+
+        for (var i = 0; i < invoice.Payments.Count; i++)
+            await InsertPaymentAsync(uow, invoice.Number, i, invoice.Payments[i], cancellationToken).ConfigureAwait(false);
+    }
+
+    private async Task InsertEstimateAsync(UnitOfWork uow, SavedEstimate estimate, CancellationToken cancellationToken)
+    {
+        await InsertHeaderAsync(uow, estimate.Number, "Estimate", estimate.SavedAt, estimate.CustomerInfo?.Code, estimate.Customer,
+            estimate.CashRegister, estimate.BusinessLocation, estimate.SalesExecutive, "Admin", "",
+            estimate.InvoiceDiscount, null, null, "", estimate.Total, estimate.TaxTotal, estimate.QuantityTotal, 0,
+            0, 0, estimate.Note, false, null, true, cancellationToken).ConfigureAwait(false);
+        for (var i = 0; i < estimate.Lines.Count; i++)
+            await InsertLineAsync(uow, estimate.Number, i, estimate.Lines[i], 0, cancellationToken).ConfigureAwait(false);
+    }
+
+    private async Task InsertHeldAsync(UnitOfWork uow, HeldInvoice held, CancellationToken cancellationToken)
+    {
+        var linesTotal = held.Lines.Sum(l => l.LineTotal);
+        var discount = held.InvoiceDiscount?.AmountFor(linesTotal) ?? 0;
+        await InsertHeaderAsync(uow, held.HoldKey, "Held", held.HeldAt, null, held.Customer,
+            held.CashRegister, "", held.SalesExecutive, "Admin", "",
+            discount, held.InvoiceDiscount?.Percent, held.InvoiceDiscount?.Amount, held.InvoiceDiscount?.Reason ?? "",
+            held.Total, 0, held.QuantityTotal, 0, 0, 0, "", false, null, true, cancellationToken).ConfigureAwait(false);
+        for (var i = 0; i < held.Lines.Count; i++)
+            await InsertLineAsync(uow, held.HoldKey, i, held.Lines[i], 0, cancellationToken).ConfigureAwait(false);
+    }
+
+    private async Task InsertHeaderAsync(
+        UnitOfWork uow, string number, string documentType, DateTime savedAt, string? customerCode, string customerName,
+        string cashRegister, string businessLocation, string salesExecutive, string creator, string paymentMode,
+        decimal invoiceDiscount, decimal? spotPercent, decimal? spotAmount, string spotReason,
+        decimal total, decimal taxTotal, decimal quantityTotal, decimal roundOff, decimal tendered, decimal changeDue,
+        string note, bool isCanceled, DateTime? canceledAt, bool isDelivered, CancellationToken cancellationToken)
+    {
+        await using var cmd = uow.Connection.CreateCommand();
+        cmd.Transaction = uow.Transaction;
+        cmd.CommandText = """
+            INSERT INTO dbo.SalesInvoices
+            (InvoiceNumber, DocumentType, SavedAt, CustomerCode, CustomerName, CashRegisterName, BusinessLocationName,
+             SalesExecutive, CreatorName, PaymentMode, InvoiceDiscount, SpotDiscountPercent, SpotDiscountAmount, SpotDiscountReason,
+             Total, TaxTotal, QuantityTotal, RoundOff, TenderedAmount, ChangeDue, Note, IsCanceled, CanceledAt, IsDelivered)
+            VALUES
+            (@n,@t,@at,@cc,@cn,@cr,@bl,@se,@crtr,@pm,@id,@sp,@sa,@sr,@tot,@tax,@qty,@ro,@tend,@chg,@note,@can,@cat,@del)
+            """;
+        SqlUtil.Add(cmd, "@n", number);
+        SqlUtil.Add(cmd, "@t", documentType);
+        SqlUtil.Add(cmd, "@at", savedAt);
+        SqlUtil.Add(cmd, "@cc", customerCode);
+        SqlUtil.Add(cmd, "@cn", customerName);
+        SqlUtil.Add(cmd, "@cr", cashRegister);
+        SqlUtil.Add(cmd, "@bl", businessLocation);
+        SqlUtil.Add(cmd, "@se", salesExecutive);
+        SqlUtil.Add(cmd, "@crtr", creator);
+        SqlUtil.Add(cmd, "@pm", paymentMode);
+        SqlUtil.Add(cmd, "@id", invoiceDiscount);
+        SqlUtil.Add(cmd, "@sp", spotPercent);
+        SqlUtil.Add(cmd, "@sa", spotAmount);
+        SqlUtil.Add(cmd, "@sr", spotReason);
+        SqlUtil.Add(cmd, "@tot", total);
+        SqlUtil.Add(cmd, "@tax", taxTotal);
+        SqlUtil.Add(cmd, "@qty", quantityTotal);
+        SqlUtil.Add(cmd, "@ro", roundOff);
+        SqlUtil.Add(cmd, "@tend", tendered);
+        SqlUtil.Add(cmd, "@chg", changeDue);
+        SqlUtil.Add(cmd, "@note", string.IsNullOrEmpty(note) ? null : note);
+        SqlUtil.Add(cmd, "@can", isCanceled);
+        SqlUtil.Add(cmd, "@cat", canceledAt);
+        SqlUtil.Add(cmd, "@del", isDelivered);
+        cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
+        await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+    }
+
+    private async Task InsertLineAsync(UnitOfWork uow, string invoiceNumber, int index, InvoiceLine line, decimal returned,
+        CancellationToken cancellationToken)
+    {
+        await using var cmd = uow.Connection.CreateCommand();
+        cmd.Transaction = uow.Transaction;
+        cmd.CommandText = """
+            INSERT INTO dbo.InvoiceItems
+            (InvoiceNumber, LineIndex, ItemCode, ItemName, Barcode, MeasuringUnit, Quantity, UnitPrice, MRP, CatalogPrice,
+             Discount, TaxRate, TaxRateOverride, BatchNumber, ExpiryDate, ReturnedQuantity)
+            VALUES
+            (@n,@i,@code,@name,@bc,@u,@qty,@up,@mrp,@cp,@d,@tr,@tro,@batch,@exp,@ret)
+            """;
+        SqlUtil.Add(cmd, "@n", invoiceNumber);
+        SqlUtil.Add(cmd, "@i", index);
+        SqlUtil.Add(cmd, "@code", line.Product.Code);
+        SqlUtil.Add(cmd, "@name", line.Product.Name);
+        SqlUtil.Add(cmd, "@bc", line.Product.Barcode);
+        SqlUtil.Add(cmd, "@u", line.Product.Unit);
+        SqlUtil.Add(cmd, "@qty", line.Quantity);
+        SqlUtil.Add(cmd, "@up", line.UnitPrice);
+        SqlUtil.Add(cmd, "@mrp", line.Mrp);
+        SqlUtil.Add(cmd, "@cp", line.CatalogPrice);
+        SqlUtil.Add(cmd, "@d", line.Discount);
+        SqlUtil.Add(cmd, "@tr", line.Product.TaxRate);
+        SqlUtil.Add(cmd, "@tro", line.TaxRateOverride);
+        SqlUtil.Add(cmd, "@batch", line.BatchNo);
+        SqlUtil.Add(cmd, "@exp", line.ExpiryDate);
+        SqlUtil.Add(cmd, "@ret", returned);
+        cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
+        await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+    }
+
+    private async Task InsertPaymentAsync(UnitOfWork uow, string invoiceNumber, int index, InvoicePayment payment,
+        CancellationToken cancellationToken)
+    {
+        await using var cmd = uow.Connection.CreateCommand();
+        cmd.Transaction = uow.Transaction;
+        cmd.CommandText = """
+            INSERT INTO dbo.InvoicePayments
+            (InvoiceNumber, PaymentIndex, PaidAt, Amount, Mode, BankName, ChequeNumber, GiftCardNumber, Narration,
+             CardHolderName, ApprovalNumber, ReceiptNumber, InRegister)
+            VALUES
+            (@n,@i,@at,@amt,@mode,@bank,@chq,@gc,@nar,@card,@appr,@rcpt,@reg)
+            """;
+        SqlUtil.Add(cmd, "@n", invoiceNumber);
+        SqlUtil.Add(cmd, "@i", index);
+        SqlUtil.Add(cmd, "@at", payment.Date);
+        SqlUtil.Add(cmd, "@amt", payment.Amount);
+        SqlUtil.Add(cmd, "@mode", payment.Mode);
+        SqlUtil.Add(cmd, "@bank", payment.BankName);
+        SqlUtil.Add(cmd, "@chq", payment.ChequeNumber);
+        SqlUtil.Add(cmd, "@gc", payment.GiftCardNumber);
+        SqlUtil.Add(cmd, "@nar", payment.Narration);
+        SqlUtil.Add(cmd, "@card", payment.CardHolderName);
+        SqlUtil.Add(cmd, "@appr", payment.ApprovalNumber);
+        SqlUtil.Add(cmd, "@rcpt", payment.ReceiptNumber);
+        SqlUtil.Add(cmd, "@reg", payment.InRegister);
+        cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
+        await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+    }
+
+    private async Task DeleteDocumentCoreAsync(UnitOfWork uow, string invoiceNumber, CancellationToken cancellationToken)
+    {
+        await using var cmd = uow.Connection.CreateCommand();
+        cmd.Transaction = uow.Transaction;
+        cmd.CommandText = """
+            DELETE FROM dbo.InvoicePayments WHERE InvoiceNumber = @n;
+            DELETE FROM dbo.InvoiceItems WHERE InvoiceNumber = @n;
+            DELETE FROM dbo.SalesInvoices WHERE InvoiceNumber = @n;
+            """;
+        SqlUtil.Add(cmd, "@n", invoiceNumber);
+        cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
+        await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+    }
+
+    private static InvoiceLine ToLine(ProductCatalog catalog, LineRow row)
+    {
+        var product = catalog.FindByCode(row.ItemCode)
+                      ?? new Product(row.ItemCode, row.Barcode, row.ItemName, row.Unit, row.UnitPrice, 0, row.TaxRate, 0)
+                      {
+                          Mrp = row.Mrp,
+                          BatchNo = row.BatchNumber,
+                          ExpiryDate = row.ExpiryDate ?? DateTime.Today,
+                      };
+        return new InvoiceLine(product, row.Quantity)
+        {
+            UnitPrice = row.UnitPrice,
+            Mrp = row.Mrp,
+            Discount = row.Discount,
+            CatalogPrice = row.CatalogPrice,
+            TaxRateOverride = row.TaxRateOverride,
+            BatchNo = row.BatchNumber,
+            ExpiryDate = row.ExpiryDate,
+        };
+    }
+
+    private static async Task<long> ReadSeriesAsync(SqlConnection connection, string series, CancellationToken cancellationToken)
+    {
+        await using var cmd = connection.CreateCommand();
+        cmd.CommandText = "SELECT MAX(NextValue) FROM dbo.DocumentNumberSeries WHERE Series = @s";
+        SqlUtil.Add(cmd, "@s", series);
+        cmd.CommandTimeout = 60;
+        var value = await cmd.ExecuteScalarAsync(cancellationToken).ConfigureAwait(false);
+        return value is null or DBNull ? 0 : Convert.ToInt64(value);
+    }
+
+    private static async Task UpsertSeriesAsync(
+        SqlConnection connection, SqlTransaction? transaction, string series, string prefix, int nextValue,
+        CancellationToken cancellationToken)
+    {
+        await using var cmd = connection.CreateCommand();
+        cmd.Transaction = transaction;
+        cmd.CommandText = """
+            IF EXISTS (SELECT 1 FROM dbo.DocumentNumberSeries WHERE Series = @s AND Prefix = @p)
+                UPDATE dbo.DocumentNumberSeries SET NextValue = @n, ModificationDate = SYSUTCDATETIME()
+                WHERE Series = @s AND Prefix = @p;
+            ELSE
+                INSERT INTO dbo.DocumentNumberSeries (Series, Prefix, NextValue) VALUES (@s, @p, @n);
+            """;
+        SqlUtil.Add(cmd, "@s", series);
+        SqlUtil.Add(cmd, "@p", prefix);
+        SqlUtil.Add(cmd, "@n", Math.Max(1, nextValue));
+        cmd.CommandTimeout = 60;
+        await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+    }
+
+    private async Task ExecAsync(UnitOfWork uow, string sql, CancellationToken cancellationToken)
+    {
+        await using var cmd = uow.Connection.CreateCommand();
+        cmd.Transaction = uow.Transaction;
+        cmd.CommandText = sql;
+        cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
+        await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+    }
+
+    private static int ParseTrailingNumber(SavedInvoice invoice) => ParseTrailingNumber(invoice.Number);
+
+    private static int ParseTrailingNumber(string number)
+    {
+        var digits = new string(number.Reverse().TakeWhile(char.IsDigit).Reverse().ToArray());
+        return int.TryParse(digits, out var n) ? n : 0;
+    }
+
+    private sealed record HeaderRow(
+        string Number, string DocumentType, DateTime SavedAt, string? CustomerCode, string CustomerName,
+        string CashRegister, string BusinessLocation, string SalesExecutive, string CreatorName, string PaymentMode,
+        decimal InvoiceDiscount, decimal? SpotPercent, decimal? SpotAmount, string SpotReason,
+        decimal Total, decimal TaxTotal, decimal QuantityTotal, decimal RoundOff, decimal TenderedAmount, decimal ChangeDue,
+        string Note, bool IsCanceled, DateTime? CanceledAt, bool IsDelivered);
+
+    private sealed record LineRow(
+        int LineIndex, string ItemCode, string ItemName, string Barcode, string Unit, decimal Quantity, decimal UnitPrice,
+        decimal Mrp, decimal CatalogPrice, decimal Discount, decimal TaxRate, decimal? TaxRateOverride,
+        string BatchNumber, DateTime? ExpiryDate, decimal ReturnedQuantity);
+
+    private sealed record PaymentRow(
+        int PaymentIndex, DateTime PaidAt, decimal Amount, string Mode, string BankName, string ChequeNumber,
+        string GiftCardNumber, string Narration, string CardHolderName, string ApprovalNumber, string ReceiptNumber,
+        bool InRegister);
+}

@@ -34,7 +34,15 @@ public sealed class SavedEstimate
     public string BusinessLocation { get; }
     public string SalesExecutive { get; }
     public string Note { get; set; }
-    public Customer? CustomerInfo { get; init; }
+    private Customer? _customerInfo;
+    public Customer? CustomerInfo { get => _customerInfo; init => _customerInfo = value; }
+
+    /// <summary>Re-points the customer after a DB master reload (Phase 3 sync).</summary>
+    public void RebindCustomer(Customer? customer)
+    {
+        _customerInfo = customer;
+        if (customer is not null) Customer = customer.Name;
+    }
 
     public string CustomerName => Customer;
     public string MobileNumber => CustomerInfo?.Mobile ?? "";

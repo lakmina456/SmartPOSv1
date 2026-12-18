@@ -1,3 +1,5 @@
+using SmartPOSv1.Infrastructure.Data;
+using SmartPOSv1.Infrastructure.Data.Repositories;
 using SmartPOSv1.Models;
 
 namespace SmartPOSv1.Services;
@@ -241,6 +243,7 @@ public sealed class ProductCatalog
             {
                 Warehouse = DefaultWarehouse, DocumentType = "OPENING STOCK", DocumentNumber = added.Code,
             });
+        PersistItem(added);
         return added;
     }
 
@@ -251,6 +254,7 @@ public sealed class ProductCatalog
         if (index < 0) throw new InvalidOperationException($"Item {original.Code} is not in the catalog.");
         var updated = edited with { Code = original.Code, Stock = _products[index].Stock, CreatedOrder = _products[index].CreatedOrder };
         _products[index] = updated;
+        PersistItem(updated);
         return updated;
     }
 
@@ -260,6 +264,7 @@ public sealed class ProductCatalog
         if (item.Stock != 0) throw new InvalidOperationException($"{item.Name} has stock {item.Stock:0.##}, so it cannot be deleted. Mark it inactive instead.");
         _products.RemoveAll(p => p.Code == item.Code);
         _batches.Remove(item.Code);
+        PersistDelete(item.Code);
     }
 
     /// <summary>
@@ -303,7 +308,11 @@ public sealed class ProductCatalog
         });
     }
 
-    public void AddCategory(ItemCategory category) => _categories.Add(category);
+    public void AddCategory(ItemCategory category)
+    {
+        _categories.Add(category);
+        PersistMasters();
+    }
 
     /// <summary>Renames a category on its items too (Category Manager > Edit).</summary>
     public void RenameCategory(ItemCategory category, string oldName)
@@ -311,6 +320,12 @@ public sealed class ProductCatalog
         if (oldName == category.Name) return;
         for (var i = 0; i < _products.Count; i++)
             if (_products[i].Category == oldName) _products[i] = _products[i] with { Category = category.Name };
+        PersistMasters();
+        if (DatabaseSession.Current is not null)
+        {
+            foreach (var p in _products.Where(p => p.Category == category.Name))
+                PersistItem(p);
+        }
     }
 
     /// <summary>Deletes a category that no item uses.</summary>
@@ -319,6 +334,71 @@ public sealed class ProductCatalog
         if (_products.Any(p => p.Category == category.Name))
             throw new InvalidOperationException($"{category.Name} is used by items, so it cannot be deleted.");
         _categories.Remove(category);
+        PersistMasters();
+    }
+
+    /// <summary>Snapshot of categories, units, taxes, items and batches for Phase 3 catalogue sync.</summary>
+    public CatalogueSnapshot CaptureSnapshot()
+    {
+        var batches = new Dictionary<string, IReadOnlyList<ProductBatch>>(StringComparer.OrdinalIgnoreCase);
+        foreach (var (code, list) in _batches)
+            batches[code] = list.ToList();
+        return new CatalogueSnapshot(
+            _categories.ToList(),
+            Units.ToList(),
+            TaxCatalog.All.ToList(),
+            _products.ToList(),
+            batches);
+    }
+
+    /// <summary>Replaces the in-memory catalogue from the database (Phase 3 catalogue sync).</summary>
+    public void ApplySnapshot(CatalogueSnapshot snapshot)
+    {
+        ArgumentNullException.ThrowIfNull(snapshot);
+        _products.Clear();
+        _products.AddRange(snapshot.Products);
+        _categories.Clear();
+        _categories.AddRange(snapshot.Categories);
+        Units.Clear();
+        Units.AddRange(snapshot.Units);
+        _batches.Clear();
+        foreach (var (code, list) in snapshot.Batches)
+            _batches[code] = list.ToList();
+        _createdCount = _products.Count == 0 ? 0 : _products.Max(p => p.CreatedOrder);
+        TaxCatalog.ReplaceAll(snapshot.Taxes);
+    }
+
+    /// <summary>Writes tax / category / unit masters after Tax Manager or Category Manager changes.</summary>
+    public void PersistMasters()
+    {
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        try
+        {
+            session.Items.ReplaceMastersAsync(_categories.ToList(), Units.ToList(), TaxCatalog.All.ToList())
+                .GetAwaiter().GetResult();
+        }
+        catch (Exception ex)
+        {
+            throw new InvalidOperationException("Could not save catalogue masters to the database.\n" + ex.Message, ex);
+        }
+    }
+
+    private void PersistItem(Product item)
+    {
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        IReadOnlyList<ProductBatch>? batches = _batches.TryGetValue(item.Code, out var list) ? list.ToList() : null;
+        try { session.Items.UpsertItemAsync(item, batches).GetAwaiter().GetResult(); }
+        catch (Exception ex) { throw new InvalidOperationException("Could not save the item to the database.\n" + ex.Message, ex); }
+    }
+
+    private void PersistDelete(string itemCode)
+    {
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        try { session.Items.DeleteItemAsync(itemCode).GetAwaiter().GetResult(); }
+        catch (Exception ex) { throw new InvalidOperationException("Could not delete the item from the database.\n" + ex.Message, ex); }
     }
 
     /// <summary>Billing's item search: sellable items only unless includeNotForSale (GRN and history screens look at every item).</summary>
@@ -345,6 +425,7 @@ public sealed class ProductCatalog
         if (index < 0) throw new InvalidOperationException($"Item {product.Code} is not in the catalog.");
         var updated = _products[index] with { Price = price, Mrp = mrp };
         _products[index] = updated;
+        PersistItem(updated);
         return updated;
     }
 }

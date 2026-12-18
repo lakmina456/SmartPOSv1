@@ -1,10 +1,11 @@
+using SmartPOSv1.Infrastructure.Data;
 using SmartPOSv1.Models;
 
 namespace SmartPOSv1.Services;
 
 /// <summary>
 /// In-memory business locations, cash registers, saved invoices and document counters for this session.
-/// Replace with the database-backed store when it exists.
+/// Masters and sales documents sync to SQL when DatabaseSession is attached (Phase 3).
 /// </summary>
 public sealed partial class StoreData
 {
@@ -124,6 +125,7 @@ public sealed partial class StoreData
     public List<BusinessLocation> Locations { get; }
     public List<SavedInvoice> Invoices { get; } = [];
     public List<SavedEstimate> Estimates { get; } = [];
+    public List<HeldInvoice> HeldInvoices { get; } = [];
     public List<Customer> Customers { get; }
     public List<CustomerGroup> CustomerGroups { get; }
 
@@ -138,6 +140,26 @@ public sealed partial class StoreData
 
     /// <summary>Next estimate serial (Set-Up &gt; Estimates / F11). Gaps stay after delete, same as invoices.</summary>
     public int NextEstimateNumber { get; private set; } = 1;
+
+    /// <summary>Applies document counters loaded from the database (Phase 3 sales sync).</summary>
+    public void SetDocumentSeries(int nextInvoice, int nextEstimate)
+    {
+        if (nextInvoice > 0) NextInvoiceNumber = nextInvoice;
+        if (nextEstimate > 0) NextEstimateNumber = nextEstimate;
+    }
+
+    /// <summary>Next sales-return serial (Composite Sales Return). Gaps stay after delete.</summary>
+    public int NextReturnNumber
+    {
+        get => _nextReturnNo;
+        private set => _nextReturnNo = value;
+    }
+
+    /// <summary>Applies the return counter loaded from the database (Phase 3 returns sync).</summary>
+    public void SetReturnSeries(int nextReturn)
+    {
+        if (nextReturn > 0) _nextReturnNo = nextReturn;
+    }
 
     public string TakeTransferNumber(BusinessLocation location) => $"{location.DocumentPrefix}-TD{_nextTransferNo++:00000}";
     public string PeekTransferNumber(BusinessLocation location) => $"{location.DocumentPrefix}-TD{_nextTransferNo:00000}";
@@ -190,11 +212,18 @@ public sealed partial class StoreData
             if (kept > 0 && invoice.PendingAmount > 0)
                 invoice.AddPayment(tender with { Amount = Math.Min(kept, invoice.PendingAmount), InRegister = intoRegister });
         }
-        if (returnableAsAdvance && returnable > 0 && known is not null) known.AdvanceAmount += returnable;
+        if (returnableAsAdvance && returnable > 0 && known is not null)
+        {
+            known.AdvanceAmount += returnable;
+            if (!_seeding) PersistCustomer(known);
+        }
         if (known is not null) RefreshLoyaltyPoints(known);
         invoice.TenderedAmount = tenders.Where(t => t.Mode != "Discount").Sum(t => t.Amount);
         invoice.ChangeDue = returnableAsAdvance ? 0 : Math.Max(0, returnable);
         if (!delivered) invoice.SetDelivered(false);
+        PersistInvoice(invoice);
+        PersistRegisterState(register);
+        if (known is not null && !_seeding) PersistCustomer(known);
         return invoice;
     }
 
@@ -255,6 +284,10 @@ public sealed partial class StoreData
             });
         Receipts.Add(new CustomerReceipt(receipt, at, customer, register, tenders, allocations.Where(a => a.Amount > 0).ToList(),
             returnable, returnableAsAdvance, note));
+        foreach (var (invoice, _) in allocations.Where(a => a.Amount > 0))
+            PersistInvoice(invoice);
+        PersistRegisterState(register);
+        PersistCustomer(customer);
         return receipt;
     }
 
@@ -271,6 +304,10 @@ public sealed partial class StoreData
         _nextReturnNo++;
         Returns.Add(draft);
         MoveReturnStock(draft, +1, draft.Date);
+        PersistReturn(draft);
+        if (draft.Invoice is { } savedInvoice) PersistInvoice(savedInvoice);
+        if (draft.CustomerInfo is { } cust) PersistCustomer(cust);
+        PersistRegisterState(register);
         return draft;
     }
 
@@ -288,9 +325,31 @@ public sealed partial class StoreData
                 $"Gift card {record.GiftCardNumber} from {record.Number} has already been used, so the return cannot be deleted.");
         if (record.Invoice is { } invoice)
             foreach (var item in record.Items.Where(i => i.SourceIndex >= 0)) invoice.UndoReturn(item.SourceIndex, item.Line.Quantity);
-        ApplyReturnRefund(record, FindRegister(record.CashRegister), -1);
+        var register = FindRegister(record.CashRegister);
+        ApplyReturnRefund(record, register, -1);
         Returns.Remove(record);
         MoveReturnStock(record, -1, DateTime.Now);
+        PersistDeleteReturn(record.Number);
+        if (record.Invoice is { } savedInvoice) PersistInvoice(savedInvoice);
+        if (record.CustomerInfo is { } cust) PersistCustomer(cust);
+        if (register is not null) PersistRegisterState(register);
+    }
+
+    private void PersistReturn(SalesReturnRecord record)
+    {
+        if (_seeding) return;
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        try { session.SalesReturns.UpsertAsync(record).GetAwaiter().GetResult(); }
+        catch (Exception ex) { throw new InvalidOperationException("Could not save the sales return to the database.\n" + ex.Message, ex); }
+    }
+
+    private void PersistDeleteReturn(string returnNumber)
+    {
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        try { session.SalesReturns.DeleteAsync(returnNumber).GetAwaiter().GetResult(); }
+        catch (Exception ex) { throw new InvalidOperationException("Could not delete the sales return from the database.\n" + ex.Message, ex); }
     }
 
     /// <summary>direction +1 pays the refund out; -1 takes it back (delete).</summary>
@@ -321,6 +380,7 @@ public sealed partial class StoreData
         if (record.IsStoreCreditRefund) customer.StoreCredit += amount;
         else if (record.IsAdvanceRefund) customer.AdvanceAmount += amount;
         // Cheque / Bank Transfer: recorded on the return only until those ledgers exist.
+        if (!_seeding) PersistCustomer(customer);
     }
 
     /// <summary>
@@ -357,6 +417,8 @@ public sealed partial class StoreData
                 else register.Cash += paid;
             }
         }
+        PersistInvoice(invoice);
+        if (intoRegister) PersistRegisterState(register);
         return invoice;
     }
 
@@ -378,10 +440,32 @@ public sealed partial class StoreData
         };
         Estimates.Add(estimate);
         NextEstimateNumber++;
+        PersistEstimate(estimate);
         return estimate;
     }
 
-    public void DeleteEstimate(SavedEstimate estimate) => Estimates.Remove(estimate);
+    public void DeleteEstimate(SavedEstimate estimate)
+    {
+        Estimates.Remove(estimate);
+        PersistDeleteDocument(estimate.Number);
+    }
+
+    /// <summary>Holds the current bill for later (F6). Persists when the database session is attached.</summary>
+    public HeldInvoice HoldInvoice(IEnumerable<InvoiceLine> lines, string customer, string salesExecutive,
+        string cashRegister, SpotDiscount? invoiceDiscount)
+    {
+        var held = new HeldInvoice(lines, customer, salesExecutive, cashRegister, invoiceDiscount);
+        HeldInvoices.Add(held);
+        PersistHeld(held);
+        return held;
+    }
+
+    /// <summary>Removes a held bill after it is picked back onto the billing screen.</summary>
+    public void RemoveHeldInvoice(HeldInvoice held)
+    {
+        HeldInvoices.Remove(held);
+        PersistDeleteDocument(held.HoldKey);
+    }
 
     /// <summary>Finds a registered customer by name, code or mobile number (the billing screen's Customer box).</summary>
     public Customer? FindCustomer(string text)
@@ -403,6 +487,8 @@ public sealed partial class StoreData
             throw new InvalidOperationException($"The payment must be above 0 and at most {invoice.PendingAmount:N2}.");
         invoice.AddPayment(new InvoicePayment(at, amount, "Cash") { Narration = "Pending amount received", InRegister = true });
         register.Cash += amount;
+        PersistInvoice(invoice);
+        PersistRegisterState(register);
     }
 
     /// <summary>Cancels an invoice and takes this session's payments for it back out of the register.</summary>
@@ -413,12 +499,15 @@ public sealed partial class StoreData
         RefundGiftCards(invoice);
         if (invoice.CustomerInfo is { } customer) RefreshLoyaltyPoints(customer);
         MoveInvoiceStock(invoice, +1, "SALES CANCEL", invoice.CanceledAt ?? DateTime.Now);
+        PersistInvoice(invoice);
+        if (FindRegister(invoice.CashRegister) is { } register) PersistRegisterState(register);
     }
 
     /// <summary>Deletes an invoice completely. Its number then shows under Missing Sales Invoice Numbers.</summary>
     public void DeleteInvoice(SavedInvoice invoice)
     {
         if (invoice.HasReturns) throw new InvalidOperationException($"Invoice {invoice.Number} has sales returns, so it cannot be deleted.");
+        var register = FindRegister(invoice.CashRegister);
         if (!invoice.IsCanceled)
         {
             ReverseRegisterMoney(invoice);
@@ -426,6 +515,42 @@ public sealed partial class StoreData
             MoveInvoiceStock(invoice, +1, "SALES DELETE", DateTime.Now);
         }
         Invoices.Remove(invoice);
+        PersistDeleteDocument(invoice.Number);
+        if (register is not null) PersistRegisterState(register);
+    }
+
+    private void PersistInvoice(SavedInvoice invoice)
+    {
+        if (_seeding) return;
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        try { session.Invoices.UpsertSalesInvoiceAsync(invoice).GetAwaiter().GetResult(); }
+        catch (Exception ex) { throw new InvalidOperationException("Could not save the invoice to the database.\n" + ex.Message, ex); }
+    }
+
+    private void PersistEstimate(SavedEstimate estimate)
+    {
+        if (_seeding) return;
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        try { session.Invoices.UpsertEstimateAsync(estimate).GetAwaiter().GetResult(); }
+        catch (Exception ex) { throw new InvalidOperationException("Could not save the estimate to the database.\n" + ex.Message, ex); }
+    }
+
+    private void PersistHeld(HeldInvoice held)
+    {
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        try { session.Invoices.UpsertHeldAsync(held).GetAwaiter().GetResult(); }
+        catch (Exception ex) { throw new InvalidOperationException("Could not save the held invoice to the database.\n" + ex.Message, ex); }
+    }
+
+    private void PersistDeleteDocument(string invoiceNumber)
+    {
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        try { session.Invoices.DeleteDocumentAsync(invoiceNumber).GetAwaiter().GetResult(); }
+        catch (Exception ex) { throw new InvalidOperationException("Could not delete the document from the database.\n" + ex.Message, ex); }
     }
 
     /// <summary>Invoice numbers missing from the series of one prefix (deleted invoices).</summary>

@@ -1,3 +1,4 @@
+using SmartPOSv1.Infrastructure.Data;
 using SmartPOSv1.Models;
 
 namespace SmartPOSv1.Services;
@@ -38,6 +39,7 @@ public sealed partial class StoreData
         if (!CustomerGroups.Any(g => g.Name == customer.Group)) customer.Group = CustomerGroups[0].Name;
         if (isNew) Customers.Add(customer);
         RefreshLoyaltyPoints(customer);
+        PersistCustomer(customer);
     }
 
     /// <summary>Deletes a customer that has no invoices, returns or pending money.</summary>
@@ -48,6 +50,32 @@ public sealed partial class StoreData
         if (customer.StoreCredit != 0 || customer.AdvanceAmount != 0)
             throw new InvalidOperationException($"{customer.Name} still has store credit or advance money, so the customer cannot be deleted.");
         Customers.Remove(customer);
+        PersistDeleteCustomer(customer.Code);
+    }
+
+    /// <summary>Writes customer groups after Customer Group Manager add/edit/delete.</summary>
+    public void PersistCustomerGroups()
+    {
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        try { session.Customers.ReplaceGroupsAsync(CustomerGroups).GetAwaiter().GetResult(); }
+        catch (Exception ex) { throw new InvalidOperationException("Could not save customer groups to the database.\n" + ex.Message, ex); }
+    }
+
+    private void PersistCustomer(Customer customer)
+    {
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        try { session.Customers.UpsertCustomerAsync(customer).GetAwaiter().GetResult(); }
+        catch (Exception ex) { throw new InvalidOperationException("Could not save the customer to the database.\n" + ex.Message, ex); }
+    }
+
+    private void PersistDeleteCustomer(string customerCode)
+    {
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        try { session.Customers.DeleteCustomerAsync(customerCode).GetAwaiter().GetResult(); }
+        catch (Exception ex) { throw new InvalidOperationException("Could not delete the customer from the database.\n" + ex.Message, ex); }
     }
 
     /// <summary>
@@ -92,6 +120,7 @@ public sealed partial class StoreData
         _loyaltyMoves.Add((customer, new LoyaltyTransaction(Locations[0].ShopName, customer.Name, at, 0, 0, points,
             $"Redeemed for {credit:N2} store credit")));
         RefreshLoyaltyPoints(customer);
+        PersistCustomer(customer);
         return credit;
     }
 

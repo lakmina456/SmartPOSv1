@@ -26,4 +26,10 @@
     <EmbeddedResource Include="Infrastructure\Data\Migrations\*.sql" />
   </ItemGroup>
 
+  <!-- tools/ holds scripts and probes; never compile them into the WinExe. -->
+  <ItemGroup>
+    <Compile Remove="tools\**" />
+    <None Include="tools\**" />
+  </ItemGroup>
+
 </Project>

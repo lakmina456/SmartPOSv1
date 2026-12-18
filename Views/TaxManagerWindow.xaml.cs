@@ -68,6 +68,7 @@ public partial class TaxManagerWindow : DialogBase
         if (form.ShowDialog() != true) return;
         var f = form.Fields;
         TaxCatalog.Add(new TaxDefinition(f[0].Value, f[1].Number, false, (int)f[2].Number, []));
+        _catalog.PersistMasters();
         Reload(f[0].Value);
     }
 
@@ -90,6 +91,7 @@ public partial class TaxManagerWindow : DialogBase
         var f = form.Fields;
         var parts = SplitParts(f[1].Value).Select(p => TaxCatalog.Find(p)!).ToList();
         TaxCatalog.Add(new TaxDefinition(f[0].Value, parts.Sum(p => p.Percent), true, (int)f[2].Number, parts.Select(p => p.Name).ToList()));
+        _catalog.PersistMasters();
         Reload(f[0].Value);
     }
 
@@ -117,6 +119,7 @@ public partial class TaxManagerWindow : DialogBase
         if (form.ShowDialog() != true) return;
         var fields = form.Fields;
         TaxCatalog.Replace(tax, tax with { Name = fields[0].Value, Percent = fields[1].Number, InState = (int)fields[2].Number });
+        _catalog.PersistMasters();
         Reload(fields[0].Value);
     }
 
@@ -148,6 +151,7 @@ public partial class TaxManagerWindow : DialogBase
         try
         {
             TaxCatalog.Remove(tax, _catalog.AllForManager());
+            _catalog.PersistMasters();
             Reload();
         }
         catch (InvalidOperationException ex)

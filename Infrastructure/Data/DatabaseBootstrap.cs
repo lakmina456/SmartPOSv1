@@ -51,6 +51,20 @@ public static class DatabaseBootstrap
         }
     }
 
+    /// <summary>Phase 3: sync locations, users, catalogue, customers, sales, cash, and returns with the database.</summary>
+    public static void SyncMasters(DatabaseSession? session, Services.StoreData store)
+    {
+        if (session is null) return;
+        try
+        {
+            MasterDataSync.Sync(session, store);
+        }
+        catch (Exception ex)
+        {
+            ShowError(null, "Database master data could not be synced.\n\n" + ex.Message);
+        }
+    }
+
     private static DatabaseSession? PromptAndAttach(Window? owner, DbOptions initial)
     {
         var dialog = new DatabaseConnectionWindow(initial);

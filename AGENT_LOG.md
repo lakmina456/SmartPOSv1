@@ -32,24 +32,22 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-18, E-056.
+Last updated: 2026-12-18, E-062.
 
-- **Stack:** .NET 8 WPF, MVVM, `SmartPOSv1.csproj` + `Microsoft.Data.SqlClient`. Billing data still in-memory until Phase 3 slices; **Phase 2 DB foundation is in code**.
+- **Stack:** .NET 8 WPF, MVVM, `SmartPOSv1.csproj` + `Microsoft.Data.SqlClient`. Phase 3 slices **2–8** persist through sales returns; GRN/purchasing still in-memory.
 - **Branch:** `main` (working tree dirty; not committed).
-- **Build:** E-056 `dotnet build` → **0/0** (**verified**).
-- **Strategy:** UI-first continues; DB Phase 1 analysis + **Phase 2 design/infrastructure done**. Phase 3 = vertical table slices + StoreData write wiring.
-- **SQL Server (local):** `.\SQLEXPRESS` 2012 SP4. New DB **`SmartPOS`** created; migration `0001` (`SchemaVersion`, `ConfigSettings`) applied via sqlcmd — **verified**. Leftover empty `SmartPOSv1` still present — drop only with user OK + `.bak`.
+- **Build:** E-062 `dotnet build` → **0/0** (**verified**).
+- **Strategy:** UI-first + DB Phase 3 in progress. Next: GRN / purchasing.
+- **SQL Server:** `.\SQLEXPRESS` / DB **`SmartPOS`** at SchemaVersion **8** — **verified** (2 returns, 3 return lines). Leftover empty `SmartPOSv1` DB still present. DB still has 1 location from early slice-3 push.
 - **DB Phase 1 subset:** **133 keep / 770 skip** (`reports/db-analysis.md`).
-- **E-044:** Switch User → `kasun` **verified**; Estimate Convert (2→1) **verified**; Reports / Barcode Printing / DashBoard open **verified**.
 - **Committed:** still up to `0b48ef6` on `main`.
 - **Main billing:** locked (`MainWindow.xaml`) — do not restyle unless user asks.
-- **E-047:** the 20 hidden Set-Up functions have pages (layout inferred, no HDPOS screenshot); **unverified** (not built).
 
 ## Open work (update this block)
 
 Ordered by value. Remove a line when it is done, and mention it in your entry.
 
-0. **Database Phase 3 (next):** vertical slices from `reports/db-analysis.md` §9 — users → locations → items → customers → sales → …; wire `StoreData` writes through repositories. Ask before dropping leftover `SmartPOSv1`. Interactive first-run connection dialog / `DialogService.ConfigureDatabase()` smoke not UI-tested this session.
+0. **Database Phase 3 (cont):** slice 9 GRN → 10 stock → 11 receive payment. Ask before dropping leftover `SmartPOSv1`. Optional: fix locations to 2 shops. Full WPF SyncMasters still probe-only.
 1. **Post-E-039 QA (cont):** pixel compare vs HDPOS / screenshots; remaining Set-Up modules not sample-walked; SIM print tiles; Pay Now print path.
 2. **UI Wave A (cont):** visual re-QA 01–08; SIM Edit load-to-billing later. Items/GRN PO/template/batch-expiry depth still deferred.
 3. **UI Wave B (cont):** Switch User login chrome vs original (SmartPOS `DetailFormWindow` vs HDPOS login) — not compared live.
@@ -135,8 +133,94 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **WPF + `Path`:** in WPF projects `Path` can fail to bind to `System.IO.Path` in some compile passes — use `System.IO.Path` /
   `System.IO.File` fully qualified in data-layer code (E-056).
 - **Active DB name is `SmartPOS`** (E-056). Do not migrate into leftover `SmartPOSv1` or the original HDPOS catalog.
+- **SQL Server 2012:** no `DROP TABLE IF EXISTS` / `CREATE OR ALTER`. Column name `Percent` is reserved — use `[Percent]` (E-058).
+- **Do not put `.cs` under `tools/` without excluding it:** SDK compiles every `*.cs` under the project folder. E-058 added
+  `<Compile Remove="tools\**" />` to `SmartPOSv1.csproj`. Prefer `*.cs.txt` for audit helpers (existing gotcha).
+- **Register cash vs location pull (E-061):** `ApplyLocations` replaces registers from `CashRegisters`. If sales were
+  pushed earlier without updating balances, those rows are stale. First cash sync captures seed money before the pull
+  and restores it when `CreditCardSlips`/`CashTransfers` are still empty, then writes balances.
 
 ## Entries (newest first)
+
+### E-062  2026-12-18  Cursor (Composer / Grok Build)  Database Phase 3 slice 8 — sales returns
+- **Goal:** Persist sales returns and return lines; rebind to invoices/customers on pull.
+- **Done:**
+  - Migration `0008_returns.sql` (`SalesReturns`, `SalesReturnItems`).
+  - `SalesReturnRepository`; sync after sales; `NextReturnNumber` / `SetReturnSeries`.
+  - `SaveReturn` / `DeleteReturn` persist return + invoice returned qty + customer/register side effects.
+- **Checked:** `dotnet build` → **0/0** (**verified**). Probe SchemaVersion 8; 2 returns (store credit + cash);
+  pull round-trip — **verified**.
+- **Not checked:** Composite Sales Return UI against live DB; leftover `SmartPOSv1` drop.
+- **Left over / next:** slice 9 GRN / suppliers.
+
+### E-061  2026-12-18  Cursor (Composer / Grok Build)  Database Phase 3 slice 7 — cash / card slips
+- **Goal:** Persist card slips, cash transfers, and keep CashRegisters money fields current.
+- **Done:**
+  - Migration `0007_cash.sql` (`CreditCardSlips`, `CashTransfers`, `CashTransferSlips`).
+  - `CashRepository`; `DatabaseSession.Cash`; sync restores seed register money when cash tables empty
+    (avoids stale balances after location pull).
+  - Persist register state on pay/cancel/delete/receive/transfer; persist transfer + slips on SaveCashTransfer.
+- **Checked:** `dotnet build` → **0/0** (**verified**). Probe SchemaVersion 7; 3 slips; Manager's Drawer Cash 5650 —
+  **verified**. Pull path second run — **verified**.
+- **Not checked:** live Cash Transfer dialog / Find-slip UI against DB; leftover `SmartPOSv1` drop.
+- **Left over / next:** slice 8 sales returns.
+
+### E-060  2026-12-18  Cursor (Composer / Grok Build)  Database Phase 3 slice 6 — sales invoices
+- **Goal:** Persist sales invoices, lines, payments; held bills and estimates share SalesInvoices.DocumentType.
+- **Done:**
+  - Migration `0006_sales.sql` (`SalesInvoices`, `InvoiceItems`, `InvoicePayments`).
+  - `InvoiceRepository` (ReplaceAll / LoadAll / Upsert sales·estimate·held / Delete / SyncDocumentSeries).
+  - `MasterDataSync` sales branch; rebinds customers and return→invoice refs on pull.
+  - `StoreData.HeldInvoices`; Hold/Pick via store; persist on save/pay/cancel/delete/estimate/hold.
+  - `BillingViewModel` uses `_store.HeldInvoices`; `HeldInvoice.HoldKey`; `SavedInvoice.RestoreReturnedQuantities` /
+    `RebindInvoice` on returns.
+- **Checked:** `dotnet build` → **0/0** (**verified**). Probe → SchemaVersion 6, push 11 invoices + 2 estimates;
+  second run pull OK — **verified**.
+- **Not checked:** WPF Pay Now / Hold / SIM against live DB; leftover `SmartPOSv1` drop.
+- **Left over / next:** slice 7 cash/card slips & transfers; then returns.
+
+### E-059  2026-12-18  Cursor (Composer / Grok Build)  Database Phase 3 slice 5 — customers
+- **Goal:** Persist customer groups and customers (push-if-empty / pull-if-populated).
+- **Done:**
+  - Migration `0005_customers.sql` (`CustomerGroups`, `Customers`).
+  - `CustomerRepository` (LoadAll / ReplaceAll / ReplaceGroups / Upsert / Delete); `DatabaseSession.Customers`.
+  - `MasterDataSync` customer branch; on pull, rebinds invoice/estimate/return `CustomerInfo` via `RebindCustomer`
+    (SavedInvoice `SetCustomer` refuses canceled bills — sync must not use it).
+  - `SaveCustomer` / `DeleteCustomer` / loyalty redeem / return credit balances / Customer Group Manager persist when DB attached.
+  - `docs/database.md` + `tools/db-sync-probe` customer counts.
+- **Checked:** `dotnet build` → **0/0** (**verified**). Probe migrated to SchemaVersion 5 and pushed 7 customers / 2 groups;
+  second run pulled OK — **verified**. sqlcmd row sample (C00003 StoreCredit 390 from seed return) — **verified**.
+- **Not checked:** WPF Customer Manager against live DB; leftover `SmartPOSv1` drop.
+- **Left over / next:** slice 6 sales invoices (hold/pay/cancel/estimate).
+
+### E-058  2026-12-18  Cursor (Composer / Grok Build)  Database Phase 3 slice 4 — catalogue / items
+- **Goal:** Persist categories, measuring units, taxes, items and item batches (push-if-empty / pull-if-populated).
+- **Done:**
+  - Migration `0004_items.sql` (`Categories`, `MeasuringUnits`, `TaxDefinitions`/`TaxStructureElements`, `Items`, `ItemBatchs`).
+  - `ItemRepository` (`LoadAll` / `ReplaceAll` / `ReplaceMasters` / `UpsertItem` / `DeleteItem`); `DatabaseSession.Items`.
+  - `MasterDataSync` catalogue branch; `ProductCatalog.CaptureSnapshot` / `ApplySnapshot` / persist on Add/Replace/Remove/UpdatePrice
+    and category/tax master changes; `TaxCatalog.ReplaceAll`; Tax Manager calls `PersistMasters`.
+  - `docs/database.md` migration table; csproj excludes `tools/**` from compile; `tools/db-sync-probe` for sync smoke.
+- **Checked:** `dotnet build` → **0/0** (**verified**). sqlcmd applied 0004 on `SmartPOS` (SchemaVersion 4) — **verified**.
+  `dotnet run --project tools/db-sync-probe` → push then pull: 14 items / 8 categories / 15 taxes — **verified**.
+- **Not checked:** WPF MainWindow start → SyncMasters UI path; Set-Up Add/Edit Item against live DB from the UI;
+  leftover `SmartPOSv1` drop (still needs user OK).
+- **Left over / next:** slice 5 customers; then sales invoices.
+
+### E-057  2026-12-18  Cursor (Composer / Grok Build)  Database Phase 3 slices 2–3 — users + locations
+- **Goal:** Start Phase 3 vertical slices: users/employees/access and business locations/registers/warehouses, with StoreData sync.
+- **Done:**
+  - Migrations `0002_users.sql`, `0003_locations.sql` (LoginGroups, Employees, Logins, AccessRights, BusinessLocations,
+    CashRegisters, Warehouses, DocumentNumberSeries).
+  - `UserRepository`, `RegisterRepository`, `MasterDataSync`; `DatabaseSession` exposes Users/Registers;
+    `DatabaseBootstrap.SyncMasters`; `MainWindow` calls sync when DB enabled.
+  - `SaveEmployee` / `DeleteEmployee` / `SetAccessRight` persist when `DatabaseSession.Current` is set.
+  - `Employee.RestorePasswordHash`; docs table list updated.
+- **Checked:** `dotnet build` → **0/0** (**verified**). sqlcmd applied 0002/0003 on `SmartPOS`; SchemaVersion 1–3;
+  smoke rows for location/register/warehouse/employee/login — **verified**. Index key-length warning fixed (FunctionalityName only).
+- **Not checked:** launching the WPF app to exercise SyncMasters load path; Switch User against DB passwords;
+  leftover `SmartPOSv1` drop (still needs user OK).
+- **Left over / next:** slice 4 items/catalogue; then customers and sales.
 
 ### E-056  2026-12-18  Cursor (Composer / Grok Build)  Database Phase 2 — ADO.NET foundation + migrator + connection dialog
 - **Goal:** Implement Phase 2 design layer from the master prompt / Phase 1 plan: native SQL Client, migrator, options,

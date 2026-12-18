@@ -18,7 +18,6 @@ public sealed class BillingViewModel : ObservableObject
     private readonly ProductCatalog _catalog;
     private readonly DialogService _dialogs;
     private readonly StoreData _store;
-    private readonly List<HeldInvoice> _heldInvoices = [];
     private readonly Dictionary<string, ToolStripButton> _toolButtons;
     private readonly SetUpLayout _setUpLayout = new();
 
@@ -243,7 +242,7 @@ public sealed class BillingViewModel : ObservableObject
     // ---- Status line ----
     public string StatusMessage { get => _statusMessage; private set => SetProperty(ref _statusMessage, value); }
     public bool StatusIsError { get => _statusIsError; private set => SetProperty(ref _statusIsError, value); }
-    public int HeldInvoiceCount => _heldInvoices.Count;
+    public int HeldInvoiceCount => _store.HeldInvoices.Count;
 
     // ---- Commands ----
     public ICommand AddByBarcodeCommand { get; }
@@ -766,7 +765,7 @@ public sealed class BillingViewModel : ObservableObject
 
     private void OpenSalesInvoiceManager()
     {
-        var context = new SalesInvoiceManagerContext(_store, _heldInvoices, _register)
+        var context = new SalesInvoiceManagerContext(_store, _store.HeldInvoices, _register)
         {
             InProgress = () => HasLines ? new HeldInvoice(Lines, Customer, SalesExecutive, CashRegister, _invoiceDiscount) : null,
             HoldInProgress = () =>
@@ -973,7 +972,7 @@ public sealed class BillingViewModel : ObservableObject
             Notify("There is no invoice in progress.");
             return;
         }
-        _heldInvoices.Add(new HeldInvoice(Lines, Customer, SalesExecutive, CashRegister, _invoiceDiscount));
+        _store.HoldInvoice(Lines, Customer, SalesExecutive, CashRegister, _invoiceDiscount);
         ClearInvoice();
         OnPropertyChanged(nameof(HeldInvoiceCount));
         SetStatus("Invoice held. Press F7 to pick it up again.");
@@ -982,7 +981,7 @@ public sealed class BillingViewModel : ObservableObject
 
     private void PickHeldInvoice()
     {
-        if (_heldInvoices.Count == 0)
+        if (_store.HeldInvoices.Count == 0)
         {
             Notify("There are no held invoices.", "Error");
             return;
@@ -993,10 +992,10 @@ public sealed class BillingViewModel : ObservableObject
             return;
         }
 
-        var held = _dialogs.PickHeldInvoice(_heldInvoices);
+        var held = _dialogs.PickHeldInvoice(_store.HeldInvoices);
         if (held is not null)
         {
-            _heldInvoices.Remove(held);
+            _store.RemoveHeldInvoice(held);
             foreach (var line in held.Lines) Lines.Add(line.Clone());
             _invoiceDiscount = held.InvoiceDiscount;
             Customer = held.Customer;

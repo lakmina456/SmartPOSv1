@@ -68,6 +68,14 @@ public static class TaxCatalog
             throw new InvalidOperationException($"{tax.Name} is part of a tax structure, so it cannot be deleted.");
         Taxes.Remove(tax);
     }
+
+    /// <summary>Replaces the in-memory tax list from the database (Phase 3 catalogue sync).</summary>
+    public static void ReplaceAll(IEnumerable<TaxDefinition> taxes)
+    {
+        Taxes.Clear();
+        Taxes.AddRange(taxes);
+        Taxes.Sort((a, b) => StringComparer.OrdinalIgnoreCase.Compare(a.Name, b.Name));
+    }
 }
 
 /// <summary>An item category (Category Manager, 07_Items/0055).</summary>

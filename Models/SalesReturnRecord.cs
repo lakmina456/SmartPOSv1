@@ -10,7 +10,11 @@ public sealed class SalesReturnRecord
     public required DateTime Date { get; init; }
 
     /// <summary>Invoice the items came back from; null for a return without invoice.</summary>
-    public SavedInvoice? Invoice { get; init; }
+    private SavedInvoice? _invoice;
+    public SavedInvoice? Invoice { get => _invoice; init => _invoice = value; }
+
+    /// <summary>Re-points the source invoice after a DB reload (Phase 3 sync).</summary>
+    public void RebindInvoice(SavedInvoice? invoice) => _invoice = invoice;
     public required IReadOnlyList<ReturnedItem> Items { get; init; }
 
     /// <summary>How the money went back: Issue StoreCredit, Return Cash, Issue GiftCard, Issue Cheque, Bank Transfer, Save Advance Amount.</summary>
@@ -19,7 +23,11 @@ public sealed class SalesReturnRecord
     public string BusinessLocation { get; init; } = "";
     public string Warehouse { get; init; } = "";
     public string Customer { get; init; } = "";
-    public Customer? CustomerInfo { get; init; }
+    private Customer? _customerInfo;
+    public Customer? CustomerInfo { get => _customerInfo; init => _customerInfo = value; }
+
+    /// <summary>Re-points the customer after a DB master reload (Phase 3 sync).</summary>
+    public void RebindCustomer(Customer? customer) => _customerInfo = customer;
     public string CustomerEmail { get; init; } = "";
     public string CustomerMobile { get; init; } = "";
     public string ReferenceNumber { get; init; } = "";

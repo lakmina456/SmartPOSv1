@@ -4,7 +4,7 @@
 
 SmartPOS persists to **Microsoft SQL Server 2012** (compat level 110) using **ADO.NET** (`Microsoft.Data.SqlClient`). There is no Entity Framework or Dapper.
 
-Phase 2 shipped the connection layer, migrator, `ConfigSettings`, and repository ports. Business tables (items, invoices, …) arrive in Phase 3 vertical slices. Until then the UI still uses the in-memory `StoreData` / `ProductCatalog` seed.
+Phase 2 shipped the connection layer, migrator, `ConfigSettings`, and repository ports. Phase 3 slices 2–8 persist users, locations, catalogue, customers, sales, cash, and sales returns. GRN/purchasing follows in slice 9.
 
 **Never point SmartPOS at the original HDPOS catalog** (`HDPOSsmartV2.*`). Use a separate database (default name `SmartPOS`).
 
@@ -50,6 +50,13 @@ Scripts live in `Infrastructure/Data/Migrations/` as embedded resources (`NNNN_n
 | Version | Script | Objects |
 |---|---|---|
 | 1 | `0001_schema_version.sql` | `SchemaVersion`, `ConfigSettings` |
+| 2 | `0002_users.sql` | `LoginGroups`, `Employees`, `Logins`, `AccessRights` |
+| 3 | `0003_locations.sql` | `BusinessLocations`, `CashRegisters`, `Warehouses`, `DocumentNumberSeries` |
+| 4 | `0004_items.sql` | `Categories`, `MeasuringUnits`, `TaxDefinitions`, `TaxStructureElements`, `Items`, `ItemBatchs` |
+| 5 | `0005_customers.sql` | `CustomerGroups`, `Customers` |
+| 6 | `0006_sales.sql` | `SalesInvoices`, `InvoiceItems`, `InvoicePayments` (Held/Estimate via DocumentType) |
+| 7 | `0007_cash.sql` | `CreditCardSlips`, `CashTransfers`, `CashTransferSlips` (balances on `CashRegisters`) |
+| 8 | `0008_returns.sql` | `SalesReturns`, `SalesReturnItems` |
 
 Rules:
 

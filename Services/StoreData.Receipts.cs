@@ -44,6 +44,7 @@ public sealed partial class StoreData
         if (receipt.CanceledAt is not null) throw new InvalidOperationException($"Receive payment {receipt.Number} is already canceled.");
         Reverse(receipt);
         receipt.CanceledAt = DateTime.Now;
+        PersistAfterReceiptReverse(receipt);
     }
 
     /// <summary>Delete Receive Payment: as Cancel, then the receipt leaves the list.</summary>
@@ -51,6 +52,15 @@ public sealed partial class StoreData
     {
         if (receipt.CanceledAt is null) Reverse(receipt);
         Receipts.Remove(receipt);
+        PersistAfterReceiptReverse(receipt);
+    }
+
+    private void PersistAfterReceiptReverse(CustomerReceipt receipt)
+    {
+        foreach (var invoice in receipt.Allocations.Select(a => a.Invoice).Distinct())
+            PersistInvoice(invoice);
+        PersistRegisterState(receipt.Register);
+        PersistCustomer(receipt.Customer);
     }
 
     private void Reverse(CustomerReceipt receipt)

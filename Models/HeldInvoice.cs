@@ -3,15 +3,19 @@ namespace SmartPOSv1.Models;
 public sealed class HeldInvoice
 {
     public HeldInvoice(IEnumerable<InvoiceLine> lines, string customer, string salesExecutive,
-        string cashRegister, SpotDiscount? invoiceDiscount)
+        string cashRegister, SpotDiscount? invoiceDiscount, string? holdKey = null, DateTime? heldAt = null)
     {
-        HeldAt = DateTime.Now;
+        HoldKey = holdKey ?? $"HOLD-{Guid.NewGuid():N}";
+        HeldAt = heldAt ?? DateTime.Now;
         Lines = lines.Select(l => l.Clone()).ToList();
         Customer = customer;
         SalesExecutive = salesExecutive;
         CashRegister = cashRegister;
         InvoiceDiscount = invoiceDiscount;
     }
+
+    /// <summary>Stable key used as SalesInvoices.InvoiceNumber while the bill is held.</summary>
+    public string HoldKey { get; }
 
     public DateTime HeldAt { get; }
     public IReadOnlyList<InvoiceLine> Lines { get; }

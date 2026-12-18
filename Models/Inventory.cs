@@ -149,6 +149,10 @@ public sealed class Employee
 
     public void SetPassword(string password) =>
         PasswordHash = password.Length == 0 ? "" : Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(password)));
+
+    /// <summary>Loads a stored hash from the database (never a plaintext password).</summary>
+    public void RestorePasswordHash(string hash) => PasswordHash = hash ?? "";
+
     public bool IsActive { get; set; } = true;
     public bool NeedsAdministratorPermission { get; set; }
     public string Address1 { get; set; } = "";

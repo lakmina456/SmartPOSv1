@@ -128,6 +128,13 @@ public sealed class SavedInvoice
         Customer = customer?.Name ?? "";
     }
 
+    /// <summary>Re-points the customer after a DB master reload (Phase 3 sync). Allowed on canceled invoices.</summary>
+    public void RebindCustomer(Customer? customer)
+    {
+        _customerInfo = customer;
+        if (customer is not null) Customer = customer.Name;
+    }
+
     /// <summary>Net selling price per unit of a line, after its item and invoice discounts.</summary>
     public decimal NetUnitPrice(int lineIndex)
     {
@@ -153,4 +160,11 @@ public sealed class SavedInvoice
     /// <summary>Takes a returned quantity back onto the line (a sales return was deleted).</summary>
     public void UndoReturn(int lineIndex, decimal quantity) =>
         _returned[lineIndex] = Math.Max(0, _returned[lineIndex] - quantity);
+
+    /// <summary>Restores returned quantities from storage without validating against current stock rules.</summary>
+    public void RestoreReturnedQuantities(IReadOnlyList<decimal> quantities)
+    {
+        for (var i = 0; i < _returned.Length && i < quantities.Count; i++)
+            _returned[i] = Math.Max(0, quantities[i]);
+    }
 }

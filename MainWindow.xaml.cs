@@ -28,6 +28,7 @@ namespace SmartPOSv1
             var promptDb = !System.IO.File.Exists(ConnectionConfigStore.ConfigPath);
             var session = DatabaseBootstrap.Initialize(owner: null, promptIfMissing: promptDb);
             DatabaseBootstrap.ApplySettings(session, store.Settings);
+            DatabaseBootstrap.SyncMasters(session, store);
             _vm = new BillingViewModel(catalog, new DialogService(), store);
             _vm.EntryFocusRequested += (_, _) => FocusBarcode();
             _vm.SelectEntryTextRequested += (_, _) => Dispatcher.BeginInvoke(() => { BarcodeBox.Focus(); BarcodeBox.SelectAll(); });
