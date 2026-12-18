@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
+using SmartPOSv1.Infrastructure.Data;
 using SmartPOSv1.Services;
 using SmartPOSv1.ViewModels;
 
@@ -21,7 +22,13 @@ namespace SmartPOSv1
             InitializeComponent();
             _taxColumns = [BasePriceColumn, BaseTotalColumn, TaxNameColumn, TaxRateColumn, TaxAmountColumn];
             var catalog = new ProductCatalog();
-            _vm = new BillingViewModel(catalog, new DialogService(), new StoreData(catalog));
+            var store = new StoreData(catalog);
+            // Phase 2: optional SQL Server. In-memory store stays authoritative until Phase 3 slices wire writes.
+            // Prompt only on first run (no connection.json yet). "Continue without database" remembers Enabled=false.
+            var promptDb = !System.IO.File.Exists(ConnectionConfigStore.ConfigPath);
+            var session = DatabaseBootstrap.Initialize(owner: null, promptIfMissing: promptDb);
+            DatabaseBootstrap.ApplySettings(session, store.Settings);
+            _vm = new BillingViewModel(catalog, new DialogService(), store);
             _vm.EntryFocusRequested += (_, _) => FocusBarcode();
             _vm.SelectEntryTextRequested += (_, _) => Dispatcher.BeginInvoke(() => { BarcodeBox.Focus(); BarcodeBox.SelectAll(); });
             _vm.PropertyChanged += ViewModel_PropertyChanged;

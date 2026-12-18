@@ -1,0 +1,771 @@
+original_table,skip_reason
+tbl_DYN_AbsentHistories,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_AccessRequests,Access-request / password-approval SMS flow — deferred
+tbl_DYN_AccessRequests_ApproverLogins,Access-request / password-approval SMS flow — deferred
+tbl_DYN_AccessRequests_Passwords,Access-request / password-approval SMS flow — deferred
+tbl_DYN_AccessRequests_RequestedLogins,Access-request / password-approval SMS flow — deferred
+tbl_DYN_AccountGroups,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_AdditionalReceiptses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_AdditionalReceiptses_Collections,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Addresses_PlaceOfSupplies,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_AMCHistories,AMC — not built
+tbl_DYN_AMCHistories_InvoiceItems,AMC — not built
+tbl_DYN_AMCs,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_AMCs_AMCHistories,AMC — not built
+tbl_DYN_AMCs_BusinessLocations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_AMCs_Customers,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_AMCs_Items,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_AMCs_Labels,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_AppliedItemBatchs,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_AppliedItemBatchs_ItemBatchs,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_AppliedItems,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_AppliedItems_AppliedItemBatchs,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_AppliedItems_Items,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_AppointmentItems,Appointments — not built
+tbl_DYN_AppointmentItems_Items,Appointments — not built
+tbl_DYN_Appointments,Appointments — not built
+tbl_DYN_Appointments_AppointmentItems,Appointments — not built
+tbl_DYN_Appointments_AppointmentUserFieldDatas,Appointments — not built
+tbl_DYN_Appointments_BusinessLocations,Appointments — not built
+tbl_DYN_Appointments_CancellationReasons,Appointments — not built
+tbl_DYN_Appointments_Customers,Appointments — not built
+tbl_DYN_Appointments_Employees,Appointments — not built
+tbl_DYN_Appointments_NoShowReasons,Appointments — not built
+tbl_DYN_Appointments_Suppliers,Appointments — not built
+tbl_DYN_Appointments_SysStatuses,Appointments — not built
+tbl_DYN_Appointments_VisitItems,Appointments — not built
+tbl_DYN_AppointmentUserFieldDatas,Appointments — not built
+tbl_DYN_AppointmentUserFieldDefinitions,Appointments — not built
+tbl_DYN_Attachments,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_BankAccounts,Full FA / bank ledger — dashboard stubs only
+tbl_DYN_BankBranchs,Full FA / bank ledger — dashboard stubs only
+tbl_DYN_BankBranchs_Addresses,Full FA / bank ledger — dashboard stubs only
+tbl_DYN_BankBranchs_BankAccounts,Full FA / bank ledger — dashboard stubs only
+tbl_DYN_BankReconciliations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_BankReconciliations_Companies,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_BankReconciliations_FAs,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Barcodes,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Barcodes_BusinessLocations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_BoltTransactions,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_BOMItemBatchs,Manufacturing / BOM / sort — not built
+tbl_DYN_BOMItemBatchs_ItemBatchs,Manufacturing / BOM / sort — not built
+tbl_DYN_BOMItems,Manufacturing / BOM / sort — not built
+tbl_DYN_BOMItems_BOMItemBatchs,Manufacturing / BOM / sort — not built
+tbl_DYN_BOMItems_Items,Manufacturing / BOM / sort — not built
+tbl_DYN_BusinessLocations_AdditionalReceiptses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_BusinessLocations_Attachments,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_BusinessLocations_CashRegisters,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_BusinessLocations_Customers,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_BusinessLocations_EmailSettingGroups,"SMS / email — settings UI only, no send pipeline"
+tbl_DYN_BusinessLocations_EmailTemplateSettings,"SMS / email — settings UI only, no send pipeline"
+tbl_DYN_BusinessLocations_Entities,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_BusinessLocations_FranchiseCustomers,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_BusinessLocations_HolidaySchedules,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_BusinessLocations_PlaceOfSupplies,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_BusinessLocations_PrinterSettings,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_BusinessLocations_SalaryStatementSheets,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_BusinessLocations_SMSSettings,"SMS / email — settings UI only, no send pipeline"
+tbl_DYN_BusinessLocations_Suppliers,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Captchas,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CashRegisters_AllowedCollections,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CashRegisters_CashRegisterTransactions,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CashRegisters_Logins,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CashRegisterTransactions_CurrencySubTypes,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CashRegisterTransactions_CurrencyTypes,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CategoryOfferAmtQPQs,Full offer engine — deferred; spot discount only
+tbl_DYN_CategoryOfferAmts,Full offer engine — deferred; spot discount only
+tbl_DYN_CategoryPendingDiscounts,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_ChangePriceDocuments,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_ChangePriceDocuments_BusinessLocations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_ChangePriceDocuments_ChangePriceItems,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_ChangePriceItems,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_ChangePriceItems_Items,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Channels,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Channels_Addresses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Channels_Attachments,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Channels_Contacts,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Channels_Employees,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CheckInOuts,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CheckInOuts_BusinessLocations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CheckInOuts_Employees,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CheckInOuts_Roles,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Cheques_BankAccounts,Full FA / bank ledger — dashboard stubs only
+tbl_DYN_Cheques_BankBranchs,Full FA / bank ledger — dashboard stubs only
+tbl_DYN_Cheques_ChequeInvoices,E-invoice / ZATCA — not built
+tbl_DYN_Cheques_FinanceAgencies,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Cheques_ReceivedPayments,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CINotes,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CIStockTransactions_CustomerItems,Customer-owned items / receipts — deferred
+tbl_DYN_CIWorkflowTransactions,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CIWorkflowTransactions_CustomerReceiptItems,Customer-owned items / receipts — deferred
+tbl_DYN_CIWorkflowTransactions_SalesInvoices,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CIWorkflowTransactions_SalesReturns,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CIWorkflowTransactions_Statuses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_ClosedDatabaseHistories,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Codes,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Codes_BusinessLocations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CollectionOfferCaches,Full offer engine — deferred; spot discount only
+tbl_DYN_Companies,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Companies_Attachments,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Companies_BusinessLocations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Companies_Logins,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Companies_RegisteredAddresses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_ComputerGroups_Computers,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Contacts,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Containers,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_ContainerSequences,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_ContainerSequences_Containers,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_ContainerSequences_Customers,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_ContainerSequences_DestinationBusinessLocations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_ContainerSequences_Items,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_ContainerSequences_Warehouses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CouponPrintlayoutItems_Coupons,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CouponPrintLayouts,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CouponPrintLayouts_CouponPrintFormats,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CouponPrintLayouts_CouponPrintLayoutItems,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Coupons,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Coupons_CouponUsageHistories,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Coupons_Customers,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Coupons_Offers,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CouponUsageHistories,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CouponUsageHistories_SalesInvoices,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CreditCardSlips_BusinessLocations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CreditCardSlips_CashRegisters,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CreditCardSlips_CreditCardTerminals,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CreditCardSlips_SoldPackages,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CreditCardTerminals,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CreditCardTerminals_FAs,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CRMAddresses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CRMAddresses_Contacts,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CRMAttachments,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CRMAttachments_AttachedBies,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CRMContacts,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CRMContacts_Addresses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CRMNotes,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CRMNotes_NoteWriters,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CRSessions_CashRegisters,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CRSessions_ClosingTransferDocuments,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CRSessions_CRSessionStatuses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CRSessions_Employees,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CRSessions_FromCashRegisters,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CRSessions_MissingCashRegisterTransferDocuments,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CRSessions_OpeningTransferDocuments,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CustomerDisplaySettingses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_CustomerItems,Customer-owned items / receipts — deferred
+tbl_DYN_CustomerItems_AppliedItems,Customer-owned items / receipts — deferred
+tbl_DYN_CustomerItems_Attachments,Customer-owned items / receipts — deferred
+tbl_DYN_CustomerItems_CINotes,Customer-owned items / receipts — deferred
+tbl_DYN_CustomerItems_CIWorkflowTransactions,Customer-owned items / receipts — deferred
+tbl_DYN_CustomerItems_CustomerItemUserFieldDatas,Customer-owned items / receipts — deferred
+tbl_DYN_CustomerItems_Customers,Customer-owned items / receipts — deferred
+tbl_DYN_CustomerItemUserFieldDatas,Customer-owned items / receipts — deferred
+tbl_DYN_CustomerItemUserFieldDefinitions,Customer-owned items / receipts — deferred
+tbl_DYN_CustomerReceiptItems,Customer-owned items / receipts — deferred
+tbl_DYN_CustomerReceiptItems_CustomerItems,Customer-owned items / receipts — deferred
+tbl_DYN_CustomerReceipts,Customer-owned items / receipts — deferred
+tbl_DYN_CustomerReceipts_BusinessLocations,Customer-owned items / receipts — deferred
+tbl_DYN_CustomerReceipts_CustomerReceiptItems,Customer-owned items / receipts — deferred
+tbl_DYN_CustomerReceipts_Customers,Customer-owned items / receipts — deferred
+tbl_DYN_Customers_Addresses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Customers_Attachments,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Customers_BillingAddresses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Customers_CustomerGroups,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Customers_CustomerUserFieldDatas,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Customers_LoyaltyReferredBies,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Customers_LoyaltyTransactions,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Customers_StoreCreditTransactions,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_DailyAttendanceInOuts,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_DailyAttendanceInOuts_Employees,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_DailyAttendanceRecords,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_DailyAttendanceRecords_Employees,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_DailyAttendanceSheets,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_DailyAttendanceSheets_BusinessLocations,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_DailyAttendanceSheets_DailyAttendanceRecords,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_Dashboards,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Dashboards_Logins,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_DataFiles,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_DataMovementRecords,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_DBConnections,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_DeliveryCharges,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_DeliveryPincodes,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_DeliveryPincodes_BusinessLocations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_DeliveryPincodes_DeliveryCharges,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_DiningTables,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_DiningTables_BusinessLocations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_DiningTables_Customers,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_DrillDownReports,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_DrillDownReports_DetailReportDefs,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_DrillDownReports_DrillDownReportDefs,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_EInvoiceLogs,E-invoice / ZATCA — not built
+tbl_DYN_EmailSettingGroups,"SMS / email — settings UI only, no send pipeline"
+tbl_DYN_EmailSettingGroups_EmailSettings,"SMS / email — settings UI only, no send pipeline"
+tbl_DYN_EmailSettings,"SMS / email — settings UI only, no send pipeline"
+tbl_DYN_EmailTemplates,"SMS / email — settings UI only, no send pipeline"
+tbl_DYN_EmailTemplateSettings,"SMS / email — settings UI only, no send pipeline"
+tbl_DYN_EmailTemplateSettings_EmailTemplates,"SMS / email — settings UI only, no send pipeline"
+tbl_DYN_EmployeeBackendAccounts,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_EmployeeBackendAccounts_Employees,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_EmployeeBackendAccounts_FinancialAccounts,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_EmployeeNomineeDetailses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_EmployeeNomineeDetailses_Addresses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_EmployeeQualifications,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_EmployeeResignationDetailses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_EmployeeResignationDetailses_Notes,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Employees_Attachments,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Employees_Departments,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Employees_Designations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Employees_EmployeeNomineeDetailses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Employees_EmployeeQualifications,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Employees_EmployeeResignationDetailses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Employees_EmployeeUserFieldDatas,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Employees_HolidaySchedules,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_Employees_LeaveAccounts,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_Employees_PaySlips,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Employees_PermanentAddresses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Employees_PFLocations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Employees_SalaryDefinitions,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_Employees_SalaryStatements,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_Employees_ServiceItems,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Employees_WorkShifts,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_EmployeeUserFieldDatas,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_EmployeeUserFieldDefinitions,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Enquiries,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Enquiries_AssignedBies,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Enquiries_AssignedDealers,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Enquiries_AssignedTos,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Enquiries_Attachments,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Enquiries_BusinessLocations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Enquiries_EnquiryCreatedBies,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Enquiries_EnquiryLeads,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Enquiries_EnquiryNotes,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Enquiries_EnquiryStatuses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Enquiries_EnquiryTypes,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Enquiries_EnquiryUserFieldDatas,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Enquiries_Items,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Enquiries_LastUpdatedBies,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_EnquiryUserFieldDatas,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_EnquiryUserFieldDefinitions,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Entities,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_ExchangePurchaseItems,Exchange purchase — deferred
+tbl_DYN_ExchangePurchaseItems_Items,Exchange purchase — deferred
+tbl_DYN_ExchangePurchaseItems_Labels,Exchange purchase — deferred
+tbl_DYN_ExchangePurchases,Exchange purchase — deferred
+tbl_DYN_ExchangePurchases_BusinessLocations,Exchange purchase — deferred
+tbl_DYN_ExchangePurchases_Customers,Exchange purchase — deferred
+tbl_DYN_ExchangePurchases_ExchangePurchaseItems,Exchange purchase — deferred
+tbl_DYN_ExchangePurchases_Warehouses,Exchange purchase — deferred
+tbl_DYN_FAs,Full FA / bank ledger — dashboard stubs only
+tbl_DYN_FAs_AccountGroups,Full FA / bank ledger — dashboard stubs only
+tbl_DYN_FAs_BankAccounts,Full FA / bank ledger — dashboard stubs only
+tbl_DYN_FAs_BusinessLocations,Full FA / bank ledger — dashboard stubs only
+tbl_DYN_FAs_Customers,Full FA / bank ledger — dashboard stubs only
+tbl_DYN_FAs_Employees,Full FA / bank ledger — dashboard stubs only
+tbl_DYN_FAs_FAUserFieldDatas,Full FA / bank ledger — dashboard stubs only
+tbl_DYN_FAs_FinanceAgencies,Full FA / bank ledger — dashboard stubs only
+tbl_DYN_FAs_Suppliers,Full FA / bank ledger — dashboard stubs only
+tbl_DYN_FASettings,Full FA / bank ledger — dashboard stubs only
+tbl_DYN_FATraces,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_FATransactionDocuments,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_FATransactions,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_FATransactions_BusinessLocations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_FATransactions_CashRegisters,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_FATransactions_Entities,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_FATransactions_FAs,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_FAUserFieldDatas,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_FAUserFieldDefinitions,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_FilterHeirarchies,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_FilterHeirarchies_FilterHeirarchyElements,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_FilterHeirarchyElements,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_FilterHeirarchyElements_CustomerUserFieldDefinitions,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_FilterHeirarchyElements_EmployeeUserFieldDefinitions,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_FilterHeirarchyElements_FAUserFieldDefinitions,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_FilterHeirarchyElements_SupplierUserFieldDefinitions,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_FilterHeirarchyElements_UserFieldDefinitions,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_FinanceAgencies,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_FinanceAgencies_Addresses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_FoodCoupons,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_FoodCoupons_CouponNames,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Functionalities_Passwords,Access-request / password-approval SMS flow — deferred
+tbl_DYN_FunctionalityGroups_Functionalities,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_GatewayTransactions,Payment gateway / finance agency — deferred
+tbl_DYN_GiftCardDetails,Gift card ledger depth deferred (refund mode exists)
+tbl_DYN_GiftCardDetails_BusinessLocations,Gift card ledger depth deferred (refund mode exists)
+tbl_DYN_GraphDefs,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_GraphGroups,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_GraphGroups_ChildGraphGroups,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_GraphGroups_GraphDefs,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_GRNBatchs_ItemBatchs,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_GRNItems_GRNBatchs,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_GRNItems_Items,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_GRNItems_PurchaseTaxStructureApplieds,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_GRNItems_TaxApplieds,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_GRNPaymentDetails_IssuedCheques,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_GRNPaymentDetails_SupplierPayments,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_GRNs_Attachments,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_GRNs_BusinessLocations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_GRNs_GRNItems,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_GRNs_GRNPaymentDetails,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_GRNs_GSTPurchaseCategories,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_GRNs_Labels,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_GRNs_PlaceOfSupplies,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_GRNs_ReceivingEmployees,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_GRNs_RoundOffs,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_GRNs_Suppliers,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_GRNs_Warehouses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_HelperNotes,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_HelperNotes_Categories,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Holidaies,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_HolidaySchedules,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_HolidaySchedules_Holidaies,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_InSmsHistories,"SMS / email — settings UI only, no send pipeline"
+tbl_DYN_InvoiceDeliveries,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_InvoiceDeliveries_Employees,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_InvoiceItems_AMCs,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_InvoiceItems_Appointments,Appointments — not built
+tbl_DYN_InvoiceItems_CustomerItems,Customer-owned items / receipts — deferred
+tbl_DYN_InvoiceItems_GiftCardDetails,Gift card ledger depth deferred (refund mode exists)
+tbl_DYN_InvoiceItems_Labels,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_InvoiceItems_LoadingDocumentItems,Advanced logistics — basic stock transfer only
+tbl_DYN_InvoiceItems_MakeAndBreaks,Manufacturing / BOM / sort — not built
+tbl_DYN_InvoiceItems_OfferExecutions,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_InvoiceItems_OfferInvoiceItems,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_InvoiceItems_SplitCommissionDetails,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_IssuedCheques,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_IssuedCheques_BankAccounts,Full FA / bank ledger — dashboard stubs only
+tbl_DYN_IssuedCheques_BankNames,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_IssuedCheques_BusinessLocations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_IssuedCheques_CashRegisters,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_IssuedCheques_ChequeHistories,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_IssuedCheques_ChequeStatuses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_IssuedCheques_IssueTos,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_IssuedCheques_SupplierPayments,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_IssuedCheques_Suppliers,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_ItemBatchs_Items,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_ItemBatchs_Suppliers,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_ItemLocations_Items,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_ItemLocations_Locations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_ItemLocations_Warehouses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_ItemPriceDetails_ItemPriceHistories,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_ItemPriceHistories_Suppliers,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_ItemPrices_Items,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Items_AdditionalImages,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Items_AlternateBarcodes,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Items_Attachments,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Items_BOMItems,Manufacturing / BOM / sort — not built
+tbl_DYN_Items_ItemPriceDetails,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Items_ItemSortDefinitions,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Items_LowWaterMarks,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Items_OutStatePurchaseTaxDefinitions,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Items_OutStatePurchaseTaxStructures,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Items_OutStateSalesTaxDefinitions,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Items_OutStateSalesTaxStructures,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Items_PurchaseTaxDefinitions,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Items_PurchaseTaxStructures,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Items_SalesTaxDefinitions,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Items_SalesTaxStructures,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Items_SecondarySalesMeasuringUnits,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Items_Suppliers,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Items_TimeTokenDefs,Token printing — not built
+tbl_DYN_Items_UserFieldDatas,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_ItemSortDefinitions,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_ItemSortDefinitions_ItemSortEntries,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_ItemSortEntries,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_ItemSortEntries_Items,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_JIOActivationCodes,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_JIOTransactions,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_KOTItems,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_KOTItems_Items,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_KOTs,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_KOTs_BusinessLocations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_KOTs_KOTItems,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_KOTs_SalesInvoices,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_LabelPrintlayoutItems_Labels,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_LabelPrintLayouts,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_LabelPrintLayouts_LabelPrintFormats,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_LabelPrintLayouts_LabelPrintLayoutItems,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Labels,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Labels_Companies,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Labels_Items,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Labels_LabelStatuses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Labels_Warehouses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Leads,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Leads_Addresses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Leads_AssignedDealers,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Leads_AssignedUsers,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Leads_Attachments,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Leads_Channels,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Leads_Contacts,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Leads_CRMBusinessGroupTypes,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Leads_CRMBusinessTypes,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Leads_Customers,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Leads_LastUpdatedBies,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Leads_LeadNotes,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Leads_LeadStatuses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Leads_LeadTypes,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Leads_LeadUserFieldDatas,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_LeadUserFieldDatas,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_LeadUserFieldDefinitions,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_LeaveAccounts,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_LeaveAccounts_LeaveHistories,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_LeaveAccounts_LeavesDefinitions,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_LeaveDetailses,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_LeaveDetailses_LeaveHistories,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_LeaveDetailses_LeavesDefinitions,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_LeaveHistories,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_LeavesDefinitions,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_LoadingDocumentItems,Advanced logistics — basic stock transfer only
+tbl_DYN_LoadingDocumentItems_ContainerSequences,Advanced logistics — basic stock transfer only
+tbl_DYN_LoadingDocumentItems_DestinationBusinessLocations,Advanced logistics — basic stock transfer only
+tbl_DYN_LoadingDocuments,Advanced logistics — basic stock transfer only
+tbl_DYN_LoadingDocuments_BusinessLocations,Advanced logistics — basic stock transfer only
+tbl_DYN_LoadingDocuments_Employees,Advanced logistics — basic stock transfer only
+tbl_DYN_LoadingDocuments_FromWarehouses,Advanced logistics — basic stock transfer only
+tbl_DYN_LoadingDocuments_LoadingDocumentItems,Advanced logistics — basic stock transfer only
+tbl_DYN_LoggedInCompanies,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_LoginGroups_Logins,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_LookupLists,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_LookupLists_LookupValues,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_LookupValues_SubLookUpLists,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_LowWaterMarks,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_LowWaterMarks_Warehouses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_LoyaltyExpirationAndRedemptionSettings,Loyalty engine depth — enrollment fields only for now
+tbl_DYN_LoyaltyPointsFlatRanges,Loyalty engine depth — enrollment fields only for now
+tbl_DYN_LoyaltySettings_AllowedCollections,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_LoyaltySettings_AllowedItemCollections,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_LoyaltySettings_CustomerGroups,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_LoyaltySettings_LoyaltyPointsFlatRanges,Loyalty engine depth — enrollment fields only for now
+tbl_DYN_LoyaltySettings_LoyaltyPointsInvoiceRanges,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_LoyaltyTransactions,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_LoyaltyTransactions_BusinessLocations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_LoyaltyTransactionTraces,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_MakeAndBreakChildItems,Manufacturing / BOM / sort — not built
+tbl_DYN_MakeAndBreakChildItems_BOMItemBatchs,Manufacturing / BOM / sort — not built
+tbl_DYN_MakeAndBreakChildItems_Items,Manufacturing / BOM / sort — not built
+tbl_DYN_MakeAndBreakChildItems_MakeAndBreakInnerChildItems,Manufacturing / BOM / sort — not built
+tbl_DYN_MakeAndBreakItems,Manufacturing / BOM / sort — not built
+tbl_DYN_MakeAndBreakItems_Items,Manufacturing / BOM / sort — not built
+tbl_DYN_MakeAndBreakItems_MakeAndBreakChildItems,Manufacturing / BOM / sort — not built
+tbl_DYN_MakeAndBreaks,Manufacturing / BOM / sort — not built
+tbl_DYN_MakeAndBreaks_BusinessLocations,Manufacturing / BOM / sort — not built
+tbl_DYN_MakeAndBreaks_MadeBies,Manufacturing / BOM / sort — not built
+tbl_DYN_MakeAndBreaks_MakeAndBreakItems,Manufacturing / BOM / sort — not built
+tbl_DYN_MakeAndBreaks_Warehouses,Manufacturing / BOM / sort — not built
+tbl_DYN_MakePlanItems,Manufacturing / BOM / sort — not built
+tbl_DYN_MakePlanItems_Items,Manufacturing / BOM / sort — not built
+tbl_DYN_MakePlans,Manufacturing / BOM / sort — not built
+tbl_DYN_MakePlans_BusinessLocations,Manufacturing / BOM / sort — not built
+tbl_DYN_MakePlans_Customers,Manufacturing / BOM / sort — not built
+tbl_DYN_MakePlans_MadeBies,Manufacturing / BOM / sort — not built
+tbl_DYN_MakePlans_MakePlanItems,Manufacturing / BOM / sort — not built
+tbl_DYN_MakePlans_Statuses,Manufacturing / BOM / sort — not built
+tbl_DYN_MakePlans_Warehouses,Manufacturing / BOM / sort — not built
+tbl_DYN_Notes,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_OfferAmts,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_OfferBuyItems,Full offer engine — deferred; spot discount only
+tbl_DYN_OfferBuyItems_Items,Full offer engine — deferred; spot discount only
+tbl_DYN_OfferBXGYFrees,Full offer engine — deferred; spot discount only
+tbl_DYN_OfferBXGYFrees_OfferBuyItems,Full offer engine — deferred; spot discount only
+tbl_DYN_OfferBXGYFrees_OfferFreeItems,Full offer engine — deferred; spot discount only
+tbl_DYN_OfferDiscOnCatQPQs,Full offer engine — deferred; spot discount only
+tbl_DYN_OfferDiscOnCatQPQs_Categories,Full offer engine — deferred; spot discount only
+tbl_DYN_OfferDiscOnCatQPQs_CategoryOfferAmtQPQs,Full offer engine — deferred; spot discount only
+tbl_DYN_OfferDiscOnCats,Full offer engine — deferred; spot discount only
+tbl_DYN_OfferDiscOnCats_Categories,Full offer engine — deferred; spot discount only
+tbl_DYN_OfferDiscOnCats_CategoryOfferAmts,Full offer engine — deferred; spot discount only
+tbl_DYN_OfferDiscOnCollectionItems,Full offer engine — deferred; spot discount only
+tbl_DYN_OfferDiscOnCollectionItems_ItemCollections,Full offer engine — deferred; spot discount only
+tbl_DYN_OfferDiscOnCollectionItems_OfferAmts,Full offer engine — deferred; spot discount only
+tbl_DYN_OfferDiscOnInvAmtHolders,Full offer engine — deferred; spot discount only
+tbl_DYN_OfferDiscOnInvAmtHolders_OfferDiscOnInvAmts,Full offer engine — deferred; spot discount only
+tbl_DYN_OfferDiscOnInvAmts,Full offer engine — deferred; spot discount only
+tbl_DYN_OfferDiscOnItems,Full offer engine — deferred; spot discount only
+tbl_DYN_OfferDiscOnItems_Items,Full offer engine — deferred; spot discount only
+tbl_DYN_OfferDiscOnItems_OfferAmts,Full offer engine — deferred; spot discount only
+tbl_DYN_OfferExecutions_OfferApplieds,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_OfferFreeItemInItemGroups,Full offer engine — deferred; spot discount only
+tbl_DYN_OfferFreeItemInItemGroups_Items,Full offer engine — deferred; spot discount only
+tbl_DYN_OfferFreeItemOnInvs,Full offer engine — deferred; spot discount only
+tbl_DYN_OfferFreeItemOnInvs_OfferFreeItems,Full offer engine — deferred; spot discount only
+tbl_DYN_OfferItemQties,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_OfferItemQties_Items,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_OfferItems_Items,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Offers_AllowedCollections,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Offers_BusinessLocations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Offers_CustomerGroups,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Offers_OfferBXGYFrees,Full offer engine — deferred; spot discount only
+tbl_DYN_Offers_OfferDiscOnCatQPQs,Full offer engine — deferred; spot discount only
+tbl_DYN_Offers_OfferDiscOnCats,Full offer engine — deferred; spot discount only
+tbl_DYN_Offers_OfferDiscOnCollectionItems,Full offer engine — deferred; spot discount only
+tbl_DYN_Offers_OfferDiscOnInvAmtHolders,Full offer engine — deferred; spot discount only
+tbl_DYN_Offers_OfferDiscOnItems,Full offer engine — deferred; spot discount only
+tbl_DYN_Offers_OfferFreeItemInItemGroups,Full offer engine — deferred; spot discount only
+tbl_DYN_Offers_OfferFreeItemOnInvs,Full offer engine — deferred; spot discount only
+tbl_DYN_Offers_OfferTypes,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_OfflineObjects,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_OTPs,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_OutSmsQueues,"SMS / email — settings UI only, no send pipeline"
+tbl_DYN_OverrideResourceDatas,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_PackageDefinitionItems,Manufacturing / BOM / sort — not built
+tbl_DYN_PackageDefinitionItems_Items,Manufacturing / BOM / sort — not built
+tbl_DYN_PackageDefinitions,Manufacturing / BOM / sort — not built
+tbl_DYN_PackageDefinitions_PackageDefinitionItems,Manufacturing / BOM / sort — not built
+tbl_DYN_PaymentDetails_BankAccounts,Full FA / bank ledger — dashboard stubs only
+tbl_DYN_PaymentDetails_CreditCardTerminals,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_PaymentDetails_ExchangePurchases,Exchange purchase — deferred
+tbl_DYN_PaymentDetails_FinanceAgencies,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_PaySlips,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_PaySlips_SalaryPaids,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_PaytmTransactions,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_PenaltyDefinations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_PenaltyDefinations_CustomerGroups,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_PFLocations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_PFLocations_BusinessLocations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_PineLabsTransactions,Payment gateway / finance agency — deferred
+tbl_DYN_POItempprovePrices,Purchase orders — GRN without full PO depth
+tbl_DYN_POItempprovePrices_Items,Purchase orders — GRN without full PO depth
+tbl_DYN_POItempprovePrices_ItemTaxPerUnits,Purchase orders — GRN without full PO depth
+tbl_DYN_POItempprovePrices_Suppliers,Purchase orders — GRN without full PO depth
+tbl_DYN_POItempprovePrices_Taxdefinitions,Purchase orders — GRN without full PO depth
+tbl_DYN_POItems,Purchase orders — GRN without full PO depth
+tbl_DYN_POItems_GRNs,Purchase orders — GRN without full PO depth
+tbl_DYN_POItems_Items,Purchase orders — GRN without full PO depth
+tbl_DYN_POItems_POItemTaxes,Purchase orders — GRN without full PO depth
+tbl_DYN_POItems_PurchaseTaxStructureApplieds,Purchase orders — GRN without full PO depth
+tbl_DYN_POItems_TaxDefinitions,Purchase orders — GRN without full PO depth
+tbl_DYN_POs,Purchase orders — GRN without full PO depth
+tbl_DYN_POs_DeliveryAddresses,Purchase orders — GRN without full PO depth
+tbl_DYN_POs_POItems,Purchase orders — GRN without full PO depth
+tbl_DYN_POs_SourceAddresses,Purchase orders — GRN without full PO depth
+tbl_DYN_POs_Suppliers,Purchase orders — GRN without full PO depth
+tbl_DYN_POs_Warehouses,Purchase orders — GRN without full PO depth
+tbl_DYN_PriceLists,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_PriceLists_BusinessLocations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_PriceLists_CustomerGroups,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_PriceLists_ItemPrices,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_PrinterSettingElements,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_PrinterSettings,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_PrinterSettings_PrinterSettingElements,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_PrintNotes,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_PurchaseReturnItems_GRNBatchs,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_PurchaseReturnItems_Items,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_PurchaseReturnItems_PurchaseTaxStructureApplieds,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_PurchaseReturns_BusinessLocations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_PurchaseReturns_CashRegisters,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_PurchaseReturns_GRNs,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_PurchaseReturns_Labels,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_PurchaseReturns_PurchaseReturnItems,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_PurchaseReturns_RoundOffs,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_PurchaseReturns_Suppliers,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_PurchaseReturns_Warehouses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_QuickCurrencies,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_ReceivedPayments_FinanceAgencies,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_RecurringDefinitions,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_ResetPasswordRequests,Access-request / password-approval SMS flow — deferred
+tbl_DYN_RoundOffs,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_RoundOffs_Customers,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_RoundOffs_Employees,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_RoundOffs_Suppliers,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SalaryDeductionDefs,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryDeductionDefs_EmployeePayableAccounts,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryDeductionDefs_EmployerExpenseAccounts,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryDeductionDefs_EmployerPayableAccounts,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryDeductionDefs_Names,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryDeductionDefs_SalaryDeductionPrintableNames,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryDeductionDefs_SalaryDeductionSubParts,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryDeductionSubParts,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryDeductionSubParts_FinancialAccounts,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryDeductionSubParts_SubPartNames,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryDefDeductionValues,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryDefDeductionValues_SalaryDeductionDefs,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryDefinitions,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryDefinitions_DeductionValueses,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryDefinitions_PartValueses,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryDefinitions_SalaryRules,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryDefPartValues,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryDefPartValues_SalaryPartDefs,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryFASettings,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryPartDefs,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryPartDefs_FinancialAccounts,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryPartDefs_Names,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryPartDefs_SalaryPartPrintableNames,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryRuleDeductions,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryRuleDeductions_SalaryDeductionDefs,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryRuleParts,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryRuleParts_SalaryPartDefs,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryRules,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryRules_SalaryRuleDeductions,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryRules_SalaryRuleParts,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryStatements,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryStatements_AbsentHistories,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryStatementSheets,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryValueDeductions,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryValueDeductions_SalaryDeductionDefs,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryValueParts,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryValueParts_SalaryPartDefs,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryValues,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryValues_DeductionValueses,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryValues_PartValueses,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalaryValues_RoundOffs,HR / payroll / attendance — not in SmartPOS UI
+tbl_DYN_SalesInvoices_Attachments,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SalesInvoices_CategoryPendingDiscounts,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SalesInvoices_Coupons,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SalesInvoices_DeliveryModes,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SalesInvoices_FinanceAgencies,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SalesInvoices_InvoiceDeliveries,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SalesInvoices_LoadingDocuments,Advanced logistics — basic stock transfer only
+tbl_DYN_SalesInvoices_LoyaltySettings,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SalesInvoices_PlaceOfSupplies,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SalesInvoices_SalesInvoiceUserFieldDatas,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SalesInvoices_WooCommerceOrderDetails,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SalesReturns_BankAccounts,Full FA / bank ledger — dashboard stubs only
+tbl_DYN_SalesReturns_BankBranchs,Full FA / bank ledger — dashboard stubs only
+tbl_DYN_Schedules,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Schedules_BusinessLocations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Schedules_RecurringDefinitions,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SessionDatas,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SimpleUsers,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SmsErrorHistories,"SMS / email — settings UI only, no send pipeline"
+tbl_DYN_SMSSettingElements,"SMS / email — settings UI only, no send pipeline"
+tbl_DYN_SMSSettings,"SMS / email — settings UI only, no send pipeline"
+tbl_DYN_SMSSettings_SMSSettingElements,"SMS / email — settings UI only, no send pipeline"
+tbl_DYN_SoldPackageItems,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SoldPackageItems_Items,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SoldPackages,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SoldPackages_BusinessLocations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SoldPackages_CashRegisters,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SoldPackages_Customers,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SoldPackages_IssuedBies,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SoldPackages_PackageDefinitions,Manufacturing / BOM / sort — not built
+tbl_DYN_SoldPackages_PaymentDetails,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SoldPackages_RoundOffs,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SoldPackages_SalesInvoices,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SoldPackages_SoldPackageItems,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SortDocEntries,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SortDocEntries_Items,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SortDocEntries_SortDocumentItemBatchs,Manufacturing / BOM / sort — not built
+tbl_DYN_SortDocumentItemBatchs,Manufacturing / BOM / sort — not built
+tbl_DYN_SortDocumentItemBatchs_ItemBatchs,Manufacturing / BOM / sort — not built
+tbl_DYN_SortDocuments,Manufacturing / BOM / sort — not built
+tbl_DYN_SortDocuments_BusinessLocations,Manufacturing / BOM / sort — not built
+tbl_DYN_SortDocuments_Items,Manufacturing / BOM / sort — not built
+tbl_DYN_SortDocuments_SortDocEntries,Manufacturing / BOM / sort — not built
+tbl_DYN_SortDocuments_Suppliers,Manufacturing / BOM / sort — not built
+tbl_DYN_SortDocuments_Warehouses,Manufacturing / BOM / sort — not built
+tbl_DYN_SplitCommissionDetails,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SplitCommissionDetails_SalesExecutives,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_States,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_StickerSheetItems,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_StickerSheetItems_LayoutItems,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_StickerSheetLayouts,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_StickerSheetLayouts_StickerLayouts,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_StickerSheetLayouts_StickerSheetItems,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_StockTransactions_BusinessLocations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_StockTransactions_Items,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_StockTransactions_Warehouses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_StockTransferItemBatchs_ItemBatchs,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_StockTransferItemLists_ContainerSequences,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_StockTransferItemLists_Items,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_StockTransferItemLists_StockTransferItemBatchs,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_StockTransfers_BusinessLocations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_StockTransfers_FromCompanies,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_StockTransfers_FromWarehouses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_StockTransfers_Labels,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_StockTransfers_LoadingDocuments,Advanced logistics — basic stock transfer only
+tbl_DYN_StockTransfers_ReceivedBies,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_StockTransfers_StockTransferItemLists,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_StockTransfers_StockTransitInfos,Advanced logistics — basic stock transfer only
+tbl_DYN_StockTransfers_ToBusinessLocations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_StockTransfers_ToCompanies,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_StockTransfers_ToWarehouses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_StockTransfers_TransitStatuses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_StockTransitInfos_CourierCompanyNames,Advanced logistics — basic stock transfer only
+tbl_DYN_StockTransitInfos_DriverNames,Advanced logistics — basic stock transfer only
+tbl_DYN_StockTransitInfos_VehicleNumbers,Advanced logistics — basic stock transfer only
+tbl_DYN_StoreCreditTransactions,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_StoreCreditTransactions_BusinessLocations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_StoreCreditTransactionTraces,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SupplierCreditNotes,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SupplierCreditNotes_BusinessLocations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SupplierCreditNotes_Suppliers,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SupplierPayments_BankAccounts,Full FA / bank ledger — dashboard stubs only
+tbl_DYN_SupplierPayments_BankBranchs,Full FA / bank ledger — dashboard stubs only
+tbl_DYN_SupplierPayments_BusinessLocations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SupplierPayments_CashRegisters,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SupplierPayments_Suppliers,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Suppliers_Addresses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Suppliers_Attachments,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Suppliers_Customers,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Suppliers_SupplierUserFieldDatas,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Suppliers_Warehouses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SysEventLogs,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_SysEvents,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_TallyLogEntries,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_TallyLogs,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_TallyLogs_TallyLogEntries,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Taxdefinitions_TaxOverrides,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_TaxOverrides_BusinessLocations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_TaxStructureElements_TaxDefinitions,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_TaxStructures_TaxStructureElements,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Tickets,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Tickets_AssignedBies,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Tickets_AssignedTos,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Tickets_Attachments,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Tickets_LastUpdatedBies,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Tickets_TicketCreatedBies,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Tickets_TicketLeads,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Tickets_TicketNotes,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Tickets_TicketStatuses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Tickets_TicketTypes,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_TimeTokenDefs,Token printing — not built
+tbl_DYN_TimeTokens,Token printing — not built
+tbl_DYN_TimeTokens_BusinessLocations,Token printing — not built
+tbl_DYN_TimeTokens_CashRegisters,Token printing — not built
+tbl_DYN_TimeTokens_CreatedBies,Token printing — not built
+tbl_DYN_TimeTokens_Customers,Token printing — not built
+tbl_DYN_TimeTokens_InvoiceItems,Token printing — not built
+tbl_DYN_TimeTokens_Items,Token printing — not built
+tbl_DYN_TimeTokens_TimeTokenUserFieldDatas,Token printing — not built
+tbl_DYN_TimeTokenUserFieldDatas,Token printing — not built
+tbl_DYN_TimeTokenUserFieldDefinitions,Token printing — not built
+tbl_DYN_TransferDocumentElements_CurrencySubTypes,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_TransferDocumentElements_CurrencyTypes,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_TransferDocuments_BankAccounts,Full FA / bank ledger — dashboard stubs only
+tbl_DYN_TransferDocuments_BusinessLocations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_TransferDocuments_Cheques,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_UserFieldDatas,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_UserFieldDatas_ufBrands,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_UserFieldDatas_ufTypes,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_UserFieldDefinitions,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_VisitItems,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_VisitItems_Items,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_VisitItems_SoldPackages,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Visits,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Visits_Appointments,Appointments — not built
+tbl_DYN_Visits_CancellationReasons,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Visits_CashRegisters,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Visits_NoShowReasons,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Visits_Referrals,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Visits_SalesInvoices,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Visits_SysStatuses,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Visits_VisitItems,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Warehouses_BusinessLocations,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Warehouses_Customers,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_WhatsAppMessageLogs,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_WishlistItems,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_WishlistItems_Items,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Wishlists,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Wishlists_Customers,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_Wishlists_WishlistItems,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_WooCommerceOrderDetails,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_WorkBreaks,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_WorkShifts,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_WorkShifts_WorkBreaks,Not required by current SmartPOS screens (outside feature subset)
+tbl_DYN_ZATCAEInvoiceLogs,E-invoice / ZATCA — not built
+tbl_OM_DBActions,Original OM metadata — not required in SmartPOS DB
+tbl_OM_DBDeleteActions,Original OM metadata — not required in SmartPOS DB
+tbl_OM_ObjAttributes,Original OM metadata — not required in SmartPOS DB
+tbl_OM_ObjectListDefinitions,Original OM metadata — not required in SmartPOS DB
+tbl_OM_Objects,Original OM metadata — not required in SmartPOS DB
+tbl_OM_SchemaActions,Original OM metadata — not required in SmartPOS DB
+tbl_OM_Settings,Original OM metadata — not required in SmartPOS DB
+tbl_OM_Version,Original OM metadata — not required in SmartPOS DB

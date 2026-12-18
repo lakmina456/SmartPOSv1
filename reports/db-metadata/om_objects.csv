@@ -1,0 +1,316 @@
+ObjectName|Description|IsTopLevelObject|UniqueFields|IndexFields|SortOrder|AutoCompleteParams|CanHaveCollection|YearEndAction|Version
+----------|-----------|----------------|------------|-----------|---------|------------------|-----------------|-------------|-------
+AbsentHistory|This is a test description|0|NULL|NULL||NULL|NULL|NULL|2
+AccessRequest|This is a test description|1||NULL|NULL|NULL|NULL|NULL|5
+AccessRight|This is a test description|1||NULL|NULL|NULL|NULL|NULL|3
+AccountGroup|This is a test description|1||NULL||NULL|NULL|NULL|3
+ActiveLogin|This is a test description|1|Login,SessionKey|SessionKey|NULL|NULL|NULL|NULL|5
+AdditionalImage|This is a test description|1||NULL||NULL|NULL|NULL|2
+AdditionalReceipts|This is a test description|0||NULL||NULL|NULL|NULL|15
+Address|This is a test description|0||NULL||NULL|NULL|NULL|11
+AlternateBarcode|This is a test description|0|Barcode|NULL||NULL|NULL|NULL|3
+AMC|This is a test description|1||NULL||NULL|NULL|NULL|4
+AMCHistory|This is a test description|0||NULL||NULL|NULL|NULL|1
+AppliedItem|This is a test description|0||NULL||NULL|NULL|NULL|12
+AppliedItemBatch|This is a test description|0||NULL||NULL|NULL|NULL|2
+Appointment|This is a test description|1||StartDateTime,EndDateTime;Prefix,AbsNumber,Id;AppointmentNumber||ObjectListName=AppointmentListForReport;ObjectListNameToBrowse=AppointmentListForReport;TextConditionFieldName=AppointmentNumber;TextValueFieldName=AppointmentNumber|NULL|NULL|28
+AppointmentItem|This is a test description|0||NULL||NULL|NULL|NULL|3
+AppointmentUserFieldData|This is a test description|1||NULL||NULL|NULL|NULL|1
+AppointmentUserFieldDefinition|This is a test description|1|FieldName|NULL||NULL|NULL|NULL|2
+Attachment|Store all requirement documents|1|NULL|NULL|UploadDate desc|NULL|NULL|NULL|1
+BankAccount|This is a test description|0||NULL|NULL|NULL|NULL|NULL|5
+BankBranch|This is a test description|1||NULL|NULL|NULL|NULL|NULL|7
+BankReconciliation|This is a test description|1||NULL||ObjectListName=BankReconciliationList;ObjectListNameToBrowse=BankReconciliationList;TextConditionFieldName=BankReconciliation.ReconciliationCode;TextValueFieldName=BankReconciliation.ReconciliationCode|NULL|NULL|7
+Barcode|This is a test description|1||NULL||NULL|NULL|NULL|5
+BoltTransaction|This is a test description|1||NULL||NULL|NULL|NULL|1
+BOMItem|This is a test description|0|NULL|NULL|NULL|NULL|NULL|NULL|7
+BOMItemBatch|This is a test description|0||NULL||NULL|NULL|NULL|1
+BusinessLocation|This is a test description|1|LocationName|NULL|LocationName|ObjectListName=BusinessLocationLookupList;ObjectListNameToBrowse=BusinessLocationListForGrid;TextConditionFieldName=LocationName;TextValueFieldName=LocationName|NULL|NULL|65
+Captcha|This is a test description|1||NULL||NULL|NULL|NULL|1
+CashRegister|This is a test description|0|NULL|ClientKey|NULL|ObjectListName=CashRegisterListForReport;ObjectListNameToBrowse=CashRegisterListForReport;TextConditionFieldName=CashRegister.Name;TextValueFieldName=CashRegister.Name|NULL|NULL|30
+CashRegisterTrace|This is a test description|1||InvoiceIdNumber||NULL|NULL|NULL|8
+CashRegisterTransaction|This is a test description|0|NULL|NULL|NULL|NULL|NULL|NULL|8
+Category|This is a test description|1|Name|NULL||ObjectListName=CategoryList;ObjectListNameToBrowse=CategoryList;TextConditionFieldName=Category.Name;TextValueFieldName=Category.Name|NULL|NULL|12
+CategoryOfferAmt|This is a test description|0||NULL||NULL|NULL|NULL|1
+CategoryOfferAmtQPQ|This is a test description|0||NULL||NULL|NULL|NULL|1
+CategoryPendingDiscount|This is a test description|0||NULL|NULL|NULL|NULL|NULL|6
+ChangePriceDocument|This is a test description|1||NULL|NULL|ObjectListName=ChangePriceDocumentLookupList;ObjectListNameToBrowse=ChangePriceDocumentList;TextConditionFieldName=ChangePriceNumber;TextValueFieldName=ChangePriceNumber|NULL|NULL|2
+ChangePriceItem|This is a test description|0||NULL||NULL|NULL|NULL|1
+Channel|This is a Channel|1||NULL||ObjectListName=ChannelList;ObjectListNameToBrowse=ChannelList;TextConditionFieldName=Name;TextValueFieldName=Name|NULL|NULL|1
+CheckInOut|This is a test description|1||NULL||NULL|NULL|NULL|4
+Cheque|This is a test description|1||NULL|NULL|ObjectListName=ChequeList;ObjectListNameToBrowse=ChequeList;TextConditionFieldName=ChequeNumber;TextValueFieldName=ChequeNumber|NULL|NULL|13
+ChequeHistory|This is a test description|0||NULL|NULL|NULL|NULL|NULL|2
+ChequeInvoice|This is a test description|0||NULL|NULL|NULL|NULL|NULL|2
+CINote|This is a test description|0||NULL||NULL|NULL|NULL|1
+CIStockTransaction|This is a test description|1||NULL||NULL|NULL|NULL|2
+CIWorkflowTransaction|This is a test description|1||NULL||NULL|NULL|NULL|4
+ClosedDatabaseHistory|This is a test description|1|NULL|NULL|NULL|NULL|NULL|NULL|1
+Code|This is a test description|1||NULL||NULL|NULL|NULL|6
+Collection|This is a test description|1||NULL||NULL|NULL|NULL|5
+CollectionOfferCache|This is a test description|1||CollectionOfferId,ItemId||NULL|NULL|NULL|1
+Company|This is a test description|1||NULL||ObjectListName=CompanyLookUpList;ObjectListNameToBrowse=CompanyLookUpList;TextConditionFieldName=CompanyName;TextValueFieldName=CompanyName|NULL|NULL|16
+Computer|This is a test description|1|Name;IPAddress|NULL|NULL|NULL|NULL|NULL|2
+ComputerGroup|This is a test description|1|Name|NULL|NULL|NULL|NULL|NULL|2
+ConfigSetting|This is a test description|1||NULL|NULL|NULL|NULL|NULL|10
+Contact|This is a test description|0||UniquePhoneNumber||NULL|NULL|NULL|4
+Container|This is a test description|1|Number|NULL||NULL|NULL|NULL|5
+ContainerSequence|This is a test description|1||NULL||ObjectListName=ContainerSequenceListForReport;ObjectListNameToBrowse=ContainerSequenceListForReport;TextConditionFieldName=ContainerSequence.ContainerSequenceNumber;TextValueFieldName=ContainerSequence.ContainerSequenceNumber|NULL|NULL|5
+Coupon|This is a test description|1|CouponNumber|NULL||ObjectListName=CouponList;ObjectListNameToBrowse=CouponList;TextConditionFieldName=Coupon.CouponNumber;TextValueFieldName=Coupon.CouponNumber|NULL|NULL|11
+CouponPrintLayout|This is a test description|1||NULL|NULL|NULL|NULL|NULL|2
+CouponPrintlayoutItem|This is a test description|0||NULL|NULL|NULL|NULL|NULL|1
+CouponUsageHistory|This is a test description|0||NULL||NULL|NULL|NULL|2
+CreditCardSlip|This is a test description|1||NULL||NULL|NULL|NULL|21
+CreditCardTerminal|This is a test description|1||NULL||ObjectListName=CreditCardTerminalList;ObjectListNameToBrowse=CreditCardTerminalList;TextConditionFieldName=CreditCardTerminal.Name;TextValueFieldName=CreditCardTerminal.Name|NULL|NULL|5
+CRMAddress|This is a test description|0||NULL|NULL|NULL|NULL|NULL|1
+CRMAttachment|Store all requirement documents|0|NULL|NULL|UploadDate desc|NULL|NULL|NULL|1
+CRMContact|This is a test description|0||NULL|Name|NULL|NULL|NULL|1
+CRMNote|This is a test description|1||NULL|NoteCreationDate Desc|NULL|NULL|NULL|2
+CRSession|This is a test description|1|NULL|NULL|NULL|ObjectListName=CRSessionList;ObjectListNameToBrowse=CRSessionList;TextConditionFieldName=CRSession.Id;TextValueFieldName=CRSession.Id|NULL|NULL|7
+Customer|This is a test description|1||CustomerCode;Prefix,AbsNumber,Id||ObjectListName=CustomerLookupList;ObjectListNameToBrowse=CustomerLookupList;TextConditionFieldName=Name;TextValueFieldName=Name|1|NULL|77
+CustomerDisplaySettings|This is a test description|1|NULL|NULL|NULL|NULL|NULL|NULL|13
+CustomerGroup|This is a test description|1|Name|NULL||ObjectListName=CustomerGroupList;ObjectListNameToBrowse=CustomerGroupList;TextConditionFieldName=Name;TextValueFieldName=Name|NULL|NULL|3
+CustomerItem|This is a test description|1||NULL||ObjectListName=CustomerItemSimpleList;ObjectListNameToBrowse=CustomerItemSimpleList;TextConditionFieldName=ItemCode;TextValueFieldName=ItemCode|NULL|NULL|7
+CustomerItemUserFieldData|This is a test description|1||NULL||NULL|NULL|NULL|1
+CustomerItemUserFieldDefinition|This is a test description|1|FieldName|NULL||NULL|NULL|NULL|1
+CustomerReceipt|This is a test description|1||NULL||ObjectListName=CustomerReceiptListForReport;ObjectListNameToBrowse=CustomerReceiptListForReport;TextConditionFieldName=DocumentNumber;TextValueFieldName=DocumentNumber|NULL|NULL|4
+CustomerReceiptItem|This is a test description|1||NULL||NULL|NULL|NULL|4
+CustomerUserFieldData|This is a test description|1||NULL||NULL|NULL|NULL|2
+CustomerUserFieldDefinition|This is a test description|1|FieldName|NULL||NULL|NULL|NULL|5
+DailyAttendanceInOut|This is a test description|1|NULL|NULL||NULL|NULL|NULL|1
+DailyAttendanceRecord|This is a test description|1|NULL|NULL||NULL|NULL|NULL|1
+DailyAttendanceSheet|This is a test description|1|NULL|NULL||NULL|NULL|NULL|1
+Dashboard|This is a test description|1||NULL||NULL|NULL|NULL|1
+DataFile|This is a test description|1||NULL|FilePath|NULL|NULL|NULL|2
+DataMovementRecord|This is a test description|1||NULL|NULL|NULL|NULL|NULL|3
+DBConnection||1|SessionKey|NULL|NULL|NULL|NULL|NULL|4
+DeliveryCharge|This is a test descriptionts|0|NULL|NULL||NULL|NULL|NULL|1
+DeliveryPincode|This is a test descriptionts|1|NULL|NULL||NULL|NULL|NULL|2
+DiningTable|This is a test description|1||NULL||ObjectListName=DiningTableLookupList;ObjectListNameToBrowse=DiningTableLookupList;TextConditionFieldName=TableNumber;TextValueFieldName=TableNumber|NULL|NULL|7
+DrillDownReport|This is a test description|1|Name||Name|NULL|NULL|NULL|3
+EInvoiceLog|This is a test description|1||NULL||NULL|NULL|NULL|12
+EmailSetting|This is a test description|1||NULL||NULL|NULL|NULL|6
+EmailSettingGroup|This is a test description|1||NULL||NULL|NULL|NULL|1
+EmailTemplate|This is a test description|1||NULL||NULL|NULL|NULL|11
+EmailTemplateSetting|This is a test description|1||NULL||NULL|NULL|NULL|1
+Employee|This is a test description|1|EmployeeCode|LoginId|NULL|ObjectListName=EmployeeLookupList;ObjectListNameToBrowse=EmployeeLookupList;TextConditionFieldName=Name;TextValueFieldName=Name|NULL|NULL|72
+EmployeeBackendAccount|This is a test description|1||NULL|NULL|NULL|NULL|NULL|1
+EmployeeNomineeDetails|This is a test description|0|NULL|NULL|NULL|NULL|NULL|NULL|1
+EmployeeQualification|This is a test description|0||NULL|NULL|NULL|NULL|NULL|1
+EmployeeResignationDetails|This is a test description|1|NULL|NULL||NULL|NULL|NULL|1
+EmployeeUserFieldData|This is a test description|1||NULL||NULL|NULL|NULL|1
+EmployeeUserFieldDefinition|This is a test description|1|FieldName|NULL||NULL|NULL|NULL|2
+Enquiry|This object handles the Enquiry|1|EnquiryNumber|NULL||NULL|NULL|NULL|2
+EnquiryUserFieldData|This is a test description|1||NULL||NULL|NULL|NULL|1
+EnquiryUserFieldDefinition|This is a test description|1|FieldName|NULL||NULL|NULL|NULL|2
+Entity|This is a test description|1|NULL|NULL||NULL|NULL|NULL|2
+EventQueueItem|This object describes the SysEvent|1||QueueDateTime||NULL|NULL|NULL|3
+ExchangePurchase|This is a test description|1||NULL||NULL|NULL|NULL|8
+ExchangePurchaseItem|This is a test description|0||NULL||NULL|NULL|NULL|7
+FA|This is a test description|1|AccountName|NULL|NULL|ObjectListName=FALookupList;ObjectListNameToBrowse=FADisplayList;TextConditionFieldName=AccountName;TextValueFieldName=AccountName|NULL|NULL|20
+FASetting|This is a test description|1|NULL|NULL||NULL|NULL|NULL|3
+FATrace|This is a test description|1||InvoiceIdNumber;PaymentDetailIdNumber;RIEIdNumber||NULL|NULL|NULL|11
+FATransaction|This is a test description|1|NULL|NULL|NULL|NULL|NULL|NULL|20
+FATransactionDocument|This is a test description|1|NULL|        
+        TransactionNumber,Id,DocumentNumber,IsSimpleDocument;        
+        |NULL|ObjectListName=FATransactionsDocumentlookUpList;ObjectListNameToBrowse=FATransactionsDocumentlookUpList;TextConditionFieldName=DocumentNumber;TextValueFieldName=DocumentNumber|NULL|NULL|6
+FAUserFieldData|This is a test description|1||NULL||NULL|NULL|NULL|1
+FAUserFieldDefinition|This is a test description|1|FieldName|NULL||NULL|NULL|NULL|1
+FilterHeirarchy|This is a test description|1||NULL||NULL|NULL|NULL|5
+FilterHeirarchyElement|This is a test description|0||NULL||NULL|NULL|NULL|7
+FinanceAgency|This is a test description|1|Name|NULL|NULL|NULL|NULL|NULL|13
+FoodCoupon|This is a test description|1||NULL|NULL|NULL|NULL|NULL|1
+Functionality|This is a test description|1|Name|IsObject,LastUpdateDate,Id|NULL|NULL|NULL|NULL|27
+FunctionalityGroup|This is a test description|1|Name|NULL|NULL|NULL|NULL|NULL|5
+GatewayTransaction|This is a test description|1||NULL||NULL|NULL|NULL|3
+GiftCardDetail|This is a test description|1||NULL||ObjectListName=GiftCardList;ObjectListNameToBrowse=GiftCardList;TextConditionFieldName=GiftCardNumber;TextValueFieldName=GiftCardNumber|NULL|NULL|15
+GraphDef|This is a test description|1|Name||Name|NULL|NULL|NULL|5
+GraphGroup|This is a test description|1||NULL|Name|NULL|NULL|NULL|1
+GRN|This is a test description|1||date desc,id||ObjectListName=GRNLookupList;ObjectListNameToBrowse=GRNList;TextConditionFieldName=Number;TextValueFieldName=Number|NULL|NULL|75
+GRNBatch|This is a test description|0||NULL||NULL|NULL|NULL|2
+GRNItem|This is a test description|0||NULL||NULL|NULL|NULL|66
+GRNPaymentDetail|This is a test description|0||NULL||NULL|NULL|NULL|6
+HelperNote|This is a test description|1||NULL||NULL|NULL|NULL|1
+Holiday|This is a test description|0||NULL||NULL|NULL|NULL|3
+HolidaySchedule|This is a test description|1||NULL||NULL|NULL|NULL|1
+InSmsHistory|This object handles the Application|1||NULL||NULL|NULL|NULL|5
+InvoiceDelivery|This is a test description|1||NULL||NULL|NULL|NULL|3
+InvoiceItem|This is a test description|1||ItemCreationDate||NULL|NULL|NULL|130
+InvoiceItemBatch|This is a test description|0||NULL||NULL|NULL|NULL|2
+IssuedCheque|This is a test description|1||NULL|NULL|ObjectListName=IssuedChequeList;ObjectListNameToBrowse=IssuedChequeList;TextConditionFieldName=ChequeNumber;TextValueFieldName=ChequeNumber|NULL|NULL|18
+Item|This is a test description|1|Name,Barcode|Barcode;DisplayIndex;Name,Id;SimpleName||ObjectListName=ItemLookupList;ObjectListNameToBrowse=ItemList;TextConditionFieldName=Name;TextValueFieldName=Name|1|NULL|139
+ItemBatch|This is a test description|1||NULL||NULL|NULL|NULL|7
+ItemLocation|This is a test description|1|NULL|NULL||NULL|NULL|NULL|3
+ItemPrice|This is a test description|0||NULL||NULL|NULL|NULL|3
+ItemPriceDetail|This is a test description|0||NULL||NULL|NULL|NULL|11
+ItemPriceHistory|This is a test description|0||NULL||NULL|NULL|NULL|7
+ItemSortDefinition|This is a test description|0|NULL|NULL|NULL|NULL|NULL|NULL|2
+ItemSortEntry|This is a test description|0|NULL|NULL|NULL|NULL|NULL|NULL|3
+JIOActivationCode|This is a test description|1||ModificationDate||NULL|NULL|NULL|2
+JIOTransaction|This is a test description|1||ModificationDate||NULL|NULL|NULL|6
+KOT|This is a test description|1||NULL||ObjectListName=KOTList;ObjectListNameToBrowse=KOTList;TextConditionFieldName=KOTNumber;TextValueFieldName=KOTNumber|NULL|NULL|4
+KOTItem|This is a test description|0||NULL||NULL|NULL|NULL|1
+Label|This is a test description|1||NULL|NULL|ObjectListName=LabelLookupList;ObjectListNameToBrowse=LabelList;TextConditionFieldName=Label.LabelNumber;TextValueFieldName=Label.LabelNumber|NULL|NULL|13
+LabelPrintLayout|This is a test description|1||NULL|NULL|NULL|NULL|NULL|1
+LabelPrintlayoutItem|This is a test description|0||NULL|NULL|NULL|NULL|NULL|2
+Lead|This is a Lead|1||NULL|LastUpdatedDate desc|NULL|NULL|NULL|5
+LeadUserFieldData|This is a test description|1||NULL||NULL|NULL|NULL|1
+LeadUserFieldDefinition|This is a test description|1|FieldName|NULL||NULL|NULL|NULL|2
+LeaveAccount|This is a test description|0|NULL|NULL||NULL|NULL|NULL|2
+LeaveDetails|This is a test description|0|NULL|NULL||NULL|NULL|NULL|2
+LeaveHistory|This is a test description|0|NULL|NULL||NULL|NULL|NULL|3
+LeavesDefinition|This is a test description|1|NULL|NULL||NULL|NULL|NULL|2
+LoadingDocument|This is a test description|1||NULL||ObjectListName=LoadingDocumentLookupList;ObjectListNameToBrowse=LoadingDocumentLookupList;TextConditionFieldName=DocumentNumber;TextValueFieldName=DocumentNumber|NULL|NULL|9
+LoadingDocumentItem|This is a test description|0||NULL||NULL|NULL|NULL|4
+LoggedInCompany|This is a test description|1||SessionKey; SessionKey, CompanyId||NULL|NULL|NULL|6
+Login|This is a test description|1|Login|NULL|NULL|ObjectListName=LoginListWithEmployeeName;ObjectListNameToBrowse=LoginListWithEmployeeName;TextConditionFieldName=Login;TextValueFieldName=Login|NULL|NULL|9
+LoginGroup|This is a test description|1|Name,AppLevelId|NULL|NULL|NULL|NULL|NULL|12
+LoginSetting|This is a test description|1|SettingName|NULL|NULL|NULL|NULL|NULL|2
+LookupList|This is a test description|1|Name|NULL|NULL|NULL|NULL|NULL|6
+LookupValue|This is a test description|0||
+        Name+Id,SystemName,SortIndex;
+        SystemName;
+        Id,Name;
+        SortIndex;
+        |Name|ObjectListName=SimpleLookupValueList;ObjectListNameToBrowse=SimpleLookupValueList;TextConditionFieldName=Name;TextValueFieldName=Name|NULL|NULL|13
+LowWaterMark|This is a test description|0||NULL||NULL|NULL|NULL|8
+LoyaltyExpirationAndRedemptionSetting|This is a test description|1||NULL|NULL|NULL|NULL|NULL|4
+LoyaltyPointsFlatRange|This is a test description|0||NULL|MinimumAmountForFlatPoints|NULL|NULL|NULL|6
+LoyaltyPointsInvoiceRange|This is a test description|0||NULL|MinimumAmountForLoyalty|NULL|NULL|NULL|7
+LoyaltySetting|This is a test description|1||NULL|StartDate|NULL|NULL|NULL|19
+LoyaltyTransaction|This is a test description|0||NULL||NULL|NULL|NULL|8
+LoyaltyTransactionTrace|This is a test description|1||NULL||NULL|NULL|NULL|3
+MakeAndBreak|This is a test description|1||NULL|NULL|NULL|NULL|NULL|27
+MakeAndBreakChildItem|This is a test description|0|NULL|NULL|NULL|NULL|NULL|NULL|4
+MakeAndBreakItem|This is a test description|0||NULL||NULL|NULL|NULL|8
+MakePlan|This is a test description|1||NULL||ObjectListName=MakePlanLookupList;ObjectListNameToBrowse=MakePlanList;TextConditionFieldName=MakePlanNumber;TextValueFieldName=MakePlanNumber|NULL|NULL|8
+MakePlanItem|This is a test description|0||NULL|NULL|NULL|NULL|NULL|2
+Note|This is a test description|1||NULL||NULL|NULL|NULL|6
+Offer|This is a test description|1||NULL||ObjectListName=OfferLookupListForReport;ObjectListNameToBrowse=OfferLookupListForReport;TextConditionFieldName=OfferName;TextValueFieldName=OfferName|NULL|NULL|31
+OfferAmt|This is a test description|0||NULL||NULL|NULL|NULL|3
+OfferBuyItem|This is a test description|0||NULL||NULL|NULL|NULL|3
+OfferBXGYFree|This is a test description|0||NULL||NULL|NULL|NULL|3
+OfferDiscOnCat|This is a test description|0||NULL||NULL|NULL|NULL|4
+OfferDiscOnCatQPQ|This is a test description|0||NULL||NULL|NULL|NULL|4
+OfferDiscOnCollectionItem|This is a test description|0||NULL||NULL|NULL|NULL|3
+OfferDiscOnInvAmt|This is a test description|0||NULL||NULL|NULL|NULL|2
+OfferDiscOnInvAmtHolder|This is a test description|0||NULL||NULL|NULL|NULL|2
+OfferDiscOnItem|This is a test description|0||NULL||NULL|NULL|NULL|2
+OfferExecution|This is a test description|0||NULL||NULL|NULL|NULL|17
+OfferFreeItemInItemGroup|This is a test description|0||NULL||NULL|NULL|NULL|1
+OfferFreeItemOnInv|This is a test description|0||NULL||NULL|NULL|NULL|3
+OfferItem|This is a test description|0||NULL||NULL|NULL|NULL|5
+OfferItemQty|This is a test description|0||NULL||NULL|NULL|NULL|2
+OfflineObject|This is a test description|1||NULL||NULL|NULL|NULL|2
+OTP|This is a test description|1||NULL||NULL|NULL|NULL|4
+OutSmsQueue|Queue of outgoing SMSes|1||SentDateTime+Id||NULL|NULL|NULL|10
+OverrideResourceData|This is a test description|1|ResourceName|NULL||NULL|NULL|NULL|3
+PackageDefinition|This is a test description|1|Name|NULL||NULL|NULL|NULL|7
+PackageDefinitionItem|This is a test description|1||NULL||NULL|NULL|NULL|7
+Password|This is a test description|1|Name|NULL|NULL|NULL|NULL|NULL|2
+PaymentDetail|This is a test description|1||NULL||NULL|NULL|NULL|25
+PaySlip|This is a test description|0|NULL|NULL||NULL|NULL|NULL|5
+PaytmTransaction|This is a test description|1||ModificationDate||NULL|NULL|NULL|18
+PenaltyDefination|This is a test description|1||NULL||NULL|NULL|NULL|1
+PFLocation|This is a test description|1|Name|NULL|NULL|NULL|NULL|NULL|1
+PineLabsTransaction|This is a test description|1||NULL||NULL|NULL|NULL|2
+PO|This is a test description|1||PODate desc,id|NULL|ObjectListName=POLookupList;ObjectListNameToBrowse=POList;TextConditionFieldName=PONumber;TextValueFieldName=PONumber|NULL|NULL|21
+POItem|This is a test description|0||NULL|NULL|NULL|NULL|NULL|27
+POItempprovePrice|This is a test description|1||NULL|NULL|NULL|NULL|NULL|3
+PriceList|This is a test description|1||NULL||ObjectListName=PriceLookupList;ObjectListNameToBrowse=PriceLookupList;TextConditionFieldName=Name;TextValueFieldName=Name|NULL|NULL|11
+PrinterSetting|This is a test description|1||NULL||NULL|NULL|NULL|3
+PrinterSettingElement|This is a test description|0||NULL||NULL|NULL|NULL|1
+PrintNote|This is a test description|1||NULL||NULL|NULL|NULL|3
+PurchaseReturn|This is a test description|1||date desc,id||ObjectListName=PurchaseReturnLookupList;ObjectListNameToBrowse=PurchaseReturnList;TextConditionFieldName=Number;TextValueFieldName=Number|NULL|NULL|36
+PurchaseReturnItem|This is a test description|0||NULL||NULL|NULL|NULL|39
+QuickCurrency|This is a test description|1||CashRegisterNumber;CurrencyTypeNumber;CurrencySubTypeNumber;ModificationDate||NULL|NULL|NULL|3
+QuickStock|This is a test description|1||CompanyNumber;WarehouseNumber;ItemNumber;ModificationDate||NULL|NULL|NULL|7
+ReceivedPayment|This is a test description|1||NULL|NULL|ObjectListName=ReceivedPaymentLookupList;ObjectListNameToBrowse=ReceivedPaymentList;TextConditionFieldName=ReceivedPayment.Id;TextValueFieldName=ReceivedPayment.ReceivedPaymentNumber|NULL|NULL|35
+RecurringDefinition|This object describes the scheduler|0||NULL||NULL|NULL|NULL|7
+ReportDef|This is a test description|1|Name|LastRunDate,RunCount,Name;RunCount|Name|NULL|NULL|NULL|41
+ReportGroup|This is a test description|1||NULL|Name|NULL|NULL|NULL|6
+ResetPasswordRequest|This is a test description|1|Email|NULL||NULL|NULL|NULL|1
+RoundOff|This is a test description|0||NULL||NULL|NULL|NULL|6
+SalaryDeductionDef|This is a test description|1|Name.Id|NULL||NULL|NULL|NULL|4
+SalaryDeductionSubPart|This is a test description|0|NULL|NULL||NULL|NULL|NULL|2
+SalaryDefDeductionValue|This is a test description|0|NULL|NULL||NULL|NULL|NULL|2
+SalaryDefinition|This is a test description|0|NULL|NULL||NULL|NULL|NULL|2
+SalaryDefPartValue|This is a test description|0|NULL|NULL||NULL|NULL|NULL|2
+SalaryFASetting|This is a test description|1|NULL|NULL||NULL|NULL|NULL|1
+SalaryPartDef|This is a test description|1|Name.Id|NULL||NULL|NULL|NULL|3
+SalaryRule|This is a test description|1|NULL|NULL||NULL|NULL|NULL|2
+SalaryRuleDeduction|This is a test description|0|NULL|NULL||NULL|NULL|NULL|1
+SalaryRulePart|This is a test description|0|NULL|NULL||NULL|NULL|NULL|1
+SalaryStatement|This is a test description|0|NULL|NULL||NULL|NULL|NULL|3
+SalaryStatementSheet|This is a test description|0|NULL|NULL||NULL|NULL|NULL|1
+SalaryValue|This is a test description|0|NULL|NULL||NULL|NULL|NULL|2
+SalaryValueDeduction|This is a test description|0|NULL|NULL||NULL|NULL|NULL|1
+SalaryValuePart|This is a test description|0|NULL|NULL||NULL|NULL|NULL|1
+SalesInvoice|This is a test description|1||
+        date desc,id;
+        Prefix,AbsNumber,Id;
+        InvNumber;
+        RefrencePrefix,RefrenceAbsNumber,Id;
+        InvoiceRefrenceNumber;
+        Status,Creator,Id;
+        EstimatePrefix, EstimateAbsNumber;
+        EstimateInvNumber;
+   ||ObjectListName=SalesInvoiceListForReport;ObjectListNameToBrowse=SalesInvoiceListForReport;TextConditionFieldName=InvNumber;TextValueFieldName=InvNumber|NULL|NULL|158
+SalesInvoiceUserFieldData|This is a test description|1||NULL||NULL|NULL|NULL|1
+SalesInvoiceUserFieldDefinition|This is a test description|1|FieldName|NULL||NULL|NULL|NULL|1
+SalesReturn|This is a test description|1||date desc,id||ObjectListName=SalesReturnLookupList;ObjectListNameToBrowse=SalesReturnList;TextConditionFieldName=Number;TextValueFieldName=Number|NULL|NULL|45
+Schedule|This object describes the scheduler|1||NULL||NULL|NULL|NULL|26
+SessionData|This is a test description|1||SessionKey;SessionKey,DataName||NULL|NULL|NULL|3
+SimpleUser|This is a test description|1|Login|NULL|NULL|NULL|NULL|NULL|4
+SmsErrorHistory|Errors occured during SMS Sending|1||NULL||NULL|NULL|NULL|5
+SMSSetting|This is a test description|1||NULL||NULL|NULL|NULL|1
+SMSSettingElement|This is a test description|0||NULL||NULL|NULL|NULL|1
+SoldPackage|This is a test description|1||NULL||ObjectListName=SoldPackageLookupList;ObjectListNameToBrowse=SoldPackageLookupList;TextConditionFieldName=Number;TextValueFieldName=Number|NULL|NULL|18
+SoldPackageItem|This is a test description|0||NULL||NULL|NULL|NULL|4
+SortDocEntry|This is a test description|0|NULL|NULL|NULL|NULL|NULL|NULL|5
+SortDocument|This is a test description|1||NULL||ObjectListName=SortDocumentList;ObjectListNameToBrowse=SortDocumentList;TextConditionFieldName=DocumentNumber;TextValueFieldName=DocumentNumber|NULL|NULL|12
+SortDocumentItemBatch|This is a test description|0||NULL||NULL|NULL|NULL|1
+SplitCommissionDetail|This is a test description|0||||NULL|NULL|NULL|2
+State|This is a test description|1||NULL||NULL|NULL|NULL|2
+StickerSheetItem|This is a test description|0||NULL|NULL|NULL|NULL|NULL|7
+StickerSheetLayout|This is a test description|1||NULL|NULL|NULL|NULL|NULL|6
+StockTrace|This is a test description|1||InvoiceIdNumber;RIEIdNumber||NULL|NULL|NULL|9
+StockTransaction|This is a test description|1||ModificationDate||NULL|NULL|NULL|18
+StockTransfer|This is a test description|1||NULL||ObjectListName=StockTransferLookupList;ObjectListNameToBrowse=StockTransferList;TextConditionFieldName=Number;TextValueFieldName=Number|NULL|NULL|35
+StockTransferItemBatch|This is a test description|0||NULL||NULL|NULL|NULL|2
+StockTransferItemList|This is a test description|0||NULL||NULL|NULL|NULL|19
+StockTransitInfo|This is a test description|0||NULL||NULL|NULL|NULL|4
+StoreCreditTransaction|This is a test description|0|NULL|NULL|NULL|NULL|NULL|NULL|5
+StoreCreditTransactionTrace|This is a test description|1||NULL||NULL|NULL|NULL|4
+Supplier|This is a test description|1|SupplierCode|NULL||ObjectListName=SupplierLookupList;ObjectListNameToBrowse=SupplierLookupList;TextConditionFieldName=Name;TextValueFieldName=Name|NULL|NULL|38
+SupplierCreditNote|This is a test description|1||NULL||ObjectListName=SupplierCreditNoteLookUpList;ObjectListNameToBrowse=SupplierCreditNoteLookUpList;TextConditionFieldName=Number;TextValueFieldName=Number|NULL|NULL|11
+SupplierPayment|This is a test description|1||NULL||ObjectListName=SupplierPaymentLookupList;ObjectListNameToBrowse=SuppliersPaymentBrowsableList;TextConditionFieldName=SupplierPayment.Id;TextValueFieldName=SupplierPayment.SupplierPaymentNumber|NULL|NULL|24
+SupplierUserFieldData|This is a test description|1||NULL||NULL|NULL|NULL|2
+SupplierUserFieldDefinition|This is a test description|1|FieldName|NULL||NULL|NULL|NULL|2
+SysEvent|This object describes the SysEvent|1|EventCode;EventName|NULL||NULL|NULL|NULL|24
+SysEventLog|This object describes the SysEvent|1||NULL||NULL|NULL|NULL|5
+TallyLog|This is a test description|1||NULL||NULL|NULL|NULL|2
+TallyLogEntry|This is a test description|0||NULL||NULL|NULL|NULL|1
+Taxdefinition|This is a test description|1||NULL||ObjectListName=TaxdefinitionLookupList;ObjectListNameToBrowse=TaxdefinitionList;TextConditionFieldName=DisplayName;TextValueFieldName=DisplayName|NULL|NULL|40
+TaxOverride|This is a test description|1||NULL||NULL|NULL|NULL|5
+TaxStructure|This is a test description|1||NULL||NULL|NULL|NULL|17
+TaxStructureElement|This is a test description|0||NULL||NULL|NULL|NULL|8
+Ticket|This object handles the Ticket|1|TicketNumber|NULL||NULL|NULL|NULL|2
+TimeToken|This is a test description|1||NULL||ObjectListName=TimeTokenLookupList;ObjectListNameToBrowse=TimeTokenLookupList;TextConditionFieldName=DocumentNumber;TextValueFieldName=DocumentNumber|NULL|NULL|10
+TimeTokenDef|This is a test description|0||||NULL|NULL|NULL|1
+TimeTokenUserFieldData|This is a test description|1||NULL||NULL|NULL|NULL|1
+TimeTokenUserFieldDefinition|This is a test description|1|FieldName|NULL||NULL|NULL|NULL|1
+TotalTaxList|This is a test description|0||NULL||NULL|NULL|NULL|3
+TransferDocument|This is a test description|1||NULL||ObjectListName=TransferDocumentList;ObjectListNameToBrowse=TransferDocumentList;TextConditionFieldName=TransferDocument.TransferNumber;TextValueFieldName=TransferDocument.TransferNumber|NULL|NULL|15
+TransferDocumentElement|This is a test description|0||NULL||NULL|NULL|NULL|2
+UserFieldData|NULL|0|NULL|NULL|NULL|NULL|NULL|NULL|6
+UserFieldDefinition|This is a test description|1|FieldName|NULL||NULL|NULL|NULL|19
+Visit|This is a test description|1||Prefix,AbsNumber,Id;VisitNumber||ObjectListName=VisitList;ObjectListNameToBrowse=VisitList;TextConditionFieldName=VisitNumber;TextValueFieldName=VisitNumber|NULL|NULL|21
+VisitItem|This is a test description|0||NULL||NULL|NULL|NULL|6
+Warehouse|This is a test description|1||NULL||ObjectListName=WarehouseLookupList;ObjectListNameToBrowse=WarehouseLookupList;TextConditionFieldName=Warehouse.Name;TextValueFieldName=Warehouse.Name|NULL|NULL|22
+WhatsAppMessageLog|This is a test description|1||NULL||NULL|NULL|NULL|3
+Wishlist||1|NULL|NULL||NULL|NULL|NULL|1
+WishlistItem||1|NULL|NULL||NULL|NULL|NULL|1
+WooCommerceOrderDetail|This is a test description|1||NULL||NULL|NULL|NULL|2
+WorkBreak|This is a test description|0||NULL||NULL|NULL|NULL|2
+WorkShift|This is a test description|1||NULL||NULL|NULL|NULL|2
+ZATCAEInvoiceLog|This is a test description|1||NULL||NULL|NULL|NULL|3

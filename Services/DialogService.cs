@@ -1,4 +1,5 @@
 using System.Windows;
+using SmartPOSv1.Infrastructure.Data;
 using SmartPOSv1.Models;
 using SmartPOSv1.ViewModels;
 using SmartPOSv1.Views;
@@ -31,6 +32,23 @@ public sealed class DialogService
     /// <summary>Yes / No with Yes as the default button, as in the reference (button_audit 02/007). Matches MessageWindow.Confirm.</summary>
     public bool Confirm(string title, string message) =>
         Ask(title, message, MessageKind.Question, 0, "Yes", "No") == 0;
+
+    /// <summary>Opens the SQL Server connection dialog (Phase 2). Returns true when a live session was attached.</summary>
+    public bool ConfigureDatabase()
+    {
+        var dialog = new DatabaseConnectionWindow(ConnectionConfigStore.Load());
+        if (ShowModal(dialog) != true) return false;
+        DatabaseSession.Clear();
+        try
+        {
+            return DatabaseSession.TryAttach(dialog.ResultOptions) is not null;
+        }
+        catch (Exception ex)
+        {
+            Info("Error", "Database setup failed.\n\n" + ex.Message);
+            return false;
+        }
+    }
 
     public decimal? EnterQuantity(InvoiceLine line)
     {

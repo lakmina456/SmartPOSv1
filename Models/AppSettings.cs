@@ -25,6 +25,10 @@ public sealed class AppSettings
 
     public void Set(string key, string value) => _values[key] = value;
 
+    /// <summary>All current keys for persistence (ConfigSettings seed / sync).</summary>
+    public IReadOnlyDictionary<string, string> Snapshot() =>
+        new Dictionary<string, string>(_values, StringComparer.OrdinalIgnoreCase);
+
     /// <summary>Saves a dialog's values at once and tells the screens that read them.</summary>
     public void Apply(IEnumerable<KeyValuePair<string, string>> values)
     {

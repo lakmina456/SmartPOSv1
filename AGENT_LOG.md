@@ -32,12 +32,14 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-17, E-054.
+Last updated: 2026-12-18, E-055.
 
-- **Stack:** .NET 8 WPF, MVVM, `SmartPOSv1.csproj`. All data is in memory and resets on every start. No unit tests exist.
+- **Stack:** .NET 8 WPF, MVVM, `SmartPOSv1.csproj`. All data is still in memory and resets on every start. No unit tests exist. **No app DB code yet** (Phase 1 analysis only).
 - **Branch:** `main` (working tree dirty after ZIP merges; not committed).
-- **Build:** E-053 `dotnet build` → **0/0** (**verified**, merged tree incl. E-048..E-052 code).
-- **Strategy (user 2026-12-13):** **UI-first.** No database yet.
+- **Build:** E-053 `dotnet build` → **0/0** (**verified**, merged tree incl. E-048..E-052 code). E-055 did not rebuild.
+- **Strategy:** UI-first continues; **database Phase 1 complete** (analysis/reports only). Phase 2 design next after user review.
+- **SQL Server (local):** `.\SQLEXPRESS` = SQL Server 2012 SP4 Express 11.0.7001 — **verified**. Original catalog `HDPOSsmartV2.2026.11.12` (903 tables) used **metadata-only** (no business rows, no writes). Leftover empty `SmartPOSv1` DB (11 tables, 2026-12-16) — user chose drop-and-rebuild in Phase 3 after `.bak`.
+- **DB Phase 1 subset:** **133 keep / 770 skip**; deliverables under `reports/db-analysis.md` + CSVs + `reports/db-metadata/`.
 - **E-044:** Switch User → `kasun` **verified**; Estimate Convert (2→1) **verified**; Reports / Barcode Printing / DashBoard open **verified** (search-nav for Reports).
 - **UIA helpers:** `DetailFormWindow` / Estimate tiles / `RecordManagerView` AddTile now set `AutomationProperties.Name`.
 - **Committed:** still up to `0b48ef6` on `main`.
@@ -48,14 +50,15 @@ Last updated: 2026-12-17, E-054.
 
 Ordered by value. Remove a line when it is done, and mention it in your entry.
 
-0. **Post-E-039 QA (cont):** pixel compare vs HDPOS / screenshots; remaining Set-Up modules not sample-walked; SIM print tiles; Pay Now print path.
-1. **UI Wave A (cont):** visual re-QA 01–08; SIM Edit load-to-billing later. Items/GRN PO/template/batch-expiry depth still deferred.
-2. **UI Wave B (cont):** Switch User login chrome vs original (SmartPOS `DetailFormWindow` vs HDPOS login) — not compared live.
-3. **UI Wave C (cont):** Reports Run is sample stand-in.
-4. **UI Wave E:** Settings rebuilt from `19_Settings_Deep` (E-052); compare each dialog by eye on Windows and open the grandchild dialogs.
-5. **Later (user gate):** Database — not started. PDF plain-text stand-in; GiftCard/Cheque/Bank return ledgers deferred.
-6. **Exchange picker / KOT rows:** empty until modules have sample docs.
-7. **Investigation still U:** original GiftCard radio enable rules; Accept/Print on live original only with user OK.
+0. **Database Phase 2 (next):** design `Infrastructure/Data/**`, migrator, repos, connection options — after user reviews Phase 1 reports. Then Phase 3 slices; drop/recreate `SmartPOSv1` only with user OK + `.bak` first.
+1. **Post-E-039 QA (cont):** pixel compare vs HDPOS / screenshots; remaining Set-Up modules not sample-walked; SIM print tiles; Pay Now print path.
+2. **UI Wave A (cont):** visual re-QA 01–08; SIM Edit load-to-billing later. Items/GRN PO/template/batch-expiry depth still deferred.
+3. **UI Wave B (cont):** Switch User login chrome vs original (SmartPOS `DetailFormWindow` vs HDPOS login) — not compared live.
+4. **UI Wave C (cont):** Reports Run is sample stand-in.
+5. **UI Wave E:** Settings rebuilt from `19_Settings_Deep` (E-052); compare each dialog by eye on Windows and open the grandchild dialogs.
+6. **Later:** PDF plain-text stand-in; GiftCard/Cheque/Bank return ledgers deferred (DB depth also deferred beyond cheque manager tables).
+7. **Exchange picker / KOT rows:** empty until modules have sample docs.
+8. **Investigation still U:** original GiftCard radio enable rules; Accept/Print on live original only with user OK.
 
 ## Where things live
 
@@ -69,6 +72,7 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 | Colours, fonts, control styles | `Themes/Theme.xaml` |
 | Dialog opening | `Services/DialogService.cs` |
 | In-memory data | `Services/StoreData.cs`, `Services/ProductCatalog.cs` |
+| DB Phase 1 analysis | `reports/db-analysis.md`, `reports/db-*.csv`, `reports/db-metadata/`; builder `tools/db_phase1_build.py` |
 | Icon generator | `Assets/Toolbar/make_icons.py` |
 | Tools that drive the ORIGINAL app | `tools/hdpos-audit/` (see its README.md) |
 | Original app (the authority on behaviour) | `C:\ProgramData\HDPOSsmartV2.SA\HDPOSsmartV2.SA.exe` |
@@ -123,8 +127,32 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **WPF Window.Icon + .ico:** `BitmapImage` on an `.ico` often loads the 16×16 frame. Taskbar then shows a tiny
   blurry cart inside the Win11 button. Use `Assets/logo.png` for `AppIcon` / `Window.Icon`; keep multi-size
   `Assets/app.ico` only as `ApplicationIcon` in the csproj. Regenerate with `python -I Assets/Toolbar/make_icons.py app`.
+- **Original SQL DB has 0 FKs** (E-055): relationships live in `tbl_OM_ObjAttributes` (`AttributeRefType=OBJREF`).
+  Sales return lines are `InvoiceItem` OBJECTs (`SalesReturns_SalesReturnItems` link), not a separate ReturnItems table.
+  Held/Estimate are Status columns on `SalesInvoices`, not separate tables.
+- **Leftover empty `SmartPOSv1` DB** on `.\SQLEXPRESS` (created 2026-12-16, 11 tables, script not in repo). User chose
+  drop-and-rebuild in Phase 3; take `.bak` first. Never write to `HDPOSsmartV2.2026.11.12`.
 
 ## Entries (newest first)
+
+### E-055  2026-12-18  Cursor (Composer / Grok Build)  Database Phase 1 analysis (no code, no DB writes)
+- **Goal:** Implement Phase 1 of the SQL Server 2012 persistence plan: inventory SmartPOS data, extract original
+  catalog/OM metadata (read-only), feature→table map, subset, type/key decisions, 2012 matrix, hot spots, slice plan.
+- **Done:**
+  - Wrote `reports/db-analysis.md` (full analysis).
+  - CSVs: `reports/db-feature-map.csv`, `db-keep-tables.csv` (133), `db-skipped-tables.csv` (770), `db-table-map.csv`
+    (column conversions).
+  - Metadata dump under `reports/db-metadata/` (tables, columns, PKs, indexes, defaults, OM objects/attributes/objrefs,
+    core index sample) — catalog/definition only.
+  - Regenerable builder: `tools/db_phase1_build.py`.
+  - Recommendations locked in the report: `Microsoft.Data.SqlClient`, drop `tbl_DYN_` prefix, `uniqueidentifier` +
+    real FKs, `decimal` money, slim audit, held/estimate as invoice states, Windows auth to `.\SQLEXPRESS`.
+- **Checked (verified):** `sqlcmd` against `.\SQLEXPRESS` — version 2012 SP4; original DB 903 tables / 898 PKs / 0 FKs /
+  442 OBJREFs; leftover `SmartPOSv1` empty; workbook/schema alignment. SmartPOS model/`StoreData` inventory from source.
+- **Not checked / not done:** no app code, no NuGet, no migrations, no connection dialog, no DB DROP/CREATE, no business
+  row reads from original, no UI round-trip, no `dotnet build` this session.
+- **Left over / next:** User reviews Phase 1; then Phase 2 design (`Infrastructure/Data/**`); Phase 3 vertical slices
+  starting with SchemaVersion + ConfigSettings. Ask before dropping leftover `SmartPOSv1`.
 
 ### E-054  2026-12-17  Claude Code (Sonnet 5.5)  QA of the merged build against the live original (main billing + Pay Now)
 - **Method:** started `HDPOSsmartV2.SA.exe` and SmartPOS side by side; posted keys/clicks to each window handle only
