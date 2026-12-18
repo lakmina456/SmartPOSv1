@@ -657,11 +657,11 @@ public sealed class StickerSheetWindow : DialogBase
             PickDesign();
             return;
         }
-        EditDesign(this, design);
+        EditDesign(this, _store, design);
     }
 
     /// <summary>Opens the layout designer on a sticker design and keeps the saved layout (a sticker design cannot be left without one).</summary>
-    public static void EditDesign(Window owner, ReportDefinition design)
+    public static void EditDesign(Window owner, StoreData store, ReportDefinition design)
     {
         var designer = new ReportLayoutDesignerWindow(design.Name, design.LayoutXml, ReportQueries.StickerFields, laser: false) { Owner = owner };
         if (designer.ShowDialog() != true) return;
@@ -671,6 +671,7 @@ public sealed class StickerSheetWindow : DialogBase
             return;
         }
         design.LayoutXml = designer.LayoutXml;
+        store.PersistReport(design);
     }
 
     // ----- helpers -----

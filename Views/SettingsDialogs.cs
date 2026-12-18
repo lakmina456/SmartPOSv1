@@ -301,6 +301,7 @@ public sealed class SettingsWindow : DialogBase
             return;
         }
         _store.Settings.Apply(_values);
+        _store.PersistSettings();
         _store.LogEvent("SETTINGS", "Change Settings", $"{_title} saved ({_values.Count} value(s) changed).");
         DialogResult = true;
     }

@@ -161,6 +161,15 @@ public sealed partial class StoreData
         if (nextReturn > 0) _nextReturnNo = nextReturn;
     }
 
+    /// <summary>Next receive-payment serial (Receive Payment / manager).</summary>
+    public int NextReceiptNumber => _nextReceiptNo;
+
+    /// <summary>Applies the receive-payment counter loaded from the database (Phase 3 receive sync).</summary>
+    public void SetReceiptSeries(int nextReceipt)
+    {
+        if (nextReceipt > 0) _nextReceiptNo = nextReceipt;
+    }
+
     public string TakeTransferNumber(BusinessLocation location) => $"{location.DocumentPrefix}-TD{_nextTransferNo++:00000}";
     public string PeekTransferNumber(BusinessLocation location) => $"{location.DocumentPrefix}-TD{_nextTransferNo:00000}";
     public string PeekReturnNumber(BusinessLocation location) => $"{location.DocumentPrefix}-SR{_nextReturnNo:00000}";
@@ -282,12 +291,14 @@ public sealed partial class StoreData
                 ReceiptNumber = receipt,
                 InRegister = singleCash,
             });
-        Receipts.Add(new CustomerReceipt(receipt, at, customer, register, tenders, allocations.Where(a => a.Amount > 0).ToList(),
-            returnable, returnableAsAdvance, note));
+        var saved = new CustomerReceipt(receipt, at, customer, register, tenders, allocations.Where(a => a.Amount > 0).ToList(),
+            returnable, returnableAsAdvance, note);
+        Receipts.Add(saved);
         foreach (var (invoice, _) in allocations.Where(a => a.Amount > 0))
             PersistInvoice(invoice);
         PersistRegisterState(register);
         PersistCustomer(customer);
+        PersistReceipt(saved);
         return receipt;
     }
 

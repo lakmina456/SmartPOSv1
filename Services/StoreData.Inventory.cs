@@ -15,6 +15,16 @@ public sealed partial class StoreData
     private int _nextStockCorrectionNo = 1;
     private int _nextCashTransferRecordNo = 1;
 
+    public int NextStockTransferNumber => _nextStockTransferNo;
+    public int NextStockCorrectionNumber => _nextStockCorrectionNo;
+
+    /// <summary>Applies stock document counters loaded from the database (Phase 3 stock sync).</summary>
+    public void SetStockSeries(int nextTransfer, int nextCorrection)
+    {
+        if (nextTransfer > 0) _nextStockTransferNo = nextTransfer;
+        if (nextCorrection > 0) _nextStockCorrectionNo = nextCorrection;
+    }
+
     public List<Warehouse> Warehouses { get; } = [];
 
     /// <summary>Stock transfers and stock corrections (Transfer Stock, 09_Stock/0074).</summary>
@@ -79,7 +89,9 @@ public sealed partial class StoreData
                 if (d.ToWarehouse == oldName) d.ToWarehouse = warehouse.Name;
             }
             if (_catalog.DefaultWarehouse == oldName) _catalog.DefaultWarehouse = warehouse.Name;
+            PersistStockSnapshot();
         }
+        PersistWarehouses();
     }
 
     /// <summary>Deletes a warehouse that holds no stock and no document uses.</summary>
@@ -90,6 +102,7 @@ public sealed partial class StoreData
         if (_catalog.StockMoves.Any(m => _catalog.WarehouseOf(m) == warehouse.Name))
             throw new InvalidOperationException($"{warehouse.Name} has stock transactions, so it cannot be deleted. Mark it inactive instead.");
         Warehouses.Remove(warehouse);
+        PersistWarehouses();
     }
 
     // ================= Stock transfers and corrections =================
@@ -120,6 +133,7 @@ public sealed partial class StoreData
             _catalog.MoveStock(line.Product.Code, line.Quantity, saved.ToWarehouse, saved.Date,
                 $"STOCK TRANSFER based on {saved.Number} from {saved.FromWarehouse}", "STOCK TRANSFER", saved.Number, toCounts);
         }
+        PersistStockDocument(saved);
         return saved;
     }
 
@@ -145,6 +159,7 @@ public sealed partial class StoreData
             _catalog.MoveStock(line.Product.Code, -difference, saved.ToWarehouse, saved.Date,
                 $"STOCK CORRECTION based on {saved.Number}", "STOCK CORRECTION", saved.Number, countsInStock: false);
         }
+        PersistStockDocument(saved);
         return saved;
     }
 
@@ -177,6 +192,8 @@ public sealed partial class StoreData
         for (var i = 0; i < saved.Lines.Count; i++) saved.Lines[i].SerialNo = i + 1;
         if (existing is not null) StockDocuments.Remove(existing);
         StockDocuments.Add(saved);
+        if (saved.Status == StockDocumentStatus.Held)
+            PersistStockDocument(saved);
         return saved;
     }
 
@@ -186,6 +203,43 @@ public sealed partial class StoreData
         if (document.Status == StockDocumentStatus.Saved)
             throw new InvalidOperationException($"{document.Number} is saved and has moved stock, so it cannot be deleted.");
         StockDocuments.Remove(document);
+        PersistDeleteStockDocument(document.Number);
+    }
+
+    private void PersistStockDocument(StockDocument document)
+    {
+        if (_seeding) return;
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        try { session.Stock.UpsertDocumentAsync(document).GetAwaiter().GetResult(); }
+        catch (Exception ex) { throw new InvalidOperationException("Could not save the stock document to the database.\n" + ex.Message, ex); }
+    }
+
+    private void PersistDeleteStockDocument(string documentNumber)
+    {
+        if (_seeding) return;
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        try { session.Stock.DeleteDocumentAsync(documentNumber).GetAwaiter().GetResult(); }
+        catch (Exception ex) { throw new InvalidOperationException("Could not delete the stock document from the database.\n" + ex.Message, ex); }
+    }
+
+    private void PersistStockSnapshot()
+    {
+        if (_seeding) return;
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        try { session.Stock.ReplaceAllAsync(StockDocuments, _catalog.StockMoves).GetAwaiter().GetResult(); }
+        catch (Exception ex) { throw new InvalidOperationException("Could not update stock in the database.\n" + ex.Message, ex); }
+    }
+
+    private void PersistWarehouses()
+    {
+        if (_seeding) return;
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        try { session.Registers.ReplaceAllAsync(Locations, Warehouses).GetAwaiter().GetResult(); }
+        catch (Exception ex) { throw new InvalidOperationException("Could not save warehouses to the database.\n" + ex.Message, ex); }
     }
 
     // ================= Stock taken by sales =================

@@ -666,6 +666,7 @@ public sealed class SettingsFormWindow : DialogBase
         else if (_values.Count > 0)
         {
             _store.Settings.Apply(_values);
+            _store.PersistSettings();
             _store.LogEvent("SETTINGS", "Change Settings", $"{Title} saved ({_values.Count} value(s) changed).");
         }
         DialogResult = true;

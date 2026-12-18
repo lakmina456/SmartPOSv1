@@ -223,7 +223,7 @@ public sealed class SupplierManagerView : RecordManagerView
         target.Website = form.Text("website");
         target.Email = form.Text("email");
         target.DisplayName = form.Text("display");
-        if (s is null) Store.Suppliers.Add(target);
+        Store.SaveSupplier(target);
         if (!LoadRows().Contains(target)) { _pending.IsChecked = false; _all.IsChecked = true; }
         Reload(target);
     }
@@ -237,7 +237,12 @@ public sealed class SupplierManagerView : RecordManagerView
             return;
         }
         if (!MessageWindow.Confirm(Owner, "Delete Supplier", $"Delete supplier {s.Name}?")) return;
-        Store.Suppliers.Remove(s);
+        try { Store.DeleteSupplier(s); }
+        catch (InvalidOperationException ex)
+        {
+            MessageWindow.ShowWarning(Owner, "Delete Supplier", ex.Message);
+            return;
+        }
         Reload();
     }
 

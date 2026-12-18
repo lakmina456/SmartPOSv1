@@ -1,3 +1,4 @@
+using SmartPOSv1.Infrastructure.Data;
 using SmartPOSv1.Models;
 
 namespace SmartPOSv1.Services;
@@ -45,6 +46,7 @@ public sealed partial class StoreData
         Reverse(receipt);
         receipt.CanceledAt = DateTime.Now;
         PersistAfterReceiptReverse(receipt);
+        PersistReceipt(receipt);
     }
 
     /// <summary>Delete Receive Payment: as Cancel, then the receipt leaves the list.</summary>
@@ -53,6 +55,7 @@ public sealed partial class StoreData
         if (receipt.CanceledAt is null) Reverse(receipt);
         Receipts.Remove(receipt);
         PersistAfterReceiptReverse(receipt);
+        PersistDeleteReceipt(receipt.Number);
     }
 
     private void PersistAfterReceiptReverse(CustomerReceipt receipt)
@@ -61,6 +64,24 @@ public sealed partial class StoreData
             PersistInvoice(invoice);
         PersistRegisterState(receipt.Register);
         PersistCustomer(receipt.Customer);
+    }
+
+    private void PersistReceipt(CustomerReceipt receipt)
+    {
+        if (_seeding) return;
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        try { session.ReceivedPayments.UpsertAsync(receipt).GetAwaiter().GetResult(); }
+        catch (Exception ex) { throw new InvalidOperationException("Could not save the receive payment to the database.\n" + ex.Message, ex); }
+    }
+
+    private void PersistDeleteReceipt(string receiptNumber)
+    {
+        if (_seeding) return;
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        try { session.ReceivedPayments.DeleteAsync(receiptNumber).GetAwaiter().GetResult(); }
+        catch (Exception ex) { throw new InvalidOperationException("Could not delete the receive payment from the database.\n" + ex.Message, ex); }
     }
 
     private void Reverse(CustomerReceipt receipt)

@@ -22,6 +22,11 @@ public sealed class DatabaseSession
     public IInvoiceRepository Invoices { get; }
     public ICashRepository Cash { get; }
     public ISalesReturnRepository SalesReturns { get; }
+    public IGrnRepository Purchases { get; }
+    public IStockRepository Stock { get; }
+    public IReceivePaymentRepository ReceivedPayments { get; }
+    public IReportRepository Reports { get; }
+    public ISetupMiscRepository SetupMisc { get; }
     public int SchemaVersion { get; private set; }
 
     private DatabaseSession(DbOptions options)
@@ -37,6 +42,11 @@ public sealed class DatabaseSession
         Invoices = new InvoiceRepository(Factory);
         Cash = new CashRepository(Factory);
         SalesReturns = new SalesReturnRepository(Factory);
+        Purchases = new GrnRepository(Factory);
+        Stock = new StockRepository(Factory);
+        ReceivedPayments = new ReceivePaymentRepository(Factory);
+        Reports = new ReportRepository(Factory);
+        SetupMisc = new SetupMiscRepository(Factory);
     }
 
     public static DatabaseSession? TryAttach(DbOptions options)

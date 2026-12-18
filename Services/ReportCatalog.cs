@@ -76,18 +76,35 @@ public sealed class ReportCatalog
 
     // ================= Export / Import =================
 
-    /// <summary>Writes the report (query and layout) as a SmartPOS report file.</summary>
-    public static void Export(ReportDefinition r, string path)
+    /// <summary>Serialises a report to the SmartPOSReport XML used by file export and DB persistence.</summary>
+    public static string ToXml(ReportDefinition r) => ToXmlElement(r).ToString(SaveOptions.DisableFormatting);
+
+    /// <summary>Parses a SmartPOSReport XML blob (file or database). Does not rename on collision.</summary>
+    public static ReportDefinition FromXml(string xml, string? fallbackName = null)
     {
-        var doc = new XElement("SmartPOSReport",
+        XElement doc;
+        try { doc = XElement.Parse(xml); }
+        catch (System.Xml.XmlException ex)
+        {
+            throw new LayoutException($"The report XML is not valid: {ex.Message}");
+        }
+        return FromXmlElement(doc, fallbackName);
+    }
+
+    public static XElement ToXmlElement(ReportDefinition r) =>
+        new("SmartPOSReport",
             new XAttribute("Version", "1"),
             new XElement("Name", r.Name),
             new XElement("Description", r.Description),
             new XElement("SearchCode", r.SearchCode),
+            new XElement("HotKey", r.HotKey),
             new XElement("Kind", r.Kind),
             new XElement("Source", r.Source),
+            new XElement("IsActive", r.IsActive),
+            new XElement("IsSystem", r.IsSystem),
             new XElement("IsText", r.IsText),
             new XElement("IsLaser", r.IsLaser),
+            r.LastRunDate is { } at ? new XElement("LastRunDate", at.ToString("o", CultureInfo.InvariantCulture)) : null,
             new XElement("PrimaryObject", r.PrimaryObject),
             new XElement("SecondaryJoin", r.SecondaryJoin),
             new XElement("GroupBy", r.GroupBy),
@@ -103,8 +120,48 @@ public sealed class ReportCatalog
             List("SearchConditions", "Condition", r.SearchConditions),
             List("SortOrder", "Column", r.SortOrder),
             new XElement("Layout", new XCData(r.LayoutXml)));
-        doc.Save(path);
+
+    public static ReportDefinition FromXmlElement(XElement doc, string? fallbackName = null)
+    {
+        if (doc.Name.LocalName != "SmartPOSReport") throw new LayoutException("The file is not a SmartPOS report file.");
+        string S(string name) => (string?)doc.Element(name) ?? "";
+        bool B(string name) => bool.TryParse(S(name), out var b) && b;
+        var report = new ReportDefinition
+        {
+            Name = S("Name").Trim().Length > 0 ? S("Name").Trim() : (fallbackName ?? "Report"),
+            Description = S("Description"),
+            SearchCode = S("SearchCode"),
+            HotKey = S("HotKey"),
+            Kind = Enum.TryParse<ReportKind>(S("Kind"), out var kind) ? kind : ReportKind.Table,
+            Source = S("Source"),
+            IsActive = doc.Element("IsActive") is null || B("IsActive"),
+            IsSystem = B("IsSystem"),
+            IsText = B("IsText"),
+            IsLaser = B("IsLaser"),
+            PrimaryObject = S("PrimaryObject"),
+            SecondaryJoin = S("SecondaryJoin"),
+            GroupBy = S("GroupBy"),
+            Having = S("Having"),
+            MultipleResultSets = B("MultipleResultSets"),
+            DistinctValues = doc.Element("DistinctValues") is null || B("DistinctValues"),
+            LoadInDataPages = doc.Element("LoadInDataPages") is null || B("LoadInDataPages"),
+            LayoutXml = S("Layout"),
+        };
+        if (DateTime.TryParse(S("LastRunDate"), CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out var lastRun))
+            report.LastRunDate = lastRun;
+        report.Groups.UnionWith(Items(doc, "Groups"));
+        report.SecondaryObjects.AddRange(Items(doc, "SecondaryObjects"));
+        report.DynamicObjects.AddRange(Items(doc, "DynamicObjects"));
+        report.SelectColumns.AddRange(Items(doc, "SelectColumns"));
+        report.SearchConditions.AddRange(Items(doc, "SearchConditions"));
+        report.SortOrder.AddRange(Items(doc, "SortOrder"));
+        foreach (var p in doc.Element("Parameters")?.Elements("Parameter") ?? [])
+            report.Parameters.Add(new ReportParameter((string?)p.Attribute("Name") ?? "", (string?)p.Attribute("Field") ?? ""));
+        return report;
     }
+
+    /// <summary>Writes the report (query and layout) as a SmartPOS report file.</summary>
+    public static void Export(ReportDefinition r, string path) => ToXmlElement(r).Save(path);
 
     /// <summary>Reads a report file written by <see cref="Export"/>. A name already in use gets "Copy of".</summary>
     public ReportDefinition Import(string path)
@@ -118,36 +175,9 @@ public sealed class ReportCatalog
         {
             throw new LayoutException($"The file is not a report file: {ex.Message}");
         }
-        if (doc.Name.LocalName != "SmartPOSReport") throw new LayoutException("The file is not a SmartPOS report file.");
-        string S(string name) => (string?)doc.Element(name) ?? "";
-        bool B(string name) => bool.TryParse(S(name), out var b) && b;
-        var report = new ReportDefinition
-        {
-            Name = S("Name").Trim().Length > 0 ? S("Name").Trim() : Path.GetFileNameWithoutExtension(path),
-            Description = S("Description"),
-            SearchCode = S("SearchCode"),
-            Kind = Enum.TryParse<ReportKind>(S("Kind"), out var kind) ? kind : ReportKind.Table,
-            Source = S("Source"),
-            IsText = B("IsText"),
-            IsLaser = B("IsLaser"),
-            PrimaryObject = S("PrimaryObject"),
-            SecondaryJoin = S("SecondaryJoin"),
-            GroupBy = S("GroupBy"),
-            Having = S("Having"),
-            MultipleResultSets = B("MultipleResultSets"),
-            DistinctValues = B("DistinctValues"),
-            LoadInDataPages = B("LoadInDataPages"),
-            LayoutXml = S("Layout"),
-        };
-        report.Groups.UnionWith(Items(doc, "Groups"));
-        report.SecondaryObjects.AddRange(Items(doc, "SecondaryObjects"));
-        report.DynamicObjects.AddRange(Items(doc, "DynamicObjects"));
-        report.SelectColumns.AddRange(Items(doc, "SelectColumns"));
-        report.SearchConditions.AddRange(Items(doc, "SearchConditions"));
-        report.SortOrder.AddRange(Items(doc, "SortOrder"));
-        foreach (var p in doc.Element("Parameters")?.Elements("Parameter") ?? [])
-            report.Parameters.Add(new ReportParameter((string?)p.Attribute("Name") ?? "", (string?)p.Attribute("Field") ?? ""));
+        var report = FromXmlElement(doc, Path.GetFileNameWithoutExtension(path));
         if (report.HasLayout) LayoutDocument.Parse(report.LayoutXml);
+        report.IsSystem = false;
         var name = report.Name;
         for (var n = 1; Find(name) is not null; n++) name = n == 1 ? $"Copy of {report.Name}" : $"Copy ({n}) of {report.Name}";
         report.Name = name;

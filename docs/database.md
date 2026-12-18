@@ -57,6 +57,11 @@ Scripts live in `Infrastructure/Data/Migrations/` as embedded resources (`NNNN_n
 | 6 | `0006_sales.sql` | `SalesInvoices`, `InvoiceItems`, `InvoicePayments` (Held/Estimate via DocumentType) |
 | 7 | `0007_cash.sql` | `CreditCardSlips`, `CashTransfers`, `CashTransferSlips` (balances on `CashRegisters`) |
 | 8 | `0008_returns.sql` | `SalesReturns`, `SalesReturnItems` |
+| 9 | `0009_grn.sql` | `Suppliers`, `Grns`, `GrnItems`, `SupplierPayments`, `SupplierPaymentAllocations` |
+| 10 | `0010_stock.sql` | `StockDocuments`, `StockDocumentItems`, `StockTransactions` |
+| 11 | `0011_receive.sql` | `ReceivedPayments`, `ReceivedPaymentTenders`, `ReceivedPaymentAllocations` |
+| 12 | `0012_reports.sql` | `ReportGroups`, `ReportDefinitions`, `StickerSheetSettings`, `StickerSheetLines` |
+| 13 | `0013_setup_misc.sql` | `Cheques`, `Graphs`, `SetUpTableRows`, `SetUpExtras`, `SetUpNumberSeries` |
 
 Rules:
 

@@ -311,6 +311,7 @@ public sealed class ReportManagerView : RecordManagerView
         if (_group != AllGroups) report.Groups.Add(_group);
         if (new ModifyReportWindow(Store, report, isNew: true) { Owner = Owner }.ShowDialog() != true) return;
         Reports.Reports.Add(report);
+        Store.PersistReport(report);
         Reload();
         SelectReport(report.Name);
         FocusList();
@@ -319,6 +320,7 @@ public sealed class ReportManagerView : RecordManagerView
     private void Modify(ReportDefinition report)
     {
         if (new ModifyReportWindow(Store, report, isNew: false) { Owner = Owner }.ShowDialog() != true) return;
+        Store.PersistReport(report);
         Reload(Selected);
         SelectReport(report.Name);
     }
@@ -329,6 +331,7 @@ public sealed class ReportManagerView : RecordManagerView
         var note = report.IsSystem ? "\nReload System Reports brings it back." : "";
         if (!MessageWindow.Confirm(Owner, Title, $"Delete the report \"{report.Name}\"?{note}")) return;
         Reports.Reports.Remove(report);
+        Store.PersistDeleteReport(report.Name);
         Reload();
         FocusList();
     }
@@ -338,6 +341,7 @@ public sealed class ReportManagerView : RecordManagerView
     {
         if (SelectedReport is not { } report) return;
         var copy = Reports.Clone(report);
+        Store.PersistReport(copy);
         Reload();
         if (!Rows.OfType<ReportRow>().Any(r => r.Report == copy))
         {
@@ -372,6 +376,7 @@ public sealed class ReportManagerView : RecordManagerView
         try
         {
             var report = Reports.Import(dialog.FileName);
+            Store.PersistReportCatalog();
             BuildTree();
             Reload();
             SelectReport(report.Name);
@@ -410,6 +415,7 @@ public sealed class ReportManagerView : RecordManagerView
             group.Name = newName;
             group.Description = fields[1].Value.Trim();
         }
+        Store.PersistReportCatalog();
         _group = newName;
         BuildTree();
         Reload();
@@ -422,6 +428,7 @@ public sealed class ReportManagerView : RecordManagerView
         if (!MessageWindow.Confirm(Owner, Title, $"Remove the report group \"{group.Name}\"? Its {count} report(s) stay under All.")) return;
         foreach (var report in Reports.Reports) report.Groups.Remove(group.Name);
         Reports.Groups.Remove(group);
+        Store.PersistReportCatalog();
         _group = AllGroups;
         BuildTree();
         Reload();
@@ -432,6 +439,7 @@ public sealed class ReportManagerView : RecordManagerView
         if (_group == AllGroups || SelectedReport is not { } report) return;
         if (!MessageWindow.Confirm(Owner, Title, $"Remove \"{report.Name}\" from the group \"{_group}\"? The report stays under All.")) return;
         report.Groups.Remove(_group);
+        Store.PersistReport(report);
         Reload();
     }
 
@@ -439,6 +447,7 @@ public sealed class ReportManagerView : RecordManagerView
     {
         if (SelectedReport is not { } report) return;
         report.IsActive = active;
+        Store.PersistReport(report);
         Reload(Selected);
         if (!active && _inactive.IsChecked != true)
             MessageWindow.ShowInfo(Owner, Title, $"\"{report.Name}\" is deactivated. Tick \"Show Inactive Reports Also\" to see it.");
@@ -448,6 +457,7 @@ public sealed class ReportManagerView : RecordManagerView
     {
         if (!MessageWindow.Confirm(Owner, Title, "Reload the system reports? Deleted system reports come back; your own reports and changes stay.")) return;
         var added = Reports.ReloadSystemReports();
+        if (added > 0) Store.PersistReportCatalog();
         BuildTree();
         Reload();
         MessageWindow.ShowInfo(Owner, Title, added == 0 ? "All system reports are already here." : $"{added} system report(s) reloaded.");

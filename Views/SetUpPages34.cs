@@ -965,6 +965,7 @@ public sealed class GraphManagerView : RecordManagerView
         graph.Group = form.Text("group");
         graph.Description = form.Text("desc");
         graph.LastUpdateDate = DateTime.Today;
+        Store.PersistSetupMisc();
         Reload();
         SelectWhere(o => o == graph);
     }
@@ -974,6 +975,7 @@ public sealed class GraphManagerView : RecordManagerView
         var g = (GraphDefinition)row;
         if (!MessageWindow.Confirm(Owner, "Delete Graph", $"Delete the graph \"{g.Name}\"?")) return;
         Store.Graphs.Remove(g);
+        Store.PersistSetupMisc();
         Reload();
     }
 
@@ -983,6 +985,7 @@ public sealed class GraphManagerView : RecordManagerView
         for (var n = 2; Store.Graphs.Any(x => x.Name == name); n++) name = $"{g.Name} - Copy {n}";
         var copy = new GraphDefinition { Name = name, Source = g.Source, ChartType = g.ChartType, Group = g.Group, Description = g.Description, SearchCode = g.SearchCode };
         Store.Graphs.Add(copy);
+        Store.PersistSetupMisc();
         Reload();
         SelectWhere(o => o == copy);
     }
@@ -992,6 +995,7 @@ public sealed class GraphManagerView : RecordManagerView
         if (!g.IsActive) { MessageWindow.ShowInfo(Owner, "Information", "This graph is inactive. Activate it to run it."); return; }
         if (GraphParameterWindow.Ask(Owner, Store, g) is not { } p) return;
         g.LastRunDate = DateTime.Today;
+        Store.PersistSetupMisc();
         g.RunCount++;
         Reload(g);
         new GraphViewWindow(GraphEngine.Build(Store, g, p), g.ChartType) { Owner = Owner }.ShowDialog();
@@ -1002,6 +1006,7 @@ public sealed class GraphManagerView : RecordManagerView
         if (Selected is not GraphDefinition g) return;
         g.IsActive = active;
         g.LastUpdateDate = DateTime.Today;
+        Store.PersistSetupMisc();
         Reload(active || _inactive.IsChecked == true ? g : null);
     }
 

@@ -62,6 +62,9 @@ public sealed partial class StoreData
         return Table(name);
     }
 
+    /// <summary>Ensures hidden-module sample rows exist before a database push (Phase 3 slice 13).</summary>
+    public void PrepareHiddenModulesForSync() => EnsureHiddenModuleData();
+
     // ================= Billing API: gift cards =================
 
     /// <summary>A gift card by number (case is ignored), or null.</summary>

@@ -1,12 +1,14 @@
+using SmartPOSv1.Infrastructure.Data;
+using SmartPOSv1.Infrastructure.Data.Repositories;
 using SmartPOSv1.Models;
 
 namespace SmartPOSv1.Services;
 
 /// <summary>
 /// Data of Set-Up pages 2 to 4 (folders 17, 18, 20), Settings (19) and the Dashboard (21). Master lists without a
-/// model of their own live in <see cref="Tables"/>; cheques, card slips, financial transactions, daily sales, profit
+/// model of their own live in <see cref="Table"/>; cheques, card slips, financial transactions, daily sales, profit
 /// and the statements are worked out from the invoices, returns, GRNs and stock moves this session already keeps.
-/// Everything is in memory and starts again from the sample data on every run.
+/// Persists through SetupMisc when DatabaseSession is attached (Phase 3 slice 13).
 /// </summary>
 public sealed partial class StoreData
 {
@@ -58,9 +60,74 @@ public sealed partial class StoreData
 
     // ================= Event log (20_SetUp_Page4/0216) =================
 
-    public void LogEvent(string code, string name, string narration, string login = "Admin") =>
+    public void LogEvent(string code, string name, string narration, string login = "Admin")
+    {
         Table("event_logs").Insert(0, NewRow("event_logs", ("EventDate", DateTime.Now), ("EventCode", code), ("EventName", name),
             ("Narration", narration), ("Login", login), ("ClientIP", "127.0.0.1"), ("Computer", Environment.MachineName)));
+        PersistSetupMisc();
+    }
+
+    /// <summary>Seeds hidden-module sample rows when missing, then builds a DB snapshot.</summary>
+    public SetupMiscSnapshot CaptureSetupMiscSnapshot()
+    {
+        PrepareHiddenModulesForSync();
+        return new SetupMiscSnapshot(
+            Cheques.ToList(),
+            Graphs.ToList(),
+            _tables.ToDictionary(kv => kv.Key, kv => (IReadOnlyList<SetUpRecord>)kv.Value.ToList(), StringComparer.OrdinalIgnoreCase),
+            new Dictionary<string, int>(_numbers, StringComparer.OrdinalIgnoreCase),
+            new Dictionary<string, string>(ItemLocations, StringComparer.OrdinalIgnoreCase),
+            new Dictionary<string, (decimal, decimal, decimal)>(ReorderExtras, StringComparer.OrdinalIgnoreCase),
+            new Dictionary<string, (int, string)>(UnitExtras, StringComparer.OrdinalIgnoreCase),
+            new Dictionary<string, decimal>(TaxOverrides, StringComparer.OrdinalIgnoreCase),
+            new Dictionary<string, string>(CardSlipStatus, StringComparer.OrdinalIgnoreCase));
+    }
+
+    /// <summary>Replaces Set-Up misc masters from the database (Phase 3 sync pull).</summary>
+    public void ApplySetupMiscSnapshot(SetupMiscSnapshot snapshot)
+    {
+        Cheques.Clear();
+        Cheques.AddRange(snapshot.Cheques);
+        Graphs.Clear();
+        Graphs.AddRange(snapshot.Graphs);
+        _tables.Clear();
+        foreach (var (name, rows) in snapshot.Tables)
+            _tables[name] = rows.Select(r => r.Clone()).ToList();
+        _numbers.Clear();
+        foreach (var (name, next) in snapshot.Numbers)
+            _numbers[name] = next;
+        ItemLocations.Clear();
+        foreach (var (k, v) in snapshot.ItemLocations) ItemLocations[k] = v;
+        ReorderExtras.Clear();
+        foreach (var (k, v) in snapshot.ReorderExtras) ReorderExtras[k] = v;
+        UnitExtras.Clear();
+        foreach (var (k, v) in snapshot.UnitExtras) UnitExtras[k] = v;
+        TaxOverrides.Clear();
+        foreach (var (k, v) in snapshot.TaxOverrides) TaxOverrides[k] = v;
+        CardSlipStatus.Clear();
+        foreach (var (k, v) in snapshot.CardSlipStatus) CardSlipStatus[k] = v;
+        _hiddenSeeded = true;
+    }
+
+    /// <summary>Rewrites cheques, graphs, generic Set-Up lists and extras to the database.</summary>
+    public void PersistSetupMisc()
+    {
+        if (_seeding) return;
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        try { session.SetupMisc.ReplaceAllAsync(CaptureSetupMiscSnapshot()).GetAwaiter().GetResult(); }
+        catch (Exception ex) { throw new InvalidOperationException("Could not save Set-Up data to the database.\n" + ex.Message, ex); }
+    }
+
+    /// <summary>Writes AppSettings into ConfigSettings when a database session is attached.</summary>
+    public void PersistSettings()
+    {
+        if (_seeding) return;
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        try { session.Settings.UpsertManyAsync(Settings.Snapshot()).GetAwaiter().GetResult(); }
+        catch (Exception ex) { throw new InvalidOperationException("Could not save settings to the database.\n" + ex.Message, ex); }
+    }
 
     private static SetUpRecord NewRow(string table, params (string Key, object? Value)[] values)
     {

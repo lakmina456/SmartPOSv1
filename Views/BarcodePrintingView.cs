@@ -54,7 +54,7 @@ public sealed class BarcodePrintingView : RecordManagerView
     {
         if (row is not StickerSheetSetting s) return;
         if (!MessageWindow.Confirm(Owner, Title, $"Delete the sticker sheet setting \"{s.Name}\"?")) return;
-        Store.StickerSheets.Remove(s);
+        Store.DeleteStickerSheet(s);
         Reload();
     }
 
@@ -77,6 +77,6 @@ public sealed class BarcodePrintingView : RecordManagerView
             MessageWindow.ShowWarning(Owner, Title, "You need to select a 'Sticker Layout'.");
             return;
         }
-        StickerSheetWindow.EditDesign(Owner, design);
+        StickerSheetWindow.EditDesign(Owner, Store, design);
     }
 }

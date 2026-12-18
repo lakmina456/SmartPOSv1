@@ -1,3 +1,4 @@
+using SmartPOSv1.Infrastructure.Data;
 using SmartPOSv1.Models;
 
 namespace SmartPOSv1.Services;
@@ -11,6 +12,16 @@ public sealed partial class StoreData
     public List<Supplier> Suppliers { get; } = [];
     public List<Grn> Grns { get; } = [];
     public List<SupplierPayment> SupplierPayments { get; } = [];
+
+    public int NextGrnNumber => _nextGrnNo;
+    public int NextSupplierPaymentNumber => _nextSupplierPaymentNo;
+
+    /// <summary>Applies GRN / supplier-payment counters loaded from the database (Phase 3 purchases sync).</summary>
+    public void SetPurchaseSeries(int nextGrn, int nextPayment)
+    {
+        if (nextGrn > 0) _nextGrnNo = nextGrn;
+        if (nextPayment > 0) _nextSupplierPaymentNo = nextPayment;
+    }
 
     public string PeekGrnNumber(BusinessLocation location) => $"{location.DocumentPrefix}-R{_nextGrnNo:00000}";
     private string TakeGrnNumber(BusinessLocation location) => $"{location.DocumentPrefix}-R{_nextGrnNo++:00000}";
@@ -62,18 +73,26 @@ public sealed partial class StoreData
 
         if (saved.Supplier is { } supplier && saved.SupplierAdvanceUsed > 0)
             supplier.AdvanceAmount -= saved.SupplierAdvanceUsed;
+        SupplierPayment? autoPayment = null;
         if (saved.IsPaymentByCash && cashRegister is not null && saved.GrandTotal > 0)
         {
             cashRegister.Cash -= saved.GrandTotal;
             saved.CashRegister = cashRegister.Name;
             saved.PaidAmount = saved.GrandTotal;
             if (saved.Supplier is not null)
-                SupplierPayments.Add(new SupplierPayment(TakeSupplierPaymentNumber(location), saved.Date, saved.Supplier,
+            {
+                autoPayment = new SupplierPayment(TakeSupplierPaymentNumber(location), saved.Date, saved.Supplier,
                     saved.GrandTotal, "Cash", cashRegister.Name, CashGrnNarration(saved))
                 {
                     Allocations = [(saved.Number, saved.GrandTotal)], BusinessLocation = location.ShopName,
-                });
+                };
+                SupplierPayments.Add(autoPayment);
+            }
         }
+        PersistGrn(saved);
+        if (saved.Supplier is not null) PersistSupplier(saved.Supplier);
+        if (autoPayment is not null) PersistPayment(autoPayment);
+        if (cashRegister is not null && saved.IsPaymentByCash) PersistRegisterState(cashRegister);
         return saved;
     }
 
@@ -95,7 +114,7 @@ public sealed partial class StoreData
                 var part = payment.Allocations.Where(a => a.GrnNumber == grn.Number).Sum(a => a.Amount);
                 if (payment.Allocations.All(a => a.GrnNumber == grn.Number) && payment.AdvanceAmount == 0 && payment.OtherPendingCleared == 0)
                 {
-                    if (payment.Mode == "Cash" && FindRegister(payment.CashRegister) is { } register) register.Cash += payment.Amount;
+                    if (payment.Mode == "Cash" && FindRegister(payment.CashRegister) is { } cashReg) cashReg.Cash += payment.Amount;
                     SupplierPayments.Remove(payment);
                 }
                 else if (grn.Supplier is { } owner)
@@ -112,6 +131,26 @@ public sealed partial class StoreData
             if (grn.Supplier is { } supplier) supplier.AdvanceAmount += grn.SupplierAdvanceUsed;
         }
         Grns.Remove(grn);
+        // Allocations / advances / payment rows can all change together — rewrite the purchase set.
+        PersistPurchaseSnapshot();
+        if (grn.CashRegister.Length > 0 && FindRegister(grn.CashRegister) is { } register)
+            PersistRegisterState(register);
+        foreach (var payment in SupplierPayments.Where(p => p.Mode == "Cash" && p.CashRegister.Length > 0))
+        {
+            if (FindRegister(payment.CashRegister) is { } reg) PersistRegisterState(reg);
+        }
+    }
+
+    private void PersistPurchaseSnapshot()
+    {
+        if (_seeding) return;
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        try { session.Purchases.ReplaceAllAsync(Suppliers, Grns, SupplierPayments).GetAwaiter().GetResult(); }
+        catch (Exception ex)
+        {
+            throw new InvalidOperationException("Could not update purchases in the database.\n" + ex.Message, ex);
+        }
     }
 
     /// <summary>
@@ -135,6 +174,9 @@ public sealed partial class StoreData
             Allocations = [(grn.Number, amount)], BusinessLocation = grn.BusinessLocation,
         };
         SupplierPayments.Add(payment);
+        PersistGrn(grn);
+        PersistPayment(payment);
+        PersistRegisterState(register);
         return payment;
     }
 
@@ -196,6 +238,10 @@ public sealed partial class StoreData
             BankName = bankName.Trim(),
         };
         SupplierPayments.Add(payment);
+        foreach (var (grn, _) in allocations.Where(a => a.Amount > 0)) PersistGrn(grn);
+        PersistSupplier(supplier);
+        PersistPayment(payment);
+        if (mode == "Cash" && register is not null) PersistRegisterState(register);
         return payment;
     }
 
@@ -204,12 +250,96 @@ public sealed partial class StoreData
     {
         if (payment.AdvanceAmount > payment.Supplier.AdvanceAmount)
             throw new InvalidOperationException($"The advance from {payment.Number} has already been used, so it cannot be deleted.");
+        var touched = new List<Grn>();
         foreach (var (number, amount) in payment.Allocations)
-            if (Grns.FirstOrDefault(g => g.Number == number) is { } grn) grn.PaidAmount = Math.Max(0, grn.PaidAmount - amount);
+            if (Grns.FirstOrDefault(g => g.Number == number) is { } grn)
+            {
+                grn.PaidAmount = Math.Max(0, grn.PaidAmount - amount);
+                touched.Add(grn);
+            }
         payment.Supplier.AdvanceAmount -= payment.AdvanceAmount;
         payment.Supplier.OtherPendingAmount += payment.OtherPendingCleared;
-        if (payment.Mode == "Cash" && FindRegister(payment.CashRegister) is { } register) register.Cash += payment.Amount;
+        CashRegisterInfo? register = null;
+        if (payment.Mode == "Cash" && FindRegister(payment.CashRegister) is { } found)
+        {
+            found.Cash += payment.Amount;
+            register = found;
+        }
         SupplierPayments.Remove(payment);
+        PersistDeletePayment(payment.Number);
+        foreach (var grn in touched) PersistGrn(grn);
+        PersistSupplier(payment.Supplier);
+        if (register is not null) PersistRegisterState(register);
+    }
+
+    /// <summary>Persists a supplier add/edit (Supplier Manager).</summary>
+    public void SaveSupplier(Supplier supplier)
+    {
+        if (!Suppliers.Contains(supplier)) Suppliers.Add(supplier);
+        PersistSupplier(supplier);
+    }
+
+    /// <summary>Removes a supplier that is unused by GRNs or payments.</summary>
+    public void DeleteSupplier(Supplier supplier)
+    {
+        if (Grns.Any(g => g.Supplier == supplier) || SupplierPayments.Any(p => p.Supplier == supplier))
+            throw new InvalidOperationException($"{supplier.Name} is used on GRNs or payments, so it cannot be deleted.");
+        Suppliers.Remove(supplier);
+        PersistDeleteSupplier(supplier.Code);
+    }
+
+    private void PersistSupplier(Supplier supplier)
+    {
+        if (_seeding) return;
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        try { session.Purchases.UpsertSupplierAsync(supplier).GetAwaiter().GetResult(); }
+        catch (Exception ex) { throw new InvalidOperationException("Could not save the supplier to the database.\n" + ex.Message, ex); }
+    }
+
+    private void PersistDeleteSupplier(string supplierCode)
+    {
+        if (_seeding) return;
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        try { session.Purchases.DeleteSupplierAsync(supplierCode).GetAwaiter().GetResult(); }
+        catch (Exception ex) { throw new InvalidOperationException("Could not delete the supplier from the database.\n" + ex.Message, ex); }
+    }
+
+    private void PersistGrn(Grn grn)
+    {
+        if (_seeding) return;
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        try { session.Purchases.UpsertGrnAsync(grn).GetAwaiter().GetResult(); }
+        catch (Exception ex) { throw new InvalidOperationException("Could not save the GRN to the database.\n" + ex.Message, ex); }
+    }
+
+    private void PersistDeleteGrn(string grnNumber)
+    {
+        if (_seeding) return;
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        try { session.Purchases.DeleteGrnAsync(grnNumber).GetAwaiter().GetResult(); }
+        catch (Exception ex) { throw new InvalidOperationException("Could not delete the GRN from the database.\n" + ex.Message, ex); }
+    }
+
+    private void PersistPayment(SupplierPayment payment)
+    {
+        if (_seeding) return;
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        try { session.Purchases.UpsertPaymentAsync(payment).GetAwaiter().GetResult(); }
+        catch (Exception ex) { throw new InvalidOperationException("Could not save the supplier payment to the database.\n" + ex.Message, ex); }
+    }
+
+    private void PersistDeletePayment(string paymentNumber)
+    {
+        if (_seeding) return;
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        try { session.Purchases.DeletePaymentAsync(paymentNumber).GetAwaiter().GetResult(); }
+        catch (Exception ex) { throw new InvalidOperationException("Could not delete the supplier payment from the database.\n" + ex.Message, ex); }
     }
 
     public string NextSupplierCode() =>

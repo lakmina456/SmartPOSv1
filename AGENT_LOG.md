@@ -32,13 +32,13 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-18, E-062.
+Last updated: 2026-12-18, E-067.
 
-- **Stack:** .NET 8 WPF, MVVM, `SmartPOSv1.csproj` + `Microsoft.Data.SqlClient`. Phase 3 slices **2–8** persist through sales returns; GRN/purchasing still in-memory.
+- **Stack:** .NET 8 WPF, MVVM, `SmartPOSv1.csproj` + `Microsoft.Data.SqlClient`. Phase 3 slices **2–13** complete (masters through Set-Up misc).
 - **Branch:** `main` (working tree dirty; not committed).
-- **Build:** E-062 `dotnet build` → **0/0** (**verified**).
-- **Strategy:** UI-first + DB Phase 3 in progress. Next: GRN / purchasing.
-- **SQL Server:** `.\SQLEXPRESS` / DB **`SmartPOS`** at SchemaVersion **8** — **verified** (2 returns, 3 return lines). Leftover empty `SmartPOSv1` DB still present. DB still has 1 location from early slice-3 push.
+- **Build:** E-067 `dotnet build` → **0/0** (**verified**).
+- **Strategy:** UI-first + DB Phase 3 slice plan finished. Next: leftover DB drop (ask), optional 2-location fix, WPF SyncMasters QA.
+- **SQL Server:** `.\SQLEXPRESS` / DB **`SmartPOS`** at SchemaVersion **13** — **verified** (1 cheque, 6 graphs, 44 setup tables / 95 rows, 27 extras). Leftover empty `SmartPOSv1` DB still present. DB still has 1 location from early slice-3 push.
 - **DB Phase 1 subset:** **133 keep / 770 skip** (`reports/db-analysis.md`).
 - **Committed:** still up to `0b48ef6` on `main`.
 - **Main billing:** locked (`MainWindow.xaml`) — do not restyle unless user asks.
@@ -47,7 +47,7 @@ Last updated: 2026-12-18, E-062.
 
 Ordered by value. Remove a line when it is done, and mention it in your entry.
 
-0. **Database Phase 3 (cont):** slice 9 GRN → 10 stock → 11 receive payment. Ask before dropping leftover `SmartPOSv1`. Optional: fix locations to 2 shops. Full WPF SyncMasters still probe-only.
+0. **Database Phase 3 wrap:** Ask before dropping leftover `SmartPOSv1`. Optional: fix locations to 2 shops. Full WPF SyncMasters still probe-only; commit Phase 3 when user asks.
 1. **Post-E-039 QA (cont):** pixel compare vs HDPOS / screenshots; remaining Set-Up modules not sample-walked; SIM print tiles; Pay Now print path.
 2. **UI Wave A (cont):** visual re-QA 01–08; SIM Edit load-to-billing later. Items/GRN PO/template/batch-expiry depth still deferred.
 3. **UI Wave B (cont):** Switch User login chrome vs original (SmartPOS `DetailFormWindow` vs HDPOS login) — not compared live.
@@ -141,6 +141,64 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
   and restores it when `CreditCardSlips`/`CashTransfers` are still empty, then writes balances.
 
 ## Entries (newest first)
+
+### E-067  2026-12-18  Cursor (Composer / Grok Build)  Database Phase 3 slice 13 — Set-Up misc
+- **Goal:** Persist remainder Set-Up masters (cheques, graphs, generic lists, extras) and save AppSettings to ConfigSettings.
+- **Done:**
+  - Migration `0013_setup_misc.sql` (`Cheques`, `Graphs`, `SetUpTableRows`, `SetUpExtras`, `SetUpNumberSeries`).
+  - `SetupMiscRepository`; `DatabaseSession.SetupMisc`; sync after reports; hidden modules seeded before first push.
+  - `PersistSetupMisc` / `PersistSettings`; wired from table LogEvent, cheque status (via LogEvent), graphs, Settings Apply.
+- **Checked:** `dotnet build` → **0/0** (**verified**). Probe SchemaVersion 13; 1 cheque / 6 graphs / 44 tables / 95 rows / 27 extras push + pull — **verified**.
+- **Not checked:** Set-Up UI against live DB; leftover `SmartPOSv1` drop.
+- **Left over / next:** Phase 3 wrap (ask to drop leftover DB / commit); optional 2-location fix.
+
+### E-066  2026-12-18  Cursor (Composer / Grok Build)  Database Phase 3 slice 12 — reports / stickers
+- **Goal:** Persist report groups, report definitions (layout XML), and sticker sheet settings.
+- **Done:**
+  - Migration `0012_reports.sql` (`ReportGroups`, `ReportDefinitions`, `StickerSheetSettings`, `StickerSheetLines`).
+  - `ReportRepository`; `DatabaseSession.Reports`; sync after receive payments.
+  - Report XML via `ReportCatalog.ToXml` / `FromXml` (export format + HotKey/IsActive/IsSystem/LastRunDate).
+  - Persist from Report Manager / run last-run / sticker save-delete / sticker design layout.
+- **Checked:** `dotnet build` → **0/0** (**verified**). Probe SchemaVersion 12; 27 groups / 54 reports push + pull — **verified**.
+- **Not checked:** Report Manager UI against live DB; leftover `SmartPOSv1` drop.
+- **Left over / next:** slice 13 Set-Up misc.
+
+### E-065  2026-12-18  Cursor (Composer / Grok Build)  Database Phase 3 slice 11 — receive payment
+- **Goal:** Persist customer receive payments (tenders + invoice allocations).
+- **Done:**
+  - Migration `0011_receive.sql` (`ReceivedPayments`, `ReceivedPaymentTenders`, `ReceivedPaymentAllocations`).
+  - `ReceivePaymentRepository`; `DatabaseSession.ReceivedPayments`; sync after stock.
+  - `HasAnyReceiptsAsync` also treats `DocumentNumberSeries` Series=`ReceivedPayment` as synced (seed has 0 receipts).
+  - `ReceiveCustomerPayment` / `CancelReceipt` / `DeleteReceipt` persist; invoice/register/customer side-effects unchanged.
+- **Checked:** `dotnet build` → **0/0** (**verified**). Probe SchemaVersion 11; series SP/NextValue=1; empty push then pull via series — **verified**.
+- **Not checked:** Receive Payment UI / manager cancel-delete against live DB; leftover `SmartPOSv1` drop.
+- **Left over / next:** slice 12 reports (or ask user about leftover DB drop).
+
+### E-064  2026-12-18  Cursor (Composer / Grok Build)  Database Phase 3 slice 10 — stock docs / ledger
+- **Goal:** Persist stock transfers/corrections and the stock transaction ledger.
+- **Done:**
+  - Migration `0010_stock.sql` (`StockDocuments`, `StockDocumentItems`, `StockTransactions`).
+  - `StockRepository`; `DatabaseSession.Stock`; sync after purchases; series `StockTransfer` / `StockCorrection`.
+  - Persist documents on save/hold/delete; `MoveStock` / GRN receive-reverse / opening stock insert ledger rows;
+    `MoveStock` also persists item stock when it counts.
+  - Warehouse add/edit/delete rewrites locations+warehouses (keeps register cash from memory); rename rewrites stock snapshot.
+- **Checked:** `dotnet build` → **0/0** (**verified**). Probe SchemaVersion 10; 3 docs / 80 moves push + pull — **verified**.
+- **Not checked:** Transfer Stock / Stock Correction UI against live DB; leftover `SmartPOSv1` drop.
+- **Left over / next:** slice 11 receive payment.
+
+### E-063  2026-12-18  Cursor (Composer / Grok Build)  Database Phase 3 slice 9 — GRN / suppliers
+- **Goal:** Persist suppliers, GRNs, GRN lines, and supplier payments (with allocations).
+- **Done:**
+  - Migration `0009_grn.sql` (`Suppliers`, `Grns`, `GrnItems`, `SupplierPayments`, `SupplierPaymentAllocations`).
+  - `GrnRepository` (`IGrnRepository`); `DatabaseSession.Purchases`; sync after returns.
+  - `SaveGrn` / `DeleteGrn` / `PaySupplier` / `MakeSupplierPayment` / `DeleteSupplierPayment` / `SaveSupplier` /
+    `DeleteSupplier` persist; Delete GRN rewrites the purchase set (allocations can reshape payments).
+  - `ReceiveStock` / `ReverseStock` now `PersistItem` when a session is attached.
+  - `docs/database.md` + probe counters for suppliers/GRNs/payments.
+- **Checked:** `dotnet build` → **0/0** (**verified**). Probe SchemaVersion 9; push 3/6/4 then pull round-trip
+  (16 GrnItems, 4 allocations) — **verified**.
+- **Not checked:** GRN / Supplier Manager / Make Payment UI against live DB; leftover `SmartPOSv1` drop.
+- **Left over / next:** slice 10 stock.
 
 ### E-062  2026-12-18  Cursor (Composer / Grok Build)  Database Phase 3 slice 8 — sales returns
 - **Goal:** Persist sales returns and return lines; rebind to invoices/customers on pull.

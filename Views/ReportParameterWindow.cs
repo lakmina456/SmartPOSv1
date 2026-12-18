@@ -108,6 +108,7 @@ public static class ReportRunner
             return false;
         }
         report.LastRunDate = DateTime.Now;
+        store.PersistReport(report);
         if (!report.HasLayout && table is not null)
         {
             new ReportResultWindow(report.Name, table) { Owner = owner }.ShowDialog();
@@ -136,6 +137,7 @@ public static class ReportRunner
             return false;
         }
         report.LastRunDate = DateTime.Now;
+        store.PersistReport(report);
         string? failed;
         try
         {
@@ -291,6 +293,7 @@ public sealed class ReportParameterWindow : DialogBase
         {
             File.WriteAllText(dialog.FileName, ReportPrinting.PlainText(ReportRunner.Render(_store, _report, records, table)), Encoding.UTF8);
             _report.LastRunDate = DateTime.Now;
+            _store.PersistReport(_report);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or LayoutException)
         {

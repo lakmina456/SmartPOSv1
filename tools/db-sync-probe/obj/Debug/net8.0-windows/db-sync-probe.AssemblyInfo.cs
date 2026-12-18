@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("db-sync-probe")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+96fed1437f9e5d012ec1f7e452b04e25f37369b4")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0e5f5b69e0a574b3269ad32410d0f1044c915595")]
 [assembly: System.Reflection.AssemblyProductAttribute("db-sync-probe")]
 [assembly: System.Reflection.AssemblyTitleAttribute("db-sync-probe")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

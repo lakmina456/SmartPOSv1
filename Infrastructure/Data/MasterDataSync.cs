@@ -5,7 +5,7 @@ using SmartPOSv1.Services;
 namespace SmartPOSv1.Infrastructure.Data;
 
 /// <summary>
-/// Phase 3 slices 2–8: push in-memory masters into an empty DB, or pull DB masters into StoreData.
+/// Phase 3 slices 2–13: push in-memory masters into an empty DB, or pull DB masters into StoreData.
 /// </summary>
 public static class MasterDataSync
 {
@@ -25,6 +25,11 @@ public static class MasterDataSync
         var invoices = session.Invoices;
         var cash = session.Cash;
         var salesReturns = session.SalesReturns;
+        var purchases = session.Purchases;
+        var stock = session.Stock;
+        var receivedPayments = session.ReceivedPayments;
+        var reports = session.Reports;
+        var setupMisc = session.SetupMisc;
 
         // Seed StoreData already ran invoice/tender effects on registers. Capture before a location pull
         // overwrites cash with possibly stale dbo.CashRegisters rows (pre–slice 7).
@@ -117,6 +122,74 @@ public static class MasterDataSync
                 .LoadAllAsync(store.Catalog, store.Invoices, store.Customers, cancellationToken).ConfigureAwait(false);
             ApplyReturns(store, loaded, nextReturn);
         }
+
+        // Purchases after items (line products) and cash (register money already settled in seed).
+        if (!await purchases.HasAnyPurchaseDataAsync(cancellationToken).ConfigureAwait(false))
+        {
+            await purchases.ReplaceAllAsync(store.Suppliers, store.Grns, store.SupplierPayments, cancellationToken)
+                .ConfigureAwait(false);
+            var prefix = store.Locations.Count > 0 ? store.Locations[0].DocumentPrefix : "SP";
+            await purchases.SyncPurchaseSeriesAsync(prefix, store.NextGrnNumber, store.NextSupplierPaymentNumber, cancellationToken)
+                .ConfigureAwait(false);
+        }
+        else
+        {
+            var (suppliers, grns, payments, nextGrn, nextPay) = await purchases
+                .LoadAllAsync(store.Catalog, cancellationToken).ConfigureAwait(false);
+            ApplyPurchases(store, suppliers, grns, payments, nextGrn, nextPay);
+        }
+
+        // Stock ledger after masters that seed movements (sales/GRN/returns) so first push includes the sample ledger.
+        if (!await stock.HasAnyStockDataAsync(cancellationToken).ConfigureAwait(false))
+        {
+            await stock.ReplaceAllAsync(store.StockDocuments, store.Catalog.StockMoves, cancellationToken)
+                .ConfigureAwait(false);
+            var prefix = store.Locations.Count > 0 ? store.Locations[0].DocumentPrefix : "SP";
+            await stock.SyncStockSeriesAsync(prefix, store.NextStockTransferNumber, store.NextStockCorrectionNumber, cancellationToken)
+                .ConfigureAwait(false);
+        }
+        else
+        {
+            var (documents, moves, nextTransfer, nextCorrection) = await stock
+                .LoadAllAsync(store.Catalog, cancellationToken).ConfigureAwait(false);
+            ApplyStock(store, documents, moves, nextTransfer, nextCorrection);
+        }
+
+        // Receive payments after sales/customers/registers so allocations and drawers rebind.
+        if (!await receivedPayments.HasAnyReceiptsAsync(cancellationToken).ConfigureAwait(false))
+        {
+            await receivedPayments.ReplaceAllAsync(store.Receipts, cancellationToken).ConfigureAwait(false);
+            var prefix = store.Locations.Count > 0 ? store.Locations[0].DocumentPrefix : "SP";
+            await receivedPayments.SyncReceiptSeriesAsync(prefix, store.NextReceiptNumber, cancellationToken)
+                .ConfigureAwait(false);
+        }
+        else
+        {
+            var (loaded, nextReceipt) = await receivedPayments
+                .LoadAllAsync(store.Customers, store.Invoices, store.Locations, cancellationToken).ConfigureAwait(false);
+            ApplyReceipts(store, loaded, nextReceipt);
+        }
+
+        if (!await reports.HasAnyReportDataAsync(cancellationToken).ConfigureAwait(false))
+        {
+            await reports.ReplaceAllAsync(store.Reports.Groups, store.Reports.Reports, store.StickerSheets, cancellationToken)
+                .ConfigureAwait(false);
+        }
+        else
+        {
+            var (groups, defs, stickers) = await reports.LoadAllAsync(store.Catalog, cancellationToken).ConfigureAwait(false);
+            ApplyReports(store, groups, defs, stickers);
+        }
+
+        if (!await setupMisc.HasAnySetupMiscAsync(cancellationToken).ConfigureAwait(false))
+        {
+            await setupMisc.ReplaceAllAsync(store.CaptureSetupMiscSnapshot(), cancellationToken).ConfigureAwait(false);
+        }
+        else
+        {
+            var snapshot = await setupMisc.LoadAllAsync(cancellationToken).ConfigureAwait(false);
+            store.ApplySetupMiscSnapshot(snapshot);
+        }
     }
 
     private static void ApplyReturns(StoreData store, IReadOnlyList<SalesReturnRecord> returns, int nextReturnNumber)
@@ -125,6 +198,61 @@ public static class MasterDataSync
         store.Returns.AddRange(returns);
         store.SetReturnSeries(nextReturnNumber);
         // Returned quantities already live on InvoiceItems from the sales load — do not RecordReturn again.
+    }
+
+    private static void ApplyPurchases(
+        StoreData store,
+        IReadOnlyList<Supplier> suppliers,
+        IReadOnlyList<Grn> grns,
+        IReadOnlyList<SupplierPayment> payments,
+        int nextGrn,
+        int nextPayment)
+    {
+        store.Suppliers.Clear();
+        store.Suppliers.AddRange(suppliers);
+        store.Grns.Clear();
+        store.Grns.AddRange(grns);
+        store.SupplierPayments.Clear();
+        store.SupplierPayments.AddRange(payments);
+        store.SetPurchaseSeries(nextGrn, nextPayment);
+        // Seed stock already includes historical GRN effects — do not ReceiveStock again on pull.
+    }
+
+    private static void ApplyStock(
+        StoreData store,
+        IReadOnlyList<StockDocument> documents,
+        IReadOnlyList<StockMove> moves,
+        int nextTransfer,
+        int nextCorrection)
+    {
+        store.StockDocuments.Clear();
+        store.StockDocuments.AddRange(documents);
+        store.Catalog.StockMoves.Clear();
+        store.Catalog.StockMoves.AddRange(moves);
+        store.SetStockSeries(nextTransfer, nextCorrection);
+        // Product.Stock / batches already come from the Items pull — do not re-apply MoveStock.
+    }
+
+    private static void ApplyReceipts(StoreData store, IReadOnlyList<CustomerReceipt> receipts, int nextReceipt)
+    {
+        store.Receipts.Clear();
+        store.Receipts.AddRange(receipts);
+        store.SetReceiptSeries(nextReceipt);
+        // Invoice payments / register / customer balances already come from earlier pulls — do not re-ApplyTender.
+    }
+
+    private static void ApplyReports(
+        StoreData store,
+        IReadOnlyList<ReportGroup> groups,
+        IReadOnlyList<ReportDefinition> reports,
+        IReadOnlyList<StickerSheetSetting> stickers)
+    {
+        store.Reports.Groups.Clear();
+        store.Reports.Groups.AddRange(groups);
+        store.Reports.Reports.Clear();
+        store.Reports.Reports.AddRange(reports);
+        store.StickerSheets.Clear();
+        store.StickerSheets.AddRange(stickers);
     }
 
     private static Dictionary<string, RegisterMoney> CaptureRegisterMoney(StoreData store)

@@ -147,12 +147,14 @@ public sealed class ProductCatalog
     {
         var index = _products.FindIndex(p => p.Code == code);
         if (index < 0) throw new InvalidOperationException($"Item {code} is not in the catalog.");
-        StockMoves.Add(new StockMove(at, code, quantity, narration)
+        var move = new StockMove(at, code, quantity, narration)
         {
             Warehouse = warehouse.Length > 0 ? warehouse : DefaultWarehouse,
             DocumentType = documentType,
             DocumentNumber = documentNumber,
-        });
+        };
+        StockMoves.Add(move);
+        PersistStockMove(move);
         if (!countsInStock) return _products[index];
         _products[index] = _products[index] with { Stock = _products[index].Stock + quantity };
         if (_batches.TryGetValue(code, out var batches) && batches.Count > 0)
@@ -161,6 +163,7 @@ public sealed class ProductCatalog
             if (b < 0) b = quantity < 0 ? Math.Max(0, batches.FindIndex(x => x.Stock > 0)) : 0;
             batches[b] = batches[b] with { Stock = batches[b].Stock + quantity };
         }
+        PersistItem(_products[index]);
         return _products[index];
     }
 
@@ -239,10 +242,14 @@ public sealed class ProductCatalog
         var added = item with { Stock = openingStock, CreatedOrder = ++_createdCount, Cost = item.LastPurchasePrice };
         _products.Add(added);
         if (openingStock != 0)
-            StockMoves.Add(new StockMove(DateTime.Now, added.Code, openingStock, "OPENING STOCK")
+        {
+            var opening = new StockMove(DateTime.Now, added.Code, openingStock, "OPENING STOCK")
             {
                 Warehouse = DefaultWarehouse, DocumentType = "OPENING STOCK", DocumentNumber = added.Code,
-            });
+            };
+            StockMoves.Add(opening);
+            PersistStockMove(opening);
+        }
         PersistItem(added);
         return added;
     }
@@ -288,10 +295,13 @@ public sealed class ProductCatalog
         _products[index] = updated;
         if (_batches.TryGetValue(item.Code, out var batches))
             batches.Add(new ProductBatch(grnNumber, null, updated.Price, updated.Mrp, salesQty, purchasePrice));
-        StockMoves.Add(new StockMove(at, item.Code, salesQty, $"PURCHASE based on {grnNumber}")
+        var purchaseMove = new StockMove(at, item.Code, salesQty, $"PURCHASE based on {grnNumber}")
         {
             Warehouse = warehouse.Length > 0 ? warehouse : DefaultWarehouse, DocumentType = "PURCHASE", DocumentNumber = grnNumber,
-        });
+        };
+        StockMoves.Add(purchaseMove);
+        PersistStockMove(purchaseMove);
+        PersistItem(updated);
         return updated;
     }
 
@@ -302,10 +312,13 @@ public sealed class ProductCatalog
         if (index < 0) return;
         _products[index] = _products[index] with { Stock = _products[index].Stock - salesQty };
         if (_batches.TryGetValue(code, out var batches)) batches.RemoveAll(b => b.BatchNo == grnNumber);
-        StockMoves.Add(new StockMove(at, code, -salesQty, $"PURCHASE DELETED {grnNumber}")
+        var reverseMove = new StockMove(at, code, -salesQty, $"PURCHASE DELETED {grnNumber}")
         {
             Warehouse = warehouse.Length > 0 ? warehouse : DefaultWarehouse, DocumentType = "PURCHASE DELETE", DocumentNumber = grnNumber,
-        });
+        };
+        StockMoves.Add(reverseMove);
+        PersistStockMove(reverseMove);
+        PersistItem(_products[index]);
     }
 
     public void AddCategory(ItemCategory category)
@@ -391,6 +404,14 @@ public sealed class ProductCatalog
         IReadOnlyList<ProductBatch>? batches = _batches.TryGetValue(item.Code, out var list) ? list.ToList() : null;
         try { session.Items.UpsertItemAsync(item, batches).GetAwaiter().GetResult(); }
         catch (Exception ex) { throw new InvalidOperationException("Could not save the item to the database.\n" + ex.Message, ex); }
+    }
+
+    private void PersistStockMove(StockMove move)
+    {
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        try { session.Stock.InsertMoveAsync(move).GetAwaiter().GetResult(); }
+        catch (Exception ex) { throw new InvalidOperationException("Could not save the stock movement to the database.\n" + ex.Message, ex); }
     }
 
     private void PersistDelete(string itemCode)
