@@ -3,7 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
-using SmartPOSv1.Infrastructure.Data;
+using System.Windows.Threading;
 using SmartPOSv1.Services;
 using SmartPOSv1.ViewModels;
 
@@ -16,25 +16,36 @@ namespace SmartPOSv1
     {
         private readonly BillingViewModel _vm;
         private readonly DataGridColumn[] _taxColumns;
+        private readonly DispatcherTimer _idleTimer;
+        private DateTime _lastActivity = DateTime.Now;
 
-        public MainWindow()
+        /// <summary>Raised when Idle Time For Logout is reached. The CR session is not ended.</summary>
+        public event EventHandler? IdleLogoutRequested;
+
+        public MainWindow(ProductCatalog catalog, StoreData store, LoginService login, string loginName)
         {
             InitializeComponent();
             _taxColumns = [BasePriceColumn, BaseTotalColumn, TaxNameColumn, TaxRateColumn, TaxAmountColumn];
-            var catalog = new ProductCatalog();
-            var store = new StoreData(catalog);
-            // Phase 2: optional SQL Server. In-memory store stays authoritative until Phase 3 slices wire writes.
-            // Prompt only on first run (no connection.json yet). "Continue without database" remembers Enabled=false.
-            var promptDb = !System.IO.File.Exists(ConnectionConfigStore.ConfigPath);
-            var session = DatabaseBootstrap.Initialize(owner: null, promptIfMissing: promptDb);
-            DatabaseBootstrap.ApplySettings(session, store.Settings);
-            DatabaseBootstrap.SyncMasters(session, store);
-            _vm = new BillingViewModel(catalog, new DialogService(), store);
+            _vm = new BillingViewModel(catalog, new DialogService(), store, login, loginName);
             _vm.EntryFocusRequested += (_, _) => FocusBarcode();
             _vm.SelectEntryTextRequested += (_, _) => Dispatcher.BeginInvoke(() => { BarcodeBox.Focus(); BarcodeBox.SelectAll(); });
             _vm.PropertyChanged += ViewModel_PropertyChanged;
             DataContext = _vm;
             Loaded += (_, _) => FocusBarcode();
+            PreviewMouseMove += (_, _) => _lastActivity = DateTime.Now;
+            PreviewKeyDown += (_, _) => _lastActivity = DateTime.Now;
+            _idleTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(15) };
+            _idleTimer.Tick += IdleTimer_Tick;
+            _idleTimer.Start();
+            Closed += (_, _) => _idleTimer.Stop();
+        }
+
+        private void IdleTimer_Tick(object? sender, EventArgs e)
+        {
+            var minutes = _vm.IdleLogoutMinutes;
+            if (minutes <= 0 || minutes >= 9999) return;
+            if ((DateTime.Now - _lastActivity).TotalMinutes < minutes) return;
+            IdleLogoutRequested?.Invoke(this, EventArgs.Empty);
         }
 
         private void FocusBarcode() => Dispatcher.BeginInvoke(() => BarcodeBox.Focus());

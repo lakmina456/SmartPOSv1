@@ -443,6 +443,7 @@ public sealed class AccessRightsView : UserControl, ISetUpPage
             if (first.Password.Length < 4) { MessageWindow.ShowWarning(Owner, "Set Password", "The password must have at least 4 characters."); return; }
             if (first.Password != second.Password) { MessageWindow.ShowWarning(Owner, "Set Password", "The two passwords are not the same."); return; }
             employee.SetPassword(first.Password);
+            _store.PersistEmployee(employee);
             MessageWindow.ShowInfo(Owner, "Set Password", $"The password of {login.Name} is changed.");
             FillPassword();
         };

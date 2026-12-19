@@ -16,11 +16,12 @@ Phase 2 shipped the connection layer, migrator, `ConfigSettings`, and repository
 
 ## First run
 
-1. Start SmartPOS. If `%LocalAppData%\SmartPOSv1\connection.json` is missing, the **Database Connection** dialog opens.
+1. Start SmartPOS. If `%LocalAppData%\SmartPOSv1\connection.json` is missing or the saved connection cannot be opened, the **Database Connection** dialog opens.
 2. Defaults: server `.\SQLEXPRESS`, database `SmartPOS`, Windows Integrated auth, Encrypt + Trust server certificate (typical for local 2012).
 3. **Test Connection** → creates the database if needed and reports `@@VERSION`.
 4. **OK (F8)** → runs migrations, saves `connection.json` (SQL passwords DPAPI-protected), enables the session.
-5. **Continue without database** → saves `Enabled=false` and keeps today’s in-memory behaviour.
+5. **Cancel** closes SmartPOS. A working SQL Server database is required. There is no in-memory login.
+6. After migrate, first run shows **Onboard** (company name, shop name, address, Admin password) and a one-time recovery code, then the **Login** window.
 
 Re-open the dialog later via code (`DialogService.ConfigureDatabase()`); Settings Technical “SQL Server” UI wiring is Phase 3.
 

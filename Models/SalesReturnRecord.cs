@@ -20,7 +20,7 @@ public sealed class SalesReturnRecord
     /// <summary>How the money went back: Issue StoreCredit, Return Cash, Issue GiftCard, Issue Cheque, Bank Transfer, Save Advance Amount.</summary>
     public required string RefundMode { get; init; }
     public required string CashRegister { get; init; }
-    public string BusinessLocation { get; init; } = "";
+    public string BusinessLocation { get; set; } = "";
     public string Warehouse { get; init; } = "";
     public string Customer { get; init; } = "";
     private Customer? _customerInfo;

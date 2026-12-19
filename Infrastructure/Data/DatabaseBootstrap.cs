@@ -5,81 +5,75 @@ using SmartPOSv1.Views;
 namespace SmartPOSv1.Infrastructure.Data;
 
 /// <summary>
-/// Startup helper: load saved connection, migrate, attach <see cref="DatabaseSession"/>.
-/// In-memory mode remains the default until a connection is saved with Enabled=true.
+/// Startup helper: a working SmartPOS SQL Server database is required. There is no in-memory fallback.
 /// </summary>
 public static class DatabaseBootstrap
 {
-    /// <summary>
-    /// Called before MainWindow is shown. Returns the session when the database is ready; otherwise null
-    /// (app continues with in-memory StoreData as today).
-    /// </summary>
-    public static DatabaseSession? Initialize(Window? owner = null, bool promptIfMissing = true)
+    /// <summary>Tries the saved connection. Returns null when the file is missing, disabled, or the server cannot be opened.</summary>
+    public static DatabaseSession? TrySaved()
     {
         var options = ConnectionConfigStore.Load();
-        if (!options.Enabled)
-        {
-            if (!promptIfMissing) return null;
-            return PromptAndAttach(owner, options);
-        }
-
+        if (!options.Enabled) return null;
         try
         {
             return DatabaseSession.TryAttach(options);
         }
-        catch (Exception ex)
+        catch
         {
-            ShowError(owner,
-                "Could not open the SmartPOS database.\n\n" + ex.Message +
-                "\n\nYou can fix the connection or continue without a database.");
-            return PromptAndAttach(owner, options);
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// Opens the Database Connection dialog until a live session is attached, or the user cancels (app then shuts down).
+    /// </summary>
+    public static DatabaseSession? PromptUntilReady(Window? owner = null)
+    {
+        var options = ConnectionConfigStore.Load();
+        if (options.Enabled)
+        {
+            try
+            {
+                return DatabaseSession.TryAttach(options);
+            }
+            catch (Exception ex)
+            {
+                ShowError(owner, "Could not open the SmartPOS database.\n\n" + ex.Message +
+                    "\n\nFix the connection. SmartPOS cannot start without the database.");
+            }
+        }
+
+        while (true)
+        {
+            var dialog = new DatabaseConnectionWindow(options);
+            if (owner is { IsVisible: true }) dialog.Owner = owner;
+            if (dialog.ShowDialog() != true) return null;
+            try
+            {
+                return DatabaseSession.TryAttach(dialog.ResultOptions)
+                    ?? throw new InvalidOperationException("The database connection was not enabled.");
+            }
+            catch (Exception ex)
+            {
+                ShowError(owner, "Database setup failed.\n\n" + ex.Message);
+                options = dialog.ResultOptions;
+            }
         }
     }
 
     /// <summary>Load ConfigSettings into the store's AppSettings; seed defaults on first empty DB.</summary>
-    public static void ApplySettings(DatabaseSession? session, AppSettings settings)
+    public static void ApplySettings(DatabaseSession session, AppSettings settings)
     {
-        if (session is null) return;
-        try
-        {
-            session.SeedSettingsFromAsync(settings).GetAwaiter().GetResult();
-            session.LoadSettingsIntoAsync(settings).GetAwaiter().GetResult();
-        }
-        catch (Exception ex)
-        {
-            ShowError(null, "Database settings could not be loaded.\n\n" + ex.Message);
-        }
+        ArgumentNullException.ThrowIfNull(session);
+        session.SeedSettingsFromAsync(settings).GetAwaiter().GetResult();
+        session.LoadSettingsIntoAsync(settings).GetAwaiter().GetResult();
     }
 
     /// <summary>Phase 3: sync locations, users, catalogue, customers, sales, cash, and returns with the database.</summary>
-    public static void SyncMasters(DatabaseSession? session, Services.StoreData store)
+    public static void SyncMasters(DatabaseSession session, Services.StoreData store)
     {
-        if (session is null) return;
-        try
-        {
-            MasterDataSync.Sync(session, store);
-        }
-        catch (Exception ex)
-        {
-            ShowError(null, "Database master data could not be synced.\n\n" + ex.Message);
-        }
-    }
-
-    private static DatabaseSession? PromptAndAttach(Window? owner, DbOptions initial)
-    {
-        var dialog = new DatabaseConnectionWindow(initial);
-        if (owner is not null && owner.IsVisible) dialog.Owner = owner;
-        var ok = dialog.ShowDialog() == true;
-        if (!ok) return null;
-        try
-        {
-            return DatabaseSession.TryAttach(dialog.ResultOptions);
-        }
-        catch (Exception ex)
-        {
-            ShowError(owner, "Database setup failed.\n\n" + ex.Message);
-            return null;
-        }
+        ArgumentNullException.ThrowIfNull(session);
+        MasterDataSync.Sync(session, store);
     }
 
     private static void ShowError(Window? owner, string message)

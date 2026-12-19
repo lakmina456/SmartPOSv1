@@ -63,7 +63,7 @@ public sealed class SetUpRecord
 /// <summary>A cheque received from a customer (Set-Up > Cheques, 17_SetUp_Page2/0142).</summary>
 public sealed class ChequeRecord
 {
-    public required string BusinessLocation { get; init; }
+    public required string BusinessLocation { get; set; }
     public required string CustomerName { get; init; }
     public required string ChequeNumber { get; init; }
     public DateTime ChequeDate { get; init; }

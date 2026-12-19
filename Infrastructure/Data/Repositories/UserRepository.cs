@@ -111,11 +111,12 @@ public sealed class UserRepository(IDbConnectionFactory factory) : IUserReposito
         var logins = new List<LoginAccount>();
         await using (var cmd = connection.CreateCommand())
         {
-            cmd.CommandText = "SELECT Login, LoginGroupName, EmployeeCode FROM dbo.Logins ORDER BY Login";
+            cmd.CommandText = "SELECT Login, LoginGroupName, EmployeeCode, IsActive, IsSuperUser FROM dbo.Logins ORDER BY Login";
             cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
             await using var reader = await cmd.ExecuteReaderAsync(cancellationToken).ConfigureAwait(false);
             while (await reader.ReadAsync(cancellationToken).ConfigureAwait(false))
-                logins.Add(new LoginAccount(reader.GetString(0), SqlUtil.Str(reader, 1), SqlUtil.Str(reader, 2)));
+                logins.Add(new LoginAccount(reader.GetString(0), SqlUtil.Str(reader, 1), SqlUtil.Str(reader, 2),
+                    SqlUtil.Bit(reader, 3), SqlUtil.Bit(reader, 4)));
         }
 
         var rights = new List<AccessRight>();
@@ -180,7 +181,7 @@ public sealed class UserRepository(IDbConnectionFactory factory) : IUserReposito
                 VALUES (@login, N'', 1, @super, @group, @code)
                 """;
             SqlUtil.Add(cmd, "@login", l.Name);
-            SqlUtil.Add(cmd, "@super", string.Equals(l.Name, "Admin", StringComparison.OrdinalIgnoreCase));
+            SqlUtil.Add(cmd, "@super", l.IsSuperUser || string.Equals(l.Name, "Admin", StringComparison.OrdinalIgnoreCase));
             SqlUtil.Add(cmd, "@group", l.Group);
             SqlUtil.Add(cmd, "@code", l.EmployeeCode);
             cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;

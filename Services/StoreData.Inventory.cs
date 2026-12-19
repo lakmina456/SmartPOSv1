@@ -483,7 +483,8 @@ public sealed partial class StoreData
         Logins.RemoveAll(l => l.EmployeeCode == employee.Code);
         if (employee.UserName.Length > 0)
             Logins.Add(new LoginAccount(employee.UserName, employee.Designation == "Manager" ? "Administrators"
-                : employee.Designation == "Store Keeper" ? "Store Keepers" : "Cashiers", employee.Code));
+                : employee.Designation == "Store Keeper" ? "Store Keepers" : "Cashiers", employee.Code,
+                employee.IsActive, employee.UserName.Equals("Admin", StringComparison.OrdinalIgnoreCase)));
         if (!isNew && oldName != employee.Name)
             foreach (var d in StockDocuments.Where(d => d.Employee == oldName)) d.Employee = employee.Name;
         PersistEmployee(employee);
@@ -527,16 +528,24 @@ public sealed partial class StoreData
         return rule;
     }
 
-    private void PersistEmployee(Employee employee)
+    public void PersistEmployee(Employee employee)
     {
+        if (_seeding) return;
         var session = DatabaseSession.Current;
         if (session is null) return;
         try { session.Users.UpsertEmployeeAsync(employee).GetAwaiter().GetResult(); }
         catch (Exception ex) { throw new InvalidOperationException("Could not save the employee to the database.\n" + ex.Message, ex); }
     }
 
+    /// <summary>Writes locations, warehouses and registers after onboard or a location edit.</summary>
+    public void PersistLocations()
+    {
+        PersistWarehouses();
+    }
+
     private void PersistAccessRights()
     {
+        if (_seeding) return;
         var session = DatabaseSession.Current;
         if (session is null) return;
         try { session.Users.ReplaceAccessRightsAsync(AccessRights).GetAwaiter().GetResult(); }

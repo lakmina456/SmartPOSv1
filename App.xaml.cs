@@ -1,17 +1,20 @@
 ﻿using System.Windows;
+using System.Windows.Threading;
+using SmartPOSv1.Infrastructure.Data;
+using SmartPOSv1.Services;
 using SmartPOSv1.Views;
 
 namespace SmartPOSv1;
 
 /// <summary>
-/// Application entry. Shows the Initializing loader once while the billing screen is built, then opens MainWindow.
+/// Application entry. Database, onboard and login run before the billing window. Billing never opens unsigned-in.
 /// </summary>
 public partial class App : Application
 {
     private void Application_Startup(object sender, StartupEventArgs e)
     {
-        // ui-review 5.2: an unexpected error is logged and shown in the Error box, and the app stays open
-        // so the bill on screen is not lost.
+        ShutdownMode = ShutdownMode.OnExplicitShutdown;
+
         DispatcherUnhandledException += (_, args) =>
         {
             LogError(args.Exception);
@@ -30,20 +33,85 @@ public partial class App : Application
         };
         AppDomain.CurrentDomain.UnhandledException += (_, args) => { if (args.ExceptionObject is Exception ex) LogError(ex); };
 
-        MainWindow? main = null;
-        InitializingWindow.While(owner: null, BusyKind.Startup, () => main = new MainWindow());
-
-        if (main is null)
+        DatabaseSession? session = null;
+        InitializingWindow.While(owner: null, BusyKind.Startup, () => session = DatabaseBootstrap.TrySaved());
+        if (session is null)
+            session = DatabaseBootstrap.PromptUntilReady();
+        if (session is null)
         {
             Shutdown();
             return;
         }
 
-        MainWindow = main;
-        main.Show();
+        ProductCatalog? catalog = null;
+        StoreData? store = null;
+        try
+        {
+            InitializingWindow.While(owner: null, BusyKind.Startup, () =>
+            {
+                catalog = new ProductCatalog();
+                store = new StoreData(catalog);
+                DatabaseBootstrap.ApplySettings(session, store.Settings);
+                DatabaseBootstrap.SyncMasters(session, store);
+            });
+        }
+        catch (Exception ex)
+        {
+            LogError(ex);
+            var box = new MessageWindow("Error", "SmartPOS could not load the database.\n\n" + ex.Message, MessageKind.Error, ["OK"], 0);
+            box.ShowDialog();
+            Shutdown();
+            return;
+        }
+
+        if (catalog is null || store is null)
+        {
+            Shutdown();
+            return;
+        }
+
+        if (!OnboardService.IsOnboarded(store))
+        {
+            var onboard = new OnboardWindow(store);
+            if (onboard.ShowDialog() != true)
+            {
+                Shutdown();
+                return;
+            }
+        }
+
+        var loginService = new LoginService(store);
+        while (true)
+        {
+            var loginWindow = new LoginWindow(loginService, switchUser: false);
+            if (loginWindow.ShowDialog() != true || loginWindow.LoginName is not { } loginName)
+            {
+                Shutdown();
+                return;
+            }
+
+            loginService.AfterSuccessfulLogin(null, loginName);
+
+            var main = new MainWindow(catalog, store, loginService, loginName);
+            MainWindow = main;
+            var idleLogout = false;
+            main.IdleLogoutRequested += (_, _) =>
+            {
+                idleLogout = true;
+                main.Close();
+            };
+            var frame = new DispatcherFrame();
+            main.Closed += (_, _) => frame.Continue = false;
+            main.Show();
+            Dispatcher.PushFrame(frame);
+            if (!idleLogout)
+            {
+                Shutdown();
+                return;
+            }
+        }
     }
 
-    /// <summary>Appends the error to %LocalAppData%\SmartPOSv1\error.log. Never throws.</summary>
     private static void LogError(Exception ex)
     {
         try

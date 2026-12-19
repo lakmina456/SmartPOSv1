@@ -187,31 +187,10 @@ public sealed class DialogService
     public void ShowPictorialBilling(BillingViewModel vm) => ShowModal(new PictorialBillingWindow(vm));
 
     /// <summary>Switch User login after Confirm. Null when cancelled. Matches an employee login; password checked when set.</summary>
-    public string? SwitchUserLogin(StoreData store, string currentLogin)
+    public string? SwitchUserLogin(LoginService login, string currentLogin)
     {
-        var form = new DetailFormWindow("Login",
-        [
-            new DetailSection(null, 0,
-                new DetailField("user", "User Name", currentLogin) { BoxWidth = 180 },
-                new DetailField("password", "Password", "", DetailKind.Password) { BoxWidth = 180 }),
-        ], validate: f =>
-        {
-            var user = f["user"].Value.Trim();
-            if (user.Length == 0) return "Enter a user name.";
-            if (store.Logins.All(l => !l.Name.Equals(user, StringComparison.OrdinalIgnoreCase)))
-                return $"There is no login named {user}.";
-            var employee = store.Employees.FirstOrDefault(e =>
-                e.UserName.Equals(user, StringComparison.OrdinalIgnoreCase));
-            if (employee is { HasPassword: true })
-            {
-                var hash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
-                    System.Text.Encoding.UTF8.GetBytes(f["password"].Value)));
-                if (!hash.Equals(employee.PasswordHash, StringComparison.OrdinalIgnoreCase))
-                    return "The password is not correct.";
-            }
-            return null;
-        }, acceptText: "Login (F8)") { InfoTitle = "Login" };
-        return ShowModal(form) == true ? form["user"].Value.Trim() : null;
+        var window = new LoginWindow(login, switchUser: true, currentLogin);
+        return ShowModal(window) == true ? window.LoginName : null;
     }
 
     /// <summary>Prints a document slip on the default printer (Save &amp; Print of documents without a report layout).</summary>

@@ -56,6 +56,7 @@ public sealed partial class StoreData
     /// <summary>Writes customer groups after Customer Group Manager add/edit/delete.</summary>
     public void PersistCustomerGroups()
     {
+        if (_seeding) return;
         var session = DatabaseSession.Current;
         if (session is null) return;
         try { session.Customers.ReplaceGroupsAsync(CustomerGroups).GetAwaiter().GetResult(); }
@@ -64,6 +65,7 @@ public sealed partial class StoreData
 
     private void PersistCustomer(Customer customer)
     {
+        if (_seeding) return;
         var session = DatabaseSession.Current;
         if (session is null) return;
         try { session.Customers.UpsertCustomerAsync(customer).GetAwaiter().GetResult(); }

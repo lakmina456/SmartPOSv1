@@ -259,7 +259,7 @@ public sealed record SupplierPayment(string Number, DateTime Date, Supplier Supp
     public decimal OtherPendingCleared { get; init; }
 
     public string Creator { get; init; } = "Admin";
-    public string BusinessLocation { get; init; } = "";
+    public string BusinessLocation { get; set; } = "";
     public string ChequeNumber { get; init; } = "";
     public string BankName { get; init; } = "";
 

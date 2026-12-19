@@ -784,6 +784,108 @@
         </Setter>
     </Style>
 
+    <!-- Login window (PDF 016 look, SmartPOS branding) -->
+    <SolidColorBrush x:Key="LoginPanelBrush" Color="#A9C9DC"/>
+    <SolidColorBrush x:Key="LoginFieldBorderBrush" Color="#7A93A3"/>
+    <Style x:Key="LoginWindow" TargetType="Window">
+        <Setter Property="Background" Value="{StaticResource LoginPanelBrush}"/>
+        <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
+        <Setter Property="ResizeMode" Value="NoResize"/>
+        <Setter Property="ShowInTaskbar" Value="True"/>
+        <Setter Property="Icon" Value="{StaticResource AppIcon}"/>
+        <Setter Property="UseLayoutRounding" Value="True"/>
+        <Setter Property="Width" Value="460"/>
+        <Setter Property="Height" Value="280"/>
+        <Setter Property="Title" Value="SmartPOS v1"/>
+    </Style>
+    <Style x:Key="LoginLabel" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Georgia, Times New Roman, Microsoft Sans Serif"/>
+        <Setter Property="FontStyle" Value="Italic"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="HorizontalAlignment" Value="Right"/>
+        <Setter Property="Margin" Value="0,0,10,0"/>
+    </Style>
+    <Style x:Key="LoginProductName" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Georgia, Times New Roman, Microsoft Sans Serif"/>
+        <Setter Property="FontStyle" Value="Italic"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="FontSize" Value="26"/>
+        <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="LoginField" TargetType="TextBox">
+        <Setter Property="Height" Value="26"/>
+        <Setter Property="Width" Value="168"/>
+        <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Padding" Value="6,2"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="BorderBrush" Value="{StaticResource LoginFieldBorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border CornerRadius="8" Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                        <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="LoginPasswordField" TargetType="PasswordBox">
+        <Setter Property="Height" Value="26"/>
+        <Setter Property="Width" Value="168"/>
+        <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Padding" Value="6,2"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="BorderBrush" Value="{StaticResource LoginFieldBorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="PasswordBox">
+                    <Border CornerRadius="8" Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                        <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="LoginButton" TargetType="Button">
+        <Setter Property="MinWidth" Value="72"/>
+        <Setter Property="Height" Value="26"/>
+        <Setter Property="Margin" Value="6,0"/>
+        <Setter Property="FontFamily" Value="{StaticResource ButtonFont}"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd" Background="#1A1A1A" BorderBrush="#000000" BorderThickness="1" CornerRadius="2">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="#333333"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="#000000"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <!-- Common converters -->
     <infra:VisibilityConverter x:Key="BoolToVisibility"/>
     <infra:InvertBoolConverter x:Key="InvertBool"/>

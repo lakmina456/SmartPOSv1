@@ -48,7 +48,7 @@ public sealed class SavedInvoice
     // ---- Details shown on the Sales Invoice Details screen ----
     private Customer? _customerInfo;
     public Customer? CustomerInfo { get => _customerInfo; init => _customerInfo = value; }
-    public string BusinessLocation { get; init; } = "";
+    public string BusinessLocation { get; set; } = "";
     public string SalesExecutive { get; init; } = "";
     public string CreatorName { get; init; } = "Admin";
     public string Note { get; set; } = "";

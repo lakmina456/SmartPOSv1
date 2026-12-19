@@ -31,7 +31,7 @@ public sealed class SavedEstimate
     public decimal InvoiceDiscount { get; }
     public string Customer { get; private set; }
     public string CashRegister { get; }
-    public string BusinessLocation { get; }
+    public string BusinessLocation { get; set; }
     public string SalesExecutive { get; }
     public string Note { get; set; }
     private Customer? _customerInfo;

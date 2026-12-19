@@ -6,7 +6,7 @@ namespace SmartPOSv1.Views;
 
 /// <summary>
 /// Configure SQL Server for SmartPOS. Theme keys only (DialogWindow / DialogButton / EntryTextBox).
-/// F8 saves and tests; Esc / Cancel continues without enabling the database.
+/// F8 saves and tests; Esc / Cancel closes without attaching. The app requires a working database.
 /// </summary>
 public sealed class DatabaseConnectionWindow : DialogBase
 {
@@ -18,7 +18,6 @@ public sealed class DatabaseConnectionWindow : DialogBase
     private readonly CheckBox _encrypt;
     private readonly CheckBox _trustCert;
     private readonly TextBlock _status;
-    private bool _skip;
 
     public DatabaseConnectionWindow(DbOptions? initial = null)
     {
@@ -111,31 +110,11 @@ public sealed class DatabaseConnectionWindow : DialogBase
         ok.SetResourceReference(StyleProperty, "DialogButton");
         ok.Click += Accept_Click;
 
-        var skip = new Button { Content = "Continue without database", MinWidth = 160, Margin = new Thickness(0, 0, 6, 0) };
-        skip.SetResourceReference(StyleProperty, "DialogButton");
-        skip.Click += (_, _) =>
-        {
-            _skip = true;
-            // Remember the choice so startup does not ask again every launch.
-            var remembered = new DbOptions
-            {
-                Server = _server.Text.Trim().Length > 0 ? _server.Text.Trim() : @".\SQLEXPRESS",
-                Database = _database.Text.Trim().Length > 0 ? _database.Text.Trim() : "SmartPOS",
-                IntegratedSecurity = _integrated.IsChecked == true,
-                Encrypt = _encrypt.IsChecked == true,
-                TrustServerCertificate = _trustCert.IsChecked == true,
-                Enabled = false,
-            };
-            try { ConnectionConfigStore.Save(remembered); } catch { /* never block skip */ }
-            DialogResult = false;
-        };
-
         var cancel = new Button { Content = "Cancel", MinWidth = 70, IsCancel = true };
         cancel.SetResourceReference(StyleProperty, "DialogButton");
 
         buttons.Children.Add(test);
         buttons.Children.Add(ok);
-        buttons.Children.Add(skip);
         buttons.Children.Add(cancel);
         root.Children.Add(buttons);
 
@@ -143,9 +122,6 @@ public sealed class DatabaseConnectionWindow : DialogBase
         SyncAuthEnabled();
         Loaded += (_, _) => _server.Focus();
     }
-
-    /// <summary>True when the user chose to stay in-memory only.</summary>
-    public bool ContinueWithoutDatabase => _skip;
 
     public DbOptions ResultOptions { get; private set; } = new();
 

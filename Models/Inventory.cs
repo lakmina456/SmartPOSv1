@@ -148,7 +148,7 @@ public sealed class Employee
     public bool HasPassword => PasswordHash.Length > 0;
 
     public void SetPassword(string password) =>
-        PasswordHash = password.Length == 0 ? "" : Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(password)));
+        PasswordHash = password.Length == 0 ? "" : SmartPOSv1.Infrastructure.Data.PasswordHasher.Hash(password);
 
     /// <summary>Loads a stored hash from the database (never a plaintext password).</summary>
     public void RestorePasswordHash(string hash) => PasswordHash = hash ?? "";
@@ -196,7 +196,7 @@ public sealed class AccessRight
 }
 
 /// <summary>A login of the app (Access Rights > Logins). An employee with a user name has one.</summary>
-public sealed record LoginAccount(string Name, string Group, string EmployeeCode);
+public sealed record LoginAccount(string Name, string Group, string EmployeeCode, bool IsActive = true, bool IsSuperUser = false);
 
 /// <summary>Customer loyalty points earned or spent (Loyalty Transaction Details, 11_Customers/0086).</summary>
 public sealed record LoyaltyTransaction(string Location, string CustomerName, DateTime Date, decimal CreditPoints,

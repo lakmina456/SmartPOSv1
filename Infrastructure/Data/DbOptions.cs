@@ -21,7 +21,7 @@ public sealed class DbOptions
     public int CommandTimeoutSeconds { get; set; } = 60;
     public bool Pooling { get; set; } = true;
 
-    /// <summary>When false, the app stays in-memory only (Phase 2/3 until a store is configured).</summary>
+    /// <summary>When false, startup asks for Database Connection. SmartPOS does not open billing without SQL.</summary>
     public bool Enabled { get; set; }
 
     public string BuildConnectionString(bool includeInitialCatalog = true)

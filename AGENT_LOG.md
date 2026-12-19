@@ -32,13 +32,20 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-19, E-072.
+Last updated: 2026-12-19, E-075.
+
+- **Login / onboard (E-075):** Startup requires SQL, first-run Onboard, then Login before billing. Switch User uses the same Login window. Passwords are PBKDF2. No activation window. `dotnet build` **0/0** (**verified**).
+- **Tutorials link list (E-074):** Listing crawl only. 34 pages, Found 707, 707 card rows, 706 unique download URLs. No PDF downloaded by this agent. Link files under `F:\HDPOS_Files\HDPOS_Investigation\tutorials_en_hdpos_smart\logs\`.
+
+- **Tutorials crawl prompt (E-073):** superseded by E-074. User now wants the link list only, no PDF download.
+
+- **Help-PDF audit (E-072):** 203 original help PDFs mapped. Catalogue `reports/reference-docs-pdf-catalogue.md`. Gap list `reports/reference-docs-uiux-gap-list.md` (DOC-001–DOC-073). No PARITY_OK. App UI not changed.
 
 - **Help-PDF audit (E-072):** 203 original help PDFs mapped. Catalogue `reports/reference-docs-pdf-catalogue.md`. Gap list `reports/reference-docs-uiux-gap-list.md` (DOC-001–DOC-073). No PARITY_OK. App UI not changed.
 
 - **Stack:** .NET 8 WPF, MVVM, `SmartPOSv1.csproj` + `Microsoft.Data.SqlClient`. Phase 3 slices **2–13** complete. Migrations **14–15** added original catalog tables **without** `tbl_DYN_`.
 - **Branch:** `main` (working tree dirty; not committed).
-- **Build:** E-070 `dotnet build` → **0/0** (**verified**).
+- **Build:** E-075 `dotnet build` → **0/0** (**verified**).
 - **Strategy:** UI-first + DB Phase 3 slice plan finished. Next: optional 2-location fix, WPF SyncMasters QA.
 - **SQL Server:** `.\SQLEXPRESS` / DB **`SmartPOS`** at SchemaVersion **15** — **verified** (922 user tables, **0** `tbl_*` names). All 903 original names exist unprefixed (`Appointments`, `BankAccounts`, `OM_Objects`, …). 27 names already used by SmartPOS app tables were kept as the SmartPOS schema. App still reads/writes the 0001–0013 tables. Leftover `SmartPOSv1` DB **dropped** (E-071) after backup. DB still has 1 location from early slice-3 push.
 - **DB Phase 1 subset:** analysis was **133 keep / 770 skip**; user asked for all original tables, then without `tbl_DYN_` (E-068, E-070).
@@ -52,13 +59,14 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 0. **Database Phase 3 wrap:** Optional: fix locations to 2 shops. Full WPF SyncMasters still probe-only; commit Phase 3 when user asks. Original tables are present unprefixed and empty; app persist is still the SmartPOS 0001–0013 tables unless the user asks to switch.
 1. **Post-E-039 QA (cont):** pixel compare vs HDPOS / screenshots; remaining Set-Up modules not sample-walked; SIM print tiles; Pay Now print path.
 2. **UI Wave A (cont):** visual re-QA 01–08; SIM Edit load-to-billing later. Items/GRN PO/template/batch-expiry depth still deferred.
-3. **UI Wave B (cont):** Switch User login chrome vs original (SmartPOS `DetailFormWindow` vs HDPOS login) — not compared live.
+3. **UI Wave B (cont):** Switch User now uses `LoginWindow` (E-075). Live original login chrome still not compared.
 4. **UI Wave C (cont):** Reports Run is sample stand-in.
 5. **UI Wave E:** Settings rebuilt from `19_Settings_Deep` (E-052); compare each dialog by eye on Windows and open the grandchild dialogs.
 6. **Later:** PDF plain-text stand-in; GiftCard/Cheque/Bank return ledgers deferred (DB depth also deferred beyond cheque manager tables).
 7. **Exchange picker / KOT rows:** empty until modules have sample docs.
 8. **Investigation still U:** original GiftCard radio enable rules; Accept/Print on live original only with user OK.
 9. **Help-PDF gaps (after E-072):** implement from `reports/reference-docs-uiux-gap-list.md` only when the user asks. Highest: Edit invoice to billing, offer apply, gift-card sale/pay dialogs, GRN against PO, CR Sessions / Start-Open-End register, Labels / Make Plans / Transfer Data from the PDFs. Live original Help F1 vs Keyboard Shortcuts still needs a user-approved check.
+10. **Tutorials PDF download (after E-074):** link list is done. Download PDFs only if the user asks. Keep them in `tutorials_en_hdpos_smart\`, not `referance_document\`.
 
 ## Where things live
 
@@ -133,6 +141,7 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
   Sales return lines are `InvoiceItem` OBJECTs (`SalesReturns_SalesReturnItems` link), not a separate ReturnItems table.
   Held/Estimate are Status columns on `SalesInvoices`, not separate tables.
 - **Leftover `SmartPOSv1` DB** was dropped in E-071 after backup. Active DB is `SmartPOS`. Never write to `HDPOSsmartV2.2026.11.12`.
+- **Seed persist after SQL attach (E-075):** `DatabaseSession.Current` is set before `new StoreData`. Any persist helper that seed calls must return while `_seeding` is true, or sample employees overwrite real password hashes.
 - **WPF + `Path`:** in WPF projects `Path` can fail to bind to `System.IO.Path` in some compile passes — use `System.IO.Path` /
   `System.IO.File` fully qualified in data-layer code (E-056).
 - **Active DB name is `SmartPOS`** (E-056). Do not migrate into leftover `SmartPOSv1` or the original HDPOS catalog.
@@ -144,6 +153,29 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
   and restores it when `CreditCardSlips`/`CashTransfers` are still empty, then writes balances.
 
 ## Entries (newest first)
+
+### E-075  2026-12-19  Cursor (Composer / Grok Build)  Login, required SQL, first-run onboard
+- **Goal:** Implement the approved login / secure database / first-run onboard plan. No product activation window. Do not edit the plan file.
+- **Done:** Startup in `App.xaml.cs` attaches SQL, loads masters, shows Onboard when `app.onboarded` is missing, then Login. Cancel on Database Connection, Onboard or Login shuts the app down. Removed Continue without database. Added `Views/LoginWindow`, `Views/OnboardWindow`, `Services/LoginService`, `Services/OnboardService`. Passwords use PBKDF2; old SHA-256 hashes upgrade on login. Admin recovery uses the onboard code after two failed Admin attempts. Switch User Confirm then the same Login window. Access Rights gate Change Price and Set-Up. Associated non-admin login cannot change register/location. Idle timeout returns to Login without ending a CR session. `MainWindow.xaml` look unchanged. `docs/database.md` updated. No commit.
+- **Checked:** `dotnet build` **0/0** (**verified**). This PC already had `connection.json` Enabled, so Database Connection was not shown (**verified**). First start showed Onboard, recovery code, then Login (**verified**). Restart skipped Onboard and opened Login (**verified**). Wrong Admin password showed Error `The password is not correct.` (**verified**). Cancel on Login closed the app (**verified**). Admin login opened Main with shop name, address and `Login : Admin` (**verified**). Switch User Confirm then the same Login window; Cancel returned to billing (**verified**). `kasun` with a password could not Change Price after the sample Cashiers deny rule was present (**verified**). `connection.json` uses Windows auth and has no SQL password (**verified**). Login window opened and compared with PDF 016 pages 7 and 9: light blue panel, logo, product name, User Name, Password, black OK / Cancel (**verified**). Not a pixel match: SmartPOS title bar, our cart logo, SmartPOS v1 wording.
+- **Not checked:** Fresh machine with no `connection.json`. Live original login. Idle logout. Warn To Change Admin Password. NeedsAdministratorPermission without a CR session. nadeesha login. Pixel overlay of the login window.
+- **Gotcha:** Attaching SQL before `new StoreData` made seed `SaveEmployee` persist empty passwords, because `PersistEmployee` did not honour `_seeding`. That wiped the onboard Admin hash on the next start. Persist now skips while seeding. This database had **0** AccessRights rows, so the sample Cashiers Change Price deny was inserted for the QA check. This database still has one cash register (`01 - Manager's Drawer` / Admin), so kasun had no associated register to lock.
+- **Left over / next:** User should keep the Admin password and the one-time recovery code from this first onboard. Optional: restore a second location/register if kasun should be tied to Counter One.
+
+### E-074  2026-12-19  Cursor (Composer / Grok Build)  Tutorial listing link list, no PDF download
+- **Goal:** User asked: do not download; fetch the listing URLs; give the full link list; modify the master prompt.
+- **Done:** GET listing pages 1–34 with 1 s throttle. Parsed every card. Wrote `F:\HDPOS_Files\HDPOS_Investigation\tutorials_en_hdpos_smart\logs\links.csv`, `links.txt`, and `download_urls.txt`. No PDF GET. No file written into `referance_document\` or `ref_text\` by this agent.
+- **Checked:** Live Found **707** (**verified**). Listing pages **34** (**verified**). Card rows **707** (**verified**). Unique download URLs **706** (**verified**). Unique view URLs **706** (**verified**). Duplicate listing row: page 3 card 10 repeats `How-to-do-email-settings-for-different-transactions-in-HDPOS-smart` (first seen page 3 card 1) (**verified**). Empty titles **0**. Host check **0** off-host URLs. PDFs saved under `tutorials_en_hdpos_smart\` **0** (**verified**). `ref_text` still **203** txt (**verified**).
+- **Not checked:** Whether each download URL still returns a PDF. View URL bytes vs download URL bytes, except the one sample from E-073.
+- **Gotcha:** `referance_document\` PDF count is now **205**, not 203. Two files have CreationTime today: `How to make a sales invoice using multiple credit cards (without collecting commission from customer).pdf` at 12:15:10 and `How to get started with HDPOS smart.pdf` at 12:16:12. This agent did not save those files. `_incoming` LastWriteTime kept changing while the folder stayed empty. Another process may still be writing there. Do not delete those files without asking.
+- **Left over / next:** User decides whether to download the 706 unique PDFs. Use the rewritten link-list prompt unless they ask to download.
+
+### E-073  2026-12-19  Cursor (Composer / Grok Build)  Master prompt for 707 HDPOS smart tutorials
+- **Goal:** User asked to keep a separate folder and first rewrite the master prompt for `https://tutorials.hyperdrivesolutions.com/tutorials?p=HDPOS%20smart&l=English&q=&a=1&c=All`, 707 tutorials, download every PDF exactly. Do not run the crawl yet.
+- **Done:** Read-only probe of the live listing and one sample tutorial (**verified**). Listing HTML reports Found 707; page size 21; Next uses keyset tokens (`np`, `pp`, `sc0`, `sc1`), not `a=2`. Each card has View `tutorials/<slug>` and Download `tutorials/download/<slug>`. Both URLs returned the same PDF for the sample (`How to install HDPOS smart SA(Stand alone).pdf`, SHA-256 `C51783D2BCF9F39DBE5011E52AC182DE2846E54F3A533E1B8E16CABAC86AA66F`), already present in `referance_document` with the same hash. Gave the user a copy-paste master prompt. No PDF saved. `referance_document\` and `ref_text\` not modified. Crawl not started.
+- **Checked:** Listing status 200, Found 707, 21 Download hrefs on page 1 (**verified**). Sample Download `Content-Type: Application/pdf`, starts `%PDF-1.5` (**verified**). View URL is also `Application/pdf`, not an HTML article (**verified** for that one slug only). Existing archive still 203 PDFs, 184.14 MB (**verified**). `referance_document\_incoming` exists and is empty (**verified**).
+- **Not checked:** Remaining 706 tutorials. Pages 2–34. Total download size of the 707 set. Hindi/Tamil or other products. Knowledge-base crawl.
+- **Left over / next:** User pastes the new prompt and says go. Do not mix new PDFs into `referance_document\`. Raise the old 500 MB stop: 203 existing PDFs are already 184 MB, so 707 may exceed 500 MB.
 
 ### E-072  2026-12-19  Cursor (Composer / Grok Build)  Help-PDF UI/UX gap audit
 - **Goal:** Run the approved help-PDF investigation: read all 203 original tutorials, map UI/UX to current SmartPOS, write gap reports. No app fixes.

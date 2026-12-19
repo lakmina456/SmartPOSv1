@@ -18,6 +18,7 @@ public sealed class BillingViewModel : ObservableObject
     private readonly ProductCatalog _catalog;
     private readonly DialogService _dialogs;
     private readonly StoreData _store;
+    private readonly LoginService _login;
     private readonly Dictionary<string, ToolStripButton> _toolButtons;
     private readonly SetUpLayout _setUpLayout = new();
 
@@ -43,12 +44,14 @@ public sealed class BillingViewModel : ObservableObject
     private bool _statusIsError;
     private string _loginName = "Admin";
 
-    public BillingViewModel(ProductCatalog catalog, DialogService dialogs, StoreData store)
+    public BillingViewModel(ProductCatalog catalog, DialogService dialogs, StoreData store, LoginService login, string loginName)
     {
         _catalog = catalog;
         _dialogs = dialogs;
         _store = store;
-        _register = store.Locations[0].Registers[0];
+        _login = login;
+        _register = LoginService.AssociatedRegister(store, loginName) ?? store.Locations[0].Registers[0];
+        _loginName = loginName;
         Lines.CollectionChanged += Lines_CollectionChanged;
 
         AddByBarcodeCommand = new RelayCommand(AddByBarcode);
@@ -82,8 +85,8 @@ public sealed class BillingViewModel : ObservableObject
         PrintInvoiceAsTokenCommand = new RelayCommand(PrintInvoiceAsToken);
         PayNowCommand = new RelayCommand(PayNow);
         CashTransferCommand = new RelayCommand(OpenCashTransfer);
-        ChangeCashRegisterCommand = new RelayCommand(() => ChangeRegister(locationMode: false));
-        ChangeBusinessLocationCommand = new RelayCommand(() => ChangeRegister(locationMode: true));
+        ChangeCashRegisterCommand = new RelayCommand(() => ChangeRegister(locationMode: false), () => !LoginTiedToRegister);
+        ChangeBusinessLocationCommand = new RelayCommand(() => ChangeRegister(locationMode: true), () => !LoginTiedToRegister);
         SalesInvoiceManagerCommand = new RelayCommand(OpenSalesInvoiceManager);
         PictorialBillingCommand = new RelayCommand(() => _dialogs.ShowPictorialBilling(this));
         ManageToolStripCommand = new RelayCommand(ManageToolStrip);
@@ -112,6 +115,8 @@ public sealed class BillingViewModel : ObservableObject
     public string StoreAddress => string.Join(", ", new[] { Location.Address1, Location.Address2, Location.City }.Where(a => a.Length > 0));
     public string StorePhone => Location.Phone;
     public string LoginName { get => _loginName; private set => SetProperty(ref _loginName, value); }
+    public int IdleLogoutMinutes => (int)_store.Settings.Number("gen.idle_minutes");
+    private bool LoginTiedToRegister => LoginService.LoginTiedToRegister(_store, LoginName);
     public string CashRegister => _register.Name;
     public string InvoiceNumber => $"{Location.DocumentPrefix}-I{_store.NextInvoiceNumber:00000}";
     public DateTime InvoiceDate => DateTime.Today;
@@ -585,6 +590,12 @@ public sealed class BillingViewModel : ObservableObject
 
     private void ChangePrice()
     {
+        if (!LoginService.CanUse(_store, LoginName, "Sales Invoice - Change Price"))
+        {
+            _dialogs.Info("Error", "You do not have access to Change Price.");
+            RequestEntryFocus();
+            return;
+        }
         if (RequireSelection("Change Price", "There is no item to Change the Price.") is not { } line) return;
         var change = _dialogs.ChangePrice(line);
         if (change is not null)
@@ -639,6 +650,12 @@ public sealed class BillingViewModel : ObservableObject
 
     private void AddSpotDiscount()
     {
+        if (!LoginService.CanUse(_store, LoginName, "Sales Invoice - Spot Discount"))
+        {
+            _dialogs.Info("Error", "You do not have access to Spot Discount.");
+            RequestEntryFocus();
+            return;
+        }
         if (!HasLines)
         {
             // HDPOS greys the tile on empty invoice; if invoked, refuse with Information (E-004).
@@ -746,6 +763,12 @@ public sealed class BillingViewModel : ObservableObject
     private void ChangeRegister(bool locationMode)
     {
         var screen = locationMode ? "Change Business Location" : "Change Cash Register";
+        if (LoginTiedToRegister)
+        {
+            _dialogs.Info("Information", "This login is associated with a cash register and cannot change the cash register or business location.");
+            RequestEntryFocus();
+            return;
+        }
         if (!EnsureNoInvoiceInProgress(screen)) return;
         var register = _dialogs.ChangeRegister(locationMode, _register, _store);
         if (register is not null && register != _register)
@@ -809,12 +832,12 @@ public sealed class BillingViewModel : ObservableObject
         yield return new("refresh", "Composite Sales Return", t + "01_composite_return.png", CompositeSalesReturnCommand);
         yield return new("register_amount", "Current Cash Register Amount", t + "02_register_amount.png", ShowCashRegisterAmountCommand);
         yield return new("register_transfer", "Cash Register Transfer Document", t + "03_register_transfer.png", CashTransferCommand);
-        yield return new("change_register", "Change Cash Register", t + "04_change_register.png", ChangeCashRegisterCommand);
+        yield return new("change_register", "Change Cash Register", t + "04_change_register.png", When(ChangeCashRegisterCommand, () => !LoginTiedToRegister));
         yield return new("sales_invoice", "Sales Invoice", t + "05_sales_invoice.png", SalesInvoiceManagerCommand);
         yield return new("sales_return", "Sales Return", t + "06_sales_return.png", SalesReturnManagerCommand);
         yield return new("receive_payment", "Receive Payments", t + "07_receive_payment.png", ReceivePaymentCommand);
         yield return new("change_price", "Change Item Price (F3)", t + "08_change_price.png", ChangePriceCommand);
-        yield return new("business_location", "Change Business Location", t + "09_business_location.png", ChangeBusinessLocationCommand);
+        yield return new("business_location", "Change Business Location", t + "09_business_location.png", When(ChangeBusinessLocationCommand, () => !LoginTiedToRegister));
         yield return new("purchase_price", "Show Purchase Price", t + "10_purchase_price.png", When(ShowPurchasePriceCommand, () => HasLines));
         yield return new("spot_discount", "Add Spot Discount", t + "11_spot_discount.png", When(AddSpotDiscountCommand, () => HasLines));
         yield return new("cancel_spot", "Cancel Spot Discount", t + "12_cancel_spot.png", When(CancelSpotDiscountCommand, () => HasSpotDiscount));
@@ -866,6 +889,12 @@ public sealed class BillingViewModel : ObservableObject
     /// <summary>Opens one Set-Up page (by module id) in a window of its own, over the bill on screen.</summary>
     private void OpenSetUpPage(string moduleId, string title)
     {
+        if (!LoginService.CanOpenSetUp(_store, LoginName))
+        {
+            _dialogs.Info("Error", "You do not have access to Set-Up.");
+            RequestEntryFocus();
+            return;
+        }
         var context = new SetUpContext(_catalog, _store, _dialogs, _register, _setUpLayout);
         context.OpenExisting["sales_invoices"] = OpenSalesInvoiceManager;
         context.OpenExisting["sales_returns"] = OpenSalesReturnManager;
@@ -1138,6 +1167,12 @@ public sealed class BillingViewModel : ObservableObject
     /// </summary>
     private void OpenSetUp()
     {
+        if (!LoginService.CanOpenSetUp(_store, LoginName))
+        {
+            _dialogs.Info("Error", "You do not have access to Set-Up.");
+            RequestEntryFocus();
+            return;
+        }
         // The original opens Set-Up while a bill is open (AGENT_LOG E-004), so there is no in-progress check here.
         var context = new SetUpContext(_catalog, _store, _dialogs, _register, _setUpLayout);
         context.OpenExisting["sales_invoices"] = OpenSalesInvoiceManager;
@@ -1250,14 +1285,32 @@ public sealed class BillingViewModel : ObservableObject
             RequestEntryFocus();
             return;
         }
-        if (_dialogs.SwitchUserLogin(_store, LoginName) is not { } login)
+        if (_dialogs.SwitchUserLogin(_login, LoginName) is not { } login)
         {
             RequestEntryFocus();
             return;
         }
-        LoginName = login;
+        ApplyLogin(login);
+        _login.AfterSuccessfulLogin(null, login);
         SetStatus($"Switched user to {login}.");
         RequestEntryFocus();
+    }
+
+    private void ApplyLogin(string login)
+    {
+        LoginName = login;
+        if (LoginService.AssociatedRegister(_store, login) is { } tied && tied != _register)
+        {
+            _register = tied;
+            OnPropertyChanged(nameof(Location));
+            OnPropertyChanged(nameof(Register));
+            OnPropertyChanged(nameof(StoreName));
+            OnPropertyChanged(nameof(StoreAddress));
+            OnPropertyChanged(nameof(StorePhone));
+            OnPropertyChanged(nameof(CashRegister));
+            OnPropertyChanged(nameof(InvoiceNumber));
+        }
+        CommandManager.InvalidateRequerySuggested();
     }
 
     private void ReportNotBuilt(string screen)
