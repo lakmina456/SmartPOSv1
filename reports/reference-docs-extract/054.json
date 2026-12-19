@@ -1,0 +1,25 @@
+{
+ "n": 54,
+ "pdf": "How to assign Credit Limit to a Customer.pdf",
+ "pages": 3,
+ "images": 10,
+ "text_len": 855,
+ "txt": "How to assign Credit Limit to a Customer.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 3,
+   "text": " \n \n \n        HDPOS smart v2 Tutorials \n \n \n \n \n \nCredit limit is a limit which you give to your customer within which they can make credit purchases at \nyour store. \n \nIn HDPOS smart you can assign credit limit to customer by following the below steps. \n \n1. Run HDPOSsmart. \n2. From the Main Screen select Setup. \n \n \n \n \n \n \n \n \n \n \n \n \nHow to assign Credit Limit to a Customer? \n"
+  },
+  {
+   "page": 2,
+   "images": 4,
+   "text": " \n \n \n        HDPOS smart v2 Tutorials \n \n \n \n3. Go to Customers Module. \n \n4. From ‘Manage Customer’ tool strip select ‘Add Customer’. \n \n"
+  },
+  {
+   "page": 3,
+   "images": 3,
+   "text": " \n \n \n        HDPOS smart v2 Tutorials \n \n \n \n5. In the Add Customer screen that opens enter the required details and go to the Credit Limit / FA \nsection. Here you will need to uncheck the Use System Default Credit Limit and enter the required \nCredit Limit. \n \n6. Click on Save to save the Customer with the given credit limit. \n \n"
+  }
+ ]
+}

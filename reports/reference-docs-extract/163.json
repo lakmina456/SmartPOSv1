@@ -1,0 +1,35 @@
+{
+ "n": 163,
+ "pdf": "How to receive stock for a Auto Batch item.pdf",
+ "pages": 5,
+ "images": 18,
+ "text_len": 2195,
+ "txt": "How to receive stock for a Auto Batch item.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 5,
+   "text": " \n \n \n        HDPOS smart v2 Tutorials \n \n \n \n \n1. Run HDPOS smart \n2. From main invoice screen, click on Set-Up.  \n3. Go to GRN module. \n \n4. From GRN module , click on Add Simple GRN button from the tool strip \n \n5. From the New GRN screen, \na. Select the manual batch item by scanning its barcode or selecting it from item name field. \ni. \nOnce you enter the item, you will see the ‘Specify Batch Wise Quantity’ screen as shown \nbelow where batch details for the item should be added. \n \nHow to receive stock for a Auto Batch item? \n"
+  },
+  {
+   "page": 2,
+   "images": 3,
+   "text": " \n \n \n        HDPOS smart v2 Tutorials \n \n \n \nii. \nClick on Batch Number field, you will see ‘Select Batch’ screen to enter the batch batch \ndetails of the item. \n \n \n• \nBatch Number: Enter the batch number of the item you are receiving. \n• \nManufactured Date: Enter the manufactured date of the item. \n• \nExpiry Date (in Months after Manufacture Date): Enter the number of months after \nwhich the item will be expired. When you enter this value, Expiry Date field will be \nadjusted accordingly.   \n• \nExpiry Date (in Days after Manufacture Date): Enter the number of days after which \nthe item will be expired. When you enter this value, Expiry Date field will be adjusted \naccordingly.  \n \n \n \n \n \n \n \n \n \n \n \n \n \n"
+  },
+  {
+   "page": 3,
+   "images": 4,
+   "text": " \n \n \n        HDPOS smart v2 Tutorials \n \n \n \n \n• \nExpiry Date: You can directly enter an expiry date or when you enter value for Expiry \nDate (in Months)/ (in Days) the date will be adjusted automatically.   \n• \nClick on OK. \n \nNote: Repeat this step to add multiple batches details of which you are receiving stock. \n \niii. \nYou will see the ‘Specify Batch wise Quantity’ screen changed as below. It will have the \ndetails of batch number and expiry date. Enter the amount of quantity you have received. \nClick on OK. \n \n \n"
+  },
+  {
+   "page": 4,
+   "images": 3,
+   "text": " \n \n \n        HDPOS smart v2 Tutorials \n \n \n \na. Select the supplier name from who m the stock is being received.  \nb. Select the warehouse into which the stock will be added. \nc. Enter the received quantity. \nd. Enter the unit price for item.  \ne. Click on Save.  \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n"
+  },
+  {
+   "page": 5,
+   "images": 3,
+   "text": " \n \n \n        HDPOS smart v2 Tutorials \n \n \n \n \n6. You can see the stock of that item as below from Manage Stock screen, \n \n"
+  }
+ ]
+}

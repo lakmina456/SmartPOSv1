@@ -1,0 +1,40 @@
+{
+ "n": 53,
+ "pdf": "How to apply salary rule to a employee.pdf",
+ "pages": 6,
+ "images": 10,
+ "text_len": 786,
+ "txt": "How to apply salary rule to a employee.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 2,
+   "text": "To apply salary rule to an employee, follow the step below:\n1. Run HDPOS smart and click on Set-Up.\n2. Go to 1st page and select Employee. Click on Add Employee.\nHow to apply salary rule to a employee?\n"
+  },
+  {
+   "page": 2,
+   "images": 1,
+   "text": "3. Enter the details of the employee and click on DeÕne Employee Salary.\n"
+  },
+  {
+   "page": 3,
+   "images": 2,
+   "text": "4. DeÕne Salary screen will be displayed. Click on Modify Salary.\n"
+  },
+  {
+   "page": 4,
+   "images": 3,
+   "text": "5. Now in DeÕne Salary window enter the Gross Salary, select the Salary Rule and click on Apply Rule.\n6. You will see Salary Parts and Salary Deductions that are included in that Salary Rule. Click on Calculate\nSalary.\n"
+  },
+  {
+   "page": 5,
+   "images": 2,
+   "text": "7. Click on Apply to apply the salary the rule.\nNote: Here Basic Salary = Gross Salary – Salary Parts\nTake Home = Gross Salary – Salary Deductions\nCTC /Month = Gross Salary + Employer Contribution\nCTC / Year = CTC /Month * 12\n"
+  },
+  {
+   "page": 6,
+   "images": 0,
+   "text": ""
+  }
+ ]
+}

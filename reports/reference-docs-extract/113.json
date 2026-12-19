@@ -1,0 +1,35 @@
+{
+ "n": 113,
+ "pdf": "How to do Weighing Scale Barcode Sticker settings in HDPOS smart.pdf",
+ "pages": 5,
+ "images": 23,
+ "text_len": 4442,
+ "txt": "How to do Weighing Scale Barcode Sticker settings in HDPOS smart.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 5,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                  Hyper Drive Information Technologies Private Limited     |    Page 1 \n \n \n \nPlease follow the steps below to do weighing scale barcode sticker settings in HDPOS smart: \n1. Run HDPOS smart. \n2. Click on Set-Up. \n \n \n3. Click on Settings from 4th page of Set-Up. \n \nHow to do Weighing Scale Barcode Sticker settings in \nHDPOS smart? \n"
+  },
+  {
+   "page": 2,
+   "images": 5,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                  Hyper Drive Information Technologies Private Limited     |    Page 2 \n \n4. From System Setting screen, click on General. \n \n \n5. In General Setting window, in Application tab, you will see ‘Weighing Scale Barcode Sticker \nSettings’ section. \n \n"
+  },
+  {
+   "page": 3,
+   "images": 4,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                  Hyper Drive Information Technologies Private Limited     |    Page 3 \n \na. Prefix Length: Set the length of the barcode prefix according to the requirements of the \nweighing scale. Whenever you create an item that is to be sent to weighing scale, the \nbarcode prefix is set as given here. \n \nb. Item Barcode Length: Select the length of the Item barcode from the dropdown. It can take \nvalues between 4 to 9. \n \nc. Checksum Length: If your weighing scale uses a checksum, then select the appropriate value \nfrom the dropdown. \n \nd. Barcode Prefix: You can enter the barcode prefix for the items. The number of characters \ndepends on the prefix length set. \n \ne. Barcode Includes Prefix: The checkbox is checked by default. If the barcode does not include \na barcode prefix, then uncheck the checkbox. \n \nf. Qty Length in Barcode: The barcode sticker printed from the weighing scale includes \nquantity data along with item’s barcode. The length of the barcode printed that contains the \nweight data is to be set here. \n \ng. Decimal Point in Qty: The weight generally has decimal values, and so, a part of the barcode \nwith quantity data should be dedicated to it. This value denotes the number of digits in a \nbarcode that holds the decimal value. \n \nE.g., If the quantity length in Barcode is 6, and the Decimal Points in Qty is set as 3, then to \ndenote 2.53kgs, the Barcode would be 002530 \nSimilarly, if the Decimal Points in Qty were set to 2, then the quantity part of barcode would have \nbeen 000253 \n6. Under Presets section, you will see the option of selecting Phoenix Scales and EAN 13 format. \n \n"
+  },
+  {
+   "page": 4,
+   "images": 4,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                  Hyper Drive Information Technologies Private Limited     |    Page 4 \n \nMost of the weighing scales in Gulf countries print the stickers in the EAN 13 format. \nThese barcodes have 4 data fields encoded in them. These are: \n1. Dept Code (Machine code): Indicates which machine or dept the barcode sticker was generated. \n2. Product Code (Actual Barcode): Actual Barcode of the item (5 or 6 digits) typically. \n3. Weight (without a decimal point): The weight of the item without the decimal point. The \ndecimal point is considered at 3 (1/1000) typically. \n4. Checksum Digit (1 digit): This digit is generated based on EAN 13 encoding standards. \nThere are typically 5 combinations of these 4 fields that are standardized. \n \n2+5+5+1 (2 digits for Dept Code, 5 digit barcode, 5 digits for Weight and 1 digit of checksum) \n \n2+6+4+1 \n \n2+4+6+1 \n \n1+6+5+1 \n \n1+5+6+1 \n \nLet’s take the example of 2+5+5+1. \nIn this case, let’s assume an Item having barcode length of 5 as 10120, whose weight barcode generated \nfrom weighing scale is 10023, the checksum is 5 and the machine code is 57. Then the EAN for the Item \nwould be 5710120100235. If decimal settings are set for 3 digits then the net weight will be 10.023 \n1) Create an Item with the Barcode as 10120 and mark “Is Measured at the time of sale” and \n“Weighing Scale used while selling” attributes. Click on Create button. \n \n"
+  },
+  {
+   "page": 5,
+   "images": 5,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                  Hyper Drive Information Technologies Private Limited     |    Page 5 \n \n2) Now go back to the main screen for billing. In the barcode field,  scan the EAN (5710120100235) and \nyou will see the Item gets added with desired weight as per the settings. Click on Pay Now. \n \n \n \n3) Enter the received amount and click on Save & Print Invoice. \n \n"
+  }
+ ]
+}

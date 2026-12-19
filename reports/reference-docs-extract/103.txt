@@ -1,0 +1,48 @@
+PDF: How to define offer on item collections.pdf
+PAGES: 5
+IMAGES: 5
+TXT: How to define offer on item collections.txt
+
+===== PAGE 1 images=1 =====
+HDPOS Smart allows you to group item based on various criteria, called collections. These collections can be
+simply items with a certain attribute, such as red color, or have complex deÕnitions such as all items belonging to
+certain categories which are of certain colors, and have any other such additional attributes speciÕed like size,
+brand, etc. You can later deÕne oàers on collections.
+To deÕne an oàer on item collections, please follow the steps below:
+1. Run HDPOS smart.
+2. Click on Set-up button from Main Screen.
+How to define offer on item collections?
+
+===== PAGE 2 images=2 =====
+3. Go to 3rd Page, click on Oàers icon. From Oàer Manager window, click on Add New Oàer button.
+
+===== PAGE 3 images=1 =====
+4. Add New Oàer window will open and you need to Õll required details.
+Oàer Type: Select ‘Discount On Collection Item’.
+Oàer Name: Give the name of the oàer.
+Preference Weightage: Give preference weightage to the oàer.
+Oàer Start Date: Set the start date and time of oàer.
+Oàer End Date: Set the end date and time of oàer.
+Is Repeated: Check this checkbox if you want to repeat the oàer on any other day(s) of the week. When
+you check this checkbox, Repeated Days box is enabled. Select the days for which you want to apply oàer
+by checking the check-boxes. You can also select the time period during which the oàer will be applied.
+Check the checkbox Applicable Only for Coupons if you want oàer only for coupons.
+Select Business Location for which you want to set this oàer.
+Select Customer Group for which you want to set this oàer.
+Item Collection: Select the item collection for which you want this oàer.
+Select radio button Apply On Quantity if you want to apply oàer according to quantity. You can give
+discount of Öat amount and percentage in it. You can also give discount item quantity along with
+percentage.
+Select radio button Apply On Amount if you want to apply oàer according to total invoice amount. You
+can give discount of Öat amount and percentage in it.
+
+===== PAGE 4 images=1 =====
+If you want to repeat the oàer for every instance then check the checkbox Repeat Discount.
+If you check the checkbox Apply In Addition To Item Oàers, then items eligible for discount under
+‘Discount on Item’ oàers, will also be considered for ‘Discount in Collection Items’ oàer.
+If you check the checkbox Apply In Addition To Other Collection Oàers items will be considered for all
+the ‘Discount on Collection Item’ oàers deÕned, if the item is eligible for multiple oàers.
+5. Click on Save.
+
+===== PAGE 5 images=0 =====
+

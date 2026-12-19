@@ -1,0 +1,30 @@
+{
+ "n": 47,
+ "pdf": "How to add opening balance of loyalty points in HDPOS Smart.pdf",
+ "pages": 4,
+ "images": 7,
+ "text_len": 707,
+ "txt": "How to add opening balance of loyalty points in HDPOS Smart.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 2,
+   "text": "To add opening balance of loyalty points in HDPOS Smart, we need to follow below steps:\n1. Run HDPOS Smart, click Set-up on Main Screen.\n2. Go to 1st Page, select Customer Manager, and then click on Export Customer and save that Õle in a\nparticular location.\nHow to add opening balance of loyalty points in\nHDPOS Smart?\n"
+  },
+  {
+   "page": 2,
+   "images": 2,
+   "text": "3. Open Excel Õle and add Loyalty Number and Loyalty Opening Balance in it.\nNote: To add Loyalty Opening Balance you need to do loyalty settings before exporting Õle. For this you can refer\nour tutorial “How to add Loyalty Points Settings in HDPOS smart?”\n"
+  },
+  {
+   "page": 3,
+   "images": 2,
+   "text": "4. Import Customers in HDPOS Smart. Then Select File and click Start Import. This will import your Customer\nList into HDPOS Smart.\n"
+  },
+  {
+   "page": 4,
+   "images": 1,
+   "text": ""
+  }
+ ]
+}

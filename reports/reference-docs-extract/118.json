@@ -1,0 +1,55 @@
+{
+ "n": 118,
+ "pdf": "How to do excel upload of Suppliers into HDPOS smart.pdf",
+ "pages": 9,
+ "images": 16,
+ "text_len": 1741,
+ "txt": "How to do excel upload of Suppliers into HDPOS smart.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 2,
+   "text": "To do excel upload of Suppliers into HDPOS smart, please follow the below steps:\n1. Run HDPOS smart.\n2. From the main invoice screen, click on Set-Up.\n3. From 1st page of Set-Up, click on Supplier.\nHow to do excel upload of Suppliers into HDPOS\nsmart?\n"
+  },
+  {
+   "page": 2,
+   "images": 2,
+   "text": "4. From Manage Supplier screen, click on Upload Suppliers button.\n"
+  },
+  {
+   "page": 3,
+   "images": 2,
+   "text": "5. A warning message will be displayed for you to take the back up of database.\n6. Click on Yes to take a back up of your database.\nA screen will be shown to you to save this back up Õle. Choose a folder and enter any name for back up Õle.\nClick on Save.\n"
+  },
+  {
+   "page": 4,
+   "images": 2,
+   "text": "7. A message will be shown to you as database back up gets completed. Click on OK.\n8. Click on No, You will get the screen of Import data for Suppliers.\n9. Click on Excel Template image button according to the version of Excel you have installed at your computer.\n"
+  },
+  {
+   "page": 5,
+   "images": 2,
+   "text": "10. An Information message will be shown with the location of the excel Õle that gets created to enter details of\nSuppliers.\n11. Click on OK.\n12. In the excel Õle that got opened, enter all the details of Suppliers for your business.\na) Mandatory Field in this excel Õle is First Name.\nb) If you don’t enter any Supplier Code, it will be generated automatically by the HDPOS.\n"
+  },
+  {
+   "page": 6,
+   "images": 1,
+   "text": "13. After entering all details of Suppliers, Save and close the excel Õle.\n14. Go back to HDPOSsmart. In Import Data for Suppliers screen, select the saved excel Õle of items by\nclicking on 3 dotted button beside on Select File Õeld.\n15. Click on Start Import button.\n"
+  },
+  {
+   "page": 7,
+   "images": 2,
+   "text": "16. All details will be validated and a message will be shown to you. Click on OK.\n17. You can see all Supplier details have been added onto the screen.\n"
+  },
+  {
+   "page": 8,
+   "images": 2,
+   "text": "18. Close the above screen and you can see all Suppliers details got uploaded onto Manage Supplier screen.\n"
+  },
+  {
+   "page": 9,
+   "images": 1,
+   "text": ""
+  }
+ ]
+}

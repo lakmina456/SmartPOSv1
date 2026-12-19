@@ -1,0 +1,25 @@
+{
+ "n": 127,
+ "pdf": "How to enter Subscription License key in HDPOS smart(SA).pdf",
+ "pages": 3,
+ "images": 17,
+ "text_len": 2106,
+ "txt": "How to enter Subscription License key in HDPOS smart(SA).txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 5,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 1 \n \n \n \nOnce your are working in trial period and if you have subscribed to our HDPOS smart SA, then you \nneed to know how to add the subscription key to access all the functionalities of the product. \n1. Once you have get the subscription, click on Enter license Key. \n \n \n2. Please enter your license key details window will open. \n \nHow to enter Subscription License key in HDPOS \nsmart? \n"
+  },
+  {
+   "page": 2,
+   "images": 6,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 2 \n \n3. Email Address Associated with License Key: Enter the email address which is associated \nwith your subscription. \n4. License Key: enter the license key which will be sent to your email address once you have \nsubscribed for HDPOS smart. \n5. Request Activation Code: Click on Request Activation Code button to generate the OTP(one \ntime password) which will be sent to your email address. \n6. Send Activation Code by SMS: if you check this check box, the Activation code will the sent \nto you by a SMS( on your  registered mobile number). \n \n \nNote: HDPOS Stand alone has to be first registered with the same email address that is associated \nwith your subscription. If you enter a different email address, you will see the below error \nmessage:  \n \n \n7. After you have clicked Request Activation Code, you will see information box, click on OK. \n \n \n \n \n \n"
+  },
+  {
+   "page": 3,
+   "images": 6,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 3 \n \n8. Activation Code: enter the Activation code received on your phone by email or SMS. \n9. Activate license: click on Activate license to use your application HDPOSsmart. \n \n \n \n \n10. Success window will pop up, click on OK. \n \n \n11. Message window will open, your license key is activated successfully, click on OK. \n \n \n"
+  }
+ ]
+}

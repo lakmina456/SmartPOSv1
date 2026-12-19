@@ -1,0 +1,45 @@
+{
+ "n": 153,
+ "pdf": "How to manage BOM of items for Garment store in HDPOS smart.pdf",
+ "pages": 7,
+ "images": 41,
+ "text_len": 4567,
+ "txt": "How to manage BOM of items for Garment store in HDPOS smart.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 6,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 1 \n \n \nMany a times in Garment business, you purchase an Item containing set of Items where a set may \ncontain items of different colors, sizes etc. To handle such situations, HDPOS smart has a feature \ncalled BOM, with which you can easily specify the number of Items containing in the set. \n \nTo manage BOM of Items, follow the below steps: \nStep 1: Define BOM for an item. \n \n1. Run HDPOS smart and click on Set-Up button. \n \n \n2. From the 1st page of Set-Up, select Items and click on Add Item button. \n \n \n \n3. From the Add New Item screen, enter the Item Name and select the Category. \n \nHow to manage BOM of Items for Garment store? \n"
+  },
+  {
+   "page": 2,
+   "images": 6,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 2 \n \n4. From the Item Attributes section, check the checkbox HasBOM. \n \n \n5. Once HasBOM checkbox is checked, BOM button will be enabled. Click on BOM button. \n \n \n6. From BOM Management screen, select item by Item Name/Barcode/Search code for BOM. \n7. The items will be listed in the grid and enter the quantity required for the BOM. \n \nHere in the above example, 1 qty of U.S Polo Assn 3pcs set will have 3 different items of 1 \nqty of black, blue and pink color. \n \n8. After filling all the details in the Add item screen, click on Create. \nNote: Here the Item for which Item attribute ‘HasBOM’ is checked will be the parent item and the items \nadded in BOM management screen will be the child items to its parent item. \n"
+  },
+  {
+   "page": 3,
+   "images": 5,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 3 \n \nStep 2: Create GRN for the item \n9. From the 1st page of the Set-Up, select GRN and click on Add Simple GRN. \n \n \n10. From New GRN window: \n \nSelect the item and enter the Received paid Qty/Weight. \n \nSelect Supplier and Warehouse. \n \nClick on Save. \n \n \n \n \n"
+  },
+  {
+   "page": 4,
+   "images": 7,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 4 \n \n11. You can see the stock of the item in the Manage Stock module. \n \nFrom the 1st page of Set-Up, select Manage Stock. \n \n \n \nSearch for the item and you will see the stock present. \n \n \nStep 3: Create Break document. \n \n12. From the 2nd page of the Set-Up, select Make and break. \n \n \n13. From Make and Break Manager, click on Add New Break. \n \n"
+  },
+  {
+   "page": 5,
+   "images": 6,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 5 \n \n14. Select the item with BOM by Item Name/Barcode/Search code. The item will list in the grid. \n \n \n \n15. Click on quantity and Change Item Quantity window will appear. \n16. Enter the Quantity and click on Change. \n \n \n17. Click on OK button from New Break window. \n18. Now if you check Stock, the quantity will be increased for the BOM items and the Parent \nitem stock will get reduced by the quantity used in Break document. \n \n"
+  },
+  {
+   "page": 6,
+   "images": 6,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 6 \n \nNote: In case if in your business you receive items of Parent Item having child items of \nvarying quantity. i.e The child item quantity varies on every purchase of the parent item. In \nthis case, after creating GRN of the parent item, you will have to change the BOM definition \nof the parent item before creating Break document. \n \n19. From the 1st page of the Set-Up, click on the items and from Item manager select the item \nand edit the item. \n \n \n20. From the Edit Item screen, click on the BOM from Attribute section and the BOM manager \nscreen will be displayed. Change the Quantity as required. \n \n21. Click on OK. \n \n \n22. Click on Update from Edit Item screen. \n \n23. Go to 2nd page of Set-Up, click on Make and Break and click on Add New Break. \n \n \n \n"
+  },
+  {
+   "page": 7,
+   "images": 5,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 7 \n \n24. From New Break screen, select the item and change the quantity as required. Click on OK. \n \n \n25. Now the stock will be managed accordingly.  \n \n"
+  }
+ ]
+}

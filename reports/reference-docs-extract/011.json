@@ -1,0 +1,30 @@
+{
+ "n": 11,
+ "pdf": "How do I Print My First Bill in HDPOS smart.pdf",
+ "pages": 4,
+ "images": 19,
+ "text_len": 1827,
+ "txt": "How do I Print My First Bill in HDPOS smart.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 4,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 1 \n \n \nInvoices are created from the main invoice screen that is displayed after logging-in to the \napplication. Creation of invoice requires items to be created. You can also select customer and the \nsales executive while creating an invoice. \nNote:  Please make sure you have items available for selection before creating invoice. Although \nitems are available if you have started with sample database, you will have to create your \nown items if you have started with a blank database.  \nYou can refer ‘How to add an item in HDPOSsmart ‘ tutorial on our website to create your \nfirst item in HDPOS. \nThe steps to print your first invoice are as below: \n1. Run HDPOSsmart \n \n2. Select Items using item name or barcode \n \n \n \n \n \n \n \n \nHow do I print my first bill in HDPOSsmart? \n"
+  },
+  {
+   "page": 2,
+   "images": 5,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 2 \n \n3. Selected items get added to the invoice grid \n \n4. Add more items as required. \n5. Select Customer and Sales Executive \n \n"
+  },
+  {
+   "page": 3,
+   "images": 5,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 3 \n \n6. Click on Pay Now (F8) \n \n \n7. Enter the amount received from the customer against relevant payment modes \n \n"
+  },
+  {
+   "page": 4,
+   "images": 5,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 4 \n \n8. Click on Save and Print Invoice (F5) \n \n \n9. The invoice will be printed as shown below. \n \n"
+  }
+ ]
+}

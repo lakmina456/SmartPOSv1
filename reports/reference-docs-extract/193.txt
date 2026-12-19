@@ -1,0 +1,26 @@
+PDF: How to use a customer store credit to make a Sales invoice.pdf
+PAGES: 3
+IMAGES: 9
+TXT: How to use a customer store credit to make a Sales invoice.txt
+
+===== PAGE 1 images=3 =====
+1. Run HDPOS smart.
+2. On the main invoice screen, select items to make an invoice.
+3. Select Customer name and click on Pay Now button.
+How to accept payment by store 
+credit
+
+===== PAGE 2 images=3 =====
+Note: To use customer’s store credit you must select that customer name while 
+making an invoice.
+4. Now to use store credit of customer click on Store Credit tab in Payment 
+Detail section.
+5. You will see store credit amount of customer, enter the amount which you want 
+to use from store credit. (Which means you can use customer’s store credit 
+amount either completely or partially).
+6. On the right side of ‘Pay Now’ screen you will see pending amount of invoice.
+7. Now do the payment of pending amount through other mode of payment and 
+then click on Save or Save & Print button at the bottom of ‘Pay Now’ screen.
+
+===== PAGE 3 images=3 =====
+

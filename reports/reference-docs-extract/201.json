@@ -1,0 +1,20 @@
+{
+ "n": 201,
+ "pdf": "What to do when you forget the password of HDPOS smart.pdf",
+ "pages": 2,
+ "images": 12,
+ "text_len": 1582,
+ "txt": "What to do when you forget the password of HDPOS smart.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 5,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 1 \n \n \nHDPOS smart comes with the following default login credentials  \n User Name:  HDAdmin \nPassword:    @HDAdmin \n \nWhile the passwords for user-defined logins can be changed by the admin in the access rights \nwindow, the same cannot be done when the password for admin account is forgotten.  \n \nThe steps to reset the password for HDAdmin are as follows: \n \n1. Enter the username as HDAdmin \n \n \n2. Enter the guessed password, or simply enter a random password, and click on OK \n \n \nWhat to do when you forget the password of HDPOS \nsmart? \n"
+  },
+  {
+   "page": 2,
+   "images": 7,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 2 \n \n3. An error message is displayed informing you that it was an invalid password. Click on Close \n \n        NOTE:   You can click on Send Error to Support Team button to send your error and contact \ndetails to our support team. They will revert to you with required information. \n4. Repeat steps (2) and (3) \n \n5. Click on Yes \n \n \n6. Enter the license key and click on Reset HDAdmin Password button \n \n(License key of the server needs to be entered in case of the client-server application) \n \n7. A success message is displayed confirming that the password for ‘HDAdmin’ has been reset. \nClick on OK \n \n \n8. You can now login to the application using the default login credentials. \n"
+  }
+ ]
+}

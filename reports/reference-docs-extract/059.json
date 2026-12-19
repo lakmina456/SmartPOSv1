@@ -1,0 +1,40 @@
+{
+ "n": 59,
+ "pdf": "How to buy an item as a pack and sell it as a pack or individual piece- For Retail Store.pdf",
+ "pages": 6,
+ "images": 27,
+ "text_len": 3759,
+ "txt": "How to buy an item as a pack and sell it as a pack or individual piece- For Retail Store.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 4,
+   "text": " \n \n \n        HDPOS smart v2 Tutorials \n \n \n \n \nGenerally as a retail store you may be purchasing your items from wholesale shops and selling them at \nyour store. There are some instances where you may be purchasing an item as a packet (for instance a \npack of 5 pens) and maybe selling it as a packet or individual pens.  \nIn this document we will show you how to handle purchasing items as a pack and selling it as a pack or \nindividual items.  \nStep 1: Create your items \nTo explain this better we will define a pack of pens, which can be sold together or as individual items. \nHere you would need to define 2 items  \na) Define your main item (Pen – packet of 5) and mark item as Is Auto Make and Is Auto Break. \n b) Define Pen as a separate item so it can be sold individually.  \nTo do the above \n1. Run HDPOS smart. \n2. Go to Items module. \n \n3. Click on Add Item button. \n \n \nHow to buy an item as a pack and sell it as a pack or \nindividual piece- For Retail Store? \n"
+  },
+  {
+   "page": 2,
+   "images": 5,
+   "text": " \n \n \n        HDPOS smart v2 Tutorials \n \n \n \n4. Enter the details of the Main item (eg. Reynolds Pen – packet of 5) and Select check box Is Auto \nMake, Is Auto Break. \n \n5. Enter all other required details and click on create.  \n6. Create another item Pen that can be sold individually. Ensure that you do not check the checkbox Is \nAuto Make and Is Auto Break & enter the sales price for a single Pen here.  \nStep 2: Add BOM for your Main item \n1. Go to Items module. \n \n2. Select the main item (Pen – packet of 5) that you created in previous steps and click on Edit option \nfrom the tool strip. \n \n \n"
+  },
+  {
+   "page": 3,
+   "images": 4,
+   "text": " \n \n \n        HDPOS smart v2 Tutorials \n \n \n \n3. In the Edit Item Screen that opens click on BOM.  \n \n \n4. In the BOM Management screen that opens select Pen as the BOM Item and enter the quantity as 5 \n(this is done so that the pack of pen is broken into individual pens so that they can be sold as a single \npen and not always as a pack of pens)  \n \n5. Click on OK to close the BOM Management screen. \n6. Click on Update to close the Edit Item Screen.  \n \n \n \n"
+  },
+  {
+   "page": 4,
+   "images": 5,
+   "text": " \n \n \n        HDPOS smart v2 Tutorials \n \n \n \nStep 3: Receive stock of your items \nWhen receiving stock of an auto make/ auto break item, remember that there is no stock of the main item \nas the item is actually a combination of its child (BOM) item, hence when we receive stock of the parent \nitem the stock of the child item increases.  \n1. Go to GRN module.  \n \n2. Click on Add GRN button. \n \n3. In the New GRN Screen that opens, select the Supplier, Main item (Pen – packet of 5) & enter the \nreceived paid quantity (for e.g 5 qty) and Save the GRN.  \n \n \n"
+  },
+  {
+   "page": 5,
+   "images": 4,
+   "text": " \n \n \n        HDPOS smart v2 Tutorials \n \n \n \n \n4. You can now go to the 1st  page of Setup and select Stock option & see that the stock of the Pen has \nincreased by 25 (i.e 5 packs of pen * 5(individual pen quantity)).  \n \nStep 4: Sell your item as a pack of 5 \n1. In the main invoice screen, select the Main item (Item created in first step) \n2. Enter quantity as 1 and complete the sales invoice.  \n \n Note:  a. At this time the stock of the child items will reduce by quantity 5 as in the backend it will \nautomatically make the Main item using the child items.  \n            b. If stock of BOM item is not available a negative stock warning message will be displayed.  \n \n \n \n"
+  },
+  {
+   "page": 6,
+   "images": 5,
+   "text": " \n \n \n        HDPOS smart v2 Tutorials \n \n \n \n3. You can now go to the 1 st page of Setup and select Stock option & see that the stock of the Pen has \nreduced by 5. (Stock is reduced by 5 as we are selling a pack consisting of 5 pens)  \n \nStep 5: Sell Pen as an individual item \n1. In the main invoice screen, select pen.  \n \n2. Enter quantity as 2 and click on Express pay  \nNote: At this time the stock of pen will reduce by quantity 2 as we are selling 2 individual pens. \n \n"
+  }
+ ]
+}

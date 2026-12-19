@@ -1,0 +1,37 @@
+PDF: How to add additional images for an Item.pdf
+PAGES: 7
+IMAGES: 11
+TXT: How to add additional images for an Item.txt
+
+===== PAGE 1 images=1 =====
+HDPOS smart provides you the facility to add more than one image for an item. These additional images will not
+be seen anywhere in the application, it will only be useful for displaying the same in portal (something like
+diàerent views of an item).
+Follow the below steps to add additional images for an item :
+1. Run HDPOS smart.
+2. From Main Invoice screen, click on Set-Up.
+How to add additional images for an Item?
+
+===== PAGE 2 images=2 =====
+3. From 1st page of Set-Up select Items.
+4. From Items select the item for which you want to add additional images and click on Edit Item from Items
+tool strip as shown below.
+
+===== PAGE 3 images=2 =====
+Note: The Add Additional Image option will only be visible in the Edit Item screen.
+5. Edit Item screen will be opened. Click on Add Additional Image button above the item image.
+
+===== PAGE 4 images=1 =====
+6. From the Additional Images screen, click on Add Additional Image for Item button.
+
+===== PAGE 5 images=2 =====
+7. Browse Additional Image For item screen will be opened. Enter the name of the Image. Click on Add Image
+button.
+
+===== PAGE 6 images=2 =====
+8. Browse for the image and select the image which you want to add. Click on Open.
+
+===== PAGE 7 images=1 =====
+9. Image will be added. Click on Apply.
+10. To add more images, repeat Step 6, 7, 8 and 9.
+

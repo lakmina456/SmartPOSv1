@@ -1,0 +1,35 @@
+{
+ "n": 156,
+ "pdf": "How to manage mismatch amount in my cash register.pdf",
+ "pages": 5,
+ "images": 25,
+ "text_len": 3102,
+ "txt": "How to manage mismatch amount in my cash register.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 5,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 1 \n \n \n \nSometimes, the amount present in the physical cash register will be less than the amount shown in \nHDPOS. This could be caused by improper handling of cash, card slip, cheque, or food coupons. This \namount will then need to be adjusted.  \nTo adjust the cash register amount while transferring, i.e., to empty the cash register, follow the \nsteps.  \n1. Run HDPOS Smart. From main screen, click on Set-Up.  \n \n \n2. From 2nd page of Setup Screen, Click on Transfer Cash. \n \nHow to manage mismatch amount in my cash \nregister? \n"
+  },
+  {
+   "page": 2,
+   "images": 5,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 2 \n \n3. Click on Add cash Transfer tool strip from Cash Transfer Manager. \n \n \n4. You will see Add New Cash Transfer screen as shown below. \na) Select From Cash Register and To Cash Register. \n \n"
+  },
+  {
+   "page": 3,
+   "images": 5,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 3 \n \nb) Check ‘Empty Cash Register’ check box. \nc) Select Adjustment Cash Register to adjust the missing amount. \n \n \nd) Cash details: Here you will see the total amount of cash in ‘From cash register’. \ni. \nEnter the amount you are transferring in the ‘Cash amount’ edit box. \nii. \nThe rest of the amount is shown as Missing Cash Amount and will be \ntransferred to the selected adjustment cash drawer. \n \n \n \n \n \n \n \n"
+  },
+  {
+   "page": 4,
+   "images": 5,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 4 \n \ne) Card Details: Here you will see the amount that is received through cards along with \nApproval number, Date and Amount of individual credit card slips. \ni. \nCheck the checkbox against the credit card slips which you want to transfer \nto selected ’To Cash Register’. \nii. \nUnchecked credit card slip amount is shown as ‘Missing Card Amount’ and \nwill be transferred to select ‘Adjustment Cash Register’. \n \nf) Food Coupon Details: Here food coupon details are shown. \ni. \nEnter the food coupon amount that you want to transfer in Submitted Food \nCoupon Amount field. \nii. \nThe rest of the amount is shown as Missing Food Coupon Amount and will \nbe transferred to the selected ‘Adjustment cash drawer’. \n \n \n \n \n \n"
+  },
+  {
+   "page": 5,
+   "images": 5,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 5 \n \ng) Cheque Details: Here you will see the details of the cheques received. \ni. \nCheck the checkbox against the cheque which you want to transfer to the \nselected ‘To cash Register’. \nii. \nThe rest of the amount is displayed as ‘Missing cheque amount’ and the \nrespective cheques will be marked as ‘Lost’ in Manage Cheques’ module. \n \n5. Click on Save. \n \n \n"
+  }
+ ]
+}

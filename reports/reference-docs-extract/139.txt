@@ -1,0 +1,174 @@
+PDF: How to install HDPOS smart CS(Client Server).pdf
+PAGES: 9
+IMAGES: 43
+TXT: How to install HDPOS smart CS(Client Server).txt
+
+===== PAGE 1 images=5 =====
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                                                                                Hyper Drive Solutions Inc|    Page 1 
+ 
+ 
+HDPOS smart is a feature rich, easy to use Point of sale billing, Inventory and accounting management 
+software available for 30 days FREE TRIAL 
+The client server version can be installed on PCs with different hardware/software configurations 
+subject to fulfillment of the Basic System Requirement which are listed on our website, we request 
+you to visit the System Requirements page before proceeding with installation. 
+The steps to install HDPOSsmart Client-Server are shown as below: 
+1. Click on http://www.hyperdrivesolutions.com/hdpos-smart/download into your browser, and 
+click on Download HDPOS CS  under Download HDPOS Smart Billing POS System Software 
+ 
+ 
+2. Click on the Start button and type ‘cmd’. 
+3. Right-click on cmd.exe and click on Run as administrator. 
+ 
+4. Type cd\ and click on enter key to go to root folder. 
+How to install HDPOSsmart.CS (Client Server)? 
+
+===== PAGE 2 images=5 =====
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                                                                                Hyper Drive Solutions Inc|    Page 2 
+ 
+5. You would now need to go to the location where you have saved the msi that you 
+downloaded. You would need to enter cd till you reach the desired folder. 
+ 
+ 
+6. Click on Next. 
+ 
+ 
+
+===== PAGE 3 images=5 =====
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                                                                                Hyper Drive Solutions Inc|    Page 3 
+ 
+7. The installation directory id displayed. Click on Next.
+ 
+ 
+8. Click on Next to confirm installation. 
+ 
+ 
+ 
+ 
+ 
+
+===== PAGE 4 images=5 =====
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                                                                                Hyper Drive Solutions Inc|    Page 4 
+ 
+9. Click on Yes if prompted by windows. 
+10. Wait till the installation is completed. 
+ 
+ 
+11. Click on Close after installation to close the window and run the HDPOSsmart application. 
+ 
+ 
+
+===== PAGE 5 images=5 =====
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                                                                                Hyper Drive Solutions Inc|    Page 5 
+ 
+12. Click on the Start button and type ‘iis’ and click on the Internet Information Services(IIS) 
+Manager. 
+ 
+ 
+13. Click on Application Pools under connections, then click on DefaultAppPool and select 
+Advanced Settings under Edit Application Pool. 
+ 
+ 
+
+===== PAGE 6 images=5 =====
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                                                                                Hyper Drive Solutions Inc|    Page 6 
+ 
+14. Select .NET CLR Version and drop down and select v4.0, click on OK. 
+ 
+ 
+ 
+ 
+15. For Windows 7, and higher versions: 
+• 
+Enable and configure IIS (Internet Information Service). 
+• 
+Go to Control Panel Click on Programs. 
+• 
+Click on Turn Windows features on or off. 
+• 
+Select ‘Internet Information Service’ & expand it  Select ‘Web Management Tools’ 
+& expand it  Select ‘IIS6 Management Compatibility’ & expand it  Check the ‘IIS 
+Metabase and IIS6 configuration compatibility’ checkbox. 
+
+===== PAGE 7 images=5 =====
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                                                                                Hyper Drive Solutions Inc|    Page 7 
+ 
+ 
+ 
+• 
+You can now collapse the options user ‘Web Management Tools’. 
+• 
+Select ‘World Wide Web Services’ and expand. 
+• 
+Select ‘Application Development Features’. 
+• 
+Select ‘ASP.net’ and ‘.NET Extensibility’ if not selected. 
+ 
+ 
+
+===== PAGE 8 images=5 =====
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                                                                                Hyper Drive Solutions Inc|    Page 8 
+ 
+16. Open a web browser such as Google Chrome or Mozilla Firefox, and navigate to the client 
+download page: http://<your server’s ip address>/HDPOSServer/Home.aspx  
+For e.g., ‘http://192.168.13.105/HDPOSserver/Home.aspx’ 
+17. Click on Download HDPOS. 
+ 
+ 
+18. Double-click on the downloaded file. 
+19. Enter the server’s address as ‘http://<your server’s ip address>/HDPOSServer/’  
+For e.g., ‘http://192.168.1.4/HDPOSserver’ 
+ 
+ 
+20. Click on OK. 
+21. Enter details for registration of the Client application and click on Register. 
+22. Enter the key received on your mail. 
+23. Enter details for registration of Server application and click on Register. 
+24. Enter the key received on your mail. 
+25. You can now use the application in trial mode. 
+NOTE:  
+1) Both Server and Client systems need to have Dotnet 4.0 or higher installed in order to install 
+HDPOS Server and HDPOS Client. 
+2) On the server system, IIS has to be configured with Dotnet 4.0 for DefaultAppPool. 
+
+===== PAGE 9 images=3 =====
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                                                                                Hyper Drive Solutions Inc|    Page 9 
+ 
+ 
+

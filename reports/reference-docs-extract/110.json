@@ -1,0 +1,40 @@
+{
+ "n": 110,
+ "pdf": "How to do Financial Account Settings.pdf",
+ "pages": 6,
+ "images": 11,
+ "text_len": 1703,
+ "txt": "How to do Financial Account Settings.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 2,
+   "text": "To do Financial Account Settings, follow the steps below.\n1. Run HDPOS smart. Click on the Set-Up button in the main screen.\n2. From Set-Up screen, go to 4th page. Click on Settings.\nHow to do Financial Account Settings?\n"
+  },
+  {
+   "page": 2,
+   "images": 2,
+   "text": "3. From System Setting page, click on FA Settings button.\n"
+  },
+  {
+   "page": 3,
+   "images": 1,
+   "text": "Note: These settings will be applied to all business locations in your HDPOS smart which means whenever there\nis a sale or purchase the selected Purchase Account or Sales Account will get the required Debit or Credit.\n4. You will see the Financial Account Settings screen as shown below.\n"
+  },
+  {
+   "page": 4,
+   "images": 2,
+   "text": "5. Financial Account Settings are used to set the default\nPurchase Account: All the purchases made in HDPOS smart will be debited into Purchase A/c by\ndefault, which is the default purchase account that gets created when the very Õrst business location is\ndeÕned while creating a company.\nSales Account: All the sales made in HDPOS smart will be credited into Sales A/c by default, which is the\ndefault sales account that gets created when the very Õrst business location is deÕned while creating a\ncompany.\nPurchase Return: All the purchase returns made in HDPOS smart will be debited into Purchase A/c by\ndefault.\nSales Return: All the sales returns made in HDPOS smart will be credited into Sales A/c by default.\nExchange: All the exchanges made in HDPOS smart will be debited into Purchase A/c by default.\n6. If you want to change these default accounts:\nClick on the Change button beside the account name as shown below:\nYou will see a ConÕrm message as shown below. Click on Yes.\n"
+  },
+  {
+   "page": 5,
+   "images": 3,
+   "text": "You will see Manage Financial Account screen. Select the account as required and click on OK.\nYou will see the selected account here and click on OK.\n"
+  },
+  {
+   "page": 6,
+   "images": 1,
+   "text": ""
+  }
+ ]
+}

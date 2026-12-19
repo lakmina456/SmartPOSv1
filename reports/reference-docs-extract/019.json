@@ -1,0 +1,20 @@
+{
+ "n": 19,
+ "pdf": "How to End Cash Register in HDPOS Smart.pdf",
+ "pages": 2,
+ "images": 6,
+ "text_len": 1821,
+ "txt": "How to End Cash Register in HDPOS Smart.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 3,
+   "text": "                                                                                                                                                              \n      \n                                                                                                                                                      HDPOS SmartV2                                      \nHow to End Cash Register in HDPOS Smart \nFollow the steps below to end a cash register: \nNote: Master Cash Register is required to Start and End Cash Register, to learn how set Master \nCash Register for your business, check out our tutorial : \nhttps://tutorials.hyperdrivesolutions.com/tutorials/Allow-Cash-Transfer-only-to-Master-Cash-Register \n1. Login to HDPOS Smart.  \n2. Click End Cash Register button. \n \n3. You will be prompted to enter how much cash you have in your Cash Register. \n \n4. Enter the cash you have in the cash register. \n \n \n \n \n \n"
+  },
+  {
+   "page": 2,
+   "images": 3,
+   "text": "                                                                                                                                                              \n      \n                                                                                                                                                      HDPOS SmartV2                                      \n \n5. Enter a note for the Closing Cash Register in the Note field. A note is helpful for tracking \nthe purpose of the Closing Cash Register. \n \n6. Click on Save button to end the cash register. You will be prompted with success \nmessage once cash register is closed successfully. \n \nNote:  A Cash Transfer document will be created with both the description you entered and the \ntotal amount submitted. Cash will be transferred to the Master Cash Register you have \nconfigured for business location. \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n"
+  }
+ ]
+}

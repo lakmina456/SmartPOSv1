@@ -1,0 +1,20 @@
+{
+ "n": 180,
+ "pdf": "How to take cash out of Cash Register.pdf",
+ "pages": 2,
+ "images": 4,
+ "text_len": 1895,
+ "txt": "How to take cash out of Cash Register.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 3,
+   "text": "                                                                                                                                                              \n      \n                                                                                                                                                      HDPOS SmartV2                                      \nHow to take cash out of Cash Register  \nAt certain times, it may be necessary to take cash out of a register during a shift. When you need \nto remove money from the cash register, use Open Cash Register. The cash register must already \nbe started for you to open a cash register.  \nTo Open Cash Register follow the steps below:  \n1. Click Open Cash Register button.  \n \n \n2. You are prompted to select payable account and enter the cash you are taking out from \nyour cash register.  \n \n \n3. For Example if you are paying towards electricity bill payment, select the account and \nenter amount you are paying.  \nNote: You can only select the Financial Accounts that are allowed to make transactions from \nbilling screen. If your account is not populated in the list, go to Financial Accounts→ Edit \nAccount→ Select Allow Transactions from Billing Screen. \n"
+  },
+  {
+   "page": 2,
+   "images": 1,
+   "text": "                                                                                                                                                              \n      \n                                                                                                                                                      HDPOS SmartV2                                      \n4.  Enter a note for the payout in the Note field. A note is helpful for tracking the purpose of \nthe payout.  \n5. Click Save to complete the transaction. \nNote:  A Cash Transfer document will be created with both the description you entered and the total \namount submitted.  \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n"
+  }
+ ]
+}

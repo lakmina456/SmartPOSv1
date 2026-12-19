@@ -1,0 +1,100 @@
+PDF: How to make a sales invoice with multiple food coupons.pdf
+PAGES: 4
+IMAGES: 20
+TXT: How to make a sales invoice with multiple food coupons.txt
+
+===== PAGE 1 images=5 =====
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 1 
+ 
+ 
+How to make a  
+ 
+ 
+Sometimes customer may want to pay the invoice amount with multiple food coupons (for example: 
+Sodexo, Token). 
+ 
+ 
+ To make a sales invoice with multiple food coupons, follow the below steps:  
+ 
+ 
+1. Run HDPOS smart. 
+2. In the main Invoice screen, Click on the Set-Up button. 
+ 
+ 
+3. From Set-Up go to 4th page, click on Settings. 
+4. From System Setting screen, select General setting. 
+ 
+ 
+ 
+ 
+ 
+ 
+How to make a sales invoice with multiple food 
+coupons  
+
+===== PAGE 2 images=5 =====
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 2 
+ 
+5. In General Setting go to Application and check the check box Use Multiple Types of Food 
+Coupons. 
+6. Click on Apply. 
+ 
+ 
+7. Go back to main screen and select items for the invoice.  
+8. Click on Pay Now. 
+ 
+ 
+
+===== PAGE 3 images=5 =====
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 3 
+ 
+9. This will bring up “Pay Now” screen with all details of invoice amount.  
+10.  Under the Payment Details section, click on the Food Coupon tab.  
+11. Click on Add button 
+ 
+ 
+12. Add Food Coupon for Payment screen will be opened as shown below. Select the coupon 
+from the list.and  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+===== PAGE 4 images=5 =====
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 4 
+ 
+13. Enter the Amount Received against the coupon.  Click on OK(F8) 
+ 
+14. Follow Step 9 and 10 to add more coupons. 
+ 
+ 
+Note: You can remove a coupon from the transaction by clicking on Remove button. 
+ 
+15. The coupons you have selected for the payment will displayed in the invoice grid along with 
+total amount received and commission amount if applicable against each coupon. 
+ 
+16. Click on Save (F8) or Save&Print(F8) to complete the sales invoice. 
+ 
+ 
+ 
+

@@ -1,0 +1,40 @@
+{
+ "n": 123,
+ "pdf": "How to edit GRN in HDPOS smart.pdf",
+ "pages": 6,
+ "images": 9,
+ "text_len": 839,
+ "txt": "How to edit GRN in HDPOS smart.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 2,
+   "text": "Now there is a new functionality added to the feature of GRN where you can edit it completely if the payment\nstatus of the GRN is pending and there is no supplier payment document against the GRN (Partially cleared).\nSteps to edit GRN completely are mentioned step by step below :\n1. Run HDPOS smart and click on Set-Up button.\n2. From 1st page of Set-Up, select GRN.\nHow to edit GRN in HDPOS smart?\n"
+  },
+  {
+   "page": 2,
+   "images": 2,
+   "text": "3. From GRN Manager screen, click on Add Simple GRN.\n"
+  },
+  {
+   "page": 3,
+   "images": 1,
+   "text": "4. This will open New GRN window, add the items that you have received and Õll all the required details. Click on\nSave.\n"
+  },
+  {
+   "page": 4,
+   "images": 2,
+   "text": "5. From GRN Manager window, select the GRN entry which you want to edit i.e. GRN Entry with payment status\nas Pending. Click on the toolbar button of Complete Edit GRN.\n"
+  },
+  {
+   "page": 5,
+   "images": 1,
+   "text": "6. This will open Edit GRN window, you can make the required changes you want and click on Save.\n"
+  },
+  {
+   "page": 6,
+   "images": 1,
+   "text": ""
+  }
+ ]
+}

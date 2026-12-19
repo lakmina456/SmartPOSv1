@@ -1,0 +1,48 @@
+PDF: How to add an item with different purchase and sales measuring units.pdf
+PAGES: 8
+IMAGES: 13
+TXT: How to add an item with different purchase and sales measuring units.txt
+
+===== PAGE 1 images=2 =====
+To add an item with diàerent purchase and sales measuring units, follow the steps below.
+1. Run HDPOS smart. Click on the Set-Up button in the main screen.
+2. Click on Items.
+How to add an item with different purchase and
+sales measuring units?
+
+===== PAGE 2 images=2 =====
+3. From Items screen, click on Add Item button.
+
+===== PAGE 3 images=1 =====
+
+===== PAGE 4 images=2 =====
+4. Enter all the required details such as Item Name, Category, etc.
+5. In the Packaging section, enter the purchase measuring unit and sales measuring unit. Example :
+I entered the purchase measuring unit as Kg and sales measuring unit as Gram.
+Enter the conversion value for the purchase and sales measuring units in
+1 Purchase measuring unit =____ Sales Measuring Unit.
+As you want to purchase in Kg and sell in Gram, enter the conversion value as 1000. (1 Kg =1000Grams).
+If you want to purchase a 5 Kg Corn Öakes bag but may sell it in packets of 500 Grams or 1 kg. In this case
+the conversion value would be speciÕed as 10 (in case of 500 Gram packets) or 5 (in case of 1 Kg packets).
+Note: When a conversion value is entered then stock purchased will always be converted to Sales Measuring Unit
+and put in the respective warehouse.
+When you purchase 1 Kg of Corn Öakes, the stock will be shown as 1000 Grams in the respective
+warehouse with conversion value 1000.
+6. Enter the sales price of the item accordingly. In this example 1 Kg Corn Flakes Sales Price is 500. As you want to
+sell in Grams, you should enter the sales price of one gram. So the sales price would be 0.50.
+
+===== PAGE 5 images=2 =====
+7. Click on Create.
+8. Go back to main screen and add this item to invoice.
+9. Click on Change Quantity button and change the quantity to required value. For Example, I changed to 500
+Grams.
+
+===== PAGE 6 images=2 =====
+10. You will notice the sales price got calculated accordingly and added to the sales invoice.
+11. Click on Pay Now button to complete the sales invoice.
+
+===== PAGE 7 images=1 =====
+12. Enter the amount to be paid and click on Save.
+
+===== PAGE 8 images=1 =====
+

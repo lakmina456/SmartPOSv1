@@ -1,0 +1,45 @@
+{
+ "n": 104,
+ "pdf": "How to define salary deductions in HDPOSsmart.pdf",
+ "pages": 7,
+ "images": 37,
+ "text_len": 4803,
+ "txt": "How to define salary deductions in HDPOSsmart.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 5,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                  Hyper Drive Information Technologies Private Limited     |    Page 1 \n \n \nTo define salary deductions in HDPOS smart, follow the steps below: \n \n1. Run HDPOS smart and Click on Set-Up button. \n \n2. Go to 5th page and click on Salary Rules. \n \n \n \nHow to define salary deductions in HDPOS smart? \n"
+  },
+  {
+   "page": 2,
+   "images": 5,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                  Hyper Drive Information Technologies Private Limited     |    Page 2 \n \n3. Click on Create new button. \n \n4. Add New Salary Rule screen will be displayed. Enter the salary rule. \n5. In the Add New Salary Rule screen select Salary Deductions and Click on Add Salary \nDeduction. \n \n \n"
+  },
+  {
+   "page": 3,
+   "images": 6,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                  Hyper Drive Information Technologies Private Limited     |    Page 3 \n \n6. Click on the 3 dotted \n button besides Salary Deduction Name.  \n \n7. From Manage Salary Deduction Definition screen, click on Add Salary Deduction Definition. \n \n \n \n \n \n \n \n"
+  },
+  {
+   "page": 4,
+   "images": 6,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                  Hyper Drive Information Technologies Private Limited     |    Page 4 \n \n8. Add New Salary Deduction Definition screen will be displayed, click on 3 dotted \n button \nbesides Salary Deduction Name field. \n \n \n9. Click on Add Salary Deduction .Enter the deduction name in Add Salary Deductions screen \nand click on OK.  \n \n \n \n"
+  },
+  {
+   "page": 5,
+   "images": 5,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                  Hyper Drive Information Technologies Private Limited     |    Page 5 \n \n10. Similarly enter other salary deductions. \n11. Manage Salary Deductions; screen displays all deductions names that you have defined. \nSelect the salary deduction name to set the deduction rule and click on OK. \n \n \n12. Select the Salary Deduction Printable Name. \n13. In Add New Salary Deduction Definition enter all the details and click on Create. \n \n"
+  },
+  {
+   "page": 6,
+   "images": 5,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                  Hyper Drive Information Technologies Private Limited     |    Page 6 \n \nI. \nEmployee Contribution:  \n \nAmount: The amount contributed by the employee for the deduction \n \nMinimum Amount: Enter the employee minimum contribution for the deduction. \n \nMaximum Amount: Enter the employee minimum contribution for the deduction. \n \nMaximum Calculation Base: Enter the base value to calculate the employee \ncontribution. Here in the above example, employee contribution I.e. 12 % will be \ncalculated on maximum calculation base i.e., 15000 which will be equal to 1800. \n \nNote: If you not specified the maximum calculation base to calculate the \ncontribution, then the employee contribution is calculated on employee basic salary. \n \nII. \nEmployer Contribution:  \n \nAmount:  The amount contributed by the employer for the employee. \n \nMinimum Amount: Enter the employer’s minimum contribution for the \ndeduction.  \n \nMaximum Amount: Enter the employee minimum contribution for the \ndeduction. \n \nMaximum Calculation Base: Enter the base value to calculate the employee \ncontribution. Here in the above example, employee contribution I.e. 13.61 % \nwill be calculated on maximum calculation base i.e., 15000. \n \nEmployee Payable A/c: Select Employee Payable A/c as required. \n \nHas Sub Parts: Check the checkbox if you want to break the contribution in sub \nparts. Click on \nto create subparts. \n \nEmployer Payable A/c: Select employer Payable A/c. \n \nEmployer Expense A/c: Select the employer expense A/c. \nIII. \nDeduction Applicability: \n \nMin Calculation Base:  \n \nMax Calculation Base: \n \nIs Applicable on All Months: Check this checkbox if deduction is calculated for all \nmonth. Unchecking the checkbox, you can select the month for which deduction \nneeds to calculate. \n \nRounding Type: Select the rounding option and enter the value in Round Amount to \nnearest field.  \n14. Similarly define other deduction rules. \n15. From Manage Salary deduction definition, select the deduction name to associate with \nsalary rule and click on OK. \n \n"
+  },
+  {
+   "page": 7,
+   "images": 5,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                  Hyper Drive Information Technologies Private Limited     |    Page 7 \n \n16. This will display the employee and employer’s contribution details as shown below. Enter \nthe Calculation Base. Here in the below the screen shot I have entered A+C (A= Basic Salary C \n= DA) as a calculation base. \n \n17. To add other deductions to the salary rule, click on Add Salary Deduction and select the \nsalary deduction name.  \n \n \n \n \n \n"
+  }
+ ]
+}

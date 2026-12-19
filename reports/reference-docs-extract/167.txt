@@ -1,0 +1,47 @@
+PDF: How to save report in pdf format in HDPOSsmart.pdf
+PAGES: 3
+IMAGES: 54
+TXT: How to save report in pdf format in HDPOSsmart.txt
+
+===== PAGE 1 images=18 =====
+Hyper Drive Information Technologies Private Limited 
+| Page 1 of 3 
+ 
+ 
+HDPOSsmartV2 Tutorials 
+ 
+To save the Report in PDF format in HDPOSsmart, follow the below steps: 
+ 
+1. Run HDPOSsmart. 
+2. From main screen click on Set-Up button. 
+ 
+ 
+3. From 1st page of Set-Up, click on Report button. 
+ 
+How to save Report in PDF format in HDPOSsmart? 
+
+===== PAGE 2 images=18 =====
+HDPOSsmartV2 Tutorials 
+Hyper Drive Information Technologies Private Limited 
+| Page 2 of 3 
+ 
+ 
+4. From Manage Report screen, select “Report Name” as required. 
+ 
+ 
+5. Double click on that report name. 
+6. You will get Set Parameter Values screen; in that click on 3-dotted button beside on Sales invoice 
+number and select the Invoice number as required and click on PDF button. 
+ 
+ 
+7. Once you click on PDF button it will ask you to where you want to save this report then select the 
+location as required and save it in PDF format. 
+
+===== PAGE 3 images=18 =====
+HDPOSsmartV2 Tutorials 
+Hyper Drive Information Technologies Private Limited 
+| Page 3 of 3 
+ 
+ 
+ 
+

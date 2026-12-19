@@ -1,0 +1,11 @@
+PDF_FOLDER 075
+===== p01.png =====
+How to create Stock Transfer Request? 1. When you have multiple warehouse for a same business location, you will be doing stock transfer from one warehouse to another warehouse. 2. If you want to make a stock transfer request from one warehouse to another then you need to follow the steps given below : Step-I: Create Stock Transfer Request Step-2: Approve Stock Transfer Request Step-I: Create Stock Transfer Request 1. Run HDPOS smart. 2. From Main Invoice Screen select Set-Up ADPOS v2 Hyper Drive Grocery Store Site#167, Hyper Drive lane, Sabha Apartment Road, Sarjapur ORR, Bellandur, Bangalore, Karnataka HDPOS *arch Cade Sesch wth : 01 - unit with Tax Change rota I with Measuring Barcode Item Name weight set-up o_oo Pay Now
+===== p02.png =====
+3. From 1st page of Set-up select Transfer Stock. 00000 Welcome to Set-Up Please select function from the side functions t Business Employ« Am Right. 4. From Transfer Stock window, select Add Stock Transfer Request option in tool strip. Stock O O O Ü HW On', stack 910" Ody Hyper Drive G r.ærv Store-Stogk Hyper Drive Drive To Wo Hyper Drive Grocery Indianagar Warehouse Em Srihari Vemula stock tRANSFEÄ TRANSFER 17/05/201 20,'07/2017 Bwi— saw Employ. Hyp.ST00001
+===== p03.png =====
+6. Click on Save Stock Transfer TO 0080 Step-2: Approve Request 5. In Stock Transfer Request window that opens enter all required details i.e. From Warehouse To Warehouse, Receiver name and select the item with required quantity for which you want to make stock transfer request. Quantity Hyper O"ve Grocery &ore Item ArmJl Sutter IOOg unit 1.00 Qty 1.00 1.00 Qtv 1. From 1st page of Set-up select Transfer Stock 2. Select the Stock Transfer Request document and click on Complete Stock Transfer Request from Transfer Stock tool strip.
+===== p04.png =====
+3. Warehouse to Warehouse Stock Transfer window will open, click on Save to approve the request. W h Stock Transfer Chive Hyp« : Har Avala 50.00 Stock 0000 Oro QuantitV To store Indiranagar sale Am Right. Hyp.scooooz Hyp.sroooos 'y p-STOOOOL correction S,twe Hyper Crive Employee Srihari Vemula Srihari Records 7 STOCK CORRECTION srocx rRANSFER STOCK TRANSFEQ 20,'0
+===== p05.png =====
+

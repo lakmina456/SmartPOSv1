@@ -1,0 +1,35 @@
+{
+ "n": 10,
+ "pdf": "How can I view multiple Account Ledger.pdf",
+ "pages": 5,
+ "images": 8,
+ "text_len": 1129,
+ "txt": "How can I view multiple Account Ledger.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 2,
+   "text": "If you have multiple account group and you want to see combined opening and closing balance then you can use\nthis feature in HDPOS smart very easily.\nFollow the below given steps to combine and check multiple ledger.\n1. Run HDPOS smart.\n2. From Main Invoice screen, select Set-Up.\n3. From 2nd page of Set-Up select Financial Accounts.\nHow can I view multiple Account Ledger?\n"
+  },
+  {
+   "page": 2,
+   "images": 2,
+   "text": "4. This will bring up the Manage Financial Account screen where you will see a list of ledger Accounts.\n"
+  },
+  {
+   "page": 3,
+   "images": 2,
+   "text": "5. From Manage Financial Accounts tool strip select Show Filters option (This will display an additional panel\nwhich will list all the Account Groups and any custom Õelds of type lookup value (if any)).\n6. You can now select any of the Account Group to show you a list of accounts belonging to that group.\n7. Multi select the accounts for which you want to see the combined ledger by holding the Shift / Ctrl key and\nclick on View Combined Ledger option from the toolstrip.\n"
+  },
+  {
+   "page": 4,
+   "images": 2,
+   "text": "8. This will bring up the View Combined Ledger screen where you can view the combined ledger balance of the\nselected accounts (you can also change the date range if required).\n"
+  },
+  {
+   "page": 5,
+   "images": 0,
+   "text": ""
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "n": 42,
+ "pdf": "How to add item images.pdf",
+ "pages": 7,
+ "images": 11,
+ "text_len": 946,
+ "txt": "How to add item images.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 1,
+   "text": "Adding images to an item makes identiÕcation of the item quicker. Adding images is a very useful feature\nespecially for garment industries, footwear shops etc. where you can easily identify if there is an item in stock with\nits image. Images are also useful when you want to get your shop online. It helps users quickly identify the item\nthey are looking for.\nTo add Images in HDPOS smart, follow the below steps :\n1. Run HDPOS smart.\n2. Click on Set-up button from Main Screen.\nHow to add item images\n"
+  },
+  {
+   "page": 2,
+   "images": 2,
+   "text": "3. Click on Items button.\n"
+  },
+  {
+   "page": 3,
+   "images": 2,
+   "text": "4. From Items screen, click on Add Item button.\n"
+  },
+  {
+   "page": 4,
+   "images": 2,
+   "text": "5. In the Add New item screen, click on Add Image button to add an item image.\n"
+  },
+  {
+   "page": 5,
+   "images": 1,
+   "text": "6. Select Item Photo screen will appear as shown below. Select the image and click on Open button to add the\nitem image.\n"
+  },
+  {
+   "page": 6,
+   "images": 2,
+   "text": "7. The image will appear in the Add New Item Screen. Add item details like Item Name, Category and Price etc.\nand click on Create button to save the item with the image.\n"
+  },
+  {
+   "page": 7,
+   "images": 1,
+   "text": ""
+  }
+ ]
+}

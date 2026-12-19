@@ -1,0 +1,30 @@
+{
+ "n": 181,
+ "pdf": "How to take payment for a sales invoice through Gift Card.pdf",
+ "pages": 4,
+ "images": 11,
+ "text_len": 811,
+ "txt": "How to take payment for a sales invoice through Gift Card.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 0,
+   "text": "To make a sales invoice for which customer wants to pay with a Gift Card, follow the \nsteps below.\n1. Run HDPOS Smart. \n2. From main invoice screen\na. Select items for the invoice. \nb. Enter the Customer name and Sales Executive name if required. \nc. Click on Pay Now.\nHow to take payment for a sales \ninvoice through Gift Card?\n"
+  },
+  {
+   "page": 2,
+   "images": 6,
+   "text": "3. In the Pay Now screen- under Payment Detail section, select Gift Card. Click \non Add.\n4. In the Add Gift Card For Payment screen that opens, \na. Enter the Gift Card Number manually or scan the gift card number. \nb. Click on Refresh. \n"
+  },
+  {
+   "page": 3,
+   "images": 5,
+   "text": "c. You will see Gift Card Amount. \nd. Enter the amount that customer wants to pay through Gift Card in Amount to \nbe Used )eld. \ne. Click on OK.\n5. You will see the Gift Card details as shown below. Click on Save to complete the \nsales invoice.\n"
+  },
+  {
+   "page": 4,
+   "images": 0,
+   "text": ""
+  }
+ ]
+}

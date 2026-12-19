@@ -1,0 +1,30 @@
+{
+ "n": 55,
+ "pdf": "How to assign a login to a cash register.pdf",
+ "pages": 4,
+ "images": 6,
+ "text_len": 948,
+ "txt": "How to assign a login to a cash register.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 2,
+   "text": "There may be instances where you may want to restrict your employee to only a speciÕc cash register. In such\ncases you can simply assign a login to a speciÕc cash register.\nHere are the steps which you need to follow to do this.\n1. Run HDPOS smart. From main screen select Set-Up.\n2. From 1 st page of Set-Up, select Cash Register.\nHow to assign a login to a cash register?\n"
+  },
+  {
+   "page": 2,
+   "images": 2,
+   "text": "3. From Manage Cash Register screen you will see all the cash registers that are created. Select the cash register\nand click on Edit Cash Register option from tool strip.\n"
+  },
+  {
+   "page": 3,
+   "images": 2,
+   "text": "4. This will open the Edit Cash Register screen where you can enter the login of the employee.\nCheck the checkbox Associate Cash Register with this Login.\nFrom For Login checkbox, select the login which you to want to associate with login.\nClick on Update.\n"
+  },
+  {
+   "page": 4,
+   "images": 0,
+   "text": "Note: Once you associate an employee Login to a speciÕc Cash register the user will not be able to change his\nCash register or business location.\n"
+  }
+ ]
+}

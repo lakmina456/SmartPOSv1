@@ -1,0 +1,30 @@
+{
+ "n": 188,
+ "pdf": "How to upgrade your HDPOS smart (Stand Alone) version.pdf",
+ "pages": 4,
+ "images": 19,
+ "text_len": 1917,
+ "txt": "How to upgrade your HDPOS smart (Stand Alone) version.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 4,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 1 \n \n \nHDPOSsmart will have newer releases with more features added to an already feature-rich software. \nAdditionally, newer releases might have bug-fixes and performance improvements. You can update \nyour application anytime to avail the newly added features and benefit from them. \nNOTE: Kindly backup your database before proceeding with updating the application.  \nThe steps to update the HDPOSmart application are as shown below: \n1. Click here to go to the download page \n(copy-paste http://www.hdpos.in/DownLoad into your browser if the link did not work)  \n \n2. Click on Download HDPOS SA  in the ‘Download HDPOS smart for Single Cash Register’ \nsection to download the application. \n \n \n3.  Double-click on the downloaded file to install \n \n \n \n \n \n \n \n \n \n How to upgrade your HDPOSsmart (Stand Alone) to \nthe latest version?\n"
+  },
+  {
+   "page": 2,
+   "images": 5,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 2 \n \n4. Click on Next \n \n \n5. The default installation folder is selected. Change the folder if required, and click on Next \n \n \n \n"
+  },
+  {
+   "page": 3,
+   "images": 5,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 3 \n \n6. Click on Next to confirm installation \n \n \n7. Click on Yes if prompted by windows \n \n \n \n \n"
+  },
+  {
+   "page": 4,
+   "images": 5,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 4 \n \n8. Wait till the installation is completed \n \n \n9. Click on Close after installation to close the window and run the HDPOSsmart application \n \n \n"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "n": 95,
+ "pdf": "How to define In State Out State Tax for Sales and Purchase at Item level in HDPOSsmart.pdf",
+ "pages": 5,
+ "images": 27,
+ "text_len": 2719,
+ "txt": "How to define In State Out State Tax for Sales and Purchase at Item level in HDPOSsmart.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 5,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 1 \n \n \nHDPOS smart allows you to define In Sate and Out State taxes at Item Level that are applicable for \nyour Sales and Purchases based on the Place of Supply or Place of Taxation. \n \nTo define In State/Out State Tax at Item level, please follow the steps below: \nEnable settings to specify Out of Sate Tax at item level  \n1. Run HDPOS smart.  \n2. Click on Set-up button from Main Screen. \n \n \n \n3. From 4th page of Set-Up, click on Settings. \n \n \nHow to define In State/Out State Tax for Sales and \nPurchases at Item level in HDPOS smart? \n"
+  },
+  {
+   "page": 2,
+   "images": 6,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 2 \n \n4. Click on General. \n \n \nNote1:  In order to maintain separate tax for Out State (Inter-State) for each item, you need \nto turn ON Use India GST settings from Advance Functionalities section of General Settings. \nNote2:  GST tab will be available only when Use India GST setting is ON. \n \n5. From General settings window, click on GST. \n \n \n6. In Invoice Tax section of GST tab, check ‘Use Invoice Level Tax’ and ‘Maintain separate Tax \nfor out of State for each Item’ check box and click on Apply button. \n \n"
+  },
+  {
+   "page": 3,
+   "images": 6,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 3 \n \n \n7. You will be asked to restart the application for the settings to get applied. Click on Yes. \n \n \nTo update Item/Product In Sate and Out State tax at level  \n1. Once the application is restarted, click on Set-Up button. \n \n \n2. From the 1st page of Set-Up, go-to Items and click on Add Item tool strip button as shown \nbelow. \n \n"
+  },
+  {
+   "page": 4,
+   "images": 5,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 4 \n \n \n3. In Add New Item window, enter the required details. Click on Specify Out of State Tax \nbutton to define out state tax for the item. \n \n \n \n \n4. Click on the 3 dotted button to select out state tax for your purchases and sales. The Tax \nmanager will show only Tax names applicable for out state. \n \n \n \n \n"
+  },
+  {
+   "page": 5,
+   "images": 5,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 5 \n \n5. Once the taxes are selected, click on OK button. \n \n \n \n6. Click on Create button the save the Item details. \n \n \n \n \n \n \n \n \n"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "n": 161,
+ "pdf": "How to print supplier cheque in HDPOS smart_.pdf",
+ "pages": 7,
+ "images": 11,
+ "text_len": 1422,
+ "txt": "How to print supplier cheque in HDPOS smart_.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 2,
+   "text": "HDPOS smart allows you to print cheque(s) that has been deÕned in HDPOS smart. To print the cheque(s) issued\nby you to a supplier in HDPOS smart follow the steps below:\n1. Run HDPOS smart.\n2. From main screen, select Set-Up.\n3. From the 3rd page of setup, click on Bank Accounts.\nHow to print supplier cheque in HDPOS smart?\n"
+  },
+  {
+   "page": 2,
+   "images": 2,
+   "text": "4. From Bank Account Manager, Click on Edit Account.\n"
+  },
+  {
+   "page": 3,
+   "images": 3,
+   "text": "5. Select the cheque printing format by clicking 3 dotted button.\n6. Click on Update to save the changes.\n7. From 1st page of Set-Up click on Make Payments.\n"
+  },
+  {
+   "page": 4,
+   "images": 2,
+   "text": "8. From Manage Payment To Supplier window, Click on Add Make Payment.\n"
+  },
+  {
+   "page": 5,
+   "images": 1,
+   "text": "9. In Make Payment To Supplier window that opens enter the required details;\n"
+  },
+  {
+   "page": 6,
+   "images": 1,
+   "text": "Select Business Location: Select the business location for supplier payment.\nSelect The Supplier: Select the supplier for payment.\nSelect For Payment: Select the receive item entry (RIE) which you want to clear.\nPayment Mode: Select payment mode as Cheque.\nCheque Number: Enter the cheque number.\nSelect Bank Branch: Select the bank branch for the payment.\nSelect Bank Account: Select the bank account for the payment.\nPrint Cheque Check Box: Check this check box to print the cheque.\nCheque Date: Enter the cheque date.\nCheque Printer: Select the printer for printing the cheque from the list.\n10. Click on Save to print the cheque and to save payment document. If you want to print payment document\nalong with cheque click on Save&Print.\n"
+  },
+  {
+   "page": 7,
+   "images": 0,
+   "text": ""
+  }
+ ]
+}

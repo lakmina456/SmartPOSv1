@@ -1,0 +1,35 @@
+{
+ "n": 111,
+ "pdf": "How to do Offline Setting in HDPOS smart-CS(Client Server).pdf",
+ "pages": 5,
+ "images": 200,
+ "text_len": 4299,
+ "txt": "How to do Offline Setting in HDPOS smart-CS(Client Server).txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 40,
+   "text": " \n \n \n                            HDPOS smartV2 Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 1 \n \n \nUsers availing synch-service or cloud service will have an option to work offline. You can work in \n‘offline mode’ when the internet connection is not available, or whenever you want to work in \ndisconnected/offline mode. \nThe steps to setup the offline/disconnected mode functionality in HDPOSsmart are as shown below: \n1.  Run HDPOSsmart client application \n2. Click on Additional Licenses \ntoolbar button \n \n \nNOTE:   If the button is not available in the toolbar, add the button manually. You can click \nhere to know how to add toolbar buttons. \n  \n3. Enter the ‘HDPOS Synchronization Service’ key and click on Apply \n \nHow to do offline setting in HDPOSsmart? \n"
+  },
+  {
+   "page": 2,
+   "images": 40,
+   "text": " \n \n \n                            HDPOS smartV2 Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 2 \n \n4. Click on OK  \n \n \n5. Close the window, and restart the application \n \n6. Four new toolbar buttons will be added upon restarting. \na. Sync data to Server \n: Clicking on this button will perform a ‘sync’ operation. Here, \nthe documents created, item/customers added, etc., are synchronised between the \nserver database and the local database (database used while working in offline \n/disconnected mode). \nb. Advance Disconnected Sync \n: This is used to perform an ‘advance sync’ operation. \nThe data in the local database is cleared, and the data required for offline operation \nsuch as item names, customer names, etc., are copied to the local database from server \nc. Work as Disconnected Client \n: Clicking on this button will perform a sync and then \nthe application goes to disconnected mode. \nd. Reset local data and Switch to Disconnected Mode \n: Clicking on this button will \nperform an ‘advance sync’, followed by switching the application to disconnected mode. \n7. Click on the Reset local data and switch to Disconnected Mode \n toolbar button to \ncreate a local database for the first time and go to disconnected mode. \n"
+  },
+  {
+   "page": 3,
+   "images": 40,
+   "text": " \n \n \n                            HDPOS smartV2 Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 3 \n \n \nNOTE:   Since clicking on the Reset local data and switch to Disconnected Mode \n \ntoolbar button might cause data loss, caution has to be exercised when using the \nfunctionality. In this case, this functionality was used as the local database was non-\nexistent at the time. It is advised to use Work as Disconnected Client \n toolbar \nbutton for going to disconnected mode from the next time. \n \n8. Click on Yes \n \n \n9. Click on Yes again \n"
+  },
+  {
+   "page": 4,
+   "images": 40,
+   "text": " \n \n \n                            HDPOS smartV2 Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 4 \n \n \n \n10. Wait while the data is synced and disconnected mode initialised \n \n \n11. The application is opened in Disconnected mode \n \n \n \n12. Click on Additional Licenses \n toolbar button \n \n"
+  },
+  {
+   "page": 5,
+   "images": 40,
+   "text": " \n \n \n                            HDPOS smartV2 Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 5 \n \n13. Enter the HDPOS Synchronization Service key for the client, and click on Apply \n  \nNOTE: The synchronization key entered earlier in online mode is for server. The \nsynchronization key for client is applied in disconnected mode. \n14. Click on OK \n \n \n15. Close the window and restart the application \n \n16. Three new toolbar buttons are added \na. Sync data to Server \n: You can click on this button at any time to perform a ‘sync ‘ \noperation. This will synchronize data between the local database and that of the server. \nb. Advance Disconnected Sync \n: Clicking this button will erase all the data created in \noffline mode and performs an ‘advance sync’. The local database is reset and data is \ncopied from server database to the local database. \nc. Work as Online Client \n: Clicking on this button will perform a sync followed by \nswitching the application to online mode. \n \n17. Click on Work as Online Client \n toolbar button to go to online mode. \n \n"
+  }
+ ]
+}

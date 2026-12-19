@@ -1,0 +1,25 @@
+{
+ "n": 69,
+ "pdf": "How to clear supplier pending payments through our bank account or any other account.pdf",
+ "pages": 3,
+ "images": 13,
+ "text_len": 1907,
+ "txt": "How to clear supplier pending payments through our bank account or any other account.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 4,
+   "text": " \n \n \n        HDPOS smart Tutorials \n                                                                     Hyper Drive Information Technologies Private Limited     |    Page 1 of 3 \n \n \n \nSome times when we are clearing our pending supplier payments we may want to clear them though \nour personal bank account or through any other account in which we have some money. \nIn order to do this  \nSTEP 1: Create a bank account in HDPOS or create a financial account. \nRefer to our tutorial ‘How to Create My own Financial Account?’  \nRefer to our tutorial ‘How to create a Bank Account?’ \nSTEP 2: Pay Supplier through Financial Account Mode of payment. \nFollow the steps mentioned below \n1. Run HDPOS smart. Click on the Set-Up button on main screen. \n \n \n2. Select Pay Supplier from the 1st page of Set-Up. \n3.  From Manage Payment to Supplier screen tool strip, click on Add button  \n \nHow to clear supplier pending payments through our \nbank account or any other account? \n"
+  },
+  {
+   "page": 2,
+   "images": 5,
+   "text": " \n \n \n        HDPOS smart Tutorials \n                                                                     Hyper Drive Information Technologies Private Limited     |    Page 2 of 3 \n \n \n \n \n4. You will see the Make Payment to Supplier screen.  \na. Select the supplier whose payment you want to clear.  \nb. You will see all pending RIE details in the grid below. \nc. Select the invoices which you want to clear. \nd. In the Payment Detail section click on Financial Account Tab. \n \n \ne. Enter the amount \nf. Select account name in Credit Financial Account (this will show you all the Financial \naccounts created except petty cash). \n"
+  },
+  {
+   "page": 3,
+   "images": 4,
+   "text": " \n \n \n        HDPOS smart Tutorials \n                                                                     Hyper Drive Information Technologies Private Limited     |    Page 3 of 3 \n \n \n \nNote: The Selected financial account will get a Credit and the Supplier account will get a debit \ng. Click on Save. \n \n \n"
+  }
+ ]
+}

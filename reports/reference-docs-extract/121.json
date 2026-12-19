@@ -1,0 +1,40 @@
+{
+ "n": 121,
+ "pdf": "How to do stock correction through excel upload.pdf",
+ "pages": 6,
+ "images": 32,
+ "text_len": 2638,
+ "txt": "How to do stock correction through excel upload.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 5,
+   "text": " \n \n \n        HDPOS smart Tutorials \n                                                                     Hyper Drive Information Technologies Private Limited     |   Page 1 of 6 \n \n \nTo do stock correction through excel upload, follow the steps below. \n1. Run HDPOS smart. Click on Set-Up. \n \n \n2. From 1st page, click on Stock. \n \n \n \n \n \n \nHow to do Stock Correction through excel upload? \n"
+  },
+  {
+   "page": 2,
+   "images": 6,
+   "text": " \n \n \n        HDPOS smart Tutorials \n                                                                     Hyper Drive Information Technologies Private Limited     |   Page 2 of 6 \n \n \n \n3. From Manage Stock screen,  \na. Select the godown for which you want to do stock correction. \nb. Click on Stock Correction \n button. \n \n \n4. After clicking on Stock Correction button, you will see a message asking you if you want to correct \nthe stock of selected item. Click on No. \n \n \n \n \n \n \n"
+  },
+  {
+   "page": 3,
+   "images": 6,
+   "text": " \n \n \n        HDPOS smart Tutorials \n                                                                     Hyper Drive Information Technologies Private Limited     |   Page 3 of 6 \n \n \n \n \n5. Stock Correction screen will be opened.  \na. Select the Stock Correction Godown. \nb. Click on Create Excel Template \n button. \n \n6. An excel file will be saved and it’s location will be shown to you in the following message box. \n \n \n7. Click on OK to open that excel file. \na. You will see an empty excel file with 4 columns-BARCODE, NAME, SEARCHCODE, and \nACTUALSTOCK. \nb. You can enter value for any one of the fields -BARCODE or NAME or SEARCHCODE.  \nc. Enter value for ACTUALSTOCK. \n"
+  },
+  {
+   "page": 4,
+   "images": 5,
+   "text": " \n \n \n        HDPOS smart Tutorials \n                                                                     Hyper Drive Information Technologies Private Limited     |   Page 4 of 6 \n \n \n \n8. Save this excel file and close it. \n9. From Stock Correction screen, click on Import Items\n button. Select the saved excel file as \nshown below, and click on Open. \n"
+  },
+  {
+   "page": 5,
+   "images": 5,
+   "text": " \n \n \n        HDPOS smart Tutorials \n                                                                     Hyper Drive Information Technologies Private Limited     |   Page 5 of 6 \n \n \n \n10. All items will be added with their actual stock and message will be shown to you as below. Click on \nClose. \n \n \n11. You can see SYSTEM STOCK, ACTUAL STOCK and MISSING STOCK details from stock correction \nscreen. \n"
+  },
+  {
+   "page": 6,
+   "images": 5,
+   "text": " \n \n \n        HDPOS smart Tutorials \n                                                                     Hyper Drive Information Technologies Private Limited     |   Page 6 of 6 \n \n \n \n12. If you are sure with all items’ missing stock details, click on Save. You can see all items’ stock got \ncorrected to actual stock. \n \n"
+  }
+ ]
+}

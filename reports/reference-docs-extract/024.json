@@ -1,0 +1,25 @@
+{
+ "n": 24,
+ "pdf": "How to activate .NET 3.5 in Windows 7, Windows 8 and Windows 10.pdf",
+ "pages": 3,
+ "images": 51,
+ "text_len": 1500,
+ "txt": "How to activate .NET 3.5 in Windows 7, Windows 8 and Windows 10.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 17,
+   "text": " \n \n \n        HDPOS smartV2 Tutorials \n                                                                     Hyper Drive Information Technologies Private Limited     |    Page 1 \n \n \nThe .NET framework 3.5 is necessary for running many applications running on windows. The HDPOS \nSmart application can be installed only when Dot Net Framework 3.5 is enabled. \nTo activate .NET Framework 3.5 on Windows 7, windows 8, Windows 8.1, or Windows 10, please \nfollow the steps given below: \n1. Open Control Panel in your computer. \n \n \n2. Click on Programs. \n \nHow to activate .NET 3.5 in Windows 7, Windows 8 \nand Windows 10? \n"
+  },
+  {
+   "page": 2,
+   "images": 17,
+   "text": " \n \n \n        HDPOS smartV2 Tutorials \n                                                                     Hyper Drive Information Technologies Private Limited     |    Page 2 \n \n \n3. Click on Turn Windows features on or off. \n \n \n4. Check the .NET Framework 3.5 (includes .NET 2.0 and 3.0) checkbox.(In Windows 8, 8.1 and \n10) \n \n \n \n \n \n"
+  },
+  {
+   "page": 3,
+   "images": 17,
+   "text": " \n \n \n        HDPOS smartV2 Tutorials \n                                                                     Hyper Drive Information Technologies Private Limited     |    Page 3 \n \n \nNote: In Windows 7, check the Microsoft .NET Framework 3.5.1 checkbox. \n \n \n5. Click on OK. \n \n6. Wait for Windows to complete the operation, as it downloads and installs .NET Framework \n3.5. If it asks you to connect to Windows Update to download required files, click on Yes. \n \n7. The required files will be downloaded and .NET 3.5 will be activated. \n \n \n"
+  }
+ ]
+}

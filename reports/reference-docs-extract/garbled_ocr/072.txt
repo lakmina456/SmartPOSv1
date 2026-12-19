@@ -1,0 +1,13 @@
+PDF_FOLDER 072
+===== p01.png =====
+How to create GRN against Purchase Order in HDPOS smart? To create a GRN against a purchase order, you need to follow the steps as mentioned below: 1. Run HDPOS smart and click on the Set-up button. HOPOS s„wt V2 Hyper Drive Grocery Store Site* 167, Drive lane. Sabha Aw-tment Road, Sarjapur ORR, Benandur, Bangalore, Karnataka : HOAdmin cash : - ring weight unit price Total with a set-up 0.00 Pay Now 2. Go to the 2nd page of the Set-Up screen and click on the Purchase Orders Icon
+===== p02.png =====
+Set•up 00000 Cad Welcome to Set-Up Please select function from the side functions t 3. From the PO Manager screen, click on the Create PO button found on the top of the screen. 00000. 111 Cad postatus PODate kio supplier Nam
+===== p03.png =====
+4. Now the New General PO Screen will appear as shown below in which, you need to enter the details for Select Business Location, Supplier details and Deliver Location details. Select the items to place the order using the Barcode or Item name or Search code 5. Enter the Paid Qty/Weight and click on Save. G.I PO HOF-LA, TO C] SMS To Item Name Zespri Appl es Zespri Barcode Qtv/ Weight w 00003 T 00003 otal Qty / W eig ht unit 31.25 56.25 0.00 0.00 6. Now go to the 1st page of Set-up screen and then click on the GRN icorm Click on the Add Simple GRN' button on the top of the screen as shown below.
+===== p04.png =====
+GRX 00000 H vp-R00009 Hyper Drive store Hvp-Rooooe Nn. R OOOO' Hvp-Roooos Hvp•R00003 Hyp-RØØ2 01:25 07/07/201712;37 pg 03/07/2017 11:22 682 704 07/002-019 WW2019 04:04 25/07/2017 01:21 oy07,'20t7 saved Smd Store store 7. From Add GRN screen, check the checkbox 'Receive Items with existing Purchase Order. 8. Enter the PO Number or select Purchase Order number by clicking on the A-dotted button or drop down. Click on Add All Items.
+===== p05.png =====
+g New GRN Ode • Goce•y Baza& 07,'WQ019 GST AiO Save Eva-y 2 F-oa_ß Item Item unit S No. Barcode Item Na me Rec e ived Quant Qty / Weight Measuring: unit a Discount percent Cteäe Tax Mvmce Pay T" g. You can now see the Purchase Order Items that has been added. You can also change the Item Received Paid Qty'Weight if you have received less than the order quantity. The pending quantity of the Items can be received later with the same steps.
+===== p06.png =====
+g New GRN Ode • Goce•y Baza& 07,'WQ019 GST penent AiO Save Eva-y 2 F-oa_ß &try ey Cteäe Item Na me Zespri Apples Z—pri Pine Agple Zespri Pomeg Z«pri Banana 86 m Rec e ived Quant Qty / Weight Item unit 31.25 Item S No. Barcode 3 w00003 4 Tm3 Measuring: unit 30.00 21.00 Tax Mvmce a Discount Percent 3947B 3947B

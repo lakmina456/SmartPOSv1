@@ -1,0 +1,45 @@
+{
+ "n": 187,
+ "pdf": "How to upgrade HDPOS smart.CS.pdf",
+ "pages": 7,
+ "images": 35,
+ "text_len": 3194,
+ "txt": "How to upgrade HDPOS smart.CS.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 6,
+   "text": " \n \n \n        HDPOS smart Tutorials \n                                                                     \n Hyper Drive Information Technologies Private Limited     |    Page 1 of 7 \n \n \nTo upgrade HDPOSsmart.CS to latest version, follow the below steps. \n \nStep 1: Take back up of existing version of HDPOSsmart.CS database. \n \nStep2: Download and install the latest version of HDPOSsmart.CS \nStep1: Before upgrading the version of HDPOS smart we recommend you to take a backup of the \nexisting database. \na. Run HDPOSsmart.CS on your server machine.  \nb. From Main Invoice screen, Click on Set-Up. \n \n \n \n \n \n \n \n \n \n \n \nHow to upgrade HDPOSsmart.CS to latest version? \n"
+  },
+  {
+   "page": 2,
+   "images": 5,
+   "text": " \n \n \n        HDPOS smart Tutorials \n                                                                     \n Hyper Drive Information Technologies Private Limited     |    Page 2 of 7 \n \n \nc. From the Set-Up screen, click on Backup Database. In the screen that opens, give a name for \nback up file and save it. \n \nA message will be shown to you as database back up gets completed. \n  \n \n \n \n \n \n \n \n \n"
+  },
+  {
+   "page": 3,
+   "images": 6,
+   "text": " \n \n \n        HDPOS smart Tutorials \n                                                                     \n Hyper Drive Information Technologies Private Limited     |    Page 3 of 7 \n \n \nStep2:  \na.  Download latest version of HDPOS smart. \n \nClick on http://hdpos.in/DownLoad.aspx. \n \nGo to Download HDPOS smart for Multiple Cash Registers and click on the button Free \nDownload HDPOS CS. \n \nb. This will download the Set-Up files for HDPOS smart .CS. \nc. Double click the HDPOSsmart-Server-Setup.msi file that gets downloaded. (There is NO need to \nuninstall the earlier version if any). \n \n"
+  },
+  {
+   "page": 4,
+   "images": 5,
+   "text": " \n \n \n        HDPOS smart Tutorials \n                                                                     \n Hyper Drive Information Technologies Private Limited     |    Page 4 of 7 \n \n \nd. In the screen that opens select Next. \n \ne. This screen displays the installation location. Click on Next again. \n \n"
+  },
+  {
+   "page": 5,
+   "images": 5,
+   "text": " \n \n \n        HDPOS smart Tutorials \n                                                                     \n Hyper Drive Information Technologies Private Limited     |    Page 5 of 7 \n \n \nf. Click on Next in the Confirm Installation screen. \n \ng. You can see the Installation Complete message as shown in the screen below. \n \n"
+  },
+  {
+   "page": 6,
+   "images": 4,
+   "text": " \n \n \n        HDPOS smart Tutorials \n                                                                     \n Hyper Drive Information Technologies Private Limited     |    Page 6 of 7 \n \n \nh. If you are using Windows7/Windows 8 Operating System. \na. Sometimes access permissions will not be provided to run the set-up file of HDPOS \nsmart Server. In such cases, installation needs to be done from the command prompt. \nb. Click on Start Button. Type cmd in search box; Right-click on the command prompt, \nselect Run as Administrator. This will open the command prompt. \n \n \n \n \n \n \n \n \n"
+  },
+  {
+   "page": 7,
+   "images": 4,
+   "text": " \n \n \n        HDPOS smart Tutorials \n                                                                     \n Hyper Drive Information Technologies Private Limited     |    Page 7 of 7 \n \n \n \n \n \nc. Type the location of the set-up folder where the set-up file got downloaded and click on \nenter to install it. \n \n \n"
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+PDF: How to make bulk changes to items in HDPOS smart.pdf
+PAGES: 9
+IMAGES: 19
+TXT: How to make bulk changes to items in HDPOS smart.txt
+
+===== PAGE 1 images=1 =====
+To make bulk changes to items in HDPOS smart, follow the steps below :
+Step-1: Export Items.
+Step-2: Make Bulk Changes.
+Step-3: Upload Items.
+Step-1: Export Items -
+1. Run HDPOS smart. Click on Set-Up.
+How to make bulk changes to items in HDPOS
+smart?
+
+===== PAGE 2 images=2 =====
+2. From 1st page of Set-Up, click on Items.
+
+===== PAGE 3 images=1 =====
+3. In Items screen that opens, you can see all items of HDPOS as shown below.
+a. If you want make changes to all items make sure you check Show All checkbox.
+b. Click on Export Item List to Excel button.
+
+===== PAGE 4 images=1 =====
+Note: If you want make changes to particular category items then uncheck the Show All checkbox and select that
+category. Click on Export Item List to Excel button.
+4. On clicking Export Item List to Excel button -
+a. All the items' along with their details will be exported to an excel Õle.
+b. A screen will be shown to you to save this excel Õle.
+c. Choose a folder and enter a name for excel Õle. Click on Save.
+
+===== PAGE 5 images=3 =====
+5. A success message will be shown to you as below with the location of Õle where it got saved.
+6. Click on OK.
+Step-2: Make Bulk Changes -
+7. The excel Õle will open. Make all changes as required.
+For Example: In this excel Õle,
+a. Changed barcode for Crompton WindÖo 12" Blue Wall Fan from T00002 to T00200.
+b. Changed Item Name for ceiling fan to Crompton Ceiling Fan.
+c. Changed Sales Price and MRP for an item barcode T00022 from 6250 to 7000.
+d. Added a new item with name Anchor by Panasonic.
+f. Save the excel Õle and close it.
+
+===== PAGE 6 images=3 =====
+Step-3: Upload Items -
+8. From Items screen, click on Upload Items button.
+9. A warning message will be shown to you as below.
+
+===== PAGE 7 images=4 =====
+10. Click on Yes to take a back up of your database.
+a. A screen will be shown to you to save this back up Õle.
+b. Choose a folder and enter any name for back up Õle. Click on Save.
+c. A message will be shown to you as database back up gets completed. Click on OK.
+11. Import Data for Items screen will open. Select the saved excel Õle of items by clicking on three dotted
+button beside Select File Õeld. Then click on Start Import button.
+
+===== PAGE 8 images=3 =====
+12. All items will be validated and then will get updated. A success message box will be shown to you as below.
+13. You can see all the items got updated successfully with all changes what you made in excel Õle.
+
+===== PAGE 9 images=1 =====
+14. Close this screen.
+15. You can see all items with updated data.
+

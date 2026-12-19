@@ -4,7 +4,7 @@
 
 SmartPOS persists to **Microsoft SQL Server 2012** (compat level 110) using **ADO.NET** (`Microsoft.Data.SqlClient`). There is no Entity Framework or Dapper.
 
-Phase 2 shipped the connection layer, migrator, `ConfigSettings`, and repository ports. Phase 3 slices 2–8 persist users, locations, catalogue, customers, sales, cash, and sales returns. GRN/purchasing follows in slice 9.
+Phase 2 shipped the connection layer, migrator, `ConfigSettings`, and repository ports. Phase 3 slices 2–13 persist users through Set-Up misc. Migrations 14–15 add every original catalog table as empty schema, using the same unprefixed names as the SmartPOS tables (`Customers`, `Appointments`, `OM_Objects`).
 
 **Never point SmartPOS at the original HDPOS catalog** (`HDPOSsmartV2.*`). Use a separate database (default name `SmartPOS`).
 
@@ -62,6 +62,10 @@ Scripts live in `Infrastructure/Data/Migrations/` as embedded resources (`NNNN_n
 | 11 | `0011_receive.sql` | `ReceivedPayments`, `ReceivedPaymentTenders`, `ReceivedPaymentAllocations` |
 | 12 | `0012_reports.sql` | `ReportGroups`, `ReportDefinitions`, `StickerSheetSettings`, `StickerSheetLines` |
 | 13 | `0013_setup_misc.sql` | `Cheques`, `Graphs`, `SetUpTableRows`, `SetUpExtras`, `SetUpNumberSeries` |
+| 14 | `0014_original_tables.sql` | Original catalog tables with `tbl_DYN_` removed (`tbl_OM_*` → `OM_*`). Skips a name that already exists as a SmartPOS app table. |
+| 15 | `0015_original_tables_unprefixed.sql` | Drops leftover `tbl_DYN_*` / `tbl_OM_*` copies from the first 0014, then creates any missing unprefixed original tables. |
+
+Regenerate with `powershell -File tools/original-schema/dump_original_tables.ps1 -StripPrefixes`. Do not copy original row data. The app still reads and writes the SmartPOS tables from 0001–0013. Where a SmartPOS table already used the unprefixed name (`Customers`, `Items`, …), that SmartPOS table is kept.
 
 Rules:
 
@@ -84,7 +88,7 @@ sqlcmd -S .\SQLEXPRESS -E -Q "BACKUP DATABASE [SmartPOS] TO DISK='C:\Temp\SmartP
 sqlcmd -S .\SQLEXPRESS -E -Q "RESTORE DATABASE [SmartPOS] FROM DISK='C:\Temp\SmartPOS.bak' WITH REPLACE"
 ```
 
-The leftover empty `SmartPOSv1` database (from an earlier experiment) is **not** used. Drop it only after a backup and explicit approval (Phase 3).
+The leftover empty `SmartPOSv1` database was dropped on 2026-12-19 after a backup (`SmartPOSv1_pre_drop.bak` in the SQL Server Backup folder). The live database is `SmartPOS`.
 
 ## Layout in code
 

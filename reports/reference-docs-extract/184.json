@@ -1,0 +1,30 @@
+{
+ "n": 184,
+ "pdf": "How to transfer money from Cash Register to Bank Account in HDPOS smart.pdf",
+ "pages": 4,
+ "images": 23,
+ "text_len": 3500,
+ "txt": "How to transfer money from Cash Register to Bank Account in HDPOS smart.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 5,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 1 \n \n \nThis tutorial will show you to create a Bank Account and transfer money from Cash Register to Bank \naccount through Cash Transfer document. Follow the below steps in order to transfer money: \n \n1. Run HDPOS smart. \n2. Click on Set-Up. \n \n \n \n3. Click on Banks from 3 page of setup and select Add Bank Branch.  \n \n \nHow to transfer money from Cash Register to Bank Account \nin HDPOS smart? \n"
+  },
+  {
+   "page": 2,
+   "images": 6,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 2 \n \n4. Enter the details of Bank Branch and click on Save. \n \n \n                      \n5. Go the Bank Accounts module and select Add new Account. \n \n \n \n6. Here create a Bank account for the Bank Branch. Click on Save button. \n \n                          \n \n"
+  },
+  {
+   "page": 3,
+   "images": 5,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 3 \n \n7. Go to the Transfer Cash module from the 2nd page of Set-Up and click on Add Cash Transfer. \n \n \n \n8. Fill all the required information in Add New Cash Transfer module. \n   \n \n \n"
+  },
+  {
+   "page": 4,
+   "images": 7,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 4 \n \na. Cash Transfer Number: This is the number of the cash transfer document being created.  \nYou can click on the number to change the document number. \n \nb. Date: This is the document’s date. The system’s date is selected by default. You can click \non date to change the date. \n \nc. Select the Cash Register from which money needs to be transferred. \n \nd. Uncheck the check box “Transfer To Cash Register”. This will enable Bank option. Select \nthe Bank Branch and Bank Account to which you want to transfer. \n \ne. Cash Details: Here you will see the total amount of cash in From Cash Register. Enter \nthe amount which you want to transfer in Cash Amount field. \n \nf. Card Details: Here you will see the amount detail that is received through cards along \nwith Approval Number, Date and Amount.   \n \nSelect All\n: By clicking on this button select all card entries for transfer. \n \nUnselect All\n: By clicking on this button, unselect all the card entries that are \nselected for transfer. \n \nInvert Selection\n: By clicking this button, invert the selection of card entries. \nNote: Once the credit card slips are transferred to Bank, its status changes to Transferred and they \nwill no longer be visible in Cash Register. \ng. Food Coupon Details: Here food coupon details are shown. Enter the food coupon \namount that you want to transfer in Submitted Food Coupon Amount field. \n \nh. Cheque Details: Here you will see the amount detail that is received through cheques.   \n \nSelect All\n: By clicking on this button select all cheque entries for transfer. \n \nUnselect All\n: By clicking on this button, unselect all the cheque entries that \nare selected for transfer. \n \nInvert Selection\n: By clicking this button, invert the selection of cheque \nentries. \nNote: Once Cheques are transferred to Bank, its status gets changed to Deposited to Bank and they \nwill no longer be visible in the Cash Register. \n9. Click on Save or Save and Print as required. \n"
+  }
+ ]
+}

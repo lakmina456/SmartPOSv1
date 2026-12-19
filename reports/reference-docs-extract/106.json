@@ -1,0 +1,85 @@
+{
+ "n": 106,
+ "pdf": "How to define tax structure using Basic Price after discount.pdf",
+ "pages": 15,
+ "images": 26,
+ "text_len": 4171,
+ "txt": "How to define tax structure using Basic Price after discount.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 1,
+   "text": "In certain business you may require to use multiple taxes that are applied on each item- like Service Tax, CST and\nVAT. To deÕne tax structure using Basic Price after discount, follow the steps below.\nStep-1: Enable Tax Structure Setting.\nStep-2: DeÕne Simple Taxes.\nStep-3: DeÕne Tax Structure and apply to items.\nStep-4: Make an invoice for the tax applied items.\nStep-1\n1. Run HDPOS smart. From main invoice screen, click on Set-Up.\nHow to define tax structure using Basic Price after\ndiscount?\n"
+  },
+  {
+   "page": 2,
+   "images": 2,
+   "text": "2. From 4th page, click on Settings. Click on General.\n"
+  },
+  {
+   "page": 3,
+   "images": 2,
+   "text": "3. In General Settings screen, click on the Advance Functionalities tab.\n4. From Advance Functionalities section, check the Support Advance Tax Structure checkbox.\n5. Click on Apply.\n"
+  },
+  {
+   "page": 4,
+   "images": 2,
+   "text": "Step-2\n6. Go to 3rd page. Click on Tax Management.\n"
+  },
+  {
+   "page": 5,
+   "images": 2,
+   "text": "7. From Tax Management screen, click on Add Tax to add all taxes that will be applied to item.\na. In the New Tax DeÕnition that opens up, enter name and value for Tax as shown below.\nb. Click on Add.\n"
+  },
+  {
+   "page": 6,
+   "images": 2,
+   "text": "c. In the same way add all the taxes that you want to apply.\nd. You can see the added taxes as below.\n"
+  },
+  {
+   "page": 7,
+   "images": 2,
+   "text": "Step-3\n8. With Tax Structure you can deÕne a combination of simple taxes that are applied on item. These simple taxes\ncan be applied on basic price amount or combined amount of basic price and other simple taxes.\n9. From the 4th page, click on Tax Structure.\n"
+  },
+  {
+   "page": 8,
+   "images": 2,
+   "text": "10. From Tax Structures screen that got opened, click on Add Tax Structure tool strip button.\n"
+  },
+  {
+   "page": 9,
+   "images": 2,
+   "text": "11. You will see Add Tax Structure Detail screen as shown below :\na. Enter a name for Tax Structure. You can also enter description.\nb. Here you have three options to deÕne a tax structure that can be used for your sales and purchases.\nIndex Char - Z which is the MRP of an item on which all taxes can be applied.\nIndex Char- Y which is the Basic Price of an item before discount on which all taxes can be applied.\nIndex Char - A which is the Basic Price of an item after discount on which all taxes can be applied.\n"
+  },
+  {
+   "page": 10,
+   "images": 2,
+   "text": "Create Tax Structure using Basic Price after Discount -\n12. Click on Add Tax Structure Element button. You will see the Tax Structure Element Detail screen.\na. Select the tax that you want to apply from Select Tax Õeld.\nb. The selected tax’s percentage value will be displayed in Tax Value Õeld.\nc. Enter the Index Char A on which the tax should be applied in Calculation Base Õeld. In this case VAT 5.5%\ngets applied on Basic Price after Discount, which is shown as Index Char-A.\nd. So the tax gets calculated as A x VAT 5.5%= A x 5.5/100 which is copied to B. Click on OK.\n"
+  },
+  {
+   "page": 11,
+   "images": 1,
+   "text": "13. Now you can see the tax that got added into Tax Structure as shown below.\n14. Click on Add Tax Structure Element and select another tax that should be applied.\na. Select the Tax that you want to apply.\nb. In the Calculation Base, you can enter A or B or A+B.\ni. If you enter A, the selected tax will be applied on Basic Price after Discount of an item.\nii. If you enter B, the selected tax will be applied on A = Basic Price after Discount + VAT 5.5% amount on A.\niii. If you enter A+B, the selected tax will be applied on A (Basic Price after Discount) + B (Basic Price after\nDiscount + VAT 5.5% amount on A).\n"
+  },
+  {
+   "page": 12,
+   "images": 3,
+   "text": "c. Here I have entered A in calculation Base Õeld which means, the selected tax [VAT 14%] gets applied on the\nBasic Price after Discount which is denoted by Index Char A.\n15. You can repeat the above step (step-14) to create tax structure elements if you want add more taxes. After\nentering all tax elements, click on save.\n16. You can see from the following screen that I have added 2 taxes that are getting applied on Basic Price after\nDiscount of the item.\n17. From 1st page, click on Items. Click on Add Item or Edit Item. In the Tax Details Section, select the tax\nstructure that you have created for your sales and purchase.\n"
+  },
+  {
+   "page": 13,
+   "images": 1,
+   "text": "Step-4\n18. Go back to main screen, select the items for invoice.\na. For the item for which you have applied tax structure, you can see the detail in the Tax Name, Tax Percent and\nTotal Tax columns.\nb. Enter the Customer name and Sales Executive name if required.\nc. Click on Express Pay or Pay Now to enter the payment details.\n"
+  },
+  {
+   "page": 14,
+   "images": 1,
+   "text": "19. Click on Save Invoice button to complete the sales invoice.\n"
+  },
+  {
+   "page": 15,
+   "images": 1,
+   "text": ""
+  }
+ ]
+}

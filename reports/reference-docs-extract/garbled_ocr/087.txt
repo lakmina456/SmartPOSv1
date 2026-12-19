@@ -1,0 +1,15 @@
+PDF_FOLDER 087
+===== p01.png =====
+How to create customer user fields? With customer user fields you can define additional details for the customer. To create a customer user filed, follow the steps below. 1. Run HDPOS smart. Click on Set-Up Homs smut V2 Hyper Drive Grocery Store Site*167. Drive lane, Sabha Apartment Road, Sarjapur ORR. Bellandur, Bangalore. Karnataka : HOAdmin cash : CR-OOOOI - CRI Item 'otal unit Qty Heal price weight unit Am T a Se&Ch 0.00 2. From 4th page of Set-Up, click on Settings
+===== p02.png =====
+3. Click on Customer Field button to open Manage Customer User Filed screen. Click on Add Customer 00000 Field FA Fields OnEne Shop SuS settings Weigh-mg Scale Cu Item FÉIdS FA setting Token User Field buttorm Manage user Field Nom Type Display Rename Field Tots Reccrt# Definition Date 26,105/2019 11:44 AM New Defin 16/032019 4. In the Add New Customer User Field screen that opens, enter details for the following. a. Field Name: Enter required name for user field. b. Field Type Select the type of user field depending on what type of data will be given to the user field.
+===== p03.png =====
+Display Index: This is the position where the defined field will get displayed in the User Field List. (This is Auto-incremental.) 5. Click on Create. Add New Customer User Field Field Marne: held Type: Index: Type Lookup 2 6. You can repeat the Step 4 and Step 5 ifyou want to create more user fields for customer. 7. Click on Close 8. From main screen, click on Set-up. Go to 1st page, click on Customer. g. From Manage Customer screen, Click on Add 'Edit Customer button. 00000 cooon coooll & 0007 c00012 coot. 23 Lakshman M Nayak Singh Shanthi Sou Retail Rwd'
+===== p04.png =====
+10. In the Add/Edit New Customer screen, enter the required details for customer-You can see the user field as shown below. Add Customer code coom Jydh Lai A-rive—y VAT No : QWE247g TIN No : 004256 No : F3T38HAW CéED CST No : FRTY453E PAN No : AW56RT38H t] UIN Hou Ports O Port.) l' Loyarv to Every Lii & Code GST No [4] use 53C016 F3T38HAW By GST P—son 1 1 . Click on button beside that user field, and Manage Customer Type window will be opened.
+===== p05.png =====
+Type images Sort Index 12. Click on the Add Customer Type button. Enter the value for user field. You can enter a value for sort index also. Click on 0K. Repeat this Step to create as many values of user fields as you want. Add Customer Type Type: Resevün Customer Sort Index • 31
+===== p06.png =====
+13. You can see all the defined values of user field as shown below. Type hages Records I 14 Click on 0K after defining all values for user field. 15. Select any one the values for the defined customer and click on Save.
+===== p07.png =====
+Add Customer cm7 VAT : GST F3TEHAW Cty CST No FRTY4S3E PAN ND : Use to Ever,' Lit

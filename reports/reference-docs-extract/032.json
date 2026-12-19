@@ -1,0 +1,30 @@
+{
+ "n": 32,
+ "pdf": "How to add additional charges to the total pending amount payable to supplier.pdf",
+ "pages": 4,
+ "images": 10,
+ "text_len": 2965,
+ "txt": "How to add additional charges to the total pending amount payable to supplier.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 2,
+   "text": "                                                                                                   \n                                                                                                                                         \n \n                                 HDPOS Smart V2 Tutorials \nHow to add additional charges to the total pending amount payable to \nsupplier? \nThere are some instances where there are some additional charges levied by the suppliers when we purchase \ngoods for our store. We may want to include these charges to the total amount payable to the supplier. \nThis tutorial will guide us on how to add these additional charges to the total pending amount payable to the \nsupplier. \nHere is what you need to do: \nStep 1: Enable Allow to Pay Additional Charges in GRN to Supplier in General Settings. \nStep 2: Create GRN and apply the Additional Charge. \nEnable Allow to Pay Additional Charges in GRN to Supplier in General Settings. \n1. Run HDPOS smart. From main screen, click on Set-Up. \n \n \n \n \n \n2. Go to Settings and select General Settings. \n"
+  },
+  {
+   "page": 2,
+   "images": 3,
+   "text": "                                                                                                   \n                                                                                                                                         \n \n                                 HDPOS Smart V2 Tutorials \n \n3. From General Setting screen, click on All Documents tab. Under GRN section, \n1. Check this checkbox “Allow to Pay Additional Charges in GRN to Supplier”. Click on Apply \nbutton. \n \n• \nThis will add an additional checkbox Apply to Supplier Payment in GRN. \n"
+  },
+  {
+   "page": 3,
+   "images": 3,
+   "text": "                                                                                                   \n                                                                                                                                         \n \n                                 HDPOS Smart V2 Tutorials \nCreate GRN and apply the Additional Charge \n1. Go to GRN module. Click on Add Simple GRN option in the tool strip. \n \n2. In Add Simple GRN screen: \na. Select Items, Supplier and Warehouse as required. \nb. Enter Additional Charges as required. \nc. Select Apply to Supplier Payment checkbox. \nd. This will add the Additional charges to the Grand Total Amount and displayed as \nTotal Credit Amount to Supplier. \n \n"
+  },
+  {
+   "page": 4,
+   "images": 2,
+   "text": "                                                                                                   \n                                                                                                                                         \n \n                                 HDPOS Smart V2 Tutorials \n3. Click on Save button. \n4. Go to FA Transaction module, you will notice: \na. Purchase A/c gets a Debit with the Grand Total Amount. \nb. Supplier A/c gets a credit with the Grand Total Amount and with Additional Charges. \nc. A new account Purchase Freight A/c got created and Debited with Additional Charges. \n \n  \n \n"
+  }
+ ]
+}

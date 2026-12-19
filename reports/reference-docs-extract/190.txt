@@ -1,0 +1,48 @@
+PDF: How to upload items through excel in HDPOS smart_ (1).pdf
+PAGES: 8
+IMAGES: 17
+TXT: How to upload items through excel in HDPOS smart_ (1).txt
+
+===== PAGE 1 images=2 =====
+To upload items through excel in HDPOS smart, follow the steps below :
+1. Run HDPOS smart. Click on the Set-Up button in the main screen.
+2. From Set-Up screen, click on 1st page and select Items.
+How to upload items through excel in HDPOS
+smart?
+
+===== PAGE 2 images=2 =====
+3. From Items screen, click on Upload Items button in the tool bar.
+4. You will see a warning message to take a backup of the database.
+
+===== PAGE 3 images=4 =====
+a. Click on Yes to take a back up of your database. A screen will be shown to you to save this back up Õle.
+Choose a folder and enter any name for back up Õle. Click on Save.
+b. Success message will be shown to you as database back up gets completed.
+5. Import Data for Items screen will open. Click on Excel button according to the version of excel you have in
+your computer.
+
+===== PAGE 4 images=1 =====
+6. You will see Item Template Wizard screen as shown below.
+
+===== PAGE 5 images=1 =====
+7. Depending on what all details you want to provide for items, select any one of the templates.
+8. Below are some of the required details, rest of the Õelds are optional.
+a. Category
+b. Barcode-If you don’t enter any value, it will be auto generated.
+c. Item Name
+d. Stock (optional, however if this column is included you would also need to include warehouse column)
+e. Warehouse-You can enter value as "DEFAULT" or warehouse name.
+9. You will see a message as shown below with the location of Õle where it got saved. Click on OK.
+
+===== PAGE 6 images=3 =====
+10. The excel Õle will open automatically. Enter values for all columns. Save the excel Õle and close it.
+11. Go back to HDPOS smart. In Import Data for Items screen, select the saved excel Õle of items by clicking
+on three dotted button beside Select File Õeld. Click on Start Import button.
+
+===== PAGE 7 images=3 =====
+12. All items will be validated and then will get updated. A success message box will be shown to you as below.
+13. You can see all the items getting updated successfully that you added in excel Õle.
+
+===== PAGE 8 images=1 =====
+14. You can see all items that got uploaded.
+

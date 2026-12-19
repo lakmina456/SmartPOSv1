@@ -1,0 +1,11 @@
+PDF_FOLDER 165
+===== p01.png =====
+How to receive stock from transit? 1 . Run HDPOS smart and click on Set-up button. Hopos smart Hyper Drive Grocery Store Site#167, Hyper Drive lane, Sobha Aparünent Road, Sarjapur ORR, Bellandur, Bangalore, Karnataka HDPOS v' . HOAdmin 01 - Manager' s Item N We i Q h t 2. Click on Transfer Stock button from the 1 st page of Set-Up unit with Tox Senh •ock Qu antfty Ota with Details Express Set-up 0.00 IAH F'"
+===== p02.png =====
+00000 Welcome to Set-Up Please select function from the side functions t Receive Vake Go Back TO 3. Click on Add Stock Transfer button.
+===== p03.png =====
+00000 Otw aoc* Trander C] Onb •ock Oro Oro Number HOI-scm001 HOTT-stock Holl-stock Wa rehouse HOIT Customers Receive Vake ACC— m Vee EmpOee Middle L8St N B me Records : 3 Date 23/10/2018 23/1012018 25/06/2018 ot; CORRECTION Go Back TO 4. Warehouse to Warehouse Stock Transfer screen will be opened.
+===== p04.png =====
+Warehouse To Warehouse Stock Transfer Hwer Onve QOCk Atv Chve W&ehouse 00 Not "—age jye—ZJJ Fm On DHL KA 7987 Search Item N a me Code GOO' Righ Parle Arrw-icaru Butter TO Ward-ase OuarMy Sales Qtv / measur Avail Weight nit Add Ca tego T0003S T00022 5. Check the Receive Stock From Transit check box as shown in above image. This box has to be checked only when you have received the stock which was In Transit state. 6. When you will check the Receive Stock In Transit check box, you will see most of the labels will get disabled except few. 7. Click on 3 dotted button to select Stock Transfer In Transit. 8. Click on Add All Items button. The item that has been received will automatically get added. 9. Click on Save. 10. You will see in Stock Transfer screen the status will change to Transit Completed and Received From Transit.
+===== p05.png =====
+Transfer Stock 90Ck 0000 Oro Co Vehicle Num ber KA AF 7987 Additional Field Two Customers Additional one TOt8 15 Number Receive Vake ACC— status nsit Sted In Go Back TO

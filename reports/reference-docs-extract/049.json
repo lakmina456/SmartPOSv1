@@ -1,0 +1,25 @@
+{
+ "n": 49,
+ "pdf": "How to add supplier place of supply in HDPOSsmart.pdf",
+ "pages": 3,
+ "images": 16,
+ "text_len": 1794,
+ "txt": "How to add supplier place of supply in HDPOSsmart.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 5,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 1 \n \n \nThe place of supply is generally the place where the goods/services are consumed. When you create \npurchase entry (Receive Item Entry), HDPOS smart will auto-populate the ‘place of supply’ field. For \nthis, you need to simply add the ‘Place Of Supply’ of your customer and HDPOS smart will \nautomatically pick the Place of supply. However, you can change the place of supply, if needed, \nwhile creating purchase entry. \nNote: You can specify your business location place of supply only if you have activated Use India GST \nfrom general system settings. \n \nTo activate the GST settings go to –> Set-Up -> Settings -> select General --> check Use India GST.  \n \nTo add your Supplier’s place of supply, follow the steps below: \n \n1. Run HDPOS smart. \n2. Click on Set-Up button from the main screen. \n \n3. From the 1st page of the Set-Up click on Suppliers. \n \n \nHow to add supplier’s place of supply in HDPOS smart? \n"
+  },
+  {
+   "page": 2,
+   "images": 6,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 2 \n \n4. From the Manage Suppler screen, click on Add Supplier/Edit Supplier. \n \n5. From the Add New Supplier, fill the required details and click on 3 dotted button \n to add \nPlace of Supply. \n \n \n \n"
+  },
+  {
+   "page": 3,
+   "images": 5,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 3 \n \n6. From the State Manager, select the state and click on OK. \n \n7. Here I have selected the Place of Supply as Karnataka. \n8. Click on Save. \n \n"
+  }
+ ]
+}

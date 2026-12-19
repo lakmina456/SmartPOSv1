@@ -1,0 +1,22 @@
+PDF: Balance Sheet Financial Statement.pdf
+PAGES: 3
+IMAGES: 2
+TXT: Balance Sheet Financial Statement.txt
+
+===== PAGE 1 images=1 =====
+A balance sheet is a snapshot of your business Õnancial position on a given day, usually calculated at the end of
+the quarter or year.
+It is a summary of your company’s assets, liabilities/obligations, and owner’s Õnancial involvement.
+To the left of the screen you would see Liabilities. Liabilities are amounts owed to creditors for a past
+transaction. Liability accounts will normally have credit balance.
+To the right of the screen you can see Assets. Assets are things that the company owns. Usually asset
+accounts will have debit balances.
+Balance Sheet Financial Statement
+
+===== PAGE 2 images=1 =====
+Here are a few things your Balance Sheet would include:
+Read our tutorials on Balance Sheet:
+How to check Balance Sheet drill down in HDPOS smart?
+
+===== PAGE 3 images=0 =====
+

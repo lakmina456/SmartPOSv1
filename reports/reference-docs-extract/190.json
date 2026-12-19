@@ -1,0 +1,50 @@
+{
+ "n": 190,
+ "pdf": "How to upload items through excel in HDPOS smart_ (1).pdf",
+ "pages": 8,
+ "images": 17,
+ "text_len": 1891,
+ "txt": "How to upload items through excel in HDPOS smart_ (1).txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 2,
+   "text": "To upload items through excel in HDPOS smart, follow the steps below :\n1. Run HDPOS smart. Click on the Set-Up button in the main screen.\n2. From Set-Up screen, click on 1st page and select Items.\nHow to upload items through excel in HDPOS\nsmart?\n"
+  },
+  {
+   "page": 2,
+   "images": 2,
+   "text": "3. From Items screen, click on Upload Items button in the tool bar.\n4. You will see a warning message to take a backup of the database.\n"
+  },
+  {
+   "page": 3,
+   "images": 4,
+   "text": "a. Click on Yes to take a back up of your database. A screen will be shown to you to save this back up Õle.\nChoose a folder and enter any name for back up Õle. Click on Save.\nb. Success message will be shown to you as database back up gets completed.\n5. Import Data for Items screen will open. Click on Excel button according to the version of excel you have in\nyour computer.\n"
+  },
+  {
+   "page": 4,
+   "images": 1,
+   "text": "6. You will see Item Template Wizard screen as shown below.\n"
+  },
+  {
+   "page": 5,
+   "images": 1,
+   "text": "7. Depending on what all details you want to provide for items, select any one of the templates.\n8. Below are some of the required details, rest of the Õelds are optional.\na. Category\nb. Barcode-If you don’t enter any value, it will be auto generated.\nc. Item Name\nd. Stock (optional, however if this column is included you would also need to include warehouse column)\ne. Warehouse-You can enter value as \"DEFAULT\" or warehouse name.\n9. You will see a message as shown below with the location of Õle where it got saved. Click on OK.\n"
+  },
+  {
+   "page": 6,
+   "images": 3,
+   "text": "10. The excel Õle will open automatically. Enter values for all columns. Save the excel Õle and close it.\n11. Go back to HDPOS smart. In Import Data for Items screen, select the saved excel Õle of items by clicking\non three dotted button beside Select File Õeld. Click on Start Import button.\n"
+  },
+  {
+   "page": 7,
+   "images": 3,
+   "text": "12. All items will be validated and then will get updated. A success message box will be shown to you as below.\n13. You can see all the items getting updated successfully that you added in excel Õle.\n"
+  },
+  {
+   "page": 8,
+   "images": 1,
+   "text": "14. You can see all items that got uploaded.\n"
+  }
+ ]
+}

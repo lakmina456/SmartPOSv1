@@ -1,0 +1,35 @@
+{
+ "n": 44,
+ "pdf": "How to add new Supplier quickly while creating GRN.pdf",
+ "pages": 5,
+ "images": 8,
+ "text_len": 484,
+ "txt": "How to add new Supplier quickly while creating GRN.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 2,
+   "text": "To add a new supplier quickly while creating GRN, follow the steps below.\n1. Run HDPOS smart.\n2. From main screen click on Set-Up button.\n3. From 1st page of Set-Up click on GRN.\nHow to add new Supplier quickly while creating\nGRN?\n"
+  },
+  {
+   "page": 2,
+   "images": 2,
+   "text": "4. From GRN Manager screen click on Add Simple GRN tool strip button.\n"
+  },
+  {
+   "page": 3,
+   "images": 1,
+   "text": "5. From New GRN screen.\nIn supplier tab enter + button.\n"
+  },
+  {
+   "page": 4,
+   "images": 2,
+   "text": "6. You will get the screen of Add New Supplier.\nHere you can enter the Supplier details as you required.\nClick on Save button.\n"
+  },
+  {
+   "page": 5,
+   "images": 1,
+   "text": ""
+  }
+ ]
+}

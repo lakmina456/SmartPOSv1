@@ -1,0 +1,25 @@
+{
+ "n": 129,
+ "pdf": "How to export a report from HDPOS smart.pdf",
+ "pages": 3,
+ "images": 16,
+ "text_len": 1394,
+ "txt": "How to export a report from HDPOS smart.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 5,
+   "text": " \n \n \n        HDPOS smart Tutorials \n                                                                     Hyper Drive Information Technologies Private Limited     |    Page 1 of 3 \n \n \nExporting a report means, you are bringing a report from HDPOS smart and saving it in any drive on your \ncomputer. \nTo export a report from HDPOS smart, follow the steps below. \n1. Run HDPOS smart. Click on Set-Up button on main screen. \n \n2. Go to 1st page. Click on Reports.  \n \nHow to export a report from HDPOS smart? \n"
+  },
+  {
+   "page": 2,
+   "images": 6,
+   "text": " \n \n \n        HDPOS smart Tutorials \n                                                                     Hyper Drive Information Technologies Private Limited     |    Page 2 of 3 \n \n \n3. You will see the Manage Reports screen as shown below. Select a report you want to export and \nclick on Export button \n on tool strip. \n \n4. You will see Browse for Folder screen. Select a folder in which you want to save the report. Click on \nOK. \n \n"
+  },
+  {
+   "page": 3,
+   "images": 5,
+   "text": " \n \n \n        HDPOS smart Tutorials \n                                                                     Hyper Drive Information Technologies Private Limited     |    Page 3 of 3 \n \n \n5. You will see the following success message as the report got exported successfully. \n \n6. Go to the selected folder and see the report there. \n \nNote: When you export a report the report still remains in your HDPOS smart. Only a copy of report \nis exported. \n"
+  }
+ ]
+}

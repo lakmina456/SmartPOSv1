@@ -1,0 +1,33 @@
+PDF: How to make payment to selected supplier from GRN Manager.pdf
+PAGES: 6
+IMAGES: 9
+TXT: How to make payment to selected supplier from GRN Manager.txt
+
+===== PAGE 1 images=2 =====
+To make payment to selected supplier from GRN Manager, follow the steps below.
+1. Run HDPOS smart. Click on the Set-Up button in the main screen.
+2. In Set-Up screen, click on 1st page. Select GRN.
+How to make payment to selected supplier from
+GRN Manager?
+
+===== PAGE 2 images=2 =====
+3. You will see GRN Manager where all GRN Entries are displayed which you have created.
+
+===== PAGE 3 images=2 =====
+4. Select a GRN Entry for which you want to make payment and click on the “Make Payment to Selected
+Supplier” button on the tool strip.
+
+===== PAGE 4 images=1 =====
+5. You will see “Make Payment to Supplier” screen as shown below.
+a. Note that the selected GRN's supplier is selected here.
+b. You can see all pending GRN's of that supplier.
+c. The selected GRN's checkbox is checked by default.
+d. You can also select any other GRN also to clear its pending amount.
+e. Select the mode of payment and enter the amount to be paid.
+f. Click on Save button.
+
+===== PAGE 5 images=1 =====
+6. You can see that the GRN got cleared.
+
+===== PAGE 6 images=1 =====
+

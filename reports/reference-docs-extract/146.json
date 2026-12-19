@@ -1,0 +1,45 @@
+{
+ "n": 146,
+ "pdf": "How to make a BOM item manually in HDPOS smart.pdf",
+ "pages": 7,
+ "images": 33,
+ "text_len": 3832,
+ "txt": "How to make a BOM item manually in HDPOS smart.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 4,
+   "text": " \n \n \n        HDPOS smart Tutorials \n                                                                     \n \n                                                      Hyper Drive Information Technologies Private Limited     |    Page 1 of 7 \n \nBOM (Bill of Material) is the list of components and their quantity that is required to make a product, it \nis also known as formula, recipe, or ingredients list of an item. This feature is useful for restaurants, \nsweets shops, and jewelry stores who make and sell items. This option helps you to calculate the \npurchase price of an item when that item is made from combination of other items and involves making \ncharge, packaging charges etc. \n1. Define BOM for an item \nFollowing are the steps to define BOM for an item: \n1. Run HDPOS smart and click on Set-Up button. \n \n \n \n \n \n \n \nHow to make a BOM item manually in HDPOS smart \n"
+  },
+  {
+   "page": 2,
+   "images": 7,
+   "text": " \n \n \n        HDPOS smart Tutorials \n                                                                     \n \n                                                      Hyper Drive Information Technologies Private Limited     |    Page 2 of 7 \n \n2. From the 1st page of Set-Up, select Items and click on Add Item button. \n \n3. Fill all the required details. \n4. Check the BOM check box. \n \n5. Now click on this \nbutton. \n \n"
+  },
+  {
+   "page": 3,
+   "images": 4,
+   "text": " \n \n \n        HDPOS smart Tutorials \n                                                                     \n \n                                                      Hyper Drive Information Technologies Private Limited     |    Page 3 of 7 \n6. Clicking on BOM button will bring you on the BOM Manager screen. \n7. Click on the 3 dotted button to add the Items in BOM. \na. From Item Manager screen that opens, select one or more items that you want to add as \nBOM Items.  \nb. If they are not defined, click on Add Item to add these items.  \nc. After selecting all items, click on OK.  \nNote: To select multiple items, press down Ctrl and click on item name. \nd. You can see the Last Purchase Price of that item in the column “Last Purchase Price”. \ne. You can add Labor Charge & Packaging Charge. \nf. Click on OK. \n \n \n \n \n \n \n \n \n \n \n \n \n"
+  },
+  {
+   "page": 4,
+   "images": 5,
+   "text": " \n \n \n        HDPOS smart Tutorials \n                                                                     \n \n                                                      Hyper Drive Information Technologies Private Limited     |    Page 4 of 7 \n8. After filling all the details click on Save. \n   \n \n2. Manual Make of BOM item \n9. Go to make and break module from the second page of the Setup and click on Add New Make. \n \n"
+  },
+  {
+   "page": 5,
+   "images": 4,
+   "text": " \n \n \n        HDPOS smart Tutorials \n                                                                     \n \n                                                      Hyper Drive Information Technologies Private Limited     |    Page 5 of 7 \n \n10. Select BOM item you want to make. \n \n \n11. New window will pop up i.e. Add BOM item. \n \nEnter the total quantity to make and click on Apply. \n \nThis will populate all the ingredients required to make an item along with needed and \navailable quantity. \n \nClick on OK. \n"
+  },
+  {
+   "page": 6,
+   "images": 5,
+   "text": " \n \n \n        HDPOS smart Tutorials \n                                                                     \n \n                                                      Hyper Drive Information Technologies Private Limited     |    Page 6 of 7 \n \n \n12. Item will be successfully added to the new make window click on Ok to save changes. \n \n"
+  },
+  {
+   "page": 7,
+   "images": 4,
+   "text": " \n \n \n        HDPOS smart Tutorials \n                                                                     \n \n                                                      Hyper Drive Information Technologies Private Limited     |    Page 7 of 7 \n13. In manage stock you can see the quantity of this BOM item is increased and the ingredients used in \nthis item get reduced by the defined quantity from the godown selected for making the BOM Item. \n \n"
+  }
+ ]
+}

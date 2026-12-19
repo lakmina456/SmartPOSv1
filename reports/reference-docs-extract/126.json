@@ -1,0 +1,45 @@
+{
+ "n": 126,
+ "pdf": "How to enter Subscription License key in HDPOS smart CS(Client Server).pdf",
+ "pages": 7,
+ "images": 119,
+ "text_len": 3541,
+ "txt": "How to enter Subscription License key in HDPOS smart CS(Client Server).txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 17,
+   "text": "                            HDPOS smart Tutorials\nOnce your trial period has been expired and if you have subscribed to our HDPOS smart CS, then you\nneed to know how to add the subscription key to access all the functionalities of the product.\nFirst enter the key for your client system and then for the Server.\n1.\nOnce you have get the subscription, click on Enter License Key for HDPOS smart Client.\n2.\nPlease enter your license key details window will open.\n                                                   Hyper Drive Information Technologies Private Limited     |    Page 1\nHow to enter Subscription License key in HDPOS \nsmart(CS)?\n"
+  },
+  {
+   "page": 2,
+   "images": 17,
+   "text": "                            HDPOS smart Tutorials\n3.\nEmail Addess Associated with License Key: Enter the email address which is associated with\nyour subscription.\n4.\nLicense Key: enter the license key which will be sent to your email address once you have \nsubscribed for HDPOS smart.\n5.\nRequest Activation Code: Click on Request Activation Code button to generate the OTP(one \ntime password) which will be sent to your email address.\n6.\nSend Activation Code by SMS: if you check this check box, the Activation code will the sent \nto you by a SMS( on your  registered mobile number).\nNote: HDPOS Client and HDPOS Server have to be first registered with the same email address that is \nassociated with your subscription. If you enter a different email address, you will see the below \nerror message: \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 2\n"
+  },
+  {
+   "page": 3,
+   "images": 17,
+   "text": "                            HDPOS smart Tutorials\n7.\nAfter you have clicked Request Activation Code, you will see information box, click on OK.\n8.\nActivation Code: enter the Activation code received on your email.\n9.\nActivate license: click on Activate License button to activate your subscription license key.\n \n10. Success window will pop up, click on OK.\n11. Message window will open, your license key is activated successfully, click on OK.\n                                                   Hyper Drive Information Technologies Private Limited     |    Page 3\n"
+  },
+  {
+   "page": 4,
+   "images": 17,
+   "text": "                            HDPOS smart Tutorials\n12. Registration window will be displayed for the HDPOS smart Server, enter the details and \nclick on Register. \n13. Once clicked on Register, Email Registration Form will be displayed. Click on Cancel.\n                                                   Hyper Drive Information Technologies Private Limited     |    Page 4\n"
+  },
+  {
+   "page": 5,
+   "images": 17,
+   "text": "                            HDPOS smart Tutorials\n14. Click on I already have a Key…\n15. Enter the Email address associated and the License Key for the server, (License Key for \nserver is different from the Client license key and is also sent to your email address).\n16. Click on Request Activation Code (it is an 6 digit OTP sent to your registered email address)\n                                                   Hyper Drive Information Technologies Private Limited     |    Page 5\n"
+  },
+  {
+   "page": 6,
+   "images": 17,
+   "text": "                            HDPOS smart Tutorials\n17. After you have clicked Request Activation Code, you will see information box, click on OK.\n18. Enter the 6 digit Activation Code and click on Activate License.\n19. Your License Key has been activated, click on OK.\n                                                   Hyper Drive Information Technologies Private Limited     |    Page 6\n"
+  },
+  {
+   "page": 7,
+   "images": 17,
+   "text": "                            HDPOS smart Tutorials\n                                                   Hyper Drive Information Technologies Private Limited     |    Page 7\n"
+  }
+ ]
+}

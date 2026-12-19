@@ -1,0 +1,109 @@
+PDF: How to add Item HSN SAC code in HDPOSsmart.pdf
+PAGES: 7
+IMAGES: 37
+TXT: How to add Item HSN SAC code in HDPOSsmart.txt
+
+===== PAGE 1 images=5 =====
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+ 
+ 
+                                                Hyper Drive Information Technologies Private Limited     |    Page 1 of 7 
+ 
+Follow the steps below to add HSN/SAC code: 
+1. Run HDPOS smart and click on Set-Up. 
+ 
+2. From the 1st page of Set-Up click on Items. 
+ 
+How to add item HSN/SAC code in HDPOSsmart? 
+
+===== PAGE 2 images=5 =====
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+ 
+ 
+                                                Hyper Drive Information Technologies Private Limited     |    Page 2 of 7 
+3. From Manage Items screen, click on Add Item. To update the existing items with HSN/SAC code 
+click on Edit Item tool strip button from Manage Items. 
+ 
+4. In the Add New Item screen enter the HSN/SAC code in HSN/SAC filed as shown below.  
+ 
+
+===== PAGE 3 images=5 =====
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+ 
+ 
+                                                Hyper Drive Information Technologies Private Limited     |    Page 3 of 7 
+5. The HSN/SAC code can be entered through excel sheet too.  
+6. From the Manage item screen click on export item List to Excel. 
+ 
+7. Save As screen will pop-up. Save the file in the preferred location. Click on Save. 
+ 
+
+===== PAGE 4 images=6 =====
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+ 
+ 
+                                                Hyper Drive Information Technologies Private Limited     |    Page 4 of 7 
+8. Success screen will pop-up if the file is successfully saved in the desired path. Click on OK. 
+ 
+9. Enter the HSN code for the items/products in HSN column in Excel sheet and click on Save. 
+ 
+ 
+10. In HDPOS smart, from the Mange Items screen Click on Upload Items. 
+ 
+ 
+ 
+
+===== PAGE 5 images=7 =====
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+ 
+ 
+                                                Hyper Drive Information Technologies Private Limited     |    Page 5 of 7 
+11. Warning screen will pop-up, asking if you want to back up your database. 
+ 
+12. Import Data for Items screen will display click on 3 dotted
+  button to select the file. 
+ 
+13. Select the excel file and click on Open 
+ 
+
+===== PAGE 6 images=5 =====
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+ 
+ 
+                                                Hyper Drive Information Technologies Private Limited     |    Page 6 of 7 
+14. Click on Start Import. 
+ 
+15. Validating Data screen will pop-up. It will validate if there are any error in the excel sheet. 
+ 
+
+===== PAGE 7 images=4 =====
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+ 
+ 
+                                                Hyper Drive Information Technologies Private Limited     |    Page 7 of 7 
+ 
+16. After validating it will show the Import pop-up screen for the successful completion. Click on 
+OK. 
+ 
+

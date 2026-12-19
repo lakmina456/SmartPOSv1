@@ -1,0 +1,55 @@
+{
+ "n": 26,
+ "pdf": "How to add Label Numbers for an Item without any Label Heading.pdf",
+ "pages": 9,
+ "images": 16,
+ "text_len": 1339,
+ "txt": "How to add Label Numbers for an Item without any Label Heading.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 2,
+   "text": "To add Label Numbers without Headings, follow the steps given below.\n1. Run HDPOS smart.\n2. From Main Invoice Screen, select Set-up.\n3. From the 1st page of Set-Up, click on Items.\nHow to add Label Numbers for an Item without\nany Label Heading?\n"
+  },
+  {
+   "page": 2,
+   "images": 2,
+   "text": "4. Click on Add Item toolbar button.\n"
+  },
+  {
+   "page": 3,
+   "images": 1,
+   "text": "5. Enter Item details\n"
+  },
+  {
+   "page": 4,
+   "images": 2,
+   "text": "a. Enter the name,\nb. Enter the Category of item.\nc. Click on Has Label check box.\nd. Enter the pricing and other details as necessary\ne. Click on Create.\n6. From the 3rd page of Set-Up, select Label.\n"
+  },
+  {
+   "page": 5,
+   "images": 2,
+   "text": "7. Click on Add Label toolbar button.\n"
+  },
+  {
+   "page": 6,
+   "images": 2,
+   "text": "8. Add Label Screen will be opened. This option allows you to add Label numbers without headings for items.\n"
+  },
+  {
+   "page": 7,
+   "images": 2,
+   "text": "a. Company Name: Enter the Company name here. Every label that is created in HDPOS smart is associated with\na company.\nb. Warehouse Name: Enter the Warehouse Name in which items are placed for which you want to add label\nnumbers.\nc. Item Name: Enter the Item Name for which you want to add label numbers. If Item has no label headings then\nonly one column Label Number is shown in the grid.\nd. Current Stock: This will display the current stock of the selected Item.\ne. Quantity: Enter the quantity for deÕne the Label numbers and click on Change Quantity.\nf. Click on Create Label button.\n9. Enter the label numbers.\n"
+  },
+  {
+   "page": 8,
+   "images": 2,
+   "text": "10. Click on OK.\n11. You can see the labels that were added as below.\n"
+  },
+  {
+   "page": 9,
+   "images": 1,
+   "text": ""
+  }
+ ]
+}

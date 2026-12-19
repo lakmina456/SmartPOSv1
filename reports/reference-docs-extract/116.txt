@@ -1,0 +1,139 @@
+PDF: How to do bulk upload of item’s reorder quantity.pdf
+PAGES: 7
+IMAGES: 33
+TXT: How to do bulk upload of item’s reorder quantity.txt
+
+===== PAGE 1 images=5 =====
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 1 
+ 
+To do bulk upload of item’s reorder quantity, follow the steps below. 
+1. Run HDPOS smart. Click on the Set-Up button in the main screen. 
+ 
+2. From 2nd page of Set-up screen, click on Reorder Manager. 
+ 
+How to do bulk upload of item’s reorder quantity? 
+
+===== PAGE 2 images=5 =====
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 2 
+ 
+ 
+ 
+3. You will see the Reorder Management screen with the Business Location and godown names on 
+left hand side. 
+4. Select a business location and you will see all the items in your database in the right hand side. 
+5. Click on Export Assign Reorder Quantity button. 
+ 
+6. You will see a screen to save the excel file to where all items are exported. Save the file in a 
+location. 
+ 
+
+===== PAGE 3 images=4 =====
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 3 
+ 
+ 
+7. You will see the saved location of this excel file as shown below. Click on OK. 
+ 
+ 
+ 
+8. The excel file will be opened for you to enter the values of reorder quantity. Fill up all the values 
+and save the excel file and close it. 
+a. Name and Barcode fields are populated from your database. 
+b. Enter the values for Minimum Quantity, Maximum Quantity, Reorder Quantity and 
+Minimum Quantity Required for Web Shop. 
+c. Item Minimum Quantity: This is the minimum quantity of stock of an item. If the stock is 
+lesser than this value you would need to reorder stock. For instance if you have set the 
+minimum quantity to 5, the moment our stock quantity reaches to 4 or less then for It 
+would show up in the stock screen if Show only items to be reordered check box is 
+selected. If no value is entered it will take zero as the minimum quantity. 
+d.  Item Maximum Quantity: This maximum quantity for an items means-- when you are 
+reordering you should at least have stock equal to the Item Maximum Quantity set.  
+e. Item Reorder Quantity: This is the quantity of stock you need to reorder if stock of an 
+item has reached the item minimum quantity. 
+• 
+If no value is specified in Reorder quantity and you have a value in Item Maximum 
+Quantity specified then at the time of Reordering or Generating stock request it will 
+take the Reorder quantity as Current stock quantity in godown – Item Maximum 
+Quantity. 
+• 
+ If no Minimum quantity is specified & Item Maximum Quantity is specified then 
+the Item Maximum quantity specified will be taken as Reorder quantity.  
+f. eShop Minimum Quantity: This is useful if you have an eShop associated with HDPOS 
+smart. This is the minimum quantity of stock that needs to be available for the item to 
+be displayed in eShop. For example if the eShop quantity is set 10, if the stock is less 
+than 5 then the item will not be displayed in our eShop. 
+ 
+
+===== PAGE 4 images=5 =====
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 4 
+ 
+ 
+9. From Reorder Manager screen, click on Import Assign Reorder Quantity button. You will see a 
+warning message asking you to take the database back up. Click on Yes. 
+ 
+ 
+ 
+ 
+ 
+ 
+
+===== PAGE 5 images=5 =====
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 5 
+ 
+ 
+ 
+ 
+ 
+10. Save the database back up in a location.  
+ 
+ 
+ 
+11. You will see the following success message. Click on OK. 
+ 
+12. You will see the following Import Data for Reorder Level screen. Select the excel file where you 
+entered the values for reorder quantity and click on Start Import. 
+
+===== PAGE 6 images=5 =====
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 6 
+ 
+ 
+13. All the reorder level quantities will be uploaded into your HDPOS smart.  
+ 
+ 
+
+===== PAGE 7 images=4 =====
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 7 
+ 
+ 
+14. Close this screen and you can see all the assigned reorder level quantities. 
+ 
+ 
+ 
+

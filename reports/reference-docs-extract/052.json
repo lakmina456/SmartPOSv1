@@ -1,0 +1,70 @@
+{
+ "n": 52,
+ "pdf": "How to apply discount on total purchase without affecting your purchase price.pdf",
+ "pages": 12,
+ "images": 17,
+ "text_len": 2495,
+ "txt": "How to apply discount on total purchase without affecting your purchase price.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 1,
+   "text": "In HDPOS smart when the supplier gives you a discount on the total purchase the discount gets distributed\nagainst all the items in the GRN due to which the Eàective purchase price of the item changes enabling you to\ncalculate the actual cost of each item and the proÕt made on the sale of each item.\nHowever there are some instances where you do not want your eàective purchase price to get aàected and just\nwant to see the total purchase discount.\nHere is what you would need to do for the same:\nStep 1: Enable option ‘Allow to add discount in GRN with No Eàect on purchase price’ in General Settings.\nStep 2: Create a GRN and apply purchase discount on total invoice.\nStep 1: Enable option ‘Allow to add discount in GRN with No Eàect on purchase price’ in General\nSettings.\n1. Run HDPOS smart.\n2. From main screen, click on Set-Up.\nHow to apply discount on total purchase without\naffecting your purchase price?\n"
+  },
+  {
+   "page": 2,
+   "images": 2,
+   "text": "3. From 4th page of Set-Up, click on Settings.\n"
+  },
+  {
+   "page": 3,
+   "images": 1,
+   "text": "4. From System Setting Screen, click on General.\n"
+  },
+  {
+   "page": 4,
+   "images": 2,
+   "text": "5. From General Setting screen,Go to All Documents tab. In GRN section ,\nSelect checkbox Allow to add discount in GRN with No Eàect on purchase price. (If this checkbox is\nselected you will see Discount Amount option in GRN screen).\nClick on Apply.\n"
+  },
+  {
+   "page": 5,
+   "images": 2,
+   "text": "Step 2: Create a GRN and apply purchase discount on total invoice.\n1. From 1st page of GRN Manager, Click on Add Simple GRN button.\n"
+  },
+  {
+   "page": 6,
+   "images": 1,
+   "text": "2. In the New GRN screen that opens select items, Supplier and Warehouse as required.\n"
+  },
+  {
+   "page": 7,
+   "images": 1,
+   "text": "3. At the bottom of the screen you will see a Discount Amount Õeld which appears only if you have selected\n'Allow to add discount in GRN with No Eàect on purchase price’ in General Settings.\n"
+  },
+  {
+   "page": 8,
+   "images": 1,
+   "text": "4. You can give Discount in two way:\na. You can give a Öat discount.\nTo give a Flat discount, just enter the discount amount in Discount amount Õeld. This will deduct the discount\nfrom the Total amount and reÖect the Grand Total payable to the supplier.\n"
+  },
+  {
+   "page": 9,
+   "images": 1,
+   "text": "b. You can give discount in Percentage.\nTo give a discount percentage double click on Discount Amount Õeld.\n"
+  },
+  {
+   "page": 10,
+   "images": 2,
+   "text": "This will bring up the Apply discount screen where you can enter the discount percent based on which\nthe discount value will get calculated and displayed in Discount Amount Õeld.\n"
+  },
+  {
+   "page": 11,
+   "images": 2,
+   "text": "5. Click on Save to save your GRN.\n6. Saving you GRN will pass the below FA transaction in the back end where\nPurchase A/c gets debit of total purchase amount.\nSupplier A/c gets a credit total payable amount to supplier.\nPurchase Discount A/c gets a credit of the total discount amount.\n"
+  },
+  {
+   "page": 12,
+   "images": 1,
+   "text": ""
+  }
+ ]
+}

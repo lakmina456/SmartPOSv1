@@ -1,0 +1,20 @@
+{
+ "n": 109,
+ "pdf": "How to delete a held GRN in HDPOS smart.pdf",
+ "pages": 2,
+ "images": 14,
+ "text_len": 956,
+ "txt": "How to delete a held GRN in HDPOS smart.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 6,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                      Hyper Drive Information Technologies Private Limited     |    Page 1 \n \n \nThe steps to delete a held GRN are as given below: \n1. Run HDPOS smart, click on Set-Up. \n \n \n2. From 1st page of Set-Up, click on GRN. \n \n \n3. Select the ‘Held’ status GRN. \n \n \n \nHow to delete a held GRN in HDPOS smart? \n"
+  },
+  {
+   "page": 2,
+   "images": 8,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                      Hyper Drive Information Technologies Private Limited     |    Page 2 \n \n4. Click on Delete GRN\n toolbar button. \n \n \n5. You will see a message asking to confirm to delete the selected GRN. Click on Yes. \n \n \n6. An Information window will open asking if you want to delete the associated purchase return, \nclick on Yes. \n \n \n7. An information message is displayed informing you about successful deletion of selected GRN. \nClick on OK. \n \n"
+  }
+ ]
+}

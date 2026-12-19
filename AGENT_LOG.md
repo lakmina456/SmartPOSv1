@@ -32,14 +32,16 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-18, E-067.
+Last updated: 2026-12-19, E-072.
 
-- **Stack:** .NET 8 WPF, MVVM, `SmartPOSv1.csproj` + `Microsoft.Data.SqlClient`. Phase 3 slices **2–13** complete (masters through Set-Up misc).
+- **Help-PDF audit (E-072):** 203 original help PDFs mapped. Catalogue `reports/reference-docs-pdf-catalogue.md`. Gap list `reports/reference-docs-uiux-gap-list.md` (DOC-001–DOC-073). No PARITY_OK. App UI not changed.
+
+- **Stack:** .NET 8 WPF, MVVM, `SmartPOSv1.csproj` + `Microsoft.Data.SqlClient`. Phase 3 slices **2–13** complete. Migrations **14–15** added original catalog tables **without** `tbl_DYN_`.
 - **Branch:** `main` (working tree dirty; not committed).
-- **Build:** E-067 `dotnet build` → **0/0** (**verified**).
-- **Strategy:** UI-first + DB Phase 3 slice plan finished. Next: leftover DB drop (ask), optional 2-location fix, WPF SyncMasters QA.
-- **SQL Server:** `.\SQLEXPRESS` / DB **`SmartPOS`** at SchemaVersion **13** — **verified** (1 cheque, 6 graphs, 44 setup tables / 95 rows, 27 extras). Leftover empty `SmartPOSv1` DB still present. DB still has 1 location from early slice-3 push.
-- **DB Phase 1 subset:** **133 keep / 770 skip** (`reports/db-analysis.md`).
+- **Build:** E-070 `dotnet build` → **0/0** (**verified**).
+- **Strategy:** UI-first + DB Phase 3 slice plan finished. Next: optional 2-location fix, WPF SyncMasters QA.
+- **SQL Server:** `.\SQLEXPRESS` / DB **`SmartPOS`** at SchemaVersion **15** — **verified** (922 user tables, **0** `tbl_*` names). All 903 original names exist unprefixed (`Appointments`, `BankAccounts`, `OM_Objects`, …). 27 names already used by SmartPOS app tables were kept as the SmartPOS schema. App still reads/writes the 0001–0013 tables. Leftover `SmartPOSv1` DB **dropped** (E-071) after backup. DB still has 1 location from early slice-3 push.
+- **DB Phase 1 subset:** analysis was **133 keep / 770 skip**; user asked for all original tables, then without `tbl_DYN_` (E-068, E-070).
 - **Committed:** still up to `0b48ef6` on `main`.
 - **Main billing:** locked (`MainWindow.xaml`) — do not restyle unless user asks.
 
@@ -47,7 +49,7 @@ Last updated: 2026-12-18, E-067.
 
 Ordered by value. Remove a line when it is done, and mention it in your entry.
 
-0. **Database Phase 3 wrap:** Ask before dropping leftover `SmartPOSv1`. Optional: fix locations to 2 shops. Full WPF SyncMasters still probe-only; commit Phase 3 when user asks.
+0. **Database Phase 3 wrap:** Optional: fix locations to 2 shops. Full WPF SyncMasters still probe-only; commit Phase 3 when user asks. Original tables are present unprefixed and empty; app persist is still the SmartPOS 0001–0013 tables unless the user asks to switch.
 1. **Post-E-039 QA (cont):** pixel compare vs HDPOS / screenshots; remaining Set-Up modules not sample-walked; SIM print tiles; Pay Now print path.
 2. **UI Wave A (cont):** visual re-QA 01–08; SIM Edit load-to-billing later. Items/GRN PO/template/batch-expiry depth still deferred.
 3. **UI Wave B (cont):** Switch User login chrome vs original (SmartPOS `DetailFormWindow` vs HDPOS login) — not compared live.
@@ -56,6 +58,7 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 6. **Later:** PDF plain-text stand-in; GiftCard/Cheque/Bank return ledgers deferred (DB depth also deferred beyond cheque manager tables).
 7. **Exchange picker / KOT rows:** empty until modules have sample docs.
 8. **Investigation still U:** original GiftCard radio enable rules; Accept/Print on live original only with user OK.
+9. **Help-PDF gaps (after E-072):** implement from `reports/reference-docs-uiux-gap-list.md` only when the user asks. Highest: Edit invoice to billing, offer apply, gift-card sale/pay dialogs, GRN against PO, CR Sessions / Start-Open-End register, Labels / Make Plans / Transfer Data from the PDFs. Live original Help F1 vs Keyboard Shortcuts still needs a user-approved check.
 
 ## Where things live
 
@@ -125,11 +128,11 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **WPF Window.Icon + .ico:** `BitmapImage` on an `.ico` often loads the 16×16 frame. Taskbar then shows a tiny
   blurry cart inside the Win11 button. Use `Assets/logo.png` for `AppIcon` / `Window.Icon`; keep multi-size
   `Assets/app.ico` only as `ApplicationIcon` in the csproj. Regenerate with `python -I Assets/Toolbar/make_icons.py app`.
+- **Help PDFs with custom fonts (E-072):** 37 files in `referance_document` extract as garbage with PyMuPDF / `ref_text`. Render pages and use Windows OCR; do not classify those PDFs from filenames.
 - **Original SQL DB has 0 FKs** (E-055): relationships live in `tbl_OM_ObjAttributes` (`AttributeRefType=OBJREF`).
   Sales return lines are `InvoiceItem` OBJECTs (`SalesReturns_SalesReturnItems` link), not a separate ReturnItems table.
   Held/Estimate are Status columns on `SalesInvoices`, not separate tables.
-- **Leftover empty `SmartPOSv1` DB** on `.\SQLEXPRESS` (created 2026-12-16, 11 tables, script not in repo). User chose
-  drop-and-rebuild in Phase 3; take `.bak` first. Never write to `HDPOSsmartV2.2026.11.12`.
+- **Leftover `SmartPOSv1` DB** was dropped in E-071 after backup. Active DB is `SmartPOS`. Never write to `HDPOSsmartV2.2026.11.12`.
 - **WPF + `Path`:** in WPF projects `Path` can fail to bind to `System.IO.Path` in some compile passes — use `System.IO.Path` /
   `System.IO.File` fully qualified in data-layer code (E-056).
 - **Active DB name is `SmartPOS`** (E-056). Do not migrate into leftover `SmartPOSv1` or the original HDPOS catalog.
@@ -141,6 +144,51 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
   and restores it when `CreditCardSlips`/`CashTransfers` are still empty, then writes balances.
 
 ## Entries (newest first)
+
+### E-072  2026-12-19  Cursor (Composer / Grok Build)  Help-PDF UI/UX gap audit
+- **Goal:** Run the approved help-PDF investigation: read all 203 original tutorials, map UI/UX to current SmartPOS, write gap reports. No app fixes.
+- **Done:** Inventoried `F:\HDPOS_Files\HDPOS_Investigation\referance_document` (**verified** 203 PDFs, 1150 pages, 5616 images, 203 `ref_text` twins). Extracted text; 37 custom-font PDFs rendered and read with Windows OCR plus page images. Wrote `reports/reference-docs-pdf-catalogue.md` (203 rows) and `reports/reference-docs-uiux-gap-list.md` (DOC-001–DOC-073, Top 30, conflicts, out-of-scope, not-checked). Working extracts stay under `reports/reference-docs-extract/`. No XAML / ViewModel / theme / icon change. No commit.
+- **Checked:** Catalogue row count 203 (**verified**). SmartPOS main window opened (**verified**): empty bill SP-I00012; F1 opened Keyboard Shortcuts; F12 showed `There are no offers applied to this invoice.`; empty F8 opened Information `Invoice Quantity is zero.` Process closed. Source map for billing, Pay Now tabs, GRN PO checkbox, hidden modules, Make Payment, settings keys (**verified** by reading current files).
+- **Not checked:** Live original. Pay Now / Set-Up / GRN / Gift Cards / Labels / CR Sessions on screen. Pixel match. 57 UNVERIFIED catalogue rows.
+- **Left over / next:** User decides which DOC gaps to build. Ask before opening the live original for the Help F1 conflict.
+
+### E-071  2026-12-19  Cursor (Composer / Grok Build)  Drop leftover SmartPOSv1 database
+- **Goal:** User asked to drop leftover `SmartPOSv1`.
+- **Done:** Confirmed app `connection.json` uses `SmartPOS`. Inspected leftover DB: 11 tables, 0 items/customers, SchemaVersion 1 (`0001_master_data.sql`). Backed up to `C:\Program Files\Microsoft SQL Server\MSSQL11.SQLEXPRESS\MSSQL\Backup\SmartPOSv1_pre_drop.bak`, then `DROP DATABASE [SmartPOSv1]`. Updated `docs/database.md`.
+- **Checked:** `SmartPOSv1` no longer in `sys.databases` (**verified**). `SmartPOS` still online, SchemaVersion 15, 922 tables, 7 customers, 14 items (**verified**). Original catalog `HDPOSsmartV2.2026.11.12` still present (**verified**).
+- **Not checked:** Restore of the `SmartPOSv1` backup; live SmartPOS UI.
+- **Left over / next:** Phase 3 wrap remaining items (2-location option, WPF SyncMasters QA, commit when asked).
+
+### E-070  2026-12-19  Cursor (Composer / Grok Build)  Original tables without tbl_DYN_ prefix
+- **Goal:** User said the original tables should be present without `tbl_DYN_`, matching the names already used for the SmartPOS tables.
+- **Done:**
+  - Regenerated `0014_original_tables.sql` with unprefixed names (`tbl_DYN_X` → `X`, `tbl_OM_X` → `OM_X`).
+  - Added `0015_original_tables_unprefixed.sql`: drops leftover prefixed tables from the first 0014, then creates any missing unprefixed original tables.
+  - Kept existing SmartPOS tables when the unprefixed name already existed (27 names, e.g. `Customers`, `Items`, `Grns`).
+  - Dump script `tools/original-schema/dump_original_tables.ps1` gained `-StripPrefixes` and `-DropPrefixedFirst`.
+  - Backup before 0015: `C:\Program Files\Microsoft SQL Server\MSSQL11.SQLEXPRESS\MSSQL\Backup\SmartPOS_pre_0015.bak`.
+  - `docs/database.md` updated.
+- **Checked:** `dotnet build` → **0/0** (**verified**). Probe SchemaVersion **15** (**verified**). 922 user tables, 0 `tbl_*` names, 0 missing unprefixed original names (**verified**). `BankAccounts` columns match original `tbl_DYN_BankAccounts` (**verified**). New tables empty; `Customers` still 7 rows (**verified**). Original catalog still 903 tables (**verified**).
+- **Not checked:** SSMS refresh on the user machine; live SmartPOS UI; replacing the 27 SmartPOS tables with original column layouts.
+- **Left over / next:** App still uses SmartPOS tables. The 27 shared names keep SmartPOS columns, not the original `char(36)` / `float` layout. Leftover `SmartPOSv1` drop still needs OK.
+
+### E-069  2026-12-19  Cursor (Composer / Grok Build)  Master prompt for help-PDF UI/UX gap audit
+- **Goal:** User pointed at `F:\HDPOS_Files\HDPOS_Investigation\referance_document` and asked first for a master prompt (not the investigation itself) to deeply find missing UI/UX versus the original help documentation.
+- **Done:** Listed the folder: **203 PDFs** (**verified** by directory listing). Confirmed the repo has no prior `referance_document` mapping (**verified** by search). Existing `reports/*-gap-list.md` and `reports/hdpos-coverage.md` were built from screenshots / `button_audit` / `behaviour_map`, not from these PDFs. Gave the user a copy-paste master prompt. No app code changed. No PDF opened or read.
+- **Checked:** Folder count and filenames only. Help PDF contents **not** read. SmartPOS UI **not** run. Live original **not** opened.
+- **Left over / next:** Run the master prompt: inventory every PDF, extract screens/dialogs/keys/messages, map to SmartPOS, write `reports/reference-docs-uiux-gap-list.md`. Do not change app UI until the user asks.
+
+### E-068  2026-12-19  Cursor (Composer / Grok Build)  Create all 903 original catalog tables
+- **Goal:** User asked to create every original table in `SmartPOS` (not the Phase 1 133-table subset).
+- **Done:**
+  - Read-only dump of original catalog `HDPOSsmartV2.2026.11.12` via `tools/original-schema/dump_original_tables.ps1`.
+  - Migration `0014_original_tables.sql`: 903 tables, 898 PKs, 856 defaults, 2206 indexes. No original row data copied. Original DB not written.
+  - Existing SmartPOS app tables from 0001–0013 kept. App still persists to those tables.
+  - Pre-migrate backup: `C:\Program Files\Microsoft SQL Server\MSSQL11.SQLEXPRESS\MSSQL\Backup\SmartPOS_pre_0014.bak`.
+  - `docs/database.md` updated.
+- **Checked:** `dotnet build` → **0/0** (**verified**). Probe SchemaVersion **14** (**verified**). SmartPOS has 949 user tables; original name set matches 903/903; column/PK/index EXCEPT vs original = 0 (**verified**). `tbl_DYN_*`/`tbl_OM_*` row counts 0; SmartPOS `Customers` still 7 (**verified**). Original catalog still 903 tables (**verified**).
+- **Not checked:** SSMS tree refresh on the user machine; live SmartPOS UI; wiring the app to the original table names.
+- **Left over / next:** App still uses SmartPOS tables. Switch persist to `tbl_*` only if the user asks. Leftover `SmartPOSv1` drop still needs OK.
 
 ### E-067  2026-12-18  Cursor (Composer / Grok Build)  Database Phase 3 slice 13 — Set-Up misc
 - **Goal:** Persist remainder Set-Up masters (cheques, graphs, generic lists, extras) and save AppSettings to ConfigSettings.

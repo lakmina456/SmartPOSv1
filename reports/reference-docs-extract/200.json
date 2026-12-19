@@ -1,0 +1,15 @@
+{
+ "n": 200,
+ "pdf": "What is the difference between Auto Batch and Manual Batch.pdf",
+ "pages": 1,
+ "images": 3,
+ "text_len": 2599,
+ "txt": "What is the difference between Auto Batch and Manual Batch.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 3,
+   "text": " \n \n \n        HDPOS smart Tutorials \n                                                                     Hyper Drive Information Technologies Private Limited     |    Page 1 of 1 \n \n \n \nThe difference between auto batch and manual batch is as follows: \nWhile defining an item in HDPOS you can select it as Auto Batch or Manual Batch. \nAuto Batch: \n1. Typically you want to use this when you want to sale your goods in first-in-first-out basis or sale-\nearliest-expiry-date-first basis. \n \n2. If you use Auto Batch for an item, HDPOS will try to sale an item in the order of earliest expiry \ndate first. This would mean that you will have the responsibility to stock the items in the shelves \nin that order (earliest expiry first). \n \n3. When on the rack, you have items with mixed expiry dates (boundary conditions), and if the \ncustomers happen to bring later expiry date item to the check-out counter, Auto Batch will \nmake a mistake in assuming that the earlier expiry date item is being sold. \nIn order to avoid the problem described above, you may want to set the item in \n“Manual batch” mode during this period, so that, the sales man will have to select the correct \nbatch number at the time of sale. \nThe problem described above may not be large as it may show wrong batch stock only \ntill the time old expiry date items remain in stock and newer expiry date items are being sold. \nOnce all of the old expiry date items are sold, the system will automatically have correct result. \n \n4. One thing to note that, if there are different sales prices between  two batches of an item, \nHDPOS will always ask the Sales person to select the batch of the item being sold. Expiry date is \none thing but money is totally different. HDPOS does not try to guess the sales price when there \nare two batches of the items in stock with different sales prices, the sales man will always have \nto pick one manually. \n \n5. Once the old batch items with older price are no longer in stock, and when you have only one \nprice batch (es) of the given item left in the stock, HDPOS will stop asking you to pick the batch \nand price for auto batch item and logic described above will continue.  \n \n \nManual Batch: \n1. This is much simpler compared to Auto Batch. While making the sale, the salesman \n(counterman) will always have to select the batch of the item he/she is selling.  \n \n2. You could print additional barcode stickers for batch for quick selection or you can choose \nmanually from the options presented to you at the time of billing.  \n \nWhat is the difference between Auto Batch and Manual \nBatch? \n"
+  }
+ ]
+}

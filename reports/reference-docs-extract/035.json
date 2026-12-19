@@ -1,0 +1,45 @@
+{
+ "n": 35,
+ "pdf": "How to add an image to your existing Sales Invoice Report.pdf",
+ "pages": 7,
+ "images": 13,
+ "text_len": 1992,
+ "txt": "How to add an image to your existing Sales Invoice Report.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 2,
+   "text": "Below are few steps to know how to edit your invoice and add an image to it.\nBASIC STEPS:\n1. From the Main invoice screen Click on Setup.\n2. From the 1st page of Setup select Reports module.\nHow to add an image to your existing Sales Invoice\nReport?\n"
+  },
+  {
+   "page": 2,
+   "images": 3,
+   "text": "3. In the search text box enter the name of the invoice you want to edit and click on search. Example. sales\ninvoice_Laser.\n4. Select the invoice you want to edit and Õrst make a clone as shown below.\na. From Reports Menu select option Clone.\nb. This will add a clone of that invoice as Copy of Sale invoice_Laser\n"
+  },
+  {
+   "page": 3,
+   "images": 3,
+   "text": "5. Select the cloned report and click on Modify Report option from the tool strip.\n6. In the Modify Report screen that opens click on DeÕne Report Layout Butt\n"
+  },
+  {
+   "page": 4,
+   "images": 1,
+   "text": "7. This should open the Report Layout Designer Form.\n8. Maximize the screen before you proceed with any editing.\n"
+  },
+  {
+   "page": 5,
+   "images": 1,
+   "text": "The Report Layout Designer Form consist of diàerent sections.\nThe left side is basically your canvas/designer on which you will be placing the components that you want to see in\nyour Õnal report.\nTo the left you will see\nPage Header\nItem template\nComposite Section\nComposite Header\nComposite Body\nComposite Footer\nPage Footer\nTo the right you will see all the Õelds that you can place on your canvas. The Right side consists of:\nSelected Fields\nFixed Fields\nTotal Õelds\nProperties\nTO ADD AN IMAGE TO YOUR INVOICE:\n"
+  },
+  {
+   "page": 6,
+   "images": 2,
+   "text": "1. From Fixed Fields select Image.\n2. Drag and Drop Image to your Composite Header Section.\n3. Place it in the required position and resize it as required.\n4. Once the image is added go to properties section on the bottom right of your screen.\n5. You will notice a tab, Image (which is the properties of the image being added) .\n6. In the Image tab click on Image Õeld to bring up the Select Image File to use screen.\n"
+  },
+  {
+   "page": 7,
+   "images": 1,
+   "text": "7. Select the required image, click on Open. Re-adjust the size if required.\n8. Click on Save to save the report.\n9. To preview the report, double click on the report name, enter a sales invoice number and click on Preview.\n"
+  }
+ ]
+}

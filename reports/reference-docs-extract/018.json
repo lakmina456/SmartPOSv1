@@ -1,0 +1,60 @@
+{
+ "n": 18,
+ "pdf": "How to Determine the Label Number of Missing Item.pdf",
+ "pages": 10,
+ "images": 19,
+ "text_len": 1236,
+ "txt": "How to Determine the Label Number of Missing Item.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 1,
+   "text": "When the physical stock of an item does not match with the stock shown in the software, we resort to correcting\nthe system stock according to the physical one. But, when the lost item has label number, we might have to\ndetermine the label number of the lost item.\nThis is facilitated by the ‘Missing Labels’ functionality of HDPOS smart. The steps to determine the missing labels\nare as given below :\n1. Run HDPOS smart.\n2. Click on Set-Up.\nHow to Determine the Label Number of Missing\nItem?\n"
+  },
+  {
+   "page": 2,
+   "images": 2,
+   "text": "3. From the 3rd page of Set-Up, select Labels.\n"
+  },
+  {
+   "page": 3,
+   "images": 2,
+   "text": "4. Click on Missing Label Numbers toolbar button.\n"
+  },
+  {
+   "page": 4,
+   "images": 2,
+   "text": "5. Select company and item.\n"
+  },
+  {
+   "page": 5,
+   "images": 2,
+   "text": "6. Scan label numbers in the Labels section, against relevant label heading.\n"
+  },
+  {
+   "page": 6,
+   "images": 2,
+   "text": "7. Continue scanning labels for all the available physical stock of the selected item. All the scanned labels are\ndisplayed in the Labels In Hand section of the window.\n"
+  },
+  {
+   "page": 7,
+   "images": 2,
+   "text": "8. Click on Show Missing Labels.\n"
+  },
+  {
+   "page": 8,
+   "images": 2,
+   "text": "9. The window displays the label numbers for which physical stock was not available, i.e., the label numbers of the\nlost stock.\n"
+  },
+  {
+   "page": 9,
+   "images": 2,
+   "text": "10. Mark the labels as missing.\ni. Click on Mark Selected Label as Missing or Mark All Label As Missing toolbar buttons as required.\nii. Click on Yes.\n"
+  },
+  {
+   "page": 10,
+   "images": 2,
+   "text": "iii. The status of the label numbers are changed to Missing.\n"
+  }
+ ]
+}

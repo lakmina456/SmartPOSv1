@@ -1,0 +1,45 @@
+{
+ "n": 5,
+ "pdf": "Define loyalty program on item collection.pdf",
+ "pages": 7,
+ "images": 9,
+ "text_len": 4362,
+ "txt": "Define loyalty program on item collection.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 2,
+   "text": "Follow the steps below to define loyalty program on item collection\n1. Run HDPOS smart & click on Set-Up button\n2. Type Loyalty in search field and click on search icon\nDefine loyalty program on item collection\n"
+  },
+  {
+   "page": 2,
+   "images": 2,
+   "text": "3. From the search result, select Loyalty Points.\n \nSkip step 4, 5 and 6 if you already activated loyalty program.\n4. If you are defining loyalty points settings for the first time, you will see the below\nmessage box. Click on Yes to continue.\n \n \n5. You will see the loyalty redemption settings screen as shown below. You can change the\nfollowing values.\n \n"
+  },
+  {
+   "page": 3,
+   "images": 2,
+   "text": " \nLoyalty Points are equal to 1 Store Credit: Enter a number for loyalty points which\nyou want to give as equal to 1 Store Credit. By default the value is 100.\nMinimum Loyalty Points to Redeem: Enter the minimum number of loyalty points you\nwant to keep for redemption of Loyalty Points. By default the value is 1000.\nLoyalty Points Have Expiration Date checkbox: If you want to give expiry date for\nloyalty points, check this checkbox.\nLoyalty Points Expire After: Enter the number of days after which loyalty points will\nexpire. This field will be enabled only when you check the checkbox of Expiry Date.\nClick on Create button.\n6. You will see the following message. Click on Yes.\n \n \n"
+  },
+  {
+   "page": 4,
+   "images": 1,
+   "text": " \n7. This will bring the below screen of Add New Loyalty Settings. Or click on 'Add New\nLoyalty Setting' if you have activated loyalty program.\n \nLoyalty Setting Name: Enter any Name for Loyalty Setting.\nIs Default: If a Loyalty setting is set as Is Default then this loyalty setting will be\napplicable to any invoice made for customers who are enrolled for loyalty points,\nprovided there is no other active loyalty setting running at that given point of time.\nIs Active: This option will be checked by default. Unchecked this will make the\nselected loyalty setting inactive.\n"
+  },
+  {
+   "page": 5,
+   "images": 1,
+   "text": "Start Date: This is the date from which the loyalty setting will be applicable. You can\nalso mention the time for the Loyalty period to get to know the proper expiry period for\nthe defined Loyalty.\nEnd Date: This is the date till which the loyalty setting will be applicable. Once the\nLoyalty End Period is reached the Loyalty settings will no longer be applicable.\nUse for Item Collection: Select the item collection for which loyalty program is\napplicable.\nReferral Points: These are the points that will be applied to the customer who has\nreferred the new customer to enroll for the loyalty program.\n8. Loyalty Points Invoice Range: In this section define how the loyalty points should apply\nto the customer.\n \n \nInvoice Amount Exceeding: Enter the invoice amount after which the loyalty points\nare applied. Item collection total in invoice should exceed the value that you enter here.\nConversion Factor: Enter the conversion factor which is used to calculate the number\nof loyalty points that will be given to customer depending on the item collection total in\n"
+  },
+  {
+   "page": 6,
+   "images": 0,
+   "text": "invoice .\n1.00 in Invoice amount= Conversion Factor * Loyalty Points\nExample 1: If you want to give 1 loyalty point on the selected item collection if invoice\namount = 100, then conversion factor is calculated as 1/100=0.01\nExample 2: If you want to give different loyalty points for invoice range, you can define as\nshown below. Here I gave conversion factor as 0.1 for invoice amount exceeding 1000 and\n0.2 for invoice amount exceeding 5000.\nIf the invoice total from item collection is greater than 1000 and less than 5000, then\nthe customer will get loyalty points based on the 1st conversion factor mentioned in the\nabove example i.e. 0.1\nIf the invoice total form item collection is above 5000, then the customer will get\nloyalty points based on the 2 nd conversion factor mentioned in the above example i.e.\n0.2\n9. Loyalty Point Flat Range: This is the additional points the customer will get,if the invoice\namount exceeds a given value. The points mentioned here will be added to the points\nreceived as per the definition in Loyalty Points Invoice Range.\n \n"
+  },
+  {
+   "page": 7,
+   "images": 1,
+   "text": " \nExample: I have defined loyalty point flat range as below. It means that if the invoice amount\nexceeds 5000 the customer would get flat 10 loyalty points in addition to invoice range\nloyalty points.\nIf the invoice amount is 5000 then the invoice would get flat loyalty points (10) + invoice\nrange loyalty points (5000 * 0.1 i.e 500) with is a total of 510 loyalty points\n10. Click on Save button.\n"
+  }
+ ]
+}

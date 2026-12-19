@@ -1,0 +1,102 @@
+PDF: How to define label numbers of your choice in HDPOS smart.pdf
+PAGES: 4
+IMAGES: 24
+TXT: How to define label numbers of your choice in HDPOS smart.txt
+
+===== PAGE 1 images=5 =====
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 1 
+ 
+ 
+Most of the times labels like IMEI number, Serial Number, Battery Number, etc.,   are given to items 
+by default. If you want to define your own labels for items, the following ways are there in HDPOS 
+smart. 
+1. Run HDPOS smart.  
+2. From Main Invoice Screen, select Set-up. 
+ 
+3. From the 3rd page of Set-Up, select Label. 
+ 
+How to define label numbers of your choice in 
+HDPOS smart? 
+
+===== PAGE 2 images=6 =====
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 2 
+ 
+4. Click on Add Label 
+ toolbar button 
+ 
+ 
+5. Select the item and number of labels to be created. 
+ 
+
+===== PAGE 3 images=8 =====
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 3 
+ 
+a. Company Name: Enter the Company name here. Every label that is created in HDPOS 
+smart is associated with a company. 
+b. Godown Name: Enter the Godown Name in which items are placed for which you 
+want to add label numbers. 
+c. Item Name: Enter the Item Name for which you want to add label numbers. If Item 
+has no label headings then only one column Label Number is shown in the grid.  
+d. Current Stock: This will display the current stock of the selected Item. 
+e. Quantity: Enter the quantity for define the Label numbers and click on Change 
+Quantity. 
+f. Click on Create Label button. 
+ 
+6. Enter label numbers using one or more of the following methods 
+a. Enter Manually: Enter all the required label numbers manually. 
+b. Suggest Label Number 
+: Clicking on this button will suggest a label number based 
+on previously created labels for the item. 
+c. Copy Same
+: Enter a number and click on this button to copy the same to all the 
+rows in that column. This can be useful when there are more than one label headings 
+for an item, and the number remains same for all labels for a particular heading. 
+d. Auto Increment
+: Enter a number and click on this button to fill the subsequent 
+rows on the column with the series. 
+For e.g. if you enter ‘00A6441’ and click on this button, the next row will have 
+‘00A6442’, and ‘00A6443’ for the one after that, and so on. 
+e. Generate Random Numbers
+: This option can be used to automatically generate 
+random numbers for label. 
+i. 
+Click the button 
+ii. 
+Enter  the length, or the number of digits of the label number. 
+ 
+ 
+iii. 
+Click on OK 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+===== PAGE 4 images=5 =====
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 4 
+ 
+7. Click on OK 
+ 
+8. The labels created are displayed in Manage Labels window 
+ 
+

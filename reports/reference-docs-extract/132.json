@@ -1,0 +1,25 @@
+{
+ "n": 132,
+ "pdf": "How to give access rights to employees in HDPOS smart.pdf",
+ "pages": 3,
+ "images": 19,
+ "text_len": 2394,
+ "txt": "How to give access rights to employees in HDPOS smart.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 5,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 1 \n \n \n \nIn your business/company you may want to restrict some of the functionality (like transferring cash \nregister amount, payment to supplier or may be all the functionality except billing) to your \nemployee. \nIn this document you will see how to give access rights (or) restrict access of some functionality for \nemployees. \nFollow the steps below to restrict access of functionalities for employees in HDPOS smart: \n1. Run HDPOS smart and click on Set-Up. \n \n \n2. From the 1st page of Set-Up, click Access Rights. \n \nHow to give access rights to employees in HDPOS \nsmart? \n"
+  },
+  {
+   "page": 2,
+   "images": 7,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 2 \n \n \n3. In Manage Access Rights window all the Employee logins and the functionalities are listed. \n \n \n4. You can also import and export Access Rights: \n \nYou can export and Import the template which includes Login Groups, Computer \nGroups and Functionality. \n \n \nYou can export and Import the Access Right data which includes Login Groups, \nComputer Groups, computers, Functionality and Restricted functionalities to the \nlogins. \n \n5. Select the functionality which you want to restrict to the employee and drag it over the \nemployee login.(here I am restricting Access to Set-Up button to the employee)  \n \nNote:  You cannot restrict access of any functionality to HDAdmin login as it is a Super User. \n"
+  },
+  {
+   "page": 3,
+   "images": 7,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 3 \n \n \n6. This will add the selected functionality to that employee login and it will be displayed at the \nbottom of the screen as shown above. (By default the access will be 1) \n \n \n7. Right click on the selected functionality and click on Do Not Allow Access (This will make \naccess as 0). \n \n \n \n \n8. Now when that employee logs into HDPOS smart with their user ID and password, they \nwon’t be able to see those functionalities for which you restricted the access. \n \n \n \nNote: When you set the access rights, the changes will only apply after you restart the application. \n"
+  }
+ ]
+}

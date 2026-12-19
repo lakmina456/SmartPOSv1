@@ -1,0 +1,91 @@
+PDF: How to apply a Price List for a customer Group.pdf
+PAGES: 18
+IMAGES: 33
+TXT: How to apply a Price List for a customer Group.txt
+
+===== PAGE 1 images=1 =====
+In Many situations our business oàers special prices to a speciÕc group of customers. These groups could be
+based on geographical location, type of customers (whole seller, retailer, normal customers, instate, outstate) or
+any other factor.
+In HDPOSsmart we can create customer groups an associate a price list to each of the customer group.
+In this document we will cover how to apply a price list to a customer group. To explain this better lets cover the
+below steps:
+1. Create a Customer Group. 2. Assign Customer to a Customer Group. 3. Enable Customer Group Price
+in Invoice Settings. 4. Create a Price list. 5. How the Price list will reÖect in Invoice.
+Step 1: How to create a customer Group?
+To create a customer group lets follow the below steps:
+Run HDPOS smart.
+From the Main Invoice Screen select Setup.
+How to apply a Price List for a customer Group?
+
+===== PAGE 2 images=2 =====
+From the 3rd page of Setup select Customer Groups.
+
+===== PAGE 3 images=2 =====
+From Manage Customer Group Tool Strip select Add button.
+
+===== PAGE 4 images=3 =====
+In the Add Customer Group screen enter a Group Name & click on Create.
+Step 2 - Assign Customer to a Customer Group
+Now that we have created a customer Group lets assign a customer to a Customer Group . Here is what you
+need to do.
+From set up go to Customer Manager.
+
+===== PAGE 5 images=2 =====
+Click on Edit option from the tool strip.
+
+===== PAGE 6 images=2 =====
+In the Edit Customer screen that opens go to Customer Group Section and select the Customer
+Group created.
+
+===== PAGE 7 images=2 =====
+Click on Update to Save the changes.
+Step 3: Enable Customer Group Price List
+In order to use Customer price list at the time of invoicing we will need to see that Customer Group price is
+enabled in setting.
+To check this follow the below steps
+From the 4th page of setup select Setting – Invoice setting.
+
+===== PAGE 8 images=2 =====
+In Invoice Settings ensure that Customer Group Price Checkbox is checked and click on Apply.
+
+===== PAGE 9 images=2 =====
+Step 4: Create a Price list
+Let us now look at how to create a price list which will be speciÕc to a Customer Group.
+From the 3rd page of Setup select Manage Price list.
+
+===== PAGE 10 images=2 =====
+Click on Add option from the tool strip.
+
+===== PAGE 11 images=1 =====
+In the Add Item Price List screen that opens enter the Price List Name.
+
+===== PAGE 12 images=1 =====
+In Select Customer Group section select option Applicable Only For Selected Customer Group &
+select the customer group to which the price list will be applicable.
+
+===== PAGE 13 images=2 =====
+Click on OK button to Create the Price List which will appear as below (Price list name to the left and list of
+all items on the right).
+
+===== PAGE 14 images=2 =====
+To the right of the screen you will see a list of all items with their existing Sales price and MRP. To
+add the new price list Sales price and MRP click on Add item price option from the tool strip.
+
+===== PAGE 15 images=2 =====
+This will bring up the Add New Price screen as show below where you need to enter the new Sales Price
+and MRP and click on OK.
+
+===== PAGE 16 images=2 =====
+Below is how the price list would appear with the new Sales price and MRP details.
+
+===== PAGE 17 images=2 =====
+Step 5: How the Price list will reÖect in Invoice
+To use Price list associated to a customer group ensure that you Õrst select the customer name in
+the invoice screen so that prices get applied based on the customer group selected.
+Select the Customer not related to Regular Customer Price List then observe the price of item so that
+prices not applied based on that selected customer.
+
+===== PAGE 18 images=1 =====
+Select the items required and notice that price reÖecting is the price deÕned in the price list.
+

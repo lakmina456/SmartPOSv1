@@ -1,0 +1,30 @@
+{
+ "n": 61,
+ "pdf": "How to change currency and number format.pdf",
+ "pages": 4,
+ "images": 96,
+ "text_len": 2181,
+ "txt": "How to change currency and number format.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 24,
+   "text": "Hyper Drive Information Technologies Private Limited \nPage 1 of 4 \n \nHow to change currency and number format? \n \nHDPOS smartV2 Tutorials \n \n \nWhile setting up the application you would need to change the currency and the number formats \nappropriately. Be it the INR, USD or any other currencies, the application supports the use of such \ncurrencies. Also, the number formats, such as the number of digits after the decimal point can be \nchanged easily in HDPOS Smart. \n \nThe procedure to change the currency and the number format is as given below: \n \n1. Run HDPOS smart. \n2. Click on Set-Up button. \n \n \n"
+  },
+  {
+   "page": 2,
+   "images": 24,
+   "text": "HDPOS smartV2 Tutorials\nHyper Drive Information Technologies Private Limited \nPage 2 of 4 \n \n \n3. From the 4th page of setup, select Settings. \n \n \n4. Click on Currency. \n \n"
+  },
+  {
+   "page": 3,
+   "images": 24,
+   "text": "HDPOS smartV2 Tutorials \nHyper Drive Information Technologies Private Limited \nPage 3 of 4 \n \n \n5. You will see the screen of Currency Setting. \ni. \nNumber Format: Select the appropriate number format in this section, and enter the \nnumber of decimal places. The default value is 2. \nii. \nUnit Price Format: Enter the number of decimal places for the unit price. The default \nvalue is 2. You can choose between 1 and 4 to be provided in this field. \niii. \nCurrency: The currency symbol settings, you can choose a normal font or a specialized \nfont. The Normal font will be applied in all the grids and the reports, but the Specialized \nfont will be shown in all the windows where we display the amount, but will not be \napplied in the grids \na) Currency symbol with Normal font: You can select custom symbols here. This \nsymbol will be displayed in the application wherever amount is specified. \nb) Symbol Position: This determines the position of the currency symbol with \nrespect to the amount. You can select either right or left. \n"
+  },
+  {
+   "page": 4,
+   "images": 24,
+   "text": "HDPOS smartV2 Tutorials \nHyper Drive Information Technologies Private Limited \nPage 4 of 4 \n \n \nc) Currency symbol with specialized font: you can select a specialized font by \nclicking on the Change Font button. To use a new font, the font must first be \ninstalled on the computer. \n \n \nNOTE: The specialized font will not be applied in grids. \n \n6. Click on Apply. \n"
+  }
+ ]
+}

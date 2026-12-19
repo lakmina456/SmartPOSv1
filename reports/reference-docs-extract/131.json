@@ -1,0 +1,35 @@
+{
+ "n": 131,
+ "pdf": "How to generate salary statement in HDPOSsmart.pdf",
+ "pages": 5,
+ "images": 27,
+ "text_len": 3182,
+ "txt": "How to generate salary statement in HDPOSsmart.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 6,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 1 \n \nFollow the below steps to generate the salary statement for the employees: \n \n1. Run HDPOS smart and select Set-Up button. \n \n \n2. From Set-Up screen, Search for Salary statement from the search field and click on Search \nbutton\n. \n \n \n \n \n \nHow to generate salary statement for the employees? \n"
+  },
+  {
+   "page": 2,
+   "images": 6,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 2 \n \n3. In the Manage Salary Statement Sheet, Select Business location for whose employees you \nwant to create salary statement and Select Month then click on Create New Salary \nStatement Sheet. \n \n \n4. Create Salary Statement Sheet screen will load all employees’ list for the selected business \nlocation. \n \n5. In Create Salary Statement Sheet enter the worked days, Leaves (if used any). Click on \nRecalculate Salary.  \n \n"
+  },
+  {
+   "page": 3,
+   "images": 5,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 3 \n \n \nGross Salary: This field displays the Gross Salary of the employee. \n \nDeductions: This filed calculates the total deductions based on employee salary rule. \n \nNet Salary: This filed displays the net salary after deductions. \n \nNote: To view the complete salary calculations, double click on the Employee Name. This \nwill bring up Show Employee Attendance Details in this screen you can see the details \nabout: \n \nThe salary parts and deductions.  \n \nLoans, LIC policy amount and overtime (hours) and amount for the overtime. \n \nWork days, Defined leaves, absent days and unpaid days for that employee. \n \n \nClick on Close to back to Create Salary Statement Sheet.   \n6. Click on Save in Create Salary Statement Sheet. \n7. Confirm FA Effect Screen will display asking for confirmation to apply FA effects with this \nsalary sheet for payslip, click Yes to continue. \n \n \n \n"
+  },
+  {
+   "page": 4,
+   "images": 6,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 4 \n \nNote:  If any necessary Financial Accounts are not assigned, you will see the below error \nmessage. Click on Close to close the error message. \n \n \n \n \nNext you will see a Confirm message as shown below, click on Yes to select the salary \nexpense accounts. \n \n \n \nFrom Manage Salary FA Settings, select the Business Location and other financial accounts \nas required. Click on OK to save the changes.  \n \n \n \n \n"
+  },
+  {
+   "page": 5,
+   "images": 4,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                   Hyper Drive Information Technologies Private Limited     |    Page 5 \n \nTo learn more about How to assign salary expense and other financial accounts for salary \nstatement in HDPOS smart, click on the below link \n \n8. You can see the salary statement of the employees for the selected month August in the \nManage Salary Statement Sheet screen. \n \n"
+  }
+ ]
+}

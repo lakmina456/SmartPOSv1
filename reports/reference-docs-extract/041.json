@@ -1,0 +1,30 @@
+{
+ "n": 41,
+ "pdf": "How to add item category.pdf",
+ "pages": 4,
+ "images": 15,
+ "text_len": 1533,
+ "txt": "How to add item category.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 3,
+   "text": " \n \n \n        HDPOS smart v2 Tutorials \n \n \n \n \nThe steps to add a category in HDPOS smart are as given below: \n1. Run HDPOS smart. Click on the Set-Up button from the Main screen. \n \n2. From the 2nd page of Set-Up, click on Category button. \nHow to add item category \n"
+  },
+  {
+   "page": 2,
+   "images": 4,
+   "text": " \n \n \n        HDPOS smart v2 Tutorials \n \n \n \n \n3. From Categories screen, click on Add Category button from the tool strip. \n \n4. You will see the following screen of Add New Category. Enter the required details. \n"
+  },
+  {
+   "page": 3,
+   "images": 4,
+   "text": " \n \n \n        HDPOS smart v2 Tutorials \n \n \n \n• \nName: Enter the category name. \n• \nBarcode Prefix: If you want to define item barcode differently for each category, then you can \nenter the barcode prefix for the items here. \nFor Example: If you want to have all items barcode of Wire category to be started with TW, then enter the \nbarcode prefix as TW. \nNote: By default this field is disabled. To enable this go to 4th page--> Settings--> General--> Click \non Item Definition Tab--> Check the checkbox Use Category Barcode Prefix. \n• \nDescription: Enter the category description here. \n• \ne-Shop Display Index: Enter the display index for the category for the e-Shop. \n• \nNot for e-Shop checkbox: Check this checkbox if you do not want to see this category and \nassociated items in e-Shop and then e-Shop Display Index value is not needed. \n \n• \nAdd Photo: Click on Add Photo. Select an image and click on Open. \n \n"
+  },
+  {
+   "page": 4,
+   "images": 4,
+   "text": " \n \n \n        HDPOS smart v2 Tutorials \n \n \n \n• \nClick on Create button. \n \n5. You can see the added category as shown below. \n \n \n"
+  }
+ ]
+}

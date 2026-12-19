@@ -1,0 +1,52 @@
+PDF: How to import a report to HDPOS smart.pdf
+PAGES: 3
+IMAGES: 15
+TXT: How to import a report to HDPOS smart.txt
+
+===== PAGE 1 images=5 =====
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 1 of 3 
+ 
+ 
+When you receive any customized or updated report from our team, we will mail you that report. To 
+view that report, you need to import it to HDPOS smart.  
+To import a report to HDPOS smart, follow the steps below. 
+1. Download the attached report files from email to a separate folder on your computer. 
+2. Run HDPOS smart. Click on Set-Up button on main screen. 
+ 
+3. Go to 1st page. Click on Reports.  
+ 
+How to import a report to HDPOS smart? 
+
+===== PAGE 2 images=5 =====
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 2 of 3 
+ 
+ 
+4. You will see the Manage Reports screen as shown below. Click on Import button on tool strip. 
+ 
+5. Choose the folder where you have downloaded the reports. Select the report and click on Open 
+button. 
+ 
+
+===== PAGE 3 images=5 =====
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 3 of 3 
+ 
+ 
+6. The report will be added to HDPOS smart. You will see the following message as the report 
+added successfully. Click on OK. 
+ 
+7. Select the report and run it to see. 
+ 
+ 
+

@@ -1,0 +1,46 @@
+PDF: How to do bulk upload of employees in HDPOS smart.pdf
+PAGES: 9
+IMAGES: 18
+TXT: How to do bulk upload of employees in HDPOS smart.txt
+
+===== PAGE 1 images=2 =====
+To do bulk upload of employees in HDPOS smart, follow the steps below.
+1. Run HDPOS smart. Click on Set-Up.
+2. From 1st page, click on Employee.
+How to do bulk upload of employees in HDPOS
+smart?
+
+===== PAGE 2 images=2 =====
+3. From Manage Employee screen, click on Upload Employee button.
+
+===== PAGE 3 images=3 =====
+4. A warning message will be displayed as shown below. Click on Yes.
+a. A screen will be shown to you to save this back up Õle. Choose a folder and enter any name for back up Õle.
+Click on Save.
+
+===== PAGE 4 images=2 =====
+b. A message will be shown to you as database back up gets completed. Click on OK.
+5. Import Data for Employees screen will get opened. Click on button according to the version of excel you
+have in your computer.
+
+===== PAGE 5 images=3 =====
+6. A message will be shown with the location of the excel Õle that gets created to enter details of employees. Click
+on OK.
+7. In the excel Õle that got opened, enter all details of employees of your business.
+a. Mandatory Õelds in this excel Õle is First Name and Last Name.
+b. If you don’t enter any Employee Code, it will be generated automatically by the HDPOS.
+
+===== PAGE 6 images=1 =====
+8. After entering all details of employees. Save and close the excel Õle.
+9. Go back to HDPOS smart. In Import Data for Employees screen, select the saved excel Õle of items by
+clicking on beside Select File Õeld. Click on Start Import button.
+
+===== PAGE 7 images=2 =====
+10. All details will be validated and a message will be shown to you. Click on OK.
+11. You can see all employees details are added into screen.
+
+===== PAGE 8 images=2 =====
+12. Close the above screen and you can see all employees details got uploaded into HDPOS smart.
+
+===== PAGE 9 images=1 =====
+

@@ -1,0 +1,15 @@
+PDF_FOLDER 080
+===== p01.png =====
+How to create a gift card and make an invoice for it? If you are selling Gift Cards in your store then those gift cards should be created as Items. Then you can make an invoice for it. • Step-I: Create Gift Card Item. • Step-2: Make an invoice of Gift Card. Step-I: To create a Gift Card Item in HDPOS smart, follow the steps below: 1. Run HDPOS smart. 2. From Main Invoice screen, click on Set-Up
+===== p02.png =====
+Hyper Drive Grocery Store Ste#167. Drive lane, Sabha Apartment Road, Sarjapur ORR. Bellandur, Bangalore. Karnataka : HOAdmin cash : CR-OOOOI - CRI Item Total Qtv / price Weigh unit Qty weight unit with Se&Ch Am T Tax set-up 0.00 3. From the 1st page of Set-up, click on Item 00000 Welcome to Set-Up Please select function from the side functions t Abo•A us 4. From Manage Items screen, click on Add Item tool strip button.
+===== p03.png =====
+-a 0 0000 P" Ash Gou n' pepper Jewelry Box M angoes P.ckagg Charges sunsilk sharn»a Toooes 100094 TO 0084 Toooa7 Toooes To 0089 T00096 109.00 130.00 zs,oco.oo 54,000.00 0.000<0 0.00 , Qty 130.00 & 0.00 qty 16,000.00 54,000.00 Main Screen 5. In the Add Item screen, enter the name and category of item. a. Check the checkbox Is Gift Card. b. When this check box is checked, Gift Card Value field will be displayed beside it. Enter a value of Gift Card in that field. c. When Has Expiry checkbox is checked, then Expiry Days option will be displayed and you can enter the expiry days of Gift Card as you required. d. Enter the Sales Price that is same as Gift Card Value. Enter a value for MRP also. e. Click on Create
+===== p04.png =====
+TW162 gift* card Cana H. kio B*ch 15 To For e 6. You can see the Gift Card Item that got created as shown below. sua 00000 Seanh aiscuits cookies Heir & Tas IO Price -a 480.00 Maj n Screen
+===== p05.png =====
+Step-2: To make an invoice for Gift Card item, follow the steps below: 1. From Main Invoice screen, select the gift card item that you created from Step-I 2. Click on Express Pay HDPOS smut va Hyper Drive Grocery Store Site#167. Drive lane, Sabha Apartment Road, Sarjapur ORR. Bellandur, Bangalore, Karnataka : HOAdrnin cash Register - Barcode Item Name weigh weight price azo.oc a Set-up 480.00 Pay Now 3. Gift Card Number screen will be displayed. a. Click on Get Code button to give a number for Gift Card (OR) you can type a number for Gift Card (OR) you can scan the gift card if it has any barcode printed on it already. b. If you want to print the Gift Card, you can check the check box Print Gift Card. c. Click on 0K
+===== p06.png =====
+Gift Card Number Item Name Gift card Returnable Amount Payment Mode • Please select mode Quick Number: Total Before roundoff : Round Off Amount Final Total : Retumable Balance : Gift Card Number F91QS7W9VK @ Cash Gift Card Generate Code Value Gift Card price 480.00 o Hp4NV00025 480.00 480 _oo Ctd*p 0.00 4 If you click on Pay Now Button Instead of Express Pay , In the Payment Detail section, enter the amount to be paid. Click on Save.
+===== p07.png =====
+Pay 'Our" Invoice Number Cud— 480.00 480.00 hilt : mvoice Date : 23.'05,2019 to Cu•— to Cum— pe nding Amount Save

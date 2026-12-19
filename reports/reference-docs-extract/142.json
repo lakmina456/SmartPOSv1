@@ -1,0 +1,40 @@
+{
+ "n": 142,
+ "pdf": "How to keep stock correction on hold.pdf",
+ "pages": 6,
+ "images": 10,
+ "text_len": 968,
+ "txt": "How to keep stock correction on hold.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 2,
+   "text": "To keep stock correction document on hold, follow the steps below :\n1. Run HDPOS smart. Click on Set-Up button in the main screen.\n2. From Set-Up screen’s 1st page, click on Manage Stock.\nHow to keep stock correction on hold\n"
+  },
+  {
+   "page": 2,
+   "images": 2,
+   "text": "3. In the Manage Stock screen, select the items for which you want to do stock correction and click on Stock\nCorrection button from the tool strip.\n"
+  },
+  {
+   "page": 3,
+   "images": 3,
+   "text": "4. You will see the following message box. Click on Yes.\n5. You will see the Stock Correction screen as shown below. Enter the actual stock for items. Click on Hold\nbutton.\n"
+  },
+  {
+   "page": 4,
+   "images": 1,
+   "text": "Note: In Stock Correction duplication of number is not allowed.\n"
+  },
+  {
+   "page": 5,
+   "images": 2,
+   "text": "Repeat the steps 3-6 to create another stock correction document and try to change the number of it with\nthe held stock correction number.\nFor example:\nThe above held stock correction number is Hyp-SC00010.\nCreate a new stock correction which is created with number Hyp-SC00011 and change the number to\nHyp-SC00010.\nYou will see the following error message.\n"
+  },
+  {
+   "page": 6,
+   "images": 0,
+   "text": ""
+  }
+ ]
+}

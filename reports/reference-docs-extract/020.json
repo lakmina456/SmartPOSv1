@@ -1,0 +1,55 @@
+{
+ "n": 20,
+ "pdf": "How to Import items in Purchase Order.pdf",
+ "pages": 9,
+ "images": 10,
+ "text_len": 1330,
+ "txt": "How to Import items in Purchase Order.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 1,
+   "text": "Many times when we are creating a purchase order for orders to be placed it may not be convenient to add each\nand every item and add quantity to each of them separately. In such cases we can quickly enter the barcode or\nitem name we want to order and the quantity to be ordered in excel and upload the same in PO.\nHere are the steps to Import items in Purchase Order in HDPOSsmart.\n1. Run HDPOS smart.\n2. From main screen click on Set-Up button.\nHow to Import items in Purchase Order?\n"
+  },
+  {
+   "page": 2,
+   "images": 2,
+   "text": "3. From 2nd Page of Set-Up click on Purchase order.\n4. From PO Manager screen click on Create PO tool strip button.\n"
+  },
+  {
+   "page": 3,
+   "images": 1,
+   "text": "5. You will get the New General PO screen\na. Click on ‘Create Template for PO’ option from the tool strip.\nb. This will bring up a pop message informing you of where your excel Õle will get created by default.\nc. Click on OK.\n"
+  },
+  {
+   "page": 4,
+   "images": 1,
+   "text": "d. This will open an excel sheet as shown below.\n"
+  },
+  {
+   "page": 5,
+   "images": 1,
+   "text": "e. Here you can enter the Barcode, item name (optional) and required quantity for which the purchase order\nneeds to be created.\n"
+  },
+  {
+   "page": 6,
+   "images": 1,
+   "text": "f. Save the Õle.\ng. Click on ‘Import Items from Excel’ option from the tool strip.\nh. Select the Õle that you saved.\n"
+  },
+  {
+   "page": 7,
+   "images": 1,
+   "text": "i. This will now process your data and will populate all the items in the grid.\n"
+  },
+  {
+   "page": 8,
+   "images": 1,
+   "text": "j. Once you items get added you can now select the supplier and delivery location and save or Save and\nprint the purchase order.\n"
+  },
+  {
+   "page": 9,
+   "images": 1,
+   "text": ""
+  }
+ ]
+}

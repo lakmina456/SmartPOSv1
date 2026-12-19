@@ -1,0 +1,30 @@
+{
+ "n": 48,
+ "pdf": "How to add previous or opening balance for a Supplier.pdf",
+ "pages": 4,
+ "images": 20,
+ "text_len": 2245,
+ "txt": "How to add previous or opening balance for a Supplier.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 4,
+   "text": " \n \n \n        HDPOS smart Tutorials \n                                                                      Hyper Drive Information Technologies Private Limited         Page 1 of 4 \n \n Many a times you may be maintaining your books of account by, doing manual data entry or using \nother accounting packages. When you start using HDPOS smart the first question that arises is “How do I \ncarry forward my previous balances”? \nTo add previous/opening balance for a Supplier, follow the steps below. \n1. Run HDPOS smart.  \n2. From the Main Screen select Set-Up. \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \nHow to add previous/opening balance for a Supplier? \n"
+  },
+  {
+   "page": 2,
+   "images": 7,
+   "text": " \n \n \n        HDPOS smart Tutorials \n                                                                      Hyper Drive Information Technologies Private Limited         Page 2 of 4 \n \n3. From the 1st page of Set-Up, select Supplier. \n \n4. From Manage Supplier screen, Select Add Supplier  \n (if you are defining new supplier)/Edit \nSupplier \n (if you are editing an existing supplier) option from the tool strip. \n \n"
+  },
+  {
+   "page": 3,
+   "images": 4,
+   "text": " \n \n \n        HDPOS smart Tutorials \n                                                                      Hyper Drive Information Technologies Private Limited         Page 3 of 4 \n \n5. In Add New Supplier screen, enter the Supplier details as required. In the Financial Account section \nclick on Change button next to Opening Balance. \n \n6. In the Manage Opening Balance Screen that pops up enter the opening Balance that you want to \ncarry forward.  \na. Click on the drop down next to the Opening Balance field and select Cr/ Db and click on \nSave to record the opening balance. \nb. Select Transaction Date & Time for Opening Balance. \nc. Enter the opening balance. \nd. If you have any advance amount of that supplier, select Cr. \ne. If you have any previous pending amount from the supplier (you have to pay the supplier), \nselect Db. \nf. E.g. I have selected Db. \nDb.\nCr.\n"
+  },
+  {
+   "page": 4,
+   "images": 5,
+   "text": " \n \n \n        HDPOS smart Tutorials \n                                                                      Hyper Drive Information Technologies Private Limited         Page 4 of 4 \n \n \ng. Click on Save. \n7. In the Edit Supplier screen, you can see the added opening balance as shown below. Click on \nUpdate. \n \n"
+  }
+ ]
+}

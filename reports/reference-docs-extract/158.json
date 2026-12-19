@@ -1,0 +1,60 @@
+{
+ "n": 158,
+ "pdf": "How to perform company-to-company stock transfer.pdf",
+ "pages": 10,
+ "images": 16,
+ "text_len": 2616,
+ "txt": "How to perform company-to-company stock transfer.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 1,
+   "text": "Stock from one company to another can be transferred in HDPOS smart. However, when such transfer is made,\nthe proÕt and loss, and balance sheets are aàected, since there are no Õnancial transactions to balance the\neàects of the change in stock value after the transfer.\nImpact of company to company stock transfer in HDPOS smart\nWhen stock is transferred from one company to another company, proÕt & loss and balance sheet may show a\ndiàerence that may be on account of one or more of the following reasons :\nFinancial transaction for stock value not recorded at the respective ends (Company from where the stock is\nbeen sent and company where the stock received).\nExample :\nCompany A made a purchase of goods worth of 100 RS and it is been transferred to company B, receiving\ncompany (Company B) now has a stock value of 100Rs and since Õnancial transactions are not recorded for stock\nvalue received ,company B will have net proÕt of 100 rs whereas company A will have net loss of 100 rs.\nProÕt & Loss and balance shows you the expected values when you view as combined proÕt loss and balance\nsheet for Company A and Company B.\nFollow the steps below to perform a company to company stock transfer :\n1. Enable settings to allow stock transaction between companies -\n1. Run HDPOS smart.\n2. Click on Set-Up.\nHow to perform company-to-company stock\ntransfer?\n"
+  },
+  {
+   "page": 2,
+   "images": 2,
+   "text": "3. Click on Settings in the 4th page of set-up.\n"
+  },
+  {
+   "page": 3,
+   "images": 2,
+   "text": "4. Click on General.\n"
+  },
+  {
+   "page": 4,
+   "images": 2,
+   "text": "5. Click on Stock Transfer tab.\n"
+  },
+  {
+   "page": 5,
+   "images": 2,
+   "text": "6. Check the Allow Stock Transactions Between Companies checkbox and click on apply.\n"
+  },
+  {
+   "page": 6,
+   "images": 2,
+   "text": "2. Perform stock transfer from company to company -\nOnce the settings are done, you can create stock transfer between companies.\n1. Click on Transfer Stock from the 1st page of set-up.\n2. Click on Stock Transfer Between Companies toolbar button as shown in below image.\n"
+  },
+  {
+   "page": 7,
+   "images": 2,
+   "text": "3. Select company and warehouse for stock transfer.\n"
+  },
+  {
+   "page": 8,
+   "images": 2,
+   "text": "A. Select From Company: Select the company from which stock needs to be transferred\nB. Select From Business Location: Select the business location/shop from which the stock needs to be\ntransferred\nC. Select To Company: Select the company to which the stock needs to be received.\nD. Select To Business Location: Select the business location to which the stock needs to be received.\nE. From Warehouse: Select the warehouse from where the stock is being transferred\nF. To Warehouse: Select the warehouse to which the stock needs to be received.\nG. Received by: select employee receiving the stock.\n4. Add items using barcode/item name/search code, and enter the quantities.\n5. Click on save, the stock has been successfully transferred.\n"
+  },
+  {
+   "page": 9,
+   "images": 1,
+   "text": " \n \n \n \n \n \n \n \n"
+  },
+  {
+   "page": 10,
+   "images": 0,
+   "text": ""
+  }
+ ]
+}

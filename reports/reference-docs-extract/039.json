@@ -1,0 +1,25 @@
+{
+ "n": 39,
+ "pdf": "How to add credit note received from supplier in HDPOS smart.pdf",
+ "pages": 3,
+ "images": 4,
+ "text_len": 1150,
+ "txt": "How to add credit note received from supplier in HDPOS smart.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 2,
+   "text": "To add credit note received from supplier in HDPOS smart, you have to follow below steps:\n1. Run HDPOS smart. Click on Set-up button from Main Screen.\n2. Go to 5th Page, select Credit Notes icon. From Manage Supplier Credit Note click on Add button.\nHow to add credit note received from supplier in\nHDPOS smart?\n"
+  },
+  {
+   "page": 2,
+   "images": 2,
+   "text": "3. In Add Supplier Credit Note window Õll the required details:\nBusiness Location: You can select Business location by clicking 3 dotted buttons.\nNumber: This is a running serial number that you maintain based on business location selected.\nDate: You can change date for the credit note.\nSupplier: Select supplier for credit note.\nSupplier Email: E-mail id of supplier is displayed so that e-mail can be sent to them.\nSupplier SMS: Mobile number of supplier is displayed so that SMS can be sent to them.\nAmount: Enter the amount for the Credit/Adjustment.\n"
+  },
+  {
+   "page": 3,
+   "images": 0,
+   "text": "Notes: You add notes for saving credit note if required.\n4. Click on Save.\nNote: When you add credit note for Supplier, Credit Note Account (SCN) is created against the selected supplier.\nThen in FA transactions Supplier SCN Account gets debited and Purchase Account gets credited.\n"
+  }
+ ]
+}

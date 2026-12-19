@@ -1,0 +1,64 @@
+PDF: How to activate .NET 3.5 in Windows 7, Windows 8 and Windows 10.pdf
+PAGES: 3
+IMAGES: 51
+TXT: How to activate .NET 3.5 in Windows 7, Windows 8 and Windows 10.txt
+
+===== PAGE 1 images=17 =====
+ 
+ 
+ 
+        HDPOS smartV2 Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 1 
+ 
+ 
+The .NET framework 3.5 is necessary for running many applications running on windows. The HDPOS 
+Smart application can be installed only when Dot Net Framework 3.5 is enabled. 
+To activate .NET Framework 3.5 on Windows 7, windows 8, Windows 8.1, or Windows 10, please 
+follow the steps given below: 
+1. Open Control Panel in your computer. 
+ 
+ 
+2. Click on Programs. 
+ 
+How to activate .NET 3.5 in Windows 7, Windows 8 
+and Windows 10? 
+
+===== PAGE 2 images=17 =====
+ 
+ 
+ 
+        HDPOS smartV2 Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 2 
+ 
+ 
+3. Click on Turn Windows features on or off. 
+ 
+ 
+4. Check the .NET Framework 3.5 (includes .NET 2.0 and 3.0) checkbox.(In Windows 8, 8.1 and 
+10) 
+ 
+ 
+ 
+ 
+ 
+
+===== PAGE 3 images=17 =====
+ 
+ 
+ 
+        HDPOS smartV2 Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 3 
+ 
+ 
+Note: In Windows 7, check the Microsoft .NET Framework 3.5.1 checkbox. 
+ 
+ 
+5. Click on OK. 
+ 
+6. Wait for Windows to complete the operation, as it downloads and installs .NET Framework 
+3.5. If it asks you to connect to Windows Update to download required files, click on Yes. 
+ 
+7. The required files will be downloaded and .NET 3.5 will be activated. 
+ 
+ 
+

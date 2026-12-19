@@ -1,0 +1,45 @@
+{
+ "n": 195,
+ "pdf": "How to use same EAN code for multiple items_.pdf",
+ "pages": 7,
+ "images": 10,
+ "text_len": 2101,
+ "txt": "How to use same EAN code for multiple items_.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 1,
+   "text": "In HDPOS smart we provide you the facility to use same EAN (International Article Number) barcode for\nmultiple items. EAN barcode is unique for each item and it is used by manufacturer to provide their items\nunique identiÕcation number.\nSometimes manufacturers reuse a discontinued EAN number on their new products. If the shopkeeper still\nhas the old stock of discontinued products and also receives the new products, he/she faces the EAN number\nconÖict in his inventory.\nFollow the below steps required to use same EAN number for multiple items.\nStep-1: Create Item User Field for EAN barcode -\n1. Run HDPOS smart. From Main Invoice screen, select Set-Up.\n2. From 4th page of Set-Up select Settings -->Item Fields.\nHow to use same EAN code for multiple items?\n"
+  },
+  {
+   "page": 2,
+   "images": 2,
+   "text": "3. Click on Add Item User Field option from Manage Item User Field screen that opens.\n4. Enter the Field Name which will refer to EAN number (For e.g. EAN) and select the Õeld type as Alternate\nBarcode.\n5. Click on Create.\n"
+  },
+  {
+   "page": 3,
+   "images": 2,
+   "text": "6. While closing the window you will get a message to restart the application, click on Yes.\nStep-2: Assign same EAN barcode to multiple items -\n1. From 1st page of Set-Up select Items.\n2. Click on Add Item from Items tool strip.\n3. Enter the item name and other required details and give EAN code under User Field List section.\n4. Click on Create.\n"
+  },
+  {
+   "page": 4,
+   "images": 1,
+   "text": "5. Repeat step 2, 3, and 4 to create another item and give same EAN barcode.\n6. While clicking on Create you will get a warning message, click on Yes to save the item with same EAN\nbarcode.\n"
+  },
+  {
+   "page": 5,
+   "images": 2,
+   "text": "Note: You can scan EAN code from the Barcode Õeld in all screens of HDPOS smart like Sales Invoice, GRN,\nTransfer Stock, Sales Return, Purchase Return etc.\nFor example, I considered Sales Invoice here.\nStep-3: Make invoice by scanning EAN barcode -\n1. From Main Invoice screen enter/scan EAN barcode in Barcode Õeld.\n2. You will get a screen with all items that have same entered EAN barcode.\n"
+  },
+  {
+   "page": 6,
+   "images": 2,
+   "text": "3. Now select the item with which you want to continue and click on OK. Then click on Pay Now.\n4. Enter amount and other detail in Pay Now screen that opens and click on Save Invoice.\n"
+  },
+  {
+   "page": 7,
+   "images": 0,
+   "text": ""
+  }
+ ]
+}

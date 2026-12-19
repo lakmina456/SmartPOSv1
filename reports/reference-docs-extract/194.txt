@@ -1,0 +1,77 @@
+PDF: How to use gift card with expiry date in HDPOS smart.pdf
+PAGES: 5
+IMAGES: 165
+TXT: How to use gift card with expiry date in HDPOS smart.txt
+
+===== PAGE 1 images=33 =====
+Hyper Drive Information Technologies Private Limited 
+| Page 1 of 5 
+ 
+How to use Gift Cards with Expiry Date in HDPOS smart? 
+                                                                                                                                                   HDPOS smartV2 Tutorials 
+ 
+To set an expiry date for gift card in HDPOS smart, please follow the below steps: 
+ 
+1. Run HDPOS smart. 
+2. From main Invoice screen click on Set-Up button. 
+ 
+3. From 1st page of Set-Up click on Item manager. 
+ 
+                                                                                                                                               
+ 
+
+===== PAGE 2 images=33 =====
+Hyper Drive Information Technologies Private Limited 
+| Page 2 of 5 
+ 
+                                                                                                                                                   HDPOSSmartV2 Tutorials 
+ 
+4. In Manage Items window, click on Add Item tool strip button. 
+ 
+5. You will get the screen of Add New Item. 
+ Enter Item name and select the Category as required. 
+ Check Is Gift Card checkbox and enter the Gift Card Value. 
+ Check the Has Expiry checkbox. 
+ In Expiry Days box, enter the number of days in which the gift card will be expired. 
+ Enter the Sales Price and MRP of Gift Card. 
+ Click on Create. 
+ 
+
+===== PAGE 3 images=33 =====
+Hyper Drive Information Technologies Private Limited 
+| Page 3 of 5 
+ 
+HDPOS smartV2 Tutorials 
+6. Once the gift card is created, it can be sold from the main invoice screen. 
+i. 
+Select the gift card in the main invoice screen and click on Pay Now. 
+ 
+ 
+ii. 
+Enter the payment details and click on Save Invoice / Save & Print Invoice. 
+ 
+
+===== PAGE 4 images=33 =====
+Hyper Drive Information Technologies Private Limited 
+| Page 4 of 5 
+ 
+HDPOS smartV2 Tutorials 
+iii. 
+Click on Get Code to generate a code in the Gift Card Number window, and click on OK. 
+ 
+ 
+7. You can now use the gift card to make payments against invoices till the gift card is expired. 
+ 
+
+===== PAGE 5 images=33 =====
+Hyper Drive Information Technologies Private Limited 
+| Page 5 of 5 
+ 
+HDPOS smartV2 Tutorials 
+8. Once the gift card expires, the following message is displayed when you try to use it for any sales 
+invoice or any other transactions. 
+ 
+ 
+9. To check the expiry date and other details of the gift card, go to Gift Card in the 3rd page of Set-Up. 
+ 
+

@@ -1,0 +1,35 @@
+{
+ "n": 173,
+ "pdf": "How to send data from HDPOS smart to Weighing scale_.pdf",
+ "pages": 5,
+ "images": 7,
+ "text_len": 1573,
+ "txt": "How to send data from HDPOS smart to Weighing scale_.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 2,
+   "text": "Follow the below steps to send data from HDPOS smart to Weighing scale.\n1. Run HDPOSsmart.\n2. Click on Set-Up.\n3. Click on Items.\nHow to send data from HDPOS smart to\nWeighing scale?\n"
+  },
+  {
+   "page": 2,
+   "images": 2,
+   "text": "4. Click on Send Data to Weighing Scale toolbar button.\nNote: Enable \"Use Phoenix Weighing Scale\" checkbox for weighing Scale Items then only you will be able to\nsee the list of items when you click on Send Data to Weighing Scale button.\n5. The available list of all items that could be sent to weighing scale are displayed.\n"
+  },
+  {
+   "page": 3,
+   "images": 1,
+   "text": "6. Select the mode of transfer.\na. Use Serial Port\nIf you are sending data through serial port, select this radio button.\ni. Select the serial port from the available list.\nii. Select the Baud Rate as prescribed by the weighing scale.\n"
+  },
+  {
+   "page": 4,
+   "images": 2,
+   "text": "b. Use TCP-IP\nSelect this radio button if you are sending data through TCP-IP. You would need to add the IP address of the\nweighing scale to send data to it.\ni. Click on Add.\nii. Enter the IP address of the weighing scale in TCP Address, and an optional friendly name if required.\niii. Click on Add.\niv. Enter the Port number and Read Timeout in milliseconds values. This setting is applied for all the\nmachines selected.\n"
+  },
+  {
+   "page": 5,
+   "images": 0,
+   "text": "7. Select the items to be transferred, by specifying the range of serial numbers to be sent to weighing scale.\n8. You can change the delay in milliseconds. The default value is 300.\n9. Click on Send.\n10. As the data is being transferred, the same is displayed on the right side of the window. Wait for it to\ncompete.\n11. Once the transfer is complete, a message is displayed informing the same. Click on OK.\n"
+  }
+ ]
+}

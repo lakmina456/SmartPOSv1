@@ -1,0 +1,56 @@
+PDF: How to break an invoice item in HDPOS smart.pdf
+PAGES: 13
+IMAGES: 17
+TXT: How to break an invoice item in HDPOS smart.txt
+
+===== PAGE 1 images=2 =====
+To break an invoice item in HDPOS smart, you need to follow below steps:
+1. Run HDPOS Smart. Select Set-up from Main Screen.
+2. Go to 1 st Page, select Items icon from Set-up. Click on Add Item button from Manage Items.
+How to break an invoice item in HDPOS smart?
+
+===== PAGE 2 images=1 =====
+3. Enter the details of the Main item (e.g. Jewelry Box) and Select check box Has BOM. Click on BOM button.
+
+===== PAGE 3 images=1 =====
+4. In BOM Management window, select item as BOM item and change the Quantity if required. Click on OK.
+
+===== PAGE 4 images=1 =====
+5. Click on Create in Add New Item Window.
+
+===== PAGE 5 images=1 =====
+6. Go to 1 st Page, select GRN icon from Set-up. Click on Add GRN button from GRN Manager.
+
+===== PAGE 6 images=1 =====
+7. In ADD GRN Screen, select the Supplier, Main item (Jewelry Box) & enter the required Quantity and click on
+Save.
+
+===== PAGE 7 images=1 =====
+8. You can now go to the 1 st Page of Setup and select Manage Stock icon and see that the stock of the Jewelry
+Box has increased by 4.
+
+===== PAGE 8 images=1 =====
+9. Go to Main Screen. Select the Main Item i.e. Jewelry Box. Change Quantity by clicking F2 as per requirement.
+Click on Pay Now and create Invoice.
+
+===== PAGE 9 images=2 =====
+10. You can go to the 1 st Page of Setup and select Manage Stock icon and see that the stock of the Jewelry Box
+has reduced by 1 and become 3.
+
+===== PAGE 10 images=1 =====
+11. If you don’t want a particular item (e.g. Earring) from the main item i.e. Jewelry Box, then click on Break
+Invoice Item button on tool strip of Main Screen.
+
+===== PAGE 11 images=2 =====
+12. Break Invoice Item window will open. Uncheck the checkbox of the item which you don’t want in main item.
+Here uncheck the checkbox of Earring you don’t want in Jewelry Box. Click on OK.
+
+===== PAGE 12 images=2 =====
+13. You can see that the main item breaks into the other item which is checked in Break Invoice Item window.
+Price is also getting changed. It should be of individual item only. You change Quantity of the items by clicking F2.
+Click on Pay Now to create invoice for those items.
+14. You can now go to the 1 st Page of Setup and select Manage Stock icon and see that the stock of the Jewelry
+Box has reduced by 1 and become 2. And also stock of Earring has increased by 1 and become 10.
+
+===== PAGE 13 images=1 =====
+

@@ -1,0 +1,50 @@
+{
+ "n": 6,
+ "pdf": "Define primary and secondary measuring unit of an item.pdf",
+ "pages": 8,
+ "images": 18,
+ "text_len": 1412,
+ "txt": "Define primary and secondary measuring unit of an item.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 2,
+   "text": "To deÕne primary and secondary measuring units, follow the steps below.\n1. Run HDPOS smart. Click on Set-Up button on the main invoice screen.\n2. From the 4 th page of Set-Up, click on Settings. Click on General.\nDefine primary and secondary measuring unit of\nan item\n"
+  },
+  {
+   "page": 2,
+   "images": 2,
+   "text": "3. From General Settings, under “Secondary Measuring Unit section,\nCheck the checkbox 'Use Secondary Measuring Unit'\nSelect the secondary measuring unit that you want to use.\nClick on Apply.\n"
+  },
+  {
+   "page": 3,
+   "images": 2,
+   "text": "4. A Restart message will be shown to you as below. Click on Yes. The application will be restarted and you will see\nthe main invoice screen of HDPOS smart.\n5. Go to Item Manager; deÕne an item for which you want to have 2 measuring units check the checkbox ‘Has\nSecondary Measuring Unit’ (OR) open that item in Edit mode and check the checkbox ‘Has Secondary Measuring\nUnit’. Click on Update.\n"
+  },
+  {
+   "page": 4,
+   "images": 2,
+   "text": "6. To make a Receive Item Entry for this item.\nClick on Add Receive Item Entry. Select the Item name.\nYou will see the following screen. Enter the quantity you have received and click on OK.\n"
+  },
+  {
+   "page": 5,
+   "images": 3,
+   "text": "You will see the entered quantity values as shown below. Click on Save.\nThe stock is shown as below.\n"
+  },
+  {
+   "page": 6,
+   "images": 4,
+   "text": "7. Make a sales invoice for this item by selecting it.\nWhen it is selected you will see the following screen.\nChange the quantities as required and click on OK.\nYou will see the invoice as shown below. Click on Pay Now.\n"
+  },
+  {
+   "page": 7,
+   "images": 2,
+   "text": "Enter the amount to be paid and click on Save.\n"
+  },
+  {
+   "page": 8,
+   "images": 1,
+   "text": ""
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+PDF_FOLDER 083
+===== p01.png =====
+How to create a pending invoice for a customer? Sometimes in your business, customers will purchase items without making any payment and you will receive this pending payment from them later. To create a pending invoice in HDPOS smart, follow the steps below. • Step 1: Create a customer with credit limit. • Step 2: Make a pending sales invoice for that customer step 1: 1. Run HDPOS smart. From main invoice screen, click on Set-Up Hyper Drive Grocery Store Ste#167. Drive lane, Sabha Apartment Road, Sarjapur ORR. Bellandur, Bangalore. Karnataka : HDAdmin cash : CR-OOOOI - CRI Qtv I' Weigh unit weight Total with Se&Ch Change Remove Tax set-up 0.00 2. From 1st page, click on Customer. Click on Add New Customer.
+===== p02.png =====
+00000 Stow 3. In Add New Customer screen, enter all required details. Uncheck the checkbox Use System Default Credit Limit , search Matwh B S i ngh Main Screen You will see Change button beside Credit Limit text box. Enter the value for credit limit. Note: You cannot do a sales invoice for this customer beyond the credit limit. Click on Save.
+===== p03.png =====
+Add New Customer code ; COOCOS Code 2 Bith 01,U-20co Add" CEY & Code GST No L_rnt / PA use 152 Chery secou VAT : 236m TINUo: 589315 UIN Fu Lom' Ports o (F-u Lcm• Port.) PAN No 0.00 0 GST Loyarv to Every Name : SWAN CuS step 2. 4 Go back to main screen. Select items for the invoice. Select the customer name. 5. Click on Pay Now You can see the customer's credit limit in this screen. 6. From the Payment Detail section, select Approved Pending 7. Enter the invoice amount. Click on Save.
+===== p04.png =====
+pay 'Our" Invoice Number 989759594 soco hilt : Cud— 48.00 mvoice Date : to Cu•— to Cum— sos-T@2.5 pe nding Amount Approved Pending : Save 1.14 1.14

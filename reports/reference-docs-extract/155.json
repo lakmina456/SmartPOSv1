@@ -1,0 +1,40 @@
+{
+ "n": 155,
+ "pdf": "How to manage logins for multiple companies.pdf",
+ "pages": 6,
+ "images": 10,
+ "text_len": 1920,
+ "txt": "How to manage logins for multiple companies.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 2,
+   "text": "To deÕne manage login, follow the steps below.\n1.Run HDPOS smart.\n2.Go to Companies module. From manage Companies screen select the company for which you want to give\naccess to your employee then, click on Manage Logins button.\nHow to manage logins for multiple companies?\n"
+  },
+  {
+   "page": 2,
+   "images": 2,
+   "text": "3. From Manage Login for Company screen, click on the add login button as shown below.\n"
+  },
+  {
+   "page": 3,
+   "images": 2,
+   "text": "4.Current login list will appear in front of you, select the employee's name to whom you want to give the company\naccess to, then click on OK.\n5. You will be able to see the login added in the Manage Login For Company list.\n"
+  },
+  {
+   "page": 4,
+   "images": 3,
+   "text": "6. Close the window, and restart the application.\n7. When you login with HDAdmin. You will have access of 2 companies. You can select any one company or all the\ncompanies and click on OK and continue with HDPOS smart.\n8. When you login with one of the employee’s login (For Ex: Login as John) as shown below.\n9. As this employee has access to 1 company only he will directly get logged in to that particular company, and will\nnot have the option to select between the companies.\n"
+  },
+  {
+   "page": 5,
+   "images": 1,
+   "text": "Note:\nYou must have companies and their respective business locations and employees created before hand.\nWhen an employee has access to multiple companies then only they will be able to see Select Company\nscreen when HDPOS gets started.\nWhen an employee has access to a company then transactions related to that company only will be shown.\nPackage deÕnitions are displayed across all companies.\nSold package documents are limited to the company from which the document was created. A sold\npackage that was created in company_1 will not be displayed when logged-in only to company_2.\nWhen creating invoice against a sold package, if the selected ‘sold package’ belongs to a diàerent company,\na message is displayed informing the user that invoice cannot be created as the sold package belongs to a\ndiàerent company. [when logged-in to more than one company]\n"
+  },
+  {
+   "page": 6,
+   "images": 0,
+   "text": ""
+  }
+ ]
+}

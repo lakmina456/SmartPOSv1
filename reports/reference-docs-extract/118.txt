@@ -1,0 +1,50 @@
+PDF: How to do excel upload of Suppliers into HDPOS smart.pdf
+PAGES: 9
+IMAGES: 16
+TXT: How to do excel upload of Suppliers into HDPOS smart.txt
+
+===== PAGE 1 images=2 =====
+To do excel upload of Suppliers into HDPOS smart, please follow the below steps:
+1. Run HDPOS smart.
+2. From the main invoice screen, click on Set-Up.
+3. From 1st page of Set-Up, click on Supplier.
+How to do excel upload of Suppliers into HDPOS
+smart?
+
+===== PAGE 2 images=2 =====
+4. From Manage Supplier screen, click on Upload Suppliers button.
+
+===== PAGE 3 images=2 =====
+5. A warning message will be displayed for you to take the back up of database.
+6. Click on Yes to take a back up of your database.
+A screen will be shown to you to save this back up Õle. Choose a folder and enter any name for back up Õle.
+Click on Save.
+
+===== PAGE 4 images=2 =====
+7. A message will be shown to you as database back up gets completed. Click on OK.
+8. Click on No, You will get the screen of Import data for Suppliers.
+9. Click on Excel Template image button according to the version of Excel you have installed at your computer.
+
+===== PAGE 5 images=2 =====
+10. An Information message will be shown with the location of the excel Õle that gets created to enter details of
+Suppliers.
+11. Click on OK.
+12. In the excel Õle that got opened, enter all the details of Suppliers for your business.
+a) Mandatory Field in this excel Õle is First Name.
+b) If you don’t enter any Supplier Code, it will be generated automatically by the HDPOS.
+
+===== PAGE 6 images=1 =====
+13. After entering all details of Suppliers, Save and close the excel Õle.
+14. Go back to HDPOSsmart. In Import Data for Suppliers screen, select the saved excel Õle of items by
+clicking on 3 dotted button beside on Select File Õeld.
+15. Click on Start Import button.
+
+===== PAGE 7 images=2 =====
+16. All details will be validated and a message will be shown to you. Click on OK.
+17. You can see all Supplier details have been added onto the screen.
+
+===== PAGE 8 images=2 =====
+18. Close the above screen and you can see all Suppliers details got uploaded onto Manage Supplier screen.
+
+===== PAGE 9 images=1 =====
+

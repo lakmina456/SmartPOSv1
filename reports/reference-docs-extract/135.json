@@ -1,0 +1,30 @@
+{
+ "n": 135,
+ "pdf": "How to group icons in Set-Up window of HDPOS smart.pdf",
+ "pages": 4,
+ "images": 96,
+ "text_len": 2023,
+ "txt": "How to group icons in Set-Up window of HDPOS smart.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 24,
+   "text": " \n \n \n        HDPOS smartV2 Tutorials \n                                                                 Hyper Drive Information Technologies Private Limited     |    Page 1 of 4 \n \n \n \nHDPOS smart allows you to group icons in Set-Up window for your convenience. You can group icons \nbased on functionalities. For e.g., you can create a group of all accounting related features-Accounting, \nFA Transactions, Balance Sheet and Send FA Data for easy access. \n \nTo group the icons in Setup window of HDPOS smart, please follow the steps given below: \n \n1. Run HDPOS smart. \n2. From main invoice screen click on Set-Up button. \n \n \n3. From the Setup window, click on Setup Button Reorder Manager \n button. \n \n \nHow to Group Icons in Set-Up Window of HDPOS smart? \n"
+  },
+  {
+   "page": 2,
+   "images": 24,
+   "text": " \n \n \n        HDPOS smartV2 Tutorials \n                                                                 Hyper Drive Information Technologies Private Limited     |    Page 2 of 4 \n \n \n4. In Setup Button Reorder Manager window, click on Grouping (Ctrl) Radio button on the right side of \nthe screen. \n \n \n \n5. Drag an icon and drop it on another icon with which you want to group it, to create a group. \nFor e.g., drag the FA Transaction icon and drop it on the Accounting icon to create a new group. \n \n \n"
+  },
+  {
+   "page": 3,
+   "images": 24,
+   "text": " \n \n \n        HDPOS smartV2 Tutorials \n                                                                 Hyper Drive Information Technologies Private Limited     |    Page 3 of 4 \n \n \n \n6. A new group is created as shown below: \n \n \n7. Drag and drop other icons as required to make them a part of this group. \n \n8. To rename the group, click on the Group Name and enter the new name of the group. \n \n"
+  },
+  {
+   "page": 4,
+   "images": 24,
+   "text": " \n \n \n        HDPOS smartV2 Tutorials \n                                                                 Hyper Drive Information Technologies Private Limited     |    Page 4 of 4 \n \n \n9. Click on OK in the Rename Group window to save the new name for the group. \n \n10.  To create more groups, repeat steps 5 to 9. \n \n11. Click on Save to save changes. \n \n    \n \n"
+  }
+ ]
+}

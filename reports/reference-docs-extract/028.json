@@ -1,0 +1,25 @@
+{
+ "n": 28,
+ "pdf": "How to add Label numbers for an Item while making a GRN in HDPOS smart.pdf",
+ "pages": 3,
+ "images": 15,
+ "text_len": 1250,
+ "txt": "How to add Label numbers for an Item while making a GRN in HDPOS smart.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 6,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                                Hyper Drive Information Technologies Private Limited     |    Page 1 \n \n \n \nTo add Label numbers for an item while making GRN, follow the steps given below: \n1. Run HDPOS smart and click on Set-Up button. \n \n \n2. From the 1st page of Set-Up, click on GRN. \n \n \n3. From GRN Manager screen, click on Add Simple GRN. \n \n \nHow to add label numbers for an item while making a GRN \nin HDPOS smart? \n"
+  },
+  {
+   "page": 2,
+   "images": 5,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                                Hyper Drive Information Technologies Private Limited     |    Page 2 \n \n4. Select the Label item (Item having ‘Has Label’ attribute ticked ON) and add Quantity. \n5. Click on Add Labels toolbar button, or press CTRL+L. \n \n \n6. Specify label numbers in the Add Item Label screen and click on Save. \n \n \n \n"
+  },
+  {
+   "page": 3,
+   "images": 4,
+   "text": " \n \n \n                            HDPOS smart Tutorials \n                                                                Hyper Drive Information Technologies Private Limited     |    Page 3 \n \n7. Repeat steps (4) to (6) to add more label items. \n8. Select Supplier and Warehouse and then click on Save. \n \n \n \n \n"
+  }
+ ]
+}

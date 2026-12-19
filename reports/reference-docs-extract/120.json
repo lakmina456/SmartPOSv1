@@ -1,0 +1,40 @@
+{
+ "n": 120,
+ "pdf": "How to do settings for pole display or customer display in HDPOS smart.pdf",
+ "pages": 6,
+ "images": 192,
+ "text_len": 4518,
+ "txt": "How to do settings for pole display or customer display in HDPOS smart.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 32,
+   "text": " \n \n \n           HDPOSsmartV2 Tutorials \n                                                                     Hyper Drive Information Technologies Private Limited     |    Page 1 of 6 \n \n \n \nPole display settings are needed only for the VFD Pole Display Users. \nTo do settings for pole display or customer display in HDPOS smart, follow the steps below. \n1. Run HDPOS smart. From the main screen, click on Set-Up button. \n \n \n2. From the Set-Up screen, go to 4th page. Click on Settings. \nHow to do settings for pole display or customer \ndisplay in HDPOS smart? \n"
+  },
+  {
+   "page": 2,
+   "images": 32,
+   "text": " \n \n \n           HDPOSsmartV2 Tutorials \n                                                                     Hyper Drive Information Technologies Private Limited     |    Page 2 of 6 \n \n \n \n \n \n3. From System Settings screen, click on Pole Display. \n"
+  },
+  {
+   "page": 3,
+   "images": 32,
+   "text": " \n \n \n           HDPOSsmartV2 Tutorials \n                                                                     Hyper Drive Information Technologies Private Limited     |    Page 3 of 6 \n \n \n \n4. You will see a screen of Pole Display Setting as shown below. \n"
+  },
+  {
+   "page": 4,
+   "images": 32,
+   "text": " \n \n \n           HDPOSsmartV2 Tutorials \n                                                                     Hyper Drive Information Technologies Private Limited     |    Page 4 of 6 \n \n \n \n \nCheck the checkbox ‘VFD used while selling’. When this is checked all other settings of Pole \nDisplay are enabled. \n \nSerial Port: All serial ports in your computer are listed here. Select the port number in which the \ndisplay devise is connected to the computer by clicking on the dropdown. \n \nPort Settings: Port settings can be left at the default values or can be changed as per Pole \nDisplay Device User Manual. By default , in HDPOS smart the values for all the fields of Port \nSettings are as follows: \no Bits per Second:9600 \no Data Bits:8 \no Parity: None \no Stop Bits: 1 \n \nText Setting: Here you can configure the messages that get displayed on the pole display. \no Welcome Text: Enter the welcome text here. \no Thank you Text: Enter the Thank you text here. \n"
+  },
+  {
+   "page": 5,
+   "images": 32,
+   "text": " \n \n \n           HDPOSsmartV2 Tutorials \n                                                                     Hyper Drive Information Technologies Private Limited     |    Page 5 of 6 \n \n \no Total Text:  Enter Total text here. \no Balance Text: Enter the Balance text here which the cashier is supposed to return to the \ncustomer. \no Wait after invoice complete:  Enter the number of seconds during which the text of \nTotal will appear in pole display after completing the sales invoice.  \nE.g. If the value for this field is 7, then the Total will appear on the pole display for 7 \nseconds. After that it will show welcome message for next invoice. \no When Item is added to the invoice: \n \nTemplate for First Line:  \n \nBy default item’s name is displayed in the first line. To display item \nname keep the value of this field as [Name].  \n \nIf the name has more than 20 characters it would display only the last \n20 characters of it.   \n \nIf you want to display the first 20 letters of item’s name change the field \nvalue as [Name:Width=20]. \n \nTemplate for Second Line: \n \nBy default item’s price is displayed in the second line. To display item’s \nprice, keep the value of this field as [Price:FormatString=SysCurrency]. \n \nIn case of item with discount, it will show the price of the item after \ndiscount.  \no When measured item is added to the invoice: When you add any measured item to the \nsales invoice, then the following settings are used to display text on pole display device. \n \nTemplate for First Line: \n \nBy default item’s name is displayed in the first line. To display item \nname keep the value of this field as [Name].  \n \nIf the name has more than 20 characters it would display only the last \n20 characters of it.   \n \nIf you want to display the first 20 letters of item’s name change the field \nvalue as [Name:Width=20]. \n \nTemplate for Second Line:  \n \nBy default item’s price is displayed in the second line. To display item’s \nprice, keep the value of this field as \n[TotalAmount:FormatString=SysCurrency] \n([Price:FormatString=SysCurrency] / [MeasuringUnit]) \n \nIn case of item with discount, it will show the price of the item after \ndiscount. \n \n5. When all settings are done, then the Pole Display screen looks like as given below. Click on Apply. \n"
+  },
+  {
+   "page": 6,
+   "images": 32,
+   "text": " \n \n \n           HDPOSsmartV2 Tutorials \n                                                                     Hyper Drive Information Technologies Private Limited     |    Page 6 of 6 \n \n \n \n"
+  }
+ ]
+}

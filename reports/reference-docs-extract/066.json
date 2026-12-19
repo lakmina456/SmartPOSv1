@@ -1,0 +1,30 @@
+{
+ "n": 66,
+ "pdf": "How to check raw material stock availability of an item.pdf",
+ "pages": 4,
+ "images": 14,
+ "text_len": 2696,
+ "txt": "How to check raw material stock availability of an item.txt",
+ "page_texts": [
+  {
+   "page": 1,
+   "images": 4,
+   "text": " \n \n \n        HDPOS smart v2 Tutorials \n \n \n \n \nA bill of materials (BOM) is a comprehensive inventory of the raw materials, assemblies, sub-assemblies, \nparts and components, as well as the quantities of each, needed to manufacture a product. In a nutshell, it \nis the complete list of all the items that are required to build a product. \nA Bill of Material is simply a listing of all components that will be used to create / produce / assemble the \nfinal Inventory Assembly item. \nExample: If you want to assemble a computer you need RAM, Hard disc, CPU frame, Processor. If you \nare making a Pizza you will need flour, baking powder, sugar, salt, and eggs and so on. \nTo make any item, if you are using raw materials (BOM) you can check the available stock of raw \nmaterials (BOM Items) before making it, so that you can decide whether to purchase short stock or \nchoose to do stock transfer from another warehouse.  \nTo check raw material stock availability of an item, follow the steps below: \n1. Run HDPOS smart.  \n2. Click on Set-Up button. \n \n3. Go to Make Plan module \n4. Click on Add New Make Plan button.  \n \n \nHow to check raw material stock availability of an \nitem \n"
+  },
+  {
+   "page": 2,
+   "images": 4,
+   "text": " \n \n \n        HDPOS smart v2 Tutorials \n \n \n \n \nFrom the Add New Make Plan screen as shown below:  \n \n• \nSelect the Warehouse to check stock. \n• \nSelect the item you want to make.  \n• \nCurrent Stock of that item in the selected warehouse will be shown in Current Quantity. \n• \nEnter the quantity of how much you need to complete a particular order in Needed Quantity and \nclick on Enter. \n \n• \nMake Quantity values will be calculated automatically.  \n \n \n"
+  },
+  {
+   "page": 3,
+   "images": 4,
+   "text": " \n \n \n        HDPOS smart v2 Tutorials \n \n \n \n• \nClick on the Show Raw Stock Availability button.  \n \nYou will see the Make Plan Item Stock Details screen as shown below. You can see the following details \nof all raw materials:  \n \n"
+  },
+  {
+   "page": 4,
+   "images": 2,
+   "text": " \n \n \n        HDPOS smart v2 Tutorials \n \n \n \na. Current Quantity: This will show you the current stock in the selected warehouse. \nb. Required Quantity: This will show the required stock that is needed to complete the make plan.  \nc. Short Quantity: This will show the short stock that needs to be either purchased or transferred \nfrom other warehouse.  \nd. Unit Purchase Price: This will show the last purchase price.  \ne. Total Purchase:   \n• \nThis will show the total price of (Required Quantity* Unit Purchase Price) if “Show \nPurchase Price for Required Stock” radio button is clicked.   \n• \nThis will show the total price of (Short Quantity* Unit Purchase Price) if “Show Purchase \nPrice for Short Stock” radio button is clicked.  \nNote: Total Purchase Price should be zero if item have Required Quantity less than zero. \n"
+  }
+ ]
+}

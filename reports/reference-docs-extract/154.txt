@@ -1,0 +1,89 @@
+PDF: How to manage dump stock (wastage).pdf
+PAGES: 4
+IMAGES: 104
+TXT: How to manage dump stock (wastage).txt
+
+===== PAGE 1 images=26 =====
+Hyper Drive Information Technologies Private Limited 
+| Page 1 of 4 
+ 
+How to Manage Dump Stock / wastages? 
+ 
+ 
+HDPOS smartV2 Tutorials 
+ 
+ 
+Very often in retail stores we have perishable items like bread, vegetables, milk products which have 
+a very short shelf and need to be dumped due to their expiry or unusable condition. 
+ 
+As a business owner it is very important for us to keep track of such stock to avoid such wastages. 
+ 
+In this tutorial, you will see how to manage your dump stock by doing a stock transfer. Below are the 
+steps you would need to follow: 
+1. Run HDPOS Smart. 
+2. From the Main screen, select Setup. 
+ 
+ 
+3. From the 1st page of setup, select Stock option. 
+ 
+
+===== PAGE 2 images=26 =====
+HDPOS smartV2 Tutorials 
+Hyper Drive Information Technologies Private Limited 
+| Page 2 of 4 
+ 
+ 
+4. Select the Item(s) for which you want to create dump stock, and click on Stock correction for 
+Dump items  
+  option from the Manage Stock tool strip. You can multi select items by 
+holding the Ctrl key. 
+ 
+ 
+ 
+5. You will see the below confirmation message. Click on Yes. 
+ 
+ 
+6. In the Stock Correction for Dump Items screen, enter the dump stock quantity for the 
+selected item in the Dump Stock column. Note: You can add more items in this screen by 
+scanning the barcode or entering the item name. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+===== PAGE 3 images=26 =====
+HDPOS smartV2 Tutorials 
+Hyper Drive Information Technologies Private Limited 
+| Page 3 of 4 
+ 
+ 
+ 
+ 
+7. Click on Save. Note: By default the dump stock will be moved to the Stock correction 
+Warehouse of the current business location. 
+ 
+8. To View the entry of stock transfer to Dump stock 
+a. From the 1st page of Setup and select Stock Transfer 
+                
+ 
+
+===== PAGE 4 images=26 =====
+HDPOS smartV2 Tutorials 
+Hyper Drive Information Technologies Private Limited 
+| Page 4 of 4 
+ 
+ 
+ 
+ 
+ 
+b. Click on View option from the tool strip to view the selected dump stock entry 
+    
+         
+ 
+
