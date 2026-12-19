@@ -1,0 +1,110 @@
+# cbatch_53 visual findings
+
+Investigation only. Every page image named below was opened. Small screenshot figures were re-checked on cropped page images. Live original and SmartPOS were not opened. Brand names below are quoted from the original tutorial pages; SmartPOS reports must not copy HDPOS branding.
+
+## D550 How to receive stock for the item with item name template by uploading excel file
+- pages looked: 12/12
+- topics: ITEM_FIELDS, ITEM_NAME_TEMPLATE, LOOKUP_VALUE, GARMENTS, GRN_BY_TEMPLATE, EXCEL_IMPORT
+- text extract: TEXT_OK, 3417 chars. The extract stem is truncated to 80 characters and ends before `e.pdf`. Ligatures are garbled in the extract (`ﬁ`, `*eld`, `*le`). Step wording is also visible on the page images.
+- File: How to receive stock for the item with item name template by uploading excel file.pdf
+- Page 1 title crops `d550c_p01title.jpg` and `d550_p01b1.jpg`: How to receive stock for the item / with item name template by / uploading excel file?
+- Intro on page 1: This tutorial will be useful for business (stores) who deal with garments, where you have a same item with multiple colors and sizes. For example, you have a t-shirt in several colors and in sizes: L, M, and XL. You can set up each color and size separately as Trouser-L, Trouser-M etc. by selecting item name template as [Name]- [ufSize ]. While receiving the stock you can specify the number of quantities receiving against each size or color. To create a GRN By Template, follow the steps below.
+- Step 1: Create Item user fields:
+- 1. Run HDPOS smart.
+- 2. From main screen, click on Set-Up.
+- Page 2 billing crop `d550_p02b1.jpg`: store Hyper Drive Fashions. Address #167, Hyper Drive lane, 2nd Cross, Sobha Apartment Road, Sarjapur ORR Bellandur, Bengaluru, Karnataka. Login : HDAdmin. Total 0.00. Discount Amount 0.00. Quantity Total 0. A red arrow points at Set-Up.
+- Page 2 login crop `d550d_p02login.jpg`: Hyper Drive Fashions. Same address. Login : HDAdmin. Cash Register right-cut as HDFashionsCR - CF. Do not invent the rest of the register name.
+- Page 2 invoice crop `d550m_p02inv.jpg`: Invoice # Hyp-I00024. Date 24/06/2019. Dedicated nearest-neighbor zooms of the invoice glyphs stayed pixelated. The wider crop is readable.
+- Page 2 totals crop `d550e_p02tot.jpg`: Total : 0.00. Discount Amount 0.00. Quantity Total 0. Customer empty.
+- 3. From 4th page of Set-Up, click on Settings.
+- Page 2 page-circle crop `d550f_p02pages.jpg`: circles 1 green, 2 green, 3 green, 4 red selected, 5 green. Selected page 4.
+- Page 2 Set-Up crop `d550_p02b2.jpg`: page 4. Settings, Estimates, Deliveries, Data Move, Make Plans, Customer I..., SMS, Databases, Access Req..., Schedules, Tax Structu..., Companies, CR Sessions, Balance Sh..., Wish Lists. Welcome to Set-Up. Please select function from the side functions to. Backup Database, Restore Database, Dashboard, Go Back To Main Screen, About Us. A red arrow points at Settings.
+- 4. From System Setting Screen, click on Item Fields.
+- Page 3 Settings crop `d550_p03b1.jpg`: page 4. A red arrow points at Item Fields. Tiles Invoice, Printer, Currency, Technical, General, Date Settings, Backup, Email, Weighing Scale, Code Format, FA Fields, Item Fields, Customer Fields, Supplier Fields, Customer Item Fields, Rearrange, Cloud Settings, Pole Display, User Interface, Online Shop, FA Setting, Category Tree, SMS Settings, Appointment Fields, Additional Licenses, Employee Fields, Time Token.
+- 5. From Manage Item User Field screen, click on Add Item User Field button.
+- Page 3 user-field crop `d550_p03b2.jpg`: Manage Item User Field. Add green plus with a red arrow. Empty grid. Columns Field Name, Field Type, Display Index, Is New Field, Rename Field Name, Current Version, Current Definition Date, Display On Web Page. Search.
+- Page 3 total crop `d550c_p03tot.jpg`: Total Records : 0.
+- a. This will bring screen of Add New Item User Fields.
+- Enter the Field Name (Size or Color), select Field Type as LookUp Value.
+- Click on Create button.
+- Step 2: Define Item Name Template and define values for the User Field:
+- 1. From 1st page, click on Items.
+- Page 4 page-circle crop `d550f_p04pages.jpg`: red 1 and green 2, 3, 4, 5. Selected page 1.
+- Page 4 Set-Up crop `d550_p04b1.jpg`: page 1. Items, GRN, Manage Sto..., Transfer St..., Cash Regist..., Sales Invoi..., Customers, Receive Pa..., Suppliers, Make Paym..., Business Lo..., Sales Return, Employees, Access Rig..., Reports, Barcode Pri... A red arrow points at Items.
+- 2. In Manage Items window, click on Add Item.
+- Page 4 Items crop `d550_p04b2.jpg`: Items manager. A red arrow points at Add. Show All. Categories. Show Inactive Items Only unchecked. Show Images unchecked. Show Purchase Price unchecked. Empty category and item grids. Total Records : 0 on both lists.
+- Page 4 total crop `d550c_p04tot.jpg`: Total Records : 0 on both lists. The left label is slightly soft; the right label Total Records : 0 is readable. The Items crop also shows both totals as 0.
+- 3. In Add New Item window, click on Item Name Template.
+- Page 5 Add New Item crop `d550_p05b1.jpg`: Barcode T00086. Define my own. Name empty. Item Name Template. Opening Stock empty. HSN/SAC empty. User Field List Color and Size, each with a lookup button. Create & Close (F8), Create & Continue (F7), Create (F5), Cancel.
+- Page 5 barcode crop `d550c_p05bar.jpg`: Barcode T00086.
+- Page 5 price crop `d550c_p05price.jpg`: Last Purchase Unit Price 0.00. Sales Price Before Tax 0.00. Sales Price (My MRP) 0.00. MRP (Printed MRP) 0.00. Add Item Price.
+- 4. From Item Unique Name Template, select required field by double clicking on from the field list.
+- Page 6 template crop `d550c_p06tpl.jpg`: window Item Unique name Template. Specify the Item Unique name Template below. Selected template `[Name] -[ufSize]`, with a space before the hyphen. DOUBLE CLICK the field name from the below list box to add into the template. List `[Name]`, `[Category]`, `[Barcode]`, `[SearchCode]`, `[ufSize]`.
+- Page 6 example crop `d550c_p06ex.jpg`: Example item name Cotton Shirt, Color Red, Size XXL, Type Designer Shirts, Code 144567. Template 1 `[Name] - [Color] - [Size] - [Type] - [Code]`. Item Name 1 Cotton Shirt - Red - XXL - Designer Shirts - 144567. Template 2 `[Name] ([Type]) ([Code]) (C- [Color])_[Size]`. Item Name 2 Cotton Shirt (Designed Shirts) (144567) (C- Red)_XXL. Note Designed, not Designer. Template 3 `[Name]-[Size]_[Type], Color: [Color] ([Code])`. Item Name 3 Cotton Shirt-XXL_Designer Shirts, Color: Red(144567).
+- Text extract spells the example template `[Name]- [ufSize ]`. The page 6 selected template crop shows `[Name] -[ufSize]`. Record both spellings.
+- For example, if you have a T-shirt in several colors and in sizes: L, M, and XL. You can set up each color and size separately as Trouser-L, Trouser-M etc. by selecting item name template as [Name]- [ufSize ].
+- 5. Click on Apply.
+- 6. To define User Field values, click on three dotted button against the User Field for which you want to define values.
+- Page 7 Add New Item crop `d550c_p07top.jpg`: Barcode T00179. Define my own. Name empty. Item Name Template.
+- Page 7 size crop `d550c_p07size.jpg`: User Field List Size only, with a lookup button and a red arrow. Create & Close (F8).
+- 7. Click on Add and enter the values as required.
+- 8. Click on OK.
+- 9. Cancel Add New Item window.
+- Step 3: Create GRN & upload items using Item entry by template:
+- 1. From 1st page, click on GRN.
+- Page 8 page-circle crop `d550f_p08pages.jpg`: red 1 and green 2, 3, 4, 5. Selected page 1.
+- Page 8 first GRN crop `d550_p08b1.jpg`: empty GRN list. From Date 21/06/2019. To Date 21/06/2019. Show in Date Range unchecked. Show Only Pending unchecked. Show Only Held unchecked. Search. Total Records : 0. A red arrow points at GRN.
+- Page 8 first-list date crop `d550d_p08dates.jpg`: From Date 21/06/2019. To Date 21/06/2019. Show in Date Range unchecked. Show Only Pending unchecked. Show Only Held unchecked. Search.
+- Page 8 first-list total crop `d550k_p08tot0d.jpg`: Total Records : 0.
+- 2. From GRN Manager screen click on GRN By Template button.
+- Page 8 later-list row crops: From/To 21/06/2019. Show in Date Range unchecked. Show Only Pending unchecked. Show Only Held unchecked. A red arrow points at the GRN By Template toolbar. Rows Hyper Drive Grocery Store.
+- First orange row crop `d550i_p08r1.jpg`: Hyper Drive Grocery Store, Hyp-R00008, 21/06/2019 05:33 PM, age 0, No, 21/06/2019 05:11 PM, Saved.
+- Second row crop `d550f_p08r3.jpg`: Hyper Drive Grocery Store, Hyp-R00007, 21/06/2019 04:22 PM, age 0, No, 21/06/2019 03:50 PM, Saved.
+- Later row crops `d550n_p08top2.jpg`, `d550n_p08r3.jpg`, `d550n_p08r4.jpg`, `d550n_p08r5.jpg`, and band crop `d550m_p08rows.jpg`: Hyp-R00006 30/07/2017 02:29 PM age 691 No 30/07/2017 01:26 PM Saved; Hyp-R00005 26/07/2017 01:28 PM age 696 No 26/07/2017 01:21 PM Saved; Hyp-R00004 22/07/2017 01:06 PM age 699 No 22/07/2017 12:00 PM Saved; Hyp-R00003 15/07/2017 11:59 AM age 706 No 15/07/2017 11:56 AM Saved; Hyp-R00002 07/07/2017 12:37 PM age 714 No; Hyp-R00001 03/07/2017 11:22 AM age 718 No 03/07/2017 11:13 AM Saved.
+- Hyp-R00002 received-time reads disagreed. One read of `d550n_p08r5.jpg` showed 11:54 PM. A later read of the same crop and recrops `d550t_p08last.jpg` and `d550t_p08time.jpg` show 07/07/2017 11:54 AM and Saved. Quote AM from the agreeing recrops.
+- Right columns after Status are cut.
+- Page 8 later-list total crops `d550k_p08bot2.jpg` and `d550m_p08rows.jpg`: Total Records : 8.
+- 3. In New GRN screen
+- a. Category For New Item: Select the category for the items.
+- b. Specify Quantity By: Select the User Field Name (Size or Color).
+- For example, if you want to receive the stock of the same item in multiple sizes, the select user field name as Size.
+- If Item Name Template is not defined for the items and selecting a user field name will pop up a message as shown below. Click on Yes to add Item Name template.
+- Page 9 question crop `d550_p09b1.jpg`: title Question. `"Size" does not exist in item template. Do you want to add now ?` with a space before `?`. Buttons Yes and No. A red arrow points at Yes.
+- c. Enter the name of the item and specify the number of quantities received against the each Size or Color.
+- d. If you want to upload items through excel :
+- i. Click on tool strip option Create Excel Template for GRN.
+- Page 9 GRN crop `d550_p09b2.jpg`: Item Entry By Template. Select Business Location Hyper Drive Fashions. GRN Number Hyp-R00009. Date 24/06/2019. GRNs On Date 24/06/2019. Supplier Invoice Date 24/06/2019. Specify Quantity By sizes. Basic Price selected. After Tax not selected. Warehouse Hyper Drive Fashions. Columns XL, M, L. Total Quantity 0.00. Unit Discount Amount 0.00. SubTotal Before Tax 0.00.
+- Page 9 left crop `d550e_p09left2.jpg`: Select Business Location Hyper Drive Fashions. GRNs On Date 24/06/2019. Category For New Item empty. Item Name Template `[Name]-[ufSize]-[ufsize]`. Specify Quantity By sizes. Columns XL and M.
+- Page 9 totals crop `d550d_p09tot.jpg`: Discount Percent 0.00. Discount Flat 0.00. Invoice Discount Amount 0.00. Current Advance With Supplier 0.00. Total Tax Amount 0.00. SubTotal 0.00. Round Off Adjustment Amount 0.00. Total Amount 0.00. Use Supplier Advance Amount 0.00. Grand Total 0.00. Pay In Cash unchecked. Pick Message. Clone, Hold, Save (F8), Cancel.
+- Payment Terms on page 9 shows the label days. The number beside days was not readable on the opened crops. Leave the Payment Terms number unread.
+- 4. You will see the Excel file opens as shown below.
+- Page 10 empty workbook crop `d550_p10b1.jpg`: WPS Office workbook GRNByTemplateEntry.XLSX. Sheet ItemList. Headers NAME, HSN, PRICE, SALESPRICEMRP, L, M, XL, TOTAL. Zoom 100%. Rows empty.
+- Page 10 header crop `d550d_p10hdr.jpg`: cell A1 NAME. Formula bar NAME. Calibri 11.
+- Enter the item name and price details.
+- Specify the receiving quantity against each size or color.
+- Save this file anywhere in your system.
+- Page 10 filled workbook crop `d550_p10b2.jpg`: selected cell B12. Formula bar empty. Four filled rows.
+- Page 10 grid crop `d550i_p10grid.jpg`: Raymond Black Formal Trouser HSN 2178 PRICE 1500 SALESPRICEMRP 1500 L 1500 M 2 XL 1 TOTAL 2. Levi's Men's Jeans 2178 / 1600 / 1600 / L 1600 / XL 1 / TOTAL 1. Van Heusen Black Trouser 2178 / 1700 / 1700 / L 1700.
+- Page 10 Van Heusen crop `d550g_p10r5.jpg`: Van Heusen Black Trouser, 2178, 1700, 1700, L 1700, TOTAL 1. M and XL cells empty on that crop.
+- Page 10 JP Olive crop `d550k_p10r5.jpg`: name left-cut as Olive Regular Fit Chinos Maroon. HSN 2178. PRICE 1800. SALESPRICEMRP 1800. L 1800. M 1. XL 1. TOTAL cell empty.
+- The filled workbook crop `d550_p10b2.jpg` shows the same four rows and the empty JP Olive TOTAL cell.
+- L holds a price-looking 1500 / 1600 / 1700 / 1800, while M and XL hold the quantity-looking 2, 1, or empty cells. Record what the aligned crops showed. Do not move the L values into price columns.
+- Raymond TOTAL 2 disagrees with M 2 plus XL 1 if those size cells are correct. Record both. Do not reconcile.
+- 5. From New GRN screen, click on Import Items From Excel.
+- Page 11 GRN crop `d550_p11b1.jpg`: same Item Entry By Template header. GRN Number Hyp-R00009. Date 24/06/2019. Grid still empty. Total Quantity 0.00. Totals 0.00. Save (F8). A red arrow points at the Import toolbar.
+- Page 11 header crop `d550d_p11hdr.jpg`: GRN Number Hyp-R00009. Date 24/06/2019. GRNs On Date 24/06/2019. Supplier Invoice Date 24/06/2019. Item Name Template `[Name]-[ufSize]-[ufsize]`. Specify Quantity By sizes. Basic Price selected. After Tax not selected. Warehouse Hyper Drive Fashions. Payment Terms label days. The number beside days is unread.
+- 6. Select excel file to import and click on Open.
+- Page 11 Open dialog crop `d550_p11b2.jpg`: Libraries, Documents, HDPOS. File name GRNByTemplateEntry. Excel Files. Open. Cancel. A red arrow points at Open.
+- Page 11 selected-file crop `d550e_p11sel.jpg`: GRNByTemplateEntry, date modified 6/24/2019 11:58 AM, type XLSX Worksheet. Also CustomerData_2019-05-29 11-46-30-451, CustomerData_2019-05-29 17-33-57-968, CustomerData_2019-05-29 17-40-36-123, CustomerData_2019-05-29 17-44-21-507, CustomerData_2019-06-13 16-29-22-326, EmployeeData, EmployeeData_2019-06-05 15-37-49-261, ItemList.
+- 7. You can see that all the items have been added in GRN. Click on Close. Select Purchase and Sales Tax for the Items that are received.
+- Page 12 grid crop `d550d_p12rows.jpg`: GRN Number Hyp-R00009. Date 24/06/2019. GRNs On Date 24/06/2019. Item Name Template `[Name]-[ufSize]`. Specify Quantity By sizes. Rows Raymond Black Formal Trouser, Levi's Men's Jeans, Van Heusen Black Trouser, JP Olive Regular Fit Chinos Maroon. Total Quantity 0.00. Dialog fragment `"Raymond Black Formal Trouser"` added successfully. LineNo 3 Item with Name "Levi's Men's Jeans" added successfully. LineNo 4 Item with Name "Van Heusen Black Trouser" added successfully. LineNo 5 Item with Name "JP Olive" ... Chinos Maroon added successfully. Close.
+- Page 12 dialog crop `d550d_p12dlg.jpg`: Processing Excel File. LineNo 3 Item with Name "Levi's Men's Jeans" added successfully. LineNo 4 Item with Name "Van Heusen Black Trouser" added successfully. LineNo 5 Item with Name "JP Olive Regular Fit Chinos Maroon" added successfully. Close. A red arrow points at Close. Levi's XL 1. Van Heusen XL 1. JP Olive XL cell covered by a blue selection box.
+- Page 12 band crop `d550_p12b1.jpg`: Done processing Excel file. Close. Levi's XL 1. Van Heusen XL 1. JP Olive XL cell covered. Price-column fragments 150, 160, 170, and 180. Do not invent full prices. Two reads of this band crop disagreed on the dialog LineNo digits. Do not quote LineNo from `d550_p12b1.jpg`. Quote LineNo 3, 4, and 5 from the agreeing dialog crops.
+- Raymond XL disagreement: nearest crop `d550r_p12xl.jpg`, context crop `d550r_p12xlb.jpg`, rows crop `d550d_p12rows.jpg`, and band crop `d550_p12b1.jpg` show first-row XL 3. Dialog crop `d550d_p12dlg.jpg` shows first-row XL 2. Record both crop reads. Do not pick one Raymond XL. JP Olive XL stays unread because the cell is covered.
+- Page 12 right totals crop `d550e_p12right.jpg`: SubTotal Before Tax 0.00. Total Tax Amount 0.00. SubTotal 0.00. Round Off Adjustment Amount 0.00. Total Amount 0.00. Use Supplier Advance Amount 0.00. Grand Total 0.00. Pay In Cash unchecked.
+- Page 12 save crop `d550e_p12tot.jpg`: Pay In Cash unchecked. Grand Total 0.00. Clone. Hold. Save (F8). Cancel.
+- Note: While selecting Specify Quantity field by Item User Field, HDPOS smart allows a maximum of 50 User Fields values (which be shown as columns) to be entered in GRN by Template.
+- 8. Click on Save to save the GRN.
+- Logic shown by the steps and crops: create Item Fields of type LookUp Value, define the item name template and user-field values, open GRN By Template, choose Specify Quantity By the user field, create an excel template, fill item name, price, and size quantities, import the excel file, select purchase and sales tax, and Save. Maximum 50 user-field values as columns.
+- Screenshot facts recorded together: page 5 barcode T00086 with User Field List Color and Size. Page 7 barcode T00179 with User Field List Size only. Record both. Page 2 billing date 24/06/2019. Page 8 GRN manager dates 21/06/2019. Page 9 to page 12 GRN date 24/06/2019. Record all three dates. Page 6 selected template crop shows `[Name] -[ufSize]`. Page 9 and page 11 template crops show `[Name]-[ufSize]-[ufsize]`. Page 12 template crop shows `[Name]-[ufSize]`. Record all three after the crop reads. Page 8 empty GRN manager dated 21/06/2019 shows Total Records : 0. The later page 8 list dated 21/06/2019 shows Total Records : 8 and includes older rows dated 30/07/2017 through 03/07/2017. Record both. Page 12 Total Quantity stays 0.00 and the totals stay 0.00 while the four item rows are present. Record both. Excel Raymond L 1500, M 2, XL 1, TOTAL 2. Levi's L 1600, XL 1, TOTAL 1. Van Heusen L 1700, TOTAL 1. JP Olive L 1800, M 1, XL 1, TOTAL empty. Page 12 imported Levi's XL 1 and Van Heusen XL 1 agreed across the row and dialog crops. Raymond imported XL stays unsettled because crop reads disagree between 3 and 2. JP Olive imported XL stays unread. Page 2 Cash Register name is right-cut after HDFashionsCR - CF. Live original not opened.
+- unread: page 2 Cash Register name after HDFashionsCR - CF; page 8 GRN list columns after Status; page 9 and page 11 Payment Terms number; page 12 Raymond XL while crop reads disagree; page 12 JP Olive XL while the cell is covered; page 12 full price values, fragments 150, 160, 170, and 180 only; live original not opened.
