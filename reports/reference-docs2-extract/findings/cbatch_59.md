@@ -1,0 +1,56 @@
+# cbatch_59 visual findings
+
+Investigation only. Every page image named below was opened. Small screenshot figures were re-checked on cropped page images. Live original and SmartPOS were not opened. Brand names below are quoted from the original tutorial pages; SmartPOS reports must not copy HDPOS branding.
+
+## D556 How to record Cheque deposited to bank
+- pages looked: 5/5
+- topics: CHEQUE, BANK_DEPOSIT, CHEQUE_MANAGER, PENDING_CHEQUE
+- text extract: extract.json labelled LOW_TEXT / 961 chars, but the text file is binary and starts `--- page 1 ---\r\n\x00\x01\x02`. Classify CUSTOM_FONT. Page images show readable step text. Step wording below is quoted from the page images and crops.
+- File: How to record Cheque deposited to bank.pdf
+- extract id D556, sha256_short 356b3d907cf0773f, 5 pages, 9 images. Not an exact duplicate. `in_old_203_name` False.
+- Page images are 888×1149. Short copies `D556_p01.jpg` through `D556_p05.jpg` were opened. The original page folder jpgs were used for the dialog-date pixel check.
+- Page 1 title crop `d556_p01title.jpg`: How to record Cheque deposited to bank?
+- Page 1 intro crop `d556_p01s1.jpg`: There are 2 places in HDPOS where we can receive a cheque. 1. When creating a sales invoice and selecting cheque mode of payment.
+- Page 1 second place crop `d556b_p01s2b.jpg`: 2. In Receive Payment when customer tries to clear a pending invoice via cheque.
+- Page 1 manager steps crop `d556_p01s2.jpg`: All cheques received from customer can be viewed in Cheque manager. 1. Run HDPOSsmart. 2. Click on Setup. 3. From the 2nd page of setup select Cheque.
+- Page 2 window crop `d556b_p02title.jpg`: Cheques.
+- Page 2 page-circle crop `d556_p02pages.jpg`: circle 1 green, circle 2 red, circles 3, 4, and 5 green. Selected page 2. Circle 6 is not visible.
+- Page 1 says select Cheque. The page 2 window title crop shows Cheques. Record both captions.
+- Page 2 filter crop `d556c_p02filt1.jpg`: Deposited To Bank, Received, Bounced, Returned To Customer, Cleared, and Lost, all unchecked.
+- Page 2 search crop `d556c_p02search.jpg`: empty search box, Search, page 1, next arrow.
+- Page 2 header crop `d556b_p02filt.jpg`: Business Location, Customer Name, Cheque Number, Cheque Date, Cheque Status, Cheque Amount, Receive Cheque Bank N. The last header is right-cut.
+- Page 2 grid on the opened page image is empty. Total crop `d556b_p02tot.jpg` re-read: Total Records : 0.
+- Page 2 step crop `d556_p02step.jpg`: To record deposit of cheque to bank follow the below steps: 1. Select the cheque and click on 'Deposit to bank' option from the tool strip.
+- Page 2 side tiles on the opened page and top crop: Warehouses, Item Locati, Cheques, Transfer Cash, Financial A, Financial Tr, Make & Break, Settings, Categories, Reorder Ma, Stock Tran, Stock Ledger, Purchase O, Purchase R, Credit Card, Measuring. Several captions are right-cut. Buttons Backup Database, Restore Database, DashBoard, Go Back To Main Screen, About Us.
+- Page 2 toolbar crop `d556c_p02tools.jpg` shows icon tiles only. Toolbar captions unread.
+- Page 3 page-circle crop `d556_p03pages.jpg`: circle 1 green, circle 2 red, circles 3, 4, and 5 green. Selected page 2.
+- Page 3 toolbar crop `d556c_p03tools.jpg`: a red arrow points at one toolbar tile. Toolbar caption unread.
+- Page 3 row crop `d556b_p03row.jpg` re-read: Hyper Drive Mobile Store, Reshma Mirza, 874554, 14/06/2019, Received, 20,490.00, SBI. A red circle marks Received.
+- Page 3 cheque-number crop `d556c_p03num.jpg`: 874554. Customer-name fragment visible on the left.
+- Page 3 cheque-date crop `d556c_p03date.jpg`: 14/06/2019.
+- Page 3 amount crop `d556b_p03amt.jpg`: 20,490.00 SBI.
+- Page 3 total crop `d556b_p03tot.jpg`: Total Records : 1.
+- Page 2 Total Records : 0 and page 3 Total Records : 1 disagree. Record both. Do not reconcile.
+- Page 3 note crop `d556_p03note.jpg`: Note: Only cheque with status Received can be deposited to bank. 2. This will display a warning message as shown below. Select Yes. Confirm.
+- Page 3 confirm title crop `d556c_p03ctitle.jpg`: Confirm.
+- Page 3 message crop `d556_p03msg.jpg` re-read: Are you sure, you want to deposit the selected 'cheque(s)' to 'bank'? Yes. No. 3. In the select bank for cheque Deposit screen that opens up select .
+- Page 3 substep crop `d556_p03s3.jpg`: a. Deposited Date. b. Bank Branch and Bank account to which cheque is deposited.
+- Page 4 page-circle crop `d556d_p04pages.jpg`: circle 1 green, circle 2 red, circles 3, 4, and 5 green. Selected page 2.
+- Page 4 row crop `d556b_p04row.jpg`: Hyper Drive Mobile Store, Reshma Mirza, 874554, 14/06/2019, Received, 20,490.00, SBI. Status is still Received while the bank dialog is open.
+- Page 4 cheque-date crop `d556c_p04cdate.jpg`: 14/06/2019.
+- Page 4 dialog crop `d556b_p04fields.jpg` re-read: title Select Bank For Cheque Deposit. Please select the bank and the account in which the cheques are deposited. Select Bank Branch HDFC. Select Bank Account 200005000006. OK. Cancel.
+- Page 4 dialog time crop `d556c_p04time.jpg` re-read: 05:54 PM.
+- Page 4 account nearest crop `d556d_p04acctN.jpg` re-read: Select Bank Account : 200005000006.
+- Page 4 dialog Date month stayed unread. Dedicated date crops disagreed: some reads showed month 05 and some showed month 06. The month cell is highlighted. Day 14 and year 2019 were visible on those crops, but the full dialog date is not quoted.
+- Page 4 cheque date crop shows 14/06/2019. Do not treat that cheque date as the dialog deposited date.
+- Page 4 total crop `d556b_p04tot.jpg`: Total Records : 1.
+- Page 4 step crop `d556_p04step.jpg` re-read: 4. Click on OK. 5. You will notice the status of the cheque has changed to Deposited to bank.
+- Page 5 page-circle crop `d556_p05pages.jpg`: circle 1 green, circle 2 red, circles 3, 4, and 5 green. Selected page 2.
+- Page 5 filter crop `d556d_p05filt1.jpg`: Deposited To Bank, Received, Bounced, Returned To Customer, Cleared, and Lost, all still unchecked after the status change.
+- Page 5 row crop `d556b_p05row.jpg` re-read: Hyper Drive Mobile Store, Reshma Mirza, 874554, 14/06/2019, Deposited To Bank, 20,490.00, SBI. A red circle marks the wrapped status Deposited To / Bank.
+- Page 5 cheque-number crop `d556c_p05num.jpg`: 874554.
+- Page 5 cheque-date crop `d556c_p05cdate.jpg` re-read: 14/06/2019.
+- Page 5 amount crop `d556c_p05amt.jpg`: 20,490.00 SBI.
+- Page 5 total crop `d556b_p05tot.jpg`: Total Records : 1.
+- Step 5 says Deposited to bank. The page 5 status crop shows Deposited To Bank. Record both wordings.
+- Unread: dialog deposited-date month, because crop reads disagreed. Last grid header Receive Cheque Bank N is right-cut. Toolbar captions unread. Several side-tile captions right-cut. Page circles after 5 not visible. Live original not opened.

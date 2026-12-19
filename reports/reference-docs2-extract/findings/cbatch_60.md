@@ -1,0 +1,60 @@
+# cbatch_60 visual findings
+
+Investigation only. Every page image named below was opened. Small screenshot figures were re-checked on cropped page images. Live original and SmartPOS were not opened. Brand names below are quoted from the original tutorial pages; SmartPOS reports must not copy HDPOS branding.
+
+## D557 How to record day to day expenses in HDPOS Smart
+- pages looked: 5/5
+- topics: EXPENSE, LEDGER, FINANCIAL_ACCOUNT, JOURNAL_VOUCHER, PETTY_CASH
+- text extract: TEXT_OK, 5708 chars. Step wording below was checked against the opened page images and crops.
+- File: How to record day to day expenses in HDPOS Smart.PDF
+- extract id D557, sha256_short 320a9c868441b8b7, 5 pages, 17 images. Not an exact duplicate. `in_old_203_name` False.
+- Page images are 864×1221. Short copies `D557_p01.jpg` through `D557_p05.jpg` were opened.
+- Page 1 title crop `d557_p01title.jpg`: How to record day-to-day expenses in HDPOS Smart
+- Page 1 intro crop `d557_p01intro.jpg`: A business may incur day-to-day expenses such as rent, telephone bills, Internet Bill, stationery, petty-cash expenses, and so on, to record the expenses in HDPOS Smart, follow the steps below:
+- Page 1 section and step crop `d557_p01s1.jpg`: Create Expense Ledger. 1. From Set-up go to Financial Accounts.
+- Page 1 first screenshot crop `d557_p01shot1.jpg`: Manage Financial Accounts. Search box fragment `financial accoun`. Side tiles Financial Acco… and Financial Trans…. A red arrow points at the Financial Accounts tile. Both side-tile captions are right-cut.
+- Page 1 step 2 crop `d557_p01s2.jpg`: 2. Click on Add New Financial Account in Manage Financial Accounts.
+- Page 1 second screenshot crop `d557_p01shot2.jpg`: Manage Financial Accounts. Page circles 1 green, 2 red, 3, 4, and 5 green. Circle 6 is not visible. Tooltip Add Financial Account. Grid headers Account Name, Search Code, Account Type. Toolbar icons have no captions.
+- Step 2 says Add New Financial Account. The page 1 tooltip crop shows Add Financial Account. Record both captions.
+- Page 1 note crop `d557_p01note.jpg`: 3. Now you are in Ledger Creation Screen. Fill in the following Fields. Note: While accounting for expenses, the ledgers have to be grouped either under Direct Expenses or Indirect Expenses under Profit & Loss.
+- Page 2 name crop `d557_p02name.jpg`: Add New Financial Account. Name Telephone Expense.
+- Page 2 description crop `d557b_p02desc.jpg`: Name Telephone Expense. Description Telephone Expense.
+- Page 2 type crop `d557_p02type.jpg`: Account Search Code ACTE. Account Type Balance Sheet unselected, Profit and Loss selected. Account Group Direct Expenses. Alternate Account Name Telephone Expense.
+- Page 2 location crop `d557_p02loc.jpg` re-read: location label left-cut. Hyper Drive. Opening Balance empty. Db. Transaction Date 01/04/2018 12:00 AM.
+- Page 2 field-list crop `d557_p02bal.jpg`: Transaction Date 01/04/2018 12:00 AM. User Field List. The crop left-cuts the label start.
+- Page 2 button crop `d557_p02btn.jpg`: FA Fields. Save (F8). Cancel. A red arrow points at Save (F8).
+- Page 2 bullet crop `d557_p02bul.jpg`: Name: Type expense Account Name. Description: Here you can type description of the account you are creating. Search Code: Enter the search code of the account you are creating. Account Type: Select account type as Profit & Loss. Account Group: Expenses can be grouped as Direct or Indirect expenses, select the account group based on the type of account you are creating. For example: Internet Bill is Direct Expense. Opening Balance: Enter opening balance of previous period (Financial year) if any.
+- Page 2 bullet says Search Code. The form crop shows Account Search Code. Record both labels.
+- Page 2 bullet says Profit & Loss. The form crop shows Profit and Loss. Record both wordings.
+- Page 2 opening-balance date is 01/04/2018. Later transaction screenshots use 28/01/2019. Record both dates.
+- Page 3 save crop `d557_p03s0.jpg`: 4. Click on Save.
+- Page 3 section crop `d557_p03s1.jpg`: Record an expense (Journal entry voucher (JV))
+- Page 3 first screenshot crop `d557_p03shot1.jpg`: 1. Go to Financial Transactions. Manage Financial Account Transaction. Search box fragment `financial trans`. Side tiles Transfer Stock, Transfer Cash, Financial Acco…, Financial Trans…. A red arrow points at Financial Transactions. Show FA Transaction Documents selected. Show FA Transactions unselected. Select Company empty. Select label right-cut.
+- Page 3 date crop `d557c_p03dates.jpg`: From 28/01/2019. To 28/01/2019.
+- Page 3 step 2 crop `d557_p03s2.jpg`: 2. Click on Add Financial Account Transaction from Manage Financial Account Transaction.
+- Page 3 second screenshot crop `d557_p03shot2.jpg`: Manage Financial Account Transaction. Tooltip Add Financial Account Transaction. A red arrow points at the plus tile. Show FA Transaction Documents selected. To date right-cut.
+- Page 3 second screenshot date crop `d557d_p03to.jpg`: tooltip fragment ending `nancial Account Transaction`. To : 28/01. The ending of that To date is right-cut. Do not invent the year on that crop.
+- Page 3 example crop `d557_p03ex.jpg`: 3. In Add New Financial Account Transaction screen, fill in the following details: Consider the following example: Telephone bill from Vodafone for the month Jan 2019 is 2500, bill received on 10 Jan 2019. To record this expense in HDPOS Smart journal voucher as shown below:
+- Page 4 journal table crop `d557_p04tbl.jpg`: Date, Particulars, Credit (Cr), Debit (Db). 31-01-2019. Telephone Expense A/c debit 2500/-. Telephone Expense Payable A/c credit 2500/-.
+- Page 4 header crop `d557_p04head.jpg`: Add New Financial Account Transaction. Business Location Hyper Drive. Transaction Number Hyp-CP00001. Date 28/01/2019. Transaction Amount 2,500.00.
+- Page 4 number crop `d557b_p04num.jpg` re-read: Business Location Hyper Drive. Transaction Number Hyp-CP00001.
+- Page 4 date crop `d557b_p04date.jpg` re-read: Date 28/01/2019.
+- Page 4 credit crop `d557_p04cr.jpg`: Transaction Amount 2,500.00. Money is coming out of this account. Financial account to credit (Cr) Petty Cash A/c (Hyper Drive). Select Cash Register 01 - Manager's Drawer. Closing Balance 50,000.00 Db. Cash Register Balance 50,000.00. Callout fragment ending `able` and `(Credit)`.
+- Page 4 balance crop `d557b_p04bal.jpg` re-read: Select Cash Register 01 - Manager's Drawer. Closing Balance 50,000.00 Db. Cash Register Balance 50,000.00.
+- Page 4 debit crop `d557_p04db.jpg`: Money is going into this account. Financial account to debit (Db) Telephone Expense. Closing Balance 0.00. Callout Expense account (Debit).
+- Page 4 narration crop `d557_p04narr.jpg`: Narration Being telephone Expense for the period of 01-01-2019 to 31-01-2019 payable to Vodafone. Pick Message. Callout Expense account (Debit).
+- Page 4 button crop `d557_p04btn.jpg`: Save & Print (F7). Save (F8). Cancel. A red arrow points at Save (F8).
+- Page 4 bullet crop `d557_p04bul.jpg`: Transaction Amount: Enter the Transaction Amount. Here in this example telephone bill is 2500/-. Financial Account to Credit (Cr): Select the payable account here. In this example I have selected Petty Cash Account. Financial Account to Debit (Db): Select the Expense account here. In this example I have selected Telephone Expense A/C. Narration: Enter the narration for the transaction you are recording in HDPOS smart this narration will be displayed in account ledger. Transaction Date: This will display your current system date. Click to change the transaction date.
+- Page 4 journal table credits Telephone Expense Payable A/c. The form crop credits Petty Cash A/c (Hyper Drive). The page 4 bullet says Petty Cash Account. Record all three. Do not reconcile.
+- Page 4 journal table date is 31-01-2019. The form date crop shows 28/01/2019. The example text says bill received on 10 Jan 2019. Record all three dates. Do not reconcile.
+- Page 4 form debit account crop shows Telephone Expense. The page 4 bullet says Telephone Expense A/C. Record both.
+- Page 5 step crop `d557_p05s.jpg`: 4. Click on Save. 5. You'll see the following transactions created in HDPOS Smart.
+- Page 5 journal table crop `d557_p05tbl.jpg`: 31-01-2019. Telephone Expense A/c debit 2500/-. Petty Cash A/c credit 2500/-.
+- Page 4 journal table credit particular is Telephone Expense Payable A/c. Page 5 journal table credit particular is Petty Cash A/c. Record both. Do not reconcile.
+- Page 5 filter crop `d557b_p05filt.jpg`: From 28/01/2019. To 28/01/2019. Apply Time Range unchecked. View Details. Show FA Transaction Documents unselected. Show FA Transactions selected. Show Related Transactions unchecked.
+- Page 5 company crop `d557c_p05co.jpg`: Select Company empty. Select BusinessLocation empty. Select Financial Account empty. Show FA Transactions selected.
+- Page 3 screenshot selects Show FA Transaction Documents. Page 5 screenshot selects Show FA Transactions. Record both.
+- Page 5 grid crop `d557b_p05r2.jpg`: headers Business Location, Transaction Type, Account Name, Transaction Date, Credit Amount, Debit Amount, Narration Text. First row Hyper Drive, Cash Payment, Petty Cash A/c (Hyper Drive), 28/01/2019 12:00 PM, credit 2,500.00, debit 0.00, narration Being telephone Expense for the period of 01-01-2019 to 31-01-2019 payable to Vodafone. Second row Hyper Drive, Cash Payment, Telephone Expense, 28/01/2019 12:00 PM, credit 0.00, debit 2,500.00, same narration. Side tiles Stock Transa… and Transfer Data. Search. Page 1.
+- The section title says journal entry voucher (JV). The page 5 grid crop shows Transaction Type Cash Payment on both rows. Record both. Do not reconcile.
+- Page 5 list time is 12:00 PM. Page 2 ledger Transaction Date time is 12:00 AM. Record both.
+- Unread: page 1 side-tile captions after the visible fragment. Page 1 search box after `financial accoun`. Page 3 search box after `financial trans`. Page 3 second screenshot To date after 28/01. Page 3 Select label after Select. Page 5 Total Records not visible in the opened crops. Toolbar icon captions unread. Live original not opened.
