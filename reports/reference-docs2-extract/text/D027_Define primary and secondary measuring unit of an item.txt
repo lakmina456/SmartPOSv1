@@ -1,0 +1,39 @@
+--- page 1 ---
+To deÕne primary and secondary measuring units, follow the steps below.
+1. Run HDPOS smart. Click on Set-Up button on the main invoice screen.
+2. From the 4 th page of Set-Up, click on Settings. Click on General.
+Define primary and secondary measuring unit of
+an item
+
+--- page 2 ---
+3. From General Settings, under “Secondary Measuring Unit section,
+Check the checkbox 'Use Secondary Measuring Unit'
+Select the secondary measuring unit that you want to use.
+Click on Apply.
+
+--- page 3 ---
+4. A Restart message will be shown to you as below. Click on Yes. The application will be restarted and you will see
+the main invoice screen of HDPOS smart.
+5. Go to Item Manager; deÕne an item for which you want to have 2 measuring units check the checkbox ‘Has
+Secondary Measuring Unit’ (OR) open that item in Edit mode and check the checkbox ‘Has Secondary Measuring
+Unit’. Click on Update.
+
+--- page 4 ---
+6. To make a Receive Item Entry for this item.
+Click on Add Receive Item Entry. Select the Item name.
+You will see the following screen. Enter the quantity you have received and click on OK.
+
+--- page 5 ---
+You will see the entered quantity values as shown below. Click on Save.
+The stock is shown as below.
+
+--- page 6 ---
+7. Make a sales invoice for this item by selecting it.
+When it is selected you will see the following screen.
+Change the quantities as required and click on OK.
+You will see the invoice as shown below. Click on Pay Now.
+
+--- page 7 ---
+Enter the amount to be paid and click on Save.
+
+--- page 8 ---

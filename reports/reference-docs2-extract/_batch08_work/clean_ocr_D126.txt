@@ -1,0 +1,8 @@
+===== p01 =====
+How to allow scanning of labels from current warehouse only? You may be having more than one warehouse for your business. You can restrict scanning of labels to only those that are available in the currently selected warehouse The steps to allow only the labels from currently selected warehouses to be scanned are as follows : 1 Run HDPOS smart and click on Set-Up button HDPOS va Hyper Drive Mobile Store Siteg167. Hyper Drive 2nd Cross, Sobha Apartment Road, Sarjapur ORR, Bengaluru. Karnataka, 560103 cash : HDMCR-OI - H H DPOS v2 unit 0.00
+===== p02 =====
+2. From the 4th page of Set-dp, click on Settings set-up ooo??o Welcome to Set-Up Please select function from the side functions t 3 In System Setting window, click on General setting.
+===== p03 =====
+00000 4. From General Setting window, click on Label tab. 5 Check Scanning with Label Allow only from current Warehouse checkbox. 6 Click on Apply Item
+===== p04 =====
+General Setting i Ask f. rabe Stack Sm???ing of md . to 'Ang When creating Sales Invoice for an item, user will get the option to select labels of only current warehouse. Note

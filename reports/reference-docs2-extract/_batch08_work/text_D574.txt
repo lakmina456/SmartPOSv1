@@ -1,0 +1,39 @@
+--- page 1 ---
+As owners of your business you may want to restrict your employees from selling 
+negative stock items.
+Follow the step below to know how to restrict your sta from selling negative stock 
+products .
+1. Run HDPOS smart. 
+2. From main screen click on Set-Up button.
+How to restrict your staff from 
+selling negative stock items?
+
+--- page 2 ---
+3. From 1st page of Set-Up click on Access Rights.
+4. From Access Rights screen, Right-click on the Functionality section of the 
+window, and click on Create New Group.
+5. Enter the Functionality Group Name in the Create Functionality Group
+window that shows below. 
+6. Click on Save button.
+
+--- page 3 ---
+7. Once your Functionality group is created you can now Drag-and-Drop the 
+functionalities from the functionalities list on to the group created. 
+For e.g. If you want to restrict access to Accept Negative Stock you can drag and 
+drop the functionality POSMain – Accept Negative Stock.
+Note: To know a speci.c functionality name hold the ALT key on your Keyboard 
+and mouse right click to copy the functionality name. You can then open notepad 
+and do a CTRL + V to paste/ know the functionality name.
+8. Now drag and drop the functionality group onto the login id for which you want 
+to restrict the access.
+
+--- page 4 ---
+9. You will notice a new row gets added to the bottom section of Access Rights 
+screen.
+10. Right click on the row that got added and select Do Not Allow Access. 
+11. You can now restart the application and login with the user for which you 
+restricted the access. 
+
+--- page 5 ---
+12. When you add an item, which is out of stock you will get Negative Stock 
+Warning Message with only an OK button.

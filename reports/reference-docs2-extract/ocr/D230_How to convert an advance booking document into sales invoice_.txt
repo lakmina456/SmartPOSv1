@@ -1,0 +1,12 @@
+===== p01 =====
+How to convert an advance booking document into sales invoice? Steps to convert an advance booking document into sales invoice are as given below: 1. Run HDPOS smart and click on Set-Up button. Hopos va Hyper Drive Grocery Store Site* 167. Hyper Drive Lane, Sobha Aoartment Road, ORR. Karnataka Hop-OS CR-OOOOI - 1 Item Hea weigh* unit Dews a Set-Up 0.00 2. From the Set-up screen, go to 5th page and click on Advance Booking button
+===== p02 =====
+*t-up 0000 e Welcome to Set-Up x Please select function from the side functions t 3. It will bring you to Manage Advance Booking screen a. Select the advance booking document that you want to convert into sales invoice. b. Click on Convert Advance Booking to Invoice button from the Manage Advance Booking window.
+===== p03 =====
+00000 x cream To WE2019 such 4. It will bring you to the Main screen where you have to click on Pay Now HOP0s Hyper Drive Grocery Store Ste#167 , Hyper Dove lane. Sabha Aoartment Road, ORR. Benandur, Karnataka CH-00001 -CRI TOogv TOOOt3 27 u 27. as a Set-up 287.31 5. If any Pending Amount is there then enter the amount to be paid and click on Save Invoice button
+===== p04 =====
+Date : 20052019 : 9.683.m 6.84 6.84 287 CGST22.5 sosT*2.5 Pe nding Advance Bookmg : 287.00 287.00 Note You can click on Save & Print button if you want to save it and give a print of sales invoice bill to the customer. 6. Ga to 5th page and click on Advance Booking icon. You can see the Is Closed status of Advance Booking Document entry as Yes for which you made a sales invoice.
+===== p05 =====
+00000 x cream To WE2019 such Vax G 7. Select this advance booking entry and click on Show Linked Documents button. 00000 x
+===== p06 =====
+8. You will see the following Advance Booking Manager screen, which shows the original advance booking entry ,edited advance booking entries(if there are any) and final sales invoice. Advance gmking From : Booking Advånce Hyp-ABOC001 'tvs •s the final saes To 241'05,2019 Bookinu Oate 22'OS/2019 03:02 PN Closed NO 287.00 287.00 •s the ong•na' advano? TOES 2

@@ -1,0 +1,177 @@
+--- page 1 ---
+                                                                                                                                                            
+                                                                                                                                              
+ 
+                                                                                                                                           HDPOS smart Tutorials 
+    
+                                                                                                  Hyper Drive Solutions Inc   |    Page 1 
+ 
+ 
+HDPOS smart provides stock management as one of its key features. Managing inventory or large 
+number of items is a critical requirement of any retail business. HDPOS smart provides many intuitive 
+ways of managing, tracking and correcting your stock.  
+ 
+HDPOS smart not only keeps accurate track of your inventory but also maintains the physical location 
+of your products in your stores / warehouse, so that, it is very convenient for you to physically locate 
+the product very quickly. 
+1. Type Manage Stock in the search filed and click on search. 
+2. From the search result click on Manage Stock. 
+3. This will bring you stock manager window. 
+ 
+4. As shown in above figure Manage Stock window has two main sections List of Warehouses 
+on the left side of manage stock and Warehouse wise Item Stock on the right.  
+ 
+5. In List of Warehouses you will see all the warehouses that you defined. You can see list of 
+items and their current system stock on the section of manage stock screen. 
+ 
+ How do I check my stock in HDPOS Smart 
+
+--- page 2 ---
+                                                                                                                                                            
+                                                                                                                                              
+ 
+                                                                                                                                           HDPOS smart Tutorials 
+    
+                                                                                                  Hyper Drive Solutions Inc   |    Page 2 
+ 
+Stock Drill Down 
+If you are running a retail business you will always find yourself in the need of viewing your inventory 
+in various different hierarchies. For Example: You may want to know what is the consolidated stock of 
+breakfast items in your retail shop or consolidated stock of kitchen ware, or consolidated stock of 
+women's clothing etc.  
+ 
+To view consolidated stock at different levels, Click on stock Drill Down in Manage Stock 
+window. 
+ 
+ 
+You will also want to break down this consolidated stock further at different levels. For example: You 
+may want to find out how your Smartphone stock is distributed over various different brands etc. 
+ 
+ 
+HDPOS smart will allow you to create many different views and many different hierarchy of 
+your inventory. 
+ 
+You can define as many views and labels of the hierarchy as you want and also change them 
+very easily at any point of time. 
+
+--- page 3 ---
+                                                                                                                                                            
+                                                                                                                                              
+ 
+                                                                                                                                           HDPOS smart Tutorials 
+    
+                                                                                                  Hyper Drive Solutions Inc   |    Page 3 
+ 
+ 
+HDPOS software offers you high end analytical tools to view consolidation of your stock in 
+many different ways. Not only that you can view your stock at hand in the hierarchy you 
+define, but also you can view your sales figures by these hierarchies as well. 
+ 
+This data analytical feature provided to you can be used to increase the efficiency of your 
+business. You can use these analytical tools to setup future offers and plan future purchases. 
+ 
+This procedure shows you how to check in-hand and physical in-hand 
+inventory for a specific item 
+ 
+HDPOS smart generates complete audit trail of any stock change in the system. Any stock correction 
+activity creates a document which can be used for inventory reporting. 
+Also provides you various ways to identify the mismatch if any between your physical stock and your 
+stock in database. 
+You can do this stock monitoring, “Stock Take", on smaller chunks of your inventory so that during 
+stock validation you do not need to disturb your daily billing operations. 
+ 
+HDPOS smart automatically updates the stock levels  
+ 
+When items are sold the appropriate stock levels are reduced from the inventory 
+ 
+ When new items are purchased the appropriate stock levels are increased. 
+However sometimes in business, you may find the stock shown in the HDPOS smart and physical 
+stock may vary because of various reasons.  
+I. 
+Operator Error 
+II. 
+Data Entry 
+III. 
+Theft 
+Then to make the system stock same as actual stock, you have to do stock correction. Stock Correction 
+helps you to correct system stock when there is mismatch in physical stock and system stock.  
+To check actual stock that is present in your store with System Stock that is recorded in HDPOS smart, 
+follow the steps below: 
+ 
+Select the warehouse whose stock you want to correct/check. Then click on Stock Correction 
+button from the toolbar. 
+
+--- page 4 ---
+                                                                                                                                                            
+                                                                                                                                              
+ 
+                                                                                                                                           HDPOS smart Tutorials 
+    
+                                                                                                  Hyper Drive Solutions Inc   |    Page 4 
+ 
+ 
+ 
+If you prompted with a message ‘Do you want to specify correct stock for selected items’ 
+click on „No‟. 
+ 
+You will see Stock Correction Document window as shown below. 
+ 
+ 
+ 
+ 
+Click on Create Excel Template button. You will see following screen, select the radio button 
+Simple Item Template. 
+ 
+ 
+Select the item template for stock correction and click on OK. Item Template with Batch, 
+select this template to correct batch items stock. 
+ 
+You will see an excel file opened with respective columns as per the selected template. 
+
+--- page 5 ---
+                                                                                                                                                            
+                                                                                                                                              
+ 
+                                                                                                                                           HDPOS smart Tutorials 
+    
+                                                                                                  Hyper Drive Solutions Inc   |    Page 5 
+ 
+ 
+ 
+Enter all items in your stock by scanning the barcode and enter numerical value 1 as actual 
+stock for all items. 
+ 
+ 
+Save this excel file and close it. 
+ 
+Come back to HDPOS smart. From Stock Correction screen, click on the Import Items 
+button. 
+ 
+ 
+ 
+ 
+Select the excel file saved and click on Open. 
+
+--- page 6 ---
+                                                                                                                                                            
+                                                                                                                                              
+ 
+                                                                                                                                           HDPOS smart Tutorials 
+    
+                                                                                                  Hyper Drive Solutions Inc   |    Page 6 
+ 
+        
+ 
+ 
+ 
+Once you see the message “Done Processing Excel file”. Click on Close. 
+       
+ 
+ 
+You can see the stock of items that have same barcode is summed up and added as Actual Stock. 
+ 
+In the excel sheet, I scanned the item with Barcode T00071-five times for which you can see 
+five entries with actual stock as 1. 
+ 
+ 
+ 

@@ -1,0 +1,76 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 1 
+ 
+Drill Down of quantities is made available in Main screen, Sales Invoice window, etc. To view the 
+quantity drill down, please follow the steps given below. 
+1. Run HDPOS smart. 
+ 
+2. From main screen select items. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+How to view quantity drill down? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 2 
+ 
+3. Click on Quantity Total. 
+ 
+ 
+4. The Sales Invoice Quantity Drilldown window displays the quantities of all the selected 
+items according to the categories and the user-fields defined in the selected category tree. 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 3 
+ 
+i. 
+Category Tree: The order in which the items are categorized is decided by the 
+category tree. The ‘Default’ category tree is selected automatically. You can choose 
+one among the different category trees defined. 
+ii. 
+Total Quantity: This displays the total quantity of all the items added to the invoice. 
+iii. 
+Show Next level: When this radio-button is selected, the next levels are displayed 
+along with their respective quantities. 
+iv. 
+Show item Under Selected Group: All the items in the selected level are displayed. 
+v. 
+Click on the 
+ button to see all user fields defined in your HDPOS smart.  
+For e.g. when I clicked on the category Salwaar Suit & Kurta, you can see the user 
+fields as shown below 
+ 
+ 
+Note: You can also see the quantity drill down in following screens. 
+ 
+Sales Invoice  
+ 
+Add Received Item Entry  
+ 
+View Received Item Entry  
+ 
+View Stock Transfer  
+ 
+Pictorial Billing 

@@ -1,0 +1,6 @@
+===== p01 =====
+How to see a list of Item Collections created from Item Manager? To see a list of collections created from Item manager, follow the steps below . 1. Run HDPOS smart. Click on the Set-Up button in the main screen. Hyper Drive Electricals 167, Hyper Drive Lane, 2nd Cross, Sobha Apartment Road, Sarjapur ORR Bellandur, Bengaluru, Karnataka, HDPOS Heid Set-up 0.00 2. Click on Items button on the 1st page of Set-up
+===== p02 =====
+00000 Welcome to Set-Up Please select function from the side functions t 3. In the Items screen, you will see number of Filters in the Tool Strip. Click on the button Show Collection List 00000 a Lightings VS s 503•ORE might Bath vanity ceiling Sin m 27 omtr FRLS toooz7 wire slack toorn Buk room 180mtr FRLS 17.00 12,650.00 TOCOL4 7,600-00 2,000-00 17.00 12,650.00 2+00.06 6,360.00 Emplo•'— R&hb
+===== p03 =====
+4 You can see the list of collections that are created.

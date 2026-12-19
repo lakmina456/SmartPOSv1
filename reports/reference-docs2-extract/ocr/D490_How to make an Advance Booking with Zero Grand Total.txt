@@ -1,0 +1,12 @@
+===== p01 =====
+How to make an Advance Booking with Zero Grand Total? To make an advance booking document with zero grand total, follow the steps below 1 Run HDPOS smart. From main page, click on Set-Up button. Total with HDPOS snwt V2 Hyper Drive Grocery Store Drive lane, SObha Sarjapur ORR, Bellandur, Bangalore. Karnataka CRG—r01- unit weight 2. From 4th page of Set-up click on Settings From System Setting screen click on Invoice. wth : Show set-up 0.00
+===== p02 =====
+000000 3 From Invoice Setting screen, under Totals section, check the 'Allow Invoice or Advance Booking with Zero Grand Totap and 'Allow Advance Booking Document with Zero Booking Amount" checkboxes a, Click on Apply button.
+===== p03 =====
+Invoice Settings Show fy ne*ve Ock when sales is than purchase when e iS t Oday C] tern to for it Mark pree % by Send to On Key Search Code n tem Narne Accept tern Name not f Ott FOS Main to - I C] Is Customer FU Cash use Price Invece to Cuomer Aways 5end tl SMS Invoice To customer Creo Card Fm 30th yr. 910 w Offa- Detail* t] Show Hold Note P" Dining Pane 5 Go back to main screen of HDPOS smart. Grid Stuya Measuring Coomn Shon MEP cclu•m Show in Totals Total Shcov Basic Nling q.-tityh •voice for total OR E03kjng Zero Total Bcoking Documen Wth Zero Bocking Amcn..nt P Settings Pop I * Chse knourt Invoice From Rou-vd Of to L 0.01 Apply Pddtional Tax Tax : &ply Aga-rzy Pant Pay n Pay Pop Up a. Add items for which you want to make an advance booking. b. Here you can add item(s) with zero sales price. (OR) c. You can add items and then give 100% discount/offer on them and make the total as zero. (OR) d. You can change the price of the items to zero only for this advance booking.
+===== p04 =====
+Hyper Drive Grocery Store Drive lane. Sabha Sarjapur ORR, Bellandur, Bangalore. Karnataka HDPOS—t gee Total unit unit 6. From Pay Now screen click on Save Booking (F7) button. Quantity jsr,ow [Mads Set-up I 0.00
+===== p05 =====
+0.00 : 2S,oeQ0ts to Cur— Pending Amo unl 0 00 Po-t 7. Enter the delivery date and delivery mode. If you want to give the item on exact date, then check the checkbox Exact Date Click on Advance Booking Delivery Details Deliver Dae Mode W06.Q01S04:15PM IO On aactDate Courier 8 You can check this advance booking document from 5th page of Set-up by clicking on Advance Booking 9 From Manage Advance Booking screen, you can see that invoice has been saved here.
+===== p06 =====
+Adm 000000 H vo-AB00002 25/06/201903:49 p" 27,'06.'2019 02:54 PM 25/06/2019 12457 03:47 02:51 330.00

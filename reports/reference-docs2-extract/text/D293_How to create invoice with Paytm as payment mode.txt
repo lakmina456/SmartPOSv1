@@ -1,0 +1,49 @@
+--- page 1 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 1 
+ 
+ 
+Once you have defined the Paytm payment mode, you can use the same while creating an invoice in 
+HDPOS.  
+The steps to create an invoice with Paytm payment mode are as below: 
+1. Run HDPOSsmart. 
+ 
+2. Add items to main invoice screen, and click on PayNow 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+How to create invoice with Paytm as payment mode? 
+
+--- page 2 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 2 
+ 
+3. Select Card as payment mode 
+ 
+ 
+4. Enter payment details 
+ 
+ 
+I. Amount: Enter the amount received 
+II. Payment Gateway: Select Paytm as payment gateway. 
+ 
+5. Click on Save Invoice/ Save and Print Invoice as necessary. 
+ 

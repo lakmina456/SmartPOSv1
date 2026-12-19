@@ -1,0 +1,45 @@
+--- page 1 ---
+HDPOS smart provides you the functionality to add a customer quickly from the main screen. To do that, follow
+the steps below.
+1. Run HDPOS smart.
+2. From main screen, enter + button in the customer selection Õeld.
+How to add new customer quickly in
+HDPOSsmart?
+
+--- page 2 ---
+3. You will get the screen of Add New Customer.
+By default cursor focus will be in First Name Õeld of the Customer.
+Enter the name and other details.
+Enter the mobile number and click on Save.
+4. If you want to add a customer only with mobile number, then in the Add New Customer screen, enter the
+phone number only.
+A message box will be shown to you as below. Click on Yes.
+Click on Save.
+
+--- page 3 ---
+Note:
+In case of creating new customers with only mobile number, you may want to have the cursor focus on
+Mobile Number Õeld.
+To change the cursor focus from First Name Õeld to Mobile Number Õeld, do the following setting.
+Go to 4th page of Set-Up, click on Settings.
+Click on General Setting button.
+Check the checkbox “Keep focus on Mobile Textbox for Customer”.
+Click on Apply.
+From the next time when you try to create a new customer from main screen, the cursor focus will be on
+Mobile Number Õeld in Add New Customer screen.
+
+--- page 4 ---
+5. If the mobile number entered in the customer selection Õled of main invoice screen does not match with any
+existing customer details, HDPOS smart will show you a message box as shown below asking for the creation of
+the customer with the entered mobile number.
+
+--- page 5 ---
+Click on Yes.
+Add New Customer screen will be opened with Mobile Number Õeld Õlled with the entered number.
+Click on Save to create the customer with this new number.
+
+--- page 6 ---
+6. You can see all customers those are created from the main screen from the customer manager as shown
+below.
+
+--- page 7 ---

@@ -1,0 +1,18 @@
+===== p01 =====
+How to do purchase return of many items with excel Upload? To do purchase return of many items with excel upload, follow the steps below. 1 Run HDPOS smart. From the Main Invoice Screen, select Set-Up Total with HDPOS snwt V2 Hyper Drive Grocery Store Drive lane, SObha Sarjapur ORR, Bellandur, Bangalore. Karnataka CRßS01 - weight 2. From the 2nd page of Set-up, select Create Purchase Returns Details button wth : unit 0.00 Purchase Return. From Purchase Return Manager screen click on
+===== p02 =====
+Retn 00000 0-9 CW06'201S O • Location Cud a Jo oe,W2d1S E Cue 3. You will see Purchase Return Details screen. a Check the checkbox Allow to return without GRN Number. b. Select the Warehouse in which items' stock is there. c. Select the supplier d. Click on Create Template button to create an excel template.
+===== p03 =====
+PurchaÆ Return Details GoC&y Süd GRN : Dtv-e Item N 17.20000 to GRN T—de Free Qtv/wcight Available Sto ck Seed GRN by Mae paid QtV atv/ Weigh paid eight ooo 9. 4. You will see a message box as shown below which gives you the location details of the excel template file that was created. Click on 0K. Your start up Import data file is created as 5. The excel template file will be opened with 3 columns in it- BARCODE, QUANTITY, RETURNFREEQUANTITY Enter the details of items that are to be returned and save the excel file and close it.
+===== p04 =====
+ItemGstForpurcka•.eReturnEntry — Menu v FomLAas Data x cut Calibri Cmd upgrade Q Click to find commands and 0/0 .00 — Cory Fo Painter GARCODE QUANTITY 'TOD002 'T00003 5 'TODOOZ T00005 T 00006 BIUEB-Ü- o-a-Q- RETURNF-REEQuAUTITY istG 6 Now go back to the purchase return details page and click "Upload Items" button You will see Open dialog box, where you need to select the excel file that got created in above step. Click on Open button.
+===== p05 =====
+Retum Details to GRN i. « users Otte modified Holil My Orga nite • hop Recent P Documents Music Gil su Hopos 5) customerD.t._2019-05-2911-42-o-743 11-u-53-898 1744-21-"7 Data 15-37-49-261 n e rnOata It e mList Fo 'P rde hunList H e rnList Fo ooo 9. 5/29,'2019 5/23/20191144 AM 5/29/2019 5:38 PM 5/29/2019 PM 6/5/2019 PM 6/5/2019 PM 618/2019 PM 6/8/2019 2:39 PM 1212 PM Type XLSX XLSX XLSX W XLSX W XLSX W ot ksheet worksheet XLSX W XLSX W Orksheet v lweig File orp 7 All the items from excel file will be added into Purchase Return grid as shown below. Click on Save button.
+===== p06 =====
+PurchaÆ Retum Details GoC&y Süd GRN : Dtv-e Item N IS 17.20000 to GRN T—de paid eight ooo Free Qtv/wcight IE18 Available Sto ck Seed GRN by Mae paid QtV qtV/ Weig h 127100 1271 m
+===== p07 =====
+Retum Details Süd GRN : GoC&y Dtv-e File Get Weight IS to GRN ooo Seed GRN by Mae paid QtV qtV/ Weig h 1259 m 1259 m 8 If there are pending amount that needs to be cleared for the supplier, you will see the following screen, where it will show all pending GRN's and associated amount. Check the GRN that are pending and click on 0K.
+===== p08 =====
+Adjust G RN Other Pending Amount Clear Other Pending Amount : GRN Number pending GRN Hvp-R00009 Current P ayable Amount : Date 07/06/7013 Current Returnable Amount Amount 170200.00 Ad j u 1,271.00 Adjusted Amo unt charop 0.00 1,771 oo Adjusted ReWmabIe Amount: 9, Click on Save and you can see the Purchase Return Entry created as shown below.
+===== p09 =====
+Retn 00000 0-9 Cud a CW06'201S O • E Cue

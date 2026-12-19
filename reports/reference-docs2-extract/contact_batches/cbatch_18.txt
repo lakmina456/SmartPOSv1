@@ -1,0 +1,28 @@
+D492_How to make an invoice with your choice of invoice number and date|1
+D493_How to make an Invoice with Zero Booking Amount in HDPOS smart|2
+D494_How to make and convert an appointment into a sales invoice|2
+D495_How to make bulk changes to items in HDPOS smart|3
+D496_How to make changes in an existing Sales Invoice|2
+D497_How to make Cheque Payment through Journal Voucher|2
+D498_How to make Dine-In invoice  for a customer|1
+D499_How to make HDPOS smart  GST compliant|1
+D500_How to make invoice of customer items|2
+D501_How to make items as inactive in bulk|1
+D502_How to make label number compulsory for sales invoice|2
+D503_How to make label number compulsory for sales return|2
+D504_How to make partial payment to Supplier in HDPOS lite|1
+D505_How to make payment to selected supplier from GRN Manager|2
+D506_How to make payment to supplier through cheque|1
+D507_How to make Received Item Entry of items with tax structure using basic price ra|1
+D508_How to make Sales Invoice of items with tax structure using basic price range in|1
+D509_How to make sales return by bank transfer|1
+D510_How to manage BOM of items for Garment store in HDPOS smart|2
+D511_How to manage changes in gold price|2
+D512_How to manage dump stock (wastage)|1
+D513_How to manage logins for multiple companies|2
+D514_How to manage mismatch amount in my cash register|2
+D515_How to manage separate price list for sales as per Business Location|1
+D516_How to manage supplier cheque(s) in HDPOS smart|3
+D517_How to manage TCS on Sale of Goods in HDPOS smart|2
+D518_How to manage workflow of customer item|2
+D519_How to mark a cheque as cleared|2

@@ -1,0 +1,14 @@
+===== p01 =====
+How to add opening balance in cash register? To add opening balance in cash register, please follow the steps below, with Run HDPOS smart. 1. From Main Screen click on Set-Up HDPossnwt v2 Hyper Drive Grocery Store Site/167, Hyper Dnve lane, Sobha Apartment Sarjapur ORR, Bellandur, Bangalore, Karnataka HDPos„-.-t n CRGSOI - unit weight with 2. From 2nd page of Set-up. select Financial Accounting 903k 0.00
+===== p02 =====
+Set-up 00000 Cud Welcome to Set-Up Please select function from the side functions t 3. Select Petty Cash Account of your business location and click on Edit Financial Account from Manage Financial Accounts window.
+===== p03 =====
+Acæts 0 0000 Cud pet-ty Cash Olive petty Adjust nt sto ts Auto Auto rated 3 Enter the opening balance amount and click on the drop down next to the Opening Balance field and select Db
+===== p04 =====
+Edit Financial Account Name : PettyCashA'c kno Petty Cash Account kcoLnt Search Code ' FAI Azcol.n Type : @ Once C) Proft and Loss kem*e Account Nane - Petty Cash A/c (HD FnJis) Sdect Business Locon For Balmce: Opening Bdance 3 .OWOO Select Cai Regi<« Date . 01/04/2019 12:00AM User Feld Lid FA Felds 5 Select the cash register in which you want to add Opening balance and click on Update to record the opening balance.
+===== p05 =====
+Edit Financial Account Name : PettyCashA'c kno Petty Cash Account kcoLnt Search Code ' FAI Azcol.n Type : @ Once C) Proft and Loss kem*e Account Nane - Petty Cash A/c (HD FnJis) Sdect Business Locon For Balmce: Opening Bowe 3,000.00 Select Cai Regi<er 01 - Manager's Drawer W04/20191200 AM Date User Feld Lid FA Felds 6. Now to view the opening balance of the cash register: a. Go to Cash Register from the 1st page of Set-Up_ b.SeIect the cash register for which you have added opening balance c.Ciick on View Cash Register Transaction from Manage Cash Register tool strip.
+===== p06 =====
+Cuh 00000 stw c RGso: CRG cash 0.00 7. This will open the Cash Register Transaction screen where you can see the opening balance added to your cash register as Balance Adjustment. cut, Cuh . 06,'W2016 ü• 05,w201s 4.30000 sub osh Cash Total : Debit Total : Net Debit 7800m 3500, 00 Bala or/C4,'2019 i2:oc AN 04/06/2019 05:46 05/06/2019 AN Type Adjustment cash Transferred sales Cash Transferred 3,000.00 4, eco.oo 3,000.00 0-00 500.00 HDAdmirv HOAdmin to HOF-•roooooz Note Closing Balance of todays date will be opening balance of next day
+===== p07 =====
+Cæh Cuh ing Bala oate : ostD6Q019 4,ecotÆ Transaction Type ing Bala 05/'W201S : 4.gocm sub credit Amount Total : Debit Total : Net Total Debit Amount oco N amt n

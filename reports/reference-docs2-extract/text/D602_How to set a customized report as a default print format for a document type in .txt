@@ -1,0 +1,125 @@
+--- page 1 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 1 
+ 
+ 
+To set a customized report as a default report in HDPOS smart, follow the steps below. 
+1. Run HDPOS smart. Click on Set-up button from Main Screen. 
+ 
+2. Go to 1st Page, click on Business Location icon. In Manage Business Location 
+window, select shop name and then click on Edit Business Location. 
+ 
+How to set a customized report as a default report 
+in HDPOSsmart? 
+
+--- page 2 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 2 
+ 
+3. From Document Settings section in Edit Business Location window select Printer 
+settings.  
+ 
+4. To add/edit printer setting, click on 3 dotted button 
+ next to printer setting 
+filed. You will see Manage Printer setting window as shown below with default 
+printer settings.  
+ 
+5. In Manage Printer Setting click Add Printer Setting 
+  
+ 
+ 
+ 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 3 
+ 
+6. In Add Printer Setting window enter Printer Setting name and click on Create. 
+ 
+  
+ 
+Edit Printer Setting  
+ : You can edit printer setting. 
+ 
+Delete Printer Setting  
+ : You can delete selected printer setting.  
+   Note: You cannot delete system printer setting. 
+ 
+Clone Printer Setting 
+ : You can create copy of selected printer setting  
+ 
+Show All Business Location  
+ : You can see all the business locations on 
+which selected setting has applied. 
+7. Select the printer settings added in Step 6 and from right section Manage Printer 
+Settings select the document type for which you want to attach a customized 
+report as shown below. Here I have selected Sales Invoice as document type. 
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 4 
+ 
+8. Click on Edit Report Format  
+ . 
+9. From Edit Report Format click on three dotted button next to Report Format 
+filed.  
+ 
+10. You will see the Select Report Def screen, type the customized report name in the 
+search box and click on Search. 
+ 
+11. Select that report and click on OK. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 5 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 5 
+ 
+12. Click on Update. 
+ 
+13. Click on OK in Manage Printer Setting. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 6 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 6 
+ 
+14. Click on Update button in Edit Business Location.  
+ 
+15. Follow the above steps to set customized report to other document types. 
+ 
+ 
+ 

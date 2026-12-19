@@ -1,0 +1,51 @@
+--- page 1 ---
+Label number is a unique code which includes set of letters and digits. Adding a label to an item is just like
+providing it a unique identiÕcation.
+To add one or more labels for an item, follow the steps given below.
+1. Run HDPOS smart.
+2. Click on Set-up.
+How to add one or more Label headings for an
+Item?
+
+--- page 2 ---
+3. From the 1st page of Set-Up, click on Items.
+
+--- page 3 ---
+4. Click on Add Item toolbar button.
+
+--- page 4 ---
+5. Enter Item details:
+
+--- page 5 ---
+a. Enter the name.
+b. Enter the Category of item.
+c. Click on Has Label check box. On checking, a Label Headings text box will be displayed beside it.
+d. Enter one or more Label Headings separating them with semi colon [;] .
+e. Enter the pricing and other details as necessary.
+f. Click on Create.
+Note: Once a Label Heading is added to an Item, label numbers can be added from Main screen of HDPOS
+smart, Pay Now, GRN and Label Manager also.
+6. From the 3rd page of Set-Up, select Label.
+
+--- page 6 ---
+7. Click on Add Label toolbar button.
+
+--- page 7 ---
+8. Add details to create label
+a. Company Name: Enter the Company name here. Every label that is created in HDPOS smart is associated with
+a company.
+b. Warehouse Name: Enter the name of Warehouse in which items are placed.
+c. Item Name: Enter the Item Name for which you want to add label numbers. If Item has no label headings then
+only one column Label Number is shown in the grid.
+d. Current Stock: This will display the current stock of the selected Item.
+e. Quantity: Enter the number of labels to be created for the item.
+f. Click on Create Label button.
+
+--- page 8 ---
+9. Enter the label numbers for both headings.
+
+--- page 9 ---
+10. Click on OK.
+11. You can see the labels that were added as below.
+
+--- page 10 ---

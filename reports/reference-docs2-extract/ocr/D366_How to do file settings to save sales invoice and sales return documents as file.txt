@@ -1,0 +1,16 @@
+===== p01 =====
+How to do file settings to save sales invoice and sales return documents as file in HDPOS Smart? HDPOS smart allow you to save the sales invoices and sales return for further reference of the data either in the .xml format or in the pdf. By default the sale invoice will be saved in pdfformat if you didnt mention the type of format So follow the steps to set the file settings according to the requirement: 1. Run HDPOS smart. 2, Click on Set-Up
+===== p02 =====
+HDPOS V2 Hyper Drive Grocery Store Drive lane. Sabha Sarjapur ORR, Bellandur, Bangalore. Karnataka HDPOS—t cnh : CA-00001 - CRI 3. From the 1 st page of Set-Up, select Business Location Quantity jsr,ow [Mads Set-up I 0.00
+===== p03 =====
+Set-up 00000 Mae _ Welcome to Set-Up Please select function from the side functions t 4. From Manage Business Location, select the business location to setup file settings and click on Edit Business Location,
+===== p04 =====
+00000 Mae _ Shop ; 00001 5 From File Setting section of Edit Business Location, check the check box Save Invoice as File and fill the required details
+===== p05 =====
+Edit DOS Shop Name for for a' cry Country mace of Loc&ion TIN esc LBT No CSTN'. Regiar*ion Savice Tn GSTNO. Select I--b•per Dive Grocery *ore Grocery 3554122638 Drive lane Sabha SNjapu ORR. aangalore .91-804271 7700 29AIJKN47*322Z5 Grocery Goods once sold rd be taken 7 days sales Settings Seti•-g SMS Emai S*ti-g Email Template Pddtionel S4tings Pint Print Famot Stye_SMS yper Grocery to zint m-y tO Number second receas to O 90 ck Seting to a spec'S Warehouse to keep deæ± nvoices Re Seein g Save as File GST Tax ( 13) file Template . Save Sales ss Fie File Template Select the invoice report format. Provide the path where you want to save invoices report. • Here in the below example I have provided the following path to save the file: or if you do not need an number you can just provide the path and file as Note: Here Invoice (user specified) stands for name of the file and [InvNumberJ stands for invoice number and is auto populated by the application. Example: File will be saved as Invoicehyp-lNV0001. If you want to save the file in xml format then after providing path add .xml Example: • Follow the same steps to save sales return document as a file. 6 Click on update 7. Go back to the main billing window and make an invoice, select pay now to precede payments.
+===== p06 =====
+HDPOS v2 Hyper Drive Grocery Store Drive lane. Sabha Sarjapur ORR, Bellandur, Bangalore. Karnataka HDPOS—t cnh : CA-00001 - CRI with '0000' Zespri Quantity 00 jsr,ow [Mads Swati-i Set-up I 589.00 8. Select the payment mode and click on Save or Save &Print Invoice.
+===== p07 =====
+Date : to Cur— 50m CGST'2.5 0.74 COST e 6 3.43 rastes 23.52 2-5 SGST06 3.43 589.00 Pending Amo unl Po-t 589.00 0 00 g. Now go to the path you have specified to save the file, you will see the file saved with details provided Com uter W7PrcSPI InvoiceFiIe Search jn Organize • Include in library Share with New folder Favorites Desktop Downloads Recent Places Desktop Libraries Documents Music Pictures 81 Subversion HDIII 1 item Name @ InvoiceHyp-1NvOC03i Date modified 5/27/2019 12:20 PM Adobe Acrobat 37
+===== p08 =====
+

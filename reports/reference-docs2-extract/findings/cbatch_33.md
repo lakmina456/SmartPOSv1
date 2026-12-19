@@ -1,0 +1,141 @@
+# cbatch_33 visual findings
+
+Investigation only. Every page image for D506 through D510 was opened. Screenshot amounts below were re-checked on cropped page images. Live original and SmartPOS were not opened.
+
+## D506 How to make payment to supplier through cheque
+- pages looked: 3/3
+- contacts: 1
+- topics: SUPPLIER_PAYMENT, CHEQUE
+- Title: How to make payment to supplier through cheque?
+- To make payment to supplier through a cheque, follow the steps below:
+- 1. Run HDPOS smart. Click on Set-Up button from Main Screen. Sample Hyper Drive Grocery Store, Invoice # Hyp-I00023, Date 04/06/2019, Login HDAdmin, Cash Register CRGS01 - CRGrocerySto. Total 0.00.
+- 2. Go to 1st page. Click on Make Payments icon to open the Manage Payment to Supplier screen. Click on Add Make Payment button from the tool strip.
+- 3. You will see Make Payment to Supplier screen as shown below.
+- a. Select the supplier for payment.
+- b. You will see all pending GRNs of selected supplier in the grid below.
+- c. Select the GRNs for which you want to clear the pending payment by checking the check boxes beside them.
+- d. From the Payment Detail section, click on Cheque.
+- i. Enter the Amount.
+- ii. Enter the Cheque Number.
+- iii. Enter the Bank Branch.
+- v. Enter the Bank Account.
+- v. Select the Cheque Date.
+- vi. If you want to print cheque then check the checkbox Print Cheque and
+- vii. Select Cheque Printer.
+- e. You will see the pending and payable amount as shown in the screen.
+- f. Click on Save.
+- The step list uses v twice. There is no iv.
+- Page 2 manager title Make Payments. From Date 10/06/2019 To Date 10/06/2019. Show In Date Range unchecked. Columns Supplier Payment Number, Date, Creator, Paid Amount, Name, Payment Mode, Note. Total Records : 0. Side tile Make Paym... is marked.
+- Make Payment To Supplier page 3: Select Business Location Hyper Drive Grocery Store, Payment Number Hyp-SP00007, Date 10/06/2019. Select the Supplier Allen Brothers Wholesalers, Supplier Email shankarm@abc.com, Send Email To Supplier unchecked, Supplier Sms 2200000012, Send Sms To Supplier unchecked, Current Advance Amount 0.00, Clear Other Pending Amount unchecked, Total GRN Pending Amount 11,800.20, Current Payable Amount 0.00, Other Pending Amount 0.00, Show Pending Cheques unchecked. GRN Info rows both checked: Payment Due Date 15/07/2017, Number Of Days Due 695, Total Amount 21,053.83, Pending Amount 295.00, Adjusted Amount 295.00, Adjusted Balance Adjust Balance, Supplier Invoice Date 15/07/2017, GRN Number Hyp-R00003, Goods Received Date 15/07/2017, Supplier Invoice Number ABW-I12; Payment Due Date 25/07/2017, Number Of Days Due 685, Total Amount 11,505.20, Pending Amount 11,505.20, Adjusted Amount 11,505.20, Supplier Invoice Date 25/07/2017, GRN Number Hyp-R00005, Goods Received Date 25/07/2017, Supplier Invoice Number ABW-I12. Total Pending 11,800.20, Selected Amount 11,800.20, Pending After This Payment 0.00, Pending in Selected Payable Amount 0.00. Cheque tab: Amount 11,800.20, Cheque Number 1100221, Select Bank Branch SBI, Select Bank Account 535587, Print Cheque unchecked, Cheque Date 10/06/2019, Cheque Printer Microsoft XPS Document Writer. Cheque : 11,800.20, Total of All Payment Modes 11,800.20, Advance Amount in Current Payment 0.00. Save & Print (F5), Save (F8), Cancel.
+- 295.00 + 11,505.20 = 11,800.20. The first GRN Total Amount is 21,053.83, and only 295.00 of it is pending.
+- unread: none
+
+## D507 How to make Received Item Entry of items with tax structure using basic price range
+- pages looked: 4/4
+- contacts: 1
+- topics: GRN, TAX_STRUCTURE, DISCOUNT
+- Printed title: How to make Received Item Entry of items with tax structure using basic price range in HDPOSsmart?
+- This tutorial will help you in making Received Item Entry for the items with tax range applied. You will see how the taxes get applied automatically with the change in basic purchase price of the items. The changes of Items price can be due to the impact of either Price Change or giving discount.
+- In this tutorial we are considering that the tax is defined as such if the Items Basic Purchase Price is below 1000 then GST 5% i.e. CGST 2.5% and SGST 2.5% (In State) or IGST 5% (Out State) will be applied and if the Basic Sales Price for the Item is greater than 1000 then GST 12% i.e. CGST 6% and SGST 6% (In State) or IGST 12% (Out State) will get applied.
+- The rule sentence switches from Basic Purchase Price to Basic Sales Price.
+- To make Received Item Entry of items with tax structure using basic price range, follow the steps below:
+- 1. Run HDPOS smart.
+- 2. From main invoice screen, click on Set-Up. Sample Hyper Drive Fashions, Invoice # Hyp-I00001, Date 09/09/2017, Login HDAdmin, Cash Register 01 - Manager's Drawer. Total 0.00.
+- 3. From 1th page of Set-Up, click on Received Items. Then click on Add Simple Received Item Entry toolstrip button as shown below. The printed step says "1th page". The manager window title is Received Item Manager. From Date 09/09/2017 To Date 09/09/2017. Show Only Pending and Show Only Held unchecked. Grid empty.
+- 4. In New Received Item Entry screen, select the supplier from whom you have purchased the items. Now add the items that you have purchased. New Received Item Entry: Select Business Location Hyper Drive Fashions, State Code Karnataka - 29, Received Item Entry Number Hyp-R00001, Date 09/09/2017, Received Items On Date 09/09/2017, Receive items with existing Purchase Order unchecked, Supplier Gwalior Fashion House, Payment Terms 30 days, Supplier Invoice Date 09/09/2017, Godown Hyper Drive Fashions. Row 1 T00041 Srasa Black Flared Skirt M, Received Paid Qty/Weight 1, Measuring Unit Qty, Item Unit Price Before Tax 1,050.00, Item Level Discount Percent 0, Invoice Level Discount Percent 0, SubTotal Before Tax 1,050.00, Tax Name In State GST. Number of Packages 1.00. Discount On Total Before Tax unchecked. Discount Percent 0.00 selected, Discount Flat 0.00, Invoice Discount Amount 0.00, Current Advance With Supplier 0.00, Additional Charges 0.00, Apply For Effective Price unchecked. Place of Supply Karnataka - 29, In State. Use Item Level Tax checked. SubTotal Before Tax 1,050.00, Total Tax Amount 126.00, SubTotal 1,176.00, Round Off Adjustment Amount 0.00, Total Amount 1,176.00, Use Supplier Advance Amount 0.00. Save, Hold, Save In Draft (Shift+D), Pay In Cash, Save & Print (F5), Save (F8), Cancel.
+- 5. To see the taxes that got applied click on "Show Tax Structure Detail" toolstrip button. Show Tax Definition: Item Name Srasa Black Flared Skirt M, Barcode T00041, Total Price Before Tax 1,050.00, Total Tax 126.00, Total Price After Tax 1,176.00, Unit Printed MRP 1,652.00, Basic Unit Price Before Discount 1,050.00, Basic Unit Price After Discount 1,050.00, Item Discount Amount 0.00, View Tax Definition. Rows Base Amount 1,050.00 Tax Name CGST 6 Tax Base 1050 Tax Percent 6.00 Tax Amount 63.00; SGST 6 Tax Base 1050 Tax Percent 6.00 Tax Amount 63.00.
+- 6. To give discount click on Apply Discount on Items toolstrip as shown below. Enter either discount amount or discount percent that you have got from the supplier and click on OK button. Apply Discount On Selected Items: Selected Item(s) Amount Detail Total Before Tax 1,050.00, Total Tax Amount 126.00, Total Amount 1,176.00. Discount Detail: Discount On Total Before Tax unchecked, Apply Discount on Amount 1,050.00, Discount Flat 105.00, Discount Percent (%) 10 selected, OK (F8), Cancel.
+- 7. After the discount got applied, you will see the changes in the tax that is being applied. Show Tax Definition: Total Price Before Tax 945.00, Total Tax 47.25, Total Price After Tax 992.25, Unit Printed MRP 1,652.00, Basic Unit Price Before Discount 1,050.00, Basic Unit Price After Discount 945.00, Item Discount Amount 105.00. Rows CGST 2.5 Tax Base 945 Tax Percent 2.50 Tax Amount 23.63; SGST 2.5 Tax Base 945 Tax Percent 2.50 Tax Amount 23.63. Invoice row Item Unit Price Before Tax 1,050.00, Item Level Discount Percent 10, Invoice Level Discount Percent 0, SubTotal Before Tax 945.00, Tax Name In State GST.
+- 8. Click on Save button. Totals after discount: Number of Packages 1.00, Discount Percent 0.00, Invoice Discount Amount 0.00, SubTotal Before Tax 945.00, Total Tax Amount 47.25, SubTotal 992.25, Round Off Adjustment Amount 0.00, Total Amount 992.25, Use Supplier Advance Amount 0.00. Arrow points at Save (F8).
+- Before discount, basic price 1,050.00 is above 1000 and the tax shown is CGST 6 and SGST 6. After the 10 percent discount, basic price after discount is 945.00 and the tax shown is CGST 2.5 and SGST 2.5. 10 percent of 1,050.00 is 105.00. 1,050.00 minus 105.00 is 945.00. 23.63 + 23.63 = 47.26, while Total Tax is 47.25.
+- unread: none
+
+## D508 How to make Sales Invoice of items with tax structure using basic price range
+- pages looked: 3/3
+- contacts: 1
+- topics: SALES_INVOICE, TAX_STRUCTURE, SPOT_DISCOUNT
+- Printed title: How to make Sales Invoice of Items with tax structure using basic price range in HDPOSsmart?
+- This tutorial will help you in making Sales Invoice for the items with tax range applied. You will see how the taxes get applied automatically with the change in basic sales price of the items. The changes of Items price can be due to the impact of either Price Change, by giving Spot Discount, by applying discounted offers or Price List being applied.
+- In this tutorial we are considering that the tax is defined as such if the Items Basic Sales Price is below 1000 then GST 5% i.e. CGST 2.5% and SGST 2.5% (In State) or IGST 5% (Out State) will be applied and if the Basic Sales Price for the Item is greater than 1000 then GST 12% i.e. CGST 6% and SGST 6% (In State) or IGST 12% (Out State) will get applied.
+- To make Sales Invoice of Items with tax structure using basic price range, follow the steps below:
+- 1. From main invoice screen, add all the items for which Tax Structure is applied. Click on Pay Now button. Sample Hyper Drive Fashions, Invoice # Hyp-I00001, Date 09/09/2017, Login HDAdmin, Cash Register 01 - Manager's Drawer. Row T00041 Srasa Black Flared Skirt M, Qty / Weight 1, Measuring Unit Qty, Unit Price with Tax 1,652.00, Total with Tax 1,652.00. Total 1,652.00, Discount Included 0.00, Quantity Total 1, Customer Anamika Deshpande. Bottom: Use Item Level Tax checked, Invoice Level Tax, In State selected, Out State, Place of Supply Karnataka - 29. Offer panel text: There are no offers applied to the selected item. Arrow points at Pay Now (F8).
+- 2. In Pay Now screen, under Tax Details section you will see taxes being applied for the item. Pay Now Invoice Number Hyp-I00001, Invoice Date 09/09/2017, Customer Anamika Deshpande, Available Credit Limit 50,000.00, Customer Email anamika_dehpande@xyz, Customer Mobile Number 9000000001. Total Before roundoff 1,652.00, Roundoff Amount 0.00, Total 1,652.00, Quantity Total 1, Number of Items 1, Discount Included 0.00, Tax Included 177.00. Tax Details CGST 6 88.50, SGST 6 88.50. Pending Amount 1,652.00, Total Received Amount 0.00, Returnable Balance 0.00.
+- 3. Now give spot discount percentage on the Invoice total by clicking on Add Spot Discount button as shown below. Enter the either Discount amount or Discount Amount that you want to give for the Invoice and click on OK. Add Spot Discount Details: Add Spot Discount for Total Invoice Bill amount, Invoice Discount, Discount Amount 0.00, Discount Percentage (%) 40, Apply Discount After Tax unchecked, Apply Discount Before Tax checked, Discount Amount, Discount Percentage, Current Invoice Amount Before Tax 1,475.00, Current Invoice Amount After Tax 1,652.00, Total Discount Amount 722.75, New Invoice Amount 929.25, Reason for Discount, OK (F8), Cancel. Pay Now behind the dialog still shows Tax Included 177.00 and Tax Details CGST 6 88.50, SGST 6 88.50.
+- 4. After the discount getting applied, you will also see change in taxes that got applied. Enter the amount received and click on Save Invoice. Pay Now after discount: Total Before roundoff 929.25, Roundoff Amount 0.00, Total 929.25, Quantity Total 1, Number of Items 1, Discount Included 722.75, Tax Included 44.25. Tax Details CGST 2.5 22.13, SGST 2.5 22.13. Amount Received 929.25, Pending Amount 0.00, Cash : 929.25, Total Received Amount 929.25, Returnable Balance 0.00. Arrow points at Save Invoice (F8).
+- 1,652.00 minus tax 177.00 is 1,475.00, which matches Current Invoice Amount Before Tax. 40 percent of 1,652.00 is 660.80. The dialog Total Discount Amount is 722.75, and 1,652.00 minus 722.75 is 929.25. After discount, 22.13 + 22.13 = 44.26, while Tax Included is 44.25. Before discount the basic amount 1,475.00 is above 1000 and tax is 6 plus 6. After discount the invoice amount is 929.25 and tax is 2.5 plus 2.5.
+- unread: none
+
+## D509 How to make sales return by bank transfer
+- pages looked: 4/4
+- contacts: 1
+- topics: SALES_RETURN, BANK_TRANSFER
+- Title: How to make sales return by bank transfer?
+- Sometimes customers return the items they purchased and the sales return entries should be recorded in HDPOS smart. To make a sales return by bank transfer in HDPOS smart, follow the steps below.
+- 1. Run HDPOS smart. From main screen click on Set-Up button. Sample Hyper Drive Grocery Store, Invoice # Hyp-I00023, Date 04/06/2019, Login HDAdmin, Cash Register CRGS01 - CRGrocerySto. Total 0.00.
+- 2. From 1st page of Set-Up, click on Sales Return. Set-Up welcome text: Welcome to Set-Up. Please select function from the side functions to. The sentence is cut off. Tile caption Sales Returns.
+- 3. From Sales Return Manager screen Click on Add New Sales Return tool strip button. Window title Sales Returns. From Date 11/06/2019 To Date 11/06/2019, Show In Date Range unchecked. Columns Business Location, Sales Return Number, Date, Sales Invoice Number, Total Item Qty, Return Amount, Return Reason, Customer Code. Total Records : 0.
+- 4. In New Sales Return screen:
+- From Select Invoice section, select the Invoice Number for which customer wants to make a return.
+- i. You can select the item that customer wants to return from Select Item section.
+- ii. You can click on Add All Items from Invoice button to add all items if customer wants to return every item in that invoice.
+- iii. Allow to return without Invoice Number checkbox: You can check this checkbox if you want to make a sales return entry without invoice number.
+- Warehouse: You can select any warehouse while doing a sales return. The returned item will be added to this warehouse. This will be useful in situations like - customer wants to return an item bought in one location in another location.
+- Customer Name: Select a customer for whom you want to return the money.
+- Item(s) will be added to the grid with all its details.
+- i. You can change the quantity of item to the quantity how many the customer wants to return by clicking on Change Quantity F2.
+- Select Return by Bank Transfer option from the given options to return the amount to customer.
+- Click on Accept.
+- Return by Bank Transfer.
+- 1. By selecting this option you will return the amount through bank transfer.
+- 2. When you select this button, the following window will be opened for you.
+- Enter details of the bank branch name and bank account.
+- Click on OK.
+- Page 3 is text only. The New Sales Return screen and Bank Detail window are on page 4.
+- Page 4 New Sales Return: Select Business Location Hyper Drive Grocery Store, Allow to Return Without Invoice unchecked, Sales Return Number Hyp-SR00010, Date 11/06/2019, Customer Sowmya Raj, Outstanding Balance 0.00, Select Invoice Invoice Number Hyp-I00005, Warehouse Hyper Drive Grocery Store, Customer Email sowmya@xyz.com, Send email unchecked, Customer Mobile Number 1100000015, Send SMS unchecked. Options: Issue StoreCredit, Return Cash, Issue GiftCard, Issue Cheque, Bank Transfer selected, Save Advance Amount. Row 1 T00043 Omega Dhokla Stand 4 Plate DS4P 1 Set, Basic Unit Price 463.26, Basic Tax 83.75, Tax Type Out State, Tax Percent blank in the crop, Unit Price 549.00, Qty/Weight 1 / 1.0. Overlay Bank Detail: Select Bank Branch Citi Bank, Select Bank Account 10567890014 (B-Citi Bank) A/c, Transfer Date 11/06/2019, OK. Additional Tax Amount 0.00, Freight Charge 0.00, Packing Charge 0.00, Total Amount 549.00, Round Off Amount 0.00, Grand Total 549.00, Subsidy Amount 0.00, Customer Pending Amount 0.00, Bank Transfer Amount 549.00. Buttons View Sales Invoice, Sales Tax Detail, Change Quantity F2, Change Price F3, Remove Item F4, Show/Hide Taxes F11, Accept & Print (F5), Accept (F8), Cancel. Numbered callouts 1 through 6 mark invoice, bank transfer, item, customer, bank amount and OK.
+- 463.26 + 83.75 = 547.01, while Unit Price is 549.00.
+- unread: none
+
+## D510 How to manage BOM of items for Garment store in HDPOS smart
+- pages looked: 7/7
+- contacts: 2
+- topics: BOM, GARMENT, GRN, MAKE_AND_BREAK, STOCK
+- Printed title: How to manage BOM of Items for Garment store?
+- Many a times in Garment business, you purchase an Item containing set of Items where a set may contain items of different colors, sizes etc. To handle such situations, HDPOS smart has a feature called BOM, with which you can easily specify the number of Items containing in the set.
+- To manage BOM of Items, follow the below steps:
+- Step 1: Define BOM for an item.
+- 1. Run HDPOS smart and click on Set-Up button. Sample Hyper Drive Fashions, Invoice # Hyp-I00024, Date 18/04/2018, Login HDAdmin, Cash Register 01 - Manager's Drawer.
+- 2. From the 1st page of Set-Up, select Items and click on Add Item button. Manage Items rows include Wasa Black Flared Skirt M T00041 and Wasa Red Flared Skirt L T00052.
+- 3. From the Add New Item screen, enter the Item Name and select the Category. Name U.S. Polo Assn. 3 pcs set, Item Unique Name U.S. Polo Assn. 3 pcs set, Item Group Name U.S. Polo Assn. 3 pcs set, Category Kids.
+- 4. From the Item Attributes section, check the checkbox HasBOM. Visible attributes include Is Active checked, Is Purchased checked, HasBOM, Is Auto Make, Is Auto Break, Is Sortable Item, Has Manual Batch, Has Auto Batch, Need To Print Barcode Sticker checked, Allow to purchase on eShop when not in stock checked.
+- 5. Once HasBOM checkbox is checked, BOM button will be enabled. Click on BOM button. HasBOM is checked and an arrow points at the BOM button.
+- 6. From BOM Management screen, select item by Item Name/Barcode/Search code for BOM.
+- 7. The items will be listed in the grid and enter the quantity required for the BOM. BOM Management: Barcode T00163, Item Name U.S. Polo Assn. 3 pcs set, Category Kids. Line under the barcode: 1.00 Qty of U.S. Polo Assn. 3 pcs set Contains Following List of Items. Rows U.S. Polo Assn. Black3-4 Y T00161 Quantity 1 Qty, Sal. Unit Purc. Price 495.38, Last Purchase Price 495.38, Is AutoBreak No, Has BOM No, Item Level Basic Purchase Price 495.38, Item Level Basic Sales Price 856.19; U.S. Polo Assn. Blue3-4 Y T00162 Quantity 1 Qty, Sal. Unit Purc. Price 495.38, Last Purchase Price 495.38, Item Level Basic Purchase Price 1,486.14, Item Level Basic Sales Price 2,568.57; U.S. Polo Assn. Pink3-4 Y T00133 Quantity 1 Qty, Sal. Unit Purc. Price 495.38, Last Purchase Price 495.38, Item Level Basic Purchase Price 495.38, Item Level Basic Sales Price 856.19. Making Cost Labour Charge 0.00, Packaging Charge 0.00, Total Making Charge 0.00. From BOM Purchase Price: Purchase Price including making cost 2,476.90, Profit Margin 0.00 %, Suggested Basic Sales Price 2,476.90. From BOM Basic Sales Price: Basic Sales Price including making cost 4,280.95, Discount 0.00 %, Suggested Basic Sales Price 4,280.95. Weight 0. Current Basic Sales Price 2,568.57. OK, Cancel. Text under the grid: All values below are for '1' unit of current item with Barcode : T00163.
+- Here in the above example, 1 qty of U.S Polo Assn 3pcs set will have 3 different items of 1 qty of black, blue and pink color.
+- 8. After filling all the details in the Add item screen, click on Create.
+- Note: Here the Item for which Item attribute 'HasBOM' is checked will be the parent item and the items added in BOM management screen will be the child items to its parent item.
+- Purchase Price including making cost 2,476.90 equals 495.38 + 1,486.14 + 495.38, using the blue item's Item Level Basic Purchase Price 1,486.14 rather than its Sal. Unit Purc. Price 495.38. Basic Sales Price including making cost 4,280.95 equals 856.19 + 2,568.57 + 856.19. Current Basic Sales Price 2,568.57 matches the blue child's Item Level Basic Sales Price.
+- Step 2: Create GRN for the item
+- 9. From the 1st page of the Set-Up, select GRN and click on Add Simple GRN. GRN Manager From Date 18/04/2018 To Date 18/04/2018. Rows Hyper Drive Fashions Hyp-R00008 31/07/2017 03:26 PM; Hyp-R00007 30/07/2017 04:41 PM; Hyp-R00006 24/07/2017 03:39 PM.
+- 10. From New GRN window: Select the item and enter the Received paid Qty/Weight. Select Supplier and Warehouse. Click on Save. New GRN: Select Business Location Hyper Drive Fashions, State Code Karnataka - 29, GRN Number Hyp-R00010, Date 18/04/2018, Received Items On Date 18/04/2018, Supplier Gwalior Fashion House, Payment Terms 30 days, Supplier Invoice Date 18/04/2018, GST Purchase Category Input, Warehouse Hyper Drive Fashions. Row 1 T00163 U.S. Polo Assn. 3 pcs set, Received Paid Qty/Weight 5, Measuring Unit Qty, Item Unit Price Before Tax 1,486.14, Item Level Discount Percent 0, Invoice Level Discount Percent 0, SubTotal Before Tax 7,430.70. Number of Packages 5.00. SubTotal Before Tax 7,430.70. Total Amount 7,430.70 is visible on the full page. Arrow points at Save (F8).
+- GRN unit price 1,486.14 times 5 equals 7,430.70. 495.38 times 3 equals 1,486.14. The BOM purchase price including making cost was 2,476.90, not the GRN unit price 1,486.14.
+- 11. You can see the stock of the item in the Manage Stock module. From the 1st page of Set-Up, select Manage Stock. Search for the item and you will see the stock present. Manage Stock selected warehouse Hyper Drive Fashions-Stock Correction. Row T00163 U.S. Polo Assn. 3 pcs set Quantity 5 Sales Measuring Unit Qty.
+- Step 3: Create Break document.
+- 12. From the 2nd page of the Set-Up, select Make and break. Page 2 tiles include Warehouses, Item Locations, Cheques, Transfer Cash, Financial Acco..., Financial Trans..., Make & Break, Settings. Welcome to Set-Up. Please make your selection from the left side
+- 13. From Make and Break Manager, click on Add New Break.
+- 14. Select the item with BOM by Item Name/Barcode/Search code. The item will list in the grid. New Break: Warehouse Hyper Drive Fashions, Made Date 18/04/2018. Row T00163 U.S. Polo Assn. 3 pcs set, Available Qty 5.00, Quantity 5.00. Buttons Change Quantity F2, Remove Item F4, Print Barcode Sticker F12, OK (F8), Cancel. The full page shows Make And Break Number Hyp-M00001 and Date 18/04/2018.
+- 15. Click on quantity and Change Item Quantity window will appear.
+- 16. Enter the Quantity and click on Change. Change Item Quantity: Code T00163, Name U.S. Polo Assn. 3 pcs set, Quantity 5, Change (F8), Cancel.
+- 17. Click on OK button from New Break window.
+- 18. Now if you check Stock, the quantity will be increased for the BOM items and the Parent item stock will get reduced by the quantity used in Break document. Manage Stock rows: T00163 U.S. Polo Assn. 3 pcs set Quantity 4 Qty; T00161 U.S. Polo Assn. Black3-4 Y Quantity 5 Qty; T00162 U.S. Polo Assn. Blue3-4 Y Quantity 5 Qty; T00133 U.S. Polo Assn. Pink3-4 Y Quantity 5 Qty.
+- GRN stock was 5. Break quantity is 5.00. Parent stock after the break is shown as 4, not 0. Each child is shown as 5.
+- Note: In case if in your business you receive items of Parent Item having child items of varying quantity. i.e The child item quantity varies on every purchase of the parent item. In this case, after creating GRN of the parent item, you will have to change the BOM definition of the parent item before creating Break document.
+- 19. From the 1st page of the Set-Up, click on the items and from Item manager select the item and edit the item. Manage Items row U.S. Polo Assn. T00163 Sales Price 2,568.57 MRP 2,568.57 Qty. Child rows Black3-4 Y T00161 899.00 899.00 Qty; Blue3-4 Y T00162 899.00 899.00 Qty; Pink3-4 Y T00133 899.00 899.00 Qty.
+- 20. From the Edit Item screen, click on the BOM from Attribute section and the BOM manager screen will be displayed. Change the Quantity as required.
+- 21. Click on OK. BOM Management child quantities, confirmed on a zoom of the quantity column: T00161 Quantity 2 Qty, T00162 Quantity 3 Qty, T00133 Quantity 1 Qty. Sal. Unit Purc. Price remains 495.38 on each row. Item Level Basic Sales Price remains 856.19, 2,568.57 and 856.19. From BOM Purchase Price including making cost 2,972.28, Suggested Basic Sales Price 2,972.28. From BOM Basic Sales Price including making cost 5,137.14, Suggested Basic Sales Price 5,137.14. Current Basic Sales Price 2,568.57.
+- 2 + 3 + 1 = 6. 495.38 times 6 = 2,972.28, which matches the updated purchase price including making cost. Sales 2 x 856.19 + 3 x 2,568.57 + 1 x 856.19 = 10,274.28, which does not match 5,137.14. 2 x 856.19 + 1 x 2,568.57 + 1 x 856.19 = 5,137.14, but the zoom shows blue quantity 3, not 1. Item manager sales price for each child is 899.00, which is not the BOM sales price.
+- 22. Click on Update from Edit Item screen.
+- 23. Go to 2nd page of Set-Up, click on Make and Break and click on Add New Break.
+- 24. From New Break screen, select the item and change the quantity as required. Click on OK. New Break row T00163 U.S. Polo Assn. 3 pcs set Quantity 5.00. Full page shows Make And Break Number Hyp-M00002, Date 18/04/2018, Warehouse Hyper Drive Fashions, Made Date 18/04/2018. Arrow points at OK (F8).
+- 25. Now the stock will be managed accordingly. Manage Stock rows: T00163 U.S. Polo Assn. 3 pcs set Quantity 3 Qty; T00161 U.S. Polo Assn. Black3-4 Y Quantity 10 Qty; T00162 U.S. Polo Assn. Blue3-4 Y Quantity 15 Qty; T00133 U.S. Polo Assn. Pink3-4 Y Quantity 5 Qty.
+- After the first break the children were 5, 5 and 5 and the parent was 4. The second break quantity is 5.00. With BOM quantities 2, 3 and 1, breaking 5 would add 10, 15 and 5. The final child stocks 10, 15 and 5 match a break of 5 from child stock 0, not from child stock 5. Parent stock 3 does not match 5 received minus 5 broken, and does not match 4 minus 5.
+- unread: none

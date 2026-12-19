@@ -1,0 +1,69 @@
+# cbatch_45 visual findings
+
+Investigation only. Every page image named below was opened. Small screenshot figures were re-checked on cropped page images. Live original and SmartPOS were not opened. Brand names below are quoted from the original tutorial pages; SmartPOS reports must not copy HDPOS branding.
+
+## D540 How to receive items form customers for service and repair
+- pages looked: 6/6
+- topics: CUSTOMER_RECEIPT, CUSTOMER_ITEM, SERVICE_REPAIR, BILLABLE_ITEMS, USED_UP_ITEMS, WAREHOUSE
+- text extract: LOW_TEXT, 2015 chars, letter_ratio 0.0119. The text file is binary. Classify CUSTOM_FONT even though the page images show readable step text. Step wording below is taken from the page images, not from the binary extract.
+- File: How to receive items form customers for service and repair_.pdf
+- Title on page 1: How to receive items form customers for service and repair?
+- Filename and title both use form, not from.
+- Intro on page 1: To receive customer's item, you need to follow below steps:
+- 1. Run HDPOS smart. Click on Set-up button from Main Screen.
+- Page 1 store crop: logo text HD Fashion Tailor. Store HD Tailoring & Alteration Shop. Address: #64 , Green Glen Layout, Shobha Apartment Road,Bellandur, Bangalore, Karnataka, 560123. Invoice # : HDTA-I00012.
+- Page 1 invoice/date crop: invoice fragment 00012. Date : 31/05/2019. Alt+B, Alt+I, Alt+T.
+- Page 1 header crop: Login : HDAdmin. Cash Register : CRT001 - CRTailoring. Search Code. Search with Stock. Alt+T. Grid headers: S No., Barcode, Item Name, Qty / Weight, Measuring Unit, Unit Price with Tax, Total with Tax. Change Quantity F2. Remove Item F4. Show Stock. Hold Invoice F6. Pick Held Invoice F7. Cancel Invoice F10. The original toolbar brand text HDPOS smart v2 is on the screenshot and must not be copied into SmartPOS.
+- Page 1 amount crop: Total : 0.00.
+- Page 1 totals crop: Discount Amount : 0.00. Quantity Total : 0. Customer empty. Sales Executive empty. Express Pay (F5). Pay Now (F8). Estimate (F11). Save & Print Estimate. Set-Up is arrowed on the page image.
+- 2. Go to 4th Page, click on Customer Receipt icon. From Manage Customer Receipt screen, click on Add Customer Receipt button.
+- Page 2 date crop: page circle 5 selected. From Date : 31/05/2019. To Date : 31/05/2019. Apply Date unchecked.
+- Page 2 total crop: Total Records : 0. Grid empty. Columns on the page image: Customer Receipt Number, Customer Name, Customer Code, Date, Mobile Number, Email, Received By. Side tiles visible on the page image include Settings, Estimates, Deliveries, Data Movement, Make Plans, Customer Items, Customer Receipts, SMS, Databases, Access Requests, Schedules, AMC Management, Tax Structure, Companies, CR Sessions, Balance Sheet, Backup Database, Restore Database, Dashboard, Go Back To Main Screen, About Us.
+- 3. Enter the customer name and click on Add Customer Item to add the item details that you are taking from customer for service.
+- Page 2 form crop, window New Customer Receipt: Select Business Location : HD Tailoring & Alteration Shop. Customer Receipt Number : HDTA-CR00014. Date : 31/05/2019. Customer : Shalini Mohan. Customer Email : shalini@abc.com. Send email to Customer unchecked. Customer Mobile Number : 9100000016.
+- Page 2 show crop: same customer, email, and mobile. Send email to Customer unchecked. Send sms to Customer unchecked. Show Images unchecked.
+- Page 2 bottom crop: Note empty. Pick Message. Change Quantity F2. Number of Receipts to Print : 1. Save & Print (F5). Save (F8). Cancel. The crop also shows Total Quantity : 0.00 and Total Amount : 0.00 at the top.
+- 4. Enter the name, description, instructions, and notes. You can see all the customer item user fields are populated in the screen of Customer Receipt. Enter the details for all customer item user fields.
+- Page 3 top crop, window New Customer Item Details: Customer Name : Shalini Mohan. Item Code : CI00014. Auto-Generate. Name : Dress Material. Description : Dress Material 3 pieces. Instruction : Stich a Kurta and salwar. Pick Message.
+- Page 3 location crop: Business Location : HD Tailoring & Alteration Shop. Warehouse : HD Tailoring & Alteration Shop. This tutorial uses Warehouse, not Godown.
+- Page 3 notes crop: left-cut. Visible fragment ends with Customer collect after 15 days. The full label start is cut. Do not invent the missing first letters.
+- Page 3 measurement crop: tabs User Field List, Attachments, Customer User Field List, Customer Attachments, WorkFlow. Type : Cotton Threads. Neck Design : Design 24. Lingering Required unchecked. Salwar Color : Green. Color : Green. Kurta Color : Green. Shoulder Length : 14 m.
+- Page 3 totals crops: Total Quantity : 0.00. Total Amount : 0.00. Two crops agree. Billable Items grid empty. Columns on the page image: Warehouse, Item code, Item Name, Price, Qty.
+- Page 3 lower screenshot on the page image: Billable Items selected. Used Up Items. Barcode empty. Lower totals on the page image read Total Quantity : 0.00 and Total Amount : 0.00. The lower totals crop agrees.
+- 5. As stitching needs to be done on Customer's Item, you may want to add some buttons, thread and take stitching charges from the customer. These extra items need to be attached to the Customer's Item.
+- 6. There are two options available for adding extra items in Customer's item.
+- a. Billable Item: Items are used for billing and stock also reduces from respective warehouses.
+- b. Used up Items: Only stock will reduce from respective warehouse and these items are not added on main screen for billing.
+- 7. To attach these extra items to Customer's Item, either you click on Add button or you can add these items through item name or by scanning through barcode.
+- Page 4 add screenshot on the page image: plus button arrowed. Barcode red and empty. Item Name red and empty. Grid empty. Totals crop: Total Quantity : 0.00. Total Amount : 0.00.
+- 8. Select the items from Item Manager screen that opens. Click on OK.
+- Page 4 checkbox crops: Show All unchecked. Show Inactive Items Only unchecked. Show Images checked. Show Purchase Price unchecked.
+- Page 4 category crop: Category Name rows Laces; Ribbon & Tape; Ropes; Services, selected orange and red-boxed; Sewing Machine & Parts; Tailoring Materials; Threads; Zippers.
+- Page 4 category total crop: Total Records : 10.
+- Page 4 items crop: Sewing Cushion Cover Stitching with work T00061 MRP 799.00. Stitching charge of salwar suit T00055 MRP 450.00, selected and red-boxed. Stitching of Men's Kurta Payjama T00059 MRP 549.00. Stitching of Men's Shirt T00056 MRP 499.00. Search Code cells empty. Sale Price column header is cut. Sale price values are unread.
+- Page 4 item total crop: Total Records : 9. OK arrowed. Cancel.
+- 9. After these items are added to Customer's Item, the quantity for each item you added is by default 1.
+- You can also change the quantity of any attached item, select that item and click on Change Quantity button. Change the quantity as you want.
+- If you want to change the price of any attached item, select that item and click on Change Price button. Change the price as you want.
+- The default quantity 1 above is step text on page 4. It is not a crop-read cell value.
+- 10. After adding all items, click on Save.
+- Page 5 top crop: Customer Name : Shalini Mohan. Item Code : CI00014. Auto-Generate. Name : Dress Material. Description : Dress Material 3 pieces. Instruction : Stich a Kurta and salwar.
+- Page 5 measurement crop: Type : Cotton Threads. Neck Design : Design 24. Lingering Required unchecked. Salwar Color : Green. Color : Green. Kurta Color : Green. Shoulder Length : 14 m.
+- Page 5 attached-item row crop: Warehouse header visible, warehouse cell value cut. Item code T00055. Item Name cut as Stitching char... Price 450.00. Qty header visible and left-cut as Qua. The quantity cell is unread. Later quantity crops hit the Color fields and missed the Qty cell.
+- Page 5 attached totals crop: Total Quantity : 1.00. Total Amount : 450.00. Save (F8) is arrowed on the page image.
+- 11. Customer item will get populated in New Customer Receipt screen. Click on Save or Save& Print.
+- Page 5 receipt form crop: Select Business Location : HD Tailoring & Alteration Shop. Customer Receipt Number left-visible as HDTA-CR0001, with a red arrow covering the rest. Date : 31/05/2019. Customer : Shalini Mohan. Customer Email : shalini@abc.com. Send email to Customer unchecked. Customer Mobile Number : 9100000016. Send sms to Customer unchecked. Show Images unchecked. Do not invent the digit hidden by the arrow.
+- Page 5 receipt number crops, including an inverted crop: same left-visible fragment HDTA-CR0001 and the red arrow. Ending unread.
+- Page 5 receipt grid crop: Customer Item Code CI0001. Item Name Dress Material. Quantity 1.00. Type Cotton Threads. Neck Design Design 24. Lingering Required 0. Salwar Color Green. Color Green.
+- Page 5 bottom crop: Change Quantity F2. Number of Receipts to Print : 1. Save & Print (F5). Save (F8) arrowed. Cancel.
+- 12. You can see the customer receipt that was saved with all details as shown below.
+- Page 6 page-circle crop: green 1, green 2, green 3, red 4, green 5. Selected page is 4, not 5.
+- Page 6 date crop: green 5 at the left edge. From Date : 31/05/2019. To Date : 31/05/2019. Apply Date unchecked.
+- Page 6 first-row dedicated date crop stayed blurry on the orange row and is not used.
+- Page 6 row crops, first three rows: HDTA-CR00014 Shalini Mohan C00006 31/05/2019 01:25 PM 9100000016 shalini@abc.com Received By HDAdmin, selected orange. HDTA-CR00013 Anamika Roy C00009 07/09/2016 05:04 PM 9100000019 anamika@abc.com HDAdmin. HDTA-CR00012 Shalini Mohan C00006 07/09/2016 04:42 PM 9100000016 shalini@abc.com HDAdmin. Two row crops agree on the first-row date 31/05/2019 01:25 PM.
+- Page 6 row crop, next six rows: HDTA-CR00011 Keshav Kumar C00004 07/09/2016 04:37 PM 9100000013 keshav@abc.com HDAdmin. HDTA-CR00010 Kashish Gupta C00005 07/09/2016 04:27 PM 9100000012 kashish@abc.com HDAdmin. HDTA-CR00009 Shalini Mohan C00006 07/09/2016 04:23 PM 9100000016 shalini@abc.com HDAdmin. HDTA-CR00008 Shilpa Rao C00010 07/09/2016 04:19 PM 9100000020 shilpa@abc.com HDAdmin. HDTA-CR00007 Reshma Sultan C00001 07/09/2016 03:27 PM 9100000015 reshma@abc.com HDAdmin. HDTA-CR00006 Johny S C00003 07/09/2016 03:10 PM 9100000011 johny@abc.com HDAdmin.
+- Page 6 row crop, last five rows: HDTA-CR00005 Natasha Shankar C00007 06/09/2016 10:47 AM 9100000017 natasha@abc.com HDAdmin. HDTA-CR00004 Shilpa Rao C00010 05/09/2016 01:00 PM 9100000020 shilpa@abc.com HDAdmin. HDTA-CR00003 Rahul Jain C00008 05/09/2016 12:05 PM 9100000018 rahul@abc.com HDAdmin. HDTA-CR00002 Shalini Mohan C00006 05/09/2016 11:43 AM 9100000016 shalini@abc.com HDAdmin. HDTA-CR00001 Anamika Roy C00009 05/09/2016 11:15 AM 9100000019 anamika@abc.com HDAdmin.
+- Page 6 total crop: Total Records : 14.
+- Screenshot disagreements, recorded and not reconciled: page 2 receipt number HDTA-CR00014; page 5 receipt-number crops show only HDTA-CR0001 with the arrow covering the rest. Page 5 item-detail Item Code CI00014; page 5 receipt grid Customer Item Code CI0001. Page 2 manager Total Records : 0; page 6 Total Records : 14. Page 6 From/To filter is 31/05/2019 with Apply Date unchecked, while older list rows are dated 05/09/2016, 06/09/2016, and 07/09/2016. Store spelling on this PDF is Alteration; D539 uses Alternation. This PDF uses Warehouse; D539 uses Godown.
+- Logic shown by the steps and crops: customer receipt is opened from Set-Up page 4 Customer Receipt, a customer item is added with name, description, instruction, notes, and user fields, extra billable items are attached from Item Manager and are used for billing and stock reduction from the warehouse, used-up items reduce stock without billing, attached quantity defaults to 1 in the step text, quantity and price can be changed, and Save or Save& Print stores the receipt.
+- unread: page 5 attached-item quantity cell; page 5 Customer Receipt Number digits hidden by the arrow after HDTA-CR0001; page 4 sale prices; page 3 notes label start; page 5 warehouse name on the attached row; live original not opened.

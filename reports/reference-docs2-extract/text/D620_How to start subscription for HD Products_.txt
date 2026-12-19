@@ -1,0 +1,40 @@
+--- page 1 ---
+Create your Account for subscription
+If you are a new user of HDPOS products you need to Õrst create your account by Õlling details in Sign Up
+form.
+How to start subscription for HD Products?
+
+--- page 2 ---
+After Õlling all the details, click on Sign Up option. You will then receive an email with a link to set the password
+for your account.
+
+--- page 3 ---
+Clicking on the link received in your email will open the below screen. Enter the password and click on Set
+Password.
+Your account will get successfully created.
+Make your first purchase by creating a
+new subscription.
+
+--- page 4 ---
+Login to the website with your login credentials. Click on Subscription option from the left menu. Click on
+Create New Subscription.
+Select either Monthly or Yearly checkbox depending on the subscription cycle you want to purchase. Select
+the product by clicking on “Add to Subscription” option, the selected product will get added in Payment
+Summary on the right-hand side. You will see the subscription number and the expiry date of your
+subscription cycle.
+After adding the required product, click on Start Subscription to make the payment for your subscription.
+Select the payment option and enter the payment details. Click on Pay Now.
+After the payment is successfully processed, you will see the below message.
+
+--- page 5 ---
+View your Subscription and Sales
+Invoice
+You can see your subscription in the subscription list. To view the product detail of your subscription, click on
+View option.
+View Subscription page will get opened. You can see the products that you have purchased for your
+subscription. Click on Subscription list to go back.
+Click on Sales Invoice option from the left menu to view your Sales Invoice. You can download the invoice in
+PDF format by clicking on Download option. You can also receive the invoice in your email by clicking on Email
+option.
+
+--- page 6 ---

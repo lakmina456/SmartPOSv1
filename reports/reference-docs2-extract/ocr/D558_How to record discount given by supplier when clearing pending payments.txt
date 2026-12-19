@@ -1,0 +1,10 @@
+===== p01 =====
+How to record discount given by supplier when clearing pending payments? Many times when we are clearing our pending supplier's payments our suppliers may give us a discant for paying a lump sum amount or simply because uve insisted for a discount. In this document we will see how to record such transactions in HDPOS. Follow the steps mentioned below: 1 Run HDPOS smart. Click an the Set-Up button on main screen.
+===== p02 =====
+Drive ORR 2 Select Make Payments from the 1st page of Set-Up_ 3. From Manage Make Payments screen tool strip, click on Add button. 00000 4. You will see the Make Payment to Supplier screen. a. Select the supplier whose payment you want to clear. b. You will see all pending GRN details in the grid below.
+===== p03 =====
+c Select the invoices which you want to clear There are 3 tool strip buttons to select the pending GRN entries. Select All Invoices: ay clicking on this button will select all entries. unselect All Invoices: By clicking on this button will deselect all entries. Invert Selection: By clicking on this button the selection will be inverted. d. Click on Discount Tab. e. Enter the Flat discount ar discount percent. f. If you Select Discount Flat you can specify a fixed discount value. g. You can select any of the other payment modes to clear the baiance shown in 'Total Selected Payable Amount'.
+===== p04 =====
+h. If you select Discount Percentage, once you enter the value discount will get calculated on Total Selected Payable Amount' i. Balance amount can be paid through any other payment modes.
+===== p05 =====
+j. Click an Save.

@@ -1,0 +1,6 @@
+===== p01 =====
+How to assign Credit Limit to a Customer? HDPOS smart v2 Tutorials Credit limit is a limit which you give to your customer within which they can make credit purchases at your store. In HDPOS smart you can assign credit limit to customer by following the below Steps. 1. Run HDPOSsmart. 2. From the Main Screen select Setup. gopos n Hyper Drive Grocery Store S.te4167, Drrve lane. Sobha Apartrn«mt Road, Sarjapur ORR, Bellandur, Bangalore. Karnataka HOPOS Login Hcumin cæh : CQ-omo' - seeuao a 0,00
+===== p02 =====
+3. Go to Customers Module. 0000 90. HDPOS smart v2 Tutorials Welcome to Set-Up Please select function from the side functions t 4. From 'Manage Customer' tool strip select 'Add Customer'. 00000 a
+===== p03 =====
+HDPOS smart v2 Tutorials 5. In the Add Customer screen that opens enter the required details and go to the Credit Limit / FA section. Here you will need to uncheck the Use System Default Credit Limit and enter the required Credit Limit. 6. Click on Save to save the Customer with the given credit limit.

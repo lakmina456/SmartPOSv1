@@ -1,0 +1,78 @@
+--- page 1 ---
+ 
+ 
+ 
+HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 1 of 4 
+ 
+ 
+ 
+Names of offer types that are provided for users in HDPOS smart: 
+1. Buy X Get Y Free 
+2. Discount on Category 
+3. Discount on Invoice Amount 
+4. Discount on Category Quantity per quantity 
+5. Discount on Item 
+6. Free Item on Invoice 
+HDPOS smart provides you the option of editing the names of the above offer types. 
+To edit the name of an offer type, follow the steps below. 
+1. Run HDPOS smart. Click on the Set-Up button in the main screen. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+How to edit the name of an offer type? 
+
+--- page 2 ---
+ 
+ 
+ 
+HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 2 of 4 
+ 
+ 
+2. From the Set-Up screen, go to 3rd page and click on Offers. 
+ 
+ 
+3. From Offer Manager Screen, click on Add New Offer button. 
+ 
+ 
+4. You will see the screen o f Add New Offer as shown below. Click on the 3-dotted button beside the 
+Offer Type field.
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 3 of 4 
+ 
+ 
+5. You will see the screen of Manage Offer Type screen.  
+ 
+Select an offer which you want to edit. 
+ 
+Click on Modify Offer Type button in the tool strip. 
+ 
+6. Enter the new name for selected Offer Type and click on OK. 
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 4 of 4 
+ 
+ 
+7. Click on OK. 
+ 
+ 
+8. Continue to define the offer by providing all other necessary details. 
+ 

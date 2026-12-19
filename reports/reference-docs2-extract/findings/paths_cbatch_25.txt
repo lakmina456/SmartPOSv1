@@ -1,0 +1,23 @@
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D690_What are default business location printer settings in HDPOS smart\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D691_What are the characteristics of HDPOS smart in offline(disconnected) mode\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D692_What are the settings to make sure cust...s defined as unique for all customers_\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D692_What are the settings to make sure cust...s defined as unique for all customers_\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D693_What can be done if I get registration window on opening the software even thoug\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D694_What do I need to do to start sending SMS _ using SMS Dongle\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D694_What do I need to do to start sending SMS _ using SMS Dongle\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D695_What happens to corresponding Purchase Order (PO) when my GRN is on hold\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D695_What happens to corresponding Purchase Order (PO) when my GRN is on hold\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D696_What is a collection of items and how to create it in HDPOS smart_\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D696_What is a collection of items and how to create it in HDPOS smart_\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D696_What is a collection of items and how to create it in HDPOS smart_\c03.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D697_What is Computer ID and where do I find it\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D698_What is the default user id_ password and how to change the same\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D699_What is the default username and password\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D700_What is the difference between Auto Batch and Manual Batch\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D701_What needs to be checked if the client if the client is not working and giving e\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D702_What to do when you forget the password of HDPOS smart\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D703_While creating the sales invoice in disconnected mode getting error _Document nu\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D704_Work as Disconnected Client toolbar button is not available\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D704_Work as Disconnected Client toolbar button is not available\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\OLD1_How to know how many loyalty points a customer has_v2\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\OLD2_How to lock POS screen during cash register session\c01.jpg

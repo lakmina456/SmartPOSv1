@@ -1,0 +1,47 @@
+--- page 1 ---
+HDPOS smart allows for providing ‘manual discount’ on items while creating an invoice. When using a manual
+discount, other discounts and oàers cannot be used.
+For using manual discount, appropriate settings need to be done in HDPOS.
+STEP 1: Change settings to allow manual discount
+1. Run HDPOSsmart, and Click on Setup.
+Apply manual discount on an item in a sale
+transaction
+
+--- page 2 ---
+2. From the 4th page of setup, click on Settings.
+
+--- page 3 ---
+3. Click on Invoice.
+
+--- page 4 ---
+4. Click on Page 2.
+
+--- page 5 ---
+5. Check the Use only Manual Discount checkbox.
+
+--- page 6 ---
+6. If any active oàers are available, a message is displayed informing you about the same. Click on OK.
+7. Disable all oàers, and repeat steps 1 to 5.
+8. Click on Apply.
+
+--- page 7 ---
+STEP 2: Using Manual Discount in Invoice
+1. Add items to invoice screen.
+
+--- page 8 ---
+2. Select an item for which a discount is to be allowed.
+3. Click on Apply Manual Discount toolbar button.
+
+--- page 9 ---
+4. Enter the discount value – either an amount or a percentage to be applied either on the basic price of the item,
+or the price after tax.
+
+--- page 10 ---
+5. Enter a note for the discount, if needed.
+6. Click on OK
+7. Repeat Steps 1 to 5 to apply discount for more items.
+8. Proceed with the billing.
+NOTE: To cancel the manual discount applied on an item, click on manual discount toolbar button after selecting
+the item, and click on Cancel Discount.
+
+--- page 11 ---

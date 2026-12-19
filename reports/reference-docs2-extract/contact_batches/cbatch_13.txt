@@ -1,0 +1,28 @@
+D349_How to delete a package|1
+D350_How to delete multiple sales invoices|2
+D351_How to delete Sales Invoice|2
+D352_How to Determine the Label Number of Missing Item|3
+D353_How to do a Partial Sales Return|2
+D354_How to do bulk edit of customers details|2
+D355_How to do bulk upload of employees in HDPOS smart|3
+D356_How to do bulk upload of item_s reorder quantity|2
+D357_How to do Close Database in HDPOS smart|3
+D358_How to do container stock transfer from one warehouse to another warehouse in HD|1
+D359_How to do data entry in HDPOS smart in Hindi language|3
+D360_How to do data entry in HDPOS smart in marathi language|3
+D361_How to do data entry in HDPOS smart in Tamil language|3
+D362_How to do email settings for different transactions in HDPOS smart|3
+D363_How to do excel upload of complete item details|4
+D364_How to do excel upload of price list in HDPOSsmart|2
+D365_How to do excel upload of Suppliers into HDPOS smart|3
+D366_How to do file settings to save sales invoice and sales return documents as file|2
+D367_How to do Financial Account Settings|2
+D368_How to do Loading Document settings in HDPOS smart|1
+D370_How to do Offline Setting in HDPOS smart-CS(Client Server)|2
+D371_How to do partial sales return and issue store credit for balance amount|2
+D372_How to do password authentication for a request sent by your employee|2
+D373_How to do Pictorial Billing in HDPOS smart|3
+D374_How to do purchase return of many items with excel upload|3
+D375_How to do Sales Return with Item Name|2
+D376_How to do Sales Return without Invoice number|3
+D377_How to do settings for additional printer in HDPOS smart|1

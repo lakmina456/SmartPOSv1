@@ -1,0 +1,6 @@
+===== p01 =====
+How to see pending and held GRNs? To see pending and held GRNs , follow the steps below. • A GRN will be saved with Held status if the user clicked an Hold button in GRN screen. • A GRN will be saved with Pending status if the amount is not paid to the supplier. 1 Run HDPOS smart. Click on the Set-Up button in the main screen, Hyper Drive Grocery ORR 0.00 2 In Set-Up screen, click on 1st page. Select GRN_
+===== p02 =====
+00 0 0 0 Welcome to Set-Up Please select function from the side functions 3. Yau will see GRN Manager screen where you can see all the GRNs that you created. 0000 or 4. If you want to see only Held GRNs check the checkbox "Show only Held"
+===== p03 =====
+00 ooo— 5 If you want to see only Pending GRNs, check the checkbox 'Show only Pending". 00 ooo—

@@ -1,0 +1,72 @@
+--- page 1 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 1 
+ 
+ 
+To receive payment from Finance Agency, you need to follow below steps: 
+ 
+1. Run HDPOS smart. Click on Set-up button from Main Screen. 
+ 
+ 
+ 
+2. Go to 1st Page, click on Receive Payments icon. From Receive Payments screen, click on 
+Received Payment From Finance Agency button. 
+ 
+ 
+ 
+ 
+How to receive payment from Finance Agency? 
+
+--- page 2 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 2 
+ 
+3. In Receive Payment screen   
+ 
+ 
+Finance Agency: click on 3 dotted button beside on Finance Agency field and select 
+the Finance agency as required.   
+ 
+Once you select the Finance agency you can see all the pending invoices that are 
+created using this Finance agency.   
+ 
+Processing Fee: If you have defined any processing fee for the finance agency, you 
+can see that along with pending invoice.  
+(Note: you won’t receive that amount while receiving the payment)   
+ 
+Select the mode of payment as Cash, Card, Bank Transfer or Financial Account. 
+ 
+In Financial Account mode enter the amount finance agency has to pay. 
+ 
+Select Financial Account associated with finance agency. 
+ 
+Click on Save. 
+ 
+ 
+ 
+4. Once you click on Save you will get the screen of Returnable Amount over there. 
+5. Click on OK. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 3 
+ 
+ 
+ 
+ 

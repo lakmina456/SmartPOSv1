@@ -1,0 +1,102 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 1 of 4 
+ 
+ 
+ 
+ 
+To edit a Receive Item Entry which is not paid in cash, follow the steps below.  
+ 
+1. Run HDPOS smart. 
+2. From Main Invoice screen click on Set-Up.  
+ 
+ 
+ 
+3. From 1st page of Set-Up click on Receive Item. 
+ 
+ 
+ 
+ 
+ 
+How to edit a receive item entry (not Paid in Cash) in 
+HDPOS smart? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 2 of 4 
+ 
+ 
+4.  From Receive Item Manager screen. Select the Receive Item Entry which you want to edit. 
+5. Click on View Receive item Entry button.   
+ 
+ 
+ 
+6. You will get the screen of View Receive item Entry. 
+7. Click on Clone button. 
+ 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 3 of 4 
+ 
+ 
+8. Again you will get screen of New Received Item Entry, where you will have all details of old Receive 
+Item Entry but with a new entry number. 
+9. Here you will be able to: 
+ 
+Add/ remove items.  
+ 
+Edit the price and item quantity.  
+ 
+Edit the date and time of Received Item Entry.  
+ 
+Edit the supplier invoice date. 
+10. Click on Save. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 4 of 4 
+ 
+ 
+ 
+11. In Receive Item manager Screen, you can see that one new Receive Item has been created. 
+12. Select that old Receive item which you edited and click on Delete Receive item Entry button. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 

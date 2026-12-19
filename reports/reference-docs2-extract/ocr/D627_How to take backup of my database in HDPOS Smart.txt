@@ -1,0 +1,4 @@
+===== p01 =====
+How to backup of my database in HDPOS Smart? HDPOS smart Tutorials Below are steps that will show you how you can take backup of database in HDPOS smart: Run HDPOS smart From the Main Invoice Screen select Setup HDIT st„e aza -avu From Setup Select Backup Database. 0000 Welcome to Set-Up Please make your selection from the left side 8 o ai Database Hyper Drive Information Technologies Private Limited Page 1 of 2
+===== p02 =====
+HDPOS smart Tutorials In the Save Database Backup File window that gets opened, give a name for your Backup file and click on Save. 00000 the left side Hyper Drive Information Technologies Private Limited Page 2 of 2

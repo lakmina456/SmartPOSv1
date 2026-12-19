@@ -1,0 +1,38 @@
+--- page 1 ---
+To transfer stock from your store to your franchise store, follow the steps below :
+1. Run HDPOS smart. Click on Set-Up.
+2. From 2nd page, click on Warehouse. From the Manage Warehouse screen, click on Add New Warehouse button
+and create a Warehouse for your franchise store as shown below.
+How do I transfer stock from my store to my
+franchise store?
+
+--- page 2 ---
+3. From 1st page, click on Transfer Stock.
+
+--- page 3 ---
+4. From Transfer Stock screen, click on Add Stock Transfer button.
+
+--- page 4 ---
+5. Warehouse to Warehouse Stock Transfer screen will be opened.
+a. From warehouse : Enter the warehouse of your store.
+b. To warehouse : Enter the warehouse of your franchise store.
+c. Received By: Enter the employee’s name who’s receiving the stock.
+d. Select the items that you want to transfer and enter the quantity how much you want to transfer for each
+item in the Transferring Quantity/Weight column.
+e. You can see another column Available Quantity which shows current stock in your store warehouse.
+f. Click on Save.
+
+--- page 5 ---
+6. Transfer Stock entry will be shown to you as below. Select the stock transfer entry and click on Export Item
+button from the tool strip.
+
+--- page 6 ---
+7. This will ask you to save an excel Õle in which item and quantity details will be there. Enter name for the excel
+Õle and click on Save.
+
+--- page 7 ---
+8. A success message will be shown as below. Click on OK.
+9. The excel Õle will open with details of BARCODE of items and QUANTITY of stock that you are transferring. You
+can send this excel Õle to your franchise store along with items.
+
+--- page 8 ---

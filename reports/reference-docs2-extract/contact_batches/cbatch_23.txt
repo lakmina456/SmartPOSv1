@@ -1,0 +1,28 @@
+D633_How to transfer cash from one cash register to bank account|1
+D634_How to transfer cash from one register to another|1
+D635_How to transfer labels from one warehouse to another warehouse_|1
+D636_How to transfer money from Cash Register to Bank Account in HDPOS smart|1
+D637_How to Transfer money from one cash register to another|2
+D638_How to transfer stock from one Warehouse to another Warehouse in HDPOS smart|1
+D639_How to transfer stock from one warehouse to another|1
+D640_How to translate any text displayed in HDPOS using Translation feature_|4
+D641_How to update batch details on an item|2
+D642_How to update item level In StateOut State tax for Sales and Purchase via excel|3
+D643_How to update item_s sales price while processing sales invoice_|1
+D644_How to update my item tax in HDPOS smart|2
+D645_How to update sales price markup_margin percentage for an item|2
+D646_How to Update supplier invoice number and date in GRN|2
+D647_How to update the item_s sales price by certain percentage using an excel_|3
+D648_How to upgrade HDPOS smart.CS|2
+D649_How to upgrade your HDPOS smart (Stand Alone) version|1
+D650_How to upload additional images of Items in HDPOS smart|2
+D651_How to upload items into GRN through excel|2
+D652_How to upload items through excel in HDPOS smart_ (1)|2
+D653_How to upload items with batch and stock details through an excel file|2
+D654_How to upload items with stock and supplier details through excel file_ (1)|2
+D655_How to upload labels in bulk for all the Items in HDPOS smart|2
+D656_How to Upload new price list using an excel in HDPOS smart|4
+D657_How to use a customer store credit to make a Sales invoice|1
+D658_How to use Credit notes to make payment to supplier in HDPOS smart|1
+D659_How to use different measuring denominations|2
+D660_How to use gift card with expiry date in HDPOS smart|2

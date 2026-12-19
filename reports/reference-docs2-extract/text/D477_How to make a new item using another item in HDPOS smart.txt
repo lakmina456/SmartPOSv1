@@ -1,0 +1,129 @@
+--- page 1 ---
+ 
+ 
+ 
+HDPOS smart Tutorials 
+ 
+ 
+ 
+ 
+Hyper Drive Information Technologies Private Limited     |    Page 1 of 6 
+ 
+ 
+ 
+ 
+To make a new item using another item in HDPOS smart, follow the steps below. 
+1. Run HDPOS smart. Click on the Set-Up button in the main screen. 
+ 
+2. In 1st page of Set-Up screen, click on Item. From Manage Items screen, click on Add Item 
+button. 
+ 
+ 
+ 
+How to make a new item using another item in HDPOS 
+smart? 
+
+--- page 2 ---
+ 
+ 
+ 
+HDPOS smart Tutorials 
+ 
+ 
+ 
+ 
+Hyper Drive Information Technologies Private Limited     |    Page 2 of 6 
+ 
+ 
+3. Add the item details and opening stock and click on Create button.  
+a. This will be the item using which a new item will be created. 
+ 
+b. Add the Opening Stock also for this item. You can also create a Receive Item Entry to get 
+the stock. 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+HDPOS smart Tutorials 
+ 
+ 
+ 
+ 
+Hyper Drive Information Technologies Private Limited     |    Page 3 of 6 
+ 
+ 
+4. Click on Add Item button and add the new item name which you want to make. 
+a. Check the Has BOM checkbox. 
+b. You will see the checkbox as a button BOM. 
+ 
+c. Click on BOM button, you will see the BOM Management screen. 
+d. Select the item which you will use to make this new item. 
+e. Enter the quantity used to make it. 
+f. Add any Labor and Packaging charges if you want and click on OK. 
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+HDPOS smart Tutorials 
+ 
+ 
+ 
+ 
+Hyper Drive Information Technologies Private Limited     |    Page 4 of 6 
+ 
+ 
+g. You will see the current computed price as Purchase Price. 
+h. Check the checkbox “Is Auto Make”. 
+i. 
+You can also uncheck the checkbox “Is Purchased” as you are making this item and not 
+purchasing. 
+j. 
+Enter the sales price & MRP and click on Create. 
+ 
+5. Check the stock of these two items from the 1st pageStockSelect the godown. As there is no 
+stock of item with BOM, it is not displayed here. 
+ 
+ 
+
+--- page 5 ---
+ 
+ 
+ 
+HDPOS smart Tutorials 
+ 
+ 
+ 
+ 
+Hyper Drive Information Technologies Private Limited     |    Page 5 of 6 
+ 
+ 
+6. Come back to the main screen and make an invoice with these two items. Click on Pay Now. 
+ 
+7. Enter the amount to be paid and save the invoice. 
+ 
+
+--- page 6 ---
+ 
+ 
+ 
+HDPOS smart Tutorials 
+ 
+ 
+ 
+ 
+Hyper Drive Information Technologies Private Limited     |    Page 6 of 6 
+ 
+ 
+8. Go back to the Manage Stock Manager and check the stock to see how much it has decreased. 
+As the parent item (Boneless Meat)didn’t had any stock, the parent item is automatically made 
+and stock reduced from child item(Meat). 
+ 
+ 
+9. You can go back to main screen and sell Boneless Meat, then stock will be reduced from the 
+child item (Meat) as it is automatically made using child item. 
+ 
+ 

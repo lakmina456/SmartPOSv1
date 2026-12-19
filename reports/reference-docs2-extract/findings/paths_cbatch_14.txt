@@ -1,0 +1,45 @@
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D378_How to do settings for different transactions for which SMS can be sent from HDP\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D378_How to do settings for different transactions for which SMS can be sent from HDP\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D379_How to do settings for pole display or customer display in HDPOS smart\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D379_How to do settings for pole display or customer display in HDPOS smart\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D380_How to do settings for search with stock on the main screen\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D380_How to do settings for search with stock on the main screen\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D381_How to do settings of code format when disconnected mode is used\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D382_How to do settings to send email and SMS of appointment to customer and employee\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D382_How to do settings to send email and SMS of appointment to customer and employee\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D384_How to do settings to show item images on main screen\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D385_How to do Stock Correction in HDPOS smart\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D386_How to do stock correction of an item\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D387_How to do Stock Correction of Batch Items\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D387_How to do Stock Correction of Batch Items\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D388_How to do stock correction through excel upload\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D388_How to do stock correction through excel upload\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D389_How to do synchronization setting of code format for disconnected mode in HDPOS\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D389_How to do synchronization setting of code format for disconnected mode in HDPOS\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D390_How to do system email setting in HDPOS smart\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D391_How to do Weighing Scale Barcode Sticker settings in HDPOS smart\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D391_How to do Weighing Scale Barcode Sticker settings in HDPOS smart\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D392_How to download and use Customized Reports of HDPOS smart\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D392_How to download and use Customized Reports of HDPOS smart\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D393_How to easily select the functionality to assign access rights\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D394_How to edit a GRN\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D394_How to edit a GRN\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D395_How to edit a purchase return\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D396_How to edit a receive item entry (not Paid in Cash) in HDPOS smart\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D397_How to edit advance booking document with delivery date\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D397_How to edit advance booking document with delivery date\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D397_How to edit advance booking document with delivery date\c03.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D398_How to edit an appointment\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D398_How to edit an appointment\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D399_How to edit GRN in HDPOS smart\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D399_How to edit GRN in HDPOS smart\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D400_How to edit label numbers while making a sales invoice\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D401_How to edit purchase returns\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D401_How to edit purchase returns\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D402_How to edit sales tax_ purchase tax and sales price of an existing item in bulk\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D403_How to edit the name of an offer type\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D404_How to edit the offer given for a coupon\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D405_How to edit the opening stock given for an item\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D405_How to edit the opening stock given for an item\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D406_How to edit the sales tax of an item while making a sales invoice\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D406_How to edit the sales tax of an item while making a sales invoice\c02.jpg

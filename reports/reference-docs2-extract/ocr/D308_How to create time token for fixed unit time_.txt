@@ -1,0 +1,10 @@
+===== p01 =====
+How to create time token for fixed unit time? To create time token for fixed amount of time, you need to follow below steps' 1 Run HDPOS smart. Click on Set-Up button from Main Screen. Hcms v2 Hyper Drive Gaming Zone Site* 167. Drive Lane. 2nd Cross, Sobha Apartment Road. ORR. 560103 Total 2. Go to 1st Page, select Items icon. From Manage Items screen, click on Add Item button.
+===== p02 =====
+sua 00000 3. In Add New Item window, fill all the required details. Check the checkbox Create Time Token. Add New Item GAMER ZONE Tck.-,
+===== p03 =====
+Once you checked the checkbox Time Token Definition button automatically appears. Click on Time Token Definition button Add Item GAMER ZONE MAP (Pated 4 In Time Token Definition Detail window, fill the required details. • Conversion Factor: Enter the minute which is equal to 1 unit. For e.g.: If minute entered is 60 min, then 60 min is equalto 1 unit. If 1 unit is equal to 100 Rs. then 60 min is equal to 100 Rs. If minute exceed 60 min then also it takes 1 unit as its cost. 5. Click on 0K to create time token definition
+===== p04 =====
+Tme Token Definition Detail Conv«sbn Factor 60 Wues is e.ß to 1 Lha NcRfB*im to Custonzr C) Send SMS to to BLßiness Loc&ion Smd SMS to LOCd:ion Tme Tme Corse O 6. From Add New Item window Enter MRP and click on Create to add item with time token definition. Add Item GAMER ZONE IjJ
+===== p05 =====
+

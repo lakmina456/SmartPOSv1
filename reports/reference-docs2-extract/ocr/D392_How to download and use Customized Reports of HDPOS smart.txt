@@ -1,0 +1,12 @@
+===== p01 =====
+How to download and use Customized Reports of HDPOS smart? HDPOS smart Tutorials HDPOS maintains a huge repository of reports that we have customized based on our customer's request. You can easily search for a report, Download the same and Import it into your billing software HDPOS and start using it. Here is how we do that Step 1: Search for a report by going to our web page http://www.hdpos.in/SampleReport.aspx Step 2: Enter some Search text & hit 'Report Search' button Hyperorive Report Search... Hitting the Search result will return Total Results found Report name Report Description Option to Preview Report & Download Report Hyper Drive Information Technologies Private Limited Page 1 of 6
+===== p02 =====
+HDPOS smart Tutorials Hyperortve lg Results 147_Customer "iSe daily Sales Tax Customer wise sales tax details tn excel format.disolays each item tax details.lnøut From Date Download Report Step 4: Preview the report to check if it has all the details you require Step 5: If report matches your requirement, click on 'Download Report' o At the bottom of the screen you will see the downloaded report file which gets saved as <reportname.report> Hyper Drive Information Technologies Private Limited Page 2 of 6
+===== p03 =====
+HDPOS smart Tutorials HyperOrtve Custom e open of this type o Right click on the downloaded file and select 'Show in folder' to know the location where the file is saved Step 6: Import the file in HDPOS • Run HDPOSsmart & log in to the application • Click on 'Setup' button in the main screen Hyper Drive Information Technologies Private Limited Page 3 of 6
+===== p04 =====
+HMT Vaey aaa •am From the Setup Screen that opens select 'Report' option 0000 HDPOS smart Tutorials set-up From the Report menu select Import option or Ctrl + I Hyper Drive Information Technologies Private Limited Page 4 of 6
+===== p05 =====
+HDPOS smart Tutorials 0000 Select the report file from the dialog that opens and click on 'Open' button (Refer to step 5 for file location) file tz Import daily Soles Li bwie You should see a success message as shown below Report Import Result Report Definition 'Customer Wise daily Sales Tax' imported successfully You should now be able to see the report if your search on the report name in HDPOS Hyper Drive Information Technologies Private Limited Page 5 of 6
+===== p06 =====
+HDPOS smart Tutorials 0000 You can now double click on the report name to run the report. Hyper Drive Information Technologies Private Limited Page 6 of 6

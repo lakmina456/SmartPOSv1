@@ -1,0 +1,2 @@
+===== p01 =====
+How to import new (customized) reports to software ? l. Go to Set-Up —+ Reports 2. Click on 'Import' button from tool strip. 3. Select the report file from the path where it is saved and click on 'Open'. 4. You will get a confirmation message of report imported successfully, click on '0K'. 5. Now you can use the report added in software.

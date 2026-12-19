@@ -1,0 +1,52 @@
+--- page 1 ---
+To assign a warehouse to a customer, follow the steps below:
+1. Run HDPOS smart. Click on the Set-Up button from the main invoice screen.
+2. From Set-Up screen, click on 4th page and select Settings.
+How to assign a warehouse to a customer in
+HDPOS smart?
+
+--- page 2 ---
+3. From System Setting screen, click on General setting.
+
+--- page 3 ---
+4. From General Settings screen, click on All Documents tab and check the checkbox ‘Allow to associate
+Customer with Warehouse’ under Customer DeÕnition section.
+5. Click on Apply.
+
+--- page 4 ---
+6. From 1st page of Set-Up, select Customer.
+
+--- page 5 ---
+7. Create a new customer by clicking on Add Customer button. Enter the required details and click on Save.
+
+--- page 6 ---
+8. From 2nd page of Set-Up, select Warehouses. Click on Add Warehouse.
+
+--- page 7 ---
+9. Enter the Warehouse name. Select the Customer and click on Save.
+10. You can see the Warehouse name and associated customer as shown below.
+
+--- page 8 ---
+11. Go to 1 st page and select Transfer Stock. Click on Add Stock Transfer to transfer some stock to the
+customer’s Warehouse.
+
+--- page 9 ---
+12. Enter the details for stock transfer.
+Select From Warehouse.
+Select To Warehouse as the warehouse that is associated with the customer.
+Add the Items that you want to transfer and enter its quantity.
+Click on Save.
+
+--- page 10 ---
+13. From the Manage Stock module, go to Customer’s warehouse and check for stock, you can see the items
+and quantity as below.
+
+--- page 11 ---
+14. Go back to the main screen, select the Customer for whom the Warehouse was associated. Now you will be
+able to select only the items that are transferred to the Customer’s warehouse.
+15. Enter the items and change the quantity (if required) and click on Pay Now.
+
+--- page 12 ---
+14. Enter the Amount Received and click on Save Invoice.
+
+--- page 13 ---

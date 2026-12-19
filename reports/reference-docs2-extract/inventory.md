@@ -1,0 +1,256 @@
+# referance_document2 inventory
+
+- doc2 PDFs: 704
+- doc2 bytes: 670286322
+- unique SHA-256: 694
+- duplicate hash groups: 10
+- filenames containing (1): 18
+- exact (1) byte-identical pairs: 10
+- (1) files that are NOT byte-identical: 8
+- doc1 PDFs: 206
+- overlapping filenames: 204
+- overlap same hash: 203
+- overlap different hash: 1
+- only in doc2: 500
+- only in doc1: ['How to know how many loyalty points a customer has_v2.pdf', 'How to lock POS screen during cash register session.pdf']
+- tutorial unique download URLs: 706
+- tutorials not clearly in doc2: 208
+
+## Exact duplicate pairs
+- `How to add a customer only by providing mobile number (1).pdf` DUPLICATE_OF `How to add a customer only by providing mobile number.pdf`
+- `How to change item price using Enter key while billing (1).pdf` DUPLICATE_OF `How to change item price using Enter key while billing.pdf`
+- `How to clear a cheque that has attracted penalty_ (Adjust Cheque Amount) (1).pdf` DUPLICATE_OF `How to clear a cheque that has attracted penalty_ (Adjust Cheque Amount).pdf`
+- `How to create a customer group and add customers in group (1).pdf` DUPLICATE_OF `How to create a customer group and add customers in group.pdf`
+- `How to create a Customer Receipt for tailoring shop using HDPOS Smart_ (1).pdf` DUPLICATE_OF `How to create a Customer Receipt for tailoring shop using HDPOS Smart_.pdf`
+- `How to create a customer user field (1).pdf` DUPLICATE_OF `How to create a customer user field.pdf`
+- `How to create an estimate invoice in HDPOSsmart (1).pdf` DUPLICATE_OF `How to create an estimate invoice in HDPOSsmart.pdf`
+- `How to do Offline Setting in HDPOS smart-CS(Client Server) (1).pdf` DUPLICATE_OF `How to do Offline Setting in HDPOS smart-CS(Client Server).pdf`
+- `How to do settings to show item images on main screen (1).pdf` DUPLICATE_OF `How to do settings to show item images on main screen.pdf`
+- `How to receive payment through multiple food coupon (1).pdf` DUPLICATE_OF `How to receive payment through multiple food coupon.pdf`
+
+## (1) files that must be read
+- `How to create a simple GRN (Purchase Entry) in HDPOS smart (1).pdf` base=`How to create a simple GRN (Purchase Entry) in HDPOS smart.pdf` found=True same_hash=False
+- `How to know how many loyalty points a customer has (1).pdf` base=`How to know how many loyalty points a customer has.pdf` found=True same_hash=False
+- `How to receive stock sent from a head office into franchise store_ (1).pdf` base=`How to receive stock sent from a head office into franchise store_.pdf` found=False same_hash=False
+- `How to scan Label Number from Barcode field_ (1).pdf` base=`How to scan Label Number from Barcode field_.pdf` found=False same_hash=False
+- `How to scan partial label number from barcode field_ (1).pdf` base=`How to scan partial label number from barcode field_.pdf` found=False same_hash=False
+- `How to track cash register transactions (sales invoices, sales returns, estimates, advance bookings,and received payments) (1).pdf` base=`How to track cash register transactions (sales invoices, sales returns, estimates, advance bookings,and received payments).pdf` found=False same_hash=False
+- `How to upload items through excel in HDPOS smart_ (1).pdf` base=`How to upload items through excel in HDPOS smart_.pdf` found=False same_hash=False
+- `How to upload items with stock and supplier details through excel file_ (1).pdf` base=`How to upload items with stock and supplier details through excel file_.pdf` found=False same_hash=False
+
+## Overlap with different bytes
+- `How to know how many loyalty points a customer has.pdf` doc1=893af9854bcab932 doc2=d5f7ba5ceb53b778
+
+## Only in old folder
+- `How to know how many loyalty points a customer has_v2.pdf`
+- `How to lock POS screen during cash register session.pdf`
+
+## Tutorials missing from doc2 (title/slug match)
+- How to upgrade your HDPOS smart(Client Server) version? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-upgrade-your-HDPOS-smart(Client-Server)-version
+- How to Add license key for HDPOS smart.SA? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-Add-license-key-for-HDPOS-smart.SA loose=`How to add license key for HDPOS smart.pdf`
+- How to enter Subscription License key in HDPOS smart Stand Alone(SA) | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-enter-Subscription-License-key-in-HDPOS-smart-Stand-Alone(SA)
+- How to change currency and number formats? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-change-currency-and-number-formats loose=`How to change currency and number format.pdf`
+- How to create logins for HDPOSsmart CS? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-create-logins-for-HDPOSsmart-CS
+- How to do round off invoice and GRN amount ? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-do-round-off-invoice-and-GRN-amount-
+- How to add Customer and Supplier GSTIN number through excel upload in HDPOS smart | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-add-Customer-and-Supplier-GSTIN-number-through-excel-upload-in-HDPOS-smart
+- How to add my own Login and Password and how do I change the same? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-add-my-own-Login-and-Password-and-how-do-I-change-the-same loose=`How to add my own login and password and how do I change the same in HDPOSSmart.PDF`
+- How to do settings for auto backup of database when application is closed? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-do-settings-for-auto-backup-of-database-when-application-is-closed
+- How to change SQLite Database to SQL Server Database? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-change-SQLite-Database-to-SQL-Server-Database
+- How to restore Database in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-restore-Database-in-HDPOS-smart
+- How to install SQL Server 2008 R2? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-install-SQL-Server-2008-R2 loose=`How to install SQL Server 2008.pdf`
+- How to take back up of Database in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-take--back-up-of-Database-in-HDPOS-smart
+- How to do bulk upload of item reorder quantity? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-do-bulk-upload-of-item-reorder-quantity
+- How to upload Items with Stock and Supplier details through Excel? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-upload-Items-with-Stock-and-Supplier-details-through-Excel loose=`How to upload items with stock and supplier details through excel file_ (1).pdf`
+- How to add Images to an Item in HDPOS smart ? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-add-Images-to-an-Item-in-HDPOS-smart-
+- How to do tax override in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-do-tax-override-in-HDPOS-smart
+- How to define AMC(Annual Maintenance Contract) of an item? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-define-AMC(Annual-Maintenance-Contract)-of-an-item
+- How to give extension of AMC for an item? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-give-extension-of-AMC-for-an-item
+- How to define BOM for an Item? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-define-BOM-for-an-Item
+- How to make bulk changes to existing items in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-make-bulk-changes-to--existing-items-in-HDPOS-smart
+- How to export items from HDPOS smart to an excel file? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-export-items-from-HDPOS-smart-to-an-excel-file
+- How to add a category? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-add-a-category
+- How to add additional images for an item in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-add-additional-images-for-an-item-in-HDPOS-smart loose=`How to add additional images for an Item.pdf`
+- How to exchange old items for new items in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-exchange-old-items-for-new-items-in-HDPOS-smart loose=`How to exchange old items for new items in HDPOS.pdf`
+- How to export item user fields in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-export-item-user-fields-in-HDPOS-smart loose=`How to export Item User Fields.pdf`
+- How to create a category tree in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-create-a-category-tree-in-HDPOS-smart loose=`How to create a category tree in HDPOS _.pdf`
+- How to change price of an item permanently from main invoice screen? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-change-price-of-an-item-permanently-from-main-invoice-screen
+- How to define primary and secondary measuring unit? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-define-primary-and-secondary-measuring-unit
+- How to use user fields to filter items in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-use-user-fields-to-filter-items-in-HDPOS-smart
+- How to see a list of Collections created from Item Manager? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-see-a-list-of-Collections-created-from-Item-Manager
+- How to make a new item using another item(BOM) in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-make-a-new-item-using-another-item(BOM)-in-HDPOS-smart
+- How to change price with Enter key on Main Invoice Screen? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-change-price-with-Enter-key-on-Main-Invoice-Screen
+- How to change item Sales Price using an enter key while billing? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-change-item-Sales-Price-using-an-enter-key-while-billing
+- How to define BOM of Item and make Sales Invoice? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-define-BOM-of-Item-and-make-Sales-Invoice
+- How to select preferred supplier for Items? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-select-preferred-supplier-for-Items
+- How to add item images from excel in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-add-item-images-from-excel-in-HDPOS-smart loose=`How to add item images.pdf`
+- How to add opening stock for an item? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-add-opening-stock-for-an-item
+- How to add stock for items in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-add-stock-for-items-in-HDPOS-smart
+- How to create a stock transfer request? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-create-a-stock-transfer-request
+- How to transfer stock from your store to your franchise store? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-transfer-stock-from-your-store-to-your-franchise-store
+- How to print barcode stickers from stock manager? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-print-barcode-stickers-from-stock-manager
+- How to set stock of all items to zero? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-set-stock-of-all-items-to-zero
+- How to export item list with stock to excel? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-export-item-list-with-stock-to-excel
+- How to track the stock that is in transit? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-track-the-stock-that-is-in-transit loose=`How to track the stock that is in transit_ (2).pdf`
+- How to perform Company to Company Stock Transfer in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-perform-Company-to-Company-Stock-Transfer-in-HDPOS-smart loose=`How to perform company-to-company stock transfer.pdf`
+- How to Allow Manual Discount in Invoice? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-Allow-Manual-Discount-in-Invoice
+- How to edit Sales Invoice? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-edit-Sales-Invoice
+- How to Clone an existing Invoice? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-Clone-an-existing-Invoice
+- How can I print Sales Invoice on different printers at the same time? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-can-I-print-Sales-Invoice-on-different-printers-at-the-same-time
+- How to move the missing sales invoice numbers Up and Down after deleting some invoices? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-move-the-missing-sales-invoice-numbers-Up-and-Down-after-deleting-some-invoices
+- How to make a sales invoice using multiple cards and terminals (with commission)? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-make-a-sales-invoice-using-multiple-cards-and-terminals-(with-commission)
+- How to make a sales invoice using multiple cards and terminals (without commission)? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-make-a-sales-invoice-using-multiple-cards-and-terminals-(without-commission)
+- How to make a sales invoice using multiple cards (without commission)? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-make-a-sales-invoice-using-multiple-cards-(without-commission)
+- How to make a sales invoice using multiple cards (with commission)? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-make-a-sales-invoice-using-multiple-cards-(with-commission)
+- How to create invoice from excel in HDPOSsmart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-create-invoice-from-excel-in-HDPOSsmart loose=`How to create invoice from excel.pdf`
+- How to send an email of sales invoice to customer? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-send-an-email-of-sales-invoice-to-customer
+- How to give Customer a Spot Discount on their Sales Invoice? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-give-Customer-a-Spot-Discount-on-their-Sales-Invoice
+- How can I Add Additional Tax in Sales Invoice? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-can-I-Add-Additional-Tax-in-Sales-Invoice
+- How to make changes in existing Invoice? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-make-changes-in-existing-Invoice
+- How do I choose different printing format for printing Invoices? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-do-I-choose-different-printing--format-for-printing-Invoices
+- How to make an invoice with multiple food coupons(with commission)? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-make-an-invoice-with-multiple-food-coupons(with-commission)
+- How to create and print delivery note or challan? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-create-and-print-delivery-note-or-challan loose=`How to create and print delivery note_.pdf`
+- How to use customer's store credit to make a sales invoice? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-use-customer%27s-store-credit-to-make-a-sales-invoice
+- How to make an invoice of your choice of invoice number or date? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-make-an-invoice-of-your-choice-of-invoice-number-or-date
+- How to create an invoice with delivery details? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-create-an-invoice-with-delivery-details
+- How to view quantity drill down? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-view-quantity-drill-down
+- How to do sales return with store credit? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to--do-sales-return-with-store-credit
+- How to make a sales return by issuing gift card? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-make-a-sales-return-by-issuing-gift-card
+- How to exchange an item for another item(Composite Sales Return without sales invoice) which is of same or higher price? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-exchange-an-item-for-another-item(Composite-Sales-Return-without-sales-invoice)-which-is-of-same-or-higher-price
+- How to make a sales return by bank transfer? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-make-a-sales-return-by-bank-transfer
+- How do I manage GST for In State and Out State Purchases in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-do-I-manage-GST-for-In-State-and-Out-State-Purchases-in-HDPOS-smart
+- How to define In State Out State Tax for Sales and Purchases at Item level in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-define-In-State-Out-State-Tax-for-Sales-and-Purchases-at-Item-level-in-HDPOS-smart
+- How to create Sales Invoice for In State and Out State sales with item level tax in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-create-Sales-Invoice-for-In-State-and-Out-State-sales-with-item-level-tax-in-HDPOS-smart
+- How to create Receive Item Entry for In State Out State with item level purchase tax in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-create-Receive-Item-Entry-for-In-State-Out--State-with-item-level-purchase-tax-in-HDPOS-smart
+- How to exchange an item for another item (Composite Sales Return) which is of same or higher price without Sales Invoice? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-exchange-an-item-for-another-item-(Composite-Sales-Return)-which-is-of-same-or-higher-price-without-Sales-Invoice
+- How to receive payment against pending invoices in HDPOSsmart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-receive-payment-against-pending-invoices-in-HDPOSsmart
+- How to receive payment from customer through multiple food coupons? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-receive-payment-from-customer-through-multiple-food-coupons
+- How to receive payment from customer through multiple food coupons(with commission)? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-receive-payment--from-customer-through-multiple-food-coupons(with-commission)
+- How to create simple GRN in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-create-simple-GRN-in-HDPOS-smart
+- How to create GRN with item unique name template by uploading excel file in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-create-GRN--with-item-unique-name-template-by-uploading-excel-file-in-HDPOS-smart
+- How to receive free item from Suppliers? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-receive-free-item-from-Suppliers
+- How to receive stock of same item with different purchase price depending on size or color of the item in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-receive-stock-of-same-item-with-different-purchase-price-depending-on-size-or-color-of-the-item-in-HDPOS-smart
+- How to receive stock for the item with item name template by uploading excel file in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-receive-stock-for-the-item-with-item-name-template-by-uploading-excel-file-in-HDPOS-smart loose=`How to receive stock for the item with item name template by uploading excel file.pdf`
+- How to receive stock for the item with item name template in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-receive-stock-for-the-item-with-item-name-template-in-HDPOS-smart
+- How to create a purchase order in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-create-a-purchase-order-in-HDPOS-smart loose=`How to create a Purchase Order_.pdf`
+- How to edit a GRN in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-edit-a-GRN-in-HDPOS-smart loose=`How to edit a GRN.pdf`
+- How to edit GRN completely in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-edit-GRN-completely-in-HDPOS-smart
+- How to create a Received Item Entry through excel? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-create-a-Received-Item-Entry-through-excel
+- What happens to corresponding PO when my RIE is on Hold? | https://tutorials.hyperdrivesolutions.com/tutorials/download/What-happens-to-corresponding-PO-when-my-RIE-is-on-Hold
+- How to add additional charges to the total pending amount payable to supplier in HDPOSsmart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-add-additional-charges-to-the-total-pending-amount-payable-to-supplier-in-HDPOSsmart loose=`How to add additional charges to the total pending amount payable to supplier.pdf`
+- How to increase stock of a new item using GRN (where item name has item name template used)? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-increase-stock-of-a-new-item-using-GRN-(where-item-name-has-item-name-template-used)
+- How to edit Purchase Return? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-edit-Purchase-Return loose=`How to edit purchase returns.pdf`
+- How to make partial payment to supplier? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-make-partial-payment-to-supplier loose=`How to make partial payment to Supplier in HDPOS lite.pdf`
+- How to view tax definition of an item while creating a Received Item Entry? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-view-tax-definition-of-an-item-while-creating-a-Received-Item-Entry
+- How to return only the free items to the supplier? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-return-only-the-free-items-to-the-supplier
+- How to do bulk upload of employees? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-do-bulk-upload-of-employees loose=`How to do bulk upload of employees in HDPOS smart.pdf`
+- How to create Employee User Name and Password? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-create-Employee-User-Name-and-Password
+- How to assign item level Employee Sales Commission & track the same? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-assign-item-level-Employee-Sales-Commission-%26-track-the-same
+- How to give access rights to an employee? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-give-access-rights-to-an-employee
+- How to add computers and assign to computer group in Access Rights | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-add-computers-and-assign-to-computer-group-in-Access-Rights
+- How to add a customer? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-add-a-customer loose=`How to add a customer only by providing mobile number.pdf`
+- How to do bulk upload of customers from an excel file? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-do-bulk-upload-of-customers-from-an-excel-file
+- What are the settings to make sure customer mobile number is defined as unique for all customers? | https://tutorials.hyperdrivesolutions.com/tutorials/download/What-are-the-settings-to-make-sure-customer-mobile-number-is-defined-as-unique-for-all-customers
+- How to view customer ledger? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-view-customer-ledger
+- How to check customer details from HDPOSsmart billing screen | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-check-customer-details-from-HDPOSsmart-billing-screen
+- How to create a Customer Group? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-create-a-Customer-Group loose=`How to create a customer group and add customers in group.pdf`
+- How to do excel upload of price list in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-do-excel-upload-of-price-list-in-HDPOS-smart
+- How to issue Store Credit to Customer | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-issue-Store-Credit-to-Customer loose=`How to issue store credit to customer in HDPOS smart.pdf`
+- How to export customers from HDPOS Smart to an excel file? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-export-customers-from-HDPOS-Smart-to-an-excel-file
+- How to make sales invoice of customer item? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-make-sales-invoice-of-customer-item
+- How to receive same item again from customer for service? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-receive-same-item-again-from-customer-for-service loose=`How to receive same item again from customer_.pdf`
+- How can I check my Daily Sales? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-can-I-check-my-Daily-Sales loose=`Daily Sales - How can I check my Daily Sales.pdf`
+- How to empty Cash Register in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-empty-Cash-Register-in-HDPOS-smart
+- How can I assign a login to a cash register? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-can-I-assign-a-login-to-a-cash-register
+- How to transfer money from one cash register to other? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-transfer-money-from-one-cash-register-to-other
+- How to switch cash register from billing screen | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-switch-cash-register-from-billing-screen
+- How to define an offer for customer group? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-define--an-offer-for-customer-group
+- How to apply spot discount on an item or invoice amount before adding sales tax to it? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-apply-spot-discount-on-an-item-or-invoice-amount-before-adding-sales-tax-to-it
+- How to define loyalty program for customer collection? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-define-loyalty-program-for-customer-collection loose=`How to define loyalty program for customer collection in HDRestaurant.PDF`
+- How to define loyalty program for customer group? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-define-loyalty-program-for-customer-group loose=`How to define loyalty program for customer group in HDRestaurant.PDF`
+- How to check current available loyalty points of a customer in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-check-current-available-loyalty-points-of-a-customer-in-HDPOS-smart
+- How to define offer- Discount on Category Quantity per Quantity? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-define-offer--Discount-on-Category-Quantity-per-Quantity loose=`How to define offer- Discount on Category Quantity per Quantity in HDRestaurant.PDF`
+- How to define offers on Item collections | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-define-offers-on-Item-collections
+- How to apply offers on Invoice completion in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-apply-offers-on-Invoice-completion-in-HDPOS-smart
+- How to create an estimate invoice? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-create-an-estimate-invoice loose=`How to create an estimate invoice in HDPOSsmart.pdf`
+- How to create a final invoice from an estimate? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-create-a-final-invoice-from-an-estimate loose=`How to create a final invoice from an estimate in HDPOSsmart.pdf`
+- How to combine multiple estimates into single sales invoice? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-combine-multiple-estimates-into-single-sales-invoice
+- How to send invoice estimate to customer through email? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-send-invoice-estimate-to-customer-through-email
+- How to Add Bank Branch in HDPOSsmart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-Add-Bank-Branch-in-HDPOSsmart
+- How to determine the Label Number of a Missing Item? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-determine-the-Label-Number-of-a-Missing-Item
+- How to upload labels in bulk of all the Items in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-upload-labels-in-bulk-of-all-the-Items-in-HDPOS-smart
+- How to transfer labels from one warehouse to another warehouse in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-transfer-labels-from-one-warehouse-to-another-warehouse-in-HDPOS-smart loose=`How to transfer labels from one warehouse to another warehouse_.pdf`
+- How to scan partial label number from barcode field in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-scan-partial-label-number-from-barcode-field-in-HDPOS-smart loose=`How to scan partial label number from barcode field_ (1).pdf`
+- How to do settings for HDPOS smart to work as disconnected terminal? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-do-settings--for-HDPOS-smart-to-work-as-disconnected-terminal
+- Offline Settings for Cloud Account | https://tutorials.hyperdrivesolutions.com/tutorials/download/Offline-Settings-for-Cloud-Account
+- How to take payment for a sales invoice through giftcard? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-take-payment-for-a-sales-invoice-through-giftcard
+- How to view sales and purchases made with a gift card? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-view-sales-and-purchases-made-with-a-gift-card
+- How to cancel issued gift card by deleting the invoice in HDPOSsmart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-cancel-issued-gift-card-by-deleting-the-invoice-in-HDPOSsmart
+- How to define an offer applicable only for coupon? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-define-an-offer-applicable-only-for-coupon
+- How to generate specific number of coupon(s)? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-generate-specific-number-of-coupon(s)
+- How to apply coupon to sales invoice? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-apply-coupon-to-sales-invoice
+- How to generatespecific number of coupons | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-generatespecific-number-of-coupons
+- How to create an auto batch item? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-create-an-auto-batch-item
+- How to receive stock for an auto batch item? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-receive-stock-for-an-auto-batch-item
+- How to sell an auto batch item? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-sell-an-auto-batch-item
+- How to update item batch details | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-update-item-batch-details
+- How to send an SMS of pending amount to customer(s)? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-send-an-SMS-of-pending-amount-to-customer(s)
+- How to do system email settings in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-do-system-email-settings-in-HDPOS-smart
+- How to create an additional company in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-create-an-additional-company-in-HDPOS-smart
+- How to create an additional business location in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-create-an-additional-business-location-in-HDPOS-smart loose=`How to create an additional business location in HDPOS_.pdf`
+- How to set up scheduler in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-set-up-scheduler-in-HDPOS-smart loose=`How to set up scheduler in HDPOS.PDF`
+- How to add New Event in HDPOSsmart (using Functionality)? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-add-New-Event-in-HDPOSsmart-(using-Functionality)
+- How to edit an Advance Booking Document? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-edit-an-Advance-Booking-Document
+- How to make an Advance Booking Document with Zero Booking Amount? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-make-an-Advance-Booking-Document-with-Zero-Booking-Amount
+- How to create a Container in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-create-a-Container-in-HDPOS-smart
+- How to mark cheque as cleared? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-mark-cheque-as-cleared
+- How to set a customized report as a default report? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-set-a-customized-report-as-a-default-report
+- How to add an image to your Sales Invoice Report? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-add-an-image-to-your-Sales-Invoice-Report
+- How to Collect Penalty from Customers_[Compound Interest]? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-Collect-Penalty-from-Customers_%5bCompound-Interest%5d loose=`How to Collect Penalty From Customers_.pdf`
+- How to add Item location? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-add-Item-location loose=`How to Add Item Location in warehouse.pdf`
+- How to buy an item as a pack and sell it as a pack or individual piece? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-buy-an-item-as-a-pack-and-sell-it-as-a-pack-or-individual-piece loose=`How to buy an item as a pack and sell it as a pack or individual piece- For Retail Store.pdf`
+- How to create unique item names using item template (For Garment Stores)? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-create-unique-item-names-using-item-template-(For-Garment-Stores) loose=`How to create unique item names using item template (For Garment Stores) in HDPOS smart.pdf`
+- How to use different measuring denomination? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-use-different-measuring-denomination loose=`How to use different measuring denominations.pdf`
+- How to arrange view of items in Pictorial Billing? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-arrange-view-of-items-in-Pictorial-Billing
+- How to assign table number to sales invoice? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-assign-table-number-to-sales-invoice
+- How to view KOT details of sales invoice(s) in HDPOSsmart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-view-KOT-details-of-sales-invoice(s)-in-HDPOSsmart
+- How to apply salary rule to an employee in HDPOSsmart | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-apply-salary-rule-to-an-employee-in-HDPOSsmart
+- How to define LeaveType in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-define-LeaveType-in-HDPOS-smart
+- How to define salary parts or allowences in HDPOSsmart | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-define-salary-parts-or-allowences-in-HDPOSsmart
+- How to create a customer receipt? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-create-a-customer-receipt loose=`How to create a Customer Receipt for tailoring shop using HDPOS Smart_.pdf`
+- How to add an appointment? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-add-an-appointment
+- How to add a repeating appointment? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-add-a-repeating-appointment
+- How to convert an appointment into a sales invoice? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-convert-an-appointment-into-a-sales-invoice
+- How to check the availablity of appointment user fields? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-check-the-availablity-of-appointment-user-fields
+- How to make an invoice for a sold package? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-make-an-invoice-for-a-sold-package
+- How to create invoice for time token with fixed unit in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-create-invoice-for-time-token-with-fixed-unit-in-HDPOS-smart
+- How to record credit note received from supplier in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-record-credit-note-received-from-supplier-in-HDPOS-smart
+- How to issue credit note to supplier against purchase returns? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-issue-credit-note-to-supplier-against-purchase-returns
+- How to do sales return by item name | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-do-sales-return-by-item-name
+- How to create a simple GRN or Purchase entry in HDPOS smart ? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-create-a-simple-GRN-or-Purchase-entry-in-HDPOS-smart-
+- How to create GRN against a purchase order in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-create-GRN-against-a-purchase-order-in-HDPOS-smart
+- Accounting Basics | https://tutorials.hyperdrivesolutions.com/tutorials/download/Accounting-Basics
+- Customer Management | https://tutorials.hyperdrivesolutions.com/tutorials/download/Customer-Management
+- Database Rebuild Index | https://tutorials.hyperdrivesolutions.com/tutorials/download/Database-Rebuild-Index loose=`Rebuild Index.PDF`
+- HDPOS smart Reports for GSTR -1 | https://tutorials.hyperdrivesolutions.com/tutorials/download/HDPOS-smart-Reports-for-GSTR--1 loose=`HDPOS smart reports for GSTR-1 (Sales).PDF`
+- HDPOS Specify the order to read barcoe of an item having multiple barcodes? | https://tutorials.hyperdrivesolutions.com/tutorials/download/HDPOS-Specify-the-order-to-read-barcoe-of-an-item-having-multiple-barcodes
+- How take cash from cash register | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-take-cash-from-cash-register
+- How to add customer place of supply in HDPOSsmart | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-add-customer-place-of-supply-in-HDPOSsmart
+- How to change the path to save auto backup in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-change-the-path-to-save-auto-backup-in-HDPOS-smart
+- How to create a customer? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-create-a-customer loose=`How to create a customer group and add customers in group.pdf`
+- How to create an estimate? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-create-an-estimate loose=`How to create an estimate invoice in HDPOSsmart.pdf`
+- How to create GRN for which you are liable for reverse charges in HDPOS smart? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-create-GRN-for-which-you-are-liable-for-reverse-charges-in-HDPOS-smart
+- How to define loyalty program for Item collection in HDPOSsmart ? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-define-loyalty-program-for-Item-collection-in-HDPOSsmart-
+- How to define multiple invoice prefix for sales invoice in HDPOS smart | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-define-multiple-invoice-prefix-for-sales-invoice-in-HDPOS-smart
+- How to do file settings to save sales invoice and sales return documents as file | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-do-file-settings-to-save-sales-invoice-and-sales-return-documents-as-file loose=`How to do file settings to save sales invoice and sales return documents as file in HDPOS Smart.pdf`
+- How to End Cash Register | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-End-Cash-Register loose=`How to End Cash Register in HDPOS Smart.pdf`
+- How to invoice a customer with goods against the invoice are undelivered? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-invoice-a-customer-with-goods-against-the-invoice-are-undelivered
+- How to receive items from customers for service and repair? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-receive-items-from-customers-for-service-and-repair
+- How to save a report output in PDF? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-save-a-report-output-in-PDF
+- How to setup and calculate employee sale commission per invoice and per item? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-setup-and-calculate-employee-sale-commission-per-invoice-and-per-item
+- How to start a new database in HDPOS smart CS if I am using SQL server database? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-start-a-new-database-in-HDPOS-smart-CS-if-I-am-using-SQL-server-database
+- How to Start Cash Register | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-Start-Cash-Register
+- How to track employee work hours | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-track-employee-work-hours
+- How to view invoice items by category and sub category? (Invoice quantity drill down) | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-view-invoice-items-by-category-and-sub-category+-(Invoice-quantity-drill-down)
+- How to work with HDPOS smart app? | https://tutorials.hyperdrivesolutions.com/tutorials/download/How-to-work-with-HDPOS-smart-app
+- Mastering HDPOS smart | https://tutorials.hyperdrivesolutions.com/tutorials/download/Mastering-HDPOS-smart
+- Pinelab Credit Card Integration In HDPOS Smart | https://tutorials.hyperdrivesolutions.com/tutorials/download/Pinelab-Credit-Card-Integration-In-HDPOS-Smart

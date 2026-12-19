@@ -1,0 +1,142 @@
+--- page 1 ---
+                                                                                                                                                            
+                                                                                                                                              
+ 
+                                                                                                                                           HDPOS smart Tutorials 
+    
+                                                                                                  Hyper Drive Solutions Inc   |    Page 1 
+ 
+ 
+ 
+A business may incur day-to-day expenses such as rent, telephone bills, Internet Bill, stationery, petty-
+cash expenses, and so on, to record the expenses in HDPOS Smart, follow the steps below: 
+ 
+Create Expense Ledger  
+ 
+1. From Set-up go to Financial Accounts. 
+ 
+2. Click on Add New Financial Account in Manage Financial Accounts. 
+ 
+ 
+ 
+3. Now you are in Ledger Creation Screen. Fill in the following Fields. 
+Note: While accounting for expenses, the ledgers have to be grouped either under Direct 
+Expenses or Indirect Expenses under Profit & Loss. 
+How to record day-to-day expenses in HDPOS Smart 
+
+--- page 2 ---
+                                                                                                                                                            
+                                                                                                                                              
+ 
+                                                                                                                                           HDPOS smart Tutorials 
+    
+                                                                                                  Hyper Drive Solutions Inc   |    Page 2 
+ 
+ 
+ 
+ 
+Name: Type expense Account Name.  
+ 
+Description: Here you can type description of the account you are creating. 
+ 
+Search Code: Enter the search code of the account you are creating. 
+ 
+Account Type: Select account type as Profit & Loss 
+ 
+Account Group: Expenses can be grouped as Direct or Indirect expenses, select the account 
+group based on the type of account you are creating. For example: Internet Bill is Direct Expense. 
+ 
+Opening Balance:  Enter opening balance of previous period (Financial year) if any. 
+
+--- page 3 ---
+                                                                                                                                                            
+                                                                                                                                              
+ 
+                                                                                                                                           HDPOS smart Tutorials 
+    
+                                                                                                  Hyper Drive Solutions Inc   |    Page 3 
+ 
+4. Click on Save. 
+Record an expense (Journal entry voucher (JV)) 
+ 
+1. Go to Financial Transactions.
+ 
+2. Click on Add Financial Account Transaction from Manage Financial Account Transaction. 
+ 
+ 
+ 
+ 
+3. In Add New Financial Account Transaction screen, fill in the following details: 
+ 
+Consider the following example: Telephone bill from Vodafone for the month Jan 2019 is 2500, bill 
+received on 10 Jan 2019. To record this expense in HDPOS Smart journal voucher as shown below: 
+ 
+
+--- page 4 ---
+                                                                                                                                                            
+                                                                                                                                              
+ 
+                                                                                                                                           HDPOS smart Tutorials 
+    
+                                                                                                  Hyper Drive Solutions Inc   |    Page 4 
+ 
+Date 
+Particulars 
+Credit (Cr) 
+Debit (Db) 
+31-01-2019 
+Telephone Expense A/c 
+ 
+2500/- 
+ 
+Telephone Expense Payable 
+A/c   
+2500/- 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Transaction Amount: Enter the Transaction Amount. Here in this example telephone 
+bill is 2500/- 
+ 
+Financial Account to Credit (Cr): Select the payable account here. In this example I 
+have selected Petty Cash Account 
+ 
+Financial Account to Debit (Db): Select the Expense account here. In this example I 
+have selected Telephone Expense A/C 
+ 
+Narration: Enter the narration for the transaction you are recording in HDPOS smart 
+this narration will be displayed in account ledger. 
+ 
+Transaction Date: This will display your current system date. Click to change the 
+transaction date. 
+ 
+
+--- page 5 ---
+                                                                                                                                                            
+                                                                                                                                              
+ 
+                                                                                                                                           HDPOS smart Tutorials 
+    
+                                                                                                  Hyper Drive Solutions Inc   |    Page 5 
+ 
+4. Click on Save. 
+5. You’ll see the following transactions created in HDPOS Smart. 
+ 
+Date 
+Particulars 
+Credit (Cr) 
+Debit (Db) 
+31-01-2019 
+Telephone Expense A/c 
+ 
+2500/- 
+ 
+Petty Cash A/c   
+2500/- 
+ 
+ 
+ 

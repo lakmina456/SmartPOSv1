@@ -1,0 +1,82 @@
+--- page 1 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 1 
+ 
+ 
+Once your trial period has been expired and you have purchased a license key, here is what you 
+would need to do to enter the license key. 
+ 
+In HDPOSsmart .CS , you would need to enter the HDPOSsmart Client license key, and if the server 
+key has not been entered yet, that too needs to be entered. 
+ 
+1. Run HDPOSsmart. 
+ 
+2. You would see the Client Registration screen as shown below. 
+ 
+ 
+ 
+3. Click on the button “I already have a key...”. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+How to enter license key for HDPOS smart.CS?  
+
+--- page 2 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 2 
+ 
+4. Enter the license key that you have received and click on OK button. 
+ 
+ 
+ 
+5. Click on OK button. 
+ 
+ 
+ 
+NOTE:   If the key for server has been entered, the following steps are not required.  After entering 
+the keys for first client and the server, you need to enter the keys only for the subsequent 
+client applications. 
+6. In the Server Registration Required window, click on OK button. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 3 
+ 
+7. You would see the Server Registration screen as shown below. 
+ 
+ 
+8. Click on the “I already have a key...” button 
+ 
+9. Enter the license key that you have received and click on Ok button. 
+ 
+ 
+ 
+ 
+ 
+ 

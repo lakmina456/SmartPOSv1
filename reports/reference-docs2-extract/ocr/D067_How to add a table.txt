@@ -1,0 +1,12 @@
+===== p01 =====
+How to create a table in HDPOS smart? HDPOS smart Tutorials TO create a table in HDPOS smart, follow the steps below. Run HDPOS smart. Click on Set-Up from main screen. HDIT Restaurent #167 Grm Glen 13 Set-up 0.00 Now 2. Click on 4 page of Set-Up, select Table Manager. Hyper Drive Information Technologies Private Limited Page 1 Of 6
+===== p02 =====
+ooo o Add Table: HDPOS smart Tutorials Welcome to Set-Up Please make your selection from the left side 3. From Manage Table screen, click on Add Table Details. Hyper Drive Information Technologies Private Limited Page 2 Of 6
+===== p03 =====
+HDPOS smart Tutorials 4. 5. From the Add New Table screen that got opened, enter the details. a. Enter Business Location, Table Name, Number of Chairs and Note. b. Click on Save. Add New Table Business Location Table Name • No of Chüs : 'HDIT Restawant Table I First Tabla You can see the table details as shown below. Hyper Drive Information Technologies Private Limited Page 3 Of 6
+===== p04 =====
+HDPOS smart Tutorials Edit Table: 6. From Manage Table screen, click on Edit Table Details. Hyper Drive Information Technologies Private Limited Page 4 Of 6
+===== p05 =====
+HDPOS smart Tutorials 7, 8. From the Edit New Table screen that got opened, enter the details. a. Enter new details for Table Name, Number Of Chairs and Note. b. Click on Update. Edit Table Business Location T able Name : NO Of : Note • • Restawant Table Table You can see the edited table details as shown below. Hyper Drive Information Technologies Private Limited page 5 of 6
+===== p06 =====
+HDPOS smart Tutorials 9. You can also view and delete the table details. Hyper Drive Information Technologies Private Limited Page 6 Of 6

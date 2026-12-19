@@ -1,0 +1,220 @@
+# cbatch_40 visual findings
+
+Investigation only. Every page image for D527 was opened. Small screenshot figures were re-checked on cropped page images. Live original and SmartPOS were not opened. Brand names below are quoted from the original tutorial pages; SmartPOS reports must not copy HDPOS branding.
+
+## D527 How to print KOTs for an incomplete or held invoice in HDPOS smart
+- pages looked: 10/10
+- topics: KOT_RESTAURANT, HELD_INVOICE, ADDITIONAL_RECEIPT_PRINTER, BUSINESS_LOCATION, TOKEN_REPRINT
+- text extract: TEXT_OK. Step wording matches the page images.
+- Title: How to print KOTs for an incomplete or held invoice in HDPOS smart?
+- Intro: Hotels and Quick Service Restaurants employ printing kitchen order tokens to serve the customers. In restaurants, a KOT would need to be printed as and when the customer places an order or updates it, although the invoice will be created later. HDPOS Smart allows you to print KOTs on incomplete invoice too. The procedure to setup the KOTs and use them is as given below:
+- Footer: Hyper Drive Information Technologies Private Limited | Page N of 10
+- STEP 1): Setup the KOT
+- 1. Run HDPOS Smart.
+- 2. Click on Setup button. Billing crop: store Hyper Drive Bar & Restaurant. Address: Site#167, Hyper Drive lane, 2nd Cross, Sobha Apartment Road, Sarjapur ORR, Bellandur, Bangalore, Karnataka. Login HDAdmin. Cash Register 01 - Manager's Drawer. Invoice Hyp-I00010. Date 04/08/2016. Empty grid. Totals crop: Total 0.00. Discount Included 0.00. Quantity Total 0. Customer box empty. Dine-In, Choose, Dining Table. Arrow points at Set-Up. Right captions include Hold Invoice F6, Pick Held Invoice F7, Cancel Invoice F10, Show Tax Details, Hide Offer Details F12, Set-Up, Express Pay (F5), Pay Now (F8), Estimate (F11), Save & Print Estimate (Alt F11). The tutorial window title shows HDPOS Smart. Older toolbar includes a round HDPOS smart tile and a KOT tile.
+- 3. Select the business location for which you want to setup the KOT and click on Edit Business Location button in the tool bar. Window Manage Business Location. Cropped selected row: Shop Name Hyper Drive Bar & Restaurant. Document Prefix Hyp. Document Start Number 00001. TINNo 93245345815858. Company Name Hyper Drive Bar & Restaurant. Address 1 Site#167, Hyper Drive lane, 2nd Cross. Address 2 starts Sobha Apartment Road, Sarjapur ORR. Total Records crop: Total Records : 1. Edit toolbar tile marked. Left tiles include Items, Receive Items, Manage Stock, Transfer Stock, Cash Registers, Sales Invoices, Customers, Receive Payme..., Suppliers, Make Paymen..., Business Loca..., Sales Returns, Employees, Access Rights, Reports, Barcode Printing. Buttons Backup Database, Restore Database, Go Back To Main Screen, About Us, Feedback.
+- 4. Click on Additional Receipt Printers tab in Additional Receipt Settings section of the Edit Business Location screen that opens. The page 2 screenshot is still Manage Business Location. The Edit Business Location form is on page 3.
+- Crop-confirmed Edit Business Location fields on page 3: Company Name Hyper Drive Bar & Restaurant. Shop Name (Business Location) Hyper Drive Bar & Restaurant. Prefix for Documents Hyp. Start Number for all documents 00001. TIN Number 93245345815858. Address Line 1 Site#167, Hyper Drive lane, 2nd Cross. Address Line 2 Sobha Apartment Road, Sarjapur ORR. City Bellandur, Bangalore. State Karnataka. Country India. Pin 560103. Phone No 08042717700. Mobile No 9916-717700. E Mail Support@hyperdriveinfotech.com. Website www.hdpos.in. Business Location TIN No blank. ESIC No, LBT No, CST No, PT Registration No, Fax No, Service Tax No blank. Select Your Default Godown Hyper Drive Bar & Restaurant !. Document Settings crop, fields cut at the left: Printer Setting Drive Bar & Restaurant !_Printer Setting. SMS Setting Drive Bar & Restaurant !_SMS Setting. Email Setting Drive Bar & Restaurant !_Email Setting. Email Template Setting & Restaurant !_Email Template Setting. Enable Email checked. Additional Receipt Settings: Print second receipt on different printer unchecked. Ask to print everytime unchecked. Second Receipt Printer blank. Second Receipt Print Format blank. Number of second receipts to print 1. The button on this crop is labelled Additional Receipt Printers, and the arrow points at it. The step text says Additional Receipt Printers tab. Move Stock Setting: Move stock of deleted invoices to a specified godown unchecked. Godown to keep stock of deleted invoices blank. Attachments. Update (F8). Cancel. Add Photo. Remove Photo.
+- 5. Select Add Printer option from Additional Receipts Printer Manager screen. Window Additional Receipts Printer Manager. Crop: Active Receipts checked. Inactive Receipts unchecked. Show All unchecked. Columns Name, Is Active, Print Format, Printer Name, Print Count. Grid empty. Total Records crop: Total Records : 0. Arrow points at the green plus tile.
+- 6. In Add New Printer window that appears, enter the required details. Window title crop: Add a new printer. Crop-confirmed fields:
+  - Setting Name : KOT Settings For Food Counter
+  - Is Active checked
+  - Create As Order Token checked
+  - Create with Invoice checked
+  - Create with Estimate unchecked
+  - Create With Advance Booking unchecked
+  - For Items in Collection : FOOD
+  - Additional Prefix for Token : FO
+  - Additional Receipt Print Format : Sales Invoice_Laser (KOT)
+  - Additional Receipt Printer : Snagit 11
+  - Number of Additional Receipts To Print : 1
+  - Print on Save checked
+  - Additional Receipt Sms Format : Invoice_As_KOT_SmsToCustomer_Text
+  - Send SMS to Customer checked
+  - Send SMS on Save unchecked
+  - Send SMS to Number : blank
+  - Print with Invoice checked
+  - Print with Estimate unchecked
+  - Print With Advance Booking unchecked
+  - Create, Cancel
+- Page 4 bullets:
+  - Setting Name: Enter the KOT printer setting name.
+  - Create As Order Token: Check the check box in order to document the KOT details. Once this option is checked you will get options on along which document you want record token details. In the above example I have chosen to record KOT, whenever I create sales invoice in HDPOS smart. You can choose as per your requirement.
+  - For Items In Collection: Select the item collection by down arrow key (Counter Name) for which these settings should be applied.
+  - Additional Prefix For Token: Enter the additional prefix for kitchen order token in order differentiate KOT from other counters.
+  - Additional Receipt Print Format: Select the KOT print format by clicking on 3 dotted button.
+  - Additional Receipt Printer: Select the printer where KOT need to be printed.
+- Page 5, text only:
+  - Number of Additional Receipts To Print: Enter the number of additional receipts to print.
+  - Print On Save: Check this check box if you want to print KOT on saving sales invoice.
+  - Additional Receipt Format: Select the SMS format to notify the customer/admin on KOT creation.
+  - Send SMS To Customer: Select this check box if you send notification to customer.
+  - Print With Invoice/Print With Estimate/Print With Advance Booking: This check boxes will be checked automatically when you select create order token with invoice, create with estimate, create with advance booking respectively. You can uncheck these check boxes if you just want to create KOT document.
+- 7. Click on Create.
+- 8. Now cancel the Additional Receipts Printer Manager window and click on Update button in Edit Business Location screen.
+- STEP 2): Printing the tokens
+- Once the KOT settings are done, you can start printing the KOTs. The steps to print KOTs for incomplete invoices are given below:
+- 1. Select items for which the KOT is to be printed in the main invoice screen. Billing crop: same store, Login HDAdmin, Cash Register 01 - Manager's Drawer. Invoice crop: Hyp-I00011. Date crop: 04/08/2016. Lines, crop-confirmed, each 1 Qty:
+  - T00021 Baigan ka Bharta 210.00 210.00
+  - T00012 Chicken Lollypop (Drums of heaven) 180.00 180.00
+  - T00027 Coriander Chicken Curry 300.00 300.00
+  - T00050 Diet Pepsi 90.00 90.00
+  - T00049 Passion Fruit Caprioska Zero 180.00 180.00
+- Totals crop: Total 960.00. Discount Included 0.00. Quantity Total 5. Customer Anurag Ghosh. Sales Executive crop: Ananth Murthy. Line amounts 210.00 + 180.00 + 300.00 + 90.00 + 180.00 = 960.00. Offer line: There are no offers applied to the selected item. Dine-In, Choose, Dining Table Table 1. Hide Offer Details F12.
+- Note: Make sure to add the icon Print Invoice as Token button to main screen tool bar.
+- 2. Print KOT: The KOT can be printed either using the main invoice screen tool strip button, or from sales invoice manager.
+- i. Click on Print Invoice as Token button from the main invoice screen to print a token instantly.
+- ii. Now you can see your KOT Printed in respective counters with item details as shown below.
+- Page 7 billing crop: Invoice Hyp-I00021. Date 05/08/2016. Same five lines still 1 Qty, plus selected row T00041 Corona 1 Qty 350.00 350.00. Totals crop: Total 1,310.00. Discount Included 0.00. Quantity Total 6. 210.00 + 180.00 + 300.00 + 90.00 + 180.00 + 350.00 = 1,310.00.
+- Food KOT crop: title KOT. Hyp-K-FO00010. 05/08/2016 11:12 AM. Callout: KOT generated for food items. Customer : Anurag Ghosh. Table No. : blank. Lines, crop-confirmed, each qty 1:
+  - 1 Baigan ka Bharta
+  - 2 Chicken Lollypop (Drums of hea
+  - 3 Coriander Chicken Curry
+- Total Items crop: Total Items : 3. The second item name is cut after hea on the KOT render.
+- Page 8 beverage KOT crop: title KOT. Hyp-K-BE00011. 05/08/2016 11:12 AM. Callout: KOT generated for Beverage. Customer : Anurag Ghosh. Table No. : blank. Lines, crop-confirmed, each qty 1:
+  - 1 Corona
+  - 2 Diet Pepsi
+  - 3 Passion Fruit Caprioska Zero
+- Total Items crop: Total Items : 3.
+- iii. Additionally, you can print KOT while picking a held invoice.
+- a) Click on Hold Invoice. Hold screenshot crop: Invoice Hyp-I00021. Date 05/08/2016. Same six lines, Corona selected. Total crop on this page: 1,310.00. Red arrow at Hold Invoice F6.
+- b) Click on Pick Held Invoice when you intend to print the KOT for the invoice.
+- Page 9 empty billing crop after hold: Invoice Hyp-I00021. Date 05/08/2016. Same store, Login HDAdmin, Cash Register 01 - Manager's Drawer. Empty grid. Totals crop: Total 0.00. Discount Included 0.00. Quantity Total 0. Customer and Sales Executive empty. Arrow points at Pick Held Invoice F7. Dine-In, Choose, Dining Table. Offer line still visible.
+- c) The checkbox "Force Reload Invoice" is checked by default. Uncheck this checkbox. Held Invoice crop: From Date 05/08/2016. To Date 05/08/2016. Apply Date unchecked. Pick On Selection unchecked. Force Reload Invoice unchecked, with a red box around that checkbox. Row crop: Table Number Table 1. Is Take Away No. Hold Note blank. Customer Name Anurag Ghosh. Mobile Number 1100000013. Billing Mobile Number blank. Cash Register 01 - Manager's Drawer. Total Records crop: Total Records : 1. Arrow points at OK. Cancel also present.
+- Page 10 note: You can pick the held invoice and make changes in the quantities of the items, or add items to the invoice. When the KOT is printed again for the invoice, token for only the updated quantities is printed as shown below.
+- Reprint KOT crop: title KOT. Hyp-K-BE00010. 05/08/2016 10:59 AM. Callout: Reprinted KOT with updated quantity. Customer : Anurag Ghosh. Table No. : Table 1. Line 1 Diet Pepsi qty 1. Total Items : 1.
+- 3. Continue with creating the invoice.
+- unread: food KOT item 2 is cut after hea. Reprint KOT number BE00010 is earlier than beverage KOT BE00011, and reprint time 10:59 AM is earlier than 11:12 AM. Recorded as printed. The tutorial does not show the picked invoice after quantities were changed; only the reprint slip is shown. Beverage collection name and prefix on the Add printer form are not shown; only the FOOD / FO example is on the form. Page 7 billing Sales Executive was not separately cropped; page 6 crop reads Ananth Murthy.
+
+## D528 How to print Labels from label manager_
+- pages looked: 7/7
+- topics: LABELS, STICKER_SHEET, LABEL_MANAGER, BARCODE_PRINTING
+- text extract: CUSTOM_FONT. extract.json text_quality is LOW_TEXT, but the extract file is custom-font bytes and is not readable. Page images are the authority.
+- Title: How to print Labels from label manager?
+- Intro: HDPOS smart allows you to define your own labels apart from using labels that already exist on the item. These labels that are defined by you need to be printed so that the label sticker can be stuck on appropriate items. Doing so helps you to conveniently scan the labels on the item while making a stock transfer, or sales invoice. HDPOS smart allows you to print any of the labels that has been defined in the system to facilitate the same.
+- The steps for the same are as given below:
+- 1. Run HDPOS smart
+- 2. From main screen, select Set-Up. Billing crop: window title HDPOS Smart V2. Store Hyper Drive Mobile Store. Address Site#167, Hyper Drive lane, 2nd Cross, Sobha Apartment Road, Sarjapur ORR, Bengaluru, Karnataka, 560103. Login HDAdmin. Cash Register crop is cut at the header edge: HDMCR-01 - HDMobile. Invoice Hyp-I00012. Date 14/06/2019. Empty grid. Totals crop: Total 0.00. Discount Amount 0.00. Quantity Total 0. Customer and Sales Executive empty. Arrow points at Set-Up. Right captions Change Quantity F2, Remove Item F4, Show Stock, Hold Invoice F6, Pick Held Invoice F7, Cancel Invoice F10, Show Tax Details, Show Offer Details F12, Set-Up, Express Pay (F5), Pay Now (F8), Estimate (F11), Save & Print Estimate (Alt F11). Older toolbar includes a round HDPOS smart v2 tile.
+- 3. From the 3rd page of Set-Up, click on Labels. Set-Up page 3 crop: tiles Loyalty Points, Customer G..., Offers, Tax Manag..., Banks, Bank Acco..., Time Token, Notes, Round Offs, Labels (selected, arrow), Daily Sales, Gift Cards, Profit & Loss, Transfer Data, Document ..., Price Lists. Welcome to Set-Up. Please select function from the side functions to. Page buttons 1 through 6, page 3 selected. Backup Database, Restore Database, Dashboard, Go Back To Main Screen, About Us.
+- 4. Select appropriate print options
+- Depending on whether you would want to print only selected labels, or print all the labels in the system, you could click on one of the following buttons:
+- Window title Labels. Filters crop: From : 26/06/2019 12:00 AM. To : 26/06/2019 11:59 PM. Apply Date Range unchecked. Company blank. Warehouse blank. Item Name blank. Search.
+- Toolbar crop: arrow points at two printer tiles side by side, one grey printer and one yellow printer.
+- Grid columns: Label Number, Barcode, Name, Warehouse Name, Label Creation Date, Status, Search Code, In ... No (column cut). Selected row crop: 6H4QQ, T00058, Samsung 12 Pro Silver, Hyper Drive Mobile Store, 26/06/2019 01:15 PM, In Hand. Other visible rows, crop-confirmed:
+  - DCLUS, T00058, Samsung 12 Pro Silver, Hyper Drive Mobile Store, 26/06/2019 01:15 PM, In Hand
+  - 5069841203, T00058, Samsung J2 Pro Silver, Hyper Drive Mobile Store, 26/06/2019 12:18 PM, In Hand
+  - 7902146601, T00058, Samsung J2 Pro Silver, Hyper Drive Mobile Store, 26/06/2019 12:18 PM, In Hand
+  - 9602113579, T00058, Samsung J2 Pro Silver, Hyper Drive Mobile Store, 26/06/2019 12:18 PM, In Hand
+  - 4086210025, T00058, Samsung J2 Pro Silver, Hyper Drive Mobile Store, 26/06/2019 12:18 PM, In Hand
+  - 6903112455, T00058, Samsung J2 Pro Silver, Hyper Drive Mobile Store, 26/06/2019 12:18 PM, In Hand
+  - 870AHJ7446, T00059, Coolpad Note Silver, Hyper Drive Mobile Store, 01/04/2019 12:00 AM, In Hand
+  - 870AHJ7447, T00059, Coolpad Note Silver, Hyper Drive Mobile Store, 01/04/2019 12:00 AM, In Hand
+  - IMEI:Y0RZC, T00017, Nokia 130 Black, Hyper Drive Mobile Store, 23/05/2017 01:06 PM, In Hand
+  - IMEI:L43ZP, T00017, Nokia 130 Black, Hyper Drive Mobile Store, 23/05/2017 01:06 PM, In Hand
+  - IMEI:30448, T00017, Nokia 130 Black, Hyper Drive Mobile Store, 23/05/2017 01:06 PM, In Hand
+  - IMEI:JE3VY, T00017, Nokia 130 Black, Hyper Drive Mobile Store, 23/05/2017 01:06 PM, In Hand
+- Footer crop: Next Page. Showing "16" Records.
+- Print Selected Label : Only the labels that have been selected in the label manager are added for printing.
+- Print All Labels : Clicking on this button adds all the labels defined in the system for printing.
+- 5. Clicking on any of the above-mentioned buttons opens up the Label Sticker Sheet Manager
+- First Label Sticker Sheet Manager crop: columns Label Sheet Name, Label Sheet Description. Grid empty. Total Records : 0. Search. Cancel. Toolbar plus, pencil, red minus, red delete.
+- 6. Click on Add Label Sticker Sheet button. Second screenshot arrow points at the green plus. Total Records : 0 again.
+- 7. Depending on your selection in Step (4), either a few selected labels, or all the labels in the application are automatically added. Enter the details for defining the sticker sheet.
+- Add New Label Sticker Sheet crops:
+  - Label sticker sheet name : Label Sticker Sheet (60 x 30)
+  - Label sticker sheet description : Sticker Sheet designed for printing labels in 60 x 3 (cut at the box edge)
+  - Label sticker sheet format : LabelNumberPrinting( 60 X 30mm )_Laser
+  - Additional Top Margin : 0 Millimeters
+  - Additional Left Margin : 0 Millimeters
+  - Distance in two rows : 0 Millimeters
+  - Distance in two columns : 0 Millimeters
+  - Blank Labels : 0
+  - Labels In one Row : 4
+  - Add Labels, two Label Number boxes, second with a lookup
+  - Remove selected Labels, Remove all Labels
+  - Ask for batch when adding the item unchecked
+  - Apply Batch To Selected Item
+  - Grid columns Label Number, Item Name, Quantity, Batch Number, Expiry Date, Sticker Field1, Sticker Field2
+  - Row 6H4QQ, Samsung J2 Pro Silver, Quantity 1.00. Batch Number, Expiry Date, Sticker Field1, Sticker Field2 blank.
+  - Total Quantity : 1
+  - Printer : Microsoft XPS Document Writer
+  - Print Preview (F5), Print, Save (F8), Cancel
+- Field bullets on page 5:
+  - i. Label Sticker Sheet Name: Enter a name for the sticker sheet being defined.
+  - ii. Label Sticker Sheet Description: Enter a description for the sticker sheet being defined.
+  - iii. Label Sticker Sheet Format: Select a format for printing labels
+  - iv. Label Number: You can either scan the labels, or browse and select using the button next to the Label number edit-box.
+  - v. Additional Top Margin: Enter the distance from the top margin of the layout.
+  - vi. Additional Left Margin: Enter the distance from the left margin of the layout.
+  - vii. Distance between two rows: Enter the distance between stickers in rows.
+  - viii. Distance between two columns: Enter the distance between stickers in a column.
+  - ix. Blank Labels: Enter the number of blank stickers to be printed. This is useful when the sheet on which the labels are being printed already contains some labels.
+  - x. Labels in one Row: You need to enter the number of stickers you want to print in a row.
+  - xi. Remove Selected Labels: clicking this button removes all the selected labels.
+  - xii. Remove All Labels: Clicking this removes all the labels that have been added.
+- 8. Double-click on the quantity column corresponding to a label to edit the number of prints for the selected label. Crop: same sheet, quantity cell in edit shows 2.00. Total Quantity : 2. Printer Microsoft XPS Document Writer. Print Preview (F5), Print, Save (F8), Cancel.
+- 9. Click on Print to print the labels. Crop: quantity 2.00, Total Quantity : 2, arrow points at Print.
+- 10. Click on Save to save the settings. Page 7 still shows the same Add New Label Sticker Sheet with quantity 2.00 and Total Quantity : 2. The step text names Save; the screenshot on this page does not draw a Save arrow.
+- unread: cash register name is cut after HDMobile. Description is cut after 60 x 3. Grid column after Search Code is cut. The tutorial does not show the printed sticker output. Selected label name on the manager is Samsung 12 Pro Silver; the sticker sheet row says Samsung J2 Pro Silver. Recorded as printed.
+
+## D529 How to print supplier cheque in HDPOS smart_
+- pages looked: 7/7
+- topics: SUPPLIER_CHEQUE, BANK_ACCOUNT, MAKE_PAYMENT, PENDING_GRN, ACCOUNTS
+- text extract: TEXT_OK. Step wording matches the page images. Page 7 text is empty.
+- Title: How to print supplier cheque in HDPOS smart?
+- Intro: HDPOS smart allows you to print cheque(s) that has been defined in HDPOS smart. To print the cheque(s) issued by you to a supplier in HDPOS smart follow the steps below:
+- 1. Run HDPOS smart
+- 2. From main screen, select Set-Up. Billing crop: window HDPOS Smart V2. Store Hyper Drive Grocery Store. Address Site#167, Hyper Drive lane, Sobha Apartment Road, Sarjapur ORR, Bellandur, Bangalore, Karnataka. Login : HDAdmin. Cash Register : CR-00001 - CR1. Invoice Hyp-INV00033. Date 28/05/2019. Empty grid. Totals crop: Total Before Discount : 0.00. Discount Amount 0.00. Total : 0.00. Quantity Total : 0. Customer and Sales Executive empty. Arrow points at Set-Up. Show Tax Details is on. Grid includes Secondary Qty / Weight, Secondary Measuring Unit, Basic Unit Price, Basic Total Price, Tax Name, Tax Percen..., Total Tax, Item Level Discount Amount. Older toolbar includes a round HDPOS smart v2 tile.
+- 3. From the 3rd page of setup, click on Bank Accounts.
+- Page 2 window title Bank Accounts. Page 3 selected. Arrow points at Bank Acco... tile. Tiles include Loyalty Points, Customer G..., Offers, Tax Manag..., Banks, Bank Acco..., Time Token, Notes, Round Offs, Labels, Daily Sales, Gift Cards, Profit & Loss, Transfer Data, Document ..., Price Lists. Backup Database, Restore Database, Dashboard, Go Back To Main Screen, About Us.
+- Selected bank row crop: Bank Name SBI. Bank Account Number 535587. Search Code blank. Address 1 Bellandur. Address 2 Road No12. City Banglore. State Karnataka. Account Creation Date cut at the column edge: 06/04/2016 05:2. Total Records crop: Total Records : 1.
+- 4. From Bank Account Manager, Click on Edit Account. Page 3 screenshot is still the Bank Accounts list. Arrow points at the pencil tile. Same SBI row. Total Records : 1.
+- 5. Select the cheque printing format by clicking 3 dotted button.
+- 6. Click on Update to save the changes. Edit Bank Account crop: Bank Branch : SBI. Account Number : 535587. Account Description : blank. Account Search Code : SBI. Cheque Printing Format : Cheque Printing Format(SBI Bank)_Laser. Arrow points at the format lookup and at Update (F8). Cancel also present.
+- 7. From 1st page of Set-Up click on Make Payments.
+- Page 4 window title Make Payments. Page 1 selected. Arrow points at Make Paym... tile. Left tiles include Items, GRN, Manage Sto..., Transfer St..., Cash Regist..., Sales Invoi..., Customers, Receive Pa..., Suppliers, Make Paym..., Business Lo..., Sales Returns, Employees, Access Rig..., Reports, Barcode Pri.... Filters crop: From Date : 28/05/2019. To Date : 28/05/2019. Show In Date Range unchecked. Search.
+- Payment rows, crop-confirmed:
+  - Hyp-SP00003, 28/05/2019 12:56 PM, HDAdmin, 2,350.00, Allen Brothers Wholesalers, Credit Note. Note starts GRN R... Hyp-R... and is cut.
+  - Hyp-SP00002, 22/07/2017 01:40 PM, HDAdmin, 9,137.37, Grocery Bazaar, Cash. Note shows two cut lines, each Receiv... Hyp-R0... against.
+  - Hyp-SP00001, 20/07/2017 05:38 PM, HDAdmin, 20,758.83, Allen Brothers Wholesalers, BankTransfer. Note starts Receiv... Hyp-R0... against and is cut.
+- Total Records crop: Total Records : 3.
+- 8. From Manage Payment To Supplier window, Click on Add Make Payment. The screenshot title is Make Payments, not Manage Payment To Supplier. Page 5 repeats the same list. Arrow points at the green plus tile. Total Records : 3.
+- 9. In Make Payment To Supplier window that opens enter the required details;
+- Page 6 window Make Payment To Supplier. Crops:
+  - Select Business Location : Hyper Drive Grocery Store, boxed.
+  - Payment Number : Hyp-SP00004. Date : 28/05/2019.
+  - Select the Supplier : Allen Brothers Wholesalers, boxed.
+  - Supplier Email : shankam@abc com. Send Email To Supplier unchecked.
+  - Supplier Sms : 2200000012. Send Sms To Supplier unchecked. Show Pending Cheques unchecked.
+  - Current Advance Amount : 0.00. Clear Other Pending Amount unchecked. Current Payable Amount : 0.00.
+  - Total GRN Pending Amount : 1,45,155.20. Other Pending Amount : 0.00.
+  - GRN Info. Both Select For Payment boxes checked.
+  - Row 1: Payment Due Date 25/07/2017, red. Number Of Days Due 672. Total Amount 11,505.20. Pending Amount 11,505.20. Adjusted Amount 11,505.20. Adjusted Balance 0.00, Adjust Balance link. Supplier Invoice Date 25/07/2017. GRN Number Hyp-R00005. Goods Received Date 25/07/2017. Supplier Invoice Number ABW-I12.
+  - Row 2: Payment Due Date 10/05/2019, red. Number Of Days Due 18. Total Amount 1,33,650.00. Pending Amount 1,33,650.00. Adjusted Amount 1,33,650.00. Adjusted Balance 0.00, Adjust Balance link. Supplier Invoice Date 10/05/2019. GRN Number Hyp-R00008. Goods Received Date 10/05/2019. Supplier Invoice Number blank.
+  - 11,505.20 + 1,33,650.00 = 1,45,155.20.
+  - Total Pending 1,45,155.20. Selected Amount 1,45,155.20. Pending After This Payment 0.00. Pending in Selected Payable Amount 0.00.
+  - Tabs Cash, Cheque, BankTransfer, Financial Account, Discount, Credit Notes. Cheque tab selected.
+  - Amount : 1,45,155.20. Ctrl+P.
+  - Cheque Number : 111000.
+  - Select Bank Branch : SBI.
+  - Select Bank Account : 535587.
+  - Print Cheque checked.
+  - Cheque Date : 28/05/2019.
+  - Cheque Printer : Microsoft XPS Document Writer.
+  - Note blank. Pick Message.
+  - Cheque : 1,45,155.20. Total of All Payment Modes 1,45,155.20. Advance Amount in Current Payment 0.00.
+  - Save & Print (F5), Save (F8), Cancel. Arrow points at Save (F8).
+- Bullets:
+  - Select Business Location: Select the business location for supplier payment.
+  - Select The Supplier: Select the supplier for payment.
+  - Select For Payment: Select the receive item entry (RIE) which you want to clear.
+  - Payment Mode: Select payment mode as Cheque.
+  - Cheque Number: Enter the cheque number.
+  - Select Bank Branch: Select the bank branch for the payment.
+  - Select Bank Account: Select the bank account for the payment.
+  - Print Cheque Check Box: Check this check box to print the cheque.
+  - Cheque Date: Enter the cheque date.
+  - Cheque Printer: Select the printer for printing the cheque from the list.
+- 10. Click on Save to print the cheque and to save payment document. If you want to print payment document along with cheque click on Save&Print.
+- Page 7 is blank. The page image was opened. No printed cheque image is shown.
+- unread: bank Account Creation Date is cut after 05:2. Make Payments note column is cut. The tutorial does not show the cheque printout.

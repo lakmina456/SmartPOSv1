@@ -1,0 +1,114 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 1 of 6 
+ 
+ 
+ 
+To send an SMS of pending amount to customer, follow the steps below. 
+1. Run HDPOS smart. Click on Set-Up. 
+ 
+2. From 1st page, click on Customer. 
+ 
+How to send an SMS of pending amount to customer? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 2 of 6 
+ 
+ 
+3. From Manage Customer screen, you can see all the customers’ details. 
+ 
+ 
+4. Check the Show Only Customers with Pending Payment checkbox. Then all customers’ with 
+pending payment will be displayed. 
+ 
+Note: Make sure the mobile number details are entered for the customers. 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 3 of 6 
+ 
+ 
+5. Here you will be given 2 choices to send the SMS. 
+ 
+Send SMS to all customers with matching search condition
+ 
+ 
+Send SMS to selected customers with matching search condition
+ 
+  
+6. Send SMS to all customers with matching search condition: When you click on this button, an 
+SMS will be sent to all customers who have pending payment.  
+a. Select any one customer and click on 
+ button. 
+ 
+ 
+b. You will see the following information message. 
+ 
+ 
+c. Click on Yes, you will see Send SMS To Customers screen. 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 4 of 6 
+ 
+ 
+ 
+ 
+d. This screen will allow you select the details for SMS Template. All available fields will be 
+given in the box below SMS Template. Double click on the fields to use them for SMS 
+Template. 
+e. For example, I selected the following fields for SMS Template. 
+ 
+ 
+ 
+
+--- page 5 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 5 of 6 
+ 
+ 
+f. Click on Send. You will see a message as shown below. Click on OK. 
+ 
+g. Go to 4th page, click on SMS and check Out SMS Queue checkbox. You will see the message 
+has been sent successfully to all customers with matching search condition. 
+ 
+ 
+7. Send SMS to selected customers with matching search condition: When you click on this 
+button, an SMS with pending payment details will be sent to selected customers who have 
+pending payment. 
+ 
+a. Select the customer(s) for whom you want to send the message and click on
+. 
+ 
+
+--- page 6 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 6 of 6 
+ 
+ 
+b. Clicking on this button will show the following information message. 
+ 
+ 
+c. Go to 4th page, click on SMS; check Out-SMS Queue checkbox to see the message was 
+sent to the selected customer. 
+ 

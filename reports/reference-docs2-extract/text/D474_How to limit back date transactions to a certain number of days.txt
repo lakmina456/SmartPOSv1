@@ -1,0 +1,86 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smartV2 Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 1 of 5 
+ 
+ 
+ 
+Sometimes, you may need to back date entries such as sales invoices or received item entries or JVs etc 
+when you forget to do that. This can be done in HDPOS smart by editing the date and number of 
+documents.  
+To limit your back date transactions to certain number of days, follow the steps below: 
+1. Run HDPOS smart. Click on Set-Up button in the main screen. 
+ 
+2. Go to 4th page of Set-Up and click on Settings.  From System Settings screen, click on General. 
+How to limit back date transactions to certain number 
+of days? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smartV2 Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 2 of 5 
+ 
+ 
+ 
+3. From General Settings screen, click on Application Tab. Under Back Date section, check the 
+checkbox “Use Back Max Date Period”. You will see 2 radio buttons that are enabled. 
+Number of Days and Calendar Date of Month 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smartV2 Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 3 of 5 
+ 
+ 
+ 
+4. Number of Days: Select this radio button you will see a text box beside this field is enabled. Enter 
+the number of days here. Click on Apply. 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smartV2 Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 4 of 5 
+ 
+ 
+ 
+For Example, if you enter 5 days here, that means the date can be back dated to only 5 days starting 
+from current date in the application. You cannot backdate for more than 5 days. 
+ 
+I tried to change date of Sales Invoice from the main screen. 
+ 
+Today’s date is 31st March 2020 and the number days are 5. 
+ 
+ 
+You can backdate the document date to 30, 29, 28, 27 and 26.  Change the Date and 
+click on OK.  
+ 
+ 
+You cannot backdate to 25th.  
+
+--- page 5 ---
+ 
+ 
+ 
+        HDPOS smartV2 Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 5 of 5 
+ 
+ 
+ 
+                               
+ 
+ 
+ 
+ 
+You will see the following message box. 
+ 
+ 
+ 
+ 

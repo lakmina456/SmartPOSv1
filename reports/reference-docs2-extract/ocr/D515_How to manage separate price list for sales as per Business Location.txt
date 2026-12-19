@@ -1,0 +1,4 @@
+===== p01 =====
+How to manage separate price list for sales as per Business Location ? i. Go to Set-Up —+ Price Lists ii. Click on 'Add Price List' iii. Enter 'Price List Name' iv. Based on how the price should be calculated mark any of the below checkboxes • Calculate Sales Price From Default Sales Price • Calculate Sales Price From latest Basic Purchase Price • Manually Specify Prices For Each Item v. Select the radio button 'Applicable Only For Selected Business Locations'. vi. Mark the checkbox to select the required Business Locations and click on '0K'. vii. If you have marked 'Manually Specify Prices For Each Item' select the item and click on 'Add Item Price. This will allow you to individually add item prices or
+===== p02 =====
+you can also upload prices in bulk through excel.

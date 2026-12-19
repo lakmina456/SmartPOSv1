@@ -1,0 +1,8 @@
+===== p01 =====
+How to assign invoice level sales commission to an employee? HDPOS smart v2 Tutorials To give sales commission to employee on total sales invoice amount, follow the steps below: 1. Run HDPOS smart. Click on Set-Up in the main screen. 2. Go to Employees module. 00000> Billing Retails 3. Click on Add Employee from Manage Employee tool strip. 4. Enter the details of the employee, and specify the commission percentage in the Sales Commission Percent box and click on Save. Ü Cm SMS SMS
+===== p02 =====
+HDPOS smart v2 Tutorials Note: To specify sales commission percentage to an existing employee, click on edit button and enter the sales commission percentage. 5. Go back to main screen and add items for the invoice. Select the Sales Executive Name 6. Click on Pav Now button. Hyper Drive Grocery Store Sites 167 Orwe lane, Sobha Road. Sarjapur ORR , cR-03C•3' - CRI Tc•ocas Setup 551.75 IO. Enter the amount to be paid and click on Save Invoice.
+===== p03 =====
+HDPOS smart v2 Tutorials Invoice Dato CGSH6 1.500 00 11. Now go to Sales Invoices module. 42 21.43 21.43 200 : .00 1.50000 0 00 12. Select the sales invoice made above and click on View Invoice button. O O O O. wwa19 0 13. You can see the sales executive commission that is calculated on the total invoice amount. a. You can see the sales executive commission percentage is 2%. b. The total invoice amount is 1500 c. Commission amount is —30
+===== p04 =====
+DOF : L,OY202C'Lcu • -29 Type - Tas HDPOS smart v2 Tutorials 00 Gin

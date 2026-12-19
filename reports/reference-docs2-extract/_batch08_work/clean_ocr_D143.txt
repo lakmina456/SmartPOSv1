@@ -1,0 +1,22 @@
+===== p01 =====
+How to assign item level sales employee commission for a sales invoice? Sales commission is the amount of money that an individual receives based on the level of sales he or she has obtained. Employee sales commission can be assigned as a percentage of the sales amount done by the executive Procedure for defining Sales commission percentage and tracking the same is as given below. Step 1: Create an Employee & assign Sales Commission % Run HDPOS smart. From the Main screen, select Set-Up
+===== p02 =====
+HDPOS???t HDPOS v2 Hyper Drive Grocery Store Drive lane. Sabha Sarjapur ORR, Bellandur, Bangalore. Karnataka Total cnh : CRGSOI - Weight Quantity unit wish From the 1st page, click on Employee icon.
+===== p03 =====
+Set-up 00000 Pam Welcome to Set-Up Please select function from the side functions t Button from Manage Employee tool strip. ??? Click on Add Enter the details of the employee, and specify the commission percentage in the Sales Commission Percent box and click on Save
+===== p04 =====
+Add cade Last Name Ode 05%'1999 bc to 121-23113 via SWS Has via SMS Note: The value in Commission Quick Position is used to create a position for this employee in the sales commission panel which is displayed on main screen as shown below S ales Na?????fiini G For e_g_ I have given the value as 5, so this employee will be shown with number 5 in the panel ofsales commission on main screen. Step 2: Enable the settings of Sales Commission Go to 4th page Click on Settings icon. From the System Settings screen, click on Invoice Settings button.
+===== p05 =====
+Settings o o ooo From the Invoice Settings screen,go to Page 2 tab, check the following check boxes from Sales Executive section Show Invoice Item Level Sales Executive Panel checkboxe ii. Show Invoice Level Sales Executive Also checkbox. When this checkbox is checked, Apply Commission to Sales Invoice checkbox is enable automatically. iii_Click on Apply
+===== p06 =====
+Invoice Settings IS Executive Calculate Sales Executive CommisSon on Grand Tot?? hvc???cs 'tem Leve Sae Executive Pare Level aect_five to Sales Invoice For Delivery Labd Setngs IS Invoice SLbsidy hvoice Cm.leticn on Curwt Ches nvoice on Tamine Rip SAtrqs to Pritt from Othe Settir-os from hvoice O to hold frun Irwoice saeen add Y. Amo-nt Tokens Invoice is Token Hold Pnnt Token for terns Pictona' Settirgs to Or Lee Manual thecou???t Every ss New Line Bog Wu-OW ??? Step 3: Create an invoice and assign Sales Executive to the invoice 1. In the Main Invoice Screen, select the items to sell. 2. Select the first item and select the employee name for that item. Select the employee name from the sales commission panel below.
+===== p07 =====
+HDPOS???t T00036 Hyper Drive Grocery Store Drive lane. Sabha Sarjapur ORR, Bellandur , Bangalore. Karnataka : CR??S01 - gee Weight Ri?? unit with 51.00 Total zss.oo ["tads Set-up I 280.00 3. Select the second item and select the employee name for that item. Select the employee name from the sales commission panel below.
+===== p08 =====
+Hyper Drive Grocery Store Drive lane. Sabha Sarjapur ORR, Bellandur , Bangalore. Karnataka HDPOS???t : CR??S01 - gee unit "24 Letter Mantra cygsnie sig unit Total 25.00 25.00 ["tads Set-up I 280.00 4. Select the customer and click on Pay Now and complete the payment for invoice.
+===== p09 =====
+280.00 280m to Cur??? CGST82.5 sGSTe2.5 Pe nding Amo Reeve 6.61 0 00 Step 4: View the Sales Invoice to know the commission earned by employee 1 From the first page of Set-Up, click on Sales Invoice button. 2. From the Manage Sales Invoice screen. select the sales invoice that is created above, and click on View Sales Invoice button.
+===== p10 =====
+Sale 00000 05: 12 04/0642019 os;e m_'eoo.m. Hoe-100001 Store Hyper Hvper Gmry Hyper Drive Hyp?? store Orim Hyp.tooom Hyp-t0??Jt?? oa,jW20tg 03:25 08/07/2017 03:27 oa.'07/2017 cg:2a AM 07/07/2017 01:15 06,'07/2017 06/07/2017 05107/2017 02:07 S-o???a.-,' " 1 Y 5,359.00 1,206.50 1,916.00 1,913-00 259. oa 122.73 137.S9 3.00 8.00 2.00 13.00 4.00 clered s_oo 6.00 3.00 3. You will see Sales Invoice Details screen as shown below. For the first item the sales commission is shown as below.
+===== p11 =====
+UOF T00036 - ww2019 2.43 In Str. GST??. Weight Beti : 075 4 For the second item, the sales commission is shown as below.

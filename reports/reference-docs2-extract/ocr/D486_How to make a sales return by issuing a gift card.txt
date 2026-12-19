@@ -1,0 +1,16 @@
+===== p01 =====
+How to make a sales return by issuing a gift card? When an item is returned by the customer, a sales return has to be made You can choose to return the amount to the customer by issuing a gift card of the same value as the amount to be returned or you can recharge an existing gift card of the customer. The procedure to issue a gift card or recharge an existing gift card at sales return is as given below' Step 1: Create Gift Card 1. Run HDPOS smart. 2 From main screen, click on Set-Up button
+===== p02 =====
+HDPOS—t HDPOS v2 Hyper Drive Grocery Store Drive lane. Sabha Sarjapur ORR, Bellandur, Bangalore. Karnataka Total cnh : CRGSOI - Weight Quantity unit wish 3. From 1st page of Set-up click on Item.
+===== p03 =====
+Set-up (00000 Pam Welcome to Set-Up Please select function from the side functions t 4. From Manage Items screen click on Add Item tool strip button. O O OOO 24 T00053 20a.u 212.00
+===== p04 =====
+5. From Add New Item screen enter the details of the Gift Card. a. Check the Is Gift Card check-box and enter the Gift Card value, b. Click on Create few Cad Cit Cad A_tø C) Ado OST see MRP) uRP CPmted M RO LW Add Lie Step 2: Create Sales Return using Gift Card 1 Click on Sales Return from 1st page of Set-Up.
+===== p05 =====
+00000 Welcome to Set-Up Please select function from the side functions t 2. Click on Add New Sales Return from Sales Return Manager tool strip. 00000
+===== p06 =====
+3 From New Sales Return screen, select Invoice Number for which you want to do a sales return. 'Ov-"15 , E.:mxooz Z) sus Unit unit Qtv/we•ght 4. Select items to return by using Barcode/ltem Name 'Search Code. You can change quantity of the desired items by clicking on Change Quantity button. 5. Click on Issue Gift Card checkbox as shown in image below. 6 Enter the Gift Card details in the Issue Gift Card window. Select the gift card item in Item Name box. Enter the gift card number in the Gift Card Number box, or click on Get Code to use an auto-generated number. Amount that should be returned to customer will be displayed as Gift Card Value If you are issuing a new gift card, Lin-check the Recharge Existing Gift Card checkbox. [f you are recharging the existing gift card, then enter the existing gift card number and check the checkbox Recharge Existing Gift Card.
+===== p07 =====
+Sale Gin JM unit Cud 3RLCEPNHK Tax 70514 C" Cad Z) SOB SMS unit price otv/weiqht A' 70S NOTE' If the gift card value as defined in the Item Manager is mare than the returnable amount, then gift card cannot be issued at sale return. if the returnable amount is more than the gift card value as defined in the item manager, then, the Gift Card value shown in the issue Gift Card window is the same as the returnable amount 7 Click on 0K. 8 Click on Accept. g. To check the details of the issued gift card, go to Gift Card manager on the 3rd page of Setup
+===== p08 =====
+

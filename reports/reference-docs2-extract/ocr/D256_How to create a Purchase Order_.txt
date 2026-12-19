@@ -1,0 +1,8 @@
+===== p01 =====
+How to create a Purchase Order? Purchase Order is nothing but a list of items required with their required quantity and purchase price mentioned which may be sent/ given to the Supplier at the time of procurement of raw material Here are the steps to create a purchase order _ 1 . Run HDPOS smart. 2. From Main Invoice screen, select Set-Up Hyper Drive Grocery Store Site* 167 , Orwe hne. Sobha AOartment Road, , Karnataka : CROSCt 3. Select Purchase Order from 2nd page 0.00 f Set-Up
+===== p02 =====
+00000 9 Welcome to Set-Up Please select function from the side functions t 4. Click on Create PO from PO Manager tool strip. 00000 Ili 5. In the New General PO screen that opens up select the a
+===== p03 =====
+a. Business location Name b. Supplier Name Delivery Location PO 919191m SuS Qty,'weight Select the item for which you want to create a Purchase order a. Each item will get added with a default quantity of 1. b. You can double click on Paid quantity/ weight column to change the quantity. c Similarly Item unit price before tax will automatically be populated if item was previously purchased from the supplier (OR) purchase price details were entered at the time of item creation. d. If no Item unit price before tax is displayed, click in column to enter the value.
+===== p04 =====
+919191m 24 SuS / w eight Qtv,'weioht 700071 7. Once all items are selected, click on Save button to save the purchase order.

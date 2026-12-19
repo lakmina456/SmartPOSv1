@@ -1,0 +1,8 @@
+===== p01 =====
+How to create an Exchange Document with Zero Grand Total? To create an exchange document with zero grand total, fallow the steps below : 1. Run HDPOS smart Click on Set-up button in the main screen. HOP0s Hyper Drive Electricals 167, Hyper Drive Larue, 2nd Cross, Sobha Apartment Road, Sarjapur ORR Benandur. Bengaluru, Karnataka, HDPOS HDLdmin Qiv with Set-Up 0.00 2. Go to 5th page, Click an Exchange Items
+===== p02 =====
+00000 x Out Welcome to Set-Up Please select function from the side functions 3. From Exchange Items screen, click an Add Exchange Purchase button. 00000 x 4. From Add Exchange Purchase Detail screen:
+===== p03 =====
+Select the item to be purchased. If it is a new item, click on New Item button and create that item and select it. Select the warehouse and customer name. Enter the purchase price as zero and click on Save. Add Detail L.smm 270mtr FRLS Ho... cablE TOC027 1.00 Qty price 5, You can see the created exchange document as shown below.
+===== p04 =====
+00000 x Out pov

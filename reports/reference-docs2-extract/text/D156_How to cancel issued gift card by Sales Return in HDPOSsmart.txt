@@ -1,0 +1,170 @@
+--- page 1 ---
+Hyper Drive Information Technologies Private Limited 
+| Page 1 of 7 
+ 
+ 
+HDPOS smartV2 Tutorials 
+ 
+ 
+The steps below will guide you on how to cancel issued gift card by Sales Return. 
+ 
+ 
+Step1: Issue Gift Card Item. 
+ 
+Step2: Make an invoice of Gift Card. 
+ 
+Step3: Cancel issued Gift Card. 
+ 
+Step1: To issue a Gift Card Item in HDPOS smart, follow the steps below. 
+ 
+ 
+Run HDPOSsmart. 
+ 
+From Main Invoice screen, click on Set-Up. 
+ 
+ 
+From the 1st page of Set-Up, click on Item. 
+How to cancel issued gift card by Sales Return in 
+HDPOSsmart? 
+
+--- page 2 ---
+Hyper Drive Information Technologies Private Limited 
+| Page 2 of 7 
+ 
+ 
+ 
+From Manage Items screen, click on Add Item button. 
+HDPOS smartV2 Tutorials 
+ 
+ 
+ 
+ 
+In the Add Item screen, enter the name and category of item. 
+a. Check the checkbox is Gift Card. 
+b. When this check box is checked, Gift Card Value field will be displayed beside it. Enter a 
+value of Gift Card in that field. 
+c. Enter the Sales Price that is same as Gift Card Value. Enter a value for MRP also. 
+d. 
+Click on Create. 
+
+--- page 3 ---
+Hyper Drive Information Technologies Private Limited 
+| Page 3 of 7 
+HDPOS smart Tutorials 
+ 
+ 
+ 
+ 
+                                                                                                                                                                    
+Step2: To make a Sales invoice for Gift Card item, follow the steps below. 
+ 
+ 
+From the main screen, select the gift card item that you created from Step1. 
+ 
+Click on Pay Now. 
+                      
+ 
+ 
+ 
+Gift Card Number screen will be displayed. 
+ 
+Click on Get Code button to give a number for Gift Card (OR) you can type a number for Gift 
+Card. 
+ 
+Click on OK. 
+
+--- page 4 ---
+Hyper Drive Information Technologies Private Limited 
+| Page 4 of 7 
+HDPOS smart Tutorials 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 5 ---
+Hyper Drive Information Technologies Private Limited 
+| Page 5 of 7 
+HDPOS smart Tutorials 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+In the Pay Now screen, enter the amount to be paid. Click on Save. 
+
+--- page 6 ---
+Hyper Drive Information Technologies Private Limited 
+| Page 6 of 7 
+HDPOS smart Tutorials 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Step3: Cancel issued Gift Card item, follow the steps below. 
+ 
+ 
+From 1st page, click on Sales Return. 
+ 
+From Sales Return Manager screen. Click on Add New Sales Return button. 
+ 
+ 
+In New Sales Return screen. 
+ Select Invoice number, click on Add all Items from Invoice 
+ button. 
+ Select Customer’s Name and Warehouse Name as required. 
+ Select Return Cash 
+option. 
+ Click on Accept button. 
+
+--- page 7 ---
+Hyper Drive Information Technologies Private Limited 
+| Page 7 of 7 
+HDPOS smart Tutorials 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+You will get Confirm window. Click on Yes button. 
+ 
+ 
+In Information screen click on OK button. 
+ 
+ 
+                   
+
+--- page 8 ---
+Hyper Drive Information Technologies Private Limited 
+| Page 8 of 7 
+HDPOS smart Tutorials 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+From 3rd page, In Manage Gift Card screen. You can see that Gift Card Status is cancelled. 
+                           
+                       
+ 

@@ -1,0 +1,92 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 1 of 4 
+ 
+ 
+To add a package in HDPOS smart, follow the steps below: 
+1. Run HDPOS smart. Click on the Set-Up button in the main screen. 
+ 
+ 
+2. In Set-Up screen, click on 5th page. Select Packages icon. 
+ 
+How to add a package? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 2 of 4 
+ 
+ 
+3. You will see Manage Package Definition screen. Click on Add Package button in the tool bar. 
+ 
+ 
+4. You will see Add Package screen as shown below. 
+a. Package Name: Enter the name of package here. 
+b. Package Search Code: Enter the search code of the package here. 
+c. Expire in Days: Enter the number of days in which the package is going to expire. 
+d. Is Active checkbox: By default this is checked that means, the package is active in 
+HDPOS smart. 
+ 
+ 
+e. You can add items that come under this package by selecting them with Barcode or 
+Item Name or Search Code. 
+ 
+ 
+f. Once the items are added, you can change the quantity of items by clicking on Change 
+Quantity  
+ button in the tool bar. 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 3 of 4 
+ 
+ 
+ 
+Clicking on Change button will change the quantity. 
+ 
+g. You can remove any item from package by selecting that item and clicking on Remove 
+Item  
+ button in the tool bar. A confirmation message box will be shown as below. 
+ 
+Clicking on Yes will remove the item from grid of Add Package. 
+ 
+h. To give discount on any one item, select that item and click on Discount on Selected 
+Item  
+ button in the tool bar. 
+i. You can enter the discount as flat value or percentage. 
+ii. Click on OK to apply the discount on item’s price. 
+ 
+i. 
+If you want to give discount on multiple items, you can select the items by pressing Ctrl 
++ mouse left click (OR) Shift + mouse left click. Click on Discount on Selected Item 
+button in the tool bar. 
+i. Now enter the discount as flat value or percentage. 
+ii. Click on OK to apply the discount on all selected items. 
+j. 
+If you want to give any free items, you can mention the quantity of free item in Free 
+Quantity column. 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 4 of 4 
+ 
+ 
+k. You can see the Sales Price, Discount Percent, Total Price, Effective Unit Price and Total 
+Amount per item in the grid as shown below. 
+l. 
+Click on Save button to save the package details. 
+ 
+ 
+5. You can see the added package details as shown below. 
+ 

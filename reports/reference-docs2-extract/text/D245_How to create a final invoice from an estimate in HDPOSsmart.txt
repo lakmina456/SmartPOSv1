@@ -1,0 +1,93 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart v2 Tutorials 
+ 
+ 
+ 
+ 
+ 
+ 
+To know more about creating an Estimate, refer to another tutorial “How to create Estimate Invoice?” 
+Follow the below steps to create final invoice from an estimate: 
+1. Run HDPOS smart.  
+2. From Main screen, select Set-Up 
+ 
+ 
+3. From Set-Up page, select Manage Estimate. 
+ 
+ 
+ 
+ 
+ 
+How to create a final invoice from an estimate? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart v2 Tutorials 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+4. From Manage Estimate select the Estimate for which you want to make sales invoice and click 
+on convert Estimate to Invoice button. 
+ 
+ 
+ 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart v2 Tutorials 
+ 
+ 
+ 
+ 
+ 
+ 
+5. Selected Estimate will open in main Invoice screen with all its details. 
+6. Click on Pay Now 
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart v2 Tutorials 
+ 
+ 
+ 
+ 
+ 
+7. Enter the Amount, click on Save Invoice. 
+ 
+ 
+ 
+
+--- page 5 ---
+ 
+ 
+ 
+        HDPOS smart v2 Tutorials 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 

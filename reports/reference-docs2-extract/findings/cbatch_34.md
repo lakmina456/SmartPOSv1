@@ -1,0 +1,96 @@
+# cbatch_34 visual findings
+
+Investigation only. Every page image for D511 through D513 was opened, including D513 page 6, which is blank. Live original and SmartPOS were not opened.
+
+## D511 How to manage changes in gold price
+- pages looked: 8/8
+- contacts: 2
+- topics: JEWELLERY, GOLD_EXCHANGE, SALES_RETURN, STORE_CREDIT, WEIGHING_SCALE
+- Filename: How to manage changes in gold price. Printed title on page 1: How to exchange old gold for new gold?
+- There are many instances when we have customers who want to exchange their old gold for something new gold.
+- In such cases we will need to create a temporary item eg. Old item so that we can create a sales return of this item where we will be entering the weight of the old gold being exchanged.
+- When we do a Sales return we will need to add a customer name and save the returnable amount as store credit.
+- Next we will create an invoice of the new item the customer wants to purchase against the gold and use the store credit.
+- Here are the step by step instructions to do the same.
+- Step 1: Create an item
+- 1. Run HDPOS smart
+- 2. From the Main Invoice Screen, Select Setup. Sample Hyper Drive Jewellery Store, Invoice # Hyp-I00024, Date 02/04/2020, Login HDAdmin, Cash Register 01 - Manager's Drawer. Total 0.00. Arrow points at Set-Up.
+- 3. From the 1st page of Setup, Select Item
+- 4. Click on Add option from the tool strip. Manage Items list Total Records 4. Rows Diamond-Bridal-Ba T00005 10,000.00; Diamond-LightWeigt T00004 12,000.00; Gold-Bridal-Neckles T00002 1,00,000.00; Gold-LightWeight-Ba T00003 50,000.00. Names are cut off in the grid.
+- 5. In the Add new screen that opens up
+- a. Create an item with name Old Gold
+- b. Select Weighing scale used while selling checkbox
+- c. Enter the Purchase and sales measuring unit as grams and
+- d. Enter the Sales price
+- Add item page 3: Barcode T00005, Define my own, Name -Old Gold, Item Unique Name -Old Gold, Item Group Name Old Gold, Category Bangles. Is Active checked, Is Purchased checked, Need To Print Barcode Sticker checked, Weighing scale used while selling checked. Purchase Measuring Unit Gram, Sales Measuring Unit Gram, 1 Purchase unit is equal to 1 Sales Units. Last Purchase Unit Price 0.00, Sales Price Before Tax 2,725.00, Sales Price (My MRP) 2725, MRP (Printed MRP) 0.00. Opening Stock Add Opening Stock. Buttons Create & Done (F6), Create & Continue (F7), Create (F8), Cancel.
+- 6. Click on Create to save the item
+- The new item barcode T00005 is the same barcode shown for Diamond-Bridal-Ba on the item list. The item name on the form starts with a hyphen: -Old Gold. The list price of Diamond-Bridal-Ba T00005 is 10,000.00.
+- Step 2: Create a customer
+- 1. From the 1st page of Setup, Select Customer
+- 2. Click on Add option from the tool strip
+- 3. In the Add new customer screen, add the customer First Name and Save. Add New Customer: Customer Code C00001, Customer Details First Name Mr John, Last Name blank, Is Active checked. Customer Display Name Customer Name For Display Mr John. Business Location HyperDrive Jewellery Store. Loyalty Points 0.00, Credit Limit / FA 0.00, Opening Balance 0.00 Cr. Arrow points at Save (F8). Cancel is beside it.
+- Step 3: Create a Sales Return of the old gold to be exchanged
+- 1. From the 1st page of Setup, Select Sales Return. Sales Returns From Date 02/04/2020 To Date 02/04/2020. Grid empty. Tile Sales Returns is marked.
+- 2. Click on Add option from the tool strip
+- 3. In the New Sales Return Screen that opens up
+- a. Select Check box Allow to return without invoice
+- b. Select the customer Name
+- New Sales Return page 5: Select Business Location HyperDrive Jewellery Store, Sales Return Number Hyp-SR00001, Date 02/04/2020, Allow to Return Without Invoice checked, Customer Customer One, Outstanding Balance 0.00, Warehouse HyperDrive Jewellery Store. Grid empty. Totals 0.00.
+- The customer created in step 2 is Mr John. The sales return screenshot selects Customer One.
+- 4. Select Item name as old item and in the Get Weight popup that comes up enter the weight of the old gold (This will calculate the cost of the old gold). Item Name field shows -Old Gold. Get Weight: Code T00005, Name -Old Gold, Enter Weight 3.5 Gram, OK.
+- 5. Select Issue Store Credit option and click on Accept to save the sales return. New Sales Return Hyp-SR00001 Date 02/04/2020, Allow to Return Without Invoice checked, Customer Customer One, Outstanding Balance 0.00, Warehouse HyperDrive Jewellery Store, Issue StoreCredit selected. Row T00005 -Old Gold, Basic Unit Price 2,725.00, Basic Tax 0.00, Tax Percent 0.00, Unit Price 2,725.00, Qty/Weight 3.50. Total Amount 9,537.50, Round Off Amount 0.00, Grand Total 9,537.50, Subsidy Amount 0.00, Customer Pending Amount 0.00. Buttons View Sales Invoice, Sales Tax Detail, Change Quantity F2, Change Price F3, Remove Item F4, Show/Hide Taxes F11, Accept & Print (F5), Accept (F8), Cancel.
+- 2,725.00 times 3.5 = 9,537.50.
+- Step 4: Create an invoice for the new gold being purchased
+- 1. From the Main invoice screen select the item the customer wants to purchase against the old gold and click on Pay Now (F8). HyperDrive Jewellery Store, Invoice # Hyp-I00001, Date 02/04/2020, Login HDAdmin, Cash Register 01 - Manager's Drawer. Row T00021 Diamond-Bridal-Earring, Qty / Weight 1, Measuring Unit Qty, Unit Price with Tax 10,000.00, Total with Tax 10,000.00. Total box 22,000.00, Discount Amount 0.00, Quantity Total 2.
+- The visible row total is 10,000.00. The Total box is 22,000.00 and Quantity Total is 2.
+- 2. In the Pay Now screen that opens, Select the customer Name and click on Store Credit Tab. Pay Now Invoice Number Hyp-I00001, Invoice Date 02/04/2020, Customer Customer One, Available Credit Limit 0.00. Total Before roundoff 22,000.00, Round Off Amount 0.00, Total 22,000.00, Quantity Total 2, Number of Items 2, Discount Included 0.00, Tax Included 0.00. Tax Details empty. Store Credit tab: Available Amount 9,537.50, Used Amount blank. Pending Amount 22,000.00, Total Received Amount 0.00, Returnable Balance 0.00. Goods Delivered checked, Print Delivery Challan unchecked.
+- 3. Here you will see the amount of Store credit that can be used towards the new purchase, Enter the amount of store credit to be used and pay the balance though any other mode of payment and save the invoice. The printed step says "though". Pay Now after payment: Amount Received 12,433.00, Pending Amount 0.00. Yellow box: Store Credit : 9,567.00, Cash : 12,433.00. Total Received Amount 22,000.00, Returnable Balance 0.00. Quantity Total 2, Number of Items 2, Total 22,000.00.
+- Available store credit on page 7 is 9,537.50, matching the sales return. Page 8 uses Store Credit 9,567.00, which is 29.50 more than 9,537.50. 9,567.00 + 12,433.00 = 22,000.00. 22,000.00 - 9,537.50 = 12,462.50, not the cash amount 12,433.00. The billing row shows one earring at 10,000.00, while Pay Now quantity and item count are 2 and the total is 22,000.00.
+- unread: none
+
+## D512 How to manage dump stock (wastage)
+- pages looked: 4/4
+- contacts: 1
+- topics: STOCK, DUMP_STOCK, STOCK_TRANSFER, WASTAGE
+- Printed title: How to Manage Dump Stock / wastages?
+- Very often in retail stores we have perishable items like bread, vegetables, milk products which have a very short shelf and need to be dumped due to their expiry or unusable condition.
+- As a business owner it is very important for us to keep track of such stock to avoid such wastages.
+- In this tutorial, you will see how to manage your dump stock by doing a stock transfer. Below are the steps you would need to follow:
+- 1. Run HDPOS Smart.
+- 2. From the Main screen, select Setup. Sample Hyper Drive Grocery Store, Invoice # Hyp-I00023, Date 31/03/2020, Login HDAdmin, Cash Register 01 - Manager's Drawer. Total 0.00. Arrow points at Set-Up.
+- 3. From the 1st page of setup, select Stock option. Step 3 says Stock option. The Set-Up crop marks Manage Stock. Welcome to Set-Up. Please select function from the side functions to
+- 4. Select the Item(s) for which you want to create dump stock, and click on Stock correction for Dump items option from the Manage Stock tool strip. You can multi select items by holding the Ctrl key. Manage Stock: Do Not Show Stock Correction Warehouse checked. List of Warehouses rows Hyper Drive Grocery Store, Hyper Drive Grocery Store-Stock Correction, Indiranagar Warehouse, Karamangala Warehouse. Warehouse Wise Item Stock visible rows include T00071 24 Letter Mantra Organic Corn ... Quantity 38 Qty; T00011 24 Letter Mantra Organic Multigrain ... 87 Qty; T00038 24 Letter Mantra Organic Mustard ... 50 Qty; T00037 24 Letter Mantra Rice Flour 1 Kg 46 Qty; T00048 Aashirvad Atta Whole Wheat Atta 5kg 50 Qty; T00033 Aashirvad Whole Wheat Atta 5kg 90 Qty; T00080 Amul Pasturised Butter 100g 11 Qty; T00079 Amul Slim and trim Skimmed Milk 1L; T00014 Britannia Fruit Bread 40 Qty; T00024 Britannia Good Day Butter ... Cookies 54 Qty; T00023 Britannia Nutri Choice ... 81 Qty. Some names are cut off. Total Records 3 refers to the warehouse list. Showing "10" Records.
+- 5. You will see the below confirmation message. Click on Yes. Confirmation: Do you want to specify dump stock for selected item(s)? Yes, No.
+- 6. In the Stock Correction for Dump Items screen, enter the dump stock quantity for the selected item in the Dump Stock column. Note: You can add more items in this screen by scanning the barcode or entering the item name. Stock Correction For Dump Items: Select Business Location Hyper Drive Grocery Store, Company Hyper Drive Grocery Store, Stock Correction Number Hyp-DSC00001, Date 21/03/2020, I am Specifying Actual Stock In Hand unchecked, Warehouse Hyper Drive Grocery Store, Dump Stock Correction Warehouse Hyper Drive Grocery Store-Stock Correction. Row 1 T00071 24 Letter Mantra Organic Corn Flakes, System Stock 38, Dump Stock 50, Sales Measuring Unit Qty.
+- Dump Stock 50 is greater than System Stock 38.
+- 7. Click on Save. Note: By default the dump stock will be moved to the Stock correction Warehouse of the current business location.
+- 8. To View the entry of stock transfer to Dump stock
+- a. From the 1st page of Setup and select Stock Transfer. Transfer Stock list: Show Only Stock Transfer unchecked, Show Only Dump Stock Correction unchecked, Show Only Stock Correction unchecked, Show Only Stock Transfer Request unchecked. Row Hyp-DSC00001 From Warehouse Hyper Drive Grocery Store To Warehouse Hyper Drive Grocery - Store Stock Correction, Employee blank, Comment blank, Stock Transfer Type STOCK TRANSFER, Date 21/03... Other rows Hyp-ST00002 Hyper Drive Grocery Store to Koramangala Warehouse, Srikar Alvala, STOCK TRANSFER, 26/07...; Hyp-ST00001 Hyper Drive Grocery Store to Indiranagar Warehouse, Srihari Vemula, STOCK TRANSFER, 26/07.... The dump row To Warehouse text is Hyper Drive Grocery - Store Stock Correction. The correction form warehouse name is Hyper Drive Grocery Store-Stock Correction.
+- b. Click on View option from the tool strip to view the selected dump stock entry. View Stock Correction For Dump Items: Select Business Location Hyper Drive Grocery Store, Company, This Document was created for Stock Correction For Dump Items, Stock Correction Number Hyp-DSC00001, Date 21/03/2020, Warehouse Hyper Drive Grocery Store, Dump Stock Correction Warehouse Hyper Drive Grocery Store-Stock Correction. Row 1 T00071 24 Letter Mantra Organic Corn Flakes, System Stock 38, Dump Stock 50, Sales Measuring Unit Qty. Buttons Change Quantity F2, Remove All Item F4, Remove Item F5 are grey. Hold, Print (F5), Save (F8) are grey. Close.
+- Correction date 21/03/2020 is earlier than the main screen date 31/03/2020. The tutorial title says dump stock is managed by doing a stock transfer. The transfer list type on the dump row is STOCK TRANSFER, and the view window title is View Stock Correction For Dump Items.
+- unread: none
+
+## D513 How to manage logins for multiple companies
+- pages looked: 6/6
+- contacts: 2
+- topics: LOGIN, MULTI_COMPANY, ACCESS
+- Title: How to manage logins for multiple companies?
+- To define manage login, follow the steps below.
+- 1.Run HDPOS smart. Sample Hyper Drive Fashions, Invoice # Hyp-I00029, Date 25/05/2019, Login HDAdmin, Cash Register 01 - Manager's Drawer. Arrow points at Set-Up.
+- 2.Go to Companies module. From manage Companies screen select the company for which you want to give access to your employee then, click on Manage Logins button. Companies page tiles include Settings, Estimates, Deliveries, Data Movement, Make Plans, Customer Items, Customer Rece..., SMS, Databases, Access Requests, Schedules, AMC Managem..., Tax Structures, Companies, CR Sessions, Balance Sheet. Grid Total Records 2. Rows HDS Fashion Store, #569, 10 cross, 29th Main, BTM layout, Bengaluru, Karnataka, India, 560025, 080427...; Hyper Drive Fashions, #167, Hyper Drive lane, 2nd Cross, Sobha Apartment Road, Sarjapur ORR Bellandur, Bengaluru, Karnataka, India, 560103, 080-427... The selected row on page 2 is HDS Fashion Store. The arrow points at a toolbar icon, not at a button captioned Manage Logins.
+- 3. From Manage Login For Company screen, click on the add login button as shown below. Manage Login For Company: Company Name : Hyper Drive Fashions, Current Login List For Company empty, Total Records : 0, Close. The company on this screen is Hyper Drive Fashions, while the selected Companies row on page 2 is HDS Fashion Store.
+- 4.Current login list will appear in front of you, select the employee's name to whom you want to give the company access to, then click on OK. Current Login List Total Records : 3. Rows E00004 John Legend login john Is Active Yes Department blank Designation blank; E00001 Sanjay Kumar sanjay Yes Sales Sales Executive; E00002 Vivek K Sharma vivek Yes Sales Sales Manager. Selected row E00004 John Legend. OK, Cancel. There is also a plus button on this list.
+- 5. You will be able to see the login added in the Manage Login For Company list. Company Name : Hyper Drive Fashions. Row E00004 John Legend john Yes. Total Records : 1. Close.
+- 6. Close the window, and restart the application.
+- 7. When you login with HDAdmin. You will have access of 2 companies. You can select any one company or all the companies and click on OK and continue with HDPOS smart. Select Company, Company List: HDS Fashion Store, ABD1245755, #569, 10 cross, 29th main, BTM layout, Karnataka, Bengaluru, 560025; Hyper Drive Fashions, 10000000001, #167, Hyper Drive lane, 2nd Cross, Sobha Apartment Road, Sarjapur OR... OK, Cancel. Arrow points at OK. The list shows two company rows. The step says HDAdmin can select any one company or all the companies. The screenshot does not show an "all companies" row.
+- 8. When you login with one of the employee's login (For Ex: Login as John) as shown below. Login window title area shows the original product name. User Name: John. Password: masked. OK, Cancel.
+- 9. As this employee has access to 1 company only he will directly get logged in to that particular company, and will not have the option to select between the companies. After login the main screen is HDS Fashion Store, #569, 10 th cross, 29th Main, BTM 2nd Stage, Bengaluru, Karnataka, 560076. Invoice # HDS-I00001, Date 03/06/2019, Login john, Cash Register 01 - Manager's Drawer. Total 0.00. The address and pin on the billing screen, 560076, differ from the Select Company row, 560025.
+- Note:
+- You must have companies and their respective business locations and employees created before hand.
+- When an employee has access to multiple companies then only they will be able to see Select Company screen when HDPOS gets started.
+- When an employee has access to a company then transactions related to that company only will be shown.
+- Package definitions are displayed across all companies.
+- Sold package documents are limited to the company from which the document was created. A sold package that was created in company_1 will not be displayed when logged-in only to company_2.
+- When creating invoice against a sold package, if the selected 'sold package' belongs to a different company, a message is displayed informing the user that invoice cannot be created as the sold package belongs to a different company. [when logged-in to more than one company]
+- Page 6 is blank. No caption.
+- unread: none

@@ -1,0 +1,10 @@
+===== p01 =====
+How to Enter Details of free Items Received from Suppliers? Many times when we purchase goods in bulk we may receive some free items along with our purchase. In this document we will see how to record such free items received at the time of purchase. Follow the steps below 1. Run HDPOS smart. 2. From the Main Invoice Screen select Setup.
+===== p02 =====
+HDPOS—t HDPOS v2 Hyper Drive Grocery Store Drive lane. Sabha Sarjapur ORR, Bellandur, Bangalore. Karnataka Total cnh : CRGSOI - Weight Quantity unit wish 1st page of Setup select GRN. 3. From the
+===== p03 =====
+Set-up 00000 Pam Welcome to Set-Up Please select function from the side functions t tool strip select Add Advanced GRN From the
+===== p04 =====
+GRN 00000 HYE-Rmoos 681 ! 22/07/2017 store AyD6r HWROOOOt ? 07/07/2017 12:37 sgg 03/07/20171ti22 AM Item 25'07/2017 01:21 07/07/2017 11:54 03/07/201711:13 Am 5. In the Advanced GRN screen that opens select the required details like Supplier name and Warehouse and select the item that you are receiving as free item. 6. In the Received Free Qty/ weight column enter the quantity of free item.
+===== p05 =====
+Mew GRN Code GST : Save 2 Image unit Pa Clute Ha ' r Oil a Edh Item unit Add fa- Re— a-.ge Invoice Item Name paid Otv Weight Free Total weight 2000 On T" Tax Sup* S_hTdal : Advance 1271.19 1 scom Note Received paid qty/ weight column can be left as 0 if no paid quantity is received. 7. Click on Save to Save the GRN

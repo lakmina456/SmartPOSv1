@@ -1,0 +1,10 @@
+===== p01 =====
+follow the steps given below Step-I : Create Stock Transfer Request Step-2: Approve Stock Transfer Request Step-I: Create Stock Transfer Request 1 . Run HDPOS smart 2. From Main Invoice Screen select Set-up. Hyper Drive Grocery Store Site#167, Drive lane, Sobha Apartment Road. Sarjapur ORR, Bellandur, Bangalore, Karnataka HDpos HOAdmin How to create Stock Transfer Request? 1 When you have multiple warehouse for a same business location, you will be doing stock transfer from one warehouse to another warehouse. 2 If yau want to make a stock transfer request from one warehouse to another then you need to m Name wth • Pick Held set-up 0.00
+===== p02 =====
+3. From 1st page of Set-Up select Transfer Stock. 00000 Welcome to Set-Up Please select function from the side functions Salo 4. From Transfer Stock window, select Add Stock Transfer Request option in tool strip. O O C] coy any Wa reh To Grocery stock
+===== p03 =====
+5. In Stock Transfer Request window that opens enter all required details i e. From Warehouse To Warehouse, Receiver name and select the item with required quantity for which you want to make stock transfer request. 6 Click on Save Amul P"turiÆd Sutter LOOg unit 1.00 Qty 1.00 Step-2: Approve Request 1 . From 1st page of Set-Up select Transfer Stock 2. Select the Stock Transfer Request document and click on Complete Stock Transfer Request from Transfer Stock tool strip.
+===== p04 =====
+Hyg-SC00002 Hyo-sxoooot Orie S rihMi STOCK ST OCK CORRECTION STOCK STOCK TRANS FER Am R&hts Warehouse to Warehouse Stock Transfer window will open, click on 3. Save to approve the request. Item
+===== p05 =====
+

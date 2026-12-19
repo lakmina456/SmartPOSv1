@@ -1,0 +1,6 @@
+===== p01 =====
+How to create an Estimate Invoice HDPOS smart v2 Tutorials Sometimes customers would like to know the estimated amount for items which they want to buy. Estimate is rough calculation Of amount of items with particular quantity. TO Create an estimate invoice in HDPOS smart, follow the steps below. 1. 2. 3. 4. Run HDPOS smart. From Main Invoice screen, select items for estimate invoice. Hyper Drive Grocery Store Site*187, Hyper Drwe lane, Sobha Apartment Road, Sujapur ORR. Bellandur. Bangalore. Karnalaka Register: ot Amul Butter cod. T 0???0080 40.00 Set-Uy 379.00 Click on Estimate. You can click on Save & Print Estimate, to save the estimate and get a print of it.
+===== p02 =====
+5. HDPOS smart v2 Tutorials TO see the saved estimate, click on Set-Up and click on Manage Estimate. 0000 Welcome to Set-Up Please select function from the side functions t 8
+===== p03 =====
+6. HDPOS smart v2 Tutorials In Manage Estimate Invoice screen, you can see the saved estimate with all its details. 0000 os;S9 PM 12 .co

@@ -1,0 +1,10 @@
+===== p01 =====
+How to reset printer settings in HDPOS? HDPOS smart Tutorials The steps to reset the printer settings for a business location in HDPOSsmart, are as given below: 2. 3. Run HDPOSsmart Click on Set-Up Hyper Drive Grocery Store Roy', Click on Business Locations 00000 0.00 Welcome to Set-Up Please make your selection from the left side 8 Hyper Drive Information Technologies Private Limited Page 1
+===== p02 =====
+4. 5. Select the business location and click on Edit 00000 HDPOS smart Tutorials toolbar button a Click on the three dotted button next to printer setting TIN svssO& E•bve to Hyper Drive Information Technologies Private Limited Page 2
+===== p03 =====
+6. 7. HDPOS smart Tutorials Select the printer setting for which you intend to make changes Print« Setting Cancel CÆt.iIs_LaÆr cs.h O Ota. LE Cheque Receiot Do Gift Make Customer 3 Cord _LO"r Pla 3 Reset the printer settings I. Reset Selected a. Select the document types for which you want to reset, and click on Reset Selected to Factory toolbar button. Sating Cara cash cheaue Dum 2 Gift card Nake plan 2 CaQl cheaue Receiot 3 Inches_Law Stük Correction Gift card _t_8Er Make plan or Dum. Hyper Drive Information Technologies Private Limited Page 3
+===== p04 =====
+b. c. HDPOS smart Tutorials Click on Yes Confirm Are you Sure to reset "Repon for selected document type(s)? Click on 0K gg.gg ash Ire,es_ stock 3 Reset All a. Click on Reset All to Factory Tas toolbar button. cod G,ft 17 Hyper Drive Information Technologies Private Limited Page 4
+===== p05 =====
+b. c. HDPOS smart Tutorials Click on 0K Confirm Are you sure to reset all "Report Format" for selected printer setting? Click on 0K P Sett"g Oump o ump 8. Click on Update Hyper Drive Information Technologies Private Limited Page 5

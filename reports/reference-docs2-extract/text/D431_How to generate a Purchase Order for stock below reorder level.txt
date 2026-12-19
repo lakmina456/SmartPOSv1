@@ -1,0 +1,43 @@
+--- page 1 ---
+To generate a Purchase Order for stock below reorder level, follow the steps below:
+1. Run HDPOS smart. Click on Set-Up button on main screen.
+2. From 1st page of Set-Up, click on Manage Stock.
+How to generate a Purchase Order for stock below
+reorder level?
+
+--- page 2 ---
+3. Check the Show only Items to be reordered checkbox.
+This will show all the items whose stock is below the reorder level.
+
+--- page 3 ---
+4. You can see 4 buttons below the Show only items to be reordered check box.
+a. Generate PO
+b. Generate PO for all Items
+c. Generate Stock Request
+d. Generate Stock Request for all Items
+5. Click on Generate PO or Generate PO for all Items buttons to generate purchase order.
+a. Generate PO will generate purchase order for selected item and
+b. Generate PO for all Items will generate purchase order for all items.
+6. Select Supplier for PO window is displayed.
+
+--- page 4 ---
+i. Select Business Location for creating purchase order.
+ii. Select supplier for creating PO.
+a. Last Supplier: The supplier from whom the item was purchased last time will be selected for PO generation. If
+diàerent items were purchased from diàerent suppliers, multiple Purchase Orders will be created.
+b. Preferred Supplier: Each item will have a preferred supplier speciÕed in item deÕnition. The Purchase order
+for the items will be created based on the preferred supplier mentioned for the items.
+c. No Supplier: No supplier for PO is selected, so that once all the items are added to the Purchase order
+window, you can select any of the suppliers manually, before saving.
+d. Last least-price supplier: Suppliers for each of the items will be considered based on the last purchases
+made for the item, and the supplier who had provided the item at the least price is selected for the item’s
+purchase order creation. On selecting this option, Consider purchases since date section is enabled, where
+you can provide a date, and only the purchases made since that date are considered for selecting the supplier.
+iii. Select the Delivery Location for the purchase order.
+iv. Click on OK.
+NOTE: When Last Supplier, Preferred Supplier, or Last least-price supplier is selected, the purchase order is
+automatically created. But when No Supplier is selected, the New Auto Generate General PO window is
+opened with all the selected items, where you have to select the supplier before saving.
+7. Go to Purchase Orders from 2nd page of Setup to view the purchase orders created.
+
+--- page 5 ---

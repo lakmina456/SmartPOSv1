@@ -1,0 +1,29 @@
+--- page 1 ---
+To add attachments like any hard copies of purchase bills or notes from your supplier in GRN, follow the steps
+below.
+1. Run HDPOSsmart.
+2. From main screen click on Set-Up button.
+3. From 1st page of Set-Up click on GRN.
+How to add attachment in GRN?
+
+--- page 2 ---
+4. From GRN Manager screen.
+5. Select any GRN in which you want to add attachment and click on Edit GRN button on tool strip.
+
+--- page 3 ---
+6. From Edit GRN screen click on Attachments button over there.
+
+--- page 4 ---
+7. In Manage Attachments screen click on Add Attachments button over there.
+
+--- page 5 ---
+8. You will get the screen of Select Attachment. You can select the attachment over there. Click on Open.
+9. You can see that attachment has been added on Manage Attachment screen.
+
+--- page 6 ---
+10. If you want to see that attachment Õle then double click on that attachment Õle or select that attachment and
+click on View attachment tool strip button.
+
+--- page 7 ---
+
+--- page 8 ---

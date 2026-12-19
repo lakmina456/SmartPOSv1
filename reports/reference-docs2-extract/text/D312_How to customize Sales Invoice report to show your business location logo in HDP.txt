@@ -1,0 +1,198 @@
+--- page 1 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                               Hyper Drive Information Technologies Private Limited     |    Page 1 
+ 
+ 
+ 
+To add business location logo in Sales Invoice report, follow the below steps: 
+Step 1: Add your logo in Business Location. 
+1. Run HDPOS smart.  
+2. From main screen, click on Set-Up 
+ 
+3. From the 1st page of Set-Up, click on Business Location module. Select business location and 
+then click on Edit Business Location toolstrip. 
+ 
+How to customize Sales Invoice report to show 
+business location logo in HDPOS smart? 
+
+--- page 2 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                               Hyper Drive Information Technologies Private Limited     |    Page 2 
+ 
+4. In Edit Business Location window, click on Add Photo link. This will ask you to select the 
+Photo that is saved in your system. Select the image and click on Open button. 
+ 
+ 
+5. You will see the photo is being applied for the business location. Click on Update button. 
+ 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                               Hyper Drive Information Technologies Private Limited     |    Page 3 
+ 
+ 
+Step 2: Customize Sales Invoice report to add Business Location image. 
+ 
+1. From 1st page of Set-Up, click on Reports module. 
+2. Select Sales Invoice group and select the report and click on Modify Report toolstrip button. 
+ 
+ 
+ 
+3. You will see Modify Report window as shown below. You will see SalesInvoice as an object 
+in Primary Object under the centre section of the window. 
+ 
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                               Hyper Drive Information Technologies Private Limited     |    Page 4 
+ 
+4. Click on + beside Sales Invoice object. This will expand and show you various fields that are 
+present under Sales Invoice object. 
+ 
+ 
+5. Now press Ctrl+F to search.  Search for BusinessLocation and click on Find Next button. 
+ 
+ 
+6. Now again click on + beside Business Location and expand it. 
+ 
+ 
+
+--- page 5 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                               Hyper Drive Information Technologies Private Limited     |    Page 5 
+ 
+ 
+7. Select the Id(String) field, drag and drop it on Select Columns present on the right section as 
+shown below. You will see the Id field in Select Columns section once you drop it. 
+ 
+ 
+8. Select the Id field from Select Columns section and right click on it. Select the option As. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 6 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                               Hyper Drive Information Technologies Private Limited     |    Page 6 
+ 
+9. Rename it to BusinessLocationId and click on Save button. 
+ 
+ 
+ 
+10. Now click on Define Report Layout button to insert the business location image and set its 
+position. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 7 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                               Hyper Drive Information Technologies Private Limited     |    Page 7 
+ 
+11. This will take you to Report Layout Designer Form as shown below. On the left section you 
+will see Composite Header, Composite Body and Composite Footer.   
+ 
+ 
+ 
+12. Select Image field from Fixed Fields section present on the right side of the window. Now 
+drag and drop the Image field in Composite Header section either on left or right side based 
+on your requirement. 
+ 
+Note: You can resize the image field size by mouse hover on edges of the field. 
+
+--- page 8 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                               Hyper Drive Information Technologies Private Limited     |    Page 8 
+ 
+13. Now, 
+1) Select the Image field after you adjust its size as per your need. 
+2) Click on Image field under Properties section. 
+3) This will ask you to select unique field. Click on the drop down and select 
+BusinessLocationId (The field name that was given in Step 9) 
+ 
+14. Now again, 
+1) Select the Image field from Composite Header. 
+2) Click on Image Object under Properties section and enter BusinessLocation in it. 
+3) Click on Save button. 
+ 
+
+--- page 9 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                               Hyper Drive Information Technologies Private Limited     |    Page 9 
+ 
+15. Click on Update button. 
+ 
+ 
+ 
+16. Select the report and click on Run toolstrip button. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 10 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                               Hyper Drive Information Technologies Private Limited     |    Page 10 
+ 
+17. Select the sales invoice number, printer and then click on Preview report button. 
+ 
+ 
+ 
+ 
+18. You will see business location logo is being shown in the report layout. 
+ 
+  
+ 

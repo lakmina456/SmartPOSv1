@@ -1,0 +1,4 @@
+===== p01 =====
+How to add new customer quickly in pictorial billing? TO add a customer quickly from the pictorial billing screen, follow the steps below. HDPOS smart Tutorials 1. 2. Run HDPOS smart. In the main screen, click on Pictorial Billing button on the tool strip. HD Variety Store SSd032 HDPOS— OOS From main screen, enter + button in the Customer field. tix Hyper Drive Information Technologies Private Limited I Page 1 of 2
+===== p02 =====
+3. 4. HDPOS smart Tutorials You will get the screen of Add New Customer. • By default cursor focus will be in First Name field of the Customer. • Enter the name and other details. • Enter the mobile number and click on Save. cos i cons 08,08.2011 VAT NO• FA G o. R ego By You can see the newly added customer from Manage Customer screen as shown below. For C00003 00005 cooool Redd, Hyper Drive Information Technologies Private Limited rredit 0.00 9 page 2 of 2

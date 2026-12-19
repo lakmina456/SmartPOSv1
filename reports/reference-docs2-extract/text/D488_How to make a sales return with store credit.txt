@@ -1,0 +1,84 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |   Page 1 of 4 
+  
+ 
+In HDPOS smart store credit is given when a sales return is made - instead of giving cash, a credit is given 
+to the customer that can be used for a future purchase.  There are some instances when the customer 
+may come back on a later date and wants to convert this store credit to cash.  
+Follow the below steps to do sales return with store credit. 
+1. Run HDPOS smart. 
+2. From main screen click on Set-Up button.
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+How to do a sales return with store credit? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |   Page 2 of 4 
+  
+ 
+3. From 1st page of Set-Up select Sales Return. 
+ 
+ 
+4. From Sales Return Manager screen Click on Add New Sales Return tool strip button.
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |   Page 3 of 4 
+  
+ 
+5. Under the Select Invoice section, select Invoice Number for which you want to do sales return.  
+ 
+Click on Add All Items from Invoice button if customer wants to return all items. 
+ 
+You can also select items from Item Name field 
+ 
+Note: To assign store credit to customer against the sales return you must select the customer 
+name. If you had made the invoice with customer name then it will get populated when you will 
+select invoice number. If invoice doesn’t have customer name then you will have to enter it in sales 
+return window.      
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |   Page 4 of 4 
+  
+ 
+6. By default Issue Store Credit is selected in sales return window.  
+ 
+7. Click on Accept or Accept & Print.  
+ 
+ 

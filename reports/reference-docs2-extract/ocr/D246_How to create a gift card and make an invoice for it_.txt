@@ -1,0 +1,14 @@
+===== p01 =====
+How to create a gift card and make an invoice for it? If you are selling Gift Cards in your store then those gift cards should be created as Items. Then you can make an invoice for it. • Step-I: Create Gift Card Item. • Step-2: Make an invoice of Gift Card. Step-1• To create a Gift Card Item in HDPOS smart, follow the steps below: 1. Run HDPOS smart 2. From Main Invoice screen, click on Set-Up_
+===== p02 =====
+Hyper Drive Grocery Store Steg 167. Hyper Drive Lane, Sobha Apartment Road, ORR. Karnataka CH-00001 - CRI Qtv I 3. From the 1st page of Set-up, click on Item. Setup o_oo Welcome to Set-Up Please select function from the side functions t 4. From Manage Items screen, click on Add Item tool strip button.
+===== p03 =====
+-a 0 0000 P' 109.00 so.oc TOO 086 Taooga Taoos5 iT00096 so .00 C.OO 16,000.00 Qty ts.ooo.oc 0.008e 5. In the Add Item screen, enter the and category of item name a. Check the checkbox Is Gift Card b. When this check box is checked, Gift Card Value field will be displayed beside It. Enter a value of Gift Card in that fielcl c. When Has Expiry checkbox is checked. then Expiry Days option will be displayed and you can enter the expiry days of Gift Card as you required. d. Enter the Sales Price that is same as Gift Card Value. Enter a value for MRP also. e Click on Create
+===== p04 =====
+: gift* card WOO GMC&d-4E GhC&å4ä 6 You can see the Gift Card Item that got created as shown below. sua 0000 0 1 til Paym_ -a Tad 1
+===== p05 =====
+Step-2: To make an invoice for Gift Card item, follow the steps below: 1 . From Main Invoice screen, select the gift card item that you created from Step-I 2. Click on Express Pay Hopos va 1-0- Hyper Drive Grocery Store Site*167 , Hyper Orwe Lane, Sobha Apartment Road. ORR. Karnataka : CROOOOI CRI Qtv / P rice weigh, unit 3 Gift Card Number screen will be displayed •n n tity Deta*s a Set-up 480.00 a. Click on Get Code button to give a number for Gift Card (OR) you can type a number for Gift Card (OR) you can scan the gift card if it has any barcode printed on it already. b. Ifyou want to print the Gift Card, you can check the check box Print Gift Card c. Click on 0K
+===== p06 =====
+Gift Card Number Item Name Gift Card Retumable Amount Payment "Bde Piease select payme-tt mode - Q..jck Detais Number : Total Before roundoff Round Off Amount Final Total • Received Amount Retumable Balance Gift Card Number Fs:QS7W9VK Generate Code o Gift Card Value Gift card Price Hyp4NV00025 480_oo o_oo 480.00 Ctd.p o_oo 4. If yau click on Pay Now Button Instead of Express Pay , In the Payment Detail section, enter the amount to be paid. Click on Save
+===== p07 =====
+Date : 23%'2019 "0.00 Pe nding 480.00

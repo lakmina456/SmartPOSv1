@@ -1,0 +1,8 @@
+===== p01 =====
+HDPOS smartV2 Allow Cash Transfer only to Master Cash Register If ' Allow Cash Transfer only to Master Cash Register' is enabled, all cash transfers will be submitted to master cash register. Step 1: Create Master Cash Register Follow the below steps to create master cash register: Go to Settings and select General Settings. 00000 2. In General Settings, select All Documents. Settings Wnü•.g Mode B'
+===== p02 =====
+3. 4. 5. 6. HDPOS smartV2 Enable 'Allow Cash Transfer only to Master Cash Register' and click on Apply button. G Settings 80 Ml_ue Mdde Ch:k Tez Text Advance Chy Now navigate to Cash Registers module to set Master Cash Register. You can Create new Cash Register and mark it as Master Cash Register. Click on Add Cash Register. aaoa 00000 Cash ovive
+===== p03 =====
+HDPOS smartV2 Note: To set your existing Cash Register ms a Master Cash Register, select the cash register and click on Edit Cash Register and mark it as Master Cash Register. Edit Cash Register Locun : j Hyper Dive E ectronics 7. cash Number cash _ Cash Prefix : MS Cash Reester Wth Login @ Is Main Cash Register Is Register Check Is Master Cash Register checkbox to set selected cash register as master cash register.
+===== p04 =====
+HDPOS smartV2 Step2: Cash Transfer to Master Cash Register Allow cash transfer only to master cash register will restrict your staff from creating wrong cash transfer documents in the system. If 'Allow Cash Transfer only to Master Cash Register' is enabled, you can restrict employee from changing TO Cash Register from Cash Transfer window, and by default all cash transfers are submitted to Master Cash Register configured for your business location. Add Cai : To c.sh cash cash 100m •.oo.oo Cumn . Sub Type TMS 550m 4som

@@ -1,0 +1,92 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 1 of 5 
+ 
+ 
+To keep same layout of Set-Up screen for all users, follow the steps below. 
+ 
+1. Run HDPOS smart. From main invoice screen click on Set-Up button. 
+ 
+ 
+2. From Set-Up screen click on Setup Button Reorder Manager button.  
+ 
+How to keep same layout of Set-Up screen for all users? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 2 of 5 
+ 
+ 
+3. You can see the Setup Button Reorder Manager screen with all buttons of Set-Up screen. 
+ 
+4. On the right hand side of the screen, you will see the following options to reorder the buttons of the 
+Set-Up screen. 
+5. Reorder the screen as per your requirement.  
+For Example: 
+ 
+Hide the buttons Accounting, FA Transaction from 2nd page; Table Manager and Wish List 
+from 4th page. 
+ 
+Interchange the buttons-Shop (BL) and Receive Item. 
+ 
+Insert the Exchange button after Sales Return. 
+ 
+Group the items Stock, Stock Transfer and Stk Transaction, Stock Ledger into a group called 
+Stock Info. 
+ 
+6. After doing all these changes the Set-Up screen will look like as shown below. Click on Save button. 
+ 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 3 of 5 
+ 
+ 
+ 
+7. The current layout is applicable to the logged in user.  
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 4 of 5 
+ 
+ 
+8. If you want the same layout for other users, then restart the application and login with the user for 
+whom you want to copy the layout. 
+9. For Example the above layout is made for HDAdmin.  If you want the same layout of HDAdmin to 
+another user “c”, then restart the application HDPOS smart and login with “c”. 
+10. Go to Set-Up screen and click in the field of Copy setup layout from login.  
+ 
+11. Here you will see all user ids of employees.  
+ 
+12. Select HDAdmin here and click on Copy button. 
+ 
+13. Click on Save button to save the changes. 
+14. The Set-Up screen will be same for HDAdmin user and “c” user. 
+ 
+ 
+
+--- page 5 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 5 of 5 
+ 
+ 
+ 
+15. If you want to keep same layout for any other user, repeat the steps Step8-Step13. 
+ 

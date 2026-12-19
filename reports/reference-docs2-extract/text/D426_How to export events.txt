@@ -1,0 +1,76 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 1 of 4 
+ 
+ 
+To export events to a file, follow the below steps: 
+1. Run HDPOS smart. Click on Set-Up button in the main screen. 
+ 
+2. From 5th page of Set-Up screen, click on Event Logs. 
+ 
+ 
+ 
+How to export events? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 2 of 4 
+ 
+ 
+3. From Event Log screen, click on Event Settings button. 
+ 
+ 
+4. From Event Settings screen, you can see all the default events and events that are created by you. 
+5. You can see two tool strip buttons here for export events: 
+a. Export Selected Event: This option will export only the selected event to an excel file. 
+b. Export All Events: This option will export all the events that are displayed in the Event 
+Settings screen. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 3 of 4 
+ 
+ 
+6. Export Selected Event:  
+a. Select an event that you want to export and click on this button. 
+ 
+b. You will see a Save As dialog box. Give a location for the excel file and click on Save. 
+ 
+c. You will see the following success message. This event file will contain the selected event 
+only. Click on OK. 
+ 
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 4 of 4 
+ 
+ 
+7. Export All Events:  
+a. Click on this button. 
+ 
+b. You will see a Save As dialog box. Give a location for the excel file and click on Save. 
+ 
+c. You will see the following success message. The event file will have all the events that are 
+defined. Click on OK. 
+ 

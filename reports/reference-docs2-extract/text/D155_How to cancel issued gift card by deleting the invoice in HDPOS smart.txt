@@ -1,0 +1,53 @@
+--- page 1 ---
+The steps below will guide you on how to cancel issued gift card by Sales Invoice.
+Step 1: Create Gift Card Item.
+Step 2: Make an invoice of Gift Card.
+Step 3: Cancel issued Gift Card.
+Step 1: To issue a Gift Card Item in HDPOS smart, follow the steps below.
+Run HDPOSsmart.
+From Main Invoice screen, click on Set-Up.
+How to cancel issued gift card by deleting the
+invoice in HDPOS smart?
+
+--- page 2 ---
+From the 1 st page of Set-Up, click on Item.
+
+--- page 3 ---
+From Manage Items screen, click on Add Item button.
+
+--- page 4 ---
+In the Add Item screen, enter the name and category of item.
+a. Check the checkbox is Gift Card.
+b. When this check box is checked, Gift Card Value Õeld will be displayed beside it. Enter a value of Gift Card in
+that Õeld.
+c. Enter the Sales Price that is same as Gift Card Value. Enter a value for MRP also.
+d. Click on Create.
+
+--- page 5 ---
+Step 2: To make a Sales invoice for Gift Card item, follow the steps below.
+From the main screen, select the gift card item that you created from Step 1.
+Click on Express Pay.
+
+--- page 6 ---
+Gift Card Number screen will be displayed.
+Click on Get Code button to give a number for Gift Card (OR) you can type a number for Gift Card.
+Click on OK.
+
+--- page 7 ---
+If you click on Pay Now button instead of Express pay then you will do this, In the Payment Details part
+of set-up screen, Enter the amount to be paid. Click on Save.
+Step 3: Cancel issued Gift Card item by Delete Invoice, follow the steps below.
+
+--- page 8 ---
+From 1st page, click on Sales Invoice.
+From Manager Sales Invoice screen. Select the Sales Invoice for which you want to cancel issued gift
+card.
+Click on Delete Invoice button.
+You will get Information window “Are you sure to delete selected sales invoice”.
+Click on Yes button then you will see deleted successfully window.
+Click on OK button.The sales Invoice will get deleted.
+
+--- page 9 ---
+In 3rd page, click on Gift Card.
+From Manage Gift Card screen. You can see that there is no Gift Card showing on the screen.
+The gift card associated with the deleted sales invoice also got deleted.

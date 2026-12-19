@@ -1,0 +1,2 @@
+===== p01 =====
+While creating the sales invoice in disconnected mode getting error 'Document number already exist'. 1 . Click on regular delta sync (black button) which will sync all your disconnected data to server and vice versa. 2. Click on 'Advanced Disconnected Sync' (blue button) and click 'Force Complete Sync Data'. 3. Once advanced sync is completed you can create sales invoice in disconnected mode.

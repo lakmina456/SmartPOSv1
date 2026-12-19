@@ -1,0 +1,16 @@
+===== p01 =====
+How to make a sales invoice for a sold package? To make a sales invoice for a sold package, follow the steps below] 1 . Run HDPOS smart. Click on the Set-Up button in the main screen HDPOS va HD Beauty Salon Information Drive lane, Sabha Apartment Road, Sarppur ORR 01 - Total Qty wmgh / Weloht Details Set-uw 0.00 prim 2. From Set-Up screen, go to 5th page and click on Packages
+===== p02 =====
+00000 Welcome to Set-Up x Please select function from the side functions t B.. 3. From Manage Package Definition, click on the Sales History for Selected Package button.
+===== p03 =====
+00000 x B.. 2,500.00 25 4. From Sold Package Manager screen, click on Make Invoice button in the tool bar.
+===== p04 =====
+Sold Package hw Giy Status package Po c k aqe Number HOBS-SPK00005 Issued 25405/2013 AM 09/06/2019 12:00 5 A sold package can be used by the customer at different times till the expiry date. So you can see multiple sales invoices for a single package. 6. From Make Invoice screen: a. Select the Sales Executive name for the sales invoice b. To change the quantity of any item, select that item and click on Change Quantity button. c. To see the tax details of click on Show Tax Detail button on the tool bar. d. You cannot add or remove any items from the package. e. You can see the Package Quantity of items, Used Quantity, Available Quantity f. Enter the Invoicing Quantity for how many you want to make an invoice. You will see a message bok to change the quantity
+===== p05 =====
+Enter Item Quantity Code : TOOIOO Relax and l_lnwüld Massage Enter the quantity and click on Change g You will not take any amount from the customer as it is already paid when you sold the package HD Beauty Salon Hyper Drive hiformabon Technologies Site#167 Hyper Drive lane, Soma Apartrnent Road, Sarjapur ORR Benandur Bangalore, Karnataka, Bangalore, Karnataka : HOAdmin R— : 01 • Cua— wcococooz package Smd to T 00100 Quantity 3.050 7. You can see all the sales invoices made for this package as shown below by clicking on Show All Invoices of Package button
+===== p06 =====
+package Mnge To - 29092019 Invoice Date Hob".-: 8. You can also make an invoice for the package by clicking on Make Invoice button in the Manage Package Definition screen.
+===== p07 =====
+00000 x B.. 2,500.00 25 g. In Make Invoice screen: a Choose Package Number and Sales Executive. b. You will see available items in the package that are not used. c. Enter the invoicing quantity and click on Save
+===== p08 =====
+HD Beauty Salon Hyper Drive Information Technologies Site-#167, Hyper Drive bne, Sobha Apartment Road, Sarjapur ORR Bellandur Bangalore, Karnataka, Bangalore, Karnataka : HOAdmin uos7JST36 "97969* to Available 7.500 no

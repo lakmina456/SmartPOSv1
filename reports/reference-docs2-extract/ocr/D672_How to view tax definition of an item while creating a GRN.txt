@@ -1,0 +1,10 @@
+===== p01 =====
+How to view tax definition of an item while creating a GRN? To view tax definition of an item While creating a GRN, fallow the steps below Run HDPOS smart. Click on the Set-Up button in the main screen. Hyper Drive 2 From Set-Up screen, go to 1st page and click on GRN.
+===== p02 =====
+00 0 0 0 Welcome to Set-Up Please select function from the side functions 3. From GRN Manager screen, click an Add Simple GRN button in the tool strip. 00000 — 4. In New GRN screen, add items Select the supplier and Warehouse.
+===== p03 =====
+a. You can see have added 2 items. b. One item has simple tax and the ane has Tax Structure. S. Select the item with simple tax and click on Show Tax Structure Details button on the tool bar. a. You will see the fallouing screen of Show Tax Structure Details. 72m a 72.20
+===== p04 =====
+b. Click an View tax Definition button. You will see the following screen. g, Tax Definition : GST@12 Tu V*ue C'; In 12 % 6, Select the item with tax structure and click on Show Tax Structure Details button on the tool bar. a. You will see the following screen of Show Tax Structure Details. mg.29 b. Click on View Tax Definition button. You will see the following screen which shows how this tax structure is defined
+===== p05 =====
+

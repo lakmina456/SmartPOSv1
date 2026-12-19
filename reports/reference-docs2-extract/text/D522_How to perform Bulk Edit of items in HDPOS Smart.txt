@@ -1,0 +1,90 @@
+--- page 1 ---
+ 
+ 
+ 
+For editing multiple items details 
+HDPOS Smart provides Items bulk
+ 
+The steps for performing bulk edit
+1. Run HDPOS smart. From main
+2. From 1st Page, Click on Item M
+3. Select Item Category Name in
+button on toolstrip. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+How to perform bulk edit 
+such as the values in user field, item attributes, t
+k edit functionality. 
+ting of items are as given below: 
+n screen, click on Set-Up. 
+Manager. 
+n which you want to do editing. And then click on
+of items in HDPOS Smart? 
+HDPOS smart Tutorials 
+tax details, pricing – 
+ 
+n Bulk Edit toolbar 
+
+--- page 2 ---
+ 
+ 
+4. After clicking bulk edit, it asks
+clicking No. 
+5. By clicking no, Bulk edit windo
+edit window. 
+ 
+ 
+ 
+ 
+ 
+s you whether you want to backup your database
+ow has opened. And enter the details to be chan
+ 
+e or else continue by 
+ 
+nged in the Item Bulk 
+ 
+
+--- page 3 ---
+ 
+ 
+• 
+Item Attribute: Checking the checkbox will apply the value selected. If you want an item to 
+be Is active, Is purchased, Is sortable item, etc then checks the checkbox and then check 
+Apply. 
+• 
+If you want to apply for online shop then check the checkbox Only for Online Shop and 
+then click Apply. 
+• 
+If you want to transfer item from selected category to another category then check the 
+checkbox category and select that category name in which you want to transfer the item by 
+clicking on 3 dots. 
+• 
+You can Append and Replace the keyword of the item by checking the checkbox. 
+• 
+You can Append and Replace the accessories keywords of the item by checking the 
+checkbox. 
+• 
+You can Append, Replace and Prepend the item description of the item by checking the 
+checkbox. 
+• 
+You can change the Pricing of the item also. You can only specify percentage increase and 
+decrease. 
+• 
+You can add Tax details also. 
+• 
+User Field List: You can provide desired values for all the user fields here. 
+6. Select either Apply to selected Item or Apply to all with search condition. 
+ 

@@ -1,0 +1,2 @@
+===== p01 =====
+How to change the default sales invoice format ? l. Go to Set-Up —+ Business Locations 2. Select the business location and click on 'Edit Business Location' button in tool strip. 3. Click on 'Invoice Printer Settings' and select the new report name. 4. Click on 'Update', '0K' and then 'Update'.

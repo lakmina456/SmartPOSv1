@@ -1,0 +1,49 @@
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D293_How to create invoice with Paytm as payment mode\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D294_How to create item quick collection in HDPOS smart_\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D295_How to create Loading Document in HDPOS smart_\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D295_How to create Loading Document in HDPOS smart_\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D296_How to create login group and assign functionality to it\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D297_How to create logins for HDPOS smart CS\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D298_How to Create My own Financial Account_\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D299_How to create new Business Location\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D300_How to create new financial account in software\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D301_How to create Receive Item Entry for In State Out State with item level purchase\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D302_how to create RIE through excel\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D302_how to create RIE through excel\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D302_how to create RIE through excel\c03.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D303_How to create Sales Invoice by using Finance agencies in HDPOS smart\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D304_How to create Sales Invoice for In Stat...es with item level tax in HDPOS smart_\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D304_How to create Sales Invoice for In Stat...es with item level tax in HDPOS smart_\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D305_How to create sales invoice in back date\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D306_How to create sales invoice with pending amount\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D307_How to create Stock Transfer Request_\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D307_How to create Stock Transfer Request_\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D308_How to create time token for fixed unit time_\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D308_How to create time token for fixed unit time_\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D309_How to create time token for incremental time_\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D309_How to create time token for incremental time_\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D310_How to create unique item names using item template (For Garment Stores) in HDPO\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D310_How to create unique item names using item template (For Garment Stores) in HDPO\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D311_How to customize Sales Invoice report to show Terms and Conditions in HDPOS smar\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D311_How to customize Sales Invoice report to show Terms and Conditions in HDPOS smar\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D311_How to customize Sales Invoice report to show Terms and Conditions in HDPOS smar\c03.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D311_How to customize Sales Invoice report to show Terms and Conditions in HDPOS smar\c04.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D312_How to customize Sales Invoice report to show your business location logo in HDP\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D312_How to customize Sales Invoice report to show your business location logo in HDP\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D312_How to customize Sales Invoice report to show your business location logo in HDP\c03.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D313_How to define a Happy Hours Offer_\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D314_How to define a salary parts in HDPOS smart_\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D314_How to define a salary parts in HDPOS smart_\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D314_How to define a salary parts in HDPOS smart_\c03.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D315_How to define Alternate Barcode for an item in HDPOS Smart_\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D315_How to define Alternate Barcode for an item in HDPOS Smart_\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D315_How to define Alternate Barcode for an item in HDPOS Smart_\c03.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D316_How to define an offer - Free Item on Invoice Amount\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D316_How to define an offer - Free Item on Invoice Amount\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D317_How to define an offer for a customer group_\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D317_How to define an offer for a customer group_\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D318_How to define an offer that gives discount on category_\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D318_How to define an offer that gives discount on category_\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D319_How to define an offer- Discount on Invoice Amount\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D320_How to define BOM of an Item and make Sales Invoice\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D320_How to define BOM of an Item and make Sales Invoice\c02.jpg

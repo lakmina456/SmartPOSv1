@@ -1,0 +1,97 @@
+--- page 1 ---
+ 
+ 
+ 
+HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 1 of 4 
+ 
+ 
+ 
+ 
+To create a pricelist in HDPOS smart, follow the steps below: 
+1. Run HDPOS smart. Click on the Set-Up button in the main screen. 
+ 
+ 
+2. In Set-Up screen, go to 3rd page and click on Price List. 
+ 
+3. In Manage Price List screen, click on Add Price List button. 
+ 
+How to create a price list? 
+
+--- page 2 ---
+ 
+ 
+ 
+HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 2 of 4 
+ 
+ 
+ 
+ 
+4. In Add Item Price List screen,  
+ 
+Enter name of the price list. 
+ 
+Default Price: 
+i. Use Default Discount: If you want to create a pricelist for which you want to keep 
+discounted prices than the default sales price, check the checkbox “Use Default 
+Discount”. When you check this checkbox, you will see Default Discount textbox. 
+Enter the discount % value in the textbox.  
+ii. Use Default Increase: If you want to create a pricelist for which you want to keep 
+more prices than the default sales price, check the checkbox “Use Default 
+Increase”. When you check this checkbox, you will see Increase Amount by textbox. 
+Enter the increase % value in the textbox. 
+ 
+Select Business Location: You can see all business locations are listed here in the grid below. 
+i. Applicable to all Business locations: Select this radio button if you want to apply the 
+pricelist for all business locations. 
+ii. Applicable only for selected Business Locations: Select this radio button if you want 
+to apply the price list for selected business locations. You can check the checkboxes 
+beside the Business Location name that appear in the grid below. 
+ 
+Select Customer Group: You can see all Customer Groups are listed here in the grid below. 
+
+--- page 3 ---
+ 
+ 
+ 
+HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 3 of 4 
+ 
+ 
+i. Applicable to all Customer Groups: Select this radio button if you want to apply the 
+pricelist for all Customer Groups. 
+ii. Applicable only for selected Customer Groups: Select this radio button if you want to 
+apply the price list for selected Customer Groups. You can check the checkboxes 
+beside the Customer Group names that appear in the grid below. 
+ 
+Click on OK. 
+ 
+ 
+5. You can see the new price list that got created as shown here. 
+ 
+You can also see the Default Basic Sales Price, Default Sales Price with Tax, Default MRP 
+and Item Name. 
+ 
+You can see the Basic Sales Price, Sales Price with Tax and MRP columns that will show the 
+new prices of the price list. 
+ 
+To add the new prices click on Add Item Price button in the tool strip as shown below in the 
+screen. 
+
+--- page 4 ---
+ 
+ 
+ 
+HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 4 of 4 
+ 
+ 
+ 
+ 
+6. You will see Add New Price screen as shown below. Enter the new Sales Price and MRP. Click on OK 
+ 
+ 
+7. You can see the new prices as shown below. 
+ 
+ 

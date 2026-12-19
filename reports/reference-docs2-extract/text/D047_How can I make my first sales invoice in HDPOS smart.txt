@@ -1,0 +1,79 @@
+--- page 1 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 1 
+ 
+  
+Invoices are created from the main invoice screen that is displayed after logging-in to the 
+application. Creation of invoice requires items to be created. You can also select customer and the 
+sales executive while creating an invoice.  
+ 
+Note:  Please make sure you have items available for selection before creating invoice. Items would 
+be available for creating invoice if you have started with a sample database. However, you 
+will have to create your own items if you have started with a blank database.  
+You can refer ‘How to add an item in HDPOSsmart ‘ tutorial on our website to create your 
+first item in HDPOS. 
+The steps to create your first invoice are as below: 
+1. Run HDPOSsmart 
+ 
+2. Select Items using item name or barcode 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+How can I make my first sales invoice in HDPOS smart? 
+
+--- page 2 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 2 
+ 
+3. Selected items get added to the invoice grid 
+ 
+4. Add more items as required. 
+5. Select Customer and Sales Executive 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 3 
+ 
+6. Click on Pay Now (F8) 
+ 
+ 
+7. Enter the amount received from the customer  
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 4 
+ 
+8. Click on Save Invoice (F8)  
+ 
+Note: You can click on Save and Print Invoice (F5) if you also want to print the invoice. 
+ 
+9. Click on Sales Invoice toolbar button to view the invoice created 
+ 
+
+--- page 5 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 5 
+ 
+10. Check the invoice created 
+ 

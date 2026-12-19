@@ -1,0 +1,14 @@
+===== p01 =====
+How to Define Label Numbers for Opening Stock? Opening stock is added for items if stock already exists before making an purchase entry into the system. If the items have label numbers, then label numbers also could be defined while entering the opening stock. The steps for defining such label numbers are as given below : 1 . Run HDPOS smart 2. Click on Set-up. Hons V2 Hyper Drive Mobile Store Site* 167 Drye Lane, 2nd Cross, Sobha ApartnEnt ORR. Karnataka. $0103 : HDMCR-O' 3. Click an Items. Set-up
+===== p02 =====
+00000 Welcome to Set-Up Please select function from the side functions t 4. Click on Add to define a new item. sua 000000 Lom 0 5. Enter item details
+===== p03 =====
+Add Item 6 Check the Has Label checkbox. Add Neo s.um CT
+===== p04 =====
+7. Click on Add Opening Stock Add New Item 8. Click on Add Opening Stock toolbar button. Add Opening Stock S No. Ba-code Quantity Coobad Note Yver T00059 W04/20191200 AN 0.00 Warehouse Company Total Opening •ock QLJantty
+===== p05 =====
+9. Enter details of opening stock. Add Item Opening Stock 2 Hyper Drive Hyper Drive Locün Warehouse Hyper Drive Mobde aore HYPE Chive Hyper Drive Moue Store Company: Select the company to which the stock belongs b. Business Location Select appropriate business location. Warehouse: Select warehouse where the stock is available. d. Quantity Enter the quantity of opening stock for the item. 10. Click on 0K, 11 _ Click on Add Label toolbar button Add Opening Stock S No. tem Naæ Dae uant Coolpad Note Ever W04,'201S 1200 AM 2.00 Wa rehouse Corn •ock QJantty 12_ Enter the label numbers.
+===== p06 =====
+Add Label Serial No 13. Click on 0K 14. Click on 0K in the Add Opening Stock window. Labe IN umber Éi0AHJ744i Add Opening Stock Ba-code Tcnal Opering •ock Quantty ' Coobad Note Sver T0005S 12:00 AM 200 W use 2 Hyper Drive „ Com Hyper Drive
+===== p07 =====
+15. Click on Create. Add New Item

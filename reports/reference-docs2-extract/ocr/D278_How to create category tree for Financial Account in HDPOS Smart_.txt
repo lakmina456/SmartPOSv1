@@ -1,0 +1,16 @@
+===== p01 =====
+How to create category tree for Financial Account in HDPOS Smart? To create a category tree for Financial Account, follow the steps below: 1. Run HDPOS smart. From main screen, click on Set-Up. Homs v2 Hyper Drive Mobile Store Site* 167 HWM Drive Lane, 2nd Cross, Sobha Apartment Road. 103 HDMCR-O' - 2. From Set-up screen, Go to 2nd page and click on Financial Accounts a
+===== p02 =====
+000000 Welcome to Set-Up Please select function from the side functions t 3. Click on Add/Edit Financial Account to create FA Fields. a 000000 •moocosmc: And 4 In Financial Account window, dick on FA Fields
+===== p03 =====
+Add New financial Account Seæch Code Accourt Type . Ren-Ae Accou-t Name Balance Sheet Prét and Loss 0.00 Select Business Locäion For Opering Balance Drive Transaction : 0104/20191200AM FARelds 5. Click on Add FA user Field FA User held Held Name 6. From Add New FA User Field screen, enter Field Name, Field Type (select the type of field as Lookup Value') and click on Create,
+===== p04 =====
+Add New FA user Field oole Fidd Type: DiOlay Irdex: 'vege 7. You can see the User Field listed in the grid Field Note: Repeat Step 5 and 6 to create as many Item user Fields as you want. 8. Click on Show Categories Tree.
+===== p05 =====
+000000 9 9 To create Category Tree, click on 3 dotted button under Select Category Tree. eoo.a 000000 Ring Category Tree Manager screen as below that shows the Category Tree Name as Default. 10. You will see the You can Add new Category Tree by clicking on Add Category Tree if you want.
+===== p06 =====
+Tree Manager Type 1 1 _ Now follow the steps as mentioned in the figure. Tree 12_ Click on Save and then click on Close Tyve ryve Note: You can create as many category trees as you want by repeating the steps: IO to 12. You can also change the order of the fields by clicking on up and Down arrow besides Selected Order section. 13. Click on Apply
+===== p07 =====
+000000 9 14. With the selected category tree, the order of view will be as shown below. aoo•o 0000001 Edit
+===== p08 =====
+

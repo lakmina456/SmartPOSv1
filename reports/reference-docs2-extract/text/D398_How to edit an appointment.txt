@@ -1,0 +1,128 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 1 of 6 
+ 
+ 
+To edit an appointment in HDPOS smart, follow the steps below. 
+1. Run HDPOS smart. Click on Set-Up. 
+ 
+2. From 4th page of Set-Up, click on Appointment. 
+ 
+How to edit an appointment? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 2 of 6 
+ 
+ 
+3. From Appointment Manager Screen, you can see all the scheduled appointments. For example you 
+can see the below screen where many appointments are created for employees.  
+ 
+You can edit a simple appointment. 
+ 
+You can edit a repeated appointment. 
+4. Edit a simple appointment: 
+Select a simple appointment that you want to edit, click on Edit Appointment button. 
+ 
+From the Edit Appointment screen that got opened: 
+ 
+You can change the date & time, status of appointment. 
+ 
+You can add or delete items associated with the appointment. 
+ 
+Click on Save.  
+ 
+An updated appointment detail Email and SMS will be sent to customer and employee. 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 3 of 6 
+ 
+ 
+ 
+You can see the edited appointment as shown below. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 4 of 6 
+ 
+ 
+5. Edit a repeating appointment:  
+Select a repeating appointment and click on Edit Appointment button. 
+ 
+From the Edit Appointment screen  
+ 
+You can change the Appointment prefix by double clicking on it. 
+ 
+You can change the date & time, status of appointment. 
+ 
+You can add or delete items associated with the appointment. 
+ 
+If you want this change to be applied for all repeating appointments with the same Set 
+Number, check the checkbox
+. 
+When this checkbox is checked-- start date, end date and duration buttons will be disabled. 
+ 
+Click on Save.  
+ 
+An updated appointment Email and SMS will be sent to customer and employee. 
+
+--- page 5 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 5 of 6 
+ 
+ 
+ 
+ 
+ 
+You can see the edited appointment as shown below. 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 6 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 6 of 6 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 

@@ -1,0 +1,28 @@
+D204_How to check Profit and Loss account_s drill down in HDPOS smart_|2
+D205_How to check raw material stock availability of an item|1
+D206_How to check SQL Server 2008 is running or not in your computer|1
+D207_How to check stock ledger of an item|1
+D208_How to check the age of a GRN_|1
+D209_How to check the availability  of an employee for an appointment|1
+D210_How to check the computer id|1
+D211_How to check trial balance drill down in HDPOS smart_|2
+D212_How to check Trial Balance Financial Statement|1
+D213_How to choose the correct field type for user fields|1
+D215_How to clear a cheque that has attracted penalty_ (Adjust Cheque Amount)|2
+D216_How to clear Other Pending Amount of a supplier_|2
+D217_How to clear pending payments of a customer made in two companies|3
+D218_How to clear supplier pending payments through our bank account or any other acc|1
+D219_How to clone an offer_|2
+D220_How to close database in financial year end|1
+D221_How to Collect Partial Penalty From Customers_|2
+D222_How to Collect Penalty From Customers_|2
+D223_How to configure HDPOS smart to Login only with password|1
+D224_How to configure idle time-out setting for IIS|1
+D225_How to configure Paytm All-In-One Payment link in HDPOS smart|2
+D226_How to configure Paytm Dynamic QR Code in HDPOS smart|2
+D227_How to configure Set-Up window as startup window in HDPOS smart|1
+D228_How to convert a simple item to a manual batch item|1
+D229_How to convert a simple item to an Auto batch item|1
+D230_How to convert an advance booking document into sales invoice_|2
+D231_How to convert an existing Report to an Excel Report|2
+D232_How to convert food coupon amount of a cash register to cash amount_|2

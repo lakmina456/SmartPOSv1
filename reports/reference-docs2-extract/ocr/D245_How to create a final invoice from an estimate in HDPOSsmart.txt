@@ -1,0 +1,10 @@
+===== p01 =====
+How to create a final invoice from an estimate? HDPOS smart v2 Tutorials To know more about creating an Estimate, refer to another tutorial "How to create Estimate Invoice?" Follow the below steps to create final invoice from an estimate: 1. Run HDPOS smart. 2. From Main screen, select Set-Up ADPOS Hyper Drive Grocery Store Site/ 167, Hyper Orwe lane, Sobha Apadm.nt Road, Sarjapur ORR, Bellandur, Bangalore, Karna'aka Login : HCOS6min Cath 01 o_oo 3. From Set-Up page, select Manage Estimate.
+===== p02 =====
+0000 8 HDPOS smart v2 Tutorials Welcome to Set-Up Please select function from the side functions t 4. From Manage Estimate select the Estimate for which you want to make sales invoice and click on convert Estimate to Invoice button.
+===== p03 =====
+HDPOS smart v2 Tutorials 0000 8 Hu-Etocoot os;S9 PM 160.01 12,00 5. 6. Selected Estimate will open in main Invoice screen with all its details. Click on Pay Now
+===== p04 =====
+Hyper Drive Groc e ry Store S Obha Apartment Road, Xw••' Sarjapur ORR, 8sIIandur, Bangalore, Kamataka HOßdmin 01 TO 0033 a.Q:uu123 _39,oo HDPOS smart v2 Tutorials Suk Set-up 379.00 7. Enter the Amount, click on Save Invoice.
+===== p05 =====
+Invoice Number HDPOS smart v2 Tutorials Invoice Date : 8.07 3.05 8.07 3.05 37900 cssre2.5 cgste9 sss"2.' sssve9 Pending Cash : 379.00 37500

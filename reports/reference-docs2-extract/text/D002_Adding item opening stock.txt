@@ -1,0 +1,28 @@
+--- page 1 ---
+To add opening stock in HDPOS Smart, follow the below steps :
+1. Run HDPOS Smart.
+2. Click on Set-up button from Main Screen.
+3. Click on Items.
+Adding item opening stock
+
+--- page 2 ---
+4. In Add New Item screen,
+Enter all required details such as name, category, sales price and MRP.
+Click on the Add Opening Stock button.
+
+--- page 3 ---
+5. Add Opening Stock screen will appear.
+6. Click on Add Opening Stock button.
+
+--- page 4 ---
+7. Add Item Opening Stock screen will appear.
+8. Select Company, Business Location and Warehouse. Then enter item quantity and click on OK button.
+9. Select Transaction Date and Click on OK button in Add Opening Stock screen.
+
+--- page 5 ---
+10. Coming back to Add New Item screen, click on Create button.
+
+--- page 6 ---
+11. Click on Manage Stock, you will be able to see the Opening stock of an item.
+
+--- page 7 ---

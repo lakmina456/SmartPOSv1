@@ -1,0 +1,20 @@
+===== p01 =====
+How to add one or more Label headings for an Item? Label number is a unique code which includes set of letters and digits. Adding a label to an item is just like providing it a unique identification. To add one or more labels for an item, follow the steps given below. 1. Run HDPOS smart 2. Click on Set-up
+===== p02 =====
+Hyper Drive Mobile Store Drive lane. 2nd Cross. Sabha Road, Sarjapur ORR, Bengaluru, Karnataka, 560103 cnh : HOER-OI - H Weight 3. From the 1st page of Set-Up, click on Items Quantity unit Total wish
+===== p03 =====
+Set-up (00000 Pam Click on Add Item toolbar button. Welcome to Set-Up Please select function from the side functions t
+===== p04 =====
+000000 Pay. _ 5. Enter Item details sua *900.00 8,900.90 iPad 2 iPad air 2 T0002S Sc IT00007 42,900.00 42,900.00 n,'99.OO 21,499-00 Qty qty Qty Girt cud zaco Gift 500 Toooos Toooss Tooosa Case nk 20800 TD0029 "000.00 500.00 1,749.00 400,00 t,ooo.oo 500.00 1,749.00 qty
+===== p05 =====
+Add New J2 .12 Z] n C] sang a Q AMC AMC T. : VAT VAT S. SWS a. Enter the name. b. Enter the Category of item Lad Lht • Price FP CFMed M RP) 7.67773 & loom SIN Cohr • c. Click on Has Label check box. On checking, a Label Headings text box will be displayed beside it. d. Enter one or more Label Headings separating them with semi colon 1;] _ e. Enterthe pricing and other details as necessary. f. Click on Create. Note Once a Label Heading is added to an Item, label numbers can be added from Main screen of HDPOS smart, Pay Now, GRN and Label Manager also 6. From the 3rd page of Set-Up, select Label.
+===== p06 =====
+Set-up 000000 a; 7. Click on Add Label toolbar button. Welcome to Set-Up Please select function from the side functions t
+===== p07 =====
+LAWS 000000 ILI B Drive Mobile Mobile a Lebel : OWAE 8. Add details to create label TWO I s Nokia 105 Nokia 105 23/05/2017 Nokia 130 TWO L 7 Tooow Nokia 130 TOOOi7 •okisgoelek„ Nek'S 222 TOOL t 3 Twot 3 Nokia 222 wh'te Mobile Mobile 23/05/2017 23/05/2013 01:06 Mobile 23/05/2017 Hyp« Store Mobil. 23.'oS,'2017 In Hnd In HUS Company Name. Enter the Company name here. Every label that is created in HDPOS smart is associated with a company Warehouse Name. Enter the name of Warehouse in which items are placed c. Item Name: Enter the Item Name for which you want to add label numbers. If Item has no label headings then only one column Label Number is shown in the grid. d. Current Stock This will display the current stock of the selected Item. Quantity: Enter the number of labels to be created for the item. f. Click on Create Label button.
+===== p08 =====
+Add Label Company : Hyper Chve Mobile Store Name Samsung J2 Pro Silver SerialNo g Enter the label numbers for both headings Warehouse : Hyper Dive Mobile Store Current •ock : 5 Quætty : Serial Serial NO?
+===== p09 =====
+Add Label Company : Hyper Chve Mobile Store Name Samsung J2 Pro Silver Serial No 2 10 Click on 0K. 1 1 . You Can see the labels that were added as below. Current •ock Hyper Dive Mobile Store 5 Qua-tty : 4 Create Label Serial NOI Serial N02 00347930001 P 0034793000& 00347930003P 00347930004>1
+===== p10 =====
+LAWS 000000 ILI B Drive Mobile Mobile Wos,'2019 AM Mobile Mobile 23/05/2017 23/05/2013 01:06 Mobile 23/05/2017 Hyp« Store Mobil. 23.'oS,'2017 a Lebel serial Not Seri.' sera' TOOOS7 N02:00N7g300cz; 32 32 IMEI:ecaKS Toom 7 Nokia 130 TWO L 7 Tooow Nokia 130 TOooi3 •okis222 Nek'S 222 TOOL t 3 Twot 3 Nokia 222 wh'te In Hnd In HUS

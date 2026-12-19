@@ -1,0 +1,28 @@
+D661_How to use Hold Note to assign table number for an invoice|2
+D662_How to use item fields to filter items in Item manager|2
+D663_How to use JIOMONEY as Payment Mode in HDPOSSmart|2
+D664_How to use On Screen Numpad Keyboard that is provided in HDPOS smart|2
+D665_How to use same EAN code for multiple items_|2
+D666_How to view batch details of any particular item|1
+D667_How to view daily sales drill down in HDPOS smart|2
+D668_How to view Items using different types of filters|3
+D669_How to view quantity drilldown|1
+D670_how to view sales and purchase made with a gift card|2
+D671_How to view stock drill down in HDPOS smart|3
+D672_How to view tax definition of an item while creating a GRN|2
+D673_How to Waive Penalty for customer|1
+D674_Invoicing a customer with goods against the invoice are undelivered|1
+D675_Item name is showing as blank|1
+D676_Managing GST for In State and Out State purchases in HDPOS smart|3
+D678_Pinelab Credit Card Integration with HDPOS Smart|3
+D679_Pre-requisite for Software Re-installation and Suggested system requirement|1
+D680_Printer configuration to print sales in...wo different printers at the same time|2
+D681_Printing barcode stickers for inventory items|2
+D682_Rebuild Index|1
+D683_Set Database Auto Close Flag OFF|1
+D684_Starting Cash Register at start of day|1
+D685_Two similar Reports showing different data|1
+D686_Unable to go online as  Work as Online Client button is not displayed in disconn|1
+D687_Unable to login in disconnected mode|1
+D688_Unable to login to the application as SQL Server is not running|2
+D689_Unable to validate license key|1

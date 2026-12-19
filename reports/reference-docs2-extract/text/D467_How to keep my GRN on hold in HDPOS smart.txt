@@ -1,0 +1,47 @@
+--- page 1 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 1 
+ 
+ 
+ 
+To keep GRN on hold, you need to follow the steps as mentioned below: 
+1. Run HDPOS smart and click on the Set-Up button. 
+ 
+ 
+2. From the 1st page of Set-Up, click on GRN. 
+ 
+ 
+3. From GRN Manager screen, click on Add Simple GRN. 
+ 
+ 
+How to keep my GRN on Hold in HDPOS smart? 
+
+--- page 2 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 2 
+ 
+4. From New GRN screen: 
+ 
+Select the items purchased by Barcode/Item Name (drop down)/Search Code. 
+ 
+Select the Supplier and Warehouse. 
+ 
+Enter the Received Paid Qty/Weight. 
+ 
+Click on Hold button. 
+ 
+ 
+5. You can see the GRN entry will be listed in the GRN Manager grid with the Status as Held 
+and GRN Number with blank. 
+ 
+ 
+Note: When you keep a GRN on Hold, stock transaction will not happen for the Items added 
+in the GRN. 
+6. To pick the Held GRN entry click on Pick Held GRN 
+. 

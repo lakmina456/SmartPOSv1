@@ -1,0 +1,14 @@
+===== p01 =====
+How to Print Token in pictorial billing? To print token in pictorial billing, follow the below steps: 1 . Run HDPOS Smart. From Main Screen, click on Set-up button. HDPOS Hyper Drive Grocery Store Siteg167 Hyper Dove lane. Sobha Apartment Road, Sarjapur ORR, Bellandur, Bangalore. Karnataka CA-00001 - Tata' unit weiaht unit 0.00 prim 2 Go to 1st Page, select Business Location In Manage Business Location screen, click Edit button.
+===== p02 =====
+(00000 Mae _ Shop Na ; 00001 3. From Edit Business Location window, click on Additional Receipt Printer.
+===== p03 =====
+Edit B usiness Det" Shop Name for for a' cry Country mace of Loc&ion TIN esc LBT No CSTN'. Regiar*ion Savice Tn GSTNO. Select Grocery 3554122638 Drive lane Sabha SNjapu ORR. aangalore .91-804271 7700 29AIJKN47*322Z5 Grocery Goods once sold rd be taken 7 days sales Settings Seti•-g SMS Emai S*ti-g Email Template Pddtionel S4tings Pint Stye_SMS yper Grocery to zint m-y tO 20 S Print Famat Stæk Number second receas to 90 ck Seting to a spec'S Warehouse to keep nvoices Save as File file Template Save SOS ss Fie ale Template a. In Additional Receipt Printer Manager window, click on Add button 5 In Add a New Printer screen, fill all the required details as required. • Setting Name: Enter the Simple Name for the second receipt to be printed. • Create As Order Token: Check this checkbox • Additional Receipt Print Format: Select the report that is used to print the second receipt. • Additional Receipt Printer: Select the printer in which the second receipt gets printed. Number of Additional Receipts to Print: Enter the number of prints you want to print. • Print on Save: Check this checkbox. • Click on Create button
+===== p04 =====
+Tokm Teen for To neo C] SMS to Sa-a SMS wth wth 6 Close Additional Receipt Printer Manager screen. Click on Update in Edit Business Location window.
+===== p05 =====
+Edit B usiness DOS Shop Name for for a' cry Country mace of Loc&ion TIN esc LBT No CSTN'. Regiar*ion Savice Tn GSTNO. Select I--b•per Dive Grocery *ore Grocery 3554122638 Drive lane Sabha SNjapu ORR. aangalore .91-804271 7700 29AIJKN47*322Z5 Grocery Goods once sold rd be taken 7 days sales Settings Seti•-g SMS Emai S*ti-g Email Template Pddtionel S4tings Pint Stye_SMS yper Grocery to zint m-y tO 20 S Print Famat Stæk Number second receas to 90 ck Seting to a spec'S Warehouse to keep nvoices Save as File file Template Save SOS ss Fie ale Template 7 Go to the Main Screen, and click on Pictorial Billing button in Tool strip.
+===== p06 =====
+Hyper Drive Grocery Store Drive lane. Sabha Sarjapur ORR, Bellandur, Bangalore. Karnataka HDPOS—t S«ondar cnh : CA-00001 - CRI Quantity Tax [Mads Set-up 0.00 8. Select item for which token is to be printed. 9, Click on Print Invoice as Token button from Pictorial Billing screen to print a token instantly,
+===== p07 =====
+9_' ttv Express 2.00 190.00 Pay

@@ -1,0 +1,39 @@
+--- page 1 ---
+Spot discount is a last moment discount that you may want to give your customer on his/ her persistence.
+In HDPOSsmart you can give spot discount in 2 ways.
+1. For the entire invoice (Invoice Level Spot Discount).
+2. For a speciÕc item (Item Level Spot Discount).
+Here is how you will add a spot discount
+Run HDPOSsmart
+In the Main invoice screen select the items that need to be invoiced.
+Once you have completed invoicing your items you can add your spot discount.
+Find the Spot discount option on the tool strip of the Main Invoice Screen As shown below.
+How can I give last minute discount to my
+customer?
+
+--- page 2 ---
+Item level spot discount
+To apply item level spot discount
+1. Select the item for which discount needs to applied.
+2. Click on Spot Discount option in the tool Strip of Main Invoice Screen.
+3. In the screen that opens select Add Spot discount for Selected Item.
+a. Enter the Discount Amount or
+b. Enter the Discount Percentage.
+c. Click on OK.
+
+--- page 3 ---
+4. This will add the spot discount only to the selected item as shown below.
+
+--- page 4 ---
+Invoice Level Spot Discount
+To apply Invoice level spot discount
+1. Click on Spot Discount option in the tool Strip of Main Invoice Screen.
+2. In the screen that opens select Add Spot discount for Total Invoice Bill amount.
+Enter the Discount Amount or
+Enter the Discount Percentage
+Click on OK.
+
+--- page 5 ---
+The discount applied will get displayed in Discount included and not against any speciÕc item.
+
+--- page 6 ---

@@ -1,0 +1,99 @@
+--- page 1 ---
+ 
+ 
+ 
+HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 1 of 5 
+ 
+ 
+ 
+ 
+ 
+On screen Numpad Keyboard will be useful while using HDPOS smart in touch screen devices and when 
+you have any problem with keyboard that is attached to your computer. 
+To use On Screen Numpad Keyboard, follow the steps below. 
+1. Run HDPOS smart. Click on the Set-Up button in the main screen. 
+ 
+ 
+2. In the Set-Up screen, go to 4th page. Click on Settings. 
+ 
+3. From the System Settings page, click on General. 
+ 
+How to use On Screen Numpad Keyboard that is 
+provided in HDPOS smart? 
+
+--- page 2 ---
+ 
+ 
+ 
+HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 2 of 5 
+ 
+ 
+ 
+4. In General Settings screen,   
+ 
+Click on the Application tab. 
+ 
+Under On Screen Numpad Keyboard group, you will see 3 radio buttons. Select any one 
+radio button. 
+ Show when Keyboard is not connected: Select this radio button if you want to use 
+Numpad when the keyboard is not connected to your computer where HDPOS 
+smart is running. 
+ Always Show: Select this radio button if you want to see Numpad always. If this 
+radio button is checked, Numpad will appear in all screens (like Express pay Pop-up, 
+Pay Now screen, Receive Item Entry etc.) wherever you can enter amount. 
+ Never Show: Select this radio button if you don’t want to see Numpad in any screen 
+anytime. 
+ 
+For eg. I have selected Always Show radio button. 
+ 
+Click on Apply button. 
+ 
+5. Come back to the main screen and add items for the invoice.  
+ 
+Enter the customer name and sales executive name. 
+ 
+ Click on Pay Now button. 
+
+--- page 3 ---
+ 
+ 
+ 
+HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 3 of 5 
+ 
+ 
+ 
+6. Click in the Amount Received field and you will see the Numpad keyboard as shown below. 
+7. Enter the amount using the buttons of Numpad and click on Done button. 
+ 
+You can move the cursor by clicking on Arrow buttons on Numpad. 
+ 
+You can also use Backspace and Delete buttons if you want to correct the amount. 
+ 
+Click on Settings button to change the layout of Numpad and click on OK. 
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 4 of 5 
+ 
+ 
+ 
+ 
+8. In the Pay Now screen, click on Save Invoice button. 
+ 
+
+--- page 5 ---
+ 
+ 
+ 
+HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 5 of 5 
+ 
+ 
+ 

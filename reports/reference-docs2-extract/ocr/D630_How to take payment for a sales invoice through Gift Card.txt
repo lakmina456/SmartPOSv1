@@ -1,0 +1,8 @@
+===== p01 =====
+How to take payment for a sales invoice through Gift Card? To make a sales invoice for uhich customer wants tc pay with a Gift Card, fallow the steps beaaw_ . Run HDPOS smart. From main invoice screen 2 a. Select items for the invoice. b. Enter the Customer name and Sales Executive name if required. c. Click on Pay Now
+===== p02 =====
+Hyper Grocery Store ORR 3. In the Pay Now screen- under Payment Detail section, select Gift Card. Click on Add 4. In tho Add Gift Card For Payment screen that opens, a. Enter the Gift Card Number manually or scan the gift card number. b. Click on Refresh.
+===== p03 =====
+c You will see Gift Card Amount d. Enter the amount that customer wants to pay through Gift Card in Amount to be Used field. e. Click 0K Add Gift Card For Payment WCNQ8M7B€ Cud knourt To Be used 48000 Qd.p S, You Will see the Gift Card details as shown below Click on Save tc complete the sales invoice.
+===== p04 =====
+

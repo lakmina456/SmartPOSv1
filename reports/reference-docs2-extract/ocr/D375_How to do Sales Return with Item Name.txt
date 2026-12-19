@@ -1,0 +1,12 @@
+===== p01 =====
+How to do Sales Return with Item Name? The Sales Return is done when the customer realizes that the purchased item is not according to his requirement or the item is defective If the customer does not have the invoice with him but still want to return that item, it can be done by the barcode 'item name. The Steps below has to be followed. 1. Run HDPOS Smart. 2, Click on Set Up button.
+===== p02 =====
+HDPOS—t HDPOS v2 Hyper Drive Grocery Store Drive lane. Sabha Sarjapur ORR, Bellandur, Bangalore. Karnataka Total cnh : CRGSOI - Weight Quantity unit wish 1st Page of Set-up, Click on Sales Returns. 3. From the
+===== p03 =====
+00000 Welcome to Set-Up Please select function from the side functions t 4. From the Sales Return Manager screen, Click on button from the tool strip. Add New Sales Return 00000
+===== p04 =====
+5. From New Sales Return Screen, Click on By Item Name Unit 6. In the Select Item By Name screen: Enter the Barcode or the Item Name. The Invoices related to that Item will be displayed under Sales Invoice List. Select the Sales Invoice then Click on 0K. Add ZJ sys unit Qtv/we•ght
+===== p05 =====
+Select Item By Name 24 Leter Martra Organic Com Show Sales Invoice LA Made In Invoice Inv Number Hyp-100030 Hyp-100026 invoice Status Saved 100 days P ayrnent Status Clea red Clea red Delivery Status Delivered Delivered Recon± : 2 Total Item Grand Total 769.00 11,' 457.66 7. The selected sales invoice will be displayed in the New Sales Return Screen. Click on Accept 'Accept & print.
+===== p06 =====
+Retüm Lxün unit Tax unit price Z) SOB SMS otv/weiqht A'. Isom 150m

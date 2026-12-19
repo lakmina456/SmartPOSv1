@@ -1,0 +1,84 @@
+--- page 1 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 1 
+ 
+ 
+To create sales Purchase entry (Receive Item Entry) for In State or Out State sales as per taxes 
+defined on item level, follow the steps below: 
+In order to make GST compliant Receive Item Entry (RIE) in HDPOS smart, you need to turn ON 
+certain settings. To activate the GST settings click on the below link: 
+ 
+http://www.hdpos.in/tutorials/How-to-make-HDPOS-smart-GST-compliant 
+ 
+1. Run HDPOS smart.  
+2. Click on Set-up button from Main Screen. 
+ 
+ 
+ 
+3. From 4th page of Set-Up, click on Receive Items. 
+ 
+ 
+ 
+ 
+ 
+How to create In State/Out State Receive Item Entry 
+with item level purchase tax details in HDPOS smart? 
+
+--- page 2 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 2 
+ 
+ 
+4. From Receive Item Manager, click on Add Simple Received Item Entry tool strip button as 
+shown below. 
+ 
+ 
+ 
+5. Select your supplier. If you have specified the Supplier’s place of supply, HDPOS smart will 
+auto-populate the ‘place of supply’ field. However, you can change the place of supply, if 
+needed. 
+ 
+ 
+ 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 3 
+ 
+6. Check ‘Use Item Level Tax’ check box and select In State or Out State radio button based the 
+type of Receive Item Entry (Inter State or Intra State) you are creating. 
+ 
+ 
+7. Add Items/Products for which you want to create a receive item entry and enter the 
+Received Paid QTY/Weight and other details as required. 
+ 
+ 
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 4 
+ 
+Note: If selected place of supply is different than business location’s place of supply, you will 
+see the information as shown below. You can continue to save RIE by clicking on Yes. 
+ 
+ 
+8. Click on Save. 
+ 
+ 
+ 
+ 
+ 

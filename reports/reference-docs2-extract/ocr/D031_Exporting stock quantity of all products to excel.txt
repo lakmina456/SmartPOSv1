@@ -1,0 +1,12 @@
+===== p01 =====
+Exporting stock quantity of all products to excel To Export Item list with Stock to excel, follow the steps below 1 . Run HDPOS smart. 2. From the Main Invoice, select Set-Up. HDPos va Hyper Drive Grocery Store Site* 167, Hyper Orwe lane, Sobha Apartrnent Road, Sarjapur ORR. Bellandur. Bangalore, Karnataka HDPOS „-.-t HOAdmin 01 - weight unit 3. From 1 st Page of Set-Up, select Manage Stock unit Price Total Dews Set-Up 0.00
+===== p02 =====
+00000 Cub Cwt. Welcome to Set-Up Please select function from the side functions t 4 In Manage Stock screen that opens, you can see all the items with stock as shown below.
+===== p03 =====
+Mnge 0000 Cub Cwt. 9.90* St«g Sto re • St.* Indi nagar TOOOØV TO ooaa T00073 TO 0075 T0004V T ooaa. qua„titv "hut SOO Q S unlite oil SL 200 9m -peeled , Ceker stick ;ÄäéHO tots • 5 If you want to export item list with stock to an excel file. Click on Export Item List with Stock to Excel button,
+===== p04 =====
+Mnge 0000 Cub Cwt. 9.90* St«g Sto re • St.* Indi nagar TOOOØV TO ooaa T00073 TO 0075 T0004V T ooaa. qua„titv "hut SOO Q S unlite oil SL 200 9m -peeled , Ceker stick ;ÄäéHO tots • 6 After click on Export Item List with Stock to Excel All the Items along with their stock details will be exported to an excel file. A screen will be shown to you to save this excel file. Choose a folder and enter any name for excel file Click on Save
+===== p05 =====
+Organize • New f orrorive _j AndroidStudi03.l An And HDPOS price _ price price Lit. p D&te 01/11/2018•.40 PM old 1,'2018 DI" 1/2018 11:11 HDpcs Type Office Office Ew Offa E. „ Office E.. Office Office E. _ Office Em Office Office Office Office Off,ceE_ Office Office Ew Offi« file name Hyp« G rx O' • Ito-n Stock Save as type Excel 7 A Success message will be shown to you as below, with the location of file where it got saved. Success Item Stock Was saved successfully Drive Grocery - Item 8 Click on 0K The saved excel file will be opened for you where you can see all items with stock that you have in your store.
+===== p06 =====
+

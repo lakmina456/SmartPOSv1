@@ -1,0 +1,43 @@
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D147_How to assign same sales price to multiple Items\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D147_How to assign same sales price to multiple Items\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D148_How to auto backup database in Stand Alone Application\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D149_How to auto calculate the sales price based on purchase price using sales price\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D150_How to auto save database back up of HDPOS smart client in disconnected mode\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D151_How to backup database from command prompt\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D152_How to break an invoice item in HDPOS smart\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D152_How to break an invoice item in HDPOS smart\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D152_How to break an invoice item in HDPOS smart\c03.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D152_How to break an invoice item in HDPOS smart\c04.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D153_How to buy an item as a pack and sell it as a pack or individual piece- For Reta\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D153_How to buy an item as a pack and sell it as a pack or individual piece- For Reta\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D154_How to cancel a package\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D155_How to cancel issued gift card by deleting the invoice in HDPOS smart\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D155_How to cancel issued gift card by deleting the invoice in HDPOS smart\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D155_How to cancel issued gift card by deleting the invoice in HDPOS smart\c03.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D156_How to cancel issued gift card by Sales Return in HDPOSsmart\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D156_How to cancel issued gift card by Sales Return in HDPOSsmart\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D157_How to change BOM(raw material) quantity at the time of manual make\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D158_How to change Business location in HDPOS\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D159_How to change Cash Register in HDPOS smart from the main screen\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D160_How to change currency and number format\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D161_How to change Customer of an existing invoice\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D162_How To change Idle Logout Time For HDPOS Smart\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D164_How to change item price using Enter key while billing\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D164_How to change item price using Enter key while billing\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D165_How to change Language in case I want to enter item name in regional language\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D165_How to change Language in case I want to enter item name in regional language\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D166_How to change price for bulk items\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D166_How to change price for bulk items\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D167_How to change prices for multiple items at once\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D167_How to change prices for multiple items at once\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D168_How to change sales executive in a sales invoice (without editing sales invoice)\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D168_How to change sales executive in a sales invoice (without editing sales invoice)\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D169_How to change sales invoice date and number in HDPOS smart\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D170_How to change sales price of an item permanently from billing screen\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D170_How to change sales price of an item permanently from billing screen\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D171_How to change sales tax for multiple items for running invoice\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D172_How to change sales tax of an item while making a sales return_\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D172_How to change sales tax of an item while making a sales return_\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D173_How to change the business location from billing screen\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D174_How to change the cash register from billing screen\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D175_How to change the category of existing item one by one\c01.jpg

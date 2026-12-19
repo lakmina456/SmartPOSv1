@@ -1,0 +1,17 @@
+D690_What are default business location printer settings in HDPOS smart|1
+D691_What are the characteristics of HDPOS smart in offline(disconnected) mode|1
+D692_What are the settings to make sure cust...s defined as unique for all customers_|2
+D693_What can be done if I get registration window on opening the software even thoug|1
+D694_What do I need to do to start sending SMS _ using SMS Dongle|2
+D695_What happens to corresponding Purchase Order (PO) when my GRN is on hold|2
+D696_What is a collection of items and how to create it in HDPOS smart_|3
+D697_What is Computer ID and where do I find it|1
+D698_What is the default user id_ password and how to change the same|1
+D699_What is the default username and password|1
+D700_What is the difference between Auto Batch and Manual Batch|1
+D701_What needs to be checked if the client if the client is not working and giving e|1
+D702_What to do when you forget the password of HDPOS smart|1
+D703_While creating the sales invoice in disconnected mode getting error _Document nu|1
+D704_Work as Disconnected Client toolbar button is not available|2
+OLD1_How to know how many loyalty points a customer has_v2|1
+OLD2_How to lock POS screen during cash register session|1

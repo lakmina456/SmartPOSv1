@@ -1,0 +1,52 @@
+--- page 1 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 1 
+ 
+ 
+The place of supply is generally the place where the goods/services are consumed .This tutorial will 
+explain you how add business location’s place of supply in HDPOS smart.  
+ 
+Note: You can specify your business location place of supply only if you have activated Use India GST 
+from general system settings. 
+To activate the GST settings go to –> Set-Up -> Settings -> select General --> check Use India GST.  
+ 
+Follow the steps below to add/edit business location’s place of supply. 
+1. Run HDPOS smart. 
+2. Click on Set-Up button from the main screen. 
+ 
+3. From the 1st page of Set-Up click on Business Location. 
+ 
+How to add Business Location place of supply in 
+HDPOS smart? 
+
+--- page 2 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 2 
+ 
+4. From the Manage Business Location screen, click on Edit Business Location. 
+ 
+5. From ‘Edit Business Location’ screen, click on the 3 dotted button 
+next to ‘Place of 
+Supply’. 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 3 
+ 
+6. From ‘State Manager’ window, click on ‘Add State’. 
+7. Enter the state details as required and click on Save. 
+8. Select your place of supply from the State Manager screen and click on OK. 
+ 
+9. Here I have selected the Place of Supply as Karnataka.  
+10. From Edit Business Location, click on Update. 
+ 

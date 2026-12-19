@@ -1,0 +1,2 @@
+===== p01 =====
+How to transfer stock from one warehouse to another ? i. Go to Set-Up —+ Stock Transfer. ii. Click on 'Add Stock Transfer'. iii. Select 'From Warehouse', 'To Warehouse' and all the items to be transferred along with transferring quantity. iv. Click on 'Save' or 'Save & Print'.

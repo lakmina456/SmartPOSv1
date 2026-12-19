@@ -1,0 +1,110 @@
+--- page 1 ---
+Hyper Drive Information Technologies Private Limited 
+| Page 1 of 5 
+ 
+How to use different measuring Denominations? 
+DPOS smartV2 Tutorials                                                                                                     HDPOS smartV2 Tutorials 
+ 
+ 
+Garment stores selling shirt pieces, dress materials etc., need to measure their material at the time of 
+Sale and often the denomination in which they sell differs. Some customers may want 1 meter of a 
+particular material while some may require 1.2 meters. In HDPOS smart we have functionalities that 
+support measuring of item at the point of sale and also specifying the sale denominations. 
+ 
+In this document we will cover how to define your item so that you can specify different denominations 
+at the time of sale. 
+ 
+Step 1: Create an Item that uses Measuring Denomination 
+1. Run HDPOS smart. 
+2. From the Main screen, select Setup. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 2 ---
+Hyper Drive Information Technologies Private Limited 
+| Page 2 of 5 
+ 
+HDPOS smart V2 Tutorials 
+3. From the first page of Setup select Item option. 
+           
+4. Click on Add Button 
+  from Manage Items tool strip. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 3 ---
+Hyper Drive Information Technologies Private Limited 
+| Page 3 of 5 
+ 
+ 
+ 
+HDPOS smartV2 Tutorials 
+ 
+5. Enter the details of the item, and check the Use Measuring denomination check box. This will 
+automatically select the Is Measured at the time of Sale checkbox. 
+ 
+6. Click on Create. 
+ 
+Step 2: Enter Measuring Denomination at the time of sale 
+ 
+Here we will see how you would enter your measuring denomination at the time of sale. 
+For instance you want to sell a material as 1 piece of 1.2 meters and 2 pieces of 1.3 meters. 
+1. In the Main Invoice Screen, select the item we just created that has ‘Use Measuring 
+Denomination’ 
+
+--- page 4 ---
+Hyper Drive Information Technologies Private Limited 
+| Page 4 of 5 
+ 
+HDPOS smartV2 Tutorials 
+ 
+2. This will bring up the Measuring Denomination popup where you can enter the denomination 
+and number of Pieces you are selling and click on OK. 
+ 
+3. Once the measuring denomination is entered, the total material being sold gets calculated and 
+is displayed along with the amount to be paid. 
+ 
+ 
+4. To add more items, repeat steps 1, 2, and 3. 
+
+--- page 5 ---
+Hyper Drive Information Technologies Private Limited 
+| Page 5 of 5 
+ 
+HDPOS smart V2 Tutorials 
+5. Click on Pay Now. 
+ 
+ 
+6. Enter all amount and all other required details in Pay Now screen and click on Save. 
+ 
+ 
+ 
+ 
+ 

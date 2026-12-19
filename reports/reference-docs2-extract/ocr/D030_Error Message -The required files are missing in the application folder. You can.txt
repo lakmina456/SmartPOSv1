@@ -1,0 +1,2 @@
+===== p01 =====
+Error Message: 'The required files are missing in the application folder. YOU cannot work in disconnected mode'. 1 . Go to 2. Rename 'Terminal Active.Dat' file and open the software. Software will open in online mode. 3. Click on regular delta sync (black button) which will sync all your disconnected data to server and vice versa. 4. Click on 'Advanced Disconnected Sync' (blue button) and click 'Force Complete Sync Data'. 5. Once advanced sync is completed you can work in disconnected mode as well.

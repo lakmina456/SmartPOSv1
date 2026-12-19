@@ -1,0 +1,49 @@
+--- page 1 ---
+In HDPOS smart you have the facility to apply multiple prices for an item.
+Having multiple prices are essential if you want to combine diàerent types of selling, for example: selling
+items for wholesale as well as retail prices.
+Multiple price lists are also very useful if you have a large chain of stores and need to diàerentiate pricing
+by geographic region or by store type.
+Follow the below given steps to apply multiple prices for an item.
+1. Run HDPOS smart and click on Set-Up.
+How to apply multiple prices for an item?
+
+--- page 2 ---
+2. Select Price List from Set-Up.
+
+--- page 3 ---
+3. From Price Lists screen that opens select Add Price List option from the tool strip under PriceLists section.
+
+--- page 4 ---
+4. Enter the Price List Name in Add Item Price List screen that opens and click on OK.
+By default price list will be applied to all business locations and for all customer groups.
+1. To apply this price list on selected business locations then click on Applicable Only for Selected
+Business Locations in Select Business Location section and select the business locations for which you
+want the price list should be applied.
+2. To apply price list for selected customer groups click on Applicable Only for Selected Customer
+Groups in Select Customer Group section and select the customer groups for which you want the price list
+should be applied. For more details on this, refer our other tutorial on "How to apply a Price List for a
+Customer Group".
+If you want to create discounted price list check the Use Default Discount checkbox. Enter the default
+discount percentage and click on OK to see the price list with discounted prices.
+If you want to create a price list with increased prices then check the "Use Default Increase checkbox.
+Enter the default increase percentage and click on OK to see the price list with new increased prices.
+
+--- page 5 ---
+5. Now you will see all the items of your HDPOS in Price List window with their default sales price and MRP. Now
+to apply created price list on items select an item and click on Add Item Price tool strip button in Items section.
+
+--- page 6 ---
+6. Add New Price window will open, enter the new price and click on OK. (Repeat step 7 to apply new price list
+for all items.)
+7. You can see the new price as shown below.
+
+--- page 7 ---
+8. Now go to main screen and select the item on which you applied new price list to make a new sales invoice.
+9. When you enter the name of item, you will see Item Additional Price Manager window with new price and
+default price.
+10. Select the price which you want to apply and click on OK.
+
+--- page 8 ---
+ 
+ 

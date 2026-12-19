@@ -1,0 +1,8 @@
+===== p01 =====
+How to check an item's sales price and purchase price history? To check an item's sales price and purchase price history, follow the steps below 1. Run HDPOS smart. Click on the Set-Up button in the main screen. HOP0s Hyper Drive Electricals 167, Hyper Drive Larue, 2nd Cross, Sobha Apartment Road, Sarjapur ORR Benandur. Bengaluru, Karnataka, HDPOS HDLdmin Qiv with Set-Up 0.00 2 In Set-Up screen, click on 1st page and select Items.
+===== p02 =====
+00000 St«E Welcome to Set-Up Please select function from the side functions 3. Purchase Price History: From Items screen, select an item. Click on the View Purchase Price History button as shown below.
+===== p03 =====
+a 0000 0 ee 2•Lioht '-Lig Vanity ü0mtr PALS wire slack Fimiex 1.5m m wire Red zoom Wire l.smm Empw.— TOD022 TOO' 3B Toons 6,250.00 17.00 2,400.00 6,250.00 Qty Qty 3,000.00 12.6SO,00 : Qty 20.00 You will see the details of selected item's purchase price history as shown below. Item Purchase Price History x hen Code , tern Nmle GRNDate T00037 F-nolex 1 finm Wre Black GRNNumber Hyp-R00006 Hyp-R00005 Unit price 2,596.88 2,596.88 Tots Records : 2 Effective Rate per unit Supplier Name Kumar Electrical 03/06/2019 01:19 PM 3/06/2019 01:19 PM 4. Sales Price History 3,324.01 Supplies Pvt. Ltd. 3,324.01 Sarojini Enterp
+===== p04 =====
+From Items screen, select an item. Click on the View Sales Price History button as shown below. oooooee a 2-Lioht FJwh T00022 ORB -Lig ht wait ü0mtr FRLS TOOOÜ Aire slack wire Red 100m 100m 6, 250.00 3 , ü.oo 17.00 2 , aoc. oo Ret. 6,250.00 Qtv 9.600.00 2,000.00 Qty 3,0CH3.oo 17.00 2,400-00 Qty 6060-00 You will See the details of selected item's sales price history as shown below.

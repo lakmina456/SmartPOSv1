@@ -1,0 +1,85 @@
+--- page 1 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                                                                                                                                                           
+                                              Hyper Drive Information Technologies Private Limited     |Page 1 of 3 
+To generate customer specific coupon(s) in HDPOS smart, follow the steps below: 
+ 
+1. Run HDPOS smart. From main screen, click on Set-Up. 
+ 
+ 
+ 
+2. From 5th page of Set-Up, click on Coupon. 
+3. From Manage Coupon Screen, click on Add New Coupon. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+How to generate customer specific coupon(s)? 
+
+--- page 2 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                                                                                                                                                           
+                                              Hyper Drive Information Technologies Private Limited     |Page 2 of 3 
+ 
+4. You will see the ‘Add Coupon’ screen. Enter the details for : 
+ 
+Coupon Name: Enter any name for the Coupon. Coupon Name: Enter any name for 
+the Coupon.  
+ 
+Offer: Select the offer that is created to be applied as a coupon.  
+ 
+Description: Enter description here.  
+ 
+Coupon Usage: Here you can select the number of times this coupon can be used by 
+a customer.  
+o Use Unlimited Number of Times: Select this option if you want the coupon 
+to be used for unlimited number of times.  
+o Fixed Number of Times: Select this option if you want the coupon to be 
+applied for fixed number of times. When you select this option enter the 
+number of times the coupon will be applied in the textbox beside this 
+option.  
+ 
+Coupon Generator: You can generate the coupons.  
+o Customer Specific Coupons: Select this option if you want to generate 
+coupons for specific customers.  
+o Specify Number of Coupon: Select this option and enter the number of 
+coupons you want to generate in the Number of Coupons field. 
+ 
+Click on Generate Coupons button. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                                                                                                                                                           
+                                              Hyper Drive Information Technologies Private Limited     |Page 3 of 3 
+5. You can see Customer Manager screen where all customer details are displayed. You can 
+apply this coupon to either All Customer or Selected Customer. 
+ 
+ 
+ 
+6. Coupon Generate Details window will open. You can Generate and Send Email/SMS to the 
+customer about the coupon. Or Generate Only the coupon for customer. 
+ 
+ 
+ 
+7.  This way you can generate coupon for specific customers. 

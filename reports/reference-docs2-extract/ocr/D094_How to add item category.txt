@@ -1,0 +1,8 @@
+===== p01 =====
+How to add item category HDPOS smart v2 Tutorials The Steps to add a category in HDPOS smart are as given below: 1. Run HDPOS smart. Click on the Set-Up button from the Main screen. Hyper Drive Electicals 167 2nd Cross , ORR 2. From the 2nd page of Set-Up, click on Category button.
+===== p02 =====
+HDPOS smart v2 Tutorials 00000 3. From Categories screen, click on Add Category button from the tool strip. 000000 4. You will see the following screen of Add New Category. Enter the required details.
+===== p03 =====
+HDPOS smart v2 Tutorials Name: Enter the category name. Barcode Prefix: If you want to define item barcode differently for each category, then you can enter the barcode prefix for the items here For Example: If you want to have all items barcode of Wire category to be started with TW, then enter the barcode prefix as TW Note: By default this field is disabled. To enable this go to 4th page-O Settings—y General--> Click on Item Definition Tab—S Check the checkbox Use Category Barcode Prefix. Description: Enter the category description here. e-Shop Display Index: Enter the display index for the category for the e-Shop. Not for e-Shop checkbox: Check this checkbox if you do not want to see this category and associated items in e-Shop and then e-Shop Display Index value is not needed. Add Category Add Photo: Click on Add Photo. Select an image and click on Open. 10
+===== p04 =====
+• Click on Create button. Add New Category 5. You can see the added category shown below. 00000 9 HDPOS smart v2 Tutorials TW Wras Cate"/ c:::::::::::::::::::::::::::::::::::::::::::::::::::::z

@@ -1,0 +1,6 @@
+===== p01 =====
+How to edit label numbers while making a sales invoice? Steps to edit Label Number at the time of sales invoice are as given below: 1. 2. 3. Run HDPOS smart. Scan the Label Number from barcode field. Hyper Drive Mobile 107, Hyper crass , sobba SMppw C*R_ Scanning the number will add the respective to the invoice grid Click on Pay Now (FS) button. noeos Hyper Drive Mobile coss, Sa r Bpw ORR, 103 HDPOS HDPOS smart Tutorials Number 46,455.00 Hyper Drive Information Technologies Private Limited Page 1
+===== p02 =====
+4. Click on Add Item Label 5. Item Nam 6. toolbar button HDPOS smart Tutorials Date : 46.455 Select the label you want to edit and click on Edit Label Add Item Lebel button. : S.ng S7 servalNo Make changes as required 3sasaasasssasso Hyper Drive Information Technologies Private Limited Page 2
+===== p03 =====
+Edit Item Godovm Ns,ne code TD3002 Hyper Drive 57 Mobile HDPOS smart Tutorials Status 3S43446436S4€so AAIQ120vS/2•B Note: Changes made from Edit Label window will update the label permanently. 7. The updated label number is displayed. Click on Save and continue creating invoice. Ld d Label Item T00002 TOC•C02 Batter-v SIN Hyper Drive Information Technologies Private Limited Page 3

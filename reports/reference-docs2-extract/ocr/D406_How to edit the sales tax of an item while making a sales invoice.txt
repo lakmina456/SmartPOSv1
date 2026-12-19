@@ -1,0 +1,14 @@
+===== p01 =====
+How to edit the sales tax of an item while making a sales invoice? While making the invoices, sometimes you may need to change the tax value or apply tax by amount. In such cases edit of sales tax is required Edit of sales tax will be applied only for the current invoice The actual tax definition will not be changed. To edit the sales tax of an item while making a sales invoice, follow the steps below. 1 Run HDPOS smart.
+===== p02 =====
+Hyper Drive Grocery Store Drive lane. Sabha Sarjapur ORR, Bellandur, Bangalore. Karnataka HDPOS—t cnh : CA-00001- Weight 2. Add items to the main screen for the sales invoice • Select the item for which you want to change the tax value. • Click on Edit Tax button. Quantity price jsr,ow [Mads a Set-up 0.00 You can see the selected item in below image has CST tax applied on it with 3% tax.
+===== p03 =====
+Hyper Drive Grocery Store Drive lane. Sabha Sarjapur ORR, Bellandur, Bangalore. Karnataka HDPOS—t cnh : CA-00001 unit '00028 smite Oil sk 3. You can see the Edit Tax Definition screen as shown below. Enter new values for Tax Percent or Tax Amount. Quantity Tax [Mads Set-up 1.494.oo
+===== p04 =====
+Edit Tax Definition Code: T00047 Name PrestÉe Omega Deb-me Grante Odai. Tax • Base Price o knout New Süs Price IGST@18 84746 18.00 152.54 1.00000 A-vy in tax (Wirütion t'E ælected invoice item. will be ody for selected invoice item. md it Will rn*e in actua tax &firition_ a. You can see the updated Sales Price as per the new tax value or amount. Click on 0K Edit Tax Definition Code: T00047 Name : Ptestige Omega Deb-me Grante Odai. 2 Deads Tax Base price New Pice IGST@18 84746 11 9322 94088 Aly in tax (Hirütion selected invoice item. will be orgy for selected invoice item. and it will rn*e change in adud tax &firution_ 5. You can see the tax value got changed and sales price also got updated accordingly. Click on Pay Now button
+===== p05 =====
+Hyper Drive Grocery Store Drive lane. Sabha Sarjapur ORR, Bellandur, Bangalore. Karnataka HDPOS—t cnh : CA-00001 unit toaazg sunlite sunfloaer Oil sk 6. Enter the amount to be paid and click on Sales Invoice button. S92-80 Quantity Tax [Mads a Set-up
+===== p06 =====
+OOO .23 1.792.8u 183 .05 IGST&IF Po-t to Cur— Pending Amo unl '7931 1.793 oo 1,793.00 1.79300 0 00 7. From the main screen, if you add the same item for which you edited the tax value, you can see there is no change as thetax value was applied only for that invoice item.
+===== p07 =====
+Bogos v2 Hyper Drive Grocery Store Drive lane. Sabha Sarjapur ORR, Bellandur, Bangalore. Karnataka HDPOS—t cnh : CA-00001 S«ondar unit Quantity Tax [Mads Set-up I

@@ -1,0 +1,112 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                      Hyper Drive Information Technologies Private Limited         Page 1 of 5 
+ 
+ 
+ 
+Sending and receiving SMSes are become a very integral part of our life today. We understand this need 
+of reaching out to customers and suppliers as soon as a transaction is made and have hence provided 
+support for sending SMS in HDPOS smart.  
+ 
+Below are steps that will show you how you can start sending SMS 
+Let’s start  
+ 
+Run HDPOS smart 
+ 
+From the Main Invoice Screen select Setup  
+ 
+ 
+ 
+From the 4th page of Setup Select Settings – SMS settings 
+What do I need to do to start sending SMS – using SMS 
+Dongle? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                      Hyper Drive Information Technologies Private Limited         Page 2 of 5 
+ 
+ 
+ 
+ 
+ 
+Clicking on SMS Settings will bring up the Send SMS Settings Form 
+ 
+ 
+Attach your SMS Device to your system 
+ 
+Click on the Check Box which says “ SMS device is attached to this computer” 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                      Hyper Drive Information Technologies Private Limited         Page 3 of 5 
+ 
+ 
+ 
+ 
+Once the Check Box is ticked, it will enable some of the settings (i.e.  Serial Port, Bits per second, 
+Data bits, Parity, Stop bits) 
+ 
+ 
+Click on Serial Port drop down to see all the available Serial Ports. 
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                      Hyper Drive Information Technologies Private Limited         Page 4 of 5 
+ 
+ 
+  
+ 
+Select one port at a time and hit Apply button and the software will check if the port is available 
+or not (Leave the rest of the Port Settings as it is). 
+ 
+If the port is not available it will give you a message saying “ There is no SMS device attached to 
+the specified serial port COM5” 
+ 
+ 
+ 
+ 
+Once the right port is selected, this software is ready to send SMSes for you.  
+Additional settings 
+Out SMS Queue Setting: 
+ 
+
+--- page 5 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                      Hyper Drive Information Technologies Private Limited         Page 5 of 5 
+ 
+ 
+You can leave the default values here. 
+ 
+Your out SMS queue will expire in ___ days: This allows you to set how many days the software 
+will keep your outgoing SMSes. Once the specified number of days has reached the application 
+will delete those messages by itself. 
+ 
+Maximum SMS resend count__: This is the number of times the application will try to resend 
+the sms incase if Fails. 
+ 
+In SMS Settings: 
+ 
+ 
+ 
+Your in SMS will expire in __ days: This allows you to set how many days the software will keep 
+your incoming SMSes. Once the specified number of days has reached the application will delete 
+those messages by itself. 
+ 
+ 
+ 

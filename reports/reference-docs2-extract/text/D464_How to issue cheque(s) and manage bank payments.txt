@@ -1,0 +1,46 @@
+--- page 1 ---
+To issue cheque(s) and manage bank payments, you need to follow below steps:
+1. Run HDPOS smart. Click on Set-Up from Main Screen.
+2. Go to 4th Page, select Settings icon. Click on General button in System Setting window.
+How to issue cheque(s) and manage bank
+payments?
+
+--- page 2 ---
+3. In General Settings window, click on All Documents tab and check the checkbox Issued Checks are
+Cleared Manually. Click on Apply.
+
+--- page 3 ---
+4. Go to 2nd Page, select Financial Transactions icon. Click on Issue Cheque button from Manage Financial
+Account Transaction.
+
+--- page 4 ---
+5. You will see the Issue Cheque Detail window. Enter all required details.
+Business location: The default Business Location in which you are logged in will be shown to you. You can
+also select required Business Location.
+Cheque Issue on Date: Enter date on which cheque is issued.
+Select Bank Name: Select the Bank name from which you want to issue the cheque.
+Bank Account: Select the Bank Account from which you want to issue the cheque.
+Cheque Date: Enter the date of cheque here.
+Cheque Number: Enter the cheque number here.
+Amount: Enter the amount to be issued.
+Issue To: Select the account to whom you are issuing the cheque.
+Narration: Enter the narration here.
+Click on OK.
+
+--- page 5 ---
+6. Click on Manage Issued Cheques button from Manage Financial Account Transaction.
+
+--- page 6 ---
+7. Manage Issued Cheque window will open, there you can
+Mark As Cleared : You can mark the issued cheque as cleared.
+Mark As Issued : You can mark the cleared cheque as issued. You cannot mark the cheque as issued if its
+status is cancelled.
+Mark As Cancelled : You can mark the issued and cleared cheque as cancelled.
+
+--- page 7 ---
+Delete : You can delete the selected cheque.
+Cheque History : You can check the history of the cheque.
+Click on Close.
+8. Now you can see the Journal voucher transaction that is created.
+
+--- page 8 ---

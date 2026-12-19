@@ -1,0 +1,50 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 1 of 3 
+ 
+ 
+To delete a package, follow the steps below: 
+1. Run HDPOS smart. Click on the Set-Up button in the main screen. 
+ 
+ 
+2. From Set-Up screen, go to 5th page and click on Packages. 
+ 
+How to delete a package? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 2 of 3 
+ 
+ 
+3. From  Manage Package Definition screen, select a package and click on the Manage Sold 
+Packages button. 
+ 
+ 
+4. In Sold Package Manager screen, click on Cancel button. 
+ 
+ 
+5. You will see the following message box, if the selected package’s Status is not “Issued”. 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 3 of 3 
+ 
+ 
+6. Click on OK. 
+ 
+7. Select a package that has status as “Issued” or “Cancelled” and click on Cancel button. You will 
+information message as shown below. Click on Yes. 
+ 
+ 
+8. You can see the package got deleted. 
+   

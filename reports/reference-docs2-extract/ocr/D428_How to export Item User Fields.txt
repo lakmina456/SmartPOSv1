@@ -1,0 +1,8 @@
+===== p01 =====
+How to export Item User Fields? 1. Run HDPOS smart & Click on Set-Up button On the main screen. HDPOS v2 Hyper Drive Electricals 167, Hyper Drive Lane, 2nd Cross, Sobha Apartment Road, Sarjapur ORR Bellandur, Bengaluru, Karnataka. HDPOS v. HOAdm qtv 2. From ath page of Set-Up select Settings Total set-up 0.00
+===== p02 =====
+00000 Emt CMqw e Welcome to Set-Up Please select function from the side functions t 3 From Settings screen, click on Item Fields button.
+===== p03 =====
+Setings 00000 Cloud Semng s 4 This will bring the below screen of Manage Item User Field • Click on Export Custom Field Definitions button. Rename Field Manage Item User field Field Field Lookup '"lue Lookuø Value current a Scale Item 04:32 P" -30/03/2016 04:32 PN 1 30/03/2016 04:32 PN 5 A screen will be shown to you to save this user fields' file. Choose a folder and click on Save
+===== p04 =====
+Save As Deeksha Name Export-items 1 AndroidStudioPr AppOatd Contacts Desktop F I u" gack File name: Save as type: user Field Search HOPOS Date d if i ed 05/31/2019 2:56 PM Type file folder 6. A success message will be shown along with the location of file. 7. Click on 0K Success User field definitions are saved in •C: file. 0K

@@ -1,0 +1,16 @@
+===== p01 =====
+How to receive stock sent from a head office into franchise store? If you have a franchise store or any branch office for your business, sometimes you may receive stock from the head office/main store. In order to know how to transfer stock from head office to franchise store. Check this tutorial: How do transfer stock from my store to my franchise store To do entry of stock received from head office, follow the steps below. 1. Run HDPOS smart in your franchise store From Main Invoice screen, click on Set-up. Hyper Drive Grocery Store Site#167, Hyper Drive lane, Sobha Apartment Road. Sarjapur ORR, Bellandur, Bangalore, Karnataka HDPOS Heid Set-up 0.00
+===== p02 =====
+hd H DP-0S 2. From 2nd page, click on Warehouse. Sock 0.00 a. From Manage Warehouse screen, click on Add New Warehouse button to create a Warehouse for main store/head office.
+===== p03 =====
+a 0000 b. Enter Name, description for Warehouse. Click on Save Add New Warehouse Warehot•e Name Desaiption Jayanagar Grocery Store Store located at J ayazgarl 3. From 1st page, click on Transfer Stock
+===== p04 =====
+00000 Sale Welcome to Set-Up Please select function from the side functions t 4. From Transfer Stock screen, click on Add Stock Transfer button, 00000 goo Am R&ht. Cey Tw-d. C] coy C] HOIT-st„k Ho:-scoooo: 5 Warehouse to Warehouse Stock Transfer screen will be opened.
+===== p05 =====
+From Warehouse : Enter the warehouse of main store. b. To Warehouse : Enter the warehouse of your store Received By Enter the employee's name who's receiving the stock. d. Click on Import Items to import the items from stock transfer excel file that was Sent by Main office. Item weight unit e. Select the stock transfer file and click on Open
+===== p06 =====
+HDPOS Orgamæ • folder HDPOS Type Office Office Off« Office Office E. Office Off Offiæ Offa e. M i æft Office E_ o Andm Stud iopmj«ts D—ts f. You will see the following screen. Processing Excel File die IS-IS-27-„. die p n Pn India 120 12m... 12-26... Done processing Excel file. LineNo: Item with barcode " was added successfully. "T00014 LineNo: "3" Item With barcode "TOOOIS " was added successfully. LineNo: "4" [tem with barcode "T00017" was added successfully. LineN0: "S" Item With barcode "TOOOIS" was added successfully. Close g. All items from the excel file will be added stock transfer screen These are the items and their stock that you received from main office. Click on Save
+===== p07 =====
+To Eck Toom 7 Available cat ego sunfeast snacky chini Twist Weight to .00 10.00 unit Qty 260.00 500.00 6. The stock will get added to you franchise store warehouse as shown below. 0000 Cob store Kwam•nøala Tas 5 700007 700009 Toooz. to Oro. nic
+===== p08 =====
+

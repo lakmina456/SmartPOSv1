@@ -1,0 +1,56 @@
+--- page 1 ---
+To do excel upload of complete item details, follow the steps below :
+1. Run HDPOS smart. Click on the Set-Up button in the main screen.
+2. From the 1st page of Set-Up, click on Items.
+How to do excel upload of complete item details?
+
+--- page 2 ---
+3. From Items screen, click on Upload Items button from the tool strip.
+
+--- page 3 ---
+4. You will see the below warning message asking you to take the database back up. Click on Yes.
+5. Give a name to the backup Õle and save it in a selected location as shown below.
+
+--- page 4 ---
+6. You will see the following messages after the backup is saved. Click on OK.
+7. You will see the screen of Import Data for Items. Click on Excel Icon according to the version of excel you have
+in your computer.
+
+--- page 5 ---
+8. You will see Item Template Wizard screen. Select the Complete Item Template radio button and click on
+OK.
+
+--- page 6 ---
+9. You will see a message as below with the location of Õle where it got saved. Click on OK.
+10. The excel Õle will be opened for you. Enter values for all columns. Save the excel Õle and close it.
+Below are mandatory Õelds in excel Õle, rest of the Õelds are optional.
+1. Category
+2. Barcode - If you don’t enter any value, it will be auto generated.
+3. Item Name
+
+--- page 7 ---
+As this template is used to deÕne all details of item, you can Õll up all columns in excel Õle.
+For Item Image and Category Image columns, type the complete path of the images along with the
+extension of image.
+11. You will see the screen of Import Data for Items. Click on the 3-dotted button beside the Select File text
+box and select the excel Õle in which you added all new prices. Click on Start Import button.
+
+--- page 8 ---
+12. You will see all the items are added successfully. Click on OK.
+
+--- page 9 ---
+13. You can see all the items are added into HDPOS smart. In Manage Items screen, check the checkbox Show
+Images.
+
+--- page 10 ---
+14. You can see the images as shown below.
+
+--- page 11 ---
+15. To see the Picture View, click on the Show Picture View button in Items screen.
+
+--- page 12 ---
+16. Go back to main screen and click on the Pictorial Billing button in the main screen. From the Pictorial
+Billing screen, click on Show Categories button. The screen will look like as shown below. It shows you the
+Category and Item images.
+
+--- page 13 ---

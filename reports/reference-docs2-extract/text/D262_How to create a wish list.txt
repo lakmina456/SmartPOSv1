@@ -1,0 +1,78 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 1 of 5 
+ 
+ 
+Most of the times it becomes important in business to remember the customer’s choice of items. This 
+can be achieved in HDPOS smart with Wish list. 
+To create a wish list in HDPOS smart, follow the steps below. 
+1. Run HDPOs smart. Click on Set-Up button which is on main screen. 
+ 
+2. From Set-Up screen, go to 4th page. Click on Wish List button. 
+ 
+How to create a wish list? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 2 of 5 
+ 
+ 
+3. From Manage Wish List screen, click on Add Wish List button. 
+ 
+4. You will see the Add Wish List Detail screen as shown below. 
+ 
+Enter the name of wish list. 
+ 
+Enter the name of customer for whom you are creating the wish list. 
+ 
+Click on Add Item to Wish List button. 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 3 of 5 
+ 
+ 
+5. You will see Add Wish List Item Detail screen as shown below.  
+ 
+ 
+If you want to add existing items to wish list, check the checkbox Existing Item and select 
+the item. By default this checkbox is checked. Click on OK. 
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 4 of 5 
+ 
+ 
+ 
+If you want to add a new item to wish list which is not in your item manager, check the 
+checkbox New Item and enter all item details.  Click on OK. 
+ 
+6. You can click on Add Items to Wish List button and add as many items as you want. After adding 
+all items you can see the wish list as shown below. Click on Create button. 
+ 
+
+--- page 5 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 5 of 5 
+ 
+ 
+ 
+7. You can see the wish list that got added into HDPOS smart as shown below. 
+ 

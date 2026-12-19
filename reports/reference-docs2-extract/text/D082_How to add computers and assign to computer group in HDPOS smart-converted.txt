@@ -1,0 +1,59 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart v2 Tutorials 
+ 
+ 
+ 
+ 
+The steps to create a Computer Group in HDPOS smart are as given below:   
+1. Go to Access Rights module. 
+ 
+2. From Manage Access Rights screen, go the Computer group section and right click to create a 
+new group.  
+ 
+ 
+3. You will see Create New Group option as shown below.  
+ 
+4. Give a name to the computer group and click on Save. 
+5. You can see the created computer group as shown below.  
+How to add computers and assign to computer 
+group in HDPOS smart? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart v2 Tutorials 
+ 
+ 
+ 
+ 
+ 
+To Assign Computer to Computer Group 
+ 
+1. In Manage Access Rights screen, go the Computers section and right click to create a new 
+computer group. You will see Create New Customer option as shown below.  
+ 
+2. You will see Create Computer screen as shown below. Enter the details of computer name, 
+description and IP address. Click on Save. 
+ 
+3. You can see the computer that is added as shown below.  
+ 
+ 
+ 
+ 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart v2 Tutorials 
+ 
+ 
+ 
+4. Select the computer you want to add to computer group. Drag and drop it on to the Computer 
+Group Name. 
+ 

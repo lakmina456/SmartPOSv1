@@ -1,0 +1,19 @@
+--- page 1 ---
+To make label number compulsory for sales invoice, follow the steps below:
+1. Run HDPOS smart.
+2. Click on Set-Up.
+3. From the 4th page of setup, click on Settings.
+How to make label number compulsory for sales
+invoice?
+
+--- page 2 ---
+4. In Settings window, click on General.
+
+--- page 3 ---
+5. Click on Label tab.
+
+--- page 4 ---
+6. Check the Item Label is compulsory at the time of Sales Invoice and Sales Return checkbox.
+
+--- page 5 ---
+7. Click on Apply.

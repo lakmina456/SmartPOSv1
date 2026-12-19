@@ -1,0 +1,233 @@
+--- page 1 ---
+ 
+ 
+m 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 1 
+ 
+To receive customer item, you need to follow below steps: 
+ 
+1. Run HDPOS smart. Click on Set-up button from Main Screen. 
+ 
+ 
+ 
+2. Go to 4th Page, click on Customer Receipt icon. From Manage Customer Receipt screen, 
+click on Add Customer Receipt button. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+How to receive customer item? 
+
+--- page 2 ---
+ 
+ 
+m 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 2 
+ 
+ 
+ 
+ 
+3. Enter the customer name and click on Add Customer Item to add the item details that 
+you are taking from customer for service. 
+ 
+ 
+ 
+
+--- page 3 ---
+ 
+ 
+m 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 3 
+ 
+ 
+ 
+ 
+4. Enter the name, description, instructions, and notes. You can see all the customer item 
+user fields are populated in the screen of Customer Receipt. Enter the details for all 
+customer item user fields. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 4 ---
+ 
+ 
+m 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 4 
+ 
+ 
+ 
+ 
+ 
+5. As stitching needs to be done on Customer’s Item, you may want to add some buttons, 
+thread and take stitching charges from the customer. These extra items need to be attached 
+to the Customer’s Item. 
+ 
+6. There are two options available for adding extra items in Customer’s item. 
+ 
+a. Billable Item: Items are used for billing and stock also reduces from respective 
+godown. 
+b. Used up Items: only stock will reduce from respective godown and these items are 
+not added on main screen for billing. 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 5 ---
+ 
+ 
+m 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 5 
+ 
+ 
+ 
+ 
+7. To attach these extra items to Customer’s Item, either you click on Add button or you can 
+add these items through item name or by scanning through barcode.   
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 6 ---
+ 
+ 
+m 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 6 
+ 
+ 
+ 
+ 
+8. Select the items from Item Manager screen that opens. Click on OK. 
+ 
+ 
+ 
+ 
+ 
+
+--- page 7 ---
+ 
+ 
+m 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 7 
+ 
+ 
+9. After these items are added to Customer’s Item, the quantity for each item you added is 
+by default 1. 
+    
+ 
+You can also change the quantity of any attached item, select that item and click on
+ Change Quantity button. Change the quantity as you want. 
+ 
+If you want to change the price of any attached item, select that item and click on
+ Change Price button. Change the price as you want. 
+ 
+10. After adding all items, click on Save. 
+ 
+ 
+ 
+ 
+11. Customer item will get populated in New Customer Receipt screen. Click on Save or Save& 
+Print. 
+ 
+ 
+
+--- page 8 ---
+ 
+ 
+m 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 8 
+ 
+ 
+ 
+ 
+12. You can see the customer receipt that was saved with all details as shown below. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 9 ---
+ 
+ 
+m 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 9 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+      

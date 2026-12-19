@@ -1,0 +1,45 @@
+--- page 1 ---
+To exchange old items for new items in HDPOS smart, follow the steps below :
+1. Run HDPOS smart. On the main screen, click on Set-Up button.
+2. From Set-Up screen, go to 5th page and click on Exchange Items.
+How to exchange old items for new items in
+HDPOS?
+
+--- page 2 ---
+3. You will see the Exchange Items screen. Click on the Add Exchange Purchase button from the tool strip.
+
+--- page 3 ---
+4. From the Add Exchange Purchase Detail screen -
+From Existing Item section, select the item (old item) which you want to purchase from the customer.
+Note: If the item does not exist in your database, you can create that as a new item by clicking on New Item
+button on the screen.
+
+--- page 4 ---
+Select the warehouse into which the old item stock will be added.
+Select the customer name from whom you are purchasing. This is mandatory.
+Change the quantity and purchase price as required.
+Click on Save.
+
+--- page 5 ---
+5. You will see the exchange entry as shown below.
+
+--- page 6 ---
+6. Go back to main screen. Add new items for the invoice. Select the same Customer Name and click on Pay Now
+button.
+
+--- page 7 ---
+7. In the Pay Now screen, from the Payment Detail section, click on Exchange tab. You can navigate the payment
+tab to the left and right using arrow button. Click on Select Exchanges button.
+
+--- page 8 ---
+8. You will see the Select Exchange screen, where you will see list of exchange documents of the selected
+customer. Select an exchange document from the list and click on OK.
+
+--- page 9 ---
+Note: You can choose to select the total exchange amount OR partially by entering the adjusted amount.
+9. The selected Amount will be shown as Amount Received.
+
+--- page 10 ---
+10. Rest of the amount can be paid by any payment mode. Click on Save Invoice or Save and Print Invoice.
+
+--- page 11 ---

@@ -1,0 +1,10 @@
+===== p01 =====
+How to reset SMS settings in HDPOS? HDPOS smart Tutorials The steps to reset the SMS settings for a business location in HDPOSsmart, are as given below: 2. 3. Run HDPOSsmart Click on Set-Up Hyper Drive Grocery Store Roy', Click on Business Locations 00000 0.00 Welcome to Set-Up Please make your selection from the left side 8 Hyper Drive Information Technologies Private Limited Page 1
+===== p02 =====
+4. 5. Select the business location and click on Edit 00000 HDPOS smart Tutorials toolbar button a Click on the three dotted button next to SMS setting TIN No 560103 77M scoocconl SMS semm Hyper Drive Information Technologies Private Limited Page 2
+===== p03 =====
+HDPOS smart Tutorials 6. Select the SMS setting for which you intend to make changes SMS Setting 7. SMS_Test Is Syst"" Default Reset the SMS settings I. Reset Selected Sm'kino copy Copy Carrel SSMS_Text C>ÆQue Cheaue COW cheque SNS Tot SSS SNS_Tevt sms_Text custom Suppli% Sell c cep•,• SMS _ Tent SMS Sales SS'S supplier copy sys.Te't copy sys.TeAt a. Select the document types for which you want to reset, and click on Reset Selected to Factory toolbar button. SMS Seting suss Copy SMS_Text cgø,• Details SMS Tot SMS Estimate In SRS_Te.-t SMS_TeAt c.ztomer copy SmS_mt_ updated SMS _ Tert Sunlier- Suppl« mment Com• SMS C.øy SMS_Text Record, Hyper Drive Information Technologies Private Limited Page 3
+===== p04 =====
+b. c. HDPOS smart Tutorials Click on Yes Confirm Are you sure to reset "SMS Format" for selected document type(s)? Click on 0K Appoi SMS_Tet customer COVV T" : 16 Reset All a. Click on Reset All to Factory Mau* Seeing toolbar button. copv Copy S.V.S sus Est' sys_Te.t copy Cop•,• Hyper Drive Information Technologies Private Limited Page 4
+===== p05 =====
+b. c. HDPOS smart Tutorials Click on 0K Confirm Are you sure to reset "SMS Format" for selected document type(s)? Click on 0K Mnge SMS Setti ng Yes cheaue No Coo V e COVV SMS copy cheaue coop sys Text SMS_Teyt Copy SRS_TOt text Supplier- sys_Text SMS_Te.-t SMS Text Superr Copv 8. Click on Update Hyper Drive Information Technologies Private Limited Page 5

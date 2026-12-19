@@ -1,0 +1,91 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 1 of 5 
+ 
+ 
+ In restaurant business it is necessary to track the tables in order to know which order came from which 
+table. This can be achieved in HDPOS smart through Table Panel functionality.  
+Follow the below steps to do it: 
+1. Turn on setting for Table Panel.  
+2. Assign table number to invoice by using Table Panel 
+ 
+ Step 1: Turn on setting for Table Panel. 
+ 
+Run HDPOS smart. 
+ 
+Select Set-Up from main invoice screen. 
+ 
+ 
+ 
+Click on 4th page of Set-Up. Select Settings  Invoice Settings. 
+ 
+ 
+How to assign a table number to a sales invoice? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 2 of 5 
+ 
+ 
+ 
+From the Invoice Settings screen, under Invoice screen Settings, check the checkbox ‘Show 
+Dining Table Panel’. Click on Apply. 
+ 
+ 
+ To add a table number from Set-Up, go to 4th page Table Manager. Click on Add Table; enter 
+the details of Table Name, Number of Chairs and Notes. Click on Save. Repeat this step to 
+create as many table numbers as you want. 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 3 of 5 
+ 
+ 
+ 
+Step 2: Assign table number to invoice by using Table Panel. 
+ 
+Add items to main invoice screen, and you will see the dining table panel appearing at the 
+bottom of the screen.  
+ 
+Click on Choose button to select the table for the sales invoice and proceed with sales invoice. 
+ 
+ 
+If you want to hold the invoice, click on Hold button. 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 4 of 5 
+ 
+ 
+ 
+Then when you click on ‘Pick Held Invoice’ to pick the sales invoice, you can see the table 
+number as shown below. Click on OK.  
+ 
+ 
+ 
+If you want to continue to take payment from customer, click on Pay Now. 
+ 
+ 
+Enter the amount and click on Save. 
+
+--- page 5 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 5 of 5 
+ 
+ 
+ 

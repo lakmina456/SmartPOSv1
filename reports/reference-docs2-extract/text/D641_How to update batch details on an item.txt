@@ -1,0 +1,129 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart v2 Tutorials 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+To update the batch details, follow the steps below. 
+ 
+ 
+1. Run HDPOS smart. From main invoice screen, click on Set-Up.  
+ 
+2. Go to Items module. 
+ 
+ 
+3. From Manage Items screen, select the item for which you want to change the batch details and click 
+on ‘Show Batch Details’ button. 
+ 
+ 
+ 
+ 
+ 
+ 
+How to update batch details on an item? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart v2 Tutorials 
+ 
+ 
+ 
+ 
+4. You will see the following screen “Item Batch Manager”.  
+ 
+ 
+ 
+• 
+You can select an item to update batch details by Barcode, Item Name and Search Code  
+• 
+Apply Creation Date: By checking this checkbox you will see the batch details which were 
+created during selected date range.  
+• 
+Show Batches with Zero Stock: By checking this checkbox you will see the batch details whose 
+stock is zero.  
+• 
+Batch Number, Expiry Date, Supplier Name, Manufacturing Date, Creation Date, Sales Price, 
+MRP and Sales Measuring Unit are displayed in the grid.  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart v2 Tutorials 
+ 
+ 
+ 
+ 
+5. Select a batch of item and click on Update Batch Detail button.  
+ 
+ 
+Note: You will be prompted to take a backup of the database, click Yes to backup the database. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart v2 Tutorials 
+ 
+ 
+ 
+• 
+You will see the Current Batch Details of that item. In New Batch Detail section,  
+ 
+ 
+• 
+Change a batch number of an item to another batch number.  You can also change the expiry date, 
+sales price and MRP of that batch.  
+• 
+Click on OK to update the batch details.  
+• 
+You will be prompted to confirm the changes, click Yes to confirm the changes. 
+ 
+ 
+ 
+ 
+ 
+
+--- page 5 ---
+ 
+ 
+ 
+        HDPOS smart v2 Tutorials 
+ 
+ 
+ 
+ 
+6. You will see the Item Batch Manager screen with modified batch details as shown below. 
+ 
+7. Click on Close button once you are completed. 
+ 
+Note: The same steps can be followed to update the batch detail of a Auto/Manual batch item. 

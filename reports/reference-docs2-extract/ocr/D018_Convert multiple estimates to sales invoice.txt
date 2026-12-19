@@ -1,0 +1,10 @@
+===== p01 =====
+Convert multiple estimates to sales invoice 1. Run HDPOS smart. From Main screen, click on Set-Up Hyper Drive Grocery Store Siteg167. Hyper Drive lane, Sobha Apartment Sarjapur ORR, Bellandur, Bangalore. Karnataka cash CR-OOOOI - Qty Qtv / weight 2. Go to 4th Page. Click on Estimate Invoice Total Details Set-up 0.00
+===== p02 =====
+ooo o Welcome to Set-Up Please select function from the side functions t 3. From Estimate Invoice Manager, select the estimates which you want to combine to make a single invoice and click on Convert Multiple Estimates into Single Invoice button. Note To select multiple estimates, press down the Ctrl button and click on estimate.
+===== p03 =====
+00000 ww2019 Location per Drive trive _ 2305/2019 O ate 23/052019 Ab 23/05'2019 Total l, S75.co S7S.OO 33.3P 3.00 4.00 Singh 3.00 Lakshman 4. You can see all items from selected estimate invoices added into main screen.
+===== p04 =====
+Hyper Drive Grocery Store Drive lane. Sabha Sarjapur ORR, Bellandur, Bangalore. Karnataka HDPOS—t cnh : CA-00001 - CRI wth [Mads Set-up 00 4,836.00 14 TOO 033 +00008 tooo 73 T0002S Toons 700046 700036 Fobric Conditim Lily Rie Atta Nixed 200 om Zyt.rdut 24 Letter Mantra Organic Every Rice 31S.OO 33903 2S.00 20.00 10.00 168.00 Sl .00 ea.oo 31S.aa 339.00 2S.00 : 00.00 10.00 336.00 1,275.00 Express Pay 5 As you can see from above image, Change Quantity, Remove Item, Hold Invoice and Pick Held Invoice some functionality keys are missing from main screen as they are not required while making invoice from estimate 6. You can click on Express Pay or Pay Now to complete the invoice 7. Click on Save to complete the invoice.
+===== p05 =====
+to Cur— OOO 62.48 135. oe 16.00 62 5.63 135.08 4.836 4.83600 4838M CGST'2.5 CGSTe6 COST" IGST&5 SGST82.5 SGSTe6 SOSTE9 Pending Amo unl 4,830.00 4.836.00 0 00 tbd-med Po-t Che

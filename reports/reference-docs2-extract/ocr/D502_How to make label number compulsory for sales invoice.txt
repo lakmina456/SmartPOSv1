@@ -1,0 +1,10 @@
+===== p01 =====
+How to make label number compulsory for sales invoice? To make label number compulsory for sales invoice, follow the steps below: 1 Run HDPOS smart. 2 Click on Set-Up Hyper Drive Grocery Store Snea167. Hyper Drive lane, Sobha Apartment RCNI, Sarjapur ORR, Bellandur, Bangalore. Karnataka HDpos—1 CA-00001- Tot"' weight on" 3. From the ath page of setup, click on Settings wth set-up 0.00
+===== p02 =====
+Set-up 0 0000 Welcome to Set-Up Please select function from the side functions t 4. In Settings window, click on General.
+===== p03 =====
+Settings 00000 5. Click on Label tab. Custmr fields
+===== p04 =====
+General Setting ' Logo Setng HDPOS—I v. Buk Check rats 72 D.„; 01 Apply dü W'" TO to SO Lie SQL Sm B.*up Sto•n Not Shcw Jo Not S&tingn Qy La-gth n al CEY 6. Check the Item Label is compulsory at the time of Sales Invoice and Sales Return checkbox General Settings Ask fy Sock tin* the md
+===== p05 =====
+7. Click on Apply

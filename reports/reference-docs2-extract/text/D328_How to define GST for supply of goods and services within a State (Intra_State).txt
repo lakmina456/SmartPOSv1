@@ -1,0 +1,174 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+ 
+ 
+                                                Hyper Drive Information Technologies Private Limited     |    Page 1 of 8 
+ 
+In HDPOS smart you can easily manage Central GST (CGST), State GST (SGST) and Integrated GST (IGST) 
+for your sales and purchases with help of Tax Structure module. 
+To define GST for supply of goods and services within a state follow the steps below: 
+1. Run HDPOS smart. 
+2.  From main invoice screen, click on Set-Up. 
+ 
+3. From 4th page, click on Settings.  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+How to define GST for supply of goods and services 
+within a State (Intra State) in HDPOSsmart? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+ 
+ 
+                                                Hyper Drive Information Technologies Private Limited     |    Page 2 of 8 
+4. Select General settings. 
+5. In General Settings screen, click on the Application tab. 
+6. From Advance Functionalities section, check the Support Advance Tax Structure checkbox. 
+7. Click on Apply. 
+ 
+ 
+8. Go to 3rd page. Click on Tax Management. 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+ 
+ 
+                                                Hyper Drive Information Technologies Private Limited     |    Page 3 of 8 
+9. From Manage Taxes screen, click on Add Tax to add all taxes that will be applied to item. 
+a) In the New Tax Definition that opens up, enter name and value for Tax as shown below. 
+b) Click on Add. 
+c) In the same way add all the taxes that you want to apply. 
+d) You can see the added taxes as below. 
+ 
+ 
+The GST to be levied by the Centre on intra-State (In State) supply of goods and/or services is Central 
+GST (CGST) and that by the States is State GST (SGST). 
+10. With Tax Structure you can define a combination of CGST and SGST that are applied on item.  
+11. From the 4th page, click on Tax Structure. 
+ 
+ 
+ 
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+ 
+ 
+                                                Hyper Drive Information Technologies Private Limited     |    Page 4 of 8 
+12. From Manage Tax Structure screen that got opened, click on Add Tax Structure. 
+ 
+ 
+13. You will see Add Tax Structure Detail screen as shown below. 
+ 
+a) Enter a name for Tax Structure. 
+b) Select In State radio button.  
+c) Here you have three options to define a tax structure that can be used for your sales 
+and purchases. 
+I. 
+Index Char - Z which is the MRP of an item on which all taxes can be applied.  
+II. 
+ Index Char- Y which is the Basic Price of an item before Discount on which all 
+taxes can be applied.  
+III. 
+ Index Char – A which is the Basic Price of an item after Discount on which all 
+taxes can be applied. 
+ 
+ 
+ 
+ 
+
+--- page 5 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+ 
+ 
+                                                Hyper Drive Information Technologies Private Limited     |    Page 5 of 8 
+14. Click on Add Tax Structure Element button. You will see the Tax Structure Element Detail screen. 
+ 
+ 
+a) Select the tax that you want to apply from Select Tax field. 
+b) The selected tax’s percentage value will be displayed in Tax Value field.  
+c)  Enter the Index Char Y on which the tax should be applied in Calculation Base filed.  
+d)  Click on OK. 
+15. Now you can see the tax that got added into Tax Structure as shown below. 
+ 
+ 
+16. Here I have entered A in calculation Base field which means, the selected tax [CGST- 9%] gets 
+applied on the Basic Price After Discount which is denoted by Index Char A. 
+17. You can repeat the above step (step14) to create tax structure elements if you want add more 
+taxes. After entering all tax elements, click on save.  
+
+--- page 6 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+ 
+ 
+                                                Hyper Drive Information Technologies Private Limited     |    Page 6 of 8 
+18. You can see from the following screen that I have added 2 taxes that are getting applied on 
+Basic Price After Discount of the item.  
+ 
+ 
+To apply the tax (GST) to the items follow the steps below: 
+ 
+1. From 1st page, click on Item. 
+ 
+ 
+ 
+ 
+
+--- page 7 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+ 
+ 
+                                                Hyper Drive Information Technologies Private Limited     |    Page 7 of 8 
+2. Click on Add New Item or Edit Item. 
+ 
+3. In the Tax Details Section, select the tax structure that you have created for your sales and 
+purchase. 
+ 
+4. Go back to main screen, select the items for invoice. 
+
+--- page 8 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+ 
+ 
+                                                Hyper Drive Information Technologies Private Limited     |    Page 8 of 8 
+a) For the item for which you have applied tax structure, you can see the detail in the Tax 
+Name, Tax Percent and Total Tax columns. 
+ 
+b) Click on Express Pay or Pay Now to enter the payment details. 
+5.  Click on Save Invoice or Save & Print Invoice button to complete the sales invoice. 
+ 

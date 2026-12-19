@@ -1,0 +1,13 @@
+--- page 1 ---
+To see a list of collections created from Item manager, follow the steps below :
+1. Run HDPOS smart. Click on the Set-Up button in the main screen.
+2. Click on Items button on the 1st page of Set-Up.
+How to see a list of Item Collections created
+from Item Manager?
+
+--- page 2 ---
+3. In the Items screen, you will see number of Filters in the Tool Strip. Click on the button Show Collection
+List.
+
+--- page 3 ---
+4. You can see the list of collections that are created.

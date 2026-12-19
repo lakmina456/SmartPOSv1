@@ -1,0 +1,6 @@
+===== p01 =====
+How to create additional company in HDPOS smart? To create an additional company in HDPOS smart, follow the steps below' 1. Run HDPOS smart. From main screen, click on Set-Up HD Tailoring & Alteration Shop #64 , Green Glen Layout. Shobha Apartment Karnataka. CRTOOI - weigh' a o_oo 2. Go to 4th page. Click on Company module From Manage Company screen, you can see the default company and its detail Click on the Add Company button to add another company.
+===== p02 =====
+000008 3 You will see Add New Company screen. Enter all the required details. Click on Create. Add Company Detai Nane TIN • Ntemäe Compam• Nane TAN PAN ISO Certfae acise DS HO Toy •ore 112233 HD Toy TY67U1943F FRA120E4F5 1S2301 Contact Detai Address Ljne I : Address Line 2 : 9Me Courtly #192.3Rh cross kh BTM eage Gnäüa 523124 Phone Number Mobile Number Fax Number 111222 5544667788 2221 4 You can see the new company as shown below.
+===== p03 =====
+00000 Add ath snt2a Note When an additional company is created, its business location also should be created When a Business Location is created, a cash register and its associated warehouse will be created.

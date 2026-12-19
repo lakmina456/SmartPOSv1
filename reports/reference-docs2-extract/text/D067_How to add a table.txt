@@ -1,0 +1,104 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 1 of 6 
+ 
+ 
+To create a table in HDPOS smart, follow the steps below. 
+1. Run HDPOS smart. Click on Set-Up from main screen. 
+ 
+2. Click on 4th page of Set-Up, select Table Manager. 
+How to create a table in HDPOS smart? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 2 of 6 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Add Table: 
+3. From Manage Table screen, click on Add Table Details. 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 3 of 6 
+ 
+ 
+ 
+4. From the Add New Table screen that got opened, enter the details. 
+a. Enter Business Location, Table Name, Number of Chairs and Note. 
+b. Click on Save. 
+ 
+5. You can see the table details as shown below. 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 4 of 6 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Edit Table: 
+6. From Manage Table screen, click on Edit Table Details. 
+
+--- page 5 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 5 of 6 
+ 
+ 
+ 
+7. From the Edit New Table screen that got opened, enter the details. 
+a. Enter new details for Table Name, Number of Chairs and Note. 
+b. Click on Update. 
+ 
+8. You can see the edited table details as shown below. 
+
+--- page 6 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 6 of 6 
+ 
+ 
+ 
+9. You can also view and delete the table details. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 

@@ -1,0 +1,307 @@
+--- page 1 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                  Hyper Drive Information Technologies Private Limited     |    Page 1 
+ 
+ 
+Close Database feature allows you to close the database currently being used, and start with a fresh 
+Database with same company and business location and with the same master data. You may want 
+to close your database at the end of a financial year or may want to start with a new database due to 
+the size of your database being large. The closing stock of the previous database will be the opening 
+stock for the new database. 
+Please note that ‘close database’ is NOT financial year closing, and hence, after closing the database, 
+opening balances for both the Profit & loss, and Balance Sheet accounts are added. 
+ 
+To do “Close Database” in HDPOS smart, follow the steps below. 
+1. Run HDPOS smart.  
+2. Click on the Set-Up button. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+How to do Close Database in HDPOS smart? 
+
+--- page 2 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                  Hyper Drive Information Technologies Private Limited     |    Page 2 
+ 
+3. Click on Databases in 4th page of setup 
+ 
+4. Click on Close Current Database 
+toolbar button. 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                  Hyper Drive Information Technologies Private Limited     |    Page 3 
+ 
+5. Enter the details required for closing the database 
+ 
+a. Closing Date: Enter the desired Closing date to close the database  
+(This date can be today’s date or any previous date). 
+b. Name of Closed Database: Enter a name for the Closed Database. 
+c. Description: You can enter a description for the closed database 
+ 
+6. Choose if you want to bring forward the pending documents after closing the database. 
+a. Bring Documents 
+If the checkbox is checked, then after closing, documents in ‘pending’ state are brought 
+forward into the new database (If this option is used, the document numbers after 
+closing the database may NOT start from 1) 
+i. 
+Check the Bring Pending Documents checkbox 
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                  Hyper Drive Information Technologies Private Limited     |    Page 4 
+ 
+ii. Information regarding checking the checkbox is displayed. Click on OK to continue 
+ 
+ 
+b. Do Not Bring Documents 
+If this checkbox is checked, then, after closing the database, the documents with pending 
+payments are not brought forward. Only the opening stocks for items and opening 
+balances for financial accounts are added. 
+i. 
+Check the  Do Not Bring Documents checkbox 
+ 
+ 
+ii. An information message is displayed about the effects of checking this checkbox. 
+Click on OK 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 5 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                  Hyper Drive Information Technologies Private Limited     |    Page 5 
+ 
+7. Click on Apply 
+ 
+ 
+8. A message is displayed informing that taking a backup is necessary for closing the database. Click 
+on Yes to proceed 
+ 
+ 
+Note: Clicking on NO will abort the process 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 6 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                  Hyper Drive Information Technologies Private Limited     |    Page 6 
+ 
+9. Select a location and name for the backup file, and click on Save 
+ 
+ 
+10. Wait as the backup is processed 
+ 
+ 
+11. A success message is displayed upon completion of backup. Click on OK 
+ 
+ 
+12. Wait for the database to be closed 
+ 
+
+--- page 7 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                  Hyper Drive Information Technologies Private Limited     |    Page 7 
+ 
+13. A success message is displayed on completion of close database procedure. Click on OK to restart 
+the application 
+ 
+ 
+14. After the application restarts, the following changes can be observed: 
+a. All the documents created before the closing date are not visible 
+b. If any documents were created after the closing date, such documents are visible.  
+E.g., if you have created documents till 4th of April, and closing the database with 31st 
+March as closing date, then, all the documents created after the 31st of March are 
+displayed.  
+c. The closing balance of all the accounts as of closing date is added as opening stock for 
+the next day. 
+E.g., if the database is closed as of 31st of March, the day’s closing balance of all the 
+accounts are added as opening balance as of 1st of April in their respective accounts. 
+ 
+Go to Set-Up 2nd PageFinancial Transactions. Opening balance transactions are 
+displayed 
+ 
+ 
+
+--- page 8 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                  Hyper Drive Information Technologies Private Limited     |    Page 8 
+ 
+d. Similarly, the closing stock of items as of the closing date is added as opening stock for 
+respective items the next day. 
+ 
+Go to Set-Up2nd PageStock transactions to check the opening stock transaction 
+added. 
+ 
+ 
+e. If the ‘Bring Documents’ checkbox was checked in Step 6 
+i. 
+For Documents like  
+ 
+Sales Invoice 
+ 
+Received Item entry  
+ 
+Purchase Order  
+ 
+Appointments 
+ 
+Advance Bookings 
+ 
+Customer Receipts & Customer Items 
+ 
+Supplier Credit Note, 
+The documents in ‘Pending’ state are made available even if they were 
+created before the ‘closing date’  
+ii. 
+ The document numbers may NOT start from 1 if there are documents in ‘pending’ 
+state that have been carried forward.  
+ 
+ 
+ 
+
+--- page 9 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                  Hyper Drive Information Technologies Private Limited     |    Page 9 
+ 
+f.  If ‘Do Not Bring Documents’ checkbox was checked in Step 6 
+i. 
+No documents are available in the current database 
+ii. 
+ The document numbers are reset to 1. 
+ 
+15. Go to Databases again in the 4th page of Set-Up to see the closed database. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 10 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                  Hyper Drive Information Technologies Private Limited     |    Page 10 
+ 
+16. To view the documents, transactions, and other such data in the closed database, switch to the 
+closed database. 
+a. Click on Switch to selected Database 
+ toolbar button 
+ 
+ 
+b. If you want to make changes in the selected database, check the Allow to make changes 
+in the selected database checkbox. Else skip to the next step 
+ 
+NOTE: You will be able to create/modify any documents when this checkbox is checked. 
+If any changes in transaction or documents are done in the closed database, the closing 
+balances would not match with the opening balances in the current database. Changes 
+made in the Closed Database will not reflect in the Current Database. 
+
+--- page 11 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                  Hyper Drive Information Technologies Private Limited     |    Page 11 
+ 
+c. Click on OK 
+ 
+ 
+ 
+d. If the checkbox in step (b) was checked, the following message is displayed. Click on OK 
+ 
+ 
+ 
+e. Please wait while the database is being switched. 
+ 
+ 
+ 
+f. Click on OK. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 12 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                  Hyper Drive Information Technologies Private Limited     |    Page 12 
+ 
+17. Click on Switch to current Database 
+ toolbar button to switch back to the current database. 
+ 
+ 
+ 
+Note: You will see your closed database name in every window next to HDPOS smart icon when 
+you switch to closed database. 

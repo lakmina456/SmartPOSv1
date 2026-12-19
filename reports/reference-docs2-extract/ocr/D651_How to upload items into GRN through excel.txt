@@ -1,0 +1,12 @@
+===== p01 =====
+How to upload items into GRN through excel? To upload items into GRN through excel, follow the steps below: Run HDPOS smart. Click on the Set-Up button in the main screen. Hyper Drive 2 From Set-Up screen, go to 1st page and click on GRN.
+===== p02 =====
+00 0 0 0 Welcome to Set-Up Please select function from the side functions 3. From GRN Manager screen, click an Add Simple GRN button. 00000 — 4. From New GRN screen: a. Select the supplier name b. Select the Warehouse name c. Click on the Create Excel Template for GRN buttcn on the tool bar.
+===== p03 =====
+a S. Yau will see fallowing screen of Item Template for GRN. a. Choose Simple Item Template. b. Click an 0K. Item Template for Received Item Entry ymJ to Creae_ hem —egory temName. B.code HSN.Searchco&. SdesPrice, With Saegory. temName. Bucode. HSN.Searchco&. ReceivedP.idQyorWei". SubT0tüterTax. S&sPrice. MRP, Bach Number. 0K 6. Yau will see fallowing information message bax showing you the location of excel template that got created. Click on 0K to open iL Your up data file is created
+===== p04 =====
+7, Enter the values in excel file as shown below and save it, Close the excel file 8. Came hack to HDPOS smart and the New GRN_ g. Click on Upload Items for GRN button on the toot bar _ a. You will see Open dialog box. b. Select the excel file that you saved in Step 7. c. Click on Open buttorL 00 a
+===== p05 =====
+1 C], You Will see following success message showing ail items are added into GRN, Click on Close. processing Excel file Done processing Excel file. LineNo; "5" Item with barcode -TOOOii " added successfully. Lineno: "5" Item with barcode -T00038" added successfully. LineNo: "7" Item with barcode -T00037 " added successfully. LineNo: "3" Item With barcode •T00048 " added successfully. 11 You can see all items and their details are added inta GRN. Click on Save button to save the GRN. a 12. From GRN Manager yau can see the saved GRN as shown below.
+===== p06 =====
+00 ooo—

@@ -1,0 +1,100 @@
+--- page 1 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 1 
+ 
+ 
+The default business location printer settings in HDPOS smart are as follows: 
+1. Run HDPOS smart. Click on Set-up button from Main Screen. 
+ 
+ 
+ 
+2. Go to 1st Page, click on Business Location icon. In Manage Business Location 
+window, select shop name and then click on Edit Business Location. 
+ 
+ 
+What are default business location printer settings 
+in HDPOS smart? 
+
+--- page 2 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 2 
+ 
+3. From Document Settings section in Edit Business Location window select the 
+settings you want add or edit. You can edit/add Printer Setting, SMS Setting, E-mail 
+Setting and E-mail Template Setting. 
+ 
+ 
+4. To add/edit printer setting, click on 3 dotted button 
+ next to printer setting filed. 
+You will see Manage Printer setting window as shown below.  
+         
+ 
+ 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 3 
+ 
+In Manage Printer Setting you can: 
+ 
+Add Printer Setting 
+ : You can add new printer setting.  
+ 
+ 
+Edit Printer Setting 
+ : You can edit printer setting. 
+ 
+ 
+Delete Printer Setting 
+ : You can delete selected printer setting.  
+   Note: You cannot delete system printer setting. 
+ 
+Clone Printer Setting 
+ : You can create copy of selected printer setting  
+ 
+ 
+ 
+ 
+Show All Business Location 
+ : You can see all the business locations on 
+which selected setting has applied. 
+ 
+Edit Report Format 
+ : You can edit the report format for a printer.  
+ 
+ 
+Note: You cannot modify report format for default printer setting. 
+
+--- page 4 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 4 
+ 
+ 
+ 
+Copy Selected To 
+ : You can copy selected report format to other printer 
+setting. You cannot copy report format to default printer setting. But you can 
+copy report format from default printer setting to other printer setting. 
+ 
+ 
+Copy All To 
+ : You can copy the entire report format from one printer 
+setting to other printer setting. 
+ 
+Clear Report Format 
+ : You can clear selected report format from printer 
+setting. You cannot clear default printer setting. 
+ 

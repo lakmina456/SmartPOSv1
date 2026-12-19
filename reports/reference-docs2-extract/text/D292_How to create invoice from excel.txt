@@ -1,0 +1,102 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 1 of 5 
+ 
+ 
+ 
+Here are the steps to create invoice from Excel in HDPOSsmart. 
+ 
+Step 1: Add “Create Invoice From Excel” tool strip button on main screen of application 
+Step 2: Create Invoice From Excel 
+ 
+ 
+Step 1: Add “Create Invoice From Excel” tool strip button on main screen of application 
+ 
+1. Run HDPOSsmart. 
+2. From main screen click on Setting tool strip button. 
+ 
+ 
+3. From Manage Tool strip button screen select “Create Invoice From Excel” tool strip button. 
+4.  Click on Up arrow 
+button and click on Apply. 
+How to create Invoice from excel in HDPOSsmart? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 2 of 5 
+ 
+ 
+ 
+ 
+5. In main screen you can see that Create Invoice From Excel tool strip button has been added. 
+ 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 3 of 5 
+ 
+ 
+Step 2: Create Invoice From Excel 
+ 
+Before creating invoice from excel you will have to: 
+ 
+1. Create a excel file with two columns Barcode & Quantity. 
+ 
+ 
+In Barcode column you will have to enter item barcode for which you want to create invoice. 
+In Quantity column you will have enter quantity of items. 
+ 
+2. From main screen click on Create Invoice From Excel tool strip button. 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 4 of 5 
+ 
+ 
+ 
+ 
+3. You will get open screen over there select your excel file and click on Open button.  
+ 
+ 
+
+--- page 5 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 5 of 5 
+ 
+ 
+4. On the main screen you will see that items have been added over there. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 

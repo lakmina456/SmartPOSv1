@@ -1,0 +1,31 @@
+--- page 1 ---
+While making the invoices, sometimes you may need to change the tax value or apply tax by amount. In such
+cases edit of sales tax is required. Edit of sales tax will be applied only for the current invoice. The actual tax
+deÕnition will not be changed.
+To edit the sales tax of an item while making a sales invoice, follow the steps below.
+1. Run HDPOS smart.
+How to edit the sales tax of an item while making
+a sales invoice?
+
+--- page 2 ---
+2. Add items to the main screen for the sales invoice.
+Select the item for which you want to change the tax value.
+Click on Edit Tax button.
+You can see the selected item in below image has CST tax applied on it with 3% tax.
+
+--- page 3 ---
+3. You can see the Edit Tax DeÕnition screen as shown below.
+Enter new values for Tax Percent or Tax Amount.
+
+--- page 4 ---
+4. You can see the updated Sales Price as per the new tax value or amount. Click on OK.
+5. You can see the tax value got changed and sales price also got updated accordingly. Click on Pay Now button.
+
+--- page 5 ---
+6. Enter the amount to be paid and click on Sales Invoice button.
+
+--- page 6 ---
+7. From the main screen, if you add the same item for which you edited the tax value, you can see there is no
+change as the tax value was applied only for that invoice item.
+
+--- page 7 ---

@@ -1,0 +1,2 @@
+===== p01 =====
+How to create new financial account in software ? l. Go to Set-Up —+ Financial Accounts. 2. Click on 'Add Financial Account' button from tool strip. 3. Enter the Name (Account Name), Account Type and Account Group. Other fields are optional, you can enter if required. For more details click on below link : https://blog.hyperdrivesolutions.com/tutorials/how-to-create-my-own-financial- account

@@ -1,0 +1,18 @@
+===== p01 =====
+How to set a customized sales invoice report as a default report in HDPOSsmart? To set a customized sales invoice report as a default report in HDPOS smart, follow these steps: 1 Run HDPOS smart. 2. From main screen, click on Set-Up Hyper Drive Grocery Store Site* 167, Hyper Drive lane. Sobha .Aoartnment Sarjapur ORR, Karrutaka CR03001 CRt : HOAdmin Qtv / 3 From the 1st page of Set-Up, click on Business Location 0.00
+===== p02 =====
+00000 Pam Welcome to Set-Up Please select function from the side functions In Manage Business Location window, select shop name and then click on Edit Business Location as shown below.
+===== p03 =====
+00000 window click on Invoice Printer settings. 5 In Edit Business Location
+===== p04 =====
+Edit Business LOZ:Btion DetAS Shop Narre Loc&ion) for for al TIN Nuroer Cty Courty mace of Mai LocRion TIN RegiÄrZion GST No Grocery 3554322638 Dnve lane Sobha Sujapv ORR Or—aka - 2S +918042717700 corn W%whdpozjn 29AUKN47%322Z5 Grocery Goods once sdd be take' 7 days po-t« S&ti-g • SMS Emai Email Template *ddtjonal Settings Pint Print Number second to : 90 ck a *tng S4th; per *tng Sethg to Ware-mse to keep <cck 'f deked nvoices Re Seeing Save as Template n Save Sales BS ae Template 6. This will open the Edit Report Format window with Sales Invoice as document type. Click on the 3-dotted button to select the Sales Invoice report format
+===== p05 =====
+Manage printer Name Defa u lt_L a ult_Text System zog In Slow Document Type Edit Report Format Dczument Type Sales h voice Repot Form* Report Format Total I Sales Invoice group from the report definition groups, search for the report name and click on 0K 7. Select you can also see the preview ofthe report format by mouse hover on Note. With Show Images checkbox ON the image.
+===== p06 =====
+•port Analytical Appointment Satch financieITrensaaion Graph GST LoadinoOocument Package Sales Saleslnvoice SMS [i Stickers Stock SupplierCheque Text TimelnT.meout TimeToken Show Reports Under report group Ch-ly Tot Chy L—er Poter Roz's Se&dv code Name GST Tax GST Tax CST GST Tax Invoice(31) GST Tax 8 Click on Update button to set the report format. cog Defa lt_L Grocery a No Edit Report Format Decumet•t . Sales hoice Reat Form* : Docurne•dTwelSdes
+===== p07 =====
+9. The selected sales invoice can be seen on the Manage Printer Setting screen, click an 0K. Manage printer Setting @ tilgg @@ cument Type Defa u lt_L Defau It_Text Yes Drive IO, Click on update to save changes
+===== p08 =====
+it Business LOZ:Btion Shop Narre Loc&ion) for for al TIN Nuroer Cty Courty mace of Mai LocRion TIN RegiÄrZion GST No Grocery Grocery 3554322638 Dnve lane Sobha Sujapv ORR Or—aka - 2S +918042717700 corn W%whdpozjn 29AUKN47%322Z5 Grocery Goods once sdd be take' 7 days tocument Settings S&ti-g • SMS Emai Email Template *ddtjonal Settings Pint Print Number second to : 90 ck a *tng S4th; per *tng Sethg to Ware-mse to keep <cck 'f deked nvoices Re Seeing Save as Template n Save Sales BS ae Template Note If you have only default printer settings for your Business Location then clicking on invoice printer settings you will see a message as shown below. Click on Yes, this will create a new printer setting for your business location as we do not allow to edit default printer settings.
+===== p09 =====
+Manage printer Setting Name Default_Text Document C*ZILEI Report Format You cannot modify report format •n System Printer Setting. Do you want to create new setting for current bus•ness location ?

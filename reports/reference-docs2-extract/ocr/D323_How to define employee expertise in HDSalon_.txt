@@ -1,0 +1,8 @@
+===== p01 =====
+How to define employee expertise in HDSaIon? Most of the times we want to assign only selected services for the employees to perform In order to restrict an employee from performing all the services in HDSaIon, you have to follow the below steps: 1. Run HDSalon 2 Click on Set-up button from Main Screen. 01 set-up 02 09 Jun. 2019 03 04 20 Fn Sit 13 Jun T 8 9 10 11 12 3. Ga to Employees module From Manage Employee screen, select an employee and click on Edit Employee button.
+===== p02 =====
+00000> 97 30/09/2015 AM Hair 1301092-0 12:" AM So. 4. First uncheck the Can perform all services checkbox, and then click on Add Employee Service Item button.
+===== p03 =====
+01, '10.' t• Cosay SOI C. SMS C. to CL_LI 5. Clicking on Add Employee Service Item button will open Item Manager window Here you will be able to see only those items for which " Is Service Item" attribute checkbox is checked Select the service item and click 0K button sua Item Name Cut, File And polish Makeup Hair DO a Sales Rs. 799.00 u. 9t9,oo Rs.2,299.oo Qt Rs. 2,299.00 Rs. 1,349.00
+===== p04 =====
+6, Once the service items are added, click on Update button to save the employee details. Coe ot , '10.119" 20'06'2019 C. SMS C. SMS C. to BTM Nd 89552212S Beard Styli no Note: Now when you make a visit or appointment with this employee, you will only be able to choose those services that are assigned to him/her_

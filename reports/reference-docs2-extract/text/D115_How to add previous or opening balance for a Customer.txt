@@ -1,0 +1,88 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 1 of 4 
+ 
+ 
+Many a times you may be maintaining books of account by doing manual data entry or using other 
+accounting packages and when you start using HDPOS smart the first question that arises is “How do I 
+carry forward my previous balances”? 
+Follow the below steps to carry forward any previous balance of a given customer. 
+1. Run HDPOS smart.  
+2. From the Main Screen click on Set-Up. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+How to add opening/previous  balance for a Customer? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 2 of 4 
+ 
+ 
+3. From the 1st page of Set-Up click on Customer. 
+ 
+ 
+4. From Manage Customer screen, Select Add Customer  
+ (if you are defining new 
+customer)/Edit Customer 
+ (if you are editing an existing customer) option from the tool strip. 
+ 
+ 
+ 
+ 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 3 of 4 
+ 
+ 
+5. In Add New Customer screen, enter the Customer details as required. In the Financial Account 
+section click on Change button next to Opening Balance. 
+ 
+ 
+6. In the Manage Opening Balance Screen that pops up enter the opening Balance that you want to 
+carry forward.  
+a. Click on the drop down next to the Opening Balance field and select Cr/ Db and click on 
+Save to record the opening balance. 
+b. Select Transaction Date & Time for Opening Balance.  
+c. Enter the Opening Balance amount. 
+d. If you have any advance amount of that customer, select Cr. 
+e. If you have any previous pending amount from the customer (that customer had to pay 
+you), select Db. 
+f. E.g. I have selected Db. 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 4 of 4 
+ 
+ 
+       
+ 
+g. Click on Save. 
+ 
+7. In the Add New Customer screen, you can see the added opening balance. Click on Save. 
+ 
+ 

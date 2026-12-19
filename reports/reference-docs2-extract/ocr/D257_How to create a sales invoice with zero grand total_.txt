@@ -1,0 +1,10 @@
+===== p01 =====
+How to create a sales invoice with zero grand total? In HDPOS smart, you can make a sales invoice with zero grand totals To do this, please follow the steps below. 1. Run HDPOS smart Click on Set-up from the main invoice screen. Hyper Drive Grocery Store , Hyper Drive lane, Sobha Aoartmemt Road, ORR. Karnataka : CR-OOOOI - weight unit 2. Go to 4th page. Click on Settings -s Invoice Settings. / weiaht Set-up 0.00
+===== p02 =====
+00000 3. Under Invoice Settings section, check the checkbox Allow Invoice OR Advance Booking with Zero Grand Total'. Click on Apply
+===== p03 =====
+Invoice date is an A ways added to the fm to the do by detaut Every Send to Key Code POS Uumbef I Price SMS To C'ßomer and Show Hold snow Saen Gtid MRP Column "w i-naesin hvc»ce Saes' Amount OR Tat* 'dvanc-e Booking Wth Booking mode • Show Pop I Jp Close Round off to neatest %ddiane Tax Is use P ay Buy T Show Fä••,' Prrt h CiéauE E] Ask in Pay Pm_nt P cpup 4. Ga back to main invoice screen. Add the items to sale invoice. The invoice amount will come as zero i. ifyou change the price of items to zero, Or because of any offers/ discounts applied to an item. As the setting is enabled for zero grand totals, the sales invoice will get saved. Zero grand total invoices will be helpful to keep track of your stock and any promotional offers you are giving where you will not receive any amount from customer,
+===== p04 =====
+Hyper Drive Grocery Store Steg 167. Hyper Drive Lane, Sobha Apartment Road, ORR. Karnataka CH-00001 - CRI weigh Ash suns.'k is Invoice tot.' Tot.' ot •too.oo Oet off. •10900' Rock Setup 0.00 For Example, in the above image, the first item price itself is zero. For the second item, a spot discount has been applied which made the price as zero. For the third item an offer is applied that is making the total invoice amount as zero 5. Click on Pay Now. And enter the amount as which is zero Click on Save.
+===== p05 =====
+Invoice Number : Date : 10900 Pe nding

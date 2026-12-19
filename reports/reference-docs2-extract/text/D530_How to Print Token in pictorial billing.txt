@@ -1,0 +1,31 @@
+--- page 1 ---
+To print token in pictorial billing, follow the below steps:
+1. Run HDPOS Smart. From Main Screen, click on Set-up button.
+2. Go to 1st Page, select Business Location. In Manage Business Location screen, click Edit button.
+How to Print Token in pictorial billing?
+
+--- page 2 ---
+3. From Edit Business Location window, click on Additional Receipt Printer.
+
+--- page 3 ---
+4. In Additional Receipt Printer Manager window, click on Add button.
+5. In Add a New Printer screen, Õll all the required details as required.
+Setting Name: Enter the Simple Name for the second receipt to be printed.
+Create As Order Token: Check this checkbox.
+Additional Receipt Print Format: Select the report that is used to print the second receipt.
+Additional Receipt Printer: Select the printer in which the second receipt gets printed.
+Number of Additional Receipts to Print: Enter the number of prints you want to print.
+Print on Save: Check this checkbox.
+Click on Create button.
+
+--- page 4 ---
+6. Close Additional Receipt Printer Manager screen. Click on Update in Edit Business Location window.
+
+--- page 5 ---
+7. Go to the Main Screen, and click on Pictorial Billing button in Tool strip.
+
+--- page 6 ---
+8. Select item for which token is to be printed.
+9. Click on Print Invoice as Token button from Pictorial Billing screen to print a token instantly.
+
+--- page 7 ---

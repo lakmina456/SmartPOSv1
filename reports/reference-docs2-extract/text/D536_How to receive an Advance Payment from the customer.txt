@@ -1,0 +1,81 @@
+--- page 1 ---
+Hyper Drive Information Technologies Private Limited 
+| Page 1 of 3 
+ 
+ 
+How to receive an Advance Payment from the customer? 
+HDPOS smart Tutorials 
+Sometimes in your business you may need to receive some advance payment from your customer. This 
+would be useful in stores where the customer places an order in advance and pays some advance 
+towards the same. 
+ 
+In this document we will take you through steps you would need to follow to receive an advance 
+payment from your customer. 
+ 
+Follow the below steps to make an advance payment. 
+ 
+1. Run HDPOS smart. 
+2. From Main Invoice screen, select Set-Up. 
+ 
+ 
+3. From 1st page of Set-Up, select Receive Payment. 
+
+--- page 2 ---
+Hyper Drive Information Technologies Private Limited 
+| Page 2 of 3 
+ 
+ 
+ 
+ 
+HDPOS smart Tutorials 
+4. Click on Advance Receive Payment option from Received Payments tool strip. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+5. In the Receive Payment screen that opens 
+a) Select the Customer name for which you want to receive advance p 
+b) Enter the amount received. 
+ 
+ 
+yment. 
+c) Select the check box Save Returnable Amount as Customer Advance at the bottom right of 
+the Screen. 
+
+--- page 3 ---
+Hyper Drive Information Technologies Private Limited 
+| Page 3 of 3 
+ 
+ 
+ 
+ 
+HDPOS smart Tutorials 
+6. Click on Save. 
+ 
+7. You will see a message of the Advance amount of the customer that is with us. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+8. Click on OK. 

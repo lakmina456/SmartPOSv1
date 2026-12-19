@@ -1,0 +1,205 @@
+--- page 1 ---
+Hyper Drive Information Technologies Private Limited 
+| Page 1 of 6 
+ 
+ 
+How to receive payment from customer through 
+multiple food coupons? 
+ 
+ 
+HDPOS smart Tutorials 
+ 
+When you want to receive payment to clear the pending amount from a customer through multiple food 
+coupons, follow the steps below: 
+ 
+1. Run HDPOS Smart. Click on Set-Up. 
+ 
+2. Go to 4th pageSettingsGeneral Settings 
+ 
+                               
+
+--- page 2 ---
+Hyper Drive Information Technologies Private Limited 
+| Page 2 of 6 
+ 
+ 
+ 
+ 
+HDPOS smart Tutorials 
+3. Clicking on this will bring up the General Setting window. 
+                               
+ 
+ 
+o 
+Check the checkbox Use Multiple Types of Food Coupon. 
+o 
+This will enable you to receive payment through multiple food coupons      
+      
+4. From 1st page, click on Receive Payment.  Click on to Add New Receive Payment 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 3 ---
+Hyper Drive Information Technologies Private Limited 
+| Page 3 of 6 
+ 
+ 
+ 
+ 
+HDPOS smart Tutorials 
+5. Select the customer Name and select the Sales Invoice for which you want to receive the 
+payment. 
+ 
+In Payment Details section, select Food Coupon tab. Click on Add button. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Select the food coupon through which you want to receive payment from Add Food 
+Coupon for Payment screen that opens. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Step1: Create Food Coupons. 
+a. Click on […] beside Food Coupon field, to see “Food Coupon Manager” screen 
+b. Click on add to add a new food coupon. You will see Add Food Coupon screen. 
+
+--- page 4 ---
+Hyper Drive Information Technologies Private Limited 
+| Page 4 of 6 
+HDPOS smart Tutorials 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+c. Select a Food Coupon Name or click on the button next to it to add a Food Coupon 
+name. 
+d. Enter the Commission Percent and click on OK. 
+e. You can repeat the above steps to create as many food coupons as you want. 
+ 
+Step 2: Select Food Coupon: 
+ 
+a. Select any of food coupons that were created from Step1 and enter the amount that 
+has to be paid through that food coupon. Click on OK. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+b. Click on “Add” button to select another food coupon. 
+c. Click on Save after adding all food coupons. 
+
+--- page 5 ---
+Hyper Drive Information Technologies Private Limited 
+| Page 5 of 6 
+HDPOS smart Tutorials 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+6. You can see the Cash Register Transaction for the above receive payment as shown below. 
+
+--- page 6 ---
+Hyper Drive Information Technologies Private Limited 
+| Page 6 of 6 
+HDPOS smart Tutorials 
+ 
+ 
+ 
+ 
+ 
+ 
+7. Click on FA Transactions to see how the accounts are reflected for this entry. 

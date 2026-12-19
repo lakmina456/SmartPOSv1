@@ -1,0 +1,86 @@
+--- page 1 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                                                                      Hyper Drive Solutions     |    Page 1 
+ 
+ 
+ 
+Under GST, transporters should carry an E-Way Bill for Intra State movement of goods.  
+Transport of goods of more than Rs. 50,000 in value either of single invoice or sum of all the invoices in a 
+vehicle cannot be made by a GST registered person without an E-Way bill.  
+E-Way Bill can be generated from E-Way Bill Portal.  
+HDPOS smart allows you to generate an excel file for E-Way bill which can be directly uploaded on E-Way 
+bill portal for generating E-Way Bill number (EBN).  
+Steps to generate E-Way bill excel from HDPOS smart are as follows: 
+1. Run HDPOS smart.  
+2. Click on the Set-Up button from the main billing screen. 
+      
+ 
+ 
+ 
+ 
+ 
+How to generate E-Way bill excel file from HDPOS smart? 
+
+--- page 2 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                                                                      Hyper Drive Solutions     |    Page 2 
+ 
+3. From the 1st page of Set-Up, go to Sales Invoices module. Select the Invoice for which you want to 
+generate E-Way bill details and click on Generate E-Way Bill toolstrip button. 
+     
+ 
+Note:  
+1) In order to generate E-Way bill excel file, Sales Invoice must have customer. 
+2) You can select multiple invoices and generate a single E-Way bill excel provided the invoices must 
+have same customer. 
+4. This will open E-Way Bill Transport Detail window. Fill the required details and click on Generate Excel 
+button. 
+                 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                                                                      Hyper Drive Solutions     |    Page 3 
+ 
+5. Select the path where you want to save the excel file and click on Save. 
+        
+ 
+6. You will see a success message after generating E-Way bill excel file. 
+      
+ 
+7. The excel file will contain the following details: 
+ 
+Here the first few columns of excel will have details of Sales Invoice and Business Location. 
+ 
+The excel will then have details of Customer (Other Party Name). 
+
+--- page 4 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                                                                      Hyper Drive Solutions     |    Page 4 
+ 
+ 
+Followed by Customer details, you will see details of Items from the selected Sales Invoice. Here the 
+Assessable Value is the Item Basic Total and Tax Rates will show in the format “SGST+CGST+IGST+CESS” 
+ 
+The excel will then show the Tax details of each Item. Tax Invoice Value is the Sales Invoice total. 
+ 
+At the end you will see, Transportation details which was entered in Step 4. 
+You will then have to upload this E-Way Bill Excel file on E-Way Bill portal to generate the E-Way Bill 
+number. 
+When E-Way Bill excel file is uploaded, a unique e-Way Bill Number (EBN) is made available to the Supplier 
+(Business Location), Recipient (Customer) and the Transporter. 
+ 
+ 
+ 

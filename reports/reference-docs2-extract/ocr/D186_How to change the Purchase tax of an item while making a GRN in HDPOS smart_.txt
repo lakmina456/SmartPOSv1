@@ -1,0 +1,10 @@
+===== p01 =====
+How to change the Purchase tax of an item while making a GRN in HDPOS smart? To change the purchase tax of an item while making a GRN, follow the steps below : 1. Run HDPOS smart Click on the Set-Up button on the main screen 2. From the 1st page of Set-up , click on GRN 00000 Welcome to Set-Up Please select function from the side functions screen, click on Add Simple GRN button from the toolstrip. 3. From the GRN
+===== p02 =====
+GRN 00000 sue Am R&hts a Driw Store Hyp.A00001 OJ.•zS 22/07/2017 01:06 07,'07/2017 12:37 670 685 22'07,'2017 107/07/2017 New GRN screen, add all the purchased items in the grid. You can see the purchase tax ofthe items 4. From as shown below.
+===== p03 =====
+GRN h•oee GST Unit • 29 On unit n M pr,ce Cæ&e f nd Invoic' subvota• No. Barcode z0T00072 Name Kellogg* Crunchy Qty 50.00 601,69 50.00 601.69 SIB Tote Tax GST in state GST S GST 4CO @ C) 0.1 5 To change the purchase tax of an item, select the item and click on Change Purchase Tax.
+===== p04 =====
+GRN Unit On h•oee GST No. Barcode Name zlT00072 CSOke; 4CO @ C) 0.1 unit n M pr,ce Cæ&e f Invoic' Subro"" T Name qtv/weioht Qty 50.00 601,69 50.00 601.69 4.76 SIB Tote GST In state GST S •LD GST Note: The changed tax will be applied only for this GRN It will not change the original purchase tax that is applied for the item. 6, You will see Purchase Tax Manager screen as shown below. Select any tax that you want as purchase tax for the item. selected In State GST as new purchase tax. Purchase Tax Name In state Gs-r In stBteGST In state GST ld rn state GST In state Gs-r 2S
+===== p05 =====
+7. The tax applied has changed and the amount is changed as per calculation of Tax percent. GRN -29 Reeve EST Save ey 2 Last .Ld&d Wage paid S No. Name 3 TOOOIE Parle M. Zabardut Sin. price so.oc 601.69 4.76 fy a.ge Entry _ rd Sob Toto • SO.OO state 601.69 In State GSTS% 8. Click on Save button to save the GRN entry.

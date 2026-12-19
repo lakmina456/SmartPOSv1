@@ -1,0 +1,18 @@
+===== p01 =====
+How to define Alternate Barcode for an item in HDPOS Smart? If an item has more than one barcode, in HDPOS smart they can be defined in 2 ways. Enable the Alternate Barcode Settings and define the barcode. Create an item field with field type as Alternate Barcode and define the barcode. While making an invoice you can choose any one of the barcodes to select the item. All these barcodes need to be unique. To define alternate barcode for an item, follow the steps below 1 . Run HDPOS smart. From main screen, click on Set-Up Hyper Drive Electricals 167. Hyper Drive Lane, 2nd Cross, Sobha Apartment Road, Sarjapur ORR BeUandur, Bengaluru, Karnataka, Hopos 01 - unit weigh' set-up 0.00
+===== p02 =====
+• Enable the Alternate Barcode Settings : 2. From 4th page, click on Settings Click on General. 00000 e FinÄ Aø«im Cust«ner Item F In the General Settings screen, check the checkbox Use Alternate Barcode In Items from Item Definition tab. Click on Apply
+===== p03 =====
+General Settings zero MRF Tax S Lhd 4. From 1st page, click on Items. From Items screen, click on Add Item 00000 a -Lign 270mtr FRLS "—t TOOOZ7 wire slack 1,5mm wire : 00m zoom Toons 4,tSS.OO 7, spo.oo 41SS.OO : Qtv 17.00 12,650-00 Qty $360.00 20.00 5. Enter all the required details for the item and click on Add Alternates button.
+===== p04 =====
+Add nem HnaoM O T. pad Shop [3 Bach To sue my 6. In the Add Alternate Barcodes screen, enter the alternate barcode for the item. Click on 0K Add Alternate Barcodes Barcode 4567891 7. Click on Create o x 8. From the main screen when you make an invoice, you can add the item with any of the barcodes that you have defined for the item.
+===== p05 =====
+If yau want to edit the alternate barcode, select the item and click on Edit Item. Click on Add Alternates button. Edit S F2NBS 2-1m SF294BS G*tirqs Bach Fer 0828% sue my • This will show you the defined barcode, you can delete it and enter another value for barcode and click on 0K Edit Alternates Barc... Ba rcod e 89542254 x
+===== p06 =====
+• Create a Item Field with Field Type as Alternate Barcode : 9. From 4th Page, Click on Settings. Click on Item Fields. 00000 IO. From Manage Item user Field screen, click on Add Item user Field. ltm Field Field Curænt Field Field Field OisDloV New Cust«ner Item F Oate web Pa Total O 11. In the Add New Item User Field screen, enter any name for Field Name and select the Field Type as Alternate Barcode. Click on Create
+===== p07 =====
+FÉId Type: usplay hdex For Orine Shop Add New Item User Field held Oatc Bæcode Atemate Bucode Way page 12. The item field will get added. Click on Close Manage Field a Field Nam Field Web 13_ A message will be shown to you as follows. Click on Yes to restart the applicatiorL Restart? Changes to custom field definition will not take effect till you restart the application. Do you want to restart the application now ? 14. Application will be restarted From main screen, click on Set-up. 15_ From 1st page of Set-Up, Click on Items. From Items screen, click on Add Item
+===== p08 =====
+a 00000 Sea«b vst '-Li ght ü0mtr PALS TOOOÜ wire slack 100m zoom ! Toons 1.5m 4,155.00 7/500-00 Qty 4, ISS.OO ; Qrv 12,650-00 Qty 20.00 Emp'q— Am R&hts 16. Enter the required details for item. 17. In the User Filed List Section, you can see the Item Field for the Alternate Barcode. Enter the alternate barcode in this field. 18. Click on Create
+===== p09 =====
+Add nem HnaoM O pad Shop [3 Bach TO sue My 22tom 19. From the main screen when you make an invoice, you can add the item with any of the barcodes that you have defined for the item. 20. If you want to edit the alternate barcode, select the item and click on Edit Item. Change the value in Alternate Barcode filed, and click on Update

@@ -1,0 +1,24 @@
+===== p01 =====
+How to apply discount on total purchase without affecting your purchase price? In HDPOS smart when the supplier gives you a discount on the total purchase the discount gets distributed against all the items in the GRN due to which the Effective purchase price of the item changes enabling you to calculate the actual cost of each item and the profit made on the sale of each item. However there are some instances where you do not want your effective purchase price to get affected and just wantto see the total purchase discount. Here is whatyou would need to do for the same: Step 1: Enable option 'Allow to add discount in GRN with No Effect on purchase price' in General Settings. step 2: Create a GRN and apply purchase discount on total invoice. Step 1: Enable option 'Allow to add discount in GRN with No Effect on purchase price' in General Settings. 1. Run HDPOS smart 2. From main screen, click on Set-Up
+===== p02 =====
+HDPOS—t HDPOS v2 Hyper Drive Grocery Store Drive lane. Sabha Sarjapur ORR, Bellandur, Bangalore. Karnataka Total cnh : CRGSOI - Weight Quantity unit wish 3. From 4th page of Set-Up, click on Settings
+===== p03 =====
+Set-up 0 0000 Welcome to Set-Up Please select function from the side functions t 4. From System Setting Screen, click on General.
+===== p04 =====
+00000 IA 5 From General Setting screen,Go to All Documents tab. In GRN section , Select checkbox Allow to add discount in GRN with No Effect on purchase price (If this checkbox is selected you will see Discount Amount option in GRN screen). • Click on Apply.
+===== p05 =====
+"d WMTings Shcm Tr&+ 10 Foas far Now To Wth TO Se Far to Aid n 'O G fiN o 0.01 9-ow up 40 w n Lent LoyaEy 51a•e To fisc:a' Use Car—a do•s Step 2. Create a GRN and apply purchase discount on total invoice. 1 From 1st page of GRN Manager, Click on Add Simple GRN button.
+===== p06 =====
+GRN 00000 F— 07'th•ä19 To *YD-Roocos Ode oa:oe 2*07.'2017 682 692 2 In the New GRN screen that opens select items, Supplier and Warehouse as required.
+===== p07 =====
+S No. Name Mew GRN 07.•WQ019 GST : Save 2 Image unit a Code Item unit 171.43 190.48 Edh Add fa- Re— a-.ge subtotal Tou32 3 Tom37 Eæy Day SugM SKg 24 Lett« 1 Kg R eived paid On T" Tax Sup* Qty 0 S_hTdal : Advance 8S7.1S 952.40 204001 3 At the bottom of the screen you will see a Discount Amount field which appears only ifyou have selected 'Allow to add discount in GRN with No Effect on purchase price' in General Settings
+===== p08 =====
+S No. Name Mew GRN 07.•WQ019 GST : Save 2 Image unit a Code Item unit 171.43 190.48 Edh fa- Re— a-.ge Tou32 3 Tom37 Eæy Day SugM SKg 24 Lett« 1 Kg R eived paid On T" Tax Sup* Qty 0 S_hTdal : Advance subtotal 8S7.1S 952.40 204001 4. You can give Discount in two way' a You can give a flat discount. To give a Flat discount, just enter the discount amount in Discount amount field. This will deduct the discount from the Total amount and reflect the Grand Total payable to the supplier.
+===== p09 =====
+S No. Name Mew GRN 07.•WQ019 GST : Save 2 Image unit a Code Item unit 171.43 190.48 Edh R eived paid On T" Tax Sup* Qty fa- Re— a-.ge subtotal 8S7.1S Tou32 3 Tom37 Eæy Day SugM SKg 24 Lett« 1 Kg 0 952.40 S_hTdal : Advance b. You can give discount in Percentage. To give a discount percentage double click on Discount Amount field.
+===== p10 =====
+S No. Name Mew GRN 07.•WQ019 GST : Save 2 Image unit a Code Item unit 171.43 190.48 Double Ci'Ck Edh fa- Re— a-.ge Tou32 3 Tom37 Eæy Day SugM SKg 24 Lett« 1 Kg R eived paid On T" Tax Sup* Qty 0 S_hTdal : Advance subtotal 8S7.1S 952.40 204001 This will bring up the Apply discount screen where you can enter the discount percent based on which the discount value will get calculated and displayed in Discount Amount field. Apply Discount S&zted Item(s) knol.nt DO Tow Before Tax Total knourt Total 1.94287 97.14 204001 *'ply Chscout on Arnoult o DsccAJN @ Percent 1.94287 38.
+===== p11 =====
+S No. Name Mew GRN 07.•WQ019 GST : Save 2 Image unit a Code Item unit 171.43 190.48 Edh fa- Re— a-.ge Tou32 3 Tom37 Eæy Day SugM SKg 24 Lett« 1 Kg R eived paid On T" Tax Sup* Qty 0 subtotal 8S7.1S 952.40 S_hTdal : Advance 5 Click on Save to save your GRN. 6 Saving you GRN will pass the below FA transaction in the back end where • Purchase A/c gets debit of total purchase amount. Supplier A/c gets a credit total payable amount to supplier. Purchase Discount A/c gets a credit of the total discount amount.
+===== p12 =====
+00000 Cud Finial : Hvøer trim r GUY Hvøer Hvper Sto re FA CGSTZ2.S • SOOOOO A/C Crive store) Ale p Ale Trader—ts-s00003J n 07/08/2019 04:29 PM U7/0020i9 04:29 07/06/2019 04;Z9ptv 07/06/2019 04:29 07,'W20L9 03:54 P" 07/06/20 LY 07,W20tg 03:54 3947.89 21149 g.og GR

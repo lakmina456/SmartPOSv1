@@ -1,0 +1,2 @@
+===== p01 =====
+How to give access of company to newly created login id ? . Go to Set-Up. 2. Select Companies. 3. Select the company and click on 'Manage Logins' button from the tool strip. 4. Click on 'Add Login', select the newly created login id and click on '0K'.

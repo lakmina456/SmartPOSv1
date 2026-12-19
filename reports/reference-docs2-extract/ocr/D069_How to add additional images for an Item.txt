@@ -1,0 +1,14 @@
+===== p01 =====
+How to add additional images for an Item? HDPOS smart provides you the facility to add more than one image for an item. These additional images will not be seen anywhere in the application, it will only be useful for displaying the same in portal (something like different views of an item). Follow the below steps to add additional images for an item : 1. Run HDPOS smart 2. From Main Invoice screen, click on Set-Up HDPos va Hyper Drive Electricals 167, Hyper Drive Lane, 2nd Cross, Sobha Apartment Road, Sarjapur ORR Bellandur. Bengaluru, Karnataka. HDPOS „-.-t HOAdmin 01 - weight unit unit Price Total Dews Set-Up 0.00
+===== p02 =====
+3 From 1st page of Set-Up select Items 00000 Coh Cwt. Welcome to Set-Up Please select function from the side functions t 4. From Items select the item for which you want to add additional images and click on Edit Item from Items tool strip as shown below.
+===== p03 =====
+00000> Nam 3• Light Bath USHA I T00032 Fan Cub Cwt. '00030 white Crsp Air 2somm 27 omtr teomtr Wire 100m Wire Lewand 673010 White 2,300.00 l,zoo.oo M, 630.00 Measuring Unit 2,400.00 Qty 2,300-00 11,630.00 : Qty 245.00 Qty The Add Additional Image option will only be visible in the Note Edit Item screen. 5. Edit Item screen will be opened. Click on Add Additional Image button above the item image.
+===== p04 =====
+Edit Item 48" Carg Fan C] guo [1 Bach @ O For Sde M RPI Sees uRP MRP) 205500; 6 From the Additional Images screen, click on Add Additional Image for Item button.
+===== p05 =====
+Unique Name Item Barcode Standard Stelar 48" Pead Fan T00031 Sze : TCE æcords : O 7 Browse Additional Image For item screen will be opened. Enter the name of the Image Click on Add Image button,
+===== p06 =====
+Additional Images Unique Name Barcode x Standard Stellar 48" Pead Bnym-. CS—.g T00031 Browse Additional Image For Item Name - Sde Records : O x 8. Browse forthe image and select the image which you want to add. Click on Open Select Photo Desktop Tutorials Electronics Search Electronics p Organize New folder Notes SampleDB translator Tutorials Electronics File name: Name g category-stb.png g ceiling-fanjpg g ceifing-fanl.jpeg ceiling-fanl .png g ceiling-fan2,jpeg g ceiling-fan3,jpeg g ceiling-fan4.jpeg ceiling-fan2jpeg Date 05/30/2019 PM 05/29/2019 3:58 PM 05/30/2019 3:11 PM 05/30/2019 3:08 PM 05/30/20193:11 PM 05/30/2019 3:10 PM Open Type PNG File JPG File JPEG File PNG JPEG File JPEG File JPEG File Cancel
+===== p07 =====
+g. Image will be added Click on Apply 10. To add more images, repeat Step 6, 7, 8 and g. Additional Images Hem Unique Name Hem Barcode Standard Stellar 48" Pead Brown Ceiling Fan T0003 Total Recyrds 2

@@ -1,0 +1,86 @@
+--- page 1 ---
+This tutorial will be useful for business (stores) who deal with garments, where you 
+have a same item with multiple colors and sizes.
+For example, you have a t-shirt in several colors and in sizes: L, M, and XL. You can 
+set up each color and size separately as Trouser-L, Trouser-M etc. by selecting item 
+name template as [Name]- [ufSize ]. While receiving the stock you can specify the 
+number of quantities receiving against each size or color.
+To create a GRN By Template, follow the steps below:
+Step 1: Create Item user ﬁelds:
+1. Run HDPOS smart.
+2. From main screen, click on Set-Up.
+How to receive stock for the item 
+with item name template by 
+uploading excel le?
+
+--- page 2 ---
+3. From 4th page of Set-Up, click on Settings.
+4. From System Setting Screen, click on Item Fields.
+
+--- page 3 ---
+5. From Manage Item User Field screen, click on Add Item User Field button.
+a. This will bring screen of Add New Item User Fields.
+• Enter the Field Name (Size or Color), select Field Type as LookUp Value.
+• Click on Create button.
+Step 2: Deﬁne Item Name Template and deﬁne values for the User Field:
+1. From 1st page, click on Items.
+
+--- page 4 ---
+2. In Manage Items window, click on Add Item.
+3. In Add New Item window, click on Item Name Template.
+
+--- page 5 ---
+4. From Item Unique Name Template, select required ﬁeld by double clicking on 
+from the :eld list.
+
+--- page 6 ---
+For example, if you have a T-shirt in several colors and in sizes: L, M, and XL. You 
+can set up each color and size separately as Trouser-L, Trouser-M etc. by selecting 
+item name template as [Name]- [ufSize ].
+5. Click on Apply.
+6. To de*ne User Field values, click on three dotted button against the User Field
+for which you want to de*ne values.
+
+--- page 7 ---
+7. Click on Add and enter the values as required.
+8. Click on OK.
+9. Cancel Add New Item window.
+Step 3: Create GRN & upload items using Item entry by template:
+1. From 1st page, click on GRN.
+
+--- page 8 ---
+2. From GRN Manager screen click on GRN By Template button.
+3. In New GRN screen
+a. Category For New Item: Select the category for the items.
+b. Specify Quantity By: Select the User Field Name (Size or Color).
+
+--- page 9 ---
+• For example, if you want to receive the stock of the same item in multiple 
+sizes, the select user *eld name as Size.
+• If Item Name Template is not de*ned for the items and selecting a user *eld 
+name will pop up a message as shown below. Click on Yes to add Item 
+Name template.
+c. Enter the name of the item and specify the number of quantities received against 
+the each Size or Color.
+d. If you want to upload items through excel :
+i. Click on tool strip option Create Excel Template for GRN.
+4. You will see the Excel *le opens as shown below.
+
+--- page 10 ---
+• Enter the item name and price details.
+• Specify the receiving quantity against each size or color.
+• Save this *le anywhere in your system.
+5. From New GRN screen, click on Import Items From Excel.
+
+--- page 11 ---
+6. Select excel 
+le to import and click on Open.
+7. You can see that all the items have been added in GRN. Click on Close. Select 
+Purchase and Sales Tax for the Items that are received.
+
+--- page 12 ---
+Note: While selecting Specify Quantity 
+eld by Item User Field, HDPOS smart allows 
+a maximum of 50 User Fields values (which be shown as columns) to be entered in 
+GRN by Template.
+8. Click on Save to save the GRN.

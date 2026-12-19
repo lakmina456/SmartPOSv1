@@ -1,0 +1,200 @@
+--- page 1 ---
+                                    
+ 
+ 
+ 
+ 
+Freight charges (also called as tr
+one place to another. In HDPOS 
+and packaging charges of goods 
+ 
+Follow the below steps to add Fr
+ 
+1. Run HDPOS smart.  
+ 
+2. From Main Invoice scree
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+How to add Freight and Pa
+sales invoice?
+                            HD
+  Hyper Drive Information Technologies Private Limite
+ 
+ 
+ 
+ 
+ 
+ 
+ansportation charges) are the charges to transpo
+smart while making a sales invoice you can also 
+like wrapping paper, tape, bubble wrap, labels, j
+reight and Packaging charges to a sales invoice.
+en, select Set-Up.  
+ackaging charges to a 
+ 
+ 
+ 
+DPOS smart Tutorials 
+ed     |    Page 1|6 
+ort goods from 
+include freight 
+jiffy bags etc. 
+ 
+
+--- page 2 ---
+                                    
+ 
+3. From 4th page of Set-Up
+ 
+4. Clicking on Invoice will b
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+                            HD
+  Hyper Drive Information Technologies Private Limite
+p select Settings-Invoice. 
+bring up the Invoice Settings window. 
+ 
+ 
+ 
+DPOS smart Tutorials 
+ed     |    Page 2|6 
+ 
+
+--- page 3 ---
+                                    
+ 
+ 
+5. Click on checkbox Apply Additio
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+                            HD
+  Hyper Drive Information Technologies Private Limite
+onal charges under Payment Settings section and c
+ 
+ 
+ 
+DPOS smart Tutorials 
+ed     |    Page 3|6 
+ 
+click on Apply. 
+
+--- page 4 ---
+                                    
+ 
+ 
+6. Now go back to Main Invoic
+ 
+7. Click on Pay Now button at t
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+                            HD
+  Hyper Drive Information Technologies Private Limite
+e Screen and select the items you want to invoic
+the bottom of your invoice screen.  
+ 
+ 
+ 
+DPOS smart Tutorials 
+ed     |    Page 4|6 
+ 
+ce.  
+
+--- page 5 ---
+                                    
+ 
+ 
+8. You should see the Pay now
+right of screen. Enter the Fre
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+                            HD
+  Hyper Drive Information Technologies Private Limite
+w screen as shown below with Additional Charge
+eight and Packaging charges and click on Save.  
+ 
+ 
+ 
+DPOS smart Tutorials 
+ed     |    Page 5|6 
+ 
+s section at the top 
+
+--- page 6 ---
+                                    
+ 
+ 
+                            HD
+  Hyper Drive Information Technologies Private Limite
+ 
+ 
+ 
+DPOS smart Tutorials 
+ed     |    Page 6|6 
+ 

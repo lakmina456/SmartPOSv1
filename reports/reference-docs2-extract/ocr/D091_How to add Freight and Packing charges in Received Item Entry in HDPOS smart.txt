@@ -1,0 +1,12 @@
+===== p01 =====
+How to add Freight / Packing charges in Received Item Entry? HDPOS smart Tutorials To add Freight/Packing charges in Received Item Entry, follow the below steps: 1. 2. 3. Run HDPOS smart. From Main Invoice screen, click on Set-up. Hyper Drive Grocery Store ORR. From ISt page of Set up, Click on Items. Welcome to Set-Up Please make your selection from the left side Hyper Drive Information Technologies Private Limited Page 1
+===== p02 =====
+HDPOS smart Tutorials 4. 5. Click on Add Items tool strip button. 000 0 0 e, Enter the required details and click on Create. os.oo tS,OO QW Hyper Drive Information Technologies Private Limited Page 2
+===== p03 =====
+6. HDPOS smart Tutorials Item name: Enter the Item name as Freight Charges. Is Service Item: Check Is Service Item checkbox. Tax Detail: Select the tax that is getting applied while purchasing and selling. Last Purchase Unit Price: You can keep purchase price as O as it may vary for each purchase entry. Note: When you keep sales Price (My MRP) as O, you will see Information dialog box as shown below. Click on Yes to create item. Information Do you want to keep "Sales price" zero? Similarly, follow the above steps to create Packing charges as Item. a T. GST SS. "RPI Hyper Drive Information Technologies Private Limited Page 3
+===== p04 =====
+7. 8. 9. HDPOS smart Tutorials Go to main billing screen and click on the Set-Up to make purchase entry from Receive Items module. goøos Hyper Drive Grocery Store Sited 167 Drive Sobha Road. ORR, HDPOS„,•.-. cash - 01 . From the 1st page of Set-Up, click on Receive Items. 0000 Welcome to Set-Up In Received Item Manager click on add simple receive item entry. a a 0 000 _ 28W2C17 ro 28-09'2013 2307/7017 Hyper Drive Information Technologies Private Limited Page 4
+===== p05 =====
+IO. HDPOS smart Tutorials Select the items either by scanning barcodes or by entering item name. Run Entw - 29 28/09/2017 "ding GST Qtv,'WeEoh' 24 Mantra cm-n Flakes frieoht s T oooE4 0.02 unit 128.57 123.81 19.0S too. 00 sub 128.57 19.os 3.00 zoo. 00 om e] Tots 11. You will see freight charges and packaging charges added in your purchase entry. Hyper Drive Information Technologies Private Limited Page 5
+===== p06 =====
+12. Click on Save button. Entry Cat-wy Mantra or" corn HDPOS smart Tutorials - 29 28/03'2017 QI V, •'We•obt s T oooE4 Mann- frie.ht Item Item 100.00 Pay sub Page 6 123.81 3.00 41625 Hyper Drive Information Technologies Private Limited

@@ -1,0 +1,28 @@
+D147_How to assign same sales price to multiple Items|2
+D148_How to auto backup database in Stand Alone Application|1
+D149_How to auto calculate the sales price based on purchase price using sales price|1
+D150_How to auto save database back up of HDPOS smart client in disconnected mode|1
+D151_How to backup database from command prompt|1
+D152_How to break an invoice item in HDPOS smart|4
+D153_How to buy an item as a pack and sell it as a pack or individual piece- For Reta|2
+D154_How to cancel a package|1
+D155_How to cancel issued gift card by deleting the invoice in HDPOS smart|3
+D156_How to cancel issued gift card by Sales Return in HDPOSsmart|2
+D157_How to change BOM(raw material) quantity at the time of manual make|1
+D158_How to change Business location in HDPOS|1
+D159_How to change Cash Register in HDPOS smart from the main screen|1
+D160_How to change currency and number format|1
+D161_How to change Customer of an existing invoice|1
+D162_How To change Idle Logout Time For HDPOS Smart|1
+D164_How to change item price using Enter key while billing|2
+D165_How to change Language in case I want to enter item name in regional language|2
+D166_How to change price for bulk items|2
+D167_How to change prices for multiple items at once|2
+D168_How to change sales executive in a sales invoice (without editing sales invoice)|2
+D169_How to change sales invoice date and number in HDPOS smart|1
+D170_How to change sales price of an item permanently from billing screen|2
+D171_How to change sales tax for multiple items for running invoice|1
+D172_How to change sales tax of an item while making a sales return_|2
+D173_How to change the business location from billing screen|1
+D174_How to change the cash register from billing screen|1
+D175_How to change the category of existing item one by one|1

@@ -1,0 +1,69 @@
+--- page 1 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                        Hyper Drive Information Technologies Private Limited     |    Page 1 
+ 
+ 
+ 
+To make an invoice for weighing scale item by entering its price instead of weight, follow the below steps. 
+1. Run HDPOS smart. Click on the Set-Up button in the main screen. 
+ 
+2. Go to 1st page. Click on Item. From the Manage Items screen, click on Add Item button. 
+ 
+How to make an invoice for weighing scale item by 
+entering its price instead of weight in HDPOS smart? 
+
+--- page 2 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                        Hyper Drive Information Technologies Private Limited     |    Page 2 
+ 
+3. Give details for weighing scale item. Check the checkboxes ‘Is Measured at the time of sale’ and 
+‘Weighing scale used while selling’. If you are using Phoenix weighing scale check the ‘Use Phoenix 
+Weighing Scale’ checkbox also. Give other details of the item and click on Create. 
+ 
+ 
+4. Go back to main screen. Select the weighing scale item which you created to add it to Sales invoice. 
+You will see a screen Get Weight. 
+ 
+ 
+ 
+ 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                        Hyper Drive Information Technologies Private Limited     |    Page 3 
+ 
+5. Enter the Price for how much you want to invoice in the Price For Weight textbox. The weight 
+will be calculated automatically. Click on OK. 
+Note: If you enter the weight of item, the price will be calculated automatically. 
+ 
+ 
+ 
+6. The item will be added to the invoice. Click on Pay Now button.  
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                        Hyper Drive Information Technologies Private Limited     |    Page 4 
+ 
+ 
+7. From Pay Now screen, enter the amount and click on Save Invoice. 
+ 
+ 

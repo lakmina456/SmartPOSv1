@@ -1,0 +1,29 @@
+--- page 1 ---
+To make an advance booking document with zero grand total, follow the steps below.
+1. Run HDPOS smart. From main page, click on Set-Up button.
+2. From 4th page of Set-Up click on Settings. From System Setting screen click on Invoice.
+How to make an Advance Booking with Zero
+Grand Total?
+
+--- page 2 ---
+3. From Invoice Setting screen, under Totals section, check the “Allow Invoice or Advance Booking with
+Zero Grand Total” and "Allow Advance Booking Document with Zero Booking Amount" checkboxes.
+4. Click on Apply button.
+
+--- page 3 ---
+5. Go back to main screen of HDPOS smart.
+a. Add items for which you want to make an advance booking.
+b. Here you can add item(s) with zero sales price. (OR)
+c. You can add items and then give 100% discount/oàer on them and make the total as zero. (OR)
+d. You can change the price of the items to zero only for this advance booking.
+
+--- page 4 ---
+6. From Pay Now screen click on Save Booking (F7) button.
+
+--- page 5 ---
+7. Enter the delivery date and delivery mode. If you want to give the item on exact date, then check the checkbox
+Exact Date. Click on OK.
+8. You can check this advance booking document from 5th page of Set-Up by clicking on Advance Booking.
+9. From Manage Advance Booking screen, you can see that invoice has been saved here.
+
+--- page 6 ---

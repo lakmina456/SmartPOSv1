@@ -1,0 +1,22 @@
+===== p01 =====
+HDPOS SmartV2 Tutorials Processing Card Payment in HDPOS Smart though PineLabs (Plutus) device The current PineLabs (Plutus) integration with HDPOS Smart supports charging the following: 2. 3. 4. Sales Invoice Sales Return Receive Payment Package Sales Pre-requisites Before you can start using Plutus integration, ensure the following are in place: You must have subscribed to Plutus facility and set up your device in the Plutus cloud. Contact Pine Labs Support for more information. To use Plutus device and HDPOS from your computer, you first need to install the following software: Plutus USB cable device drivers Plutus Pad Controller application If you do not have access to these applications, contact Pine Labs Support.
+===== p02 =====
+HDPOS SmartV2 Tutorials Processing Card Sale in HDPOS Smart l. Go to Settings *General Settings Advance Functionalities -5 Enable Pine Lab Device. General Settings tem GST •h Cai Cad 2. Once you enable Pine Lab Devices, you'll see a Pine Labs Device tab in General Settings. Specify the IP Address and Port Number. GST a
+===== p03 =====
+HDPOS SmartV2 Tutorials 3. Scan/Add items to sales invoice and click on PayNow to accept payment. HOPOS HD DPOS n 01 - gee •au a set-up Rs 6,500.00
+===== p04 =====
+HDPOS SmartV2 Tutorials 4. In PayNow screen, select payment mode Card under payment details section. Invoice Date : 12/12,ä19 Cud Tat* for 6,500.00 Cad P ending Amount Rs 6.50000 Onn 5. Enter the invoice amount and click on Save/Save&Print button.
+===== p05 =====
+6. You will see green light and message (Insert/Swipe Card) on the Plutus device, Swipe the card. Version : 07.18 PINE Pvt. L rn. ingemco
+===== p06 =====
+7. 8. If asked to enter the PIN, request your customer to enter the card PIN to complete the transaction. After the transaction is complete, the transaction details are updated in HDPOS Smart.
+===== p07 =====
+9. Plutus device pints the card transaction receipt with invoice information on it. iöäGico • HDFC BANK HDFC BANK Sale : INR 'SOO. oo 10. You'll see the invoice saved with payment mode as Card. Also credit card slip saved in HDPOS, click on view button to get complete information of the card transaction, II. Go Credit Card Slips module to view the card transactions details
+===== p08 =====
+O etmi COO cs•d ECCRCC h Eoc u h 10 Cad Card tame On HDI-.coco€ APPROVED 548777—3401 xnx 88 2709752 HOE BANK COMMUNIZATION Mer:hnat Fu 1 cede HDPOS SmartV2 Tutorials JANAKPUR NEW DELHI OEL 01 120m s 4U1 Image: Details saved in HDPOS smart after successful transaction
+===== p09 =====
+HDPOS SmartV2 Tutorials Void Sale - Credit/Debit card refund (Sales Return using Pline Labs (Plutus device)) When you return an item purchased with a credit/debit card, the refund will generally posted to credit/debit card linked to original sales invoice. Note: You can issue a refund (by Card) only if sales invoice is fully paid by card. To issue a refund using the Sales Return feature, please follow these steps: l. Go to Sales Return module. 2. Click Add New Sales Return button. 00000 3. Select the Sales Invoice Number to issue a refund (Void Sale). O Cud O @ O O O O Sm 4. 5. unit Select the Item from sales invoice you wish return. If you wish to issue refund by card account, select payment mode Credit Card.
+===== p10 =====
+HDPOS SmartV2 Tutorials 6. Click Accept button to initiate the void sale (refund process). void for w.it„ unn Note: The refund will generally post to credit/debit card linked to original sales invoice.
+===== p11 =====
+HDPOS SmartV2 Tutorials 7. After the successful transaction, Plutus device pints the void sale transaction receipt with invoice information on it. HDFC BANK BASE ingenico

@@ -1,0 +1,49 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 1 of 3 
+ 
+ 
+ 
+To create an undelivered invoice, follow the steps below. 
+1. Run HDPOS smart. Click on the Set-Up button in the main screen. 
+ 
+ 
+ 
+ 
+ 
+ 
+2. Go back to main screen. Select items for invoice.  
+3. Click on Pay Now button. 
+How to create an undelivered invoice? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 2 of 3 
+ 
+ 
+ 
+4. Enter the amount to be paid. 
+5. Uncheck the  Goods Delivered checkbox. 
+6. Click on Save & Print or Save button. 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 3 of 3 
+ 
+ 
+ 
+7. You will see this sales invoice as shown below from Manage Sales Invoice screen. You can see the 
+status of invoice as “Not Delivered”. 
+ 
+ 
+ 
+ 

@@ -1,0 +1,2 @@
+===== p01 =====
+How to change the printer while checking preview of any report ? 1 . Go to Reports 2. Run the report. 3. A dialog box opens to set parameter values. 4. You will find an option there to select printer. Select the appropriate printer from the drop down and preview report.

@@ -1,0 +1,2 @@
+===== p01 =====
+How to check items whose stock is in negative ? I. Go to Set-Up —+ Manage Stock 2. Mark the checkbox 'Show Negative stock only' This will show only those items in grid whose stock is in negative.

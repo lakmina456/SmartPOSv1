@@ -1,0 +1,57 @@
+--- page 1 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 1 
+ 
+                                                                                                                                                 
+System email needs to be configured in HDPOS smart when you want a system email to be 
+sent from the application. 
+Below are the steps you need to follow: 
+1. Run HDPOS smart, from the main screen click on Set-Up. 
+ 
+ 
+2. From 4th page of Set-Up, click on Settings.  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+How to do system email setting in HDPOS smart? 
+
+--- page 2 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 2 
+ 
+3. From System Setting Screen, click on EMAIL SETTINGS. 
+ 
+ 
+4. From the Email Manager Setting screen, select ‘System Email’ and click on Edit email 
+setting. 
+ 
+ 
+ 
+ 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 3 
+ 
+5. In the Edit email settings screen : 
+a) Enter the User information. (Your name and email address). 
+b) In Logon Information enter the email address and password. 
+c) If you are using Gmail account, click on the radio button Using Gmail 
+Account.  
+d) Click on Update. 
+ 
+ 

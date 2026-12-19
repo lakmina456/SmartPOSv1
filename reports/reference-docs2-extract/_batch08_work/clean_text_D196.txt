@@ -1,0 +1,164 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 1 of 8 
+ 
+ 
+Appointment user fields are the user fields like (For Salon business: Room No, Accessories like Hair 
+Dryer, Manicure and Pedicure tools etc.,) (For Hotel business: Room No) that give extra information or 
+details regarding appointment.  
+To check the availability of Appointment user fields, follow the steps below. 
+Step1: Create Appointment User Fields. 
+Step2: Check the availability of Appointment User Fields. 
+Step1: 
+1. Run HDPOS smart. Click on the Set-Up button in main invoice screen. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+How to check availability of Appointment user fields? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 2 of 8 
+ 
+ 
+2. Go to 4th page. Click on Settings. Click on Appointment Fields. 
+ 
+3. In the Manage Appointment User Fields screen that  opens, click on Add Appointment User Field 
+button. 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 3 of 8 
+ 
+ 
+4. In the Add New Appointment User Field screen that opens, enter the required details. 
+a. Enter Field Name and select the Field Type. 
+b. Enter the Display Index and Check the checkbox ???Consider for Availability check???. 
+c. Click on Create. 
+ 
+5. Click on Close. 
+ 
+6. A Restart message will be shown to you as below. Click on Yes. The application will be restarted 
+and you will see the main invoice screen of HDPOS smart. 
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 4 of 8 
+ 
+ 
+7. Click on Set-Up and go to 4th page. Click on Appointment. Click on Add Appointment to create 
+new appointment or open any created appointment in Edit mode. 
+8.  In both modes, you will see the appointment user fields as shown below. 
+ 
+9. Click on 3-dotted button beside the user field, you will see a Manage User Field screen as below.  
+10. Click on Add User Field button . 
+ 
+ 
+ 
+ 
+ 
+
+--- page 5 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 5 of 8 
+ 
+ 
+11. You will see Add User field screen as shown below. Enter the value for user field. (In this 
+example, user field is Room Number). Click on OK. 
+ 
+12. Repeat Steps 10 and 11 to add values for user fields as many as you want. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 6 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 6 of 8 
+ 
+ 
+ 
+Step2: 
+13. Click on Add New Appointment button; enter the required details for appointment. Click on 
+View Availability button. 
+ 
+14. You will see the Appointment Availability screen,  
+??? 
+Select the user field for which you want to check availability. 
+??? 
+Enter the dates between which you want to check availability. 
+??? 
+Click on Check Availability. 
+??? 
+You will see all the slots that are available displayed in the grid below the user fields. As 
+shown below. 
+
+--- page 7 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 7 of 8 
+ 
+ 
+??? 
+If the checkbox ???Show Availability only if a complete time slot is available??? is checked, 
+then results will be displayed if any user field (in this example Room) is available in a 
+time slot mentioned while searching. 
+??? 
+Select any one available slot and click on OK. 
+ 
+15. A Confirm message will be shown to you as shown below. Click on Yes to populate the results. 
+Click on No, if you don???t want to populate. 
+ 
+16. The Room Number will be populated with the room number for which you searched 
+Appointment Availability and dates will be changed to selected appointment availability slot. 
+ 
+ 
+ 
+ 
+ 
+
+--- page 8 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 8 of 8 
+ 
+ 
+17. Click on Save. 
+ 
+18. The appointment will be created in the available slot. 

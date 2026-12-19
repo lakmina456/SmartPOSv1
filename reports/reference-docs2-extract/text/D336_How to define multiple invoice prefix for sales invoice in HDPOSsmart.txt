@@ -1,0 +1,69 @@
+--- page 1 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 1 
+ 
+  
+ 
+ 
+Invoice prefix is the prefix you define before invoice number. Example HYP-I0001 here “HYP-I” is a 
+prefix rest is the numbering which gets incremented by one.  
+However, you may need to have your invoices numbered in a different way. Steps for setting the 
+multiple prefixes are as follows:- 
+1. Run HDPOS Smart. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+How to define multiple invoice prefix for sales invoice in 
+HDPOS smart 
+
+--- page 2 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 2 
+ 
+2. Click on ‘Edit Document Number And Date’ link.  
+ 
+ 
+ 
+3. From here you can set your own prefix according to your requirement.   
+        
+4. From the ‘Edit Document Number and Date’ window enter the prefix in the prefix field and 
+click on Ok. 
+ 
+ 
+Note: You cannot set the prefix which ends by number. 
+ 
+ 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 3 
+ 
+5. Now you will see the invoice prefix is being changed as per the changes you made. In the 
+above example I have changed invoice prefix to ‘HD-I’ 
+Note: Each of the invoices prefixes you have its own number series. Here invoice prefix     
+‘HD-I‘will start with invoice number 0001 and ‘Hyp-I’will continue with the next number.  
+6. To change the invoice prefix for running invoice, Click on ‘Edit Document Number And Date’ 
+link and from ‘Edit Document Number And Date’ window choose the invoice the prefix 
+among the defined ones. 
+ 
+7. Click on Ok to set the invoice prefix for the running invoice. 
+ 
+ 
+ 
+ 

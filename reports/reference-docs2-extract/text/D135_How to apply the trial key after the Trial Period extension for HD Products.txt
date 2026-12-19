@@ -1,0 +1,97 @@
+--- page 1 ---
+ 
+ 
+ 
+HDPOS smart Tutorials 
+ 
+ 
+Hyper Drive Solutions Inc     |    Page 1 
+ 
+ 
+ 
+In this document, we will take you to the steps to apply the Trial Key after the Trial Period of the software 
+is extended. The steps will remain the same for all the HD Products. 
+To apply the Trial Key after the extension in HDPOS smart, follow the below steps: 
+ 
+1) Run HDPOS Smart V2. 
+2) You will see a ‘Trial Period Expired’ window as shown below. 
+ 
+ 
+3) For the Trial Key extension, you will have to send an email to Support@hyperdrivesolutions.com along 
+with the Computer ID displayed on the ‘Trial Period Expired’ window. 
+4) You will then receive a new Trial Key to your registered email address. 
+Note: The Trial Key can be extended only once for an account. 
+5) Go to C:\ProgramData\HDPOSsmartV2.SA and then rename HDPOSsmartV2.SA.Key file. 
+ 
+How to apply the trial key after the Trial Period 
+extension for HD Products? 
+
+--- page 2 ---
+ 
+ 
+ 
+HDPOS smart Tutorials 
+ 
+ 
+Hyper Drive Solutions Inc     |    Page 2 
+ 
+ 
+6) Now again run HDPOSsmartV2, you will then see the ‘Product Registration’ window. Fill up the details 
+and make sure you use the same registered email address. Click on the Register button. 
+ 
+ 
+7) You will then see ‘Email Registration Form’, enter the Trial Key that was received in your registered 
+email address for the Trial Period extension. Click on OK. 
+ 
+8) In the Continue Trial window, you will see the Trial Period of the software is extended. You can then 
+continue using the software till the Trial expiry date. 
+
+--- page 3 ---
+ 
+ 
+ 
+HDPOS smart Tutorials 
+ 
+ 
+Hyper Drive Solutions Inc     |    Page 3 
+ 
+ 
+ 
+ 
+Troubleshooting Folder Access: 
+ 
+1) In Step 5, if you cannot find the Program Data folder in your C drive then just copy-paste 
+C:\ProgramData\HDPOSsmartV2.SA in the search bar. 
+ 
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+HDPOS smart Tutorials 
+ 
+ 
+Hyper Drive Solutions Inc     |    Page 4 
+ 
+2) In Step 5 if you are unable to rename the HDPOSsmartV2.SA.Key file, just make sure you give full 
+access to HDPOSsmartV2.SA folder in Program Data. Right-click on the folder and then select the 
+Properties option. Go to the Security tab and then click on the Edit option. 
+ 
+In Permissions for HDPOSsmartV2.SA window, click on Add. 
+ 
+Enter the object name as Everyone and then click on OK. 
+ 
+
+--- page 5 ---
+ 
+ 
+ 
+HDPOS smart Tutorials 
+ 
+ 
+Hyper Drive Solutions Inc     |    Page 5 
+ 
+Select Everyone and then Tick all the checkboxes in the Allow section and click on OK. 
+ 
+You will now be able to rename the HDPOSsmartV2.SA.Key file. 

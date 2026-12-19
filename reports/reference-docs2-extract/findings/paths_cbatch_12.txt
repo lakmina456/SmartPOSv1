@@ -1,0 +1,54 @@
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D321_How to define BOM(Bill of Material) for an item_\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D321_How to define BOM(Bill of Material) for an item_\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D321_How to define BOM(Bill of Material) for an item_\c03.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D322_How to define collections for customers_\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D322_How to define collections for customers_\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D323_How to define employee expertise in HDSalon_\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D324_How to define free item offer using Item collections in HDPOS smart\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D325_How to define Graph in HDPOS Smart_\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D325_How to define Graph in HDPOS Smart_\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D325_How to define Graph in HDPOS Smart_\c03.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D325_How to define Graph in HDPOS Smart_\c04.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D326_How to define GST Cess Tax for Items with flat tax value in HDPOS smart_\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D326_How to define GST Cess Tax for Items with flat tax value in HDPOS smart_\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D327_How to define GST for Sales and Purchases with basic price range in HDPOSsmart\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D327_How to define GST for Sales and Purchases with basic price range in HDPOSsmart\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D328_How to define GST for supply of goods and services within a State (Intra_State)\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D328_How to define GST for supply of goods and services within a State (Intra_State)\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D329_How to define GST Tax Structure for Cess with flat tax value in HDPOS smart\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D330_How to define In State Out State Tax for Sales and Purchase at Item level in HDP\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D330_How to define In State Out State Tax for Sales and Purchase at Item level in HDP\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D331_How to Define Label Numbers for Opening Stock_\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D331_How to Define Label Numbers for Opening Stock_\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D332_How to define label numbers of your choice in HDPOS smart\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D333_How to define Leave Type in HDPOSsmart_\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D334_How to define loyalty program for customer collection in HDRestaurant\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D335_How to define loyalty program for customer group in HDRestaurant\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D336_How to define multiple invoice prefix for sales invoice in HDPOSsmart\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D337_How to define offer - Buy X get Y Free\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D338_How to define offer on item collections\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D338_How to define offer on item collections\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D339_How to define offer- Discount on Category Quantity per Quantity in HDRestaurant\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D340_How to define offers for selected customer collection\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D341_How to define Paytm as Payment Mode in HDPOS\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D341_How to define Paytm as Payment Mode in HDPOS\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D341_How to define Paytm as Payment Mode in HDPOS\c03.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D342_How to define penalty\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D342_How to define penalty\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D343_How to define salary deductions in HDPOSsmart\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D343_How to define salary deductions in HDPOSsmart\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D344_How to define tax structure on MRP\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D344_How to define tax structure on MRP\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D344_How to define tax structure on MRP\c03.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D344_How to define tax structure on MRP\c04.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D345_How to define tax structure using Basic Price after discount\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D345_How to define tax structure using Basic Price after discount\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D345_How to define tax structure using Basic Price after discount\c03.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D345_How to define tax structure using Basic Price after discount\c04.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D346_How to define tax structure using Basic Price before discount\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D346_How to define tax structure using Basic Price before discount\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D346_How to define tax structure using Basic Price before discount\c03.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D346_How to define tax structure using Basic Price before discount\c04.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D347_How to define the offer - Discount on Item\c01.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D347_How to define the offer - Discount on Item\c02.jpg
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\contacts\D348_How to delete a held GRN in HDPOS smart\c01.jpg

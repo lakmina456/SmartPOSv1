@@ -1,0 +1,14 @@
+===== p01 =====
+How to add item images Adding images to an item makes identification of the item quicker. Adding images is a very useful feature especially for garment industries, footwear shops etc. where you can easily identify if there is an item in stock with its image. Images are also useful when you want to get your shop online. It helps users quickly identify the item they are looking for. To add Images in HDPOS smart, follow the below steps 1. Run HDPOS smart 2 Click on Set-up button from Main Screen
+===== p02 =====
+HOPOS v2 Hyper Drive Grocery Store Steg 167, Hyper Drive lane, Sobha Apartment Road, Sarjapur ORR. Bellandur. Bangalore. Karnataka HOAdm : 01 - Price Item Na 3 Click on Items button. weight Dews Set-up o_oo
+===== p03 =====
+00000 Cub Cwt. Welcome to Set-Up Please select function from the side functions t 4 From Items screen, click on Add Item button.
+===== p04 =====
+000001 Cub Cwt. seen 24 Lett" Mont" Or genie ntr. T0003E 100037 Add New item screen, click on Add Image button to add an item image. 5 n the
+===== p05 =====
+Add C] guo [1 Bach CE*e @ O For Sde M RPI Sees uRP MRP) Select Item Photo screen will appear as shown below. Select the image and click on Open button to add the 6 item image.
+===== p06 =====
+ect Photo Organize Tutorials New folder Search Tutorials o Inheritance Polymorphism Shivani-organics translator Tutorials confirm-zero-sto ck-all-item.png corrected-stock- auantitv.pna File name: corn-flakes.png corn-flakes.png corrected-stocke Qpen corrected-stock- by-employee.pn corrected-stocks- bv-emolovee.on Cancel 7. The image will appear in the Add New Item Screen. Add item details like Item Name, Category and Price etc. and click on Create button to save the item with the image.
+===== p07 =====
+Add 24 Cm C] guo [1 Bach CE*e L Add @ O For Sde M RPI Sees uRP MRP) 24

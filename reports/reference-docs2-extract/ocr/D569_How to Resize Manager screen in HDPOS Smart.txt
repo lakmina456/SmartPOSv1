@@ -1,0 +1,4 @@
+===== p01 =====
+How to Resize my manager window size in HDPOS Smart? HDPOS smart Tutorials Following steps are to be followed to adjust manager window size in HDPOS Smart: 1. 2. Run HDPOS Smart. Click on Set-up button from Main Screen. Hype Drive & ! From Set-up window, click on the Arrow button to maximize the screen
+===== p02 =====
+HDPOS smart Tutorials This shows that manager window size gets adjusted and icons on left side get hide. 3. 4. If you want to minimize again, then click on the Arrow button to minimize the size again.

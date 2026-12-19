@@ -1,0 +1,16 @@
+===== p01 =====
+How to do partial sales return and issue store credit for balance amount? To do partial sales return and issue store credit for balance amount, follow the steps below. 1 Run HDPOS smart. Make a sales invoice by adding items to main screen. 2 Click on Pay Now button Hyper Drive Grocery Store Drive lane, SObha Sarjapur ORR, Bellandur , Bangalore, Karnataka HDpos—1 CRßS01 - gee unit with es_oo es.oo TOOu9 set-up , 252.00 3 Select the payment mode then, click on Add all Pending Amount button and then click on Save button.
+===== p02 =====
+252.00 252m Click on Set-Up button on the main screen. Date : to Cur— CGST82.5 COST e 6 sosT&2.5 Pe nding Amo Reeve 2.02 B. 95 2.02 e .95 252.00 0 00
+===== p03 =====
+HDPOS—t HDPOS v2 Hyper Drive Grocery Store Drive lane. Sabha Sarjapur ORR, Bellandur, Bangalore. Karnataka Total cnh : CRGSOI - Weight Quantity unit wish 5 From 1st page of Set-up select Sales Return
+===== p04 =====
+00000 Welcome to Set-Up Please select function from the side functions t 6 From Sales Return Manager screen, click on Add New Sales Return tool strip button. 00000
+===== p05 =====
+7. This will bring the below screen of New Sales Return. Warehouse: Enter the name of Warehouse into which the returned item stock should be moved. b. Invoice number : Select the Invoice Number for which you want to do the sales return. c. As you can see there are 3 items in original sales invoice. When you want to do partial sales return, that means only few items will be returned back Select those few items which you want to return them from Item Name field. d. Click on Customer link button to see the current Store Credit of the customer as shown below. You can see the Store Credit Balance as zero. Details sra 2YW2017 Äm2 Lay* e. Select the mode of return as Store Credit by selecting the radio button of Issue Store Credit f. Click on Accept button.
+===== p06 =====
+JM Z) SOB SMS Otv/weiqht A' 1.01 97.32 8. You can see the Sales Return entry created as shown below tz:l
+===== p07 =====
+00000 Hvp-SRoooos 03:25 2. 705.14 Jain 3SS.C•Z lain Singh 9, The Sales Return will be saved and balance amount will be saved as customer's Store Credit. To check this, go back to the main screen, and from the Customer field , enter the customer name and click on the Customer link button.
+===== p08 =====
+HDPOS va Hyper Drive Grocery Store Drive lane. Sabha Sarjapur ORR, Bellandur , Bangalore. Karnataka HDPOS—t : CRßS01 - Mote ["tads a Set-Up 0.00

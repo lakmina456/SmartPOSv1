@@ -1,0 +1,108 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart v2 Tutorials 
+ 
+ 
+ 
+ 
+To create and delete a Journal Voucher (JV) in HDPOS smart, follow the steps below. 
+ 
+1. Run HDPOSsmart. 
+2. From main screen click on Set-Up button. 
+ 
+ 
+3. From 2nd page of Set-Up click on FA transaction. 
+ 
+ 
+How to create and delete a journal voucher (JV)? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart v2 Tutorials 
+ 
+ 
+ 
+ 
+Create JV: 
+ 
+4. From Manage FA Transaction screen, click on Add FA transaction button to create a new JV. 
+ 
+ 
+ 
+ 
+ 
+5. You will get the screen of Add New FA transaction screen. 
+ 
+Select Business Location: Select the Business Location for which you want to create a JV. 
+ 
+Transaction Number and Date will be displayed. You can edit these details by double clicking on 
+them. 
+ 
+Transaction Amount: Enter the amount for how much you want to create a JV. 
+ 
+Select Credit Financial Amount: Select the amount from which you want to take the money 
+from. 
+ 
+If the selected account is a Petty Cash Account, then select Cash Register also. 
+ 
+Closing Balance: This will show the total amount in the selected account. 
+ 
+Cash Register Balance: This will show the amount in the selected Cash Register. 
+ 
+Select Debit Financial Account: Select the account to which you want to move the money. 
+ 
+Closing Balance: This will show the selected debit account‘s closing balance. 
+ 
+Narration: Enter any narration for the Jounal Voucher transaction that  you are creating. 
+ 
+Here you can enter the Transaction Amount and A/c details as you require. 
+ 
+Click on Save (F8) button. 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart v2 Tutorials 
+ 
+ 
+ 
+ 
+ 
+6. From Manage FA Transaction screen you can see that JV which has been created by you. 
+ 
+Delete JV: 
+7. To delete the journal voucher select the JV which you want to delete and click on Delete FA 
+transaction button on tool strip. 
+8. You will get the confirm message box. 
+9.  Click on Yes button. 
+10. The created JV will be deleted along with its related FA transactions. 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart v2 Tutorials 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 

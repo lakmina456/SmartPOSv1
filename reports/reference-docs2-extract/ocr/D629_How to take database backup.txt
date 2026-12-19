@@ -1,0 +1,2 @@
+===== p01 =====
+How to take database backup ? l. Go to Set-Up 2. Backup Database 3. Select the path where you want to save the backup, enter the name for backup file and click on 'Save'.

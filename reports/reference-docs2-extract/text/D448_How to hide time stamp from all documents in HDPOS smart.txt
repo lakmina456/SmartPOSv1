@@ -1,0 +1,84 @@
+--- page 1 ---
+                                                         
+ 
+ 
+ 
+ 
+In HDPOS smart, wherever you h
+documents like sales invoice, rec
+you do not want to see the time
+1. Run HDPOS smart. Click on S
+ 
+2. From 1st page of Set-Up, clic
+and time of every invoice ma
+How to hide time stamp fr
+smart? 
+    
+      Hyper Drive Information Technologies Private Lim
+have date field, you can also see the time associa
+ceive item entry, purchase return, sales return, F
+ for all documents in HDPOS smart, follow the be
+Set-Up button on the main screen. 
+k on Sales Invoice. You can see the Sales Invoice 
+ade. 
+rom all documents in HDPOS 
+ 
+ 
+ 
+   HDPOS smart Tutorials 
+mited     |    Page 1 of 3 
+ated with it in all 
+FA transactions etc. If 
+elow steps: 
+ 
+are showing the date 
+ 
+
+--- page 2 ---
+                                                         
+ 
+ 
+3. From 4th page, click on Settin
+ 
+4. From Date Format Settings 
+ 
+5. Select No Time value from t
+    
+      Hyper Drive Information Technologies Private Lim
+ngs. From System Settings screen, click on Date F
+screen, click on Time Format drop down menu b
+ 
+he drop down list.  Click on Apply. 
+      
+ 
+ 
+ 
+   HDPOS smart Tutorials 
+mited     |    Page 2 of 3 
+Format. 
+ 
+button. 
+
+--- page 3 ---
+                                                         
+ 
+ 
+      
+ 
+6. Go back to Sales Invoice from
+of invoices. 
+7. This no time setting will be a
+ 
+    
+      Hyper Drive Information Technologies Private Lim
+ 
+m 1st page of Set-Up to see the sales invoices are
+applied to all documents that get created in HDPO
+ 
+ 
+ 
+   HDPOS smart Tutorials 
+mited     |    Page 3 of 3 
+ not showing any time 
+ 
+OS smart. 

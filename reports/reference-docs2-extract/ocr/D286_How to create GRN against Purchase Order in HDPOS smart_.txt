@@ -1,0 +1,12 @@
+===== p01 =====
+How to create GRN against Purchase Order in HDPOS smart? To create a GRN against a purchase order, you need to follow the steps as mentioned below: 1. Run HDPOS smart and click on the Set-Up button. Hyper Drive Grocery Store Site* 167 Drive Lane Sobha Apartment Road, ORR. Karnataka : CRGSOI - a He 2. Ga to the 2nd page of the Set-Up screen and click on the Purchase Orders Icon
+===== p02 =====
+00000 9 Welcome to Set-Up Please select function from the side functions t 3. From the PO Manager screen, click on the Create PO button found on the top of the screen. 00000 Ili a
+===== p03 =====
+4. Now the New General PO Screen will appear as shown below in which, you need to enter the details for Select Business Location. Supplier details and Deliver Location details. Select the items to place the order using the Barcode or Item name or Search code. 5. Enter the Paid Qty'Weight and click on Save PO 22—1 ' Qtv/we'oht sra T. SMS To 0M weight 6. Now go to the 1st page of Set-Up screen and then click on the GRN icon. Click on the Add Simple GRN' button on the top of the screen as shown below
+===== p04 =====
+GRN 00000 : 07'WZIS ovovaot7 019 687 692 7. From Add GRN screen, check the checkbox Receive Items with existing Purchase Order 8, Enter the PO Number or select Purchase Order number by clicking on the 3-dotted button or drop down. Click on Add All Items.
+===== p05 =====
+New GRN GRN GST Save 2 m L" pa.d Quantity g You can now see the Purchase Order Items that has been added. You can also change the Item Received Paid Qty/Weight if you have received less than the order quantity. The pending quantity of the Items can be received later with the same steps.
+===== p06 =====
+New GRN GST Save 2 m L" pa.d Quantity T00002 Zespri Zespr 86m 21.00 31.25 22.32

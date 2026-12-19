@@ -1,0 +1,43 @@
+--- page 1 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 1 
+ 
+ 
+ 
+To add an item in HDPOS for which you do not maintain stock, please follow the below steps: 
+1. Run HDPOS smart.  
+2. From Main Screen, click on Set-Up button. 
+ 
+ 
+3. Click on Items from 1st page of Setup screen. 
+ 
+How to add an Item in HDPOS smart for which you 
+do not maintain stock? 
+
+--- page 2 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 2 
+ 
+4. Click on Add Item tool strip button. 
+ 
+ 
+5. Enter all the required details.  Select the service item check box; enter the sales price and 
+MRP. Click on create. 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 3 
+ 
+6. In Manage items window you can see the item which you have created with the category 
+name. 
+ 

@@ -1,0 +1,29 @@
+--- page 1 ---
+Sometimes customers purchase many items and later want to return some of items they purchased. To make a
+Partial Sales Return, follow the steps below.
+1. Run HDPOS smart.
+2. Click on Set-Up button on the main screen.
+3. From 1st page of Set-Up select Sales Return.
+How to do a Partial Sales Return?
+
+--- page 2 ---
+4. From Sales Return Manager screen, click on Add New Sales Return tool strip button.
+
+--- page 3 ---
+5. This will bring the below screen of New Sales Return.
+a. Warehouse: Enter the name of Warehouse into which the returned item stock should be moved.
+b. Invoice number: Select the Invoice Number for which you want to do the sales return.
+c. As you can see there are 6 items in original sales invoice. When you want to do partial sales return, that means
+only few items will be returned back. Select those few items which you want to return them from Item Name
+Õeld.
+d. Select the mode of return through which you will give the cash back to customer. For e.g. I selected radio
+button of Return Cash.
+e. Click on Accept button.
+6. A conÕrmation message will be shown to you asking whether to continue or not. Click on Yes.
+
+--- page 4 ---
+7. A message box will appear with refundable amount. Click on OK.
+8. In Sales Return Manager screen you can see the Sales Return transaction details.
+ 
+
+--- page 5 ---

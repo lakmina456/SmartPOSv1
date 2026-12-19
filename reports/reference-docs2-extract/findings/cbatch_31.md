@@ -1,0 +1,175 @@
+# cbatch_31 visual findings
+
+Investigation only. Every page image for D491 through D497 was opened (full page JPG), including the blank last page of D497. Live original and SmartPOS were not opened.
+
+## D491 How to make an invoice for weighing scale item by entering its price instead of weight
+- pages looked: 4/4
+- contacts: 1
+- topics: WEIGHING_SCALE, SALES_INVOICE, ITEM_MANAGER
+- Printed title: How to make an invoice for weighing scale item by entering its price instead of weight in HDPOS smart?
+- To make an invoice for weighing scale Item by entering its price instead of weight, follow the below steps.
+- 1. Run HDPOS smart. Click on the Set-Up button in the main screen. Sample Hyper Drive Super Market, Invoice # Hyp-I00009, Date 03/05/2018, Login HDAdmin, Cash Register 01 - Manager's Drawer. Total 0.00.
+- 2. Go to 1st page. Click on Item. From the Manage Items screen, click on Add Item button. Category list: Show All, Fruits & Vegetables, Grocery & Staples, House Hold, Personal Care. Items columns Item Name, Barcode, Search Code, MRP, Sales Price, Sales Measuring Unit. Rows include BAR Soap Granules 200 gm T00097 40.00 40.00 Qty; Calibrated Atta Multigrains, 5 kg Pouch T00105 255.00 255.00 Qty; Aashirvaad Atta Gold 5 Kg(with Wheat) Pouch T00106 400.00 322.00 Qty; Amul Cooking Butter, 500 gm Carton T00029 195.00 195.00 Qty; Amul Pure Ghee, 1 lit Tin T00104 395.00 395.00 Qty; Amul Milk Fat Low Fat, 1 lt Box T00030 190.00 185.00 Qty; B Natural Gauva(Sheik, 1 Ltr Box T00203 360.00 360.00 Qty; B B Popular Kabuli Channa, 200 gm Pouch T00096 30.00 25.00 Qty; B B Popular Raw Peanuts/Mungaphali, 200 gm Pouch T00095 30.00 28.00 Qty; B B Royal Premium,100gm Pouch T00115 140.00 135.00 Qty. Total Records : 5. Showing 21 Records. Next Page.
+- 3. Give details for weighing scale item. Check the checkboxes "Is Measured at the time of sale" and "Weighing scale used while selling". If you are using Phoenix weighing scale check the "Use Phoenix Weighing Scale" checkbox also. Give other details of the item and click on Create.
+- Add New Item sample: Barcode W00001, Define my own, Name Tomato, Item Unique Name Tomato, Item Group Name Tomato, Regional Language, Category Fruits & Vegetables, Is Active, Not For Sale, Is Purchased, Is Service Item, HasBOM, Is Auto Make, Is Auto Break, Is Sortable Item, Has Manual Batch, Has Auto Batch, Is Gift Card, Has Expiry, Need To Print Barcode Sticker, Has Label, Is Measured at the time of sale checked, Use Measuring denomination, Weighing scale used while selling checked, Is a Kit, Only For Online Shop, Not For Online Shop, Allow to purchase on eShop when not in stock, Tax Detail, Tax paid while purchasing, Tax collected while selling, My Sales Price Includes Tax checked, Phoenix Weighing Scale Settings: Use Phoenix Weighing Scale checked, Item code in Phoenix weighing scale 1, Measured in Qty, Weighing scale gram - grams. Packaging Purchase Measuring Unit Kg, Sales Measuring Unit Kg, Purchase unit is equal to 1 Sales Units. Pricing Last Purchase Unit Price 30.00, Sales Price Before Tax 40.00, Sales Price (My MRP) 40.00, MRP (Printed MRP) 40, Add Item Price. Opening Stock Add Opening Stock Kg. Buttons Create & Clone (F6), Create & Continue (F7), Create (F8), Cancel.
+- 4. Go back to main screen. Select the weighing scale item which you created to add it to Sales invoice. You will see a screen Get Weight. Dialog Get Weight: Code W00001, Name Tomato, Unit Price 40.00, Enter Weight blank Kg, Price For Weight 0.00, OK.
+- 5. Enter the Price for how much you want to invoice in the Price For Weight textbox. The weight will be calculated automatically. Click on OK. Note: If you enter the weight of item, the price will be calculated automatically. Filled Get Weight: Enter Weight 1.25 Kg, Price For Weight 50, OK.
+- 6. The item will be added to the invoice. Click on Pay Now button. Invoice row W00001 Tomato 1.25 Kg 40.00 / 50.00. Total 50.00, Discount Amount 0.00, Quantity Total 1, Customer Sri Vani, Sales Executive Shankar Vasudev.
+- 7. From Pay Now screen, enter the amount and click on Save Invoice. Pay Now: Invoice Number Hyp-I00009, Invoice Date 03/05/2018, Customer Sri Vani, Sales Executive Shankar Vasudev, Customer Email vani@abc.com, Customer Mobile Number 9100000013, Available Credit Limit 0.00. Total Before roundoff 50.00, Roundoff Amount 0.00, Total 50.00, Quantity Total 1, Number of Items 1, Discount Included 0.00, Tax Included 0.00. Amount Received 50.00, Pending Amount 0.00, Cash 50.00, Total Received Amount 50.00, Returnable Balance 0.00, Total Commission Expense 0.00. Buttons Save & Print Estimate (F11), Save Estimate (F12), Save & Print Booking (F6), Save Booking (F7), Save & Print Invoice (F5), Save Invoice (F8), Cancel. The arrow on page 4 points at Save & Print Invoice (F5). Step 7 text says Save Invoice.
+- unread: none
+
+## D492 How to make an invoice with your choice of invoice number and date
+- pages looked: 3/3
+- contacts: 1
+- topics: SALES_INVOICE, DOCUMENT_NUMBER, DATE
+- Printed title: How to make an invoice with my choice of Invoice Number and Date?
+- In many situations while billing you need to make an invoice with your choice of Invoice number and Date. In HDPOS smart you can change Invoice number and Date very easily and make an invoice of your choice.
+- Follow the given below steps to change the invoice number and date.
+- 1. Run HDPOS smart.
+- 2. At the top of the Main Invoice screen you will see 'Invoice#' and 'Date'. Sample HDIT Variety Store, Invoice # hyp-I00029, Date 15/05/2014, Login HDAdmin, Cash Register 01 - Manager's Drawer. Total Rs. 0. Zoom callout shows Invoice # hyp-I00029 and Date 15/05/2014.
+- 3. Double click on either Invoice number or date. This will open Edit Document Number And Date window as shown below. Dialog: Prefix hyp-, Number 29, Change Number unchecked, Change Date unchecked, date line 15/05/2014 04:54 PM, Sample Code hyp-I00029, OK, Cancel.
+- 4. Check on the Change Number and Change Date checkboxes.
+- 5. Enter the Invoice number and Date of your choice and then click on OK button. Page 3 screenshot: Prefix hyp-I, Number 221, both Change Number and Change Date checked, date line 15/05/2014 04:54 PM, calendar May, 2014 with day 15 highlighted, Today 5/15/2014, OK, Cancel. Main screen behind still shows Invoice # hyp-I00029 and Date 15/05/2014.
+- Footer mismatch: Page 1 of 1, Page 2 of 1, Page 3 of 1. PDF has 3 pages.
+- unread: none
+
+## D493 How to make an Invoice with Zero Booking Amount in HDPOS smart
+- pages looked: 6/6
+- contacts: 2
+- topics: ADVANCE_BOOKING, INVOICE_SETTINGS, ZERO_AMOUNT
+- Title: How to make an Invoice with Zero Booking Amount in HDPOS smart?
+- You can take orders from your customers and make invoices with zero booking amounts.
+- To make an Invoice with Zero Booking Amount in HDPOS smart follow the below steps:
+- 1. Run HDPOS smart. From main page, click on Set-Up button. Sample Hyper Drive Grocery Store, Invoice # Hyp-I00023, Date 13/06/2019, Login HDAdmin, Cash Register CRGrocery-01 - CRGrocerySto. Total 0.00.
+- 2. From 4th page of Set-Up click on Settings. From System Setting screen click on Invoice. Settings page 4 tiles include Settings, Estimates, Deliveries, Data Move..., Make Plans, Customer It..., Customer R..., SMS, Databases, Access Req..., Schedules, Tax Structu..., Companies, CR Sessions, Balance Sh..., Wish Lists. Settings tiles include Invoice, Printer, Currency, Technical, General, Date Settings, Backup, Email, Weighing Scale, Code Format, FA Fields, Item Fields, Customer Fields, Supplier Fields, Customer Item Fields, Rearrange, Cloud Settings, Pole Display, User Interface, Online Shop, FA Setting, Category Tree, SMS Settings, Appointment Fields, Additional Licenses, Employee Fields, Time Token.
+- 3. From Invoice Settings screen, under Totals section, check the "Allow Advance Booking Document with Zero Booking Amount" checkbox.
+- 4. Click on Apply button.
+- Invoice Settings Page1 / Page2 / Customer Display Settings. Totals section: Allow Invoice OR Advance Booking with Zero Grand Total unchecked; Allow Advance Booking Document With Zero Booking Amount checked. Other visible settings: Show warning for negative stock checked; Show warning when sales price is less than purchase price checked; Show warning when item expiration date is earlier than today; Always ask for quantity once item is added to the invoice; Always ask for price change once item is added to the invoice; Mark price down by % by default; Ask For Print Format And Printer On Every Print; Ask For Email Template On Every Send Email to Customer; Ask For Hold Note; Change Price On Enter Key; Accept Search Code in Item Name; Accept Barcode in Item Name; Warn when item not found on POS Main; Number of invoices to print 1; Number of Customer Receipts to Print 1; Search with Stock Settings; Is Customer Mandatory; For Selected Cash Register; Use Customer Group Price checked; Email Invoice to Customer; Always Send Email; SMS Invoice To Customer; Collect Credit Card and Food Coupon Commission Expense from Customer; Show Offer Details unchecked; Show Hold Note Panel unchecked; Show Dining Table Panel unchecked; Mark Table as Available On Invoice Complete. Invoice Screen Grid: Show Measuring Unit Column checked, Show Item Description in Column, Show MRP Column, Show Item Images in Main Invoice Screen. Payment Settings: Default payment mode Cash, Show Returnable Amount PopUp checked, Close Returnable Amount Popup After Printing Invoice From PayNow, Round off Invoice amount to nearest 0.01, Apply Additional Tax, Default Additional Tax, Apply Additional Charges, Use Finance Agency checked. Invoice Express Pay Settings: Show Express Pay Button checked, Show Invoice Express Pay Warning checked, Print Invoice In Express Pay checked, Default payment mode of Express Pay Cash, Ask for payment mode in Express Pay, Show Express Pay Returnable Amount PopUp checked. Apply, Cancel.
+- 5. Go back to main page of HDPOS smart and make an invoice and click on Pay Now button. Invoice # Hyp-I00023, Date 25/06/2019. Rows T00007 Zespri Apples 4 Pc 64.00 / 256.00; T00071 24 Letter Mantra Organic Corn Flakes 1 Qty 149.00 / 149.00. Total 405.00, Discount Amount 0.00, Quantity Total 5, Customer Shanti Vishwa, Sales Executive Sihan Vemula.
+- 6. From Pay Now screen click on Save Booking (F7) button. Pay Now Invoice Number Hyp-I00023, Invoice Date 25/06/2019, Customer Shanti Vishwa, Sales Executive Sihan Vemula, Customer Email shantiVV@xyz.com, Customer Mobile Number 1100000013, Available Credit Limit 0.00. Total Before roundoff 405.00, Roundoff 0.00, Total 405.00, Quantity Total 5, Number of Items 2, Discount Included 0.00, Tax Included 34.52. Tax Details CGST@2.5 3.55, CGST@6 13.71, SGST@2.5 3.55, SGST@6 13.71. Amount Received blank, Pending Amount 405.00, Total Received Amount 0.00, Returnable Balance 0.00, Total Commission Expense 0.00. Arrow points at Save Booking (F7).
+- 7. Enter the delivery date and delivery mode. If you want to give the item on exact date, then check the checkbox Exact Date. Click on OK. Page 5 does not show the Advance Booking Delivery Details dialog.
+- 8. You can check this advance booking document from 5th page of Set-Up by clicking on Advance Booking.
+- 9. From Manage Advance Booking screen, you can see that invoice has been saved here. Advance Bookings: Creation From Date 25/06/2019, Creation To Date 25/06/2019, Show In Date Range unchecked, Show Deliveries of Date 25/06/2019, Apply Delivery Date unchecked, On Exact Date unchecked, Show only Open Booking Documents unchecked. Columns Advance Booking Number, Is Closed, Is Cancelled, Deliver By Date, Advance Booking Date, Grand Total, Tax GT. Rows Hyp-AB00003 No No 25/06/2019 03:49 PM 25/06/2019 03:47 PM 405.00; Hyp-AB00002 No No 27/06/2019 02:04 PM 25/06/2019 02:01 PM 330.00; Hyp-AB00001 Yes No 25/06/2019 12:57 PM 25/06/2019 12:53 PM 181.00. Total Records : 3. Page 5 tiles: Dining Tables, Appointments, Coupons, Penalties, Salary Rules, Supplier Ch..., Salary Stat..., Event Logs, Finance Ag..., Exchange R..., Collections, Packages, Credit Note, Graph, Time In Tim..., Advance B...
+- Step 5 calls the document an invoice. Step 6 saves it with Save Booking (F7), and the manager lists Advance Booking Number, not an invoice number.
+- unread: none
+
+## D494 How to make and convert an appointment into a sales invoice
+- pages looked: 7/7
+- contacts: 2
+- topics: APPOINTMENTS, SALES_INVOICE
+- Title: How to make and convert an appointment into a sales invoice?
+- 1. Run HDPOS smart. Click on Set-Up. Sample HD Beauty Salon, Invoice # HDBS-I00001, Date 24/05/2019, Login HDAdmin, Cash Register 01 - Manager's Drawer. Total Before Discount 0.00, Discount Amount 0.00, Total 0.00, Quantity Total 0.
+- 2. From 5th page of Set-Up, click on Appointment. The page 2 tile caption is Appointments. Side tiles also include Dining Tables, Coupons, Penalties, Event Logs, Finance Ag..., Exchange R..., Collections, Packages, Credit Note, Supplier Ch..., Graph, Time In Tim..., Advance B... Welcome to Set-Up. Please select function from the side functions to
+- 3. From Appointment Manager, click on Add Appointment button. Appointments manager: Start Date 24/05/2019 12:00 AM, End Date 24/05/2019 11:59 PM, Business Location, Customer, Supplier, Employee, Show Only Cancelled, Show Only Visits, Show Completed Only, Show Cancelled Also, Show Appointment without Visit Only. Columns Appointment Date, Duration, Appointment Title, Customer, Customer Mobile Number, Employee, Appointment Sys Status. Total Records : 0. Tool strip icons include add, delete, edit, view, Create Invoice.
+- 4. In the Add Appointment screen that got open, enter the required details. Click on Save. Add Appointment: Select Business Location HD Beauty Salon, Appointment Number HDBS-AP00002, Date 24/05/2019, Appointment Title blank, Start Date 26/05/2019 06:00 PM, End Date 26/05/2019 07:00 PM, Duration 1 hrs 0 mins, Search Code blank, Employee blank, Customer Swathi, Spplier, User Field List, Notes, Pick Message, Item associated with appointment Barcode / Item Name / Search Code. Grid rows 1 French Manicure T00098 Quantity 1.00; 2 French Pedicure T00099 Quantity 1.00. Send Email, Send SMS, Add User Fields, Save & Print(F5), Save (F8), Cancel.
+- 5. You can see the added appointment as shown below. Select it and click on Create Invoice button. Manager row 26/05/2019 06:00 PM, 1 hr, title blank, Swathi, 9097969594, Employee blank, Pending. Total Records : 1. Arrow points at a tool-strip icon.
+- 6. You can see the items associated with appointment are added to the sales invoice. You can add more items to the invoice if you want. You can also see the customer name and employee name that were specified while creating the appointment are added to the sales invoice automatically. Invoice # HDBS-I00002, Date 24/05/2019. Rows T00098 French Manicure 1 Qty 490.00 / 490.00; T00099 French Pedicure 1 Qty 610.00 / 610.00. Total Before Discount 1,100.00, Discount Amount 0.00, Total 1,100.00, Quantity Total 2, Customer Swathi, Sales Executive blank. Employee was blank on Add Appointment and on the manager row, so the screenshot does not show an employee name copied to Sales Executive.
+- 7. Click on Pay Now. Enter the amount to be paid. Click on Save. Pay Now Invoice Number HDBS-I00002, Invoice Date 24/05/2019, Customer Swathi, Sales Executive blank, Customer Mobile Number 9097969594, Available Credit Limit 50.00. Total Before roundoff 1,100.00, Roundoff 0.00, Total 1,100.00, Quantity Total 2, Number of Items 2, Discount Included 0.00, Tax Included 0.00. Amount Received 1100.00, Pending Amount 0.00, Cash 1,100.00, Total Received Amount 1,100.00, Returnable Balance 0.00. Arrow points at Save Invoice (F8).
+- Step 2 says Appointment. The page 2 tile is Appointments.
+- unread: none
+
+## D495 How to make bulk changes to items in HDPOS smart
+- pages looked: 9/9
+- contacts: 3
+- topics: ITEM_MANAGER, EXCEL_IMPORT, BACKUP
+- Title: How to make bulk changes to items in HDPOS smart?
+- To make bulk changes to items in HDPOS smart, follow the steps below :
+- Step-1: Export items.
+- Step-2: Make Bulk Changes.
+- Step-3: Upload Items.
+- Step-1: Export Items -
+- 1. Run HDPOS smart. Click on Set-Up. Sample Hyper Drive Electricals, Invoice # Hyp-I00011, Date 29/05/2019, Login HDAdmin, Cash Register 01 - Manager's Drawer. Total 0.00.
+- 2. From 1st page of Set-Up, click on Items. Page 1 tiles: Items, GRN, Manage Stock, Transfer Stock, Cash Registers, Sales Invoices, Customers, Receive Payme..., Suppliers, Make Payments, Business Loca..., Employees, Sales Returns, Access Rights, Reports, Barcode Printing.
+- 3. In Items screen that opens, you can see all items of HDPOS as shown below.
+- a. If you want make changes to all items make sure you check Show All checkbox.
+- b. Click on Export Item List to Excel button.
+- Page 4 Items screen: Show All checked. Show Inactive Items Only, Show Images, Show Purchase Price unchecked. Category list: Show All, Cards, Films, Lightings, Switches. Items columns Item Name, Barcode, Search Code, MRP, Sales Price, Sales Measuring Unit, Purchase Measuring Unit. Rows include Beckett U018003-ORB 12-Light Bath Vanity T00033 7,600.00 7,600.00 Qty Qty; ceiling fan T00042 2,000.00 2,000.00 Qty Qty; Crompton Windflo 12" Blue Wall Fan T00002 2,000.00 2,000.00 Qty Qty; Crompton Windflo 12" White Wall Fan T00029 2,123.23 2,123.23 Qty Qty; Finolex 1.5mm 270mtr FRLS House Wire Black T00027 4,155.00 4,155.00 Qty Qty; Finolex 1.5mm Wire Black T00037 17.00 17.00 meter Qty; Finolex 1.5mm Wire Red T00038 17.00 17.00 meter Qty; Finolex 16mm 100m Black Flexible Wire T00021 12,650.00 12,650.00 Qty Qty; Finolex 16mm Red 100m Flexible Wire T00025 12,650.00 12,650.00 Qty Qty; Finolex 4mm 180mtr FRLS House Wire Yellow T00014 6,360.00 6,360.00 Qty Qty; Havells 1.5mm Wire Yellow T00040 20.00 20.00 meter Qty. Total Records : 5. Showing "18" Records. Next Page. Buttons Backup Database, Restore Database, Dashboard, Go Back To Main Screen, About Us.
+- Note: If you want make changes to particular category items then uncheck the Show All checkbox and select that category. Click on Export Item List to Excel button.
+- 4. On clicking Export Item List to Excel button -
+- a. All the items' along with their details will be exported to an excel file
+- b. A screen will be shown to you to save this excel file.
+- c. Choose a folder and enter a name for excel file. Click on Save.
+- Save As folder Documents \ HDPOS \ Export-items. File name Item List.xlsx. Save as type Excel Workbook(*.xlsx). No items match your search. Save, Cancel.
+- 5. A success message will be shown to you as below with the location of file where it got saved.
+- Success: 'Item List' was saved successfully as "C:\Users\Mani\Documents\HDPOS\Export-items\Item List.xlsx". OK.
+- 6. Click on OK.
+- Step-2: Make Bulk Changes -
+- 7. The excel file will open. Make all changes as required.
+- For Example: In this excel file,
+- a. Changed barcode for Crompton Windflo 12" Blue Wall Fan from T00002 to T00200
+- b. Changed Item Name for ceiling fan to Crompton Ceiling Fan
+- c. Changed Sales Price and MRP for an item barcode T00022 from 6250 to 7000.
+- d. Added a new item with name Anchor by Panasonic
+- f. Save the excel file and close it.
+- Page 6 Excel grid is small. Highlighted cells show barcodes including T00029 and T00200, names including Crompton Windflo 12" White Wall Fan and Crompton Ceiling Fan, category Fans, and a final yellow row that includes Anchor by Panasonic. Example letter e is missing. Example c barcode T00022 is not visible in the Items screenshots of this PDF.
+- Step-3: Upload Items -
+- 8. From Items screen, click on Upload Items button. Items grid still shows T00002 Crompton Windflo 12" Blue Wall Fan and ceiling fan before import.
+- 9. A warning message will be shown to you as below.
+- Warning: This functionality makes bulk changes to your data. We suggest that you backup your database before making bulk changes to your data. Do you want to backup your database now? Yes, No, Cancel.
+- 10. Click on Yes to take a back up of your database.
+- a. A screen will be shown to you to save this back up file.
+- b. Choose a folder and enter any name for back up file. Click on Save.
+- Save Database backup file as folder This PC \ Desktop \ Backup. File name 16th-may-backup. Save as type Database Backup Files (*.bak). Save, Cancel.
+- c. A message will be shown to you as database back up gets completed. Click on OK.
+- Success: Database is backed up successfully. OK.
+- 11. Import Data for Items screen will open. Select the saved excel file of items by clicking on three dotted button beside Select File field. Then click on Start Import button.
+- Import Data for Items: You can create many items in the system by uploading a Microsoft EXCEL file. If you do not have Excel installed, you can upload a text file with values separated by '|' characters. For Excel 2007 and later versions click on. For Older versions of Excel click on. For complete help on upload data columns. For '|' separated values in a text file click on. Select File C:\Users\Mani\Documents\HDPOS\Export-items\Item List.xlsx, Start Import. Do not Create new Suppliers checked. Allow Special Characters in Barcode unchecked. Do not Create new Warehouses checked. Ignore Errors and Import valid records (In case of errors Stock will not be created.) unchecked.
+- 12. All items will be validated and then will get updated. A success message box will be shown to you as below.
+- Import: Import of "C:\Users\Mani\Documents\HDPOS\Export-items\Item List.xlsx" is completed successfully. OK.
+- 13. You can see all the items got updated successfully with all changes what you made in excel file.
+- Page 9 log lines include: Line No: "26" Item: "Norisys Cube 16A Switch" updated successfully; Line No: "27" Item: "Philips Tornado 5W E-14 CFL" updated successfully; Line No: "28" Item: "Standard Sailor 18" White Wall Fans" updated successfully; Line No: "29" Item: "Standard Stellar 48" Pearl Brown Ceiling Fan" updated successfully; Line No: "30" Item: "Standard Stellar 48" Pearl Ivory Ceiling Fan" updated successfully; Line No: "31" Item: "Standard SWIFT 16ft 16" Red Wall Fans" updated successfully; Line No: "32" Item: "Syska 9W LED Batten" updated successfully; Line No: "33" Item: "Table Fan" updated successfully; Line No: "34" Item: "Tisva Calligo CP13001 13 Lamps Chandeller" updated successfully; Line No: "35" Item: "Tisva Feyyo CP5008 5 Lamps Chandeller" updated successfully; Line No: "36" Item: "Usha Crisp Air 250mm White Exhaust Fan" updated successfully; Line No: "37" Item: "Usha Turbo Jet 300 Black Exhaust Fans" updated successfully; Line No: "38" Item: "USHA Vetra 42" Metallic Pearl Ivory Ceiling Fan" updated successfully; Line No: "39" Item: "Usha Vetra 48" Brown Ceiling Fan" updated successfully; Line No: "40" Item: "Venta UV1 351 Black Exhaust Fans" updated successfully; Line No: "41" Item: "Vents VVR 230 White Ventilation Fan" updated successfully; Line No: "42" Item: "Warrenty Card" updated successfully; Line No: "43" Item: "Wipro 35W 4Pin PL1 CFL" updated successfully; Line No: "44" Item: "Wipro 9W LED Bulb" updated successfully. Status line: Import of "C:\Users\Mani\Documents\HDPOS\Export-items\Item List.xlsx" is completed successfully.
+- 14. Close this screen.
+- 15. You can see all items with updated data.
+- Page 9 does not show the updated Items list. The log line for line 26 uses updated successfully even though the example changes were barcode, name, price and one new item. The PDF does not show a created line for Anchor by Panasonic.
+- unread: none
+
+## D496 How to make changes in an existing Sales Invoice
+- pages looked: 5/5
+- contacts: 2
+- topics: SALES_INVOICE, EDIT_INVOICE
+- Title: How to make changes in an existing Sales Invoice?
+- Sometimes after creating an invoice you may need to make edit the invoice without changing the Invoice Number. In such cases HDPOS smart provides you the facility to edit a saved Invoice.
+- Here is what you would need to do, to edit an existing invoice.
+- 1. Run HDPOS smart.
+- 2. From Main Invoice screen select Set-Up. Sample HDIT Varitey Store, Invoice # hyp-I00005, Date 11/03/2014, Login HDAdmin, Cash Register 01 - Manager's Drawer. Total 0.00.
+- 3. From 1st page of Set-Up select Sales Invoice.
+- Manage Sales Invoice first screenshot on page 2: Invoice HDI-I00023 and nearby rows. Columns Business Location, Invoice Number, Estimate Doc Number, Invoice Date, Customer Name, Grand Total, Total Item Qty. Status line Total Records : 0. Button label Feedback is visible. The second screenshot is labelled Manage Sales Invoice in the step text; the window title is Manage Sales Invoice.
+- 4. From 'Manage Sales Invoice' screen select the invoice you want to edit and click on 'Edit Sales Invoice' option from the tool strip. Selected row HDIT Varitey Store, HDI-I00001, 23/05/2014 03:12 PM, Priya Sahas, Rs. 2,250.00, 3. Other visible rows include HDI-I00016 23/05/2014 03:09 PM Customer 18 3,000.00; HDI-I00015 23/05/2014 02:53 PM Customer 18 50.00; HDI-I00014 23/05/2014 02:51 PM Customer 18 25.00; HDI-I00013 23/05/2014 02:49 PM Customer 18 2,000.00; HDI-I00012 23/05/2014 11:04 AM 25.00; HDI-I00001 already selected; HDI-I00010 16/05/2014 01:09 PM Customer 2 2,250.00 2!; HDI-I00009 16/05/2014 01:09 AM Customer 2 4,560.00 5!; HDI-I00008 14/05/2014 01:08 PM Customer 2 150.00; HDI-I00007 14/05/2014 01:08 PM Customer 4 9,250.00 1!; HDI-I00006 14/05/2014 01:07 PM Customer 4 5,000.00 1!; HDI-I00005 14/05/2014 01:07 PM Customer 4 13,750.00 2!; HDI-I00004 14/05/2014 01:06 PM Customer 3 2,250.00 2!; HDI-I00003 14/05/2014 01:04 PM Customer 2 38,000.00 1!; HDI-I00002 14/05/2014 01:04 PM Customer 2 150.00. Total Records : 18. Arrow points at a pencil edit icon.
+- 5. The selected invoice will open in the "Main Invoice Screen" with all its existing details. Invoice # HDI-I00001, Date 16/05/2014, Login HDAdmin, Cash Register 01 - Manager's Drawer. Rows T00004 Nike Deodorant 1 Qty 250.00 / 250.00; T00003 Panasonic hair Dryer 2 Qty 1,200.00 / 2,400.00. Total 3,000.00, Discount Included 0.00, Quantity Total 3, Customer Customer 1.
+- The selected manager date is 23/05/2014. The opened invoice date is 16/05/2014. The intro says the Invoice Number is not changed. Page 3 opens HDI-I00001.
+- 6. You can now add or remove items, change the quantity, price or even change the customer name and click on Pay Now. Page 4 still shows the same two rows and Total 3,000.00. Customer is Est pa1. Arrow points at Pay Now (F8).
+- 7. Enter all the required details in Pay Now screen that opens and click on Save.
+- Pay Now page 5: Invoice Number hyp-I00030, Customer Rakesh D, Sales Executive Alt+S, Available Credit Limit Rs. 24,336, Customer Email, Customer Mobile Number 47578670, Send sms to Customer. Total Before roundoff Rs. 5,901, Roundoff Amount Rs. 0, Total Rs. 5,901, Quantity Total 6, Number of Items 4, Discount Included Rs. 0, Tax Included Rs. 231. Tax Details Sale Tax Vat 12.5% Rs. 200, Vat 12.5% Rs. 31. Amount Received Rs. 5,901 Yes. Pending Amount Rs. 0. Cash Rs. 5,981. Total Received Amount Rs. 5,981. Returnable Balance Rs. 0. Goods Delivered, Print Delivery Challan, Save & Print Estimate (F11), Save Estimate (F12), Save & Print (F5), Save (F8), Cancel. Highlight is on Save (F8).
+- Pay Now invoice number hyp-I00030 does not match the opened invoice HDI-I00001. Quantity Total 6 and Number of Items 4 do not match the page 4 invoice. Cash Rs. 5,981 and Total Received Amount Rs. 5,981 do not match Total Rs. 5,901 or Amount Received Rs. 5,901.
+- unread: none
+
+## D497 How to make Cheque Payment through Journal Voucher
+- pages looked: 5/5
+- contacts: 2
+- topics: CHEQUE, JOURNAL_VOUCHER, FINANCIAL_TRANSACTIONS
+- Title: How to make Cheque Payment through Journal Voucher?
+- In HDPOS smart you can not only record cash transaction but you can also make a cheque payment through Journal Vouchers.
+- Please find below the steps to do all of the above.
+- 1. Run HDPOS smart. From Main Invoice screen, select Set-Up. Sample Hyper Drive Mobile Store, Invoice # Hyp-I00012, Date 14/06/2019, Login HDAdmin, Cash Register HDMCR-01 - HDMobile. Total 0.00.
+- 2. From the 2nd page of Setup select Financial Transactions. Page 2 tiles include Warehouses, Item Locati..., Cheques, Transfer Cash, Financial A..., Financial Tr..., Make & Break, Settings, Categories, Reorder Ma..., Stock Tran..., Stock Ledger, Purchase O..., Purchase R..., Credit Card ..., Measuring .... Welcome to Set-Up. Please select function from the side functions to
+- 3. Click on Issue Cheque option from Financial Transaction tool strip. Financial Transactions: From 27/06/2019 To 27/06/2019, Apply Time Range, View Details, Show FA Transaction Documents, Show FA Transactions, Show Related Transactions, Select Company, Select Business Location, Select Financial Account, GSTIN, Search. Columns Business Location, Transaction Type, Account Name, Transaction Date, Credit Amount, Debit Amount, Narration. Sample rows include JV Deepak B-HDFC ... A/c 27/06/2019 04:23 PM 0.00 1,200.00? The page 3 grid is small. Readable rows include Hyper Drive Mobile Store JV Deepak B-HDFC ... A/c 27/06/2019 04:23 PM 1,200.00 0.00; Cash Payment Petty Cash A/c (Hyper Drive Mobile Store) 27/06/2019 04:01 PM 10,000.00 0.00; Cash Payment Amul Kaler[E-E00005] A/c 27/06/2019 04:01 PM 0.00 10,000.00; Purchase VAT 5.5% - Purchase A/c 26/06/2019 12:18 PM 0.00 1,954.98; Purchase The Mobile Store[S-S00005] A/c 26/06/2019 12:18 PM 37,495.00 0.00; Purchase Purchase A/c 26/06/2019 12:18 PM 0.00 35,545.00; Purchase VAT 5.5% - Purchase A/c 26/06/2019 11:36 AM 0.00 3,909.95; Purchase The Mobile Store[S-S00005] A/c 26/06/2019 11:36 AM 74,999.95 0.00; Purchase Purchase A/c 26/06/2019 11:36 AM 0.00 71,000.00. Showing "10" Records. Next Page. Arrow points at a cheque tool-strip icon.
+- 4. You will see the Issue Cheque Detail window. Enter all required details.
+- Select Business Location: The default Business Location in which you are logged in will be shown to you. You can also select required Business Location.
+- Transaction Number: The transaction number will be displayed here.
+- Date: Current date will be displayed here.
+- Note: You can change the number and date by double clicking on date.
+- Select Bank Name: Select the Bank name from which you want to issue the cheque.
+- Bank Account: Select the Bank Account from which you want to issue the cheque.
+- Cheque Date: Enter the date of cheque here.
+- Cheque Number: Enter the cheque number here.
+- Amount: Enter the amount to be issued.
+- Issue To: Select the account to whom you are issuing the cheque.
+- Narration: Enter the narration here.
+- Click on OK.
+- Issue Cheque Detail sample: Business Location Hyper Drive Mobile Store, Transaction Number Hyp-BP00001, Date 27/06/2019, Bank Name HDFC, Bank Account 200005000006 (B-HDFC) A/c, Cheque Date 27/06/2019, Cheque Number 3427, Amount 25,000.00, Issue To Deepak Bhagat[E-E00001] A/c, Narration Issued cheque to Bhagat, Pick Message, OK (F8), Cancel.
+- 5. Now you can see the Journal voucher transaction that is created. Page 4 grid rows: Hyper Drive Mobile Store Bank Payment 200005000006 (B-HDFC) A/c 27/06/2019 04:48 PM 25,000.00 0.00; Hyper Drive Mobile Store Bank Payment Deepak Bhagat[E-E00001] A/c 27/06/2019 04:48 PM 0.00 25,000.00.
+- Note
+- Transaction type for Issue Cheque document will come as Bank Payment (when issuing to accounts other than bank or petty cash).
+- Transaction type for Issue Cheque Document will come as Money transfer(when issuing cheque to bank or petty cash account).
+- Page 5 is blank. The blank page was opened.
+- unread: none

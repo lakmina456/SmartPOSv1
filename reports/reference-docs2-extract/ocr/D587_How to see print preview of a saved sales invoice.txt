@@ -1,0 +1,8 @@
+===== p01 =====
+How to see print preview of a saved sales invoice? To see Print Preview cf a saved salcx. invoice, fallow the steps below: Run HDPOS smart. Click on the Set-Up button in the main screen. Hyper Drive 2 Ga to 1st page of Set-Up. Click an Reports.
+===== p02 =====
+0 00 00 Welcome to Set-Up Please select function from the side functions 3. Select a report of sales invoice. Run the report by clicking on RUN tool script button or double clicking on the report name. Exampie: The selected sales invoice report here is GST Tax Invoice. 0000 0 ZZ 4. Provide the input parameter. For the default report. the input parameter is Sales Invoice Number, Select the Printer.
+===== p03 =====
+Click an Preview Report button Set Values S. You can see the preview as shown below Print preview [hive Siteg167. Hyper Drive lane Sobha Aoartrrent Road. Sariaour O RR. ulandur Bangalore. Karnataka *91-80-4271 7700 GSTIN: 29AUKN4796322Z5 Page BILL NO Hyp-lNV00001 pyt Typ Cash Date: 15051201 CR-OOOOI Item Narre Zeson Green Fortune Nettned Suntl 01 SL Gram Green. 200 q HSN 4618 Qty 1.0 1.0 Basic RZ 1634 52.29 IGST Grand T Total 1634 5229 0.00 coo 552.m Term and ccnditia•G00ds once sold Will not be taken back or within 7 days of sales.
+===== p04 =====
+

@@ -1,0 +1,29 @@
+--- page 1 ---
+HDPOS smart allows you to scan partial label number directly in the barcode Õeld while adding item.On
+scanning the label number partially as you would scan the item’s barcode, the item is added and the label is
+selected automatically. To allow scanning of label numbers in barcode Õeld, the settings has to be changed
+appropriately.
+Steps to change settings to allow scanning of Label Numbers in barcode Õeld are as given below:
+1. Run HDPOS smart.
+2. Click on Set-Up.
+How to scan partial label number from barcode
+field?
+
+--- page 2 ---
+3. From the 4th page of setup, click on Settings.
+4. From the setting window click on the General.
+
+--- page 3 ---
+5. From the General Setting window, click on Label tab.
+6. Check the given checkbox of partial match and click on Apply.
+7. From the same general setting window select All Documents tab.
+8. From All Documents tab, click on Specify Order to Scan from Barcode link.
+9. Select Label Number and click on the arrow to shift it to right.
+10. Click on the arrow pointing upward to shift the Label Number at the top and Save it.
+11. Click on Apply to save changes.
+
+--- page 4 ---
+12. Now if you want to add the item for billing just scan the partial label number in the barcode Õeld, the item
+will be added, if you are having similar Label Number it will give you the option of Label selection.
+13. Now if you want to see the complete Label Number of your added item click on Add Label icon, it will
+show you the complete Label number.

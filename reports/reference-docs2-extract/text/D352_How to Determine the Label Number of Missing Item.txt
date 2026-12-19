@@ -1,0 +1,41 @@
+--- page 1 ---
+When the physical stock of an item does not match with the stock shown in the software, we resort to correcting
+the system stock according to the physical one. But, when the lost item has label number, we might have to
+determine the label number of the lost item.
+This is facilitated by the ‘Missing Labels’ functionality of HDPOS smart. The steps to determine the missing labels
+are as given below :
+1. Run HDPOS smart.
+2. Click on Set-Up.
+How to Determine the Label Number of Missing
+Item?
+
+--- page 2 ---
+3. From the 3rd page of Set-Up, select Labels.
+
+--- page 3 ---
+4. Click on Missing Label Numbers toolbar button.
+
+--- page 4 ---
+5. Select company and item.
+
+--- page 5 ---
+6. Scan label numbers in the Labels section, against relevant label heading.
+
+--- page 6 ---
+7. Continue scanning labels for all the available physical stock of the selected item. All the scanned labels are
+displayed in the Labels In Hand section of the window.
+
+--- page 7 ---
+8. Click on Show Missing Labels.
+
+--- page 8 ---
+9. The window displays the label numbers for which physical stock was not available, i.e., the label numbers of the
+lost stock.
+
+--- page 9 ---
+10. Mark the labels as missing.
+i. Click on Mark Selected Label as Missing or Mark All Label As Missing toolbar buttons as required.
+ii. Click on Yes.
+
+--- page 10 ---
+iii. The status of the label numbers are changed to Missing.

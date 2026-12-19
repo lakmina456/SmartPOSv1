@@ -1,0 +1,2 @@
+===== p01 =====
+How to change the cash register from billing screen ? l. Click on 'Change Cash Register" button from tool strip in invoice screen. 2. Select the cash register and click on '0K'. OR You can click on the cash register label in header part of invoice screen and select the cash register you want to change into.

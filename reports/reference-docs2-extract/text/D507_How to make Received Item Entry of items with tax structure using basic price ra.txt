@@ -1,0 +1,73 @@
+--- page 1 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                  Hyper Drive Information Technologies Private Limited     |    Page 1 
+ 
+ 
+This tutorial will help you in making Received Item Entry for the items with tax range applied. You 
+will see how the taxes get applied automatically with the change in basic purchase price of the 
+items.  The changes of Items price can be due to the impact of either Price Change or giving 
+discount. 
+In this tutorial we are considering that the tax is defined as such if the Items Basic Purchase Price is 
+below 1000 then GST 5% i.e. CGST 2.5% and SGST 2.5% (In State) or IGST 5% (Out State) will be 
+applied and if the Basic Sales Price for the Item is greater than 1000 then GST 12% i.e. CGST 6% and 
+SGST 6% (In State) or IGST 12% (Out State) will get applied. 
+To make Received Item Entry of items with tax structure using basic price range, follow the steps 
+below:  
+1. Run HDPOS smart. 
+2. From main invoice screen, click on Set-Up. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+How to make Received Item Entry of items with tax 
+structure using basic price range in HDPOSsmart? 
+
+--- page 2 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                  Hyper Drive Information Technologies Private Limited     |    Page 2 
+ 
+3. From 1th page of Set-Up, click on Received Items. Then click on Add Simple Received Item 
+Entry toolstrip button as shown below. 
+ 
+4. In New Received Item Entry screen, select the supplier from whom you have purchased the 
+items. Now add the items that you have purchased. 
+ 
+ 
+ 
+ 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                  Hyper Drive Information Technologies Private Limited     |    Page 3 
+ 
+5. To see the taxes that got applied click on “Show Tax Structure Detail” toolstrip button. 
+ 
+6. To give discount click on Apply Discount on Items toolstrip as shown below. Enter either 
+discount amount or discount percent that you have got from the supplier and click on OK 
+button. 
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                  Hyper Drive Information Technologies Private Limited     |    Page 4 
+ 
+7. After the discount got applied, you will see the changes in the tax that is being applied. 
+ 
+8. Click on Save button. 
+ 

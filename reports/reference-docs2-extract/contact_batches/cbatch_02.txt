@@ -1,0 +1,28 @@
+D031_Exporting stock quantity of all products to excel|2
+D032_General - How to change database to SQL Server Database|1
+D036_HDPOS smart reports for GSTR-1 (Sales)|3
+D037_HDPOS smart reports for GSTR-2 (Purchase)|3
+D038_HDPOS smart reports to file GSTR  3B|1
+D039_HDPOS Specify the order to read barcode of an item having multiple barcodes_|2
+D040_HDReports companion android app|2
+D041_How apply offer coupon to sales invoice|1
+D042_How can I attach a Note to every Sales Invoice|1
+D043_How can I change the tax of saved sales invoice|1
+D044_How can I check the Sales for a given period|1
+D045_How can I check which sales invoice number is missing in a sequence|1
+D046_How can I give last minute discount to my customer|2
+D047_How can I make my first sales invoice in HDPOS smart|2
+D048_How can I stop my employees from creating sales invoice if there is no stock ava|1
+D049_How can I view Customer Ledger|2
+D050_How can I view multiple Account Ledger|2
+D051_How define offer applicable only for coupons|1
+D052_How do I apply sales tax on invoice level for In State and Out State sales|3
+D053_How do I check my stock in HDPOS Smart|2
+D054_How do I create Employee User Name and Password|2
+D055_How do I make bill through Amazon or Flipkart|3
+D056_How do I Print My First Bill in HDPOS smart|1
+D057_How do I record my Additional Expenses in HDPOS smart|3
+D058_How do I sort my items purchased in big quantities into smaller quantities (Sort|2
+D059_How do I transfer stock from my store to my franchise store|2
+D060_How to activate .NET 3.5 in Windows 7_ Windows 8 and Windows 10|1
+D061_How to add a Bank and Bank Account in software|1

@@ -1,0 +1,55 @@
+--- page 1 ---
+  
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                                                                       Hyper Drive Solutions Inc     |    Page 1 
+ 
+ 
+HDPOS smart is a feature rich, easy to use Point of sale billing, Inventory and accounting management 
+software available for 30 days FREE TRIAL 
+The Stand-alone version can be installed on PCs with different configurations subject to fulfillment of 
+the Basic System Requirement which are listed on our website, we request you to System 
+Requirements page before proceeding with installation. 
+The steps to install HDPOSsmart Stand Alone are shown below: 
+1. Click on http://www.hyperdrivesolutions.com/hdpos-smart/download into your browser, and 
+click on Download HDPOS SA under Download HDPOS Smart Billing POS System Software 
+ 
+ 
+2. Double-click on the downloaded file to install. 
+3. Click on Next. 
+ 
+ 
+How to install HDPOSsmart.SA (Stand Alone)? 
+
+--- page 2 ---
+  
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                                                                       Hyper Drive Solutions Inc     |    Page 2 
+ 
+4. The default installation folder is selected, and click on Next. 
+ 
+ 
+5. Click on Next to confirm installation. 
+ 
+ 
+ 
+ 
+6. Click on Yes if prompted by windows. 
+
+--- page 3 ---
+  
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                                                                       Hyper Drive Solutions Inc     |    Page 3 
+ 
+7. Wait till the installation is completed. 
+ 
+ 
+8. Click on Close after installation to close the window and run the HDPOSsmart application. 
+ 
+ 
+ 

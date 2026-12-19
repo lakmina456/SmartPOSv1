@@ -1,0 +1,26 @@
+===== p01 =====
+How to apply commission only for items those are without item level executive commission? To apply commission only for items those are without item level executive commission, follow the steps below: 1 Run HDPOS smart. Click on Set-up button on main screen, Total with HDPOS snwt V2 Hyper Drive Grocery Store Drive lane, SObha Sarjapur ORR, Bellandur, Bangalore. Karnataka CRßS01 - unit weight 2 Go to 4th page Click on Settings icon 3. From the System Settings screen, click on Invoice button. wth : 0.00
+===== p02 =====
+Settings o o ooo Format Cust. fields 4. From the Invoice Settings screen,Go to Page 2 Tab, check the following checkboxes from Invoice Screen Settings section. • Show Invoice Item Level Sales Executive Panel checkbox. • Show Invoice Level Sales Executive also checkbox. Apply Commission only for items without Item Level Executive checkbox • Click on Apply
+===== p03 =====
+Inwice Settings IS Executive Calculate Sales Executive CommisSon on Grand Totä hvcscs 'tem Levs* SOS Executive Pare Level aect_five Apply to Invoice Oeliver,• For Delivery Labd Setngs IS Invoice SLbsidy hvoice Cm.leticn on Curwt Ches nvoice on Tamine Rip SAtrqs to Pritt from Othe Settir-os from hvoice O to hold frun Irwoice saeen add Y. Amo-nt Tokens Invoice is Token Hold Pnnt Token for terns Pictona' Settirgs to Or Lee Manual thecou•t Every ss New Line Bog Wu-OW • 5 In the Main Invoice Screen, select the items for the invoice Select the Customer name as shown below.
+===== p04 =====
+Hyper Drive Grocery Store Drive lane. Sabha Sarjapur ORR, Bellandur , Bangalore. Karnataka HDPOS—t : CRßS01 - gee unit unit Total 7000 t L j 24 Letter Mantra cygsnie Multigrain Pure Oil 149.00 298.00 wth • ["tads Set-up I 683.00 6 Select the first item and assign the executive name for that item. Select the sales executive name from the sales commission panel below.
+===== p05 =====
+HDPOS—t 7000M TOOOW 70004B Hyper Drive Grocery Store Drive lane. Sabha Sarjapur ORR, Bellandur , Bangalore. Karnataka : CRßS01 - gee Weight pure Oil with Muttion•rE unit with 23S.00 Total 23S.OO ["tads Set-up I 683.00 7. Select the second item and assign the executive name for that item. Select the sales executive name from the sales commission panel below.
+===== p06 =====
+Hyper Drive Grocery Store Drive lane. Sabha Sarjapur ORR, Bellandur , Bangalore. Karnataka HDPOS—t : CRßS01 - gee unit unit Total Tooot 70004B ; 24 Letter Mantra cyganie Multigrain ' Auhirad with Muttion•rE 149.00 23S.00 298.00 23S.OO ["tads Set-up I 683.00 8 For the rest of the items assign the invoice level sales executive. Select the executive from the field of Sales Executive which is below the Customer field Click on Pay Now b Litton
+===== p07 =====
+Hyper Drive Grocery Store Drive lane. Sabha Sarjapur ORR, Bellandur , Bangalore. Karnataka HDPOS—t : CRßS01 - gee unit Total 7000 t L j 24 Letter Mantra cygsnie Multigrain Pure Oil 149.00 298.00 ["tads Set-up I 683.00 g. Complete the sales invoice by clicking on Save Invoice.
+===== p08 =====
+sae 68300 10. From the first page of Set-Up, click an Sales Invoice button. to Cur— CGST82.5 COST e 9 sosT&2.5 SGST@9 Pe nding Amo Reeve 11.44 12.69 .44 0 00
+===== p09 =====
+Set-up 00000 Pam Welcome to Set-Up Please select function from the side functions t 1 1 From the Manage Sales Invoice screen, select the sales invoice that is created above, and click on View Sales Invoice button.
+===== p10 =====
+Sale 00000 Sto Hyp« store Hyp-10W2€ Hyp-t0ØiS) Hymt00014 06/0642019 Am os,'W20tg DE:08 05:48 oa.'07/2017 07:28 08/07/2017 02:2S 07/07/2017 08:14 06107/2017 02:12 S-o•a.-,' " 1 Y sax.ao 1,746.00 4,800.00 a,cm.oo 376.00 2,saa.aa 1,124.00 631.00 266. u S14.29 267 u 21.36 137.24 Orim 2.00 111.00 3.00 2.00 clered s_oo 9.00 00 12. You will see Sales Invoice Details screen as shown below. For the first item the sales commission is shown as below. You can also see invoice level sales executive name and commission as zero below.
+===== p11 =====
+UOF _ 90Ccoooc02 - ww20'9 With In StreGST Weight 2-3S-oO 4&26 13. For the second item, the sales commission is shown as below. You can also see invoice level sales executive name and commission as zero below.
+===== p12 =====
+UOF Toon u Item Mantra Organic with 7.10 _ 90Ccoooc02 - ww20'9 Inst" GST In Str. GST Qtv / price 145.00 2-3S-oO 4&26 14 For the rest of the 3rd item, the sales commission is shown as below. You can also see invoice level sales executive name and commission as zero below. The invoice level sales commission is treated as item level commission for these items.
+===== p13 =====
+UOF Toon u _ 90Ccoooc02 - ww20'9 Inst" GST Item Let-tU Mantra Organic 225 7.10 Qtv / price 145.00 Oil 22.88 In GST 4&26

@@ -1,0 +1,12 @@
+DOC1=206
+DOC2=704
+UNIQUE=695
+NAME_OVERLAP=204
+NAME_CONFLICTS=1
+ONLY_DOC1=2
+ONLY_DOC2=500
+CONFLICTS:
+  How to know how many loyalty points a customer has.pdf 893af9854bca vs d5f7ba5ceb53
+ONLY_DOC1_NAMES:
+  How to know how many loyalty points a customer has_v2.pdf
+  How to lock POS screen during cash register session.pdf

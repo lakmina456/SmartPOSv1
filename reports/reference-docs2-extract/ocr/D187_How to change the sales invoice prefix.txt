@@ -1,0 +1,2 @@
+===== p01 =====
+How to change the sales invoice prefix ? l. Go to Set-Up —+ Settings —+ Code Format. 2. Select type as 'Invoice'. 3. By default Document Prefix will be I. You can change it to something else. Prefix can be any alphabet or alphanumeric prefix as per the business needs and click on 'Apply'.

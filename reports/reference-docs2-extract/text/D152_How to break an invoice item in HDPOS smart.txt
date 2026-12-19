@@ -1,0 +1,50 @@
+--- page 1 ---
+To break an invoice item in HDPOS smart, you need to follow below steps:
+1. Run HDPOS Smart. Select Set-up from Main Screen.
+2. Go to 1 st Page, select Items icon from Set-up. Click on Add Item button from Manage Items.
+How to break an invoice item in HDPOS smart?
+
+--- page 2 ---
+3. Enter the details of the Main item (e.g. Jewelry Box) and Select check box Has BOM. Click on BOM button.
+
+--- page 3 ---
+4. In BOM Management window, select item as BOM item and change the Quantity if required. Click on OK.
+
+--- page 4 ---
+5. Click on Create in Add New Item Window.
+
+--- page 5 ---
+6. Go to 1 st Page, select GRN icon from Set-up. Click on Add GRN button from GRN Manager.
+
+--- page 6 ---
+7. In ADD GRN Screen, select the Supplier, Main item (Jewelry Box) & enter the required Quantity and click on
+Save.
+
+--- page 7 ---
+8. You can now go to the 1 st Page of Setup and select Manage Stock icon and see that the stock of the Jewelry
+Box has increased by 4.
+
+--- page 8 ---
+9. Go to Main Screen. Select the Main Item i.e. Jewelry Box. Change Quantity by clicking F2 as per requirement.
+Click on Pay Now and create Invoice.
+
+--- page 9 ---
+10. You can go to the 1 st Page of Setup and select Manage Stock icon and see that the stock of the Jewelry Box
+has reduced by 1 and become 3.
+
+--- page 10 ---
+11. If you don’t want a particular item (e.g. Earring) from the main item i.e. Jewelry Box, then click on Break
+Invoice Item button on tool strip of Main Screen.
+
+--- page 11 ---
+12. Break Invoice Item window will open. Uncheck the checkbox of the item which you don’t want in main item.
+Here uncheck the checkbox of Earring you don’t want in Jewelry Box. Click on OK.
+
+--- page 12 ---
+13. You can see that the main item breaks into the other item which is checked in Break Invoice Item window.
+Price is also getting changed. It should be of individual item only. You change Quantity of the items by clicking F2.
+Click on Pay Now to create invoice for those items.
+14. You can now go to the 1 st Page of Setup and select Manage Stock icon and see that the stock of the Jewelry
+Box has reduced by 1 and become 2. And also stock of Earring has increased by 1 and become 10.
+
+--- page 13 ---

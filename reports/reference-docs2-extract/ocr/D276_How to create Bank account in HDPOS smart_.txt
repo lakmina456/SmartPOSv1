@@ -1,0 +1,8 @@
+===== p01 =====
+How to create Bank account in HDPOS smart? Follow the steps below to create Bank account. 1. Run HDPOS smart 2. Click on Set-up. Hons VZ Hyper Drive Grocery Store Steg 167, Drive lane, Sabha Apartment Road, ORR. Karnataka 3. From 3rd page of Set-up and click an Bank Account a set-up 0.00
+===== p02 =====
+000000 Welcome to Set-Up Please select function from the side functions t 4. From Bank Account Manager screen click on Add New Account option in the tool strip. 5. This will bring up the 'Add New Bank Account' screen. 18 • 000000 seamh state Add a
+===== p03 =====
+6, In Add New Bank Account screen' a. Select the Bank branch (to know how to add a bank refer to our tutorial 'How to Add Bank Branch?) b. Enter the Account Number. Account Description 8 Account Search Code are optional. d. Click on Save 7. You can see that account has been added in Bank Account Manager main screen. 000000 Hank Note: You need to add banks before adding a bank account. In order ta know how to add bank in HDPOS smart click here. a
+===== p04 =====
+

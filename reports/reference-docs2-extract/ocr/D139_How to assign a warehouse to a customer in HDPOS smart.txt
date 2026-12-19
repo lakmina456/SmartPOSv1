@@ -1,0 +1,26 @@
+===== p01 =====
+How to assign a warehouse to a customer in HDPOS smart? To assign a warehouse to a customer, follow the steps below Click on the Set-Up button from the main invoice screen. 1 Run HDPOS smart. HDPOS snwt V2 Hyper Drive Grocery Store Drive lane, SObha Sarjapur ORR, Bellandur, Bangalore. Karnataka _ HOAdmin CA-00001 - 2. From Set-Up screen, click on 4th page and select Settings. Total wth : 0.00
+===== p02 =====
+Set-up ooo o Welcome to Set-Up Please select function from the side functions t 3. From System Setting screen, click on General setting.
+===== p03 =====
+00000 Item a. From General Settings screen, click on All Documents tab and check the checkbox Allow to associate Customer with Warehouse' under Customer Definition section. 5. Click on Apply.
+===== p04 =====
+General Settings "d WMTings Shcm Tr&+ 10 To Wth TO Se Far to Add m 6. From 1st page of Set-Up, select Customer. do•s 40 w n Lent LoyaEy 51a•e To fisc:a' Use Car—a
+===== p05 =====
+0000 Mae _ Welcome to Set-Up Please select function from the side functions t 7. Create a new customer by clicking on Add Customer button. Enter the required details and click on Save.
+===== p06 =====
+CO. COu Sn_wz GST 8. From 2nd page of Set-up, select Warehouses Click on Add Warehouse GS T
+===== p07 =====
+Ind Cud g. Enter the Warehouse name. Select the Customer and click on Save Add New Warehouse Næ-ne Cudorner • Sn.JB-wa Srujma Is k:tive 10. You can see the Warehouse name and associated customer as shown below.
+===== p08 =====
+00000 Cud s..rcn u It Godw swe 11. Go to 1 st page and select Transfer Stock. Click on Add Stock Transfer to transfer some stock to the customer's Warehouse
+===== p09 =====
+00000 12. Enter the details for stock transfer. • Select From Warehouse To Indi r oate Sri twi STOCK TRANSFER a 07:54 Select To Warehouse as the warehouse that is associated with the customer. Add the Items that you want to transfer and enter its quantity. • Click on Save
+===== p10 =====
+Zæpri Apple weiah\ Unit 10.00 10.00 cay 49.00 ÄOCH]... To W To 00 unit 0.00 Tad 13. From the Manage Stock module, go to Customers warehouse and check for stack, you can see the items and quantity as below.
+===== p11 =====
+00000 t00036 T 00008 Hyper-atv oay Pineapple Apple 6 14 Go back to the main screen, select the Customer for whom the Warehouse was associated. Now you will be able to select only the items that are transferred to the Customers warehouse. 1 S. Enter the items and change the quantity (if required) and click on Pay Now.
+===== p12 =====
+Hyper Drive Grocery Store Drive lane. Sabha Sarjapur ORR, Bellandur , Bangalore. Karnataka HDPOS—t : CA-00001 - CRI Qtv/ W QtV Y0004g A"hirmd Ant. MultiamiM price 23s.oo as. 00 wth • ["tads Set-up I 408m 403.00 14. Enter the Amount Received and click on Save Invoice.
+===== p13 =====
+40300 to Cur— CGST82.5 COST e 6 sosT&2.5 Pe nding Amo Reeve E. 45 2.57 e .45 2.51 403 403.00 403.00 0 00

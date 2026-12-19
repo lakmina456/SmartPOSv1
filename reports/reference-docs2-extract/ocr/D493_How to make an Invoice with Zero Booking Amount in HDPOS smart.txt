@@ -1,0 +1,12 @@
+===== p01 =====
+How to make an Invoice with Zero Booking Amount in HDPOS smart? You can take orders from your customers and make invoices with zero booking amounts. To make an Invoice with Zero Booking Amount in HDPOS smart follow the below steps: 1. Run HDPOS smart. From main page, click on Set-Up button. Total "ith Hyper Drive Grocery Store Snea167. Hyper Drive lane, Sobha Apartment RCNI, Sarjapur ORR, Bellandur, Bangalore. Karnataka HDpos—1 wth unit tem Setting screen click on Invoice set-up 0.00 2. From page of Set-up click on Settings.Fram
+===== p02 =====
+000000 3 From Invoice Settings screen,under Totals section, check the "Allow Advance Booking Document with Zero Booking Amount' checkbox. a, Click on Apply button.
+===== p03 =====
+Invoice Settings Show fy ne*ve Ock when sales is than purchase when e iS t Oday C] tern to for it Mark pree % by Send to On Key Search Code n tem Narne Accept tern Name not f Ott FOS Main to - I C] Is Customer FU Cash use Price Invece to Cuomer Aways 5end tl SMS Invoice To customer Creo Card Fm 30th yr. 910 w Offa- Detail* t] Show Hold Note P" Dining Pane Grid Stuya Measuring Coomn Shon MEP cclu•m Show in Totals Total Shcov Basic Nling qua-ttt-y f or total OR EOOking Zero Total Bcok'ng Documert Wth Zero Bocking P Settings Pop I * Chse knourt Invoice From Rou-vd Of to L 0.01 Apply Pddtional Tax Tax : &ply Aga-rzy Pant Pay n Pay Pop Up 5 Go back to main page of HDPOS smart and make an invoice and click on Pay Now button.
+===== p04 =====
+Hyper Drive Grocery Store Drive lane. Sabha Sarjapur ORR, Bellandur, Bangalore. Karnataka HDPOS—t gee unit 6. From Pay Now screen click on Save Booking (F7) button. unit Total 64.00 2S6_oo Quantity jsr,ow [Mads Set-up I 405.00
+===== p05 =====
+OOO Po-t : 2S,oeQ0ts to Cur— CGST'2.5 CGSTe6 sosT&2.5 Pending Amo unl 13.11 40s _ 00 0 00 7. Enter the delivery date and delivery mode. If you want to give the item on exact date, then check the checkbox Exact Date Click on 0K 8. You Can check this advance booking document from 5th page of Sevup by clicking on Advance Booking. g. From Manage Advance Booking screen, you can see that invoice has been saved here
+===== p06 =====
+000000 25/06/2019 12:57 PM 12:53 131.00

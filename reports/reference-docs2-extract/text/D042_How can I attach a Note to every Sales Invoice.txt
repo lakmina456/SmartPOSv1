@@ -1,0 +1,41 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                        Hyper Drive Information Technologies Private Limited         Page 1 of 2 
+ 
+ 
+When making a sales invoice you may sometimes need to attach notes to that sales invoice for e.g. a 
+customer has made part payment of an invoice and has promised to pay the remaining in 2 installments 
+or the customer wants goods to be delivered at a specific time. 
+Here are the steps which you need to follow for attaching a note to a sales invoice. 
+ 
+1. Run HDPOS smart. 
+2. Select the items for which you want to make invoice and click on Pay Now button. 
+ 
+ 
+ 
+ 
+3. Enter all required details in the Pay Now screen that opens and here you will see a Note section 
+at the bottom of screen. 
+ 
+How can I attach a Note to every Sales Invoice?  
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                        Hyper Drive Information Technologies Private Limited         Page 2 of 2 
+ 
+ 
+ 
+4. You can enter the note to invoice in two ways. 
+a) Type the note in the Note section. 
+b) Click on Pick Message button next to Note and select a message from Manage 
+Document Note.  
+ 
+5. Click on Save or Save and print to save the note with the invoice. 
+ 
+ 

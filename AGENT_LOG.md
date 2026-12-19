@@ -32,7 +32,11 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-19, E-075.
+Last updated: 2026-12-19, E-077.
+
+- **Original system map (E-077):** Map written under `reports/original-system-map/`. 206 + 704 PDFs hashed to 695 unique documents. Original SQL catalog read-only: 903 tables, 0 FKs, 298 OM objects, 442 OBJREF. 122 component cards. Live original and SmartPOS **not** opened. No app change.
+
+- **System-map master prompt (E-076):** superseded by E-077.
 
 - **Login / onboard (E-075):** Startup requires SQL, first-run Onboard, then Login before billing. Switch User uses the same Login window. Passwords are PBKDF2. No activation window. `dotnet build` **0/0** (**verified**).
 - **Tutorials link list (E-074):** Listing crawl only. 34 pages, Found 707, 707 card rows, 706 unique download URLs. No PDF downloaded by this agent. Link files under `F:\HDPOS_Files\HDPOS_Investigation\tutorials_en_hdpos_smart\logs\`.
@@ -67,6 +71,7 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 8. **Investigation still U:** original GiftCard radio enable rules; Accept/Print on live original only with user OK.
 9. **Help-PDF gaps (after E-072):** implement from `reports/reference-docs-uiux-gap-list.md` only when the user asks. Highest: Edit invoice to billing, offer apply, gift-card sale/pay dialogs, GRN against PO, CR Sessions / Start-Open-End register, Labels / Make Plans / Transfer Data from the PDFs. Live original Help F1 vs Keyboard Shortcuts still needs a user-approved check.
 10. **Tutorials PDF download (after E-074):** link list is done. Download PDFs only if the user asks. Keep them in `tutorials_en_hdpos_smart\`, not `referance_document\`.
+11. **Original system map live pass (after E-077):** map files exist. Live original and SmartPOS were not opened. Next: user-approved live doubt pass for Help `?`, GST UI, CR Sessions, Pay Now tabs, hidden modules. Then page-read the 8 non-identical `(1)` PDFs and the loyalty hash-conflict pair. Do not implement from `11_SMARTPOS_GAP.md` until the user asks.
 
 ## Where things live
 
@@ -153,6 +158,21 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
   and restores it when `CreditCardSlips`/`CashTransfers` are still empty, then writes balances.
 
 ## Entries (newest first)
+
+### E-077  2026-12-19  Cursor (Composer / Grok Build)  Original POS system map
+- **Goal:** User turned caveman off and asked to run the E-076 master prompt: map original workflow, component connections, and database using both help-PDF folders. Investigation only.
+- **Done:** Wrote `reports/original-system-map/` (`00_INDEX.md` through `13_IMPLEMENTATION_ORDER.md`, `05_COMPONENT_CARDS/` 122 cards, CSVs). Hashed every PDF in both folders. Read-only SQL on `HDPOSsmartV2.2026.11.12`. Read Mastering extract, Accounting Basics opening, workflow report, behaviour_map notes. No XAML / ViewModel / migration change. No commit. ConfigSettings values not kept; temp dump deleted. 68 non-identifier setting keys omitted.
+- **Checked:** Folder A PDFs **206**, folder B **704**, unique SHA-256 **695** (**verified**). Name overlap 204, only-A 2, only-B 500, same-name different hash 1 (**verified**). SQL tables **903**, PKs **898**, FKs **0**, indexes **3227**, OM objects **298**, attributes **3164**, OBJREF **442** (**verified**). SalesInvoices **25**; Status Saved 21 / Canceled 2 / Estimate 1 / In Progress 1 (**verified**). ConfigSettings **352** (**verified**). Table list in `06_DB_CONNECTION.md` has **903** rows (**verified**). PDF catalogue **695** rows (**verified**). Settings CSV **256** names (**verified**).
+- **Not checked:** Live original. SmartPOS UI. Page images of all 695 PDFs. Write-path joins from a new save. SQLite vs SQL for the running EXE.
+- **Gotcha:** ConfigSettings includes encoded/license-like keys. Do not publish values. Folder A is 206 PDFs now, not the E-072 count of 203.
+- **Left over / next:** Live doubt pass when the user allows opening the original. Do not implement gaps until asked.
+
+### E-076  2026-12-19  Cursor (Composer / Grok Build)  Master prompt for original system map
+- **Goal:** User asked to compare with the original, map full workflow and how every small component connects, including the database, using `referance_document` and `referance_document2`. They asked for the master prompt first, not the mapping yet.
+- **Done:** Read `AGENT_LOG.md`, investigation folders, E-072 catalogues, `reports/db-analysis.md`, `docs/database.md`, existing `MASTER_INVESTIGATION_PROMPT.md`, and the in-progress `reports/reference-docs2-extract/` inventory. Gave a copy-paste master prompt in chat. No mapping files written. No app code changed. Live original not opened.
+- **Checked:** Folder listing: `referance_document` 206 files from glob (PDF set previously logged as 203, later 205). `referance_document2` glob **704** files (**verified** by glob). `reference-docs2-extract/inventory.md` reports doc2 **704** PDFs, 694 unique hashes, only-in-doc2 **500**, doc1-only **2** (**read**, not re-hashed this pass). `extract.json` reports count **706**, ok **706**, pages_doc2 **3844**, images_doc2 **21022** (**read**). No `reports/reference-docs2-*.md` catalogue exists yet (**verified** by glob).
+- **Not checked:** Live original. PDF contents. SQL catalog this pass. Whether the doc2 extract/OCR pass is finished. SmartPOS UI.
+- **Left over / next:** User pastes the E-076 prompt and says go. Then write `reports/original-system-map/`. Do not start mapping until they ask.
 
 ### E-075  2026-12-19  Cursor (Composer / Grok Build)  Login, required SQL, first-run onboard
 - **Goal:** Implement the approved login / secure database / first-run onboard plan. No product activation window. Do not edit the plan file.

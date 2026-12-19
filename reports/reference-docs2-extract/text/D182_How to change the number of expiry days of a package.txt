@@ -1,0 +1,48 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 1 of 3 
+ 
+ 
+To change the number of expiry days of a package, follow the steps below: 
+ 
+1. Run HDPOS smart. Click on the Set-Up button in the main screen. 
+ 
+2. From Set-Up screen, go to 5th page and click on Packages. 
+ 
+How to change the number of expiry days of a package? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 2 of 3 
+ 
+ 
+3. From  Manage Package Definition, select a package  for which you want to change number of 
+expiry days and click on the Change Expiration Days button. 
+ 
+4. You will see following message screen, where initial value of Expiry Days is shown. 
+ 
+Change the value and click on Update button. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 3 of 3 
+ 
+ 
+5. You can see the value got changed as shown below. 
+ 

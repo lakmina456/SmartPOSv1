@@ -1,0 +1,139 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+   
+ 
+ 
+         Hyper Drive Information Technologies Private Limited     |    Page 1 of 7 
+ 
+ 
+Certain businesses which offer customers for bargaining while selling the products, the biggest challenge 
+for the user is to keep in mind of the profit margin during negotiation. Due to large number of products 
+and every product having its own purchase price, it is very difficult to remember the purchase price of 
+the product. To overcome this kind of situation, HDPOS smart has come up with a smart new feature of 
+Rate Card.  
+With this feature user can define a unique code for each number from 0 to 9 and dot (.) and software 
+will generate a code for the purchase price which can be printed on the barcode stickers along with 
+Sales price and MRP. The Rate Card code on the barcode stickers will be encrypted for the customers as 
+the code is set by the user. 
+Let’s begin the process by taking given below steps:     
+1. Run HDPOS smart.  
+2. From main screen, click on Set-Up. 
+ 
+ 
+How to print your barcode stickers with encrypted 
+purchase price using Rate Card in HDPOS smart? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+   
+ 
+ 
+         Hyper Drive Information Technologies Private Limited     |    Page 2 of 7 
+ 
+3. From the 1st page of Set-Up, click on Barcode Printing. 
+        
+ 
+4. In Print Barcode Stickers window, click on Rate Card Mapping. 
+ 
+        
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+   
+ 
+ 
+         Hyper Drive Information Technologies Private Limited     |    Page 3 of 7 
+5. This will open Rate Card Mapping window, here you can set for each number a value either an 
+Alphabet or a Number itself. Each number can be assigned a maximum of two different 
+alphabets or numbers. To keep same values on both sides, click on Copy button as shown 
+below. 
+ 
+ 
+6. You can see each number has same value on both the sides. Click on OK. 
+ 
+ 
+Example:  If your item Purchase Price inclusive of taxes is 100, then its equivalent code will be BAA.  
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+   
+ 
+ 
+         Hyper Drive Information Technologies Private Limited     |    Page 4 of 7 
+Note: If you click on Auto Suggest button, system will generate Alphabets randomly for each number as 
+shown below. Here you can see for each number there are two values.  In this case if your item purchase 
+price is 100 then system will generate its equivalent code taking permutation and combination of both 
+the alphabets and it will generate a different code every time. It can be KLL, SPP, SLP, KPP, KPL, KLP etc. 
+ 
+                                    
+ 
+7. Click on Add Sticker Sheet Setting toolstrip button from Print Barcode Stickers window. 
+    
+
+--- page 5 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+   
+ 
+ 
+         Hyper Drive Information Technologies Private Limited     |    Page 5 of 7 
+ 
+8. Enter Sheet Name and its Description. Click on the 3 dotted button as shown below to choose 
+stickers sheet design report. 
+ 
+9. Select Stickers group and choose the required sticker report and click on OK. 
+ 
+ 
+ 
+ 
+ 
+
+--- page 6 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+   
+ 
+ 
+         Hyper Drive Information Technologies Private Limited     |    Page 6 of 7 
+10. After selecting Sticker Sheet report, add items from Item Name field for which you want to print 
+the barcode stickers. Click on Fill Field1 with Rate Card Text button as shown below to generate 
+Rate Card code for the items that are added. 
+ 
+11. You will see Rate Card code will be generated in the grid for the items. Click on Print button to 
+print the barcode stickers. 
+ 
+ 
+
+--- page 7 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+   
+ 
+ 
+         Hyper Drive Information Technologies Private Limited     |    Page 7 of 7 
+ 
+12. You can see the rate card code in the sticker sheet printed as shown below. 
+ 
+ 
+Note:  In order to print Rate Card code in the barcode stickers the report needs to be updated 
+with Rate Card field. 

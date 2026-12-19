@@ -1,0 +1,163 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 1 of 9 
+ 
+ 
+Follow the below steps to create a Received Item Entry (RIE) through excel file in HDPOS smart: 
+1. Run HDPOS smart. 
+2. From the Main Invoice Screen, select Set-Up. 
+ 
+ 
+ 
+3. From the 1st page of Set-Up, select Item. 
+ 
+ 
+ 
+ 
+How to create Received Item Entry through excel? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 2 of 9 
+ 
+ 
+ 
+ 
+4. From Manage Items tool strip, click on Upload Items. 
+ 
+5. You will see a warning message to take a backup of the database. 
+ 
+6. Click on Yes to take a back up of your database.  
+ 
+A screen will be shown to you to save this back up file. Choose a folder and enter any 
+name for back up file. Click on Save. 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 3 of 9 
+ 
+ 
+ 
+ 
+ 
+A message will be shown to you as database back up gets completed. 
+  
+7. Import Data for Items screen will get opened.  Click on 
+  button according to the version 
+of excel you have in your computer.  
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 4 of 9 
+ 
+ 
+ 
+8. You will see Item Template Wizard screen. Select the template ItemTemplate with Stock and 
+ReceivedItemEntry and click on OK. 
+ 
+9. You will see a message as below with the location of file where it got saved. Click on OK. 
+ 
+ 
+10. The excel file will be opened for you. Enter values for all columns. Save the excel file and close it. 
+The fields that are mandatory for this excel file are listed below, rest of the fields are optional. 
+ 
+Category 
+
+--- page 5 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 5 of 9 
+ 
+ 
+ 
+Barcode-If you don’t enter any value, it will be auto generated. 
+ 
+Item Name 
+ 
+Purchase Price 
+ 
+Stock  
+ 
+Godown Name-You can enter value as DEFAULT or godown name. 
+ 
+Supplier Name 
+ 
+ 
+11. Go back to HDPOS smart. In Import Data for items screen, select the saved excel file of items by 
+clicking on 
+ beside Select File field.  Click on Start Import button. 
+ 
+
+--- page 6 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 6 of 9 
+ 
+ 
+ 
+ 
+ 
+12. All items will be validated and then will get updated. A success message box will be shown to 
+you as below. 
+ 
+ 
+13. You can see all the items got updated successfully that you added in excel file. 
+ 
+While ‘Uploading Items’ you see a checkbox as below: By default it is checked, that 
+means supplier name and godown names as specified in excel file should be already 
+created in HDPOS.  
+ 
+ 
+Uncheck this checkbox, if you want to create new suppliers and godowns as specified in 
+excel file. 
+
+--- page 7 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 7 of 9 
+ 
+ 
+. 
+ 
+14. You can see the RIE got created and the stock also got updated. 
+ 
+ 
+
+--- page 8 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 8 of 9 
+ 
+ 
+ 
+ 
+
+--- page 9 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 9 of 9 
+ 
+ 
+ 

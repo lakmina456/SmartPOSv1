@@ -1,0 +1,77 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 1 of 4 
+ 
+ 
+To make Take Away invoice for a customer, follow the steps below. 
+1. Run HDPOS smart. Click on the Set-Up button in the main screen. 
+ 
+ 
+2. From Set-Up screen, go to 4th page and click on Settings. 
+ 
+ 
+ 
+ 
+ 
+How to make Take Away invoice for a customer? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 2 of 4 
+ 
+ 
+3. From System Settings screen, click on Invoice button. 
+ 
+4. From Invoice Screen Settings section, check the checkbox “Show Dining Table Panel” and “Mark 
+Table as Available on Invoice Complete” as shown below. Click on Apply. 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 3 of 4 
+ 
+ 
+5. Go back to the main screen and items to the invoice. 
+6. You will see the Ding Table Panel at the bottom of main screen as shown below. 
+ 
+In the panel, you will see a button named as Take Away
+ 
+ 
+You can see that Choose button and Table selection field are disabled. 
+Note: If you don’t see the Take Away button, you will see a button Dine-In
+. Click on 
+that button and it will be changed to Take Away. 
+7. Enter the Customer name. 
+8. Enter the Sales Executive name. 
+9. Click on Pay Now button. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 4 of 4 
+ 
+ 
+10. Enter the amount to be paid and click on Save to save the invoice details. 
+ 
+ 

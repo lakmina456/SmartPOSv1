@@ -1,0 +1,28 @@
+D549_How to receive stock for a manual batch item|2
+D550_How to receive stock for the item with item name template by uploading excel fil|3
+D551_How to receive stock for the items with item name template in HDPOS smart|3
+D552_How to receive stock from transit|2
+D553_How to receive stock of same item with ...epending on size or color of the item_|2
+D554_How to receive stock sent from a head office into franchise store_ (1)|2
+D555_how to recharge a gift card|2
+D556_How to record Cheque deposited to bank|2
+D557_How to record day to day expenses in HDPOS Smart|2
+D558_How to record discount given by supplier when clearing pending payments|2
+D559_How to record employee time in and time out details in HDPOS Smart|2
+D560_How to Renew your Subscription for HD Products_|2
+D561_How to reorder the buttons in Set-Up screen|2
+D562_How to request HDPOS smart to send a report to your phone|2
+D563_How to reserve a table for a customer|2
+D564_How to reset document numbers (code format)|2
+D565_How to reset printer settings in HDPOS|2
+D566_How to reset SMS settings in HDPOS|2
+D567_How to reset stock of all items to zero|2
+D568_How to reset the stock to zero that is in stock correction warehouse_|1
+D569_How to Resize Manager screen in HDPOS Smart|1
+D570_How to restart the sales invoice number from one|1
+D571_How to restore a database in HDPOS smart|1
+D572_How to restore database backup in software|1
+D573_How to restrict an employee to give limited spot discount|2
+D574_How to restrict your staff from selling negative stock items|2
+D575_How to return only free items to the supplier|1
+D576_How to run reports in HDReports Website_|1

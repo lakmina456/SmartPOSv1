@@ -1,0 +1,10 @@
+===== p01 =====
+How to delete Sales Invoice Delete invoice option has been mainly provided to correct invoices created by mistake or to delete record of invoices that are very old and no longer required, Below given are the steps you would need to follow to delete your sales invoice. 1. Run HDPOS smart 2. From the main invoice screen click on Setup. Hyper Drive Grocery Store Hyper Drive SObha Apartrnent Sanapur ORR, Bellandur, Bangalore, Karnataka cash CA-00001 - 3 From 1 st page of Set-up select Sales Invoice. a wth • Quantity Total
+===== p02 =====
+00000 Mae _ Welcome to Set-Up Please select function from the side functions t 4. From 'Manage Sales Invoice screen that opens select the invoice which you want to delete click on Delete Invoice option from the tool strip.
+===== p03 =====
+00000 : 11Æ'201S Drive Hyper G Store Hvper Hyper G—r-y H,oe,- Drive store Hype r Hvp•tNv00001 H vnoo•04Z Hyp,t00041 Oate II,'OS.'2019 04;32 LL.'os/2019 10:25 to,'osnoi9 04:sspW : o,'OS/20tg 10,'W20L9 03:09 09'05,'2019 03:25 107/05/2019 12:02 967,00 308.00 750.00 00 am red 3.00 14.S7 3.00 4.00 1.00 S. 00 red Oared red Hvpcr Hvmt00023 5. You will get a message to confirm, click on Yes.
+===== p04 =====
+00000 : 11Æ'201S Drive Hyper G To : 1 VOSf2tn9 Hvp•trmoool Oate WOS/2019 04:32 Storc tyive Hvoe,- store Hype r Hvpcr 967.00 1.59.000.00 750.00 00 On red 3.00 Are 3_are, delete Eleaed Y vø•t00037 14.S7 Hvmt00023 09'05,'2019 03:25 107/05/2019 12:02 3.00 4.00 1.00 S. 00 red Oared red 6 Once the invoice is deleted successfully you will see the below message.
+===== p05 =====
+00000 To : 1 VOSf2tn9 : 11Æ'201S Drive Hyper G Sto Hvper H,oe,- Olive store Hype r Oate WOS/2019 04:32 Hvp•trmoool Y vø•t00037 967.00 100045 "deleted Suæfull•,• . 14.S7 1.59.000.00 750.00 Hvpcr Hvmt00023 09'05,'2019 03:25 107/05/2019 12:02 00 On red 3.00 3.00 4.00 Oared 1.00 300 u S .00 an red 1 Click an 0K. Note 1 Deleting a Sales Invoice would also delete records of all financial transactions related to the Sales invoice. 2. If any sales return was made against the invoice, record of the same will also get deleted

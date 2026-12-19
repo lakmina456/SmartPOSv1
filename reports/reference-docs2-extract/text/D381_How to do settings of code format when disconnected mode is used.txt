@@ -1,0 +1,122 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 1 of 4 
+ 
+ 
+ 
+While you are using HDPOS smart in disconnected mode, the following settings are to be done if you are 
+using multiple Cash Registers in the same business location.  
+1. To create a cash register, follow the steps below. 
+ 
+o 
+Run HDPOS smart. Click on Set-Up on main screen. 
+o 
+From Set-Up, select Cash Register.
+ 
+ 
+o 
+From Manage Cash Register screen, click on Add Cash Register button. 
+ 
+o 
+You will see the following Add New Cash Register screen. 
+o 
+Enter all required details and a unique Cash Register Prefix for every cash register.  
+o 
+Click on Create. 
+How to do settings of code format when 
+disconnected mode is used? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 2 of 4 
+ 
+ 
+ 
+2. Repeat Step1 to create cash registers with unique Cash Register Prefix for all business locations. 
+ 
+3. To do the code format settings when disconnected mode is used, follow the steps below. 
+ 
+4. Go to 4th page from Set-Up. Click on Settings. 
+ 
+5. From the System Settings screen, click on Code Format button.
+ 
+ 
+6. You will see the Code Format screen. Change the code format for  
+o 
+Invoice  
+o 
+Invoice Reference No  
+o 
+Estimate 
+o 
+Customer 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 3 of 4 
+ 
+ 
+o 
+Loyalty Points 
+o 
+Customer Receipt 
+o 
+Sales Return 
+o 
+Advance Booking 
+o 
+FA Transaction Document 
+o 
+Bank Payment 
+o 
+Sold Package 
+7. For Example, here I am showing how to change settings for Invoice. 
+o 
+Select Type: Select as Invoice.  
+o 
+Current Code Format: This shows the current code format of selected type. 
+o 
+Business Location: Select the business location for which you want to change the code 
+format. 
+o 
+Select ‘Prefix Template’: Select CASHREGISTER (this will add the cash register prefix to 
+the selected type i.e. Invoice).  
+o 
+Document Prefix: This will show you the document prefix. 
+ 
+o 
+Minimum Code Length: Here you specify the minimum code length. 
+ 
+o 
+Code Start Number: When the code format is applied, the start number whatever you 
+give in this field will be considered as Selected Type start number. 
+ 
+o 
+Sample Barcode Format: You can see the sample barcode format here. 
+ 
+o 
+Click on Apply. 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 4 of 4 
+ 
+ 
+ 
+8. Repeat Step7 for Invoice Ref number, estimate, customer, loyalty points, customer receipt, 
+sales return, advance booking, FA Transaction Document and Bank Payment. Repeat these 
+steps for each business location. 
+ 
+ 

@@ -1,0 +1,10 @@
+===== p01 =====
+How can I view Customer Ledger ? As a business you would like to check your customer's ledger to know if there is any amount the customer owes you. In HDPOS smart you can quickly check any customers ledger. Customer ledger page consists of the financial transactions made by customers along with Opening balance and Closing balance In this document we will show you how to check customer ledger page in HDPOS smart. Here is whatyou would need to do: 1 Run HDPOS smart. 2. From Main Invoice screen, select Set-Up_
+===== p02 =====
+Hyper Drive Grocery Store Drive lane. Sabha Sarjapur ORR, Bellandur, Bangalore. Karnataka HDPOS—t cnh : CA-00001 - CRI 3. From 1st page of Set-Up select Customer. Quantity 0.00
+===== p03 =====
+•o ooo Welcome to Set-Up Please select function from the side functions t 4. From Manage Customer screen that opens select the Customer and click on View Ledger option in tool strip.
+===== p04 =====
+00000 coco 06 COOCH' 1 c00032 COD002 ____FROiU 5. You will see View Ledger screen with selected customer's financial transaction details (By default you will see the ledger balances for the current date, you can select the required date range and click on View Details button).
+===== p05 =====
+Select Financial Account From : Open ina Balance ; Date OL'04/2019 12:00 Htc-c000291 A/C wo-s,'2018 Debit To : 2S,05Q019 Closing Balance Narration 0.00 this bv "HOAdm cr SOOOOO Cædit Total : Debit Total : Net Total : 5.000 u ment 29AuKN4796'222S

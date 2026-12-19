@@ -1,0 +1,8 @@
+===== p01 =====
+How to print kitchen order token in pictorial billing? HDPOS smart Tutorials To print kitchen order token in pictorial billing, you need to follow below steps: 1. 2. Run HDPOS Smart. From Main Screen, click on Set-up button. Hyper Bar & ! 2nd crass, soma ORR Go to 1st Page, select Shop (BL). From Manage Business Location, select Business Location. And click Edit button. 8 Hyper Drive Information Technologies Private Limited I Page 1 of 4
+===== p02 =====
+3. 4. HDPOS smart Tutorials From Edit Business Location window, click on Additional Receipt Printer. a 1 sus sconco In Additional Receipt Printer Manager window, click on Add button. Printer Hyper Drive Information Technologies Private Limited I Page 2 of 4
+===== p03 =====
+5. 6. HDPOS smart Tutorials In Add a New Printer screen, fill all the required details as required. Click on Create. Add Tok— co port POF 4 SMS SMS T, 'Inonn FM Fth Close Additional Receipt Printer Manager screen. Click on Update in Edit Business Location window. SMS TIN No Hyper Drive Information Technologies Private Limited I Page 3 of 4
+===== p04 =====
+7. 8. 9. HDPOS smart Tutorials Go to the Main Screen, and click on Pictorial Billing button in Toolstrip. Hyper Drive Bar & Restaurant ! Y" 167, 2rd Closs Sabha Awtrnent ORR, Benmdur, Kmtaka. • 01 Select item for which token is to be printed. Click on Print Invoice as Token button from Pictorial Billing screen to print a token instantly. u;o.oo a Hyper Drive Information Technologies Private Limited I Page 4 of 4

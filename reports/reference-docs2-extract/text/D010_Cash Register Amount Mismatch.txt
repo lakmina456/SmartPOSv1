@@ -1,0 +1,78 @@
+--- page 1 ---
+ 
+Page 1 of 4 
+ 
+Cash Register Amount Mismatch 
+Sometimes you compare the cash register amount with any other module or Report and notice some 
+difference in it. This could be due to various reasons. Let us go through a few options here. 
+Cash register amount and Grand Total in Sales invoice manager does not match 
+When you check your cash register amount and the sales invoice of any particular day is not matching, 
+below are the possibilities that would have happened 
+1. Cash register amount gets added or deducted every day as per cash transactions done through 
+various options like Sales, Sales Return, Payment received from Customer, Payment done to 
+Supplier, Journal Vouchers created, etc.  
+ 
+2. In Sales Invoice manager it shows the total sales invoice amount. It can be the amount received 
+through any payment mode. 
+ 
+3. Even if you transfer cash register amount daily to any other cash register, Bank account or Financial 
+Account it is quite possible to have different values in Cash register due to various types of 
+transactions involved. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 2 ---
+ 
+Page 2 of 4 
+ 
+Cash Register total amount and closing balance in Cash Register Transaction is different 
+ 
+1. Sometimes when you check the cash register total amount and closing balance of Cash Register 
+in its transactions there is a difference in amount. 
+ 
+ 
+2. Go to Set-Up  Cash Registers and click on Tool Strip button View Cash Register Transaction 
+ 
+ 
+ 
+ 
+ 
+
+--- page 3 ---
+ 
+Page 3 of 4 
+ 
+3. To resolve this issue you can go to Set-Up Cash Registers and click on tool strip button 
+Cash Register Amount Details 
+ 
+ 
+4. Press Ctrl + Shft + Double click of mouse on Current Cash text. 
+ 
+5. A message All cash register’s amount updated successfully will come up. Click on OK. 
+ 
+6. You can see the change in the cash register amount. 
+ 
+ 
+ 
+ 
+
+--- page 4 ---
+ 
+Page 4 of 4 
+ 
+Cash Register and Daily Sales Report/Daily Sales Manager does not match 
+1. You can refer to the points mentioned under the Cash register amount and Grand Total in 
+Sales invoice manager does not match section as this too is due to various transactions 
+involved.  
+2. Cash Register will show all the cash transactions and Daily Sales Manager or Report will 
+only focus on Sales and Sales Return amount. 
+ 
+ 
+ 

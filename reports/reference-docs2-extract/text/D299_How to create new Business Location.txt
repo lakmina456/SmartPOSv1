@@ -1,0 +1,101 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smartV2  Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 1 of 4 
+ 
+ 
+ 
+To create new Business location in HDPOSsmart, follow the steps below. 
+1. Run HDPOSsmart. 
+2. From main screen click on Set-Up button. 
+ 
+ 
+3. From 1st page of set-Up click on Shop (BL). 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+How to create new Business Location? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smartV2  Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 2 of 4 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+4. From Manage Business Location screen, click on Add Business Location button. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smartV2  Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 3 of 4 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+5. In Add New Business Location screen, fill all the required details as required. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smartV2  Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 4 of 4 
+ 
+ 
+ 
+ 
+ 
+ 
+6. Click on Create button. 

@@ -1,0 +1,2 @@
+===== p01 =====
+How can I stop my employees from creating sales invoice if there is no stock available ? 1 . You can go to Set-Up 2. Access Rights 3. From the list of Functionalities search for 'POSMain - Accept Negative Stock'. 4. Right click and select 'Block Access by Default'

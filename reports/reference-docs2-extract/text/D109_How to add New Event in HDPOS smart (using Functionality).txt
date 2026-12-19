@@ -1,0 +1,113 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 1 of 5 
+ 
+ 
+ 
+Many a times as owners of the business we need to keep track of what is happening at our stores while 
+we are away from the store. For instance we may want to know if any invoice were created and deleted, 
+we may what to know if any payment is received or we may want to track if any payment is received and 
+the record of the same is deleted etc. 
+ 
+In order to track any of the above actions in HDPOS you need to create an event.  The steps below will 
+guide you on how to create an event using Functionality. 
+  
+1. Run HDPOS smart. From main screen, click on Set-Up.  
+ 
+2. From 5th page of Set-Up, click on Event Log.  
+ 
+ How to add New Event in HDPOS smart (using 
+Functionality)? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 2 of 5 
+ 
+ 
+3. From Event Log Screen, click on Event Setting button in the tool strip. 
+ 
+ 
+4. From Event Settings Screen, click on Add New Event button. 
+ 
+ 
+ 
+ 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 3 of 5 
+ 
+ 
+5. This will bring the below screen of Add New Event. 
+ 
+ 
+ Event code: Enter a code for the event.  
+ Event Name: Enter an Event name.  
+ Functionality:  
+ Select the Functionality checkbox to enable the Functionality Name selection.  
+ Select the Functionality Name for which you want to add new event or click on […] 
+button next to Functionality Name to see a list of all functionality  
+For e.g. I have selected Manage Sales Invoice- Edit Sales Invoice. 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 4 of 5 
+ 
+ 
+ 
+ Narration: Enter a Narration for the event. For e.g. I have entered Sales Invoice is edited.  
+ Select ‘Email Event Details’ checkbox and enter email address(s) to which email of the event 
+needs to be sent.  
+ 
+Here is what the email will look like…  
+Event Code: Sales Invoice Editing  
+Event Name: Sales Invoice is edited  
+Event Date Time: 2015/05/27 16:01:03.773  
+Login: HDAdmin  
+Narration: _OBJECT_IS_UPDATED_ = 1  
+API = POSManager.CompleteSalesInvoice 
+ CLIENTIP = 127.0.0.1  
+COMPUTERID = XXIKHSQPG  
+EVENT ACTION = UPDATE EVENT 
+DATETIME = 2016/02/05 11:25:03.773 
+EVENTNARRATION = Sales Invoice is updated with following Values changes: 
+PAYMENTSTATUS= Cleared 
+ You can also choose the ‘HTML Email Format’ checkbox when you want the email details in 
+HTML format. 
+NOTE: In order to get an email of event you would need to ensure that your system email  
+ 
+settings are done. (Refer our tutorial ‘How to do system email settings’) 
+ 
+ Select ‘SMS Event Details’ checkbox and enter mobile number in ‘To Phone Numbers’ to 
+receive an SMS of an event on your mobile.  
+
+--- page 5 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 5 of 5 
+ 
+ 
+NOTE: In order to get an SMS of event you would need to ensure that your SMS settings are 
+done. (Refer our tutorial ‘What do I need to do to start sending SMS using SMS Dongle?) 
+ Click on OK to Save the event.  
+6. This will bring the below screen of Event Settings where you can see that “New Event” has been 
+added.  
+ 
+7. Now delete any sales invoice and come back to Main Event log screen.  
+ Here you will get all the details, from where sales invoice had been deleted.  
+ 

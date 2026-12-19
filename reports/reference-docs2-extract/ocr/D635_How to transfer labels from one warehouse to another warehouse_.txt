@@ -1,0 +1,8 @@
+===== p01 =====
+How to transfer labels from one warehouse to another warehouse? To transfer labels from one Warehouse to another, follow the steps below 1. Run HDPOS Smart and click on Set-Up button. Hopos v2 Hyper Drive Mobile Store Site#167, Hyper Drive Lane, 2nd Cross, Sobha Apartment Road. ORR. 560103, HOMCR-O' - HOMObi weiaht 2. From the 3rd page of Set-Up, select Labels. 3. From the Manage Labels screen, click on Move Labels. Qoek ooo
+===== p02 =====
+4. Select label numbers to move to another warehouse. Company Name: Enter the Company name here. Every label that is created in HDPOS smart is associated with a company, b. From Warehouse: Select the Warehouse from which the label number has to be moved c To Warehouse: Select the Warehouse to which the label number has to be moved. d. Item Name: Select the Item Label Number: Scan the label numbers or type it manually and click on Add button. Note Ifthere is any label heading for label, then you have to type it manually, For if the label number is '88902146600', you will have to enter the whole label name. • If you do not have any headings for label, you can scan the label numbers to add Ifthe selected label is associated with an invoice, it cannot be transferred to another warehouse 5. After adding all the label numbers to be moved, click on 0K 6 Click on Close.
+===== p03 =====
+Please Wait Done processing Excel file. Warehouse has changed successfully for number "88902146600". Warehouse has changed successfully for label number "9100150001". Manage Label, you can see the transferred labels as shown below. 7. From 000000 a 0 groolsooc: 7902146601 -a262i002s Tooosg Tooose TOOOSS Toooss Toooss Tooose s•Tsura 32 27.'W20:; 27,'W20zg 26,'W20t; Hyper Hyper
+===== p04 =====
+

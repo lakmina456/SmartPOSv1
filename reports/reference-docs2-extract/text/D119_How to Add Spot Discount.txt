@@ -1,0 +1,79 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                        Hyper Drive Information Technologies Private Limited         Page 1 of 4 
+ 
+  
+Spot discount is a last moment discount that you may want to give your customer on his/ her 
+persistence.  
+In HDPOS smart you can give spot discount in 2 ways 
+1. For the entire invoice (Invoice Level Spot Discount) 
+2. For a specific item (Item Level Spot Discount) 
+Here is how you will add a spot discount  
+ 
+Run HDPOS smart 
+ 
+In the Main invoice screen select the items that need to be invoiced 
+ 
+Once you have completed invoicing your items you can add your spot discount. 
+ 
+Find the Spot discount option on the tool strip of the Main Invoice Screen As shown below 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+How to Add Spot Discount? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                        Hyper Drive Information Technologies Private Limited         Page 2 of 4 
+ 
+Item level spot discount 
+To apply item level spot discount 
+1. Select the item for which discount needs to applied 
+2. Click on Spot Discount option in the tool Strip of Main Invoice Screen. 
+3. In the screen that opens select Add Spot discount for Selected Item 
+a. Enter the Discount Amount or  
+b. Enter the Discount Percentage 
+c. Click on OK 
+ 
+4. This will add the spot discount only to the selected item as shown below 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                        Hyper Drive Information Technologies Private Limited         Page 3 of 4 
+ 
+ 
+Invoice Level Spot Discount 
+To apply Invoice level spot discount 
+1. Click on Spot Discount option in the tool Strip of Main Invoice Screen. 
+2. In the screen that opens select Add Spot discount for Total Invoice Bill amount 
+a. Enter the Discount Amount or  
+b. Enter the Discount Percentage 
+c. Click on OK 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                        Hyper Drive Information Technologies Private Limited         Page 4 of 4 
+ 
+ 
+ 
+The discount applied will get displayed in Discount included and not against any specific item 
+ 
+ 

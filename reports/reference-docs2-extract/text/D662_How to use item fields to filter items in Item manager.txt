@@ -1,0 +1,160 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited | Page 1 of 8 
+ 
+ 
+ 
+To use user/item fields to filter items in HDPOS smart, follow the steps below.  
+1. Run HDPOS smart. Click on Set-Up. 
+ 
+2. From 4th page of Set-Up, click on Settings. 
+ 
+How to use user/item fields to filter items in 
+Item Manager? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited | Page 2 of 8 
+ 
+ 
+3. From Settings, select Item Fields. 
+ 
+ 
+4. You will see the Manage Item User Field window as shown below: 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited | Page 3 of 8 
+ 
+ 
+5. Click on Add button to create a user field. 
+ 
+ 
+6. In the Add New Item User Field screen, enter the details for the user field and click on Create. 
+ 
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited | Page 4 of 8 
+ 
+ 
+ 
+Field Name: Enter the name of the user field being created. 
+ 
+Field Type: Select Lookup Value from the list of field types so that it can be used as a 
+subcategory. 
+ 
+Display Index: This specifies the index of the user-field among the user-fields created in the 
+Item Fields Manager. 
+ 
+Use In Category Tree: Check this checkbox if you intend to use the user-field in category 
+tree. 
+ 
+Display on Page: Checkbox used to specify whether the user field should be shown on the 
+eshop page. 
+ 
+Display as Filter: This checkbox is used to specify whether the user-field should be used as a 
+filter for filtering items in eshop. 
+ 
+7. Repeat steps 5 and 6 to create more user fields if required. 
+ 
+8. After creating all the user fields, click on Close. 
+ 
+9. The application prompts you to restart the application for the changes to take effect. Click on 
+Yes to restart the application immediately; click on No to restart the application later. 
+ 
+ 
+
+--- page 5 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited | Page 5 of 8 
+ 
+ 
+10. After the application restarts, you will see the main screen of HDPOS smart. Click on set-Up and 
+select the Item option from the 1st page of Setup. 
+ 
+11. Click on Add button to create a new item (OR) open an existing item in edit mode by clicking on 
+Edit button.  
+ 
+
+--- page 6 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited | Page 6 of 8 
+ 
+ 
+12. Enter all the details of the item. 
+ 
+13. To create values for the user fields 
+ 
+ 
+Click on the button next to the user field for which you want to add values as shown 
+below: 
+ 
+This opens a new ‘Manage User Filed’ window where you can add the different values that 
+the user field can take. 
+ 
+ 
+ 
+ 
+ 
+
+--- page 7 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited | Page 7 of 8 
+ 
+ 
+ 
+Click on Add Button in the Manage window to add new values 
+ 
+ 
+Enter the details in the window presented to you and click on OK. 
+ 
+ 
+Repeat the above step to create more values for the user field and click on OK. 
+ 
+ 
+ 
+
+--- page 8 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited | Page 8 of 8 
+ 
+ 
+14. Now select the appropriate value for the user field among the values created, and click on 
+Create/Update. 
+ 
+15. Click on 
+ button to change the filtering method. 
+ 
+16. Click on Refresh Filters 
+ button to see the updated list of values for user-fields if the list is not 
+displayed. Check appropriate checkboxes to filter the items in the item manager. 
+ 
+17. You can use any of the other filters too by clicking on the following buttons
+. 

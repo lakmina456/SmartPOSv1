@@ -1,0 +1,2 @@
+===== p01 =====
+How to pick Held or In progress GRN ? i. Go to Set-Up -+ GRN ii. Click on 'Pick Held GRN' button from tool strip iii. If you want to pick 'Held' GRN select the GRN and click on '0K' iv. If you want to pick 'In progress' GRN mark the checkbox 'Show Also In Progress GRN' , select the GRN and click on '0K' v. Selected GRN will be open, you can complete it by clicking on 'Save (F8)' or you can 'Cancel' based on your requirement

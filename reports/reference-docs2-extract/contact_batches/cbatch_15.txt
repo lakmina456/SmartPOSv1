@@ -1,0 +1,28 @@
+D407_How to Empty My Cash Register|1
+D408_How to End Cash Register in HDPOS Smart|1
+D409_How to Enter Details of free Items Received from Suppliers|2
+D410_How to enter details of Goods Delivered after invoice is made|2
+D411_How to enter goods delivery delivery notes against sales invoice|2
+D412_How to enter license key for HDPOS smart.CS|1
+D413_How to enter Subscription License key in HDPOS smart CS(Client Server)|2
+D414_How to enter Subscription License key in HDPOS smart(SA)|1
+D415_How to exchange a gift card with cash|2
+D416_How to exchange an item for another item which is of same or higher price withou|2
+D417_How to exchange an Item for another Item which is of same or higher price|2
+D418_How to exchange old gold for new gold|2
+D419_How to exchange old items for new items in HDPOS|3
+D420_How to export a report from HDPOS smart|1
+D421_How to export all column data from any grid in HDPOS smart to an excel file|1
+D422_How to export and import Access Rights in HDPOS smart|2
+D423_How to export customers from HDPOS to an excel file|1
+D424_How to export data from HDPOS smart into a psv file and convert it into an excel|2
+D425_How to Export Event log records in HPDOS Smart|1
+D426_How to export events|1
+D427_How to export item list to an excel file|1
+D428_How to export Item User Fields|1
+D429_How to extend AMC period of an item|3
+D430_How to find an item with Search Code while making an invoice|2
+D431_How to generate a Purchase Order for stock below reorder level|2
+D432_How to generate customer specific coupon(s)|1
+D433_How to generate E-Way bill excel file from HDPOS smart|1
+D434_How to generate offer coupons with user defined coupon numbers|1

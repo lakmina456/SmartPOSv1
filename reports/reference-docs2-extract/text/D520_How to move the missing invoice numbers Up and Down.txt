@@ -1,0 +1,68 @@
+--- page 1 ---
+Steps to move the invoice numbers Up and Down after deleting some invoices are as given below:
+1. Run HDPOS smart. Click on the Set-Up button in the main screen.
+2. From the 1st page of Set-Up screen, click on Sales Invoice.
+How to move the missing invoice numbers Up and
+Down?
+
+--- page 2 ---
+3. From the Manage Sales Invoice screen, you can see that there are 31 Sales Invoices.
+
+--- page 3 ---
+4. Select the sales invoices that you want to delete, click on Delete Invoice button.
+
+--- page 4 ---
+Click on Yes. Here I have selected Hyp-INV00002, 28 and 30 invoices to delete.
+5. As you can see the invoices got deleted as shown below.
+
+--- page 5 ---
+6. Missing Sales Invoice Numbers are those numbers whose sales invoice records have been deleted.
+7. Click on the button Missing Sales Invoice Numbers, this will open the missing sales invoice window.
+8. You will see all the Missing Numbers and you will see the Missing Invoices list.
+
+--- page 6 ---
+9. Show Pre Invoice and Next Invoice: This button will show the previous sales invoice and Next sales invoice
+of selected missing number.
+For E.g.I created sales invoices with numbers from 1 to 31. Then I deleted invoices 2, 28, 30. So these
+numbers became the missing numbers.
+The invoices remaining are 1, 3 to 27 and 29.
+
+--- page 7 ---
+Then I selected 28: for Missing number 28--the previous invoice number is 27 and next invoice number is
+29.
+
+--- page 8 ---
+10. Here you have 2 options to use the missing numbers. You can shift them up and down or use them for new
+invoices.
+11. Shift Numbers to Fill Selected Number: Clicking on this button enables the user to Õll any selected missing
+number with the existing sales invoices numbers.
+When clicked on 'Shift Numbers to Fill Selected Number' button, it will show a conÕrmation message to
+continue, and asks to take a back-up.
+Click on Yes.
+
+--- page 9 ---
+After taking back up of database the following screen is shown:
+Clicking on Reduce Invoice Numbers button reduces the invoice numbers.
+Thus remaining invoice numbers will be shifted down as 8,7,6,5,1 with reference numbers as 10,9,8,5,1
+respectively. 8 replaced by missing number 6 , 9 replaced by missing number 7, and 10 replaced by 8. 5 and 1
+remained same.
+Clicking on Increment Invoice Numbers button will shift the remaining invoice numbers as 10, 9,8,6,1 with
+reference numbers 10, 9,8,5,1.
+The previous invoice number 5 will get replaced by missing invoice number 6. 10, 9, 8, and 1 remained same.
+As you can see the reference numbers are same in both cases.
+12. Shift Numbers to Fill All Numbers : Clicking on this button will enable the user to shift the invoice numbers
+up/down.
+For E.g. I created 10 sales invoices with numbers from 1 to 10. Then I deleted invoices 2, 3, 4, 6, 7.So these
+numbers became the missing numbers.
+The invoices remaining are 10, 9, 8, 5, and 1.
+Then I selected 6: for Missing number 6--the previous invoice number is 5 and next invoice number is 8.
+When clicked on this button, it will show a conÕrmation message to continue, and ask you to take a back-up.
+After taking back up of database, the following screen will be shown:
+
+--- page 10 ---
+Clicking on Reduce Invoice Numbers button will shift the remaining invoice numbers as 5, 4,3,2,1 with
+sales invoice reference numbers as 10, 9,8,5,1. Starting from previous invoice number, the invoice numbers
+will be shifted down till 1.
+Clicking on Increase Invoice Numbers button will shift the remaining invoice numbers as 10, 9,8,7,6 with
+sales invoice reference numbers as 10, 9,8,5,1. Starting from missing number, the invoice numbers will be
+shifted up till 10.

@@ -1,0 +1,59 @@
+--- page 1 ---
+To setup tax override, follow the steps below :
+1. Run HDPOS smart.
+2. From the main screen click on Set-Up.
+3. From 1st page, click on Business Location.
+How to override sales tax rate
+
+--- page 2 ---
+4. In Business Location screen, you will see the default business location.
+
+--- page 3 ---
+5. Click on Add Business Location to create a new Business Location for which you want to de??ne new tax.
+Enter the required details and click on Create.
+
+--- page 4 ---
+6. You will see the Business Location details as shown below.
+
+--- page 5 ---
+7. Go to 3rd page. Click on Tax Management.
+8. In Tax Management screen, you can see all the Business Locations and related taxes. If taxes are not added
+then select the default Business Location and de??ne Tax for it by clicking on Add Tax button as shown below :
+a. Click on Add Tax button. Enter the tax name and tax value.
+
+--- page 6 ---
+b. Click on Add. Now you can see the added tax record as shown below.
+
+--- page 7 ---
+9. Select the business location for which you want to mention the tax override. Click on Add Tax Override
+button.
+
+--- page 8 ---
+10. In the Add tax Override screen, you will see Business location Name, Tax Name and Original Tax Value.
+a. De??ne the New Tax Value. Click on Add.
+b. You can see the new tax value de??ned as shown below.
+
+--- page 9 ---
+11. De??ne an item as shown below.
+a. From 1st page of Set-Up, click on Item. From Items screen, click on Add New Item.
+
+--- page 10 ---
+b. Enter the item name, category name, opening stock, tax details, sales price and MRP.
+
+--- page 11 ---
+c. Click on Create.
+12. From the main invoice screen. Make a new sales invoice for this item. As you can see from main screen, you
+are in default business location. You can see the item is shown with all details of the tax that is applied on it.
+Note: Click on Show Tax Details button to see the Tax details of item in main screen.
+
+--- page 12 ---
+13. From the HDPOS smart main screen, click on Change Business Location button and change the Business
+Location to the newly created Business Location as shown below.
+a. Enter the Business Location Name and cash register.
+b. Click on OK.
+
+--- page 13 ---
+14. Make a new sales invoice by adding the item. You can see now the item???s tax details are overridden and taking
+the new value.
+
+--- page 14 ---

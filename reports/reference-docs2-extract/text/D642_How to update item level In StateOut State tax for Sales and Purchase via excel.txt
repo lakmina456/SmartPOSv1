@@ -1,0 +1,201 @@
+--- page 1 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 1 
+ 
+ 
+ 
+To update your In State/Out State Tax for Sales and Purchase at Item level, follow the steps below: 
+ 
+1. Run HDPOS smart.  
+2. Click on Set-up button from Main Screen. 
+ 
+ 
+ 
+3. From 4th page of Set-Up, click on Settings. 
+ 
+ 
+ 
+ 
+ 
+ 
+How to update item level In State/Out State tax for 
+Sales and Purchase via excel in HDPOS smart? 
+
+--- page 2 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 2 
+ 
+4. Click on General. 
+ 
+ 
+Note1:  In order to maintain separate tax for Out State (Inter-State) for each item, you need 
+to turn ON Use India GST settings from Advance Functionalities section of General Settings. 
+Note2:  GST tab will be available only when Use India GST setting is ON. 
+ 
+5. From General settings window, click on GST. 
+ 
+ 
+6. In Invoice Tax section of GST tab, check ‘Use Invoice Level Tax’ and ‘Maintain separate Tax 
+for out of State for each Item’ check box and click on Apply button. 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 3 
+ 
+ 
+7. You will be asked you to restart the application for the settings to get applied. Click on Yes. 
+ 
+ 
+ 
+8. Once the application is restarted, click on Set-Up button. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 4 
+ 
+9. From the 1st page of Set-Up, go-to Items and click on Export Item List to Excel toolstrip 
+button as shown below. 
+ 
+ 
+ 
+10. Select path to save the excel file. Give the file name and click on Save button. 
+ 
+ 
+
+--- page 5 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 5 
+ 
+11. You will see success message once the excel file is exported. 
+ 
+ 
+ 
+12. In the excel file, enter your outstate tax name and percent for your sales and purchase in 
+OUTSTATESALESTAXNAME, OUTSTATESALESTAXPERCENT, OUTSTATEPURCHASETAXNAME 
+and OUTSTATEPURCHASETAXPERCENT columns. Tax names entered in SALESTAXNAME and 
+PURCHASETAXNAME will be considered for In State sales and purchases respectively. 
+ 
+ 
+ 
+Note: If you are using Tax Structure functionality, then you don’t have to specify Tax percent.  
+ 
+13. Now click on Upload Items tool strip button as shown below to import the excel file. 
+ 
+ 
+
+--- page 6 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 6 
+ 
+14. You will see a warning message, asking you to take your database backup. Click on Yes to 
+take backup otherwise click on No button. 
+ 
+ 
+ 
+15. Clicking on Yes will ask you select the path to save the backup file. Give the file name and 
+click on Save button. 
+ 
+ 
+ 
+16. You will see a success message as shown below. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 7 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 7 
+ 
+17. Import Data for Items screen will get opened, click on 3 dotted to select the excel file. 
+ 
+ 
+ 
+18. Select the path where the excel file is saved, select the file and click on Open. 
+ 
+ 
+
+--- page 8 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 8 
+ 
+ 
+19. Now click on Start Import button to upload the items. 
+ 
+ 
+ 
+20. All the items in the excel file will be validated before getting updated. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 9 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 9 
+ 
+ 
+21. You will see import successful message once all the items are imported. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 

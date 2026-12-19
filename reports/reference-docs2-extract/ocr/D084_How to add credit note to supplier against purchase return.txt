@@ -1,0 +1,8 @@
+===== p01 =====
+How to add credit note to supplier against purchase return? To add supplier credit note against purchase return, follow the below steps: 1 Run HDPOSsmart. Click on Set-up button on Main Screen HDPOS snwt V2 Hyper Drive Grocery Store Drive lane, SObha Sarjapur ORR, Bellandur, Bangalore. Karnataka _ HOAdmin CA-00001 - 2 Go to 2nd Page, click on Purchase Return From Total wth : 0.00 'Purchase Return Manager click on Add button.
+===== p02 =====
+00000 0-9 Cud : 22.'05,'2019 0 • IS/07/2017 01:42 a S4S.03 Smd 3. From Purchase Return Details window I, Select Received Item Entry from Purchase Return Details window. II. Select Item Name which is to be return. Change the Quantity of item if required. III. Select radio button Supplier Credit Note. a Click on Save.
+===== p03 =====
+See GAN to GRN GRN by Eon T—dg 58.77533 Item 24 Letter CRg8nic Fl'kes paid ight 200 ooo ooo Free Available / Weight Stock sub paid Qtv/we'g Ot-v / Weigh Ch Add Supplier Credit Note window will open, add Notes into it and then click on Save 5. Add Supplier Credit Note Business Location Supplier Hyper Chive Grocery Store HQSCU:QQQE Grocery Bazaar Date 28/05/2019 Note An SCN account is created against the selected supplier When you issue credit notes, then in FA transactions Supplier SCN Account gets debited and Purchase Account gets credited.
+===== p04 =====
+

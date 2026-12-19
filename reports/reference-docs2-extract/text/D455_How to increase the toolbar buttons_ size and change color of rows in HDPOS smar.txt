@@ -1,0 +1,67 @@
+--- page 1 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 1 
+ 
+  
+ 
+The steps to change size of toolbar buttons and color of rows in HDPOS smart are as shown below: 
+ 
+1. Run HDPOSsmart and click on Set-Up button 
+ 
+ 
+2. Click on Settings from the fourth page of setup 
+ 
+How to increase the toolbar buttons’ size and change 
+color of rows in HDPOS smart? 
+
+--- page 2 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 2 
+ 
+3. Click on User Interface 
+ 
+ 
+4. Enter a numeric value for the size of the toolbar buttons in Toolbar Button Size edit-box 
+ 
+ 
+The default value is 25. The sample sizes for different values (25, 50, and 75) are also 
+displayed. 
+
+--- page 3 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 3 
+ 
+5. Change the colors for background, text, and rows as required 
+ 
+ 
+a. Click on the color you intend to change 
+ 
+b. Select a color from the color palette 
+ 
+ 
+c. Click on OK 
+ 
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 4 
+ 
+6. Make changes as required and click on Apply 
+ 
+ 
+7. Restart the application to let the changes take effect in the main invoice screen 
+8. The button sizes, and colors are displayed according to the settings done 
+ 

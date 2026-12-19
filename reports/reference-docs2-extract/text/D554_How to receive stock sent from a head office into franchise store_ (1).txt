@@ -1,0 +1,42 @@
+--- page 1 ---
+If you have a franchise store or any branch oÞce for your business, sometimes you may receive stock from
+the head oÞce/main store.
+In order to know how to transfer stock from head oÞce to franchise store. Check this tutorial: 
+How do I transfer stock from my store to my franchise store
+To do entry of stock received from head oÞce, follow the steps below.
+1. Run HDPOS smart in your franchise store. From Main Invoice screen, click on Set-Up.
+How to receive stock sent from a head office
+into franchise store?
+
+--- page 2 ---
+2. From 2nd page, click on Warehouse.
+a. From Manage Warehouse screen, click on Add New Warehouse button to create a Warehouse for main
+store/head oÞce.
+
+--- page 3 ---
+b. Enter Name, description for Warehouse. Click on Save.
+3. From 1st page, click on Transfer Stock .
+
+--- page 4 ---
+4. From Transfer Stock screen, click on Add Stock Transfer button.
+5. Warehouse to Warehouse Stock Transfer screen will be opened.
+
+--- page 5 ---
+a. From Warehouse : Enter the warehouse of main store.
+b. To Warehouse : Enter the warehouse of your store.
+c. Received By : Enter the employee’s name who’s receiving the stock.
+d. Click on Import Items to import the items from stock transfer excel Õle that was sent by Main oÞce.
+e. Select the stock transfer Õle and click on Open.
+
+--- page 6 ---
+f. You will see the following screen.
+g. All items from the excel Õle will be added stock transfer screen. These are the items and their stock that you
+received from main oÞce. Click on Save.
+
+--- page 7 ---
+6. The stock will get added to you franchise store warehouse as shown below.
+ 
+
+--- page 8 ---
+ 
+ 

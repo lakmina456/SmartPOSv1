@@ -1,0 +1,31 @@
+--- page 1 ---
+To view KOT details of any particular invoice; follow the steps below:
+1. Run HDPOS smart.
+2. Click on the Set-Up button in the main screen.
+3. In 1st page of Set-Up, click on Sales Invoices.
+Check KOT details of sales invoice(S) in HDPOS
+Smart
+
+--- page 2 ---
+4. From Manage Sales Invoice screen,
+Select an invoice for which you want to view KOT details.
+Click on Show Invoice KOTs button from the tool strip.
+
+--- page 3 ---
+5. In the screen , you can see the following details:
+Business Location: Location where KOT being printed.
+KOT Number: Serial number of a particular KOT made by you.
+KOT Date: The date of making KOT.
+Invoice Number: Serial number of a particular invoice made by you.
+Invoice Date: The date of making sales invoice.
+Print Count: Print count of particular KOT.
+6. To view the details of the selected KOT click on View KOT tool strip button.
+
+--- page 4 ---
+7. In this screen, you can see the following details:
+Item Name.
+Item Price.
+Item quantity.
+Along with KOT and sales invoice number.
+
+--- page 5 ---

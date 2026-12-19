@@ -1,0 +1,62 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart v2 Tutorials 
+ 
+ 
+ 
+ 
+To check an item’s history of sales, sales return, purchase and purchase return; follow the steps below:  
+1. Run HDPOS smart.  
+2. Go to Items module. 
+ 
+3. From Manage Items screen, select an item for which you want to check the sales and purchase history.  
+4. Sales History:   
+To check Sales History, click on the button Item Sales History. You will see Sales Invoice Manager 
+screen that shows all the invoices in which the selected item is sold.  
+ 
+ 
+ 
+ 
+ 
+How to check an item’s history of sales, sales return, 
+purchase and purchase return 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart v2 Tutorials 
+ 
+ 
+ 
+5. Sales Return History:   
+To check Sales Return History, click on the button Item Sales Return History. You will see Return Item 
+Manager screen that shows all the sales return entries in which the selected item is returned. HDPOS  
+ 
+6. Purchase History:   
+To check Purchase History, click on the button Item Purchase History. You will see GRN Manager screen 
+that shows all the GRN records of the selected item.  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart v2 Tutorials 
+ 
+ 
+ 
+7. Purchase Return History:   
+To check History, click on the button Purchase Return History.  
+You will see Purchase Return Manager screen that shows all the purchase return entries in which the 
+selected item returned to the supplier. 
+ 
+ 

@@ -1,0 +1,138 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 1 of 7 
+ 
+ 
+To send an email of sales invoice to customer, follow the steps bellow. 
+1. Run HDPOS smart. 
+2. From Main Invoice Screen, select Set-Up. 
+ 
+ 
+3. From the 4th page of Set-Up, select Settings, click on INVOICE.  
+ 
+ 
+ 
+How to send an Email of Sales Invoice to Customer? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 2 of 7 
+ 
+ 
+4. In the Invoice Settings Screen, check the check box Email Invoice to Customer. Click on Apply. 
+ 
+ 
+5. From the 4th page of Set-up, select Settings, click on Email Settings. 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 3 of 7 
+ 
+ 
+6. You will see the Email Setting screen as shown below. Select the “Sales Invoice Email” and click 
+on “Edit Email Settings” button. 
+ 
+ 
+7. You will see a screen of “Edit Email Settings” as shown below.
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 4 of 7 
+ 
+ 
+8. Provide information of the email account from which you want to send the sales invoice mails to 
+customer.  
+ Mail type: Select the mail type as Sales Invoice Email. 
+ In the User Information section: 
+ 
+Your Name: Enter your name.(Customer will get the email with this name)  
+ 
+Email Address: Enter the email id from which you want to send the emails. 
+ In the Logon Information section: 
+ 
+User Name: the Email Address will be copied to this field. 
+ 
+Password: Enter the password of your email account from which you entered in 
+Email Address. 
+ 
+Email Cc& Email Bcc: You can enter the other email ids to which you want to send a 
+copy of the sales invoice mail. 
+ If your email is Gmail account, then click on radio button
+. 
+Note: If you have selected Using Gmail Account you will not see the server information 
+section as the Application will apply the required Gmail setting.
+ 
+ If you are using other account like yahoo mail, hotmail etc., click on radio button
+, which will show you the server information. 
+ 
+Outgoing Mail Server (SMTP): Specify your SMTP outgoing Server name. 
+ 
+This Server requires an encrypted connection (SSL) checkbox: It will be checked by 
+default.  This means that all data exchanged between your mail client and the server is 
+encrypted with a digital security certificate making it impossible for anyone with 
+
+--- page 5 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 5 of 7 
+ 
+ 
+malicious intentions to steal your email and/or password. So make sure that this option 
+is checked for the email settings. 
+ 
+Outgoing server Port Number (SMTP): Specify your outgoing SMTP Port Number. 
+ 
+Click on Update. 
+9. Now from the Main Invoice Screen 
+a. Select Items for invoice  
+b. Select Customer.  
+c. Click on Pay Now. 
+
+--- page 6 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 6 of 7 
+ 
+ 
+     
+ 
+10. In the Pay Now Screen,  
+a. You can see the check box Send Email to Customer is already checked.  
+Note: You can type any number of mail ids separated by comma in Customer Email field. 
+Email will be sent to all the ids you have entered. 
+b. Enter the Amount Received.  
+c. Click on Save.      
+ 
+
+--- page 7 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 7 of 7 
+ 
+ 
+ 
+11. A message will be shown to you that mail has been sent successfully.  A mail will be sent to 
+customer with an attached PDF file that shows sales invoice details. 
+If it is not sent, a message will be shown to you that email settings are not correct and check 
+them again. 
+ 

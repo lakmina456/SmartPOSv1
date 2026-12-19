@@ -1,0 +1,18 @@
+===== p01 =====
+How to view stock drill down in HDPOS smart? Stack Drill Dann Will give yau a vien of stock in a detailed manner depending an the selected category tree. 1 . Run HDPOS smart. From main screen, click an Set-up. Hyper Drive Grocery Sag. ORR. 2 Ga to 1st page of Set-up and click on Manage Stock.
+===== p02 =====
+00000 Welcome to Set-Up Please select function from the side functions 3 From Manage Stock screen. you can see the stock of all items. 4. In Manage Stack screen, click an Stack Drill Down button from tool strip 0000 5, Yau will see the Stock Drill Doun screen as shown below that will show your items according to the categories and item user fields.
+===== p03 =====
+• Warehouse: Select the Warehouse for which you want to see the stack drill dawn. • Select the Category Tree: To view the drill dawn, a category tree must be selected. Automatically, the default category tree is selected. • If you have more than ane category tree, you can select the other ones by clicking on the button as shown below and click on Apply. Otegoty Tre : Below the category tree, you can see all categories are displayed vvith all user field details, By default you can see the details as shown below. 8 Cookies 8 Cereale Har 8 Soaps Products Wes VegetaHes & Fn.ns
+===== p04 =====
+Click an the "+" button, to see all user fields defined in your HDPOS smart. For e g. when clicked on the category Biscuits Cookies, you can see the user fields as shown belom Bscuts Cook— Pade Sufea< Breüfa< 8 Cereds Z Brianna Hair Care Detergents & Products I-hen" & huts • In the same way, you can see details for all other categories also. Every time you click on the category or item fields, a box will be shown to you as below, after which all the stock details are displayed. Loading Stock Values Loading Stock values , please wait ... Show Only Inactive Items checkbox: When this checkbox is checked, only the inactive items stock detaiis are shown to you. • Show Inactive Items also checkbox: When this checkbox is checked, aiong with active items, inactive item's stack also is shown ta you. • Show Zero Stock Also checkbox: When this checkbox is checked, the items with zero stock are also shown to you. Show Next Level radio buttorc When this button is checked, you can see the level wise 5toCk details as shown below.
+===== p05 =====
+When you see level wise details: 1. The level is shown for you. 2. Stock quantity uill be shown to you, 3. Total Sales Price, Total Purchase Price arid Difference between these two also will be shown to you in the screen. Show Items under selected group radio buttarm When this button is checked, you can see the item wise stock details as shown below.
+===== p06 =====
+When item wise stock details are shown: 1 _ You can see all items related to the selected group. 2. You can see the tool strip buttons. • Stock Correction : Click an the button as shown in below if you want to do stock correction • Stock Correction for Dump Items : Click an the button as shown in belawifyou want ta do dump stack correction.
+===== p07 =====
+• Show Stock Click on the below button if you want to see the stock details of any particular item. Manage Items : Click on the button as shown in below if you want to see the Item Manager screen.
+===== p08 =====
+• Edit Item : Clicking cn the button as shaun in below opens the selected item in edit made, so that any changes to the item can be done here. • View Item : Clicking on the button as shown in below opens the item in Vieu mode so that you can see the item attributes.
+===== p09 =====
+

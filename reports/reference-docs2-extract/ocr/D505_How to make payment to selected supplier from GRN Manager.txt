@@ -1,0 +1,12 @@
+===== p01 =====
+How to make payment to selected supplier from GRN Manager? To make payment to selected supplier from GRN Manager, follow the steps below 1 Run HDPOS smart. Click on the Set-Up button in the main screen Total with HDPOS snwt V2 Hyper Drive Grocery Store Drive lane, SObha Sarjapur ORR, Bellandur, Bangalore. Karnataka CRßS01 - unit weight 2. In Set-Up screen, click on 1st page. Select GRN wth : 0.00
+===== p02 =====
+Set-up 00000 Pam Welcome to Set-Up Please select function from the side functions t 3. You will see GRN Manager where ail GRN Entries are displayed which you have created.
+===== p03 =====
+GRN 00000 33 680 nem 05:04 04;OS 07/002019 0','06/2019 10:13 30/07/2017 ct:26 22107/2017 63/07/2017 Sue store Y 'P,RNOW 07/W20i90S:09PM 04:29 j07,'o.sv'201g 01:37 HW"009i per HW ROOD OE Hyø•ooooi H+p.ooo$ store kyper -qyp-R0000k '07/082019 10:1S 7 02:29 01:08 107,'07'2017 03,'07å01i 4. Select a GRN Entry for which you want to make payment and click on the "Make Payment to Selected Supplier" button on the tool strip.
+===== p04 =====
+GRN 00000 5. You will see "Make Payment to Supplier' screen as shown below. a. Note that the selected GRN's supplier is selected here. b. You can see all pending GRN's of that supplier. c. The selected GRN's checkbox is checked by default d. You can also select any other GRN also to clear its pending amount. e. Select the mode of payment and enter the amount to be paid f, Click on Save button a 1,'00.02 23,570.67
+===== p05 =====
+Make To Saco. Süd GRN GRN oate Süd oco 526014 57.640 14 : 07/07,'2017 To '07,'07/2017 2S,823.3E S4S.03 29,823.36 52,640 14 "S.03 29 HYD•R00002 HW-ROO oos pm„-t ICS•t1 52,640.14 52.640.14 6. You can see that the GRN got cleared
+===== p06 =====
+GRN 00000 ZI 9» o,'C7.'20t7 7/07,'20n 09m h 90m 05:51 wcs,'20tg ncs.•zozg ca.'20t7 it .916,03 2,001.15 t, 4 OX 02 23,570-67 24, 135.00 5,262.30 1,572.03 GS•11S4 421.72 IGB-11sa:

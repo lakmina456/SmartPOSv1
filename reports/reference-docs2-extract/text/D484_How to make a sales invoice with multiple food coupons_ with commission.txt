@@ -1,0 +1,188 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 1 of 8 
+ 
+ 
+ 
+Sometimes customer may want to pay the invoice amount with multiple food coupons (for example: 
+Sodexo, Token). You can take commission for food coupon from customer. 
+To make a sales invoice with multiple food coupons (with commission), follow the below steps: 
+ Run HDPOS smart. 
+ From Main Invoice screen, select Set-Up. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+How to make a sales invoice with multiple food coupons 
+(with commission)? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 2 of 8 
+ 
+ 
+ From 4th page of Set-Up select SettingGeneral. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 3 of 8 
+ 
+ 
+ 
+ Clicking on Invoice will bring up the General Setting window. 
+ 
+ 
+ Check the checkbox “Use Multiple Food Coupons”. This will enable you to create multiple food 
+coupons through which customer will do the payment for invoice. 
+ Check the checkbox “Collect Credit Card and Food Coupon Commission Expense from 
+Customer”. This will enable you to take commission for food coupon from customer. 
+ 
+ 
+ 
+ 
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 4 of 8 
+ 
+ 
+ 
+ Go back to main screen and select items for the invoice. Click on Pay Now. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 5 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 5 of 8 
+ 
+ 
+ 
+ 
+ It will show the “Pay Now” screen with all details of invoice amount.  
+ Under the Payment Details section, click on the Food Coupon tab. Click on Add button. 
+ 
+ 
+  Add Food Coupon for Payment screen will be opened as shown below. 
+ 
+ 
+
+--- page 6 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 6 of 8 
+ 
+ 
+ 
+ 
+ 
+ 
+Step1: Create Food Coupons. 
+ Click on […] beside Food Coupon field, to see “Food Coupon Manager” screen  
+ Click on add to add a new food coupon. You will see Add Food Coupon screen. 
+ 
+ 
+ Select a Food Coupon Name or click on the button next to it to add a Food Coupon 
+name.  
+ Enter the Commission Percent and click on OK.  
+ You can repeat the above steps to create as many food coupons as you want. 
+ 
+Step 2: Select Food Coupon:  
+ Select any of food coupons that were created  from Step1 and enter the amount that 
+has to be paid through that food coupon. Click on OK. 
+ 
+ 
+ Click on “Add” button to select another food coupon. 
+
+--- page 7 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 7 of 8 
+ 
+ 
+ 
+ You can see the “Pay Now” screen as shown below with Amount Received is more than 
+Total Invoice Amount. 
+ Click on Save. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 8 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 8 of 8 
+ 
+ 
+ You can see the Cash Register got updated with amount that is Invoice Amount +Commission 
+Amount. Cash Register Transaction for the above invoice is as shown below. 
+ 
+ 
+ 
+ You can see the FA transactions for the above sales invoice as below. 
+ 
+ 

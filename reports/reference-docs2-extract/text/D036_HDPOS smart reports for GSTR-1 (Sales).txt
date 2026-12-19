@@ -1,0 +1,254 @@
+--- page 1 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                  Hyper Drive Information Technologies Private Limited     |    Page 1 
+ 
+ HDPOS SMART reports to file GSTR-1  
+ 
+Under GST tax reforms government of India is making very convenient for a 
+business to report their tax collection and file their tax returns.  There are some 
+areas of GST tax return filing which fall out of scope of our product 
+functionality. And there are other areas which we have implemented with 
+various detail levels in our products. 
+GSTR- 1 is a document that a taxpayer is required to file as per the law with the 
+tax administrative authorities. It is a base document that lists the transaction of 
+supply of goods by the business or trader. In easier words, it is the detailed 
+return prepared for the invoices raised by the businesses towards the buyers.  
+HDPOS smart provides you data needed to file your GSTR-1return via reports 
+in the system.  
+ 
+ Details of the certain reports which are liable for the GSTR-1 are 
+discussed in detail below: Where the tax is payable by you. 
+You can make use of the following reports in HDPOS smart to get the details of 
+your several GSTR-1 inter and intra state sales:  
+1. Report Name : Sales invoices for B2B (business to 
+business) : This report provides you Business to Business sales details: 
+ Sales made to registered parties. 
+ Supply of goods or services for registered parties ( Intra and Inter 
+State) 
+ 
+ 
+ 
+ 
+ 
+
+--- page 2 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                  Hyper Drive Information Technologies Private Limited     |    Page 2 
+ 
+Follow the steps below to preview the details of the Business to Business sales 
+transaction: 
+ Go to the reports module.  
+ Select GST, click on 
+ icon and select Sales. 
+ Reports on the sales will come on the main window, select sales invoice 
+for B2B. 
+ 
+ Submit the details mentioned in the section: 
+ Select the date range. 
+ Company name 
+ Click on print preview. 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                  Hyper Drive Information Technologies Private Limited     |    Page 3 
+ 
+ 
+ 
+Note:  the above following report will give you the details of these mentioned 
+segments- 
+ GSTIN number 
+ Sales invoice number 
+ Tax rate 
+ Place of supply 
+ 
+2. Report Name: exemp- Nil rated, exempted and non 
+GST supplies: This report provides you the data of sales made (inside 
+and outside) by registered and non registered clients.  
+ It indicates the type of supply 
+ The amount declared in nil rated supplies exclude the amount declared in 
+B2B and B2BCL tax invoices. 
+ Non GST supplies capture all the supplies made by the taxpayers which 
+are not cover by GST. 
+ 
+ Click on the report of Nil rated, exempted and non GST supplies then fill 
+all the mentioned details- 
+ Click print preview 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                  Hyper Drive Information Technologies Private Limited     |    Page 4 
+ 
+ 
+ 
+ 
+  
+NOTE:  You can also save this report by clicking on save icon, the saved report 
+will be secured in excel format. 
+ 
+3. Report Name: docs- document issued during selected 
+period: This report select the applicable document type from the drop 
+box.  
+ Click on document issues during the selected period 
+ Fill all the mentioned details 
+ Click on print preview 
+ 
+ 
+ 
+
+--- page 5 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                  Hyper Drive Information Technologies Private Limited     |    Page 5 
+ 
+ 
+4. Report on: HSN summary- this report provides you the summary 
+of goods and services provides during the tax period. There are 4 reports 
+among which two are for sales return, one is for summary without tax and 
+one is with tax. 
+ 
+ Enter HSN code for the supplied goods and services 
+ Minimum six digits are required to mention in the tax invoice. 
+ 
+ 
+Click on GST module and select the report which you want to see. Here we 
+have explained about two reports one with tax and other without tax. 
+ 
+ 
+ 
+
+--- page 6 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                  Hyper Drive Information Technologies Private Limited     |    Page 6 
+ 
+HSN wise sales summary with tax name: 
+ 
+ 
+ Mention all the details and click on print preview. 
+ 
+ 
+
+--- page 7 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                  Hyper Drive Information Technologies Private Limited     |    Page 7 
+ 
+ 
+HSN wise sales summary without tax: 
+ Click on HSN wise sales summary 
+ Mention all the details 
+ Click on print preview 
+ 
+
+--- page 8 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                  Hyper Drive Information Technologies Private Limited     |    Page 8 
+ 
+ 
+ 
+5. Report on: cdnr- sales return on B2B: this report will gives 
+the details about credit and debit notes. 
+ 
+ Click on report module 
+ Go to GST reports choose sales 
+ Click on sales return by B2B 
+ 
+ 
+ 
+ 
+ 
+
+--- page 9 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                  Hyper Drive Information Technologies Private Limited     |    Page 9 
+ 
+Fill all the details and click on print preview. 
+ 
+6. Report on: cdnur- sales return for unregistered 
+person: This report will give you the details about the sales return 
+which has been made by interstate customers. 
+ Click on the report section of sales return for unregistered person 
+ Select the time range during which the sales has been made 
+ Select the name of your company 
+ Click on print preview 
+ 
+ This will classify the report on the basis of UR type as it is a business to 
+customer large invoices (more than 250000). 
+ Gives the details of receipt number 
+ 
+
+--- page 10 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                  Hyper Drive Information Technologies Private Limited     |    Page 10 
+ 
+7. Report on: b2cl-business to customer large: This report 
+will provide the details of sales invoices with large number of issued 
+transactions generally more than 250000. 
+ 
+ Displays customer GSTIN number if it is registered 
+ Shows all the  tax payable to the state and center along with tax rates 
+ 
+ 
+8. Report on: B2CS-business to customer small: This 
+report will provide the details of all transactions made by 
+registered or unregistered person. 
+ 
+ HDPOS smart support four report formats for B2CS 
+ 
+ Sales return for B2CS (details) 
+ Sales return summary for B2CS 
+ Sales invoice summary for B2CS 
+ Sales return summary for B2CS 
+ 
+ 
+ 
+ 
+
+--- page 11 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                  Hyper Drive Information Technologies Private Limited     |    Page 11 
+ 
+ 
+Here is the detail of sales return summary for B2CS. 
+ It defines the type of sale 
+ Place of supply along with state code 
+ Tax rates  
+ 

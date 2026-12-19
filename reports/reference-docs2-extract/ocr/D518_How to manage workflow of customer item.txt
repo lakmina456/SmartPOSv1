@@ -1,0 +1,12 @@
+===== p01 =====
+How to manage workflow of customer item? TO manage workflow Of customer item, you need to follow below steps: 1. Run HDPOS smart. Click on Set-up button from Main Screen. HO Tailoring & Alternaüon Shop Site* 167. 2m' ORR. Hopos HDPOS smart Tutorials s.t.up 2. Go to 4 Page, click on Customer Receipt icon. From Manage Customer Receipt screen, select customer Of which you want to manage workflow and click on Edit Customer Receipt button. Hyper Drive Information Technologies Private Limited Page 1
+===== p02 =====
+HDPOS smart Tutorials s.•ch 3. W12•m16 In New Customer Receipt window click on Edit Customer Item. Hyper Drive Information Technologies Private Limited Page 2
+===== p03 =====
+HDPOS smart Tutorials Item Nam Waist Ankle 4. to In Edit Customer Item Details screen, under Work flow section, click on Change Status button to add workflow. Hyper Drive Information Technologies Private Limited Page 3
+===== p04 =====
+HDPOS smart Tutorials opo TOOOOI you CJu:m1 15dm soc,oo 5. Give a new status and click on 0K. You can also send an email or SMS to customer regarding the status. Hyper Drive Information Technologies Private Limited Page 4
+===== p05 =====
+HDPOS smart Tutorials Change Status Ratus Change Quartity Cu<otner Nne ' Customer Mobie Nunbe *ecty the Ternplate 19 I [Location Tvwet•knerl [Telephone Nunb«l [Email] Stj&ing Done Sticking completed Panda 99999999999 Send sms to Cu<omer H 40 dress is ready to Pick up I Locatio II You can see the new status as shown below. I-Iser held ktacl-gnems Cu*omer user field LA Cwtorrer WcgkRow Qu a n titv Status 1.00 stiching cone Hyper Drive Information Technologies Private Limited Page 5
+===== p06 =====
+HDPOS smart Tutorials 6. Click on Update. HO . 700001 yoo somoo Note: When you receive customer item then system generated status is received by default. When you make invoice Of that customer item then system generated status is delivered by default. Hyper Drive Information Technologies Private Limited Page 6

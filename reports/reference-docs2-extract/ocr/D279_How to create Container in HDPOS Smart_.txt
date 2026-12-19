@@ -1,0 +1,8 @@
+===== p01 =====
+How to create Container 1 . Run HDPOS Smart and click on Set-Up button Hyper Drive Sweet Shop Site* 167, Hyper Orwe Lane, 2nd Cross, Sobha Apartment Road 103 2. From the 4th page of Set-Up, click on Settings 3. From System Setting window, click on General setting in HDPOS Smart? Show set-up
+===== p02 =====
+00000 4. From General Setting window, click on Advance Functionality and check the check box use Container Stock Transfer Click on Apply '-J* Crea Cad 5. From the 5th page of Set-Up, click on Containers
+===== p03 =====
+6. From Manage Containers, click on Add container. 000000 7. Add Container window will be displayed, enter the details of container: • Container Number: Enter a number for container • Name' Enter a name for container. Size: Enter the size of the container, Weight: : Enter the weight of container. Description: Enter the description of container. 8 Click on Save Add Container Container • Size Extra Large BOX XL 9. The container is listed under Manage Container window.
+===== p04 =====
+000000 IO. You can click on Edit Container to make the changes in the detail of Container.

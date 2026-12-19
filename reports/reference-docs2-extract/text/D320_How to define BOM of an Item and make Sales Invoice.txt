@@ -1,0 +1,198 @@
+--- page 1 ---
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+To make a new item using an
+1. Run HDPOS smart. Click
+2. In 1st page of Set-Up scre
+button. 
+ 
+ 
+How to Define BOM of an
+Hyper Drive Information Technologies Private Limited
+nother item in HDPOS smart, follow the steps be
+ on the Set-Up button in the main screen. 
+een, click on Item. From Manage Items screen, c
+Item & make Sales Invoice?
+ 
+ 
+ 
+HDPOS smart Tutorials 
+d     |    Page 1 of 7 
+elow. 
+ 
+click on Add Item 
+ 
+
+--- page 2 ---
+ 
+ 
+ 
+ 
+ 
+3. Add the item details and
+a. This will be the i
+b. Add the Opening
+the stock. 
+Hyper Drive Information Technologies Private Limited
+d opening stock and click on Create button.  
+item using which a new item will be created. 
+g Stock also for this item. You can also create a R
+ 
+ 
+ 
+HDPOS smart Tutorials 
+d     |    Page 2 of 7 
+ 
+Receive Item Entry to get 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+ 
+ 
+4. Click on Add Item butto
+a. Check the Has B
+b. You will see the 
+ 
+c. Click on BOM bu
+Hyper Drive Information Technologies Private Limited
+n and add the new item name which you want to
+BOM checkbox. 
+checkbox as a button BOM. 
+utton, you will see the BOM Management screen
+ 
+ 
+ 
+HDPOS smart Tutorials 
+d     |    Page 3 of 7 
+o make. 
+ 
+n. 
+
+--- page 4 ---
+ 
+ 
+ 
+ 
+ 
+d. Select the item w
+e. Enter the quant
+f. Add any Labor c
+g. Apply suggested
+purchase price o
+h. You will see a w
+sales price, click
+                    
+ 
+            
+Hyper Drive Information Technologies Private Limited
+which you will use to make this new item. 
+ity used to make it. 
+charge and Packaging charge if applicable. 
+d basic sales price, user can apply suggested basi
+or BOM basic sales price. Click on OK.  
+arning message if new basic sales price is differe
+ on yes to continue.                                                   
+ 
+ 
+ 
+HDPOS smart Tutorials 
+d     |    Page 4 of 7 
+ 
+c sales price from BOM 
+nt from current basic 
+      
+ 
+
+--- page 5 ---
+ 
+ 
+ 
+ 
+ 
+i. 
+You will see the 
+Sales Price as Ite
+window. 
+j. 
+Check the check
+k. You can also unc
+purchasing. 
+5. Check the stock of these
+stock of item with BOM,
+ 
+6. Come back to the main s
+Hyper Drive Information Technologies Private Limited
+Purchase Price including making cost as Purcha
+em Sales Price (Sales Price My MRP) in pricing se
+kbox “Is Auto Make”. 
+check the checkbox “Is Purchased” as you are ma
+e two items from the 1st pageStockSelect the
+, it is not displayed here. 
+screen and make an invoice with these two item
+ 
+ 
+ 
+HDPOS smart Tutorials 
+d     |    Page 5 of 7 
+se Price and New Basic 
+ction of add new item 
+aking this item and not 
+ 
+e godown. As there is no 
+ 
+s. Click on Pay Now. 
+
+--- page 6 ---
+ 
+ 
+ 
+ 
+ 
+7. Enter the amount to be 
+8. Go back to the Manage
+Hyper Drive Information Technologies Private Limited
+paid and save the invoice. 
+Stock Manager and check the stock to see how m
+ 
+ 
+ 
+HDPOS smart Tutorials 
+d     |    Page 6 of 7 
+ 
+ 
+much it has decreased. 
+
+--- page 7 ---
+ 
+ 
+ 
+ 
+ 
+As the parent item (Bon
+and stock reduced from 
+ 
+9. You can go back to main
+child item (Meat) as it is
+ 
+ 
+Hyper Drive Information Technologies Private Limited
+eless Meat)didn’t had any stock, the parent item
+child item(Meat). 
+n screen and sell Boneless Meat, then stock will b
+ automatically made using child item. 
+ 
+ 
+ 
+HDPOS smart Tutorials 
+d     |    Page 7 of 7 
+m is automatically made 
+ 
+be reduced from the 

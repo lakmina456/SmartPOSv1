@@ -1,0 +1,16 @@
+===== p01 =====
+How to edit the opening stock given for an item? To edit opening stock given for an item in HDPOS smart follow the below steps: 1 . Run HDPOS smart. 2. From main screen click on Set-Up button. HDPos va Hyper Drive Grocery Store Site* 167, Hyper Orwe lane, Sobha Apartrnent Road, Sarjapur ORR. Bellandur. Bangalore, Karnataka HDPOS „-.-t HOAdmin 01 - weight unit 3. From 1 st page of Set-up, click on Item buttorL unit Price Total Dews Set-Up 0.00
+===== p02 =====
+00000 Cub Cwt. Welcome to Set-Up Please select function from the side functions t 4 From Manage items screen, select any item and click on Edit Item tool strip button.
+===== p03 =====
+0000 Cub Cwt. unit g. ntr. organic cun Letter Organic t cog c.ke Sutter T00038 2SS.OO tag. 00 25.00 Qt•,• 23500 •o.oc Qty Qty 40.00 Qty
+===== p04 =====
+5 From Edit Item screen, click on Edit Opening Stock option. FLAKES " H u BOY A_no A_no Bach GST O For Z sue, Prce T. Saes
+===== p05 =====
+24 FLAXES C] guo [1 Bach CE*e 4592 @ O For Sde M RPI Sees uRP MRP) 24 6 You will see Edit Item Opening Stock screen, in which you can see. The Transaction Date for the Opening Stock. The initial opening stock that was added;nitial-stock
+===== p06 =====
+Edit item Opening Stock hem Nam* - Barcode • Transadion Date • Total Openhg Stock Quntty x 24 Letter Orgaric MUti•vaÉ' Rakes TOOM I 1/04/2016 12:OOAM D' 10000 I Warehouse 100 Hyper Drive Compa Hyper Drive Edit the Transaction Date by clicking on the button beside it. Edit the Stock by entering the required value in Quantity You can also change the warehouse To save the changes click on 0K
+===== p07 =====
+Edit Item Opening Stock hem Nam* - Barcode • Transadion Date • Total Openhg Stock Quntty 24 Letter Orgaric MUti•vaÉ' Rakes TOOM I 1/04/2016 12:OOAM D' 10000 I Warehouse 1150 Hyper Drive Compa Hyper Drive 7. In Edit Item screen, click on Update button to save the changes.
+===== p08 =====
+Edit Item FLAXES @ O For 24 24 C] guo Make [1 Bach CE*e Map MRP)

@@ -1,0 +1,111 @@
+--- page 1 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                                                                                                                                                           
+                                                Hyper Drive Information Technologies Private Limited     |Page 1 of 4 
+A Finance agency, in the general terms is the relationship between three parties. 
+ 
+For example: You are running a business and you have offered your customer to pay through EMI 
+option. But you don’t want to collect that EMI directly from the customers because you have a deal 
+with finance agency. They will collect that EMI from customer and pay to you.  
+ 
+It is mostly used in Bike Showroom, Electronic Shop, and Furniture Shop etc… 
+ 
+To add Finance agency in HDPOSsmart follow the below steps: 
+ 
+1. Run HDPOSsmart. 
+2. From main screen click on Set-Up button. 
+ 
+ 
+ 
+3. From 5th page of Set-Up, click on Finance Agency button. From Manage Finance Agency screen 
+click on Add Finance Agency tool strip button. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+How to add Finance agency? 
+
+--- page 2 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                                                                                                                                                           
+                                                Hyper Drive Information Technologies Private Limited     |Page 2 of 4 
+ 
+ 
+ 
+4. You will see the following Add Finance Agency screen. 
+ 
+Enter the Agency details as you required.  
+ 
+Processing Fee: If Finance agency has some processing fee, enter the fee here. 
+ 
+Credit Limit: If Finance agency has some credit limit for you, enter that credit limit here. 
+ 
+Consider Credit Limit Checkbox: Check this checkbox to apply the credit limit for future 
+transactions. 
+(Note: Processing Fee and Credit Limit are optional.) 
+ 
+Add Price List: You can click on this button to add Finance Agency to a selected Customer 
+Group. Click on OK. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                                                                                                                                                           
+                                                Hyper Drive Information Technologies Private Limited     |Page 3 of 4 
+ 
+ 
+ 
+ 
+Click on Save (F8) button.  
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                                                                                                                                                           
+                                                Hyper Drive Information Technologies Private Limited     |Page 4 of 4 
+ 
+5. You can see the Finance Agency detail as shown below. 
+ 
+ 
+     
+ 

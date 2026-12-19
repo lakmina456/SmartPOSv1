@@ -1,0 +1,2 @@
+===== p01 =====
+How to change the category of existing item one by one ? i. Go to Set-Up ???+ Items ii. Select the item whose category has to be changed and click on 'Edit Item' button from tool strip iii. Change the category and click on 'Update'.

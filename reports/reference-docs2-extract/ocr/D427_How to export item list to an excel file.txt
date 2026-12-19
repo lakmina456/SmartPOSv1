@@ -1,0 +1,8 @@
+===== p01 =====
+How to export item list to an excel file? To export items from HDPOS smart to an excel file, follow the steps below. 1 . Run HDPOS smart. Click on Set-Up HDPOS va Hyper Drive Electricals 167, Hyper Drive Lane, 2nd Cross, Sobha Apartment Road, Sarjapur ORR Bellandur, Bengaluru, Karnataka, : HOAd Total w•th Item Nam weight 2. From 1st page of Set-IJp, click on Items. Oetdis Set-Up o_oo
+===== p02 =====
+00000 Cub Cwt. Welcome to Set-Up Please select function from the side functions t 3 In Items screen that opens, you can see all items of HDPOS as shown below a. If you want to export all items to an excel file, make sure you check Show All checkbox b. Click on Export Item List to Excel button from tool strip. Note: If you want to export particular category items then uncheck the Show All checkbox, and select that category. Click on Export Item List to Excel button.
+===== p03 =====
+t COC. 2 2,103.00 2.123.2 Qty tarsso.ooqv Qty On clicking Export Item List to Excel button . a. All the items' along with their details will be exported to an excel file b A screen will be shown to you to save this excel file. c. Choose a folder and enter any name for excel file. Click on Save
+===== p04 =====
+Save As Documents Organize New folder u AndroidStudioPr AppData Contacts Desktop Documents Fiddler2 Flash Back Mov HDPOS Export-items File name Item L istxlsx Save as W•pe: Excel Hide Folders HDPOS items Search Export-items Date modified No items match your search. Type Cancel 5 A success message will be shown to you as below with the location of file where it got saved Success 'Item List' was saved successfully as List.xlsx". 6 Click on 0K. The saved excel file will be opened for you where you can see all items that you have in HDPOS smart,

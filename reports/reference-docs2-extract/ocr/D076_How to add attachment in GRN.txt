@@ -1,0 +1,16 @@
+===== p01 =====
+How to add attachment in GRN? To add attachments like any hard copies of purchase bills or notes from your supplier in GRN, follow the steps below. 1. Run HDPOSsmart 2. From main screen click on Set-Up button. HDPOS v2 Hyper Drive Grocery Store Drive lane. Sabha Sarjapur ORR, Bellandur, Bangalore. Karnataka Total HDPOS—t cnh : CRGSOI - Weight Quantity unit wish 3. From 1st page of Set-up click on GRN
+===== p02 =====
+Set-up 00000 Pam 4. From GRN Manager screerL Welcome to Set-Up Please select function from the side functions t 5 Select any GRN in which you want to add attachment and click on Edit GRN button on tool strip.
+===== p03 =====
+GRN 00000 02.06/2019 HYE-Rmotz 07JW2019 05:09 04:29 store r Gmry ?07/W2019 02:51 07/W2019 01±37 j07/%j2019 HY CFR'0009 r GQry R00007 04:08 *2S/07/2017 01:25 P" Hvø-R0000S ts,'07/2017 store Hyper Hvøer Crive I D3,'07/2017 L 1:22 Am Item 07,W20tg 02:43 07/06/2019 06,'06/20tg 04:04 PM 25/07/2017 01:21 03/07/2017 Hew 5a ved 683 70s 15 screen click on Attachments button over there. 6. From Edit GRN
+===== p04 =====
+Edit GRN 07.•WQ019 GST C 2 u) Image unit a Code S No. Barcode 3 Tou64 S TOCH)70 Name JKg. Hypercity premium Fabric Lily R eived paid On T" Tax Sup* 07/062019 Item unit 449.15 42.86 241.53 f« Clwge Store subrotal • 5,120.3 1,071. Qty •Bopp. To S_hTdal : Advance Pay Gm3 a 2,753.3' _ 11916@ '191603' 7. In Manage Attachments screen click on Add Attachments button over there
+===== p05 =====
+8. You will get the screen of Select Attachment You can select the attachment over there Click on Open Select Attachrnent Manage Attachments File Name Src Last Update Date Total Reccrds : 0 Attached Bv W7ProSP1 InvoiceF,1e Name 5) InvoiceHyp-1NV00031 @ InvoiceHyp-1NV00032 InvoiceHyp-1NV00033 Search Invoice File Organize Computer New folder p W7ProSP1 Dummy inetpub InvoiceFiIe MSOCache petf Logs program Files program Files Users Date modified 5/27/20191220 PM 5/27/2019 6:07 PM 5/30/2019 5:10 PM Type wps POF Docume... WPS PDF Docume... WPS PDF Docume... File name: InvoiceHyp-INV00033 g. You Can see that attachment has been added on Manage Attachment screen.
+===== p06 =====
+Manage Attachments File Name InvoiceHyp-1NV00033.9df Last update Date 08/06/2019 04:03 Total Reccrds : 1 Attached By HDAdmin IO. If you want to see that attachment file then double click on that attachment file or select that attachment and click on View attachment tool strip button.
+===== p07 =====
+WPS office = Menu v Éi Hand Tool POF to Word Page Inset Comment Edit Special Features u pgra8e Cli t O POF to Photo f 160% Play Slide Zoom Out Tax Invoice Hyper Drive Grocery Store Site#167, Hyper Drive lane Q o FitWidth Zoom In Actual Size Fit Size Clockwi Sobha Apartment Road, Sarjapur ORR, Bellandur Bangalore, Karnataka +91-804271 7700 GSTIN: 29AUKN4796322Z5 BILL NO: Hyp-lNV00033 Pyt. Type Cash Item Name HSN Aashirvad Aata 4595 Vith Multigrains Kissan Jam Zespri Pine 4603 4620 Qty. 1.00 1.00 1.00 Date • Basic 223.81 114.29 42.86 IGST • CESS : Grand Total • 30/05/2019 CR-OOOOI Total 223.81 114.29 42.86 0.00 0.00 403.00 Term and conditionsGoods once sold will not be taken back or exchanged within 7 days Of sales. a ODD
+===== p08 =====
+

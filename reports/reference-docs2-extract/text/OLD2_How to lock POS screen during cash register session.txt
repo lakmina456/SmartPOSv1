@@ -1,0 +1,57 @@
+--- page 1 ---
+      
+ 
+   HDERP Tutorials 
+ 
+ 
+ 
+ 
+Lock Screen feature allows the user to lock the POS screen during your cash register session.  
+ 
+One can enable the lock screen option using POS Tool Strip Manager. To enable to lock screen feature 
+follow the steps below. 
+ 
+ 
+1. Click on Manage Tool Strip button. 
+ 
+2. Select Lock Screen feature from the list. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+How to lock POS screen during cash register session 
+
+--- page 2 ---
+      
+ 
+   HDERP Tutorials 
+ 
+ 
+ 
+3. Click Up Arrow button and click on Apply to enable lock screen feature. 
+ 
+ 
+ 
+To lock the POS screen during the session 
+1. Login to your session. 
+2. Click Lock Screen option from the tool strip. E.g. If you leave the counter during the session.
+ 
+
+--- page 3 ---
+      
+ 
+   HDERP Tutorials 
+ 
+ 
+ 
+ 
+3. This will lock the POS screen during the session and restricts the unauthorized users from 
+accessing the software during the session. 
+ 
+ 
+4. User needs to enter the password to unlock the POS screen and resume the cash register session. 
+ 
+ 

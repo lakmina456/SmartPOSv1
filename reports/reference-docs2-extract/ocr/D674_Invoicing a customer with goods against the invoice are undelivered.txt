@@ -1,0 +1,8 @@
+===== p01 =====
+Invoicing a customer with goods against the invoice are undelivered To create an undelivered invoice, follow the steps below. 1. Run HDPOS smart. Click on the Set-Up button in the main screen. Homs s.t va Hyper Drive Grocery Store Site#167, Hyper Drive lane, Sobha Apartment Road, ORR. Karnataka H OPOS— v. CH-00001 Item u nit / weiaht Qoek Details set-Up ooo 2. Go back to main screen. Select items for invoice. 3. Click on Pay Now button.
+===== p02 =====
+Hopos s.t va Hyper Drive Grocery Store Ste*167, Hyper Drye Lane, Sobha Apartment Road, Sarjapur ORR. Karnataka H DP-0S CH-00001 -CRI w eight 4. Enter the amount to be paid. 5. Uncheck the Goods Delivered checkbox. 6. Click on Save & Print or Save button. Sock Qtv / we•ght
+===== p03 =====
+Pay Date : IC•OSQOIS 0.98 4.54 10066 Tas COST* 2. sostu. s pe riding Amo-uM 4.54 101.00 101.00 ono 7. You will see this sales invoice as shown below from Manage Sales Invoice screen. You can see the status of invoice as "Not Delivered"
+===== p04 =====
+

@@ -1,0 +1,6 @@
+===== p01 =====
+How to change idle time for logout in HDPOS Smart? HDPOS smartV2 Tutorials Below are given the steps which you need to follow to change Idle time for logout in HDPOS Smart. Run HDPOS smart. Click on Set-Up from main screen. Hyper Drive Fashions O taxi O 2. Click on 4 page of Set-up, select Settings. Hyper Drive Information Technologies Private Limited Page 1 Of 3
+===== p02 =====
+oop•ooo HDPOS smartV2 Tutorials Welcome to Set-Up Please select function from the side functions 3. 4. From System Setting screen, click on GENERAL tab. 000000 [4 0 This will bring the below screen of General Setting. You can increase and decrease idle time for Logout as per your requirement. (Note: You can change this idle time for logout in minutes only.) Click on Apply button after make the changes. Hyper Drive Information Technologies Private Limited page 2 of 3
+===== p03 =====
+HDPOS smartV2 Tutorials 01 04 10 O r" Wth Hyper Drive Information Technologies Private Limited page 3 of 3

@@ -1,0 +1,319 @@
+--- page 1 ---
+                                                         
+ 
+ 
+ 
+ 
+Here are the steps to clear pend
+ 
+Step 1: Create two different c
+ 
+Step 2: Make pending invoice
+ 
+Step 3: Receive Payment for 
+ 
+Step 4: View FA transaction d
+ 
+Step 1: Create two different c
+ 
+1. Run HDPOS smart. Here you
+into which you are logged in
+2. To create another company,
+ 
+ 
+ 
+ 
+How to clear pending pay
+in two companies? 
+    
+        Hyper Drive Information Technologies Private Li
+ing payments of a customer made in two compa
+companies. 
+es for a customer in two different companie
+pending invoice from  one company. 
+details. 
+companies 
+u will see the business location (which belongs to
+n. 
+, click on Set-Up button on main screen. 
+ments of a customer made 
+ 
+ 
+ 
+   HDPOS smart Tutorials 
+mited     |    Page 1 of 12 
+anies in HDPOS smart. 
+es. 
+o one company) details 
+ 
+
+--- page 2 ---
+                                                         
+ 
+ 
+3. From 4th page of Set-Up scre
+• 
+In Manage Company
+as shown below. Clic
+    
+        Hyper Drive Information Technologies Private Li
+een, click on Company.  
+y screen, click on Add Company button and add 
+ck on Create button. 
+ 
+ 
+ 
+   HDPOS smart Tutorials 
+mited     |    Page 2 of 12 
+ 
+the details of company 
+
+--- page 3 ---
+                                                         
+ 
+ 
+• 
+You will see the new
+    
+        Hyper Drive Information Technologies Private Li
+w company details as shown below. 
+ 
+ 
+ 
+   HDPOS smart Tutorials 
+mited     |    Page 3 of 12 
+ 
+
+--- page 4 ---
+                                                         
+ 
+ 
+• 
+Go to 1st page of Set
+• 
+Click on Add Busine
+and click on Create.
+    
+        Hyper Drive Information Technologies Private Li
+t-Up and click on Shop (BL) to create business loc
+ss Location button in Manage Business Location
+ 
+ 
+ 
+   HDPOS smart Tutorials 
+mited     |    Page 4 of 12 
+ 
+cation for new company. 
+n screen. Enter all details 
+
+--- page 5 ---
+                                                         
+ 
+ 
+• 
+You can see the two bus
+    
+        Hyper Drive Information Technologies Private Li
+siness locations of two companies as shown belo
+ 
+ 
+ 
+   HDPOS smart Tutorials 
+mited     |    Page 5 of 12 
+ 
+w. 
+ 
+
+--- page 6 ---
+                                                         
+ 
+ 
+Step 2: Make a pending invoi
+From First Business Location
+1. From main screen, select the
+Sales Executive’s name (Opt
+2. In the Pay Now screen, from
+    
+        Hyper Drive Information Technologies Private Li
+ice for same customer from two different bu
+n make an invoice 
+e items for which you want to make invoice and 
+ional) & click on Pay Now button. 
+m the Payment Detail section, select Approved P
+ 
+ 
+ 
+   HDPOS smart Tutorials 
+mited     |    Page 6 of 12 
+usiness locations. 
+select Customer’s name, 
+ 
+ending payment mode. 
+
+--- page 7 ---
+                                                         
+ 
+ 
+3. Enter the invoice pending am
+From Second  Company’s Bu
+4. From main screen click on Sw
+You will see following messa
+ 
+    
+        Hyper Drive Information Technologies Private Li
+mount and click on Save Invoice. 
+usiness location 
+witch User tool strip button to login into another
+age box. Click on Yes. 
+ 
+ 
+ 
+ 
+   HDPOS smart Tutorials 
+mited     |    Page 7 of 12 
+ 
+r company. 
+ 
+
+--- page 8 ---
+                                                         
+ 
+ 
+You will be asked to select th
+on OK. 
+5. You can see now, you are log
+select the items for which yo
+Executive’s name (Optional)
+    
+        Hyper Drive Information Technologies Private Li
+he company into which you want to login. Select
+gged into the other company’s business location
+ou want to make an invoice and select same cust
+ & click on Pay Now button. 
+ 
+ 
+ 
+   HDPOS smart Tutorials 
+mited     |    Page 8 of 12 
+ the company and click 
+ 
+. From main screen, 
+tomer’s name, Sales 
+
+--- page 9 ---
+                                                         
+ 
+ 
+ 
+6. From Pay Now screen, from
+7. Enter the Pending amount a
+    
+        Hyper Drive Information Technologies Private Li
+ the Payment Detail section, select Approved Pe
+nd click on Save Invoice. 
+ 
+ 
+ 
+   HDPOS smart Tutorials 
+mited     |    Page 9 of 12 
+ 
+ending payment mode. 
+
+--- page 10 ---
+                                                         
+ 
+ 
+Step 3: Receive Payment for 
+1. From 1st page of Set-Up clic
+Receive Payment tool strip b
+ 
+2. You will get the screen of Re
+    
+        Hyper Drive Information Technologies Private Li
+pending invoice 
+ck on Rcv Payment. From Receive Payments scre
+button.
+eceive Payment as shown below. 
+ 
+ 
+ 
+   HDPOS smart Tutorials 
+mited     |    Page 10 of 12 
+ 
+een, click on Add 
+ 
+
+--- page 11 ---
+                                                         
+ 
+ 
+• 
+Select Customer’s name
+• 
+In Invoice Info section, y
+from two different busin
+checkbox to select the p
+• 
+In Payment Details secti
+• 
+Click on Save button. 
+(Note: Customer can clear th
+only.)  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+    
+        Hyper Drive Information Technologies Private Li
+e. 
+you can see that pending invoices of this custome
+ness locations of two different companies, check
+pending amount. 
+ion, enter pending amount and select bank detai
+his pending amount through Bank Transfer or Ch
+ 
+ 
+ 
+   HDPOS smart Tutorials 
+mited     |    Page 11 of 12 
+er which were made 
+ed select for Payment 
+ils as required.  
+ 
+heque payment mode 
+
+--- page 12 ---
+                                                         
+ 
+ 
+Step 4: FA transaction details
+ 
+1. From 2nd page click on FA T
+2. In Manage FA Transaction s
+here. 
+• 
+One account is c
+transaction mad
+ 
+    
+        Hyper Drive Information Technologies Private Li
+s 
+Transaction.  
+creen you can see that FA details of the above re
+created on HYPER DRIVE SWEET SHOP Supplier A
+de from Hyper Drive Variety Store business locat
+ 
+ 
+ 
+   HDPOS smart Tutorials 
+mited     |    Page 12 of 12 
+eceive payment over 
+ 
+A/c that represents the 
+tion. 

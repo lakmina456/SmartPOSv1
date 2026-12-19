@@ -1,0 +1,42 @@
+--- page 1 ---
+Most of the times, when you purchase a product like an electronic item, refrigerator, fan or television there is
+often an AMC attached with the item. i.e. for a speciÕed period, if anything goes wrong with the item purchased,
+the vendor would do the needful to Õx it at no additional cost.
+If you are dealing with such items here is what you need to do -
+1. Create an item which provides AMC.
+2. Make sales invoice for AMC item.
+3. View AMC Start and End date.
+Step-1: Create an item which provides AMC -
+1. Run HDPOS smart.
+2. From main screen, select Set-Up.
+Define AMC (Annual Maintenance Contract) period
+for an item in HDPOS smart
+
+--- page 2 ---
+3. From 1st page of Set-Up, select Items.
+
+--- page 3 ---
+4. Click on Add Item option from Items tool strip.
+
+--- page 4 ---
+5. In the Add New Item Screen :
+a. Enter item name and other required details.
+b. Select Provides AMC checkbox (This will enable AMC period Õeld).
+c. Enter the AMC period in months and click on Create.
+
+--- page 5 ---
+Step-2: Make sales invoice for AMC item
+1. From main screen select the item (that provides AMC) which you created in Step 1, to make a new invoice.
+2. Click on Pay Now.
+
+--- page 6 ---
+3. Enter all amount and all other required details in Pay Now screen and click on Save Invoice.
+
+--- page 7 ---
+Step-3: View AMC item Start and End date
+1. From Set-Up select AMC Management.
+
+--- page 8 ---
+2. Here you can see your AMC item invoice with purchase date and AMC end date.
+
+--- page 9 ---

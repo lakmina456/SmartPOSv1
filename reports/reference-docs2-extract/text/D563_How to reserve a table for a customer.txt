@@ -1,0 +1,119 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 1 of 7 
+ 
+ 
+ 
+To reserve a table for a customer in HDPOS smart follow the steps below. 
+1. Run HDPOS smart. Click on Set-Up from main screen. 
+ 
+2. From the 1st page of main screen, click on Customer.  Click on Add Customer. 
+ 
+ 
+How to reserve a table for a customer? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 2 of 7 
+ 
+ 
+3. Enter the required details and click on Save. 
+ 
+4. Go to 4th page of Set-Up, click on Table Manager. From Manage Table screen, click on Add Table 
+details button. 
+5. From the Add New Table screen that got opened, enter the details. 
+a. Enter Business Location, Table Name, Number of Chairs and Note. 
+b. Click on Save. 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 3 of 7 
+ 
+ 
+ 
+6. Select the table that you want to reserve for a customer and click on Mark as Reserved button. 
+ 
+7. From the Reserved Table Details screen that is open now,  
+a.  Enter the Customer Name for whom the table is being reserved. Select the Date and Time 
+of Reservation. 
+b. You can enter any notes specific to that reservation also. Click on Save. 
+ 
+ 
+8. You can see the Table1 got reserved for customer as shown below. 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 4 of 7 
+ 
+ 
+ 
+ 
+Note: You can mark the table as not reserved by clicking on Mark as not Reserved. 
+
+--- page 5 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 5 of 7 
+ 
+ 
+ 
+9. From the main screen, when items are added for a sales invoice, you can see the Table1 as Reserved 
+from Dining Table Panel as shown below. 
+Note: To see the dining table panel on main screen, check the checkbox 
+ 
+from Set-Up4th pageInvoice SettingsInvoice Screen Settings. 
+
+--- page 6 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 6 of 7 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 7 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 7 of 7 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 

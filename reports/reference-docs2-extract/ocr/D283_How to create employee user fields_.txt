@@ -1,0 +1,16 @@
+===== p01 =====
+How to create employee user fields? 1 . Run HDPOS smart. Click on the Set-up button in the main screen. Homs v2 Hyper Drive Grocery Store Site* 167 , Hyper Drive hoe. Sabha Apartment Road, ORR. ; CRGSO' unit Price 2. From Set-up screen, go to 4th page and click on Settings
+===== p02 =====
+00000 e Welcome to Set-Up Please select function from the side functions 3. From System Settings screen, dick on Employee Fields button. 00000 4 You will see Manage Employee user Filed screen. Click on Add Employee User Field button.
+===== p03 =====
+Manage Employee User Field Field Name Display New Totd : O Rename Field Definition 5. In the Add New Employee user Field screen that will open, enter details for the following • Field Name. Enter any name for user field • Field Type. Select the type of user field depending on what type of data will be given to the user field. • Display Index: This is the position where the defined field will get displayed in the User Field List. (This is Auto-Incremental.) Click on Create Add New Employee User Field.....•...............n Red Type: Previous Work epenence 6 You can repeat the 4 and 5 steps if you want to create more user fields for employee. Click on Close.
+===== p04 =====
+Manage Employee User field Rename Fie Field Name Ann Date Field Type Display Is New field Lookup Value oate Time 2 Current Definition Oate 02:57 05/06/2019 02:57 7Co to 1st page, click on Employee 8. From Manage Employee screen, Click on Add Employee button. •0 00 0 p 05/06.12019 9. In the Add New Employee screen, enter the required details for employee. Click on user Fields tab. You can see the defined user fields here. Select a date for Date Time field type user field.
+===== p05 =====
+To define values for look up value, click on 3-dotted button beside the field name and you will see the below screen. Manage Previous Work Experience Name ; Sort Index Tcial Records O i. Click on the button. Enter the value for user field. You can enter a value for sort index also. Click on 0K Repeat this Step to create as many values of user fields as you want.
+===== p06 =====
+Add Previous Work Experience hdex ii_ You can see all the defined values of user field as shown below Click on 0K Manage Previous Work Experience 9Tw ' Sort Index Records 2
+===== p07 =====
+10_ After defining values for user fields, select a value for user field and the screen will be shown as below. Add New UtV201S 11 _ You can see Add user Fields button in the above screen You can also click on this to create user field. When you click on this button, you will see a screen as shown below Manage Employee User held Is New Field Totd 2 Rename Field Field Name Anniversary Date Field T voe Display Version Lookup value oate Time 2 Definition 05/06/2019
+===== p08 =====
+

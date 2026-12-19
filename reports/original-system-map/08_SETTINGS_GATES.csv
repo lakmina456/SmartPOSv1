@@ -1,0 +1,257 @@
+setting,raw_name,screens_affected,evidence
+ImageCacheSettings,16AAXQX5CB_ImageCacheSettings,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+KeepFocusToLastAddedItem,16AAXQX5CB_KeepFocusToLastAddedItem,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ReportPreviewPrinter,16AAXQX5CB_ReportPreviewPrinter,Print invoice / reports,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+DoNotShowZeroStock,2PJZJHHB_DoNotShowZeroStock,Billing add-item warnings / stock views,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+IsShowOffer,2PJZJHHB_IsShowOffer,Billing F12 / offer engine,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+AllowDuplicateSupplierInvoiceNumberInGRN,9WDG9K3TX_AllowDuplicateSupplierInvoiceNumberInGRN,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+AllowGSTNumberValidation,9WDG9K3TX_AllowGSTNumberValidation,Tax / GST billing and GRN,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ApplyChangePricePermanently,9WDG9K3TX_ApplyChangePricePermanently,Price / MRP / below-cost warning,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ApplyOfferOnInvoiceCompletionOnCurrentTerminal,9WDG9K3TX_ApplyOfferOnInvoiceCompletionOnCurrentTerminal,Billing F12 / offer engine,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+AskForDenominationForCashPaymentAtTheTimeOfIinvoice,9WDG9K3TX_AskForDenominationForCashPaymentAtTheTimeOfIinvoice,Cash register / denomination,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+CreditCardIntegrationSetting,9WDG9K3TX_CreditCardIntegrationSetting,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+CustomerFacingDisplay,9WDG9K3TX_CustomerFacingDisplay,Customer / billing,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+DoNotRunScheduler,9WDG9K3TX_DoNotRunScheduler,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+EnableEInvoiceUploading,9WDG9K3TX_EnableEInvoiceUploading,E-invoice,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+EnableJIOInterface,9WDG9K3TX_EnableJIOInterface,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+EnablePaytmInterface,9WDG9K3TX_EnablePaytmInterface,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+EnablePineLabsDeviceForQRCode,9WDG9K3TX_EnablePineLabsDeviceForQRCode,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+EnableZATCAEInvoiceUploading,9WDG9K3TX_EnableZATCAEInvoiceUploading,E-invoice,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+EnableZATCAEInvoicingUploading,9WDG9K3TX_EnableZATCAEInvoicingUploading,E-invoice,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+GenerateGSTR1JSON,9WDG9K3TX_GenerateGSTR1JSON,Tax / GST billing and GRN,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+IsAlwaysAskQuantityEnabled,9WDG9K3TX_IsAlwaysAskQuantityEnabled,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+IsAskForFormatOnEveryPrint,9WDG9K3TX_IsAskForFormatOnEveryPrint,Print invoice / reports,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+LastStateTaxType,9WDG9K3TX_LastStateTaxType,Tax / GST billing and GRN,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+LoginWithPin,9WDG9K3TX_LoginWithPin,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+MaintainSeparateTaxForOutOfStateforEachItem,9WDG9K3TX_MaintainSeparateTaxForOutOfStateforEachItem,Tax / GST billing and GRN,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+NumPadShow,9WDG9K3TX_NumPadShow,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+OpenCashRegisterHardwareCommand,9WDG9K3TX_OpenCashRegisterHardwareCommand,Cash register / denomination,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+OpenCashRegisterWhenPrintingReceipts,9WDG9K3TX_OpenCashRegisterWhenPrintingReceipts,Cash register / denomination,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+PictorialBillingDisplayOrder,9WDG9K3TX_PictorialBillingDisplayOrder,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+PineLabCreditCardIntegrationSetting,9WDG9K3TX_PineLabCreditCardIntegrationSetting,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+PineLabQRCodeIntegrationSetting,9WDG9K3TX_PineLabQRCodeIntegrationSetting,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+RememberLastSelectedCustomerGroup,9WDG9K3TX_RememberLastSelectedCustomerGroup,Customer / billing,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+StickerPreviewPrinter,9WDG9K3TX_StickerPreviewPrinter,Print invoice / reports,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+UploadEInvoicingWhenCreatingAnSalesInvoice,9WDG9K3TX_UploadEInvoicingWhenCreatingAnSalesInvoice,E-invoice,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+UseAttachedCamera,9WDG9K3TX_UseAttachedCamera,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+UseBoltDevice,9WDG9K3TX_UseBoltDevice,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+UseCashRegister,9WDG9K3TX_UseCashRegister,Cash register / denomination,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+UsedMPesaPaymentMode,9WDG9K3TX_UsedMPesaPaymentMode,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+UsedUPIPaymentMode,9WDG9K3TX_UsedUPIPaymentMode,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+UseInvoiceLevelTax,9WDG9K3TX_UseInvoiceLevelTax,Tax / GST billing and GRN,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+UsePineLabsDevice,9WDG9K3TX_UsePineLabsDevice,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+UseWhatsAppMessageSetting,9WDG9K3TX_UseWhatsAppMessageSetting,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+AddAllQuantityInInvoice,AddAllQuantityInInvoice,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+AddEeveryInvoiceItemAsNewLineItem,AddEeveryInvoiceItemAsNewLineItem,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+AdditionalCharges,AdditionalCharges,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+AdditionalTax,AdditionalTax,Tax / GST billing and GRN,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+AllCompaniesLoyaltyPoint,AllCompaniesLoyaltyPoint,Loyalty,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+AllCompaniesStoreCreditAmount,AllCompaniesStoreCreditAmount,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+AllowAdvanceBookingDocumentWithZeroBookingAmount,AllowAdvanceBookingDocumentWithZeroBookingAmount,Advance booking / advance amount,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+AllowCashTransferToOnlyMasterCashRegister,AllowCashTransferToOnlyMasterCashRegister,Cash register / denomination,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+AllowFranchiseCustomerToMakeChangesIntoAutoRIE,AllowFranchiseCustomerToMakeChangesIntoAutoRIE,Customer / billing,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+AllowInvoiceWithZeroGrandTotal,AllowInvoiceWithZeroGrandTotal,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+AllowLabelScanningOnlyFromCurrentGodown,AllowLabelScanningOnlyFromCurrentGodown,Labels,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+AllowLabelScanningOnlyFromCurrentWarehouse,AllowLabelScanningOnlyFromCurrentWarehouse,Labels,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+AllowNegativeStockInPurchaseReturn,AllowNegativeStockInPurchaseReturn,Billing add-item warnings / stock views,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+AllowStockTransactionsBetweenCompanies,AllowStockTransactionsBetweenCompanies,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+AllowToAddDiscountInRieWithNoEffectOnPurchasePrice,AllowToAddDiscountInRieWithNoEffectOnPurchasePrice,Discount,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+AllowToForceReloadInvoice,AllowToForceReloadInvoice,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+AllowToPayAdditionalChargesInRIEToSupplier,AllowToPayAdditionalChargesInRIEToSupplier,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+AllowToResizeAndReOrderColumns,AllowToResizeAndReOrderColumns,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+AllowToRunSchedulerInDisconnectedMode,AllowToRunSchedulerInDisconnectedMode,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+AllowToScanItemFromPictorialBilling,AllowToScanItemFromPictorialBilling,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+AllowToSearchLabelUsingPartialMatch,AllowToSearchLabelUsingPartialMatch,Labels,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+AllowZeroMRP,AllowZeroMRP,Price / MRP / below-cost warning,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+AMCManagementNeeded,AMCManagementNeeded,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ApplyCommisionForAllItems,ApplyCommisionForAllItems,Sales executive commission,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ApplyCommisionOnlyForItemsWithoutExecutive,ApplyCommisionOnlyForItemsWithoutExecutive,Sales executive commission,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ApplyOfferOnInvoiceCompletionOnAllTerminal,ApplyOfferOnInvoiceCompletionOnAllTerminal,Billing F12 / offer engine,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+AskForHoldNote,AskForHoldNote,Hold invoice,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+AutoApproveRIEForFranchiseCustomer,AutoApproveRIEForFranchiseCustomer,Customer / billing,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+AutoCreateRIEForFranchiseCustomer,AutoCreateRIEForFranchiseCustomer,Customer / billing,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+BL_16AAXQX5CB,BL_16AAXQX5CB,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+BL_17BRXGVQZ1,BL_17BRXGVQZ1,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+BL_2PJZJHHB,BL_2PJZJHHB,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+BL_9WDG9K3TX,BL_9WDG9K3TX,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+BL_GI8U5JI2S,BL_GI8U5JI2S,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+BL_H6OK749W9,BL_H6OK749W9,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+BL_ICNX14AXS,BL_ICNX14AXS,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+BL_ICZRSCVML,BL_ICZRSCVML,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+BL_N6MW5NL7V,BL_N6MW5NL7V,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+BL_NYEUPNNUA,BL_NYEUPNNUA,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+BL_ZX37BH8O8,BL_ZX37BH8O8,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+CA_DB_CREATIONDATE,CA_DB_CREATIONDATE,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+CalculateSalesExecutiveCommissionOnGrandTotalWithAddtionalCharges,CalculateSalesExecutiveCommissionOnGrandTotalWithAddtionalCharges,Sales executive commission,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ChangePriceOnEnterKey,ChangePriceOnEnterKey,Price / MRP / below-cost warning,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+CheckSumLengthInBarcodeForWeighingScale,CheckSumLengthInBarcodeForWeighingScale,Weighing scale,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+CloseReturnablePopupAfterPrintingInvoice,CloseReturnablePopupAfterPrintingInvoice,Express Pay / Returnable Amount,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+CollectCommisionFromCustomer,CollectCommisionFromCustomer,Customer / billing,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ConsiderFractionalDaysInPenaltyCalcualtion,ConsiderFractionalDaysInPenaltyCalcualtion,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ConsiderPenaltyInCreditLimit,ConsiderPenaltyInCreditLimit,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+CreditLimit,CreditLimit,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+CustomerNameTemplate,CustomerNameTemplate,Customer / billing,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+DecimalPointsInQtyForWeighingScale,DecimalPointsInQtyForWeighingScale,Weighing scale,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+DefaultAdditinalTax,DefaultAdditinalTax,Tax / GST billing and GRN,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+DefaultCreditCardCommissionPer,DefaultCreditCardCommissionPer,Sales executive commission,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+DefaultExpressPaymentMode,DefaultExpressPaymentMode,Express Pay / Returnable Amount,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+DefaultPurchaseTax,DefaultPurchaseTax,Tax / GST billing and GRN,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+DefaultSalesPriceMarginPercentage,DefaultSalesPriceMarginPercentage,Price / MRP / below-cost warning,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+DefaultSalesTax,DefaultSalesTax,Tax / GST billing and GRN,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+DelayToSearchCustomerForBillingAndPayment,DelayToSearchCustomerForBillingAndPayment,Customer / billing,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+DeleteTokensWhenInvIsCancelled,DeleteTokensWhenInvIsCancelled,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+DoNotApplyTaxForOutOfCountry,DoNotApplyTaxForOutOfCountry,Tax / GST billing and GRN,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+EnableAdvanceBookingManagement,EnableAdvanceBookingManagement,Advance booking / advance amount,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+EnableFranchiseFunctionality,EnableFranchiseFunctionality,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+EnableWooCommerce,EnableWooCommerce,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+EnforceAdvanceCheckboxWhileRecevingAdvance,EnforceAdvanceCheckboxWhileRecevingAdvance,Advance booking / advance amount,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+EnforceIndiaGSTCompliance,EnforceIndiaGSTCompliance,Tax / GST billing and GRN,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+EnforceOTPToLoyalityPointRedeem,EnforceOTPToLoyalityPointRedeem,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+FinancialYearDay,FinancialYearDay,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+FinancialYearMonth,FinancialYearMonth,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+FindItemWithSearchcodeOnPOSMain,FindItemWithSearchcodeOnPOSMain,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+FirstFocusedControlForBillingWindow,FirstFocusedControlForBillingWindow,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ForceReloadInvoiceAfterPickHeldInvoiceFromApp,ForceReloadInvoiceAfterPickHeldInvoiceFromApp,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+GivePreferenceToPriceBeforeTax,GivePreferenceToPriceBeforeTax,Tax / GST billing and GRN,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+LastRunVersion,H6OK749W9_LastRunVersion,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+HaveAskedForIndiaGST,HaveAskedForIndiaGST,Tax / GST billing and GRN,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+Customer_FilterMode,HDAdmin_Customer_FilterMode,Customer / billing,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+Customer_GridviewFilterShowAll,HDAdmin_Customer_GridviewFilterShowAll,Customer / billing,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+Customer_LastUsedLeftFilterBeforeHide,HDAdmin_Customer_LastUsedLeftFilterBeforeHide,Customer / billing,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+Customer_SelectedFilterHierarchyID,HDAdmin_Customer_SelectedFilterHierarchyID,Customer / billing,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+CustomerGroupId,HDAdmin_CustomerGroupId,Customer / billing,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+Employee_SelectedFilterHierarchyID,HDAdmin_Employee_SelectedFilterHierarchyID,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+FA_FilterMode,HDAdmin_FA_FilterMode,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+FA_GridviewFilterShowAll,HDAdmin_FA_GridviewFilterShowAll,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+FA_LastUsedLeftFilterBeforeHide,HDAdmin_FA_LastUsedLeftFilterBeforeHide,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+FA_SelectedFilterHierarchyID,HDAdmin_FA_SelectedFilterHierarchyID,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+GridUISettings,HDAdmin_GridUISettings,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+IsFocusedOnDiscountPercentageForInvoiceLevelSpotDiscount,HDAdmin_IsFocusedOnDiscountPercentageForInvoiceLevelSpotDiscount,Discount,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+IsFocusedOnDiscountPercentageForItemLevelSpotDiscount,HDAdmin_IsFocusedOnDiscountPercentageForItemLevelSpotDiscount,Discount,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+Item_FilterMode,HDAdmin_Item_FilterMode,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+Item_GridviewFilterShowAll,HDAdmin_Item_GridviewFilterShowAll,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+Item_LastUsedLeftFilterBeforeHide,HDAdmin_Item_LastUsedLeftFilterBeforeHide,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+Item_SelectedFilterHierarchyID,HDAdmin_Item_SelectedFilterHierarchyID,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ItemGridStyle,HDAdmin_ItemGridStyle,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+LastUsedLeftFilterForShowAndHide,HDAdmin_LastUsedLeftFilterForShowAndHide,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+LastUsedPaymentModeForSalesReturn,HDAdmin_LastUsedPaymentModeForSalesReturn,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+POSMainToolStripSettings,HDAdmin_POSMainToolStripSettings,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+SaveInvoiceWithOriginalCashRegister,HDAdmin_SaveInvoiceWithOriginalCashRegister,Cash register / denomination,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+SetupLayout,HDAdmin_SetupLayout,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ShowCustomerImages,HDAdmin_ShowCustomerImages,Customer / billing,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ShowEmployeeImages,HDAdmin_ShowEmployeeImages,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ShowImages,HDAdmin_ShowImages,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ShowSupplierImages,HDAdmin_ShowSupplierImages,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+StartupWindowName,HDAdmin_StartupWindowName,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+Supplier_SelectedFilterHierarchyID,HDAdmin_Supplier_SelectedFilterHierarchyID,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+UseBasePrice,HDAdmin_UseBasePrice,Price / MRP / below-cost warning,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+HoldInvoiceDays,HoldInvoiceDays,Hold invoice,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+IdleLoginTimeOutMins,IdleLoginTimeOutMins,Idle logout,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+InInvoiceFATransactionNarrationIncludeInvoiceNumberReferenceNumber,InInvoiceFATransactionNarrationIncludeInvoiceNumberReferenceNumber,E-invoice,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+InvoicePaymentMode,InvoicePaymentMode,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+IsAlwaysChangePriceEnabled,IsAlwaysChangePriceEnabled,Price / MRP / below-cost warning,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+IsAlwaysChangePriceMarkDownEnabled,IsAlwaysChangePriceMarkDownEnabled,Price / MRP / below-cost warning,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+IsAlwaysSendEmail,IsAlwaysSendEmail,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+IsAskForPaymentModeInExpressPay,IsAskForPaymentModeInExpressPay,Express Pay / Returnable Amount,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+IsCreateNewCustomerItemOnEveryCustomerReceipt,IsCreateNewCustomerItemOnEveryCustomerReceipt,Customer / billing,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+IsCustomerAssociatedWithGodown,IsCustomerAssociatedWithGodown,Customer / billing,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+IsCustomerAssociatedWithWarehouse,IsCustomerAssociatedWithWarehouse,Customer / billing,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+IsCustomerGroupPriceUsed,IsCustomerGroupPriceUsed,Customer / billing,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+IsCustomerMandatory,IsCustomerMandatory,Customer / billing,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+IsCustomerMandatoryForExchange,IsCustomerMandatoryForExchange,Customer / billing,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+IsCustomerMandatoryForSelectedCR,IsCustomerMandatoryForSelectedCR,Customer / billing,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+IsDotMatrixUsedForDocumentPrinting,IsDotMatrixUsedForDocumentPrinting,Print invoice / reports,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+IsEmailInvoiceToCustomer,IsEmailInvoiceToCustomer,Customer / billing,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+IsIssueChequeClearedManually,IsIssueChequeClearedManually,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+IsItemLabelMandatory,IsItemLabelMandatory,Labels,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+IsItemLabelMandatoryForStockTransfer,IsItemLabelMandatoryForStockTransfer,Labels,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+IsPrintInvoiceInExpressPay,IsPrintInvoiceInExpressPay,Express Pay / Returnable Amount,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+IsSalesExecutiveMandatory,IsSalesExecutiveMandatory,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+IsSelectEmployeeByAutoComplete,IsSelectEmployeeByAutoComplete,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+IsServerComputerAvaiableInPublicNetWork,IsServerComputerAvaiableInPublicNetWork,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+IsShowExpressPayButton,IsShowExpressPayButton,Express Pay / Returnable Amount,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+IsShowExpressPayWarning,IsShowExpressPayWarning,Express Pay / Returnable Amount,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+IsShowNegativeStockWarning,IsShowNegativeStockWarning,Billing add-item warnings / stock views,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+IsShowOfferDetails,IsShowOfferDetails,Billing F12 / offer engine,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+IsSMSInvoiceToCustomer,IsSMSInvoiceToCustomer,Customer / billing,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+IsUseContainerStockTransfer,IsUseContainerStockTransfer,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+IsUseFinanceAgency,IsUseFinanceAgency,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+IsUseIndiaGST,IsUseIndiaGST,Tax / GST billing and GRN,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+IsUseLoadingDocument,IsUseLoadingDocument,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ItemBarcodeLengthForWeighingScale,ItemBarcodeLengthForWeighingScale,Weighing scale,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ItemGroupTemplate,ItemGroupTemplate,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ItemTemplate,ItemTemplate,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+KeepFocusOnMobileForCustomer,KeepFocusOnMobileForCustomer,Customer / billing,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+KeepPictorialWindowOpenForNextBill,KeepPictorialWindowOpenForNextBill,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+LabelsInStockTransfer,LabelsInStockTransfer,Labels,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+LastUploadDateTimeIntoWooCommerce,LastUploadDateTimeIntoWooCommerce,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+MadeByCompulsoryInMakeAndBreak,MadeByCompulsoryInMakeAndBreak,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+MaintainInputOutputTax,MaintainInputOutputTax,Tax / GST billing and GRN,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+MakeInvoiceAfterStartCashRegister,MakeInvoiceAfterStartCashRegister,Cash register / denomination,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+MakeStockTransactionOnMarkAsDelivered,MakeStockTransactionOnMarkAsDelivered,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+MaxBackDatePeriod,MaxBackDatePeriod,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+MaxItemRemovedFromInvoice,MaxItemRemovedFromInvoice,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+NumberOfCustomerReceiptsToPrint,NumberOfCustomerReceiptsToPrint,Print invoice / reports,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+NumberOfInvoiceToPrint,NumberOfInvoiceToPrint,Print invoice / reports,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+NumberOfReceivedPaymentToPrint,NumberOfReceivedPaymentToPrint,Print invoice / reports,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+OfferSubsidy,OfferSubsidy,Billing F12 / offer engine,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+OrderToScanFromBarcode,OrderToScanFromBarcode,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ParentChildRelationshipInCustomField,ParentChildRelationshipInCustomField,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+POSLOGO,POSLOGO,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+PrefixForPhoenixWeighingScale,PrefixForPhoenixWeighingScale,Weighing scale,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+PrefixInBarcodeForWeighingScale,PrefixInBarcodeForWeighingScale,Weighing scale,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+PrefixLengthForWeighingScale,PrefixLengthForWeighingScale,Weighing scale,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+PresetForWeighingScale,PresetForWeighingScale,Weighing scale,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+PrinterForSalesInvoiceFromApp,PrinterForSalesInvoiceFromApp,Print invoice / reports,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+PrintKOTforRemovedItem,PrintKOTforRemovedItem,Print invoice / reports,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+PrintKOTOnHold,PrintKOTOnHold,Print invoice / reports,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ProdductRunInfo,ProdductRunInfo,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+PurchasePricePercentage,PurchasePricePercentage,Price / MRP / below-cost warning,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+QtyLengthInBarcodeForWeighingScale,QtyLengthInBarcodeForWeighingScale,Weighing scale,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+RegionalLanguageFont,RegionalLanguageFont,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+RememberColumnSizeAndOrder,RememberColumnSizeAndOrder,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+RemindForDatabaseBackup,RemindForDatabaseBackup,Backup,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ResetNumberForCategory,ResetNumberForCategory,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+RoundingFactor,RoundingFactor,Round off,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+SalesInvoiceDays,SalesInvoiceDays,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ScanAlternativeBarcodesInNameFieldOnPOSMain,ScanAlternativeBarcodesInNameFieldOnPOSMain,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ScanBarcodesInNameFieldOnPOSMain,ScanBarcodesInNameFieldOnPOSMain,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+SearchWithStockSettingInfo,SearchWithStockSettingInfo,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+SecondaryPurchaseMeasuringUnit,SecondaryPurchaseMeasuringUnit,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+SecondarySalesMeasuringUnit,SecondarySalesMeasuringUnit,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ShowBasicAmountWhileBilling,ShowBasicAmountWhileBilling,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ShowDenominationDetailInCashRegisterDetailWindow,ShowDenominationDetailInCashRegisterDetailWindow,Cash register / denomination,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ShowExpiryDateWarning,ShowExpiryDateWarning,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ShowExpressPayReturnableAmountPopUp,ShowExpressPayReturnableAmountPopUp,Express Pay / Returnable Amount,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ShowHSNCodeWhileBilling,ShowHSNCodeWhileBilling,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ShowImageWithSelectionBox,ShowImageWithSelectionBox,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ShowInvoiceItemLevelSalesExecutivePanel,ShowInvoiceItemLevelSalesExecutivePanel,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ShowInvoiceLevelSalesExecutive,ShowInvoiceLevelSalesExecutive,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ShowInvoiceTotalBeforeDiscount,ShowInvoiceTotalBeforeDiscount,Discount,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ShowItemImagesInMainScreen,ShowItemImagesInMainScreen,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ShowPurchaseReturnWarningForSupplier,ShowPurchaseReturnWarningForSupplier,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ShowReturnableAmountPopUp,ShowReturnableAmountPopUp,Express Pay / Returnable Amount,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ShowStockInTransitForCurrentLocation,ShowStockInTransitForCurrentLocation,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ShowWarningOfNegativeStockWhenDoingStockTransfer,ShowWarningOfNegativeStockWhenDoingStockTransfer,Tax / GST billing and GRN,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ShowWarningWhenSalesPriceIsLessThanPurchasePrice,ShowWarningWhenSalesPriceIsLessThanPurchasePrice,Price / MRP / below-cost warning,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+SupplierNameTemplate,SupplierNameTemplate,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+SupportAdvanceTaxStructure,SupportAdvanceTaxStructure,Tax / GST billing and GRN,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ToolbarButtonSize,ToolbarButtonSize,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+UniquePhoneLength,UniquePhoneLength,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+UseAlternateBarcodeInItem,UseAlternateBarcodeInItem,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+UseAttachmentInSalesInvoice,UseAttachmentInSalesInvoice,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+UseCategoryBarcodePrefix,UseCategoryBarcodePrefix,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+UseLoadingDocument,UseLoadingDocument,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+UseManualDiscount,UseManualDiscount,Discount,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+UseMultipleCard,UseMultipleCard,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+UseMultipleCardTerminal,UseMultipleCardTerminal,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+UseMultipleFoodCoupon,UseMultipleFoodCoupon,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+UseSecondaryMeasuringUnit,UseSecondaryMeasuringUnit,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+UseStockInTransit,UseStockInTransit,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+UsingFiscalPrinter,UsingFiscalPrinter,Print invoice / reports,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ValidateIndiaGSTCompliance,ValidateIndiaGSTCompliance,Tax / GST billing and GRN,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+WarningToChangeSQLiteDatabasetoSQL,WarningToChangeSQLiteDatabasetoSQL,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+WarnToChangeHDAdminPassword,WarnToChangeHDAdminPassword,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+WarnWhenItemNotFoundOnPosMain,WarnWhenItemNotFoundOnPosMain,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+WooCommerceKeys,WooCommerceKeys,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED
+ZATCAKeys,ZATCAKeys,UNTESTED,SCHEMA ConfigSettings name only; value omitted; screen link INFERRED

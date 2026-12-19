@@ -1,0 +1,33 @@
+--- page 1 ---
+To edit a purchase return entry, follow the steps below.
+1. Run HDPOS smart and click on Set-Up button.
+2. Go to 2nd page of Set-Up and click on Purchase Return button to see a purchase return entry which you
+want to edit.
+How to edit purchase returns?
+
+--- page 2 ---
+3. You can see the Õnancial transaction that is recorded for the above selected Purchase Return Entry is as shown
+below from the 2nd page->Financial Transactions.
+
+--- page 3 ---
+4. Click on Purchase Return button.
+5. From the Purchase Return Manager screen, select the Purchase Return (that you want to edit) and convert
+it into draft by clicking on Covert to Draft button.
+
+--- page 4 ---
+Note: Purchase return editing is possible only when purchase return is saved as a draft. So if it’s not saved as
+draft, you need to convert it into draft Õrst and then edit.
+6. When a purchase return entry is converted to draft; it will delete the original purchase return entry. You will see
+the following information box. Click on Yes.
+7. You will see a message as shown below. Click on OK.
+8. Now Click on Edit button to edit the existing purchase return.
+
+--- page 5 ---
+9. Clicking edit button will brings you on Purchase Return Details screen where you can edit details according
+to your requirement. Click on Save when you are done with the editing.
+
+--- page 6 ---
+10. Now go back to Financial Transaction button to view the changes occurred after editing the purchase
+return.
+
+--- page 7 ---

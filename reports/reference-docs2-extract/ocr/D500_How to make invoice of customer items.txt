@@ -1,0 +1,12 @@
+===== p01 =====
+How to make invoice of customer items? To make invoice of customer item, you need to follow below steps One way to create invoice: 1. Run HDPOS smart. Click on Customer Item from main screen tool strip. HDPOS snwt V2 HD Tailoring & Alteration Shop Green Glen Layout. Shobha Apartment Road,BeUandur, Bangalore, Karnataka, 560123. CRTOOI Weight HQIAIQQ_12 with unit price with set-Up 0.00 2. Add Customer Items in Invoice for Delivery window will open. Select the Customer Item for which you want to make a new sales invoice Click on 0K
+===== p02 =====
+Add Custorner Item; in Invoice fgr Delivery Hencode I Cu—om« tem Name Customer Item Name item Code crooola ores Material Status Quantity Customer Name Shal•ni Mohan 3. All the attached item's details will get added to main screen invoice. Click an Express Pay/Pay Now to complete the Invoice.
+===== p03 =====
+HDPOS v2 HD Tailoring & Alteration Shop Grwn Glen Layout, Shobha Apartment Road, Bellandur Bangalore. Karnataka, 560123 cnh : CRTOOI CRTai j TOOOÜ r cotton Multi Button Golden ss.oo Total With aso.nn ["tads Set-up I 577.00 Another way to create invoice: 1 You can also make invoice by clicking on Set-up button from Main Screen.
+===== p04 =====
+HD Tailoring & Alteration Shop Grwn Glen Layout, Shobha Apartment Road, Bellandur Bangalore. Karnataka, 560123 cnh : CRTOOI CRTai Total With 2. Go to 4th Page click on Customer Items icon. From Manage Customer Item window, select Customer receipt item of which you have to make invoice and then click on Create Sales Invoice button.
+===== p05 =====
+o o ooo -radaring & Alteration HO 'tailorino alteration Shop HO Tailoring Alteration st•wp Attention HO & Alte er.tion stitch,ng Sherwani Stitching Shift Stitch i no —k on table with Cloth stone CIOOO:• C100012 C:roootl CIOOOIO C100007 C100004 CtOOOOJ Keshav Kuhish Gun Shilpa CE004 COOOtO Coooot coooto 3100000016 5100000012 '9100000020 9100000020 RO 00009 3. All the attached item's details will get added to main screen invoice. Click an Express Pay/Pay Now to complete the Invoice.
+===== p06 =====
+j TOOOÜ HD Tailoring & Alteration Shop Grwn Glen Layout, Shobha Apartment Road, Bellandur Bangalore. Karnataka, 560123 cnh : CRTOOI CRTai r cotton Multi Button Golden ss.oo Total With aso.nn ["tads a Set-up 577.00

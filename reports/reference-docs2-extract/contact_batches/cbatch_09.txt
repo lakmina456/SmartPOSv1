@@ -1,0 +1,28 @@
+D233_How to Convert Loyalty Points into Store Credit|1
+D234_How to convert Loyalty Points of a customer into Store Credit in HDPOS smart_|2
+D235_How To Convert Store Credit To Cash_|1
+D236_How to create a Auto Batch item|1
+D237_How to create a category tree in HDPOS _|2
+D239_How to create a customer group and add customers in group|1
+D240_How to create a customer in HDPOS smart_|1
+D242_How to create a Customer Receipt for tailoring shop using HDPOS Smart_|4
+D244_How to create a customer user field|2
+D245_How to create a final invoice from an estimate in HDPOSsmart|2
+D246_How to create a gift card and make an invoice for it_|2
+D247_How to create a GRN agarinst Purchase Order in HDPOS smart|1
+D248_How to create a kit of items in HDPOS smart_|2
+D249_How to create a Make Plan document in HDPOS smart_|3
+D250_How to create a manual batch item|1
+D251_How to create a new Cash Register_|1
+D252_How to create a new warehouse in HDPOS smart_|1
+D253_How to create a new warehouse in software|1
+D254_How to create a pending invoice for a customer_|1
+D255_How to create a price list|1
+D256_How to create a Purchase Order_|1
+D257_How to create a sales invoice with zero grand total_|2
+D258_How to create a simple GRN (Purchase Entry) in HDPOS smart (1)|1
+D259_How to create a simple GRN (Purchase Entry) in HDPOS smart|1
+D260_How to create a simple GRN (Purchase Entry) in HDPOS smart_|2
+D261_How to create a weighing scale item in HDPOS smart|2
+D262_How to create a wish list|2
+D263_How to create additional Business Location in HDPOS|1

@@ -1,0 +1,14 @@
+===== p01 =====
+How to add Business Location, Customer and Supplier GSTIN number in HDPOS smart? HDPOS smart Tutorials To add Business Location, Customer and Supplier GSTIN number in HDPOS smart, follow the steps below: To add Business Location GSTIN number: 1. Run H DPOS smart and click on Set-Up. Hyper Drive Grocery Store Site* Sobha Sarjapur ORR. ganga'ore_ Karnataka Hyper Drive Information Technologies Private Limited a Set-up page 1 of 7
+===== p02 =====
+2. 3. HDPOS smart Tutorials From 1 page of Set-up, click on Business Locations. Welcorne to Set-Up Please make your selection from the left side From Manage Business Location, select the business location and click on Edit Business Location. 8 Hyper Drive Information Technologies Private Limited page 2 of 7
+===== p03 =====
+4. 5. In Edit Business Location, below. Click on Update. HDPOS smart Tutorials enter your business location GSTIN number in GST No. field as shown ORR. SMS _??" r_??J SMS Hyper Drive Information Technologies Private Limited page 3 of 7
+===== p04 =====
+HDPOS smart Tutorials To Add Customer GSTIN number: From 1st page of Set-Up, click on Customers. 0000 Welcome to Set-Up Please make your selection from the left side 8 2. From Manage Customer screen, select the customer from the list to update GSTIN number and click on Edit Customer. Hyper Drive Information Technologies Private Limited page 4 of 7
+===== p05 =====
+3. 4. HDPOS smart Tutorials In Edit Customer screen, enter customer GST number in GST No filed as shown below and click on update. In Manage Supplier window, the bulk updates of GST number will be displayed as shown below. 0000 Hyper Drive Information Technologies Private Limited page 5 of 7
+===== p06 =====
+HDPOS smart Tutorials To Add Supplier GSTIN number: . From 1st page of Set-Up, click on Suppliers. Welcome to Set-Up Please make your selection from the left side 2. From Manage Supplier screen, select the customer from the list to update GSTIN number and click on Edit Supplier. 0000 Hyper Drive Information Technologies Private Limited page 6 of 7
+===== p07 =====
+3. 4. HDPOS smart Tutorials In Edit Supplier screen, enter Supplier GST number in GST No filed as shown below and click on Update. 12 In Manage Supplier window, the bulk updates of GST number will be displayed as shown below. Hyper Drive Information Technologies Private Limited page 7 of 7

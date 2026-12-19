@@ -1,0 +1,39 @@
+--- page 1 ---
+Sometimes customers return the items they purchased and the sales return entries should be recorded. You
+may want to save the returnable amount as customer’s advance amount. To save a sales return amount as
+advance amount of customer, follow the steps below.
+1. Run HDPOS smart. From the Main Screen, select Set-Up.
+2. From the 1st page of Set-Up, select Sales return.
+3. From the Sales Return Manager screen, click on Add New Sales return button.
+How to save Sales Return Amount as
+Customer’s Advance Amount?
+
+--- page 2 ---
+4. New Sales return window will get popped up. Now enter the required details.
+From Select Invoice section, select the Invoice Number for which customer wants to make a return.
+i. You can select the item that customer wants to return from Select Item section.
+ii. You can click on Add All Items from Invoice button to add all items if customer 
+wants to return every item in that invoice.
+iii. Allow to return without Invoice Number checkbox: You can check this 
+checkbox if you want to make a sales return entry without invoice number.
+Warehouse: You can select any warehouse while doing a sales return. The returned item will be added
+to the selected warehouse stock.
+Item(s) will be added to the grid with all its details.
+i. You can change the quantity of item to the quantity how many the customer 
+wants to return by clicking on Change Quantity F2 .
+Click on the radio button Save Advance Amount from the given options to save the returnable amount
+as advance amount for the customer.
+i. Save Advance Amount: By selecting this radio button, you will return 
+cash to the Customer against the items returned.
+Click on Accept.
+You will see the following message and click on OK to complete the sales return.
+5. You can see the sales return entry that got created as shown below.
+6. If there are any pending invoices of the customer, You will see the pending amount as Outstanding Balance
+in sales return screen.
+
+--- page 3 ---
+When you select Save Advance Amount radio button and click on Accept, you will see the following
+screen showing the details of pending invoice and amount. Clear these invoices by selecting them and
+clicking on OK.
+7. You will see the message box as shown below. Click on OK to complete the sales return.
+ 

@@ -1,0 +1,154 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 1 of 6 
+ 
+ 
+To add an appointment in HDPOS smart, follow the steps below. 
+1. Run HDPOS smart. Click on Set-Up. 
+ 
+2. From 4th page of Set-Up, click on Appointment. 
+ 
+How to add an appointment in HDPOS smart? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 2 of 6 
+ 
+ 
+3. From Appointment Manager, click on Add Appointment button. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 3 of 6 
+ 
+ 
+4. In the Add Appointment window that got opened, enter the required details. 
+ 
+ 
+Business Location: Select the business location for which you want to make an 
+appointment.  The Business Location that is currently being used is automatically selected. 
+ 
+Appointment Number: When you select the Business Location, appointment number will be 
+displayed automatically. 
+ 
+Date: This will show you the current system date.  
+Note: If you want to change the Appointment Number and Date, double click on either 
+number or date and enter the required number and date. 
+ 
+Appointment Title: Enter a title for the Appointment if needed. 
+ 
+Start Date: Select a start date and time for the appointment. 
+ 
+End Date: Select the end date and time for the appointment. 
+ 
+Duration: Duration of the appointment will be shown in hours and minutes. 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 4 of 6 
+ 
+ 
+Note: You can enter details for either End Date or Duration.  When you enter data for one 
+field, the other field will be filled automatically. 
+ 
+Search Code: Enter a code for the appointment. This will be the unique code through which 
+you can search for the appointment. 
+ 
+Status: Enter a status for the appointment. For example, you can define the values for status 
+as Scheduled, Re scheduled and cancelled. 
+ 
+Employee: Enter the employee name that you want to assign to that appointment. 
+ 
+Customer: Enter the customer name for the appointment. 
+ 
+Supplier: Enter the supplier name for the appointment. 
+Note: You can add an appointment either for a customer or a supplier. If you entered both 
+customer and supplier name while adding a new appointment, the following error will be 
+shown to you. 
+ 
+ 
+Notes: You can enter any notes here. If you have any pre defined messages, you can select 
+them from Pick Message. 
+ 
+Item Associated with Appointment: Select the item names that are used to complete that 
+appointment. You can search the item with Barcode or Item Name or Search Code. You can 
+delete the items that are added here with
+. 
+Note: The items added here will appear in the sales invoice when you convert this 
+appointment to sales invoice. 
+ 
+User Field List: If you have any user fields for appointment, they will be displayed here. 
+To define user fields for appointment: Go to 4th page Settings. 
+ 
+Click on 
+ button. 
+ 
+Click on Add Appointment User Field. Enter a Field Name and Field Type and click 
+on Create. 
+ 
+If you intend to use the appointment field for checking the availability, please check 
+the ‘Consider for Availability Check’ checkbox. 
+ 
+Send Email Checkbox: If this checkbox is checked, then an email will be sent to the 
+employee and customer/supplier. 
+ 
+Send SMS Checkbox: If this checkbox is checked, an SMS will be sent to the employee and 
+customer/supplier. 
+ 
+Click on Save. 
+ 
+
+--- page 5 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 5 of 6 
+ 
+ 
+5. If the appointment being created has any conflicts, then a warning message informing you about the 
+conflicts is shown. 
+ 
+6.  If you want to proceed anyway, click on Yes to create an appointment. Otherwise, click on Show 
+Conflicting Appointments link. 
+Note: Clicking on No closes the warning message and displays the Add Appointment window.  
+7. On clicking Show Conflicting Appointments link, the appointment manager with conflicting 
+appointments is displayed as shown below. You can choose to view, edit or delete any appointments as 
+necessary and click on Close. 
+ 
+ 
+ 
+
+--- page 6 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 6 of 6 
+ 
+ 
+8. Click on Save to create the appointment. The created appointment is shown as below: 
+ 

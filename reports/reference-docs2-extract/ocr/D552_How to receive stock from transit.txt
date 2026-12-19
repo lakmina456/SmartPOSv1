@@ -1,0 +1,10 @@
+===== p01 =====
+How to receive stock from transit? 1 . Run HDPOS smart and click on Set-Up button. HOP0s v2 Hyper Drive Grocery Store Site* 167, Hyper Drive lane, Sobha Road, Sarjapur ORR. Bellandur, Bangalore, Karnataka HOLdmin Total Dews 2 Click on Transfer Stock button fram the 1st page of Set-up set-up 0.00
+===== p02 =====
+00000 Sal" Welcome to Set-Up Please select function from the side functions u' 3 Click on Add Stock Transfer button
+===== p03 =====
+00000 Sal" C] Eck a STOCK 25/06/20te u' 4. Warehouse to Warehouse Stock Transfer screen will be opened.
+===== p04 =====
+IGAF7987 TOO 3S Hywcity To LAZ Wd OHL Quantity qtv W eight 5.00 Kg 1.00 RieteuRÜ'CoOkie; surer 5 Check the Receive Stock From Transit check box as shown in above image. This box has to be checked only when you have received the stock which was In Transit state. 6. When you will check the Receive Stock In Transit check box, you will see most ofthe labels will get disabled except few 7 Click on 3 dotted button to select Stock Transfer In Transit. 8. Click on Add All Items button. The item that has been received will automatically get added 9, Click on Save. 10. You will see in Stock Transfer screen the status will change to Transit Completed and Received From Transit.
+===== p05 =====
+Stock O O O O stock C] my Emplos. Field one Field 15 u'

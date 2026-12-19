@@ -1,0 +1,18 @@
+===== p01 =====
+1 Run HDPOS smart. 2 Click on Set-Up button from the Main screen. Hyper Drive Grocery Store Snea167. Hyper Drive lane, Sobha Apartment RCNI, Sarjapur ORR, Bellandur, Bangalore. Karnataka HDpos—1 How to edit advance booking document with delivery date? Steps to edit advance booking document with delivery date are as given below : Total "ith wth unit 3 Now click on Advance Booking Button from the 5th page of Set-up. set-up 0.00
+===== p02 =====
+00000 Welcome to Set-Up x Please select function from the side functions t B.. Advance Booking document that you want to edit from the Advance Booking Manager 4. Select screen.
+===== p03 =====
+AdÄ 000000 5. Click on the Edit Button.
+===== p04 =====
+AdÄ 000000 Dae . 2S'W2019 6 Clicking on Edit button will bring you on the Main screen where you can change quantity of an existing item; also you can add more items.
+===== p05 =====
+HDPOS va Hyper Drive Grocery Store Drive lane. Sabha Sarjapur ORR, Bellandur, Bangalore. Karnataka HDPOS—t gee Weight 700014 unit with Quantity Total yag.oo jsr,ow [Mads Pay Now a Set-UW 181.00 Cancel Note: Here Hold Invoice, Pick Held Invoice, Cancel Invoice and Express Pay buttons will not be visible. 7, Click on Pay Now
+===== p06 =====
+HDPOS—t 700014 Hyper Drive Grocery Store Drive lane. Sabha Sarjapur ORR, Bellandur, Bangalore. Karnataka Total gee Weight unit with amount can not Oe less than amount of Quantity jsr,ow [Mads Set-up I 330.00 Note Make sure that after editing, the total Invoice Amount is either equal or greater than the Advance Booking Amount It should not be less than the Advance Booking Amount paid. 8 On the Pay Now screen you Can edit number of things like customer, sales executive; you can select different Payment modes. g. When you are done with the editing, click on Save Booking button.
+===== p07 =====
+: 2S,oeQ0ts OOO Po-t xoco:Æ2 to Cur— CGST'2.5 SGST22.5 Pending Amo unl Advance Booking : 7.86 7.86 33000 149m 149.00 181.00 0 00 Advance Booking Delivery Details box will appear. 11 Select Deliver By Date to add delivery date. Advance Booking Delivery Details Deliver By Mode 27/06/2019 0254 PM t] On Exact Date Sun 26 2 9 16 23 30 June, 2019 Mon Tue Wed Thu 2728 29 30 3 5 6 10 11 12 13 17 18 19 20 26 Fri 31 14 n 28 Sat 1 15 22 29 6 12, You can also check the check box "On Exact Date" that will specify the exact date of delivery. 13. To select the Delivery Mode click on 3 dotted button. 14 Click on 0K after selecting.
+===== p08 =====
+Advance Booking Delivery Details Deliver Date - Dévery Mode 27/06/20190254 PM O. @ Add Delivery Mode by clicking on dotted button 15. If you have paid more than the total amount a Returnable Amount box will appear. 16 Now go back to the Manage Advance booking screen and there you can view both the documents (the old one and the edited one). 000000 2S/W2019 X n e 17. You can view the Status of Edited Advance Booking Document
+===== p09 =====
+000000 x e Zs•WZoU Ode. O @5.'06.'2019 12:57 25/06,'2019 53 py 181.00 • When an advance booking document is created for first time, it will show the status 'No' for the field Is Closed When the original advance booking document is edited, then a new entry will be created for edited document with status of the field Is Closed as No and status of Is Closed for original document will become Yes. •Is Closed field value is Yes for an advance booking document, it cannot be edited as it is closed If the already.

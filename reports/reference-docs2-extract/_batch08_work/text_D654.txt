@@ -1,0 +1,41 @@
+--- page 1 ---
+There are 2 ways to add items with stock and supplier details in HDPOS smart :
+1. Add item through the Item Manager & Create a GRN Entry to receive stock with supplier details.
+2. Add item & stock through Item Upload Excel.
+1. Run HDPOS smart. From the Main Invoice Screen, select Set-Up.
+2. From the 1st page of Set-Up, select Item.
+How to upload items with stock and
+supplier details through excel file?
+
+--- page 2 ---
+3. In Items screen, click on Upload Items button in the tool bar.
+4. You will see a warning message to take a backup of the database.
+a. Click on Yes to take a back up of your database. A screen will be shown to you to save this back up file.
+Choose a folder and enter any name for back up file. Click on Save.
+b. A message will be shown to you as database back up gets completed.
+5. Import Data for Items screen will get opened. Click on the button as shown in below image according to the
+version of excel you have in your computer.
+
+--- page 3 ---
+6. This will bring up the Item Template Wizard screen. Select option Item Template with Stock and GRN and
+click on OK.
+
+--- page 4 ---
+7. You should see a message displaying the location of the excel file that gets created. Click on OK.
+8. Open the saved excel file with a list of columns.
+a. Fill the data and save the excel file.
+b. Close the excel file.
+c. Below is a sample of data that needs to be filled in (Note: columns not displayed in the below example are
+optional and can be filled if required)
+
+--- page 5 ---
+9. In the Import Item Data screen select the excel file created and
+a. Uncheck the checkbox Do not create new Warehouses and Do not create new Suppliers.
+b. Click on Start Import button to start importing the data from the excel we created.
+10. Once the data is imported successfully you should see a message that the import was successful.
+11. You can see all items that got uploaded.
+12. You can now go to Manage Stock option from Set-Up and view your stock.
+13. You can go to GRN option from Set-up and View the GRN Entry that got created with supplier details.
+14. You can see the added items detail in View GRN screen.
+
+--- page 6 ---

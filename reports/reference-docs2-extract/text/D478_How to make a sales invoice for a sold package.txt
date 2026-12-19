@@ -1,0 +1,44 @@
+--- page 1 ---
+To make a sales invoice for a sold package, follow the steps below:
+1. Run HDPOS smart. Click on the Set-Up button in the main screen.
+2. From Set-Up screen, go to 5th page and click on Packages.
+How to make a sales invoice for a sold package?
+
+--- page 2 ---
+3. From Manage Package DeÕnition, click on the Sales History for Selected Package button.
+
+--- page 3 ---
+4. From Sold Package Manager screen, click on Make Invoice button in the tool bar.
+
+--- page 4 ---
+5. A sold package can be used by the customer at diàerent times till the expiry date. So you can see multiple sales
+invoices for a single package.
+6. From Make Invoice screen:
+a. Select the Sales Executive name for the sales invoice.
+b. To change the quantity of any item, select that item and click on Change 
+Quantity button.
+c. To see the tax details of click on Show Tax Detail button on the tool bar.
+d. You cannot add or remove any items from the package.
+e. You can see the Package Quantity of items, Used Quantity, Available 
+Quantity.
+f. Enter the Invoicing Quantity for how many you want to make an invoice. 
+You will see a message box to change the quantity.
+
+--- page 5 ---
+Enter the quantity and click on Change.
+g. You will not take any amount from the customer as it is already paid when 
+you sold the package.
+7. You can see all the sales invoices made for this package as shown below by clicking on Show All Invoices of
+Package button.
+
+--- page 6 ---
+8. You can also make an invoice for the package by clicking on Make Invoice button in the Manage Package
+DeÕnition screen.
+
+--- page 7 ---
+9. In Make Invoice screen:
+a. Choose Package Number and Sales Executive.
+b. You will see available items in the package that are not used.
+c. Enter the invoicing quantity and click on Save.
+
+--- page 8 ---

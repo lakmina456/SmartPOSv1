@@ -1,0 +1,12 @@
+===== p01 =====
+How to change sales executive in a sales invoice (without editing sales invoice) To change sales executive only after the invoice is saved without using Edit Sales Invoice option, follow the steps below 1 . Run HDPOS smart. Make a sales invoice by adding items to main screerm a. Assign item level employees and invoice level employees. Note Make sure to provide sales commission percentage for employees. b. Click on Pay Now. Hopes swi vi Hyper Drive Grocery Store Steg 167. Hyper Drye lane. Sobha Apartment Road. ORR. Karnataka : CR-OOOOI - CR weigh unit weight a set-Up
+===== p02 =====
+2. Click on Add All Pending Amount button and Save Invoice IO,COCCO COST & 6 IGSTe5 28.84 3.14 66.00' Po-t 3. Click on Set-Up Go to 1 st page and click on Sales Invoice button. 00000 Date : 21'W2019 nding 664.00 Welcome to Set-Up Please select function from the side functions t
+===== p03 =====
+4. Select the invoice for which you want change the employee and click on View Invoice button. 00000 Grand Drive yyp-JN•007 Hw-I Nwooos tl+p-lwoooosg H,p-lronoooa 565.00 Isa-oo 1,793.00 19.00 211.28 97.21 4.00 3.00 2.00 2.00 10.00 rod 5. You can see Item Sales Executive Name and Invoice Sales Executive Name for a selected item. Click on Invoice Sales Executive Name link Item Sales Executive Name to change the item sales executive.
+===== p04 =====
+97tcaxc02 . 21,05.Q01S : -29 unit 24 Onn-vie r.iri 6, Clicking on that link will show you the following screen of Change Sales Executive. a. You can see the Invoice number here b. You can see all sales executive names Change the Sales Executive name by selecting it. Change Sales Executive hvoice Click on 0K. HWlNV00016 Sales Commission Amount will be calculated according to the Sales Commission Percent of the selected employee and you can see the changes as shown below.
+===== p05 =====
+97tcaxc02 . 21,05.Q01S : -29 unit 24 Onn-vie r.iri 8, To change the invoice sales executive , click on the Invoice Sales Executive Name link, and you will see the following screen of Change Sales Executive. a. Select the sales executive for the invoice and click on 0K. Change Sales Executive hvoÉe No. aect_iive. Hn.lNV00016 Scharf Vemula 9. You can see the changed employee name as shown below. The commission percentage also got calculated as per the selected employee,
+===== p06 =====
+97tcaxc02 . 21,05.Q01S : -29 unit 24 Onn-vie r.iri 10_ Click on Cancel button. Gift card

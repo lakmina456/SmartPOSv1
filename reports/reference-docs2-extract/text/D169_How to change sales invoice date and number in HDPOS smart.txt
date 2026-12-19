@@ -1,0 +1,122 @@
+--- page 1 ---
+                                                         
+ 
+ 
+ 
+To change sales invoice number 
+1. Run HDPOS smart. Click on t
+ 
+2. You will see Edit Document 
+ 
+How to change Sales Invoi
+HDPOS smart? 
+    
+           Hyper Drive Information Technologies Private 
+and date on the main screen, follow the steps be
+the Date option at the up right corner of the scre
+Number And Date screen as shown below.   
+ 
+ice date and number in 
+ 
+ 
+ 
+   HDPOS smart Tutorials 
+Limited     |    Page 1 of 4 
+elow: 
+een. 
+ 
+
+--- page 2 ---
+                                                         
+ 
+ 
+3. In Edit Document Number a
+a. Check the Change N
+b.  Check the Change D
+c. When you check Cha
+Change”. 
+d. For Example, Ihave c
+15-12-2015 to 20-11
+4. Check the check box “Reme
+5. You will see a Confirmation m
+click on Yes. 
+    
+           Hyper Drive Information Technologies Private 
+and Date screen, 
+Number checkbox to change the document numb
+Datecheckbox to change date of the document. 
+ange Date checkbox, you will see another checkb
+changed the Document Number from 22 to 30 an
+1-2015. 
+ 
+mber this Change”. Click on OK. 
+ 
+message as shown below. If you are sure about c
+ 
+ 
+ 
+   HDPOS smart Tutorials 
+Limited     |    Page 2 of 4 
+ber. 
+box “Remember this 
+nd Document Date from 
+changing number date, 
+ 
+
+--- page 3 ---
+                                                         
+ 
+ 
+6. You will see the changed dat
+Express Pay to complete it.
+NOTE:  
+• 
+Edited date will stay the
+o Change it again man
+o Change cash registe
+o Restart the HDPOS s
+• 
+This change in Date and 
+from main screen of HD
+7. You can see the date and nu
+    
+           Hyper Drive Information Technologies Private 
+te on the Main screen as shown below. Add item
+re until you  
+nually, OR 
+r OR 
+smart. 
+Number will be remembered only for the docum
+POS smart, such as Sales Invoice, Estimate and A
+umber will continue as they are remembered by H
+ 
+ 
+ 
+   HDPOS smart Tutorials 
+Limited     |    Page 3 of 4 
+ms to invoice and click on 
+ 
+ments that are generated 
+Advance Booking. 
+HDPOS smart. 
+
+--- page 4 ---
+                                                         
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+    
+           Hyper Drive Information Technologies Private 
+ 
+ 
+ 
+   HDPOS smart Tutorials 
+Limited     |    Page 4 of 4 
+ 

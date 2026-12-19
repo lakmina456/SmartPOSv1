@@ -1,0 +1,105 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 1 of 6 
+ 
+ 
+ 
+ 
+ 
+For business like servicing or tailoring, you may want to send an email or SMS about the status of 
+customer’s item that is given to you when you update it.  To do this, follow the steps below: 
+1. Run HDPOS smart. Click on Set-Up button in the main screen. 
+ 
+ 
+2. In Set-Up screen, go to 4th page and click on Settings.  Select Email Settings. 
+ 
+How to send an email or SMS about the status of 
+customer’s item (given for servicing or stitching) when it 
+gets updated? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 2 of 6 
+ 
+ 
+3. In Email Setting Manager screen, select Customer Item Email. Click on Edit Email Settings from 
+the tool strip. 
+ 
+4. Enter the details here and click on Update. Click on OK. 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 3 of 6 
+ 
+ 
+ 
+ 
+5. In Set-Up screen, go to 4th page and click on Customer Items button. You can see list of 
+customer items given for servicing. Select the one for which you want to update the status and 
+click on Edit Customer Item button. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 4 of 6 
+ 
+ 
+6. In Edit Customer Item Details screen, you can see the status of this item as Received. You can 
+also see some items are attached that  are used to repair the given item of customer. 
+ 
+7. To change the status of this item, click on Change Status button. You can see Change Status 
+screen as shown below. 
+a. Enter the details for status. 
+b. Enter the Customer email and mobile number. 
+c. To send the email and SMS, check the checkboxes- Send Email to Customer and Send 
+SMS to Customer. 
+d. Specify the template also as you want. 
+e. Click on OK. 
+
+--- page 5 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 5 of 6 
+ 
+ 
+ 
+8. The email will be sent to customer and you will see the below message. Click on OK. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 6 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 6 of 6 
+ 
+ 
+9. You can also send Email or SMS by clicking on Send SMS or Email button in Attach Items 
+section. 
+ 

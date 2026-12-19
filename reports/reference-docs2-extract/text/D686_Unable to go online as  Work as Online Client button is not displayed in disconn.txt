@@ -1,0 +1,33 @@
+--- page 1 ---
+ 
+ 
+ 
+                            HDPOS smart Tutorials 
+                                                   Hyper Drive Information Technologies Private Limited     |    Page 1 
+ 
+ 
+ 
+Solution: Enter HDPOS Synchronization Service Key for Computer Id 
+displayed in ‘Additional Licenses’ window. 
+1. Click on the Additional Licenses 
+ toolbar button. 
+ 
+2. Enter the Synchronization Service licence key in ‘HDPOS Synchronization Service’ edit box 
+and click on Apply. 
+ 
+ 
+3. Restart the application. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Problem 4 - Unable to go online as ‘Work as Online 
+Client’ button is not displayed in disconnected mode 

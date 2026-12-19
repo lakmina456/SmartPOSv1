@@ -1,0 +1,46 @@
+--- page 1 ---
+How to change database to SQL Server Database 
+ 
+HDPOS smart supports both SQLite Database and SQL Server Database. After you download 
+the application and start running it, by default a SQLite Database is created as 
+Database.db3 in the path where this application got installed.  
+ 
+If you want to start with a SQL Server database instead of the default SQLite. 
+1. SQLServer should have been installed in your system. 
+2. If it is a Multiple Cash Register, then SQL Server should have been installed in the 
+Server machine. 
+3. To start with SQL server Database you would need to add a file HD.Settings.config. 
+ 
+Standalone users would need to add this file in your Installation folder that gets 
+created on installation of HDPOS. 
+ 
+ 
+ 
+Client Server/ Multiple cash register users would need to add this file in 
+C:\Inetpub\wwwroot\HDPOSserver 
+ 
+ 
+
+--- page 2 ---
+Steps to create HD.Settings.config file 
+1. Open any editor like Notepad. 
+2. Copy the following line into it.  
+ 
+ConnectionString=Data Source=MyServerName; Initial 
+Catalog=MyDatabasename; Persist Security Info=False; User ID=MyUsername; 
+Pwd=MyPassword; Pooling=true;  
+3. Below are few value you would need to change 
+MyServerName – Enter the SQL server name. If SQL server is installed on the 
+same machine you can just enter localhost or localhost\SQLExpress 
+MyDatabaseName - This is the name of your Database. 
+ 
+MyUsername & MyPassword – This is the username and password to connect to 
+your SQLServer. Enter the user name and password as provided at the time of SQL 
+Server installation. 
+4. Save the file as HD.Settings.Config. Changing the name of this file to any other 
+name will not work. 
+5. After you run the application, the database will be created.  
+6. In order to create a new database, just rename the MyDatabasename and Delete 
+the HD.Settings.Config.Enc file which is in your application folder and run 
+HDPOSsmart again. 
+ 

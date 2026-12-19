@@ -1,0 +1,89 @@
+--- page 1 ---
+Hyper Drive Information Technologies Private Limited 
+| Page 1 of 3 
+ 
+ 
+                                                                                                                                                 
+ 
+How to view Sales and Purchases made with a Gift Card? 
+How to view Sales and Purchases made with a Gift Card? 
+                                                                                                                                                             HDPOS smartV2 Tutorials 
+ 
+To view Sales and Purchase made with a Gift Card, follow the steps given below. 
+ 
+1. Run HDPOS smart. 
+ 
+2. From Main Invoice Screen, select Set-up 
+ 
+ 
+ 
+ 
+ 
+3. From the 3rd page of Set-Up, select Gift Card. 
+
+--- page 2 ---
+Hyper Drive Information Technologies Private Limited 
+| Page 2 of 3 
+ 
+ 
+                                                                                                                                                 
+ 
+ 
+
+--- page 3 ---
+Hyper Drive Information Technologies Private Limited 
+| Page 3 of 3 
+ 
+ 
+                                                                                                                                                 
+ 
+HDPOS smartV2 Tutorials 
+4. To view sales made with Gift card, select Gift Card and click on View Gift Card Sales History. 
+ 
+5. You will see a Sales Invoice Details screen that has sales details of the selected gift card as shown 
+below. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 4 ---
+Hyper Drive Information Technologies Private Limited 
+| Page 4 of 3 
+ 
+ 
+                                                                                                                                                 
+ 
+                                                                                                                                                         HDPOSsmartV2 Tutorials  
+ 
+ 
+ 
+ 
+6. To view Purchase made with Gift Card, select a Gift Card and click on View Gift Card Purchase 
+History. 
+
+--- page 5 ---
+Hyper Drive Information Technologies Private Limited 
+| Page 2 of 3 
+ 
+ 
+                                                                                                                                                 
+ 
+ 
+ 
+7. You will see a Gift Card Purchase History screen, which will display the Amount and the Sales 
+Invoice Number towards which the Gift card was used. 
+ 
+Note: This option will only be enabled if the selected gift card has been partially or fully used 
+towards clearing any invoice. 

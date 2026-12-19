@@ -1,0 +1,171 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+ 
+ 
+                                                Hyper Drive Information Technologies Private Limited     |    Page 1 of 8 
+ 
+ 
+HDPOS smart supports SQLite and Microsoft SQL Server for database management. SQLite is light 
+weight, compact and is generally used for smaller database, as the database grows bigger its 
+performance degrades. So we always recommend installing and using SQL Server for managing your 
+database. 
+HDPOS smart allows you to easy way to install Microsoft SQL Server for your HDPOS smart database and 
+also gives you an option to convert your existing SQLite database into SQL Server. Follow the below 
+steps in order to install Microsoft SQL Server: 
+Step 1: Install Microsoft SQL Server from HDPOS smart. 
+ 
+1. Download Microsoft SQL Server from the below link 
+https://www.microsoft.com/en-in/download/details.aspx?id=30438 
+ 
+Click on the Download button. 
+ 
+ 
+How to install Microsoft SQL Server and convert SQLite 
+database into SQL Server database in HDPOS smart? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+ 
+ 
+                                                Hyper Drive Information Technologies Private Limited     |    Page 2 of 8 
+ 
+               For 64 bit Operating System: Download SQLEXPR_x64_ENU.exe (122.4MB) 
+               For 32 bit Operating System: Download SQLEXPR32_x86_ENU.exe (97.4 MB) 
+ 
+2. Once the file is downloaded then run HDPOS smart.  
+3. From main screen, click on Set-Up. 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+ 
+ 
+                                                Hyper Drive Information Technologies Private Limited     |    Page 3 of 8 
+ 
+4. From the 4th page of Set-Up, click on Settings 
+ 
+ 
+ 
+5. In System Settings window, click on Technical Settings. 
+ 
+ 
+ 
+ 
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+ 
+ 
+                                                Hyper Drive Information Technologies Private Limited     |    Page 4 of 8 
+6. In the Technical Settings window, click on Database tab and then click on Install Sql Server. 
+ 
+Note: If SQL Server is already installed in your computer then you will not be able to see the option of 
+installing SQL Server. 
+7. This will open Sql Server Installer where you have to provide the path of the SQL Server exe file 
+that you have downloaded in Step 1. Once the path is selected, click on Install button. 
+ 
+ 
+ 
+ 
+ 
+8. This will ask you a security warning before starting the installation process. Click on Run. 
+
+--- page 5 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+ 
+ 
+                                                Hyper Drive Information Technologies Private Limited     |    Page 5 of 8 
+                            
+ 
+9. This will extract the necessary files and folders required for installing SQL Server. 
+                                        
+ 
+10. During this process you will also see SQL Server Setup window as shown below where you can 
+see the status of the files that are getting created. 
+             
+ 
+
+--- page 6 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+ 
+ 
+                                                Hyper Drive Information Technologies Private Limited     |    Page 6 of 8 
+11. Once the files are created, the installation process begins and you will see a similar window as 
+shown below 
+           
+ 
+12. Once the Installation is complete, you will see a successful message. Click on OK. 
+                                      
+ 
+ 
+ 
+ 
+ 
+
+--- page 7 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+ 
+ 
+                                                Hyper Drive Information Technologies Private Limited     |    Page 7 of 8 
+Step 2: Convert SQLite database into SQL Server database 
+ 
+1. After the installation of SQL Server, the next step is to convert your existing SQLite database to 
+SQL Server.  Click on Convert Database to SQL button as shown below. 
+ 
+2. This will open Convert to SQL Database window as shown below with default credentials. Click 
+on OK.  
+     
+ 
+ 
+ 
+Note: 
+
+--- page 8 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+ 
+ 
+                                                Hyper Drive Information Technologies Private Limited     |    Page 8 of 8 
+I. 
+If SQL Server is already installed with a different Instance name (other than 
+MSSQLServer which is the default name) then you will see SQL Server name as 
+“localhost\[InstanceName]”. 
+II. 
+Use Windows Authentication checkbox if your SQL password is set different other than 
+SQLSvr@HD or if you don’t remember the SQL password. 
+                     
+3. You will see the below window when the database gets to start converting into SQL Server 
+database. 
+ 
+4. Once the database is converted, application will restart. Click on OK. Now your converted 
+database will be using SQL Server. 
+ 
+ 
+ 
+ 
+ 
+ 

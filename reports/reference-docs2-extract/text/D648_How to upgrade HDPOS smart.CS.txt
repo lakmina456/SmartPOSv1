@@ -1,0 +1,143 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     
+ Hyper Drive Information Technologies Private Limited     |    Page 1 of 7 
+ 
+ 
+To upgrade HDPOSsmart.CS to latest version, follow the below steps. 
+ 
+Step 1: Take back up of existing version of HDPOSsmart.CS database. 
+ 
+Step2: Download and install the latest version of HDPOSsmart.CS 
+Step1: Before upgrading the version of HDPOS smart we recommend you to take a backup of the 
+existing database. 
+a. Run HDPOSsmart.CS on your server machine.  
+b. From Main Invoice screen, Click on Set-Up. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+How to upgrade HDPOSsmart.CS to latest version? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     
+ Hyper Drive Information Technologies Private Limited     |    Page 2 of 7 
+ 
+ 
+c. From the Set-Up screen, click on Backup Database. In the screen that opens, give a name for 
+back up file and save it. 
+ 
+A message will be shown to you as database back up gets completed. 
+  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     
+ Hyper Drive Information Technologies Private Limited     |    Page 3 of 7 
+ 
+ 
+Step2:  
+a.  Download latest version of HDPOS smart. 
+ 
+Click on http://hdpos.in/DownLoad.aspx. 
+ 
+Go to Download HDPOS smart for Multiple Cash Registers and click on the button Free 
+Download HDPOS CS. 
+ 
+b. This will download the Set-Up files for HDPOS smart .CS. 
+c. Double click the HDPOSsmart-Server-Setup.msi file that gets downloaded. (There is NO need to 
+uninstall the earlier version if any). 
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     
+ Hyper Drive Information Technologies Private Limited     |    Page 4 of 7 
+ 
+ 
+d. In the screen that opens select Next. 
+ 
+e. This screen displays the installation location. Click on Next again. 
+ 
+
+--- page 5 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     
+ Hyper Drive Information Technologies Private Limited     |    Page 5 of 7 
+ 
+ 
+f. Click on Next in the Confirm Installation screen. 
+ 
+g. You can see the Installation Complete message as shown in the screen below. 
+ 
+
+--- page 6 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     
+ Hyper Drive Information Technologies Private Limited     |    Page 6 of 7 
+ 
+ 
+h. If you are using Windows7/Windows 8 Operating System. 
+a. Sometimes access permissions will not be provided to run the set-up file of HDPOS 
+smart Server. In such cases, installation needs to be done from the command prompt. 
+b. Click on Start Button. Type cmd in search box; Right-click on the command prompt, 
+select Run as Administrator. This will open the command prompt. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 7 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     
+ Hyper Drive Information Technologies Private Limited     |    Page 7 of 7 
+ 
+ 
+ 
+ 
+ 
+c. Type the location of the set-up folder where the set-up file got downloaded and click on 
+enter to install it. 
+ 
+ 

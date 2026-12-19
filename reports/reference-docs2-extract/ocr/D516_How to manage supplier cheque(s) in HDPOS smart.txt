@@ -1,0 +1,22 @@
+===== p01 =====
+How to manage supplier cheque(s) in HDPOS smart? To manage cheque(s) issued to supplier, you need to follow below steps: 1 Run HDPOS smart. Click on Set-Up from Main Screen. HDPOS snwt V2 Hyper Drive Mobile Store Sae-$167. Hyper Drive lane, 2nd Cross, Sobha Apartment Road, Sarjapur ORR, Bengaluru, Karnataka, 560103. HOER-OI - H weight wth : unit Total with 0.00 2 Go to 4th Page, select Settings icon. Click on General button in System Setting window
+===== p02 =====
+Settings 0 0000 Format Cust. fields 3. In General Settings window, click on All Documents tab and check the checkbox Issued Checks are Cleared Manually. Click on Apply
+===== p03 =====
+General Settings "d WMTinæ Shem h Make S 10 Foas To Wth TO Se Cu5tame Far to Add wth t o 0.01 pmt up Stæk n Lrnt LoyaEy To Scan Frun Use 4. Go to 1st Page, select Make Payments icon. Click on Add Make Payment button from Manage Payment to Supplier
+===== p04 =====
+00000 90m 5. You will see Make Payment to Supplier screen as shown below. a. Select the supplier for payment. b. You will see all pending GRNs in the grid below. c. Select the GRNs for which you want to clear the pending payment by checking the check boxes beside them. d. From the Payment Detail section, click on Cheque 2. 3. 4 5 Enter the Amount. Enter the Cheque Number Enter the Bank Branch. Enter the Bank Account and Select the Cheque Date. e. You will see the pending and payable amount as shown in the screen. f, Click on Save.
+===== p05 =====
+Make To Supplie Saco. Süd oco GRN GRN c oate 6.45.791 04 1212 17/06/2019 221 a: ES Fai 72.147 59 XPS Cheque : pm—-t To suvvl 22,142.59 22.142.59 6. When you want to issue cheque to other pending payments to supplier, then again click on Add Make Payment button from Manage Payment to Supplier. You will see Make Payment to Supplier screen. Fill all the required details Here Green color shows that the cheque is already issued against GRN. Check the other checkbox of GRNs to clear the pending payments. Click on Save
+===== p06 =====
+Make To "ppli« Saco. Süd oco GRN GRN 6.45.791 04 To 6 S49.3S 17/06/2019 Hyp•R00007 Cheque : pm„-t suvvl 6, 23,649.35 623,649.35 Fai XPS W« 7. Go to 5th Page, select Supplier Cheque icon. You can see the payment entry of the cheque Issued and Cleared in the Manage Supplier Issued Cheque screen
+===== p07 =====
+00 ooe WCS,'20'9 4006-2-019 Ü• To To 20030 sooooos zoooosoocccs 1006-2019 12212 17/32019 AN 17/06/2019 05:45 g x 8. In Manage Supplier Issued Cheque window, you can: a View GRN : You can view GRN associated with selected cheque, GRN Hvø•kD0009 GRN Mark As Cancelled : You can cancel the cheque.
+===== p08 =====
+Select Date Date: 18/06/2019 11:43AM Cheque 212121 Cancelled. Cheque History : You can see the history of the cheque. Show Cheque History Date 18/06/2019 11:45 AM 13/06/2019 11:42 AN 18/06/2019 11:22 AM Status Cancelled Cleared Narration Cheque 212121 cancelled. Cheque Cleared Cheque Issued Total Records 3 d. Print Selected Cheque : You can print selected cheque : You can mark cheque as issued. You cannot mark cancelled cheque as issued. Only the Mark As Issued cleared cheque can be marked as issued.
+===== p09 =====
+00000 WCS,'20'9 4006-2-019 Ü• To To OMe • 300000050001 1006-2019 (a-Kotak Suk) Alc zoooosococcs 12212 17/32019 17/06/2019 05:45 g Select Date x Date: 18/06/2019 Cheque issued Again f Mark As Cleared : You can mark cheque as cleared by i. Select Issued cheque and click on Mark As Cleared button from tool strip buttons. ii. Supplier Pending Invoices window will open It automatically checks the checkbox of the selected issued cheque. And that is shown by Green color. Click on Save
+===== p10 =====
+Sup* Pend i 'Y Clear Other pending Amount Sup* 17/002019 623.643.3S iVW201912:ospu i ved 17/0612019 te,'W2019 22,242-59 Pendino 22,142-59 623,649.35' 0.00 18,106/2019 0.00, Hv,.RC0007 nyø-R00009 17,W201S HOFC Supplier 623.64935 65.89489 iii_ When you click on save Success window will open and click on 0K. Your payment has been completed successfully. g. This way you can manage supplier issued cheque
+===== p11 =====
+00000 WCS,'20'9 4006-2-019 Ü• To To OMe • 1006-2019 (a-Kotak A,'c zoooosococcs 12212 17/32019 AN 17/06/2019 05:45 g x

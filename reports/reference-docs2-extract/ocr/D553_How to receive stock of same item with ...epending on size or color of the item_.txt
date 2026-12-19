@@ -1,0 +1,16 @@
+===== p01 =====
+How to receive stock of same item with different purchase price depending on size or color of the This tutorial will be useful for business (stores) who deal with garments, where you have a same item with multiple colors and sizes For example, you have a t-shirt in several colors and in sizes Age wise,S, L, M, and XL etc., and if you are receiving the t-shirt with different purchase price depending on color or size of the item. The steps below will show you how to receive stock of same item with different purchase price depending on size or color of the item. Run HDPOS smart. 2. Click on the Set-Up button.
+===== p02 =====
+Hons s.' v2 Hyper Drive Fashions Site* 167, Hyt*r Drye Sabha Apartnmt Sarppur ORR, Bellandur, Bang*'re, Karnataka : 01 unit 3 From 1st page of Set-I-Ip, click on GRN. Hen a set-up 0.00
+===== p03 =====
+set-up Welcome to Set-Up Please select function from the side functions t gain From GRN Manager, click on GRN by Template
+===== p04 =====
+GRN 00000 Ode : To Hyp-RCÆ7 Rooooa 30/07/2017 02:29 22/07/2017 01:06 07/07/2017 12:37 69 | 699 30/07/2017 ot 22/07/2017 12:00 P" 07/07/2017 gain Smd Saved 5. From Item Entry By Template, click on 3 dotted button next to Specify Quantity By
+===== p05 =====
+Entry By GRN zuwmlå 21,W20'9 Before 6. Select the User Field from the Select user Field Definition, click on unit Basic Price After
+===== p06 =====
+S&Ct Display Lookup 1 Lookup Value 2 7. If Item Name Template is not defined for the items and selecting a user filed value you will see pop-up message as shown below. Click on Yes to add Item Name template •Brand" does not exist in item template. Do you want to add now ? NO 8 Category For New Item. Select the category for the items. g Enter the item name in Item Name filed. 10. Specify the number of quantities received of item in quantity field. (E.g. if the same item has to be received in different sizes then enter the number of quantities received in quantity filed under each of the size ) 1 1 . Yau can make the entry of same item multiple times in different rows, if they have different purchase and sales price for different values of the selected user field as shown below. (Example: if you are receiving the item in multiple sizes and having different sales price, so here have selected specify quantity by as color).
+===== p07 =====
+12. Enter your purchase and sales prices as required 13 Click on Save By • 13 Y GRP" S No. T-sturt 2-3 Y 273m 52 amm19 21,'W20'9 GST Note While selecting Specify Quantity field by Item user Field, HDPOS smart allows a maximum of 50 user Fields values (which be shown as columns) to be entered in RIE by Template. 14 From Manage Items, you can see the same item is created with its user field and have different sales price.
+===== p08 =====
+000000 9. sua Red -32 a Toot 74 Toot 76 Toc t78 1.575.ca IL h 12. iCI 680,00 1,575.00 1,575.00 tss.oo 2.100.00

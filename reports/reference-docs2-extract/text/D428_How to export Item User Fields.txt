@@ -1,0 +1,16 @@
+--- page 1 ---
+1. Run HDPOS smart & Click on Set-Up button on the main screen.
+2. From 4th page of Set-Up select Settings.
+How to export Item User Fields?
+
+--- page 2 ---
+3. From Settings screen, click on Item Fields button.
+
+--- page 3 ---
+4. This will bring the below screen of Manage Item User Field.
+Click on Export Custom Field DeÕnitions button.
+5. A screen will be shown to you to save this user Õelds’ Õle. Choose a folder and click on Save.
+
+--- page 4 ---
+6. A success message will be shown along with the location of Õle.
+7. Click on OK.

@@ -1,0 +1,160 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 1 of 6 
+ 
+ 
+ 
+When an appointment is added, edited or cancelled, an Email and SMS can be sent to both employee 
+and Customer/Supplier. To do settings for Email or SMS, follow the steps below. 
+1. Run HDPOS smart. Click on Set-Up. 
+ 
+Note: When you create an employee or customer or supplier, enter the email and mobile numbers 
+for each of them. 
+2. Email  Settings: 
+ 
+Define the Email Templates for New Appointment, Updated Appointment and Cancelled 
+Appointment as shown below. 
+ 
+Click on 3rd page of Set-UpEmail Templates. 
+ 
+Click on Add New Email Template button.  
+ 
+You will see the following Add New Email Template screen. Enter all the required details as 
+shown below. 
+How to do settings to send email and SMS of 
+appointment to customer and employee? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 2 of 6 
+ 
+ 
+ 
+ 
+ 
+In the same way you can create Email Templates for Updated and Cancelled Appointments. 
+ 
+For the Email Settings, go to 4th pageEmail Settings. You will the screen as shown below, 
+select the Appointment Email and click on Edit Email Settings. 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 3 of 6 
+ 
+ 
+ 
+ 
+ 
+ Enter the required details as shown below. Click on Update. 
+ 
+ 
+While adding, editing, or cancelling the appointment, check the checkbox
+, then 
+Email will be sent to customer or supplier. 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 4 of 6 
+ 
+ 
+3. SMS Settings: 
+ 
+Click on 4th pageSettingsSMS Settings. 
+o In the Send SMS Settings screen, select the SMS Device or SMS Gateway and do the 
+settings accordingly. 
+o Click on Apply. 
+ 
+ 
+ 
+Click on 1st pageShop (BL). Select the business location and click on Edit Business Location 
+button. 
+ 
+ 
+
+--- page 5 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 5 of 6 
+ 
+ 
+o In the Edit Business Location screen, under SMS Setting section: 
+o New Appointment: 
+ 
+New Appointment SMS Format: Enter the name of SMS report for New 
+Appointment SMS. 
+ 
+New Appointment Copy SMS Format: Enter the name of Copy SMS report. 
+ 
+SMS Copy To: If you want to send the SMS to any other employee or 
+manager, enter their mobile number here. 
+ 
+SMS New Appointment Checkbox:  Check this checkbox if you want to want 
+to send SMS to employee and customer. 
+ 
+Send Copy SMS checkbox: Check this checkbox if you want to send any copy 
+SMS. 
+ 
+ 
+o Update Appointment: 
+ 
+Update Appointment SMS Format: Enter the name of SMS report for 
+Update Appointment SMS. 
+ 
+Update Appointment Copy SMS Format: Enter the name of Copy SMS 
+report. 
+ 
+SMS Copy To: If you want to send the SMS to any other employee or 
+manager, enter their mobile number here. 
+ 
+SMS Update Appointment Checkbox:  Check this checkbox if you want to 
+want to send SMS to employee and customer. 
+ 
+Send Copy SMS checkbox: Check this checkbox if you want to send any copy 
+SMS. 
+         
+ 
+o Cancel Appointment: 
+ 
+Cancel Appointment SMS Format: Enter the name of SMS report for Update 
+Appointment SMS. 
+ 
+Cancel Appointment Copy SMS Format: Enter the name of Copy SMS 
+report. 
+ 
+SMS Copy To: If you want to send the SMS to any other employee or 
+manager, enter their mobile number here. 
+
+--- page 6 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 6 of 6 
+ 
+ 
+ 
+SMS Cancel Appointment Checkbox:  Check this checkbox if you want to 
+want to send SMS to employee and customer. 
+ 
+Send Copy SMS checkbox: Check this checkbox if you want to send any copy 
+SMS. 
+      
+ 
+ 
+While adding or editing the appointment, check the checkbox
+, then SMS will 
+be sent to customer and employee. 

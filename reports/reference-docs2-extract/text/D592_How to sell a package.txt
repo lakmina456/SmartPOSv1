@@ -1,0 +1,130 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 1 of 6 
+ 
+ 
+To sell a package in HDPOS smart, follow the steps below: 
+ 
+1. Run HDPOS smart. Click on the Set-Up button in the main screen. 
+ 
+2. In Set-Up screen, click on 5th page. Select Packages icon. 
+ 
+How to sell a package? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 2 of 6 
+ 
+ 
+3. You will see Manage Package Definition screen. Select a package that you want to sell and click 
+on Sell Package button in the tool bar. 
+ 
+ 
+4. If you are using Sell Package functionality for the first time, you will see a message as shown 
+below. 
+ 
+a. Click on Yes. 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 3 of 6 
+ 
+ 
+b. You will see Code Format screen as shown below. Click on Apply. 
+ 
+c. You will see a message as shown below. Click on OK. 
+ 
+d. Click on Close button in the Code Format screen. 
+ 
+5. You will see the Sell Package Detail screen as shown below. 
+a. Document Number: 
+ 
+i. Business Location: Here you will see the default business location into which 
+you are logged in. You can change the business location by clicking on 3-dotted 
+button. 
+ii. Cash Register: The current cash register will be displayed here. You can change 
+the cash register by clicking on 3-dotted button. 
+iii. Document Number and Date: You can see document number and date here. 
+You can also change them if you want. 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 4 of 6 
+ 
+ 
+ 
+b. Package Info: 
+i. Package Name: The selected package name will be displayed here. 
+ii. Expiry Date: If the package has an expiry, it will be calculated from date selected 
+above and shown here.  
+iii. Package Unique Number: You can define a unique number for package. Click on 
+Get Code button to generate the code automatically or you can define your own 
+code. 
+iv. Package Number: This is a combination of Cash Register Prefix and Package 
+Unique Number. 
+v. Issued By: Here you can select the employee who is selling this package to 
+customer. 
+vi. Customer: Select the name of customer to whom you are selling this package. 
+vii. Customer Email: Enter customer’s email ID here. If it is already defined with 
+customer, it will be displayed. Check the Send email to Customer checkbox to 
+send an email to customer regarding this package details. 
+viii. Customer Mobile Number: Enter customer’s mobile number here. If it is already 
+defined with customer, it will be displayed. Check the Send SMS to Customer 
+checkbox to send a SMS to customer regarding this package details. 
+ 
+ 
+ 
+c. Select the mode of payment and enter the amount you received from customer. 
+d. If you want to give more discounts, you can enter the amount or discount % and click on 
+Update Price button. 
+ 
+ 
+e. You can also enter notes for this package in the Note section. 
+f. You can see Total Commission Expense amount if customer paid through food coupons. 
+g. You can see the total received amount and returnable amount. 
+h. Click on Save button. 
+
+--- page 5 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 5 of 6 
+ 
+ 
+ 
+ 
+6. You will see the returnable amount pop up screen as shown below. Click on OK. 
+ 
+ 
+ 
+ 
+ 
+
+--- page 6 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 6 of 6 
+ 
+ 
+7. You can see the sold package information by clicking on Manage Sold Packages button on the 
+tool bar. 
+ 
+ 
+8. You can see Sold Package Manager screen as shown below where you can see sold package 
+details. 
+ 

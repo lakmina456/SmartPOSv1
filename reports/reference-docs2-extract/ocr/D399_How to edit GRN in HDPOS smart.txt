@@ -1,0 +1,12 @@
+===== p01 =====
+How to edit GRN in HDPOS smart? Now there is a new functionality added to the feature of GRN where you can edit it completely if the payment status of the GRN is pending and there is no supplier payment document against the GRN (Partially cleared). Steps to edit GRN completely are mentioned step by step below : 1 Run HDPOS smart and click on Set-Up buttorL Hyper Drive Fashions ±Q21mQU *167. Drive lane, 2nd Cross. Sabha Apanrnent Road, ORR , Karnataka, cnh : - CRF Quantity unit Total wish jsr,ow [Mads Set-up I 2. From 1st page of Set-Up, select GRN.
+===== p02 =====
+Set-up 00000 Pam Welcome to Set-Up Please select function from the side functions t 3. From GRN Manager screen, click on Add Simple GRN
+===== p03 =====
+GRN 00000 F— 07'th•ä19 To *YD-Roocos oa:oe 2*07.'2017 Ode 682 692 a, This will open New GRN window, add the items that you have received and fill all the required details, Click on Save
+===== p04 =====
+Mew GRN GRN : GST Save C_Wt Every 2 Focus Image Unit a Code On 25/06/2019 unit fy Crave Sub Ota I ode Na R e æived Ot-v' W e ht 1 Toocn 2 T00070 Alia slutt tsco Qty Qty 606.64 630.81 Swan Yellow Solid Sweater On Tax Wth Sup* d 003 RMd Pay 6,066.40 3,1S4.os 9220.45 9.68147 5 From GRN Manager window, select the GRN entry which you want to edit i.e. GRN Entry with payment status as Pending. Click on the toolbar button of Complete Edit GRN
+===== p05 =====
+GRN 000000 : 25,'06.'2015 cash Fuhi" Hyper crive Drive Fashions Fuhi0M Mae _ Hvpe Crive Y rp,RNOtT RODO 03 } 12:40 01/07/2017 07:23 SSS 707 720 722 ENO 13 09:51 30,'OV20t7 orog '4:51 05/07/2016 03.'07,'2017 07:03 6 This will open Edit GRN window, you can make the required changes you want and click on Save
+===== p06 =====
+Edit GRN GRN : GST Save C_Wt Every 2 Focus Image Unit a Code On 25/06/2019 Con•vany unit fy Crave Sub Ota I ode Na R e æived Ot-v' W e ht 1 Toocn 2 T00070 Alia slutt Swan Yellow Solid Sweater Qty Qty 606.64 630.81 d tsco 0*.07 On Tax Wth Sup* 003 RMd Pay 6,066.40 3,1S4.os 9220.45 9.68147

@@ -1,0 +1,8 @@
+===== p01 =====
+How to create item quick collection in HDPOS smart? To create item quick collection you need to follow below steps _ 1. Run HDPOS smart 2. From Main Invoice screen, select Set-Up HOPOS Smart Hyper Drive Electricals 167. Drive Lane. 2nd Cross, Sabha Apartment Road, Sarjapur ORR Benandur, Bengaluru, Karnataka, DPOs H Oldmin 3. From 1st page of Set-up, select Items. unit with Set-up 0.00
+===== p02 =====
+00000 St«E Welcome to Set-Up Please select function from the side functions 4. From Items, click on item filters and select the category or sub category available from the list. Here have selected Fans from category list. san a 0000 • White White W. I I 2,300, 00 r0003t 12
+===== p03 =====
+5. Select Create Collection tool strip button. 0000 • Fan sailor White Wall Toooal 12 6 You will see Quick Collection window, enter the required details (Collection Name) and click on Create.
+===== p04 =====
+Quick Collection @ Create Colection tew Colection Nar-ne C) l_bdate Collection Collection to Qescnption I Show On Webste Collection cf fans 7 You can enter description for collection and can add image for collection 8 If you want to show your collection on e-shop website, then check the checkbox Show On Website. This way you can create Item quick collection. g

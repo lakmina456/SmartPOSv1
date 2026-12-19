@@ -1,0 +1,46 @@
+--- page 1 ---
+An estimated invoice typically includes the amount and cost of items, as well as other pertinent data like
+shipping charges and taxes. To send an estimate invoice email to customer, follow the steps below.
+1. Run HDPOS smart & Click on Set-Up.
+2. From 1st page of Set-Up, select Business Location.
+How to send invoice estimate to customer
+though email
+
+--- page 2 ---
+3. Select the Business Location and open in Edit Mode.
+4. Click on Email Settings of three dotted button.
+
+--- page 3 ---
+5. Select the Estimate Invoice Email and click on Edit Email Format button.
+
+--- page 4 ---
+6. Enter the Estimate Email settings details.
+
+--- page 5 ---
+Enter all the required information like as Your Name, Email address, User Name & Password.
+If you want to send this Invoice to any other persons also you can add his/her name in Email Cc or
+Email Bcc options.
+In the above screen you can see there are two formats have been given to send an email.
+Using Gmail Account: When you want to send email using a gmail account, select this radio button and
+click on Update button.
+
+--- page 6 ---
+Using Other Account: If you want to send an Email using an account other than Gmail, select this radio
+button and enter the following details.
+Outgoing mail server (SMTP): Enter the SMTP server name.
+This server requires an encrypted connection check box: Check this checkbox to send mail with
+encryption
+Outgoing server port number: Enter the outgoing server port number.
+Click on Update button.
+7. The settings are displayed as shown below.
+
+--- page 7 ---
+8. Go back to the Main Screen. Add items to the main screen to make an estimate invoice.
+Select customer’s name & Sales Executive’s name.
+Click on Pay Now button.
+
+--- page 8 ---
+9. Check the Send Email to Customer checkbox and click on Save Estimate/ Save & Print Estimate.
+10. The estimate invoice that is mailed to the customer is displayed as below.
+
+--- page 9 ---

@@ -1,0 +1,12 @@
+===== p01 =====
+How to keep stock correction on hold To keep stock correction document on hold, follow the steps below 1 . Run HDPOS smart. Click on Set-Up button in the main screen HDPOS va Hyper Drive Grocery Store Site* 167, Hyper onve lane, Sobha Apartment Road, Sarjapur ORR, Bellandur, Bangalore, Karnataka : HOAd Total w•th rte m Nam weight Oetdis Set-Up o_oo 2. From Set-Up screen's 1st page, click on Manage Stock
+===== p02 =====
+00000 Cub Cwt. Welcome to Set-Up Please select function from the side functions t Manage Stock screen, select the items for which you want to do stock correction and click on Stock 3 In the Correction button from the tool strip.
+===== p03 =====
+Mnge 0000 Indiranaa.r Cub Cwt. tots • organic Atta Amu' puturised T00080 Topo'S Sbm T00087 To 0024 Rich Sutter 4 You will see the following message box. Click on Yes. Confirmation DO you want to specify correct stock for selected item(s)? 5. You will see the Stock Correction screen as shown below. Enter the actual stock for items Click on Hold button.
+===== p04 =====
+St«k C—tio n Tocot: tOØ30 24 "antra Nu*igrsin 24 Ri« 1 Note: In Stock Correction duplication of number is not allowed. to M RP PO NRP stock sin '00037 24 organic 24 "shiNad A.t• sot 20 so; 20 Sd
+===== p05 =====
+Repeat the steps 3-6 to create another stock correction document and try to change the number of it with the held stock correction number. For example: The above held stock correction number is Hyp-SC00010 • Create a new stock correction which is created with number Hyp-SC00011 and change the number to Hyp-SC00010 •ock Edit And stock TOO•07g 700014 H„-sccoolo Brita Mia You will see the following error message. Error Document Number already exist.
+===== p06 =====
+

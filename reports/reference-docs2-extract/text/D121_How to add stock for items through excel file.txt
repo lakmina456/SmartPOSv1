@@ -1,0 +1,73 @@
+--- page 1 ---
+Follow the below steps to add stock for items in HDPOS smart :
+1. Run HDPOS smart.
+2. From the Main Invoice Screen, select Set-Up.
+3. From the 1st page of Set-Up, select Item.
+How to add stock for items through excel file
+
+--- page 2 ---
+4. From Manage Items tool strip, click on Upload Items.
+
+--- page 3 ---
+5. You will see a warning message to take a backup of the database.
+6. Click on Yes to take a back up of your database.
+a. A screen will be shown to you to save this back up Õle. Choose a folder and enter any name for back up Õle.
+Click on Save.
+
+--- page 4 ---
+b. A message will be shown to you as database back up gets completed. Click on OK.
+7. Import Data for Items screen will get opened. Click on the below button according to the version of excel you
+have in your computer.
+8. You will see Item Template Wizard screen, select Item Template with Stock template and click on OK.
+a. When you select this template an empty excel Õle will get created with all the columns below the name of the
+template as in the screen shown below.
+
+--- page 5 ---
+9. You will see a message as below with the location of Õle where it got saved. Click on OK.
+
+--- page 6 ---
+10. The excel Õle will be opened for you.
+a. In this excel Õle, the following are mandatory columns.
+i. Category
+ii. Barcode - If you don’t enter any value, it will be auto generated.
+iii. Item Name
+iv. Stock
+v. Warehouse - You can enter value as DEFAULT or warehouse name.
+b. Enter values for columns as required.
+c. Save the excel Õle and close it.
+11. Import Data for Items screen will be opened for you. Select the saved excel Õle of items by clicking on the
+button as shown in below image.
+
+--- page 7 ---
+Then click on Start Import button.
+
+--- page 8 ---
+12. All items will be validated and then will get updated. A success message box will be shown to you as below.
+13. You can see all the items got updated successfully that you added in excel Õle.
+item-added
+
+--- page 9 ---
+14. Now you can go to Manage Stock option from Set-Up and view your stock.
+
+--- page 10 ---
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 11 ---
+ 
+ 
+ 
+ 
+ 
+ 
+ 

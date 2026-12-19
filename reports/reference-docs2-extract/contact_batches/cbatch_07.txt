@@ -1,0 +1,28 @@
+D176_How to change the category of existing items in bulk|1
+D177_How to change the default sales invoice format|1
+D178_How to change the default warehouse of any business location in HDPOS smart_|2
+D179_How to change the item price while creating sales invoice|1
+D180_How to change the logo in HDPOSsmart|2
+D181_How to change the name of an predefined offer type_|2
+D182_How to change the number of expiry days of a package|1
+D183_How to change the password of HDAdmin or any other employee login id|1
+D184_How to change the path to save auto backup in HDPOSsmart|1
+D185_How to change the printer while checking preview of any report|1
+D186_How to change the Purchase tax of an item while making a GRN in HDPOS smart_|2
+D187_How to change the sales invoice prefix|1
+D188_How to change the sales tax of an item while making a sales invoice_|2
+D189_How to check a Ledger Account Balance_|1
+D190_How to check accounts of multiple companies_|2
+D191_How to check Actual Stock with System Stock for Stock Correction_|2
+D192_How to check age of an invoice_|1
+D193_How to check an item_s history of sales_ sales return_ purchase and purchase ret|1
+D194_How to check an item_s sales and purchase history with returns_|2
+D195_How to check an item_s sales price and purchase price history_|1
+D196_How to check availability of Appointment user fields|2
+D197_How to check Balance Sheet drill down in HDPOS smart_|2
+D198_How to check customer details from HDPOS Smart billing screen_|1
+D199_How to check invoice total before discount or total discount on MRP|2
+D200_How to check items whose stock is in negative|1
+D201_How to check outstanding or pending amount of customer|1
+D202_How to check outstanding or pending amount of supplier|1
+D203_How to check Profit _ Loss Financial Statement|1

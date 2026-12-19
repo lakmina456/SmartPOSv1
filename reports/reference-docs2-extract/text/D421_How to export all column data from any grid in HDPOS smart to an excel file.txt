@@ -1,0 +1,65 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smartV2 Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 1 of 4 
+ 
+ 
+ 
+In HDPOS smart, every feature is maintained in separate screen like Manage Items, Manage RIE, Manage 
+Customer, Manage Sales Invoice, Manage Stock etc.  In each of these screens, tool bar buttons are there 
+along with some more options and all entries are shown in the grid.  
+Exporting all column data to an excel file from any grid in HDPOS smart is possible only when the 
+associated screen has a Search Box in it. 
+To export the column data that is shown in any grid of HDPOS smart to an excel file, follow the steps 
+below. (For Example, I am considering the example of Manage Sales Invoice screen.) 
+1. Run HDPOS smart.  Click on the Set-Up button in the main screen. 
+ 
+2. From 1st page of Set-Up screen, click on Sales Invoice. 
+ 
+How to export all column data from any grid in 
+HDPOS smart to an excel file? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smartV2 Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 2 of 4 
+ 
+ 
+3. You will see the Manage Sales Invoice screen as shown below. 
+ 
+a. You can see that this screen has a Search Box in it. 
+b. Click on the 
+ button beside the search box and to export the data of grid to excel file. 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smartV2 Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 3 of 4 
+ 
+ 
+ 
+4. You will see a Save As dialog box as shown below. Give a location for the excel file and click on Save. 
+ 
+5. You will see a success message box as shown below. Click on OK. 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smartV2 Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 4 of 4 
+ 
+ 
+ 
+ 
+ 
+6. The excel file will be opened and you can see all the sales invoice are exported in to it along with all r 
+details in the grid. 
+ 
+7. In the same way, you can export the data of grid in from all the screens that has Search Box field. 

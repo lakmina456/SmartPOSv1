@@ -1,0 +1,143 @@
+--- page 1 ---
+ 
+ 
+ 
+HDPOS smart Tutorials 
+ 
+ 
+Hyper Drive Solutions Inc     |    Page 1 
+ 
+ 
+The central govt of India has introduced a new provision of TCS on Sale of Goods. As per the Finance 
+Act 2020, TCS is required to be collected on transactions of goods. 
+A seller is liable to collect tax on the sale of goods only if the turnover in the previous financial year 
+exceeds 10 crores. For example, for the current financial year 2020-21, turnover for the FY 2019-20 
+needs to be checked. 
+ 
+The second step is to identify the buyers with whom the seller has transactions of more than Rs. 50 lakhs 
+in the previous year. If the buyer has more than 50 lakhs of transactions with the seller then the seller 
+should collect a TCS of 0.075% or 1% of the sale considering the total exceeding 50 lakhs. 
+TCS of 0.075% is to be collected from the buyer if the buyer provides a valid PAN or Aadhaar number, in 
+case the buyer fails to provide his valid PAN or Aadhaar number a higher rate of 1% should be applied 
+instead of  0.075%. 
+To manage the TCS on Sale of Goods in HDPOS smart, follow the below steps: 
+Step 1: Change the Number Format Setting. 
+ 
+1) Run HDPOS Smart V2. 
+2) From the main screen, click on Set-Up. 
+  
+ 
+ 
+ 
+How to manage TCS on Sale of Goods in HDPOS smart? 
+
+--- page 2 ---
+ 
+ 
+ 
+HDPOS smart Tutorials 
+ 
+ 
+Hyper Drive Solutions Inc     |    Page 2 
+ 
+3) From the 4th page of Set-Up, go to the Settings module and then click on the Currency option. 
+   
+ 
+ 
+4) Change the number of decimal places to 3 and click on Apply. 
+     
+ 
+ 
+5) You will see a confirmation message, click on Yes. 
+ 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+HDPOS smart Tutorials 
+ 
+ 
+Hyper Drive Solutions Inc     |    Page 3 
+ 
+You will then get a warning message to take the database backup as this will apply the changes to your 
+Items. Click on Yes to take the backup otherwise click on No to continue without database backup. 
+  
+ 
+ 
+6) The application will then prompt you to restart to apply the settings. Click on Yes. 
+  
+ 
+ 
+Step 2: Create Tax Structure with TCS. 
+ 
+1) From the POS main screen, click on Set-Up. On the 4th page of Set-Up, go to the Tax Structures module 
+and then click on the Add Tax Structure toolstrip button. 
+   
+ 
+ 
+ 
+
+--- page 4 ---
+ 
+ 
+ 
+HDPOS smart Tutorials 
+ 
+ 
+Hyper Drive Solutions Inc     |    Page 4 
+ 
+2) Enter the Tax Structure Name and add the GST taxes applicable to your business. In the below 
+screenshot, we have considered the GST tax for 5%. Now click on the Add Tax Structure Element 
+toolstrip button to add TCS tax. 
+     
+ 
+ 
+3) From the Add Tax Structure Element Detail window, click on the 3 dotted button. 
+      
+ 
+ 
+4) You will then see the Tax Manager window, click on the Add Tax toolstrip button. 
+ 
+ 
+
+--- page 5 ---
+ 
+ 
+ 
+HDPOS smart Tutorials 
+ 
+ 
+Hyper Drive Solutions Inc     |    Page 5 
+ 
+5) Give the Tax Name and its value. Click on Add to create the tax. 
+        
+ 
+ 
+6) From the Tax Manager, select the tax and click on OK. 
+    
+ 
+ 
+7) Once the tax is selected, enter the calculation base as A+B+C which will apply the TCS on the total 
+price inclusive of GST taxes. Click on OK. 
+               
+ 
+
+--- page 6 ---
+ 
+ 
+ 
+HDPOS smart Tutorials 
+ 
+ 
+Hyper Drive Solutions Inc     |    Page 6 
+ 
+8) You will then see a total of 3 taxes added to your Tax Structure: CGST 2.5%, SGST 2.5%, and TCS 
+0.075%. Click on Save. 
+   
+ 
+ 
+9) You can then repeat the above steps to create a Tax Structure with TCS for 1%. 
+ 
+ 

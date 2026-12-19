@@ -1,0 +1,127 @@
+# Component card index
+
+Cards generated from existing behaviour_map notes plus Set-Up module list.
+Live original was not re-opened for every card this run. Status LIVE is copied only when the source note says verified.
+
+- `M00_Main_Billing.md` — Main billing screen
+- `T09_Composite_Sales_Return.md` — Composite Sales Return
+- `T10_Current_Cash_Register_Amount.md` — Current Cash Register Amount
+- `T11_Cash_Register_Transfer_Document.md` — Cash Register Transfer Document
+- `T12_Change_Cash_Register.md` — Change Cash Register
+- `T13_Sales_Invoice.md` — Sales Invoice
+- `T14_Sales_Return.md` — Sales Return
+- `T15_Receive_Payments.md` — Receive Payments
+- `T16_Change_Item_Price.md` — Change Item Price
+- `T17_Change_Business_Location.md` — Change Business Location
+- `T18_Show_Purchase_Price.md` — Show Purchase Price
+- `T19_Add_Spot_Discount.md` — Add Spot Discount
+- `T20_Cancel_Spot_Discount.md` — Cancel Spot Discount
+- `T21_Pictorial_Billing.md` — Pictorial Billing
+- `T22_Switch_User.md` — Switch User
+- `T23_Main_Right_Pay_Header.md` — Main Right Pay Header
+- `T24_Express_Pay.md` — Express Pay
+- `S01_items.md` — Items
+- `S02_grn.md` — GRN
+- `S03_manage_stock.md` — Manage Stock
+- `S04_transfer_stock.md` — Transfer Stock
+- `S05_cash_registers.md` — Cash Registers
+- `S06_sales_invoices.md` — Sales Invoices
+- `S07_customers.md` — Customers
+- `S08_receive_payments.md` — Receive Payments
+- `S09_suppliers.md` — Suppliers
+- `S10_make_payments.md` — Make Payments
+- `S11_business_location.md` — Business Location
+- `S12_employees.md` — Employees
+- `S13_sales_returns.md` — Sales Returns
+- `S14_access_rights.md` — Access Rights
+- `S15_reports.md` — Reports
+- `S16_barcode_printing.md` — Barcode Printing
+- `S17_warehouses.md` — Warehouses
+- `S18_item_locations.md` — Item Locations
+- `S19_cheques.md` — Cheques
+- `S20_transfer_cash.md` — Transfer Cash
+- `S21_financial_accounts.md` — Financial Accounts
+- `S22_financial_transactions.md` — Financial Transactions
+- `S23_sortings.md` — Sortings
+- `S24_categories.md` — Categories
+- `S25_reorder_manager.md` — Reorder Manager
+- `S26_stock_transactions.md` — Stock Transactions
+- `S27_stock_ledger.md` — Stock Ledger
+- `S28_purchase_orders.md` — Purchase Orders
+- `S29_purchase_returns.md` — Purchase Returns
+- `S30_credit_card_slips.md` — Credit Card Slips
+- `S31_measuring_units.md` — Measuring Units
+- `S32_customer_groups.md` — Customer Groups
+- `S33_offers.md` — Offers
+- `S34_tax_management.md` — Tax Management
+- `S35_banks.md` — Banks
+- `S36_bank_accounts.md` — Bank Accounts
+- `S37_daily_sales.md` — Daily Sales
+- `S38_profit_loss.md` — Profit & Loss
+- `S39_document_notes.md` — Document Notes
+- `S40_settings.md` — Settings
+- `S41_estimates.md` — Estimates
+- `S42_deliveries.md` — Deliveries
+- `S43_sms.md` — SMS
+- `S44_databases.md` — Databases
+- `S45_access_requests.md` — Access Requests
+- `S46_schedules.md` — Schedules
+- `S47_tax_structures.md` — Tax Structures
+- `S48_companies.md` — Companies
+- `S49_balance_sheet.md` — Balance Sheet
+- `S50_collections.md` — Collections
+- `S51_event_logs.md` — Event Logs
+- `S52_price_lists.md` — Price Lists
+- `S53_time_token.md` — Time Token
+- `S54_credit_note.md` — Credit Note
+- `S55_supplier_cheque.md` — Supplier Cheque
+- `S56_graph.md` — Graph
+- `S57_time_in_out.md` — Time In Time Out
+- `S58_drill_downs.md` — Drill Downs
+- `S59_packages.md` — Packages
+- `S60_exchange_items.md` — Exchange Items
+- `S61_finance_agencies.md` — Finance Agencies
+- `S62_penalties.md` — Penalties
+- `S63_coupons.md` — Coupons
+- `S64_appointments.md` — Appointments
+- `S65_dining_tables.md` — Dining Tables
+- `S66_customer_receipts.md` — Customer Receipts
+- `S67_make_plans.md` — Make Plans
+- `S68_customer_items.md` — Customer Items
+- `S69_data_movement.md` — Data Movement
+- `S70_gift_cards.md` — Gift Cards
+- `S71_make_break.md` — Make & Break
+- `S72_loyalty_points.md` — Loyalty Points
+- `S73_notes.md` — Notes
+- `S74_labels.md` — Labels
+- `S75_cr_sessions.md` — CR Sessions
+- `S76_wish_lists.md` — Wish Lists
+- `S77_transfer_data.md` — Transfer Data
+- `S78_round_offs.md` — Round Offs
+- `SET_s00_Invoice.md` — s00_Invoice
+- `SET_s01_Printer.md` — s01_Printer
+- `SET_s02_Currency.md` — s02_Currency
+- `SET_s03_Technical.md` — s03_Technical
+- `SET_s04_General.md` — s04_General
+- `SET_s05_Date_Settings.md` — s05_Date_Settings
+- `SET_s06_Backup.md` — s06_Backup
+- `SET_s07_Email.md` — s07_Email
+- `SET_s08_Weighing_Scale.md` — s08_Weighing_Scale
+- `SET_s09_Code_Format.md` — s09_Code_Format
+- `SET_s10_FA_Fields.md` — s10_FA_Fields
+- `SET_s11_Item_Fields.md` — s11_Item_Fields
+- `SET_s12_Customer_Fields.md` — s12_Customer_Fields
+- `SET_s13_Supplier_Fields.md` — s13_Supplier_Fields
+- `SET_s14_Customer_Item_Fields.md` — s14_Customer_Item_Fields
+- `SET_s15_Rearrange.md` — s15_Rearrange
+- `SET_s16_Cloud_Settings.md` — s16_Cloud_Settings
+- `SET_s17_Pole_Display.md` — s17_Pole_Display
+- `SET_s18_User_Interface.md` — s18_User_Interface
+- `SET_s19_Online_Shop.md` — s19_Online_Shop
+- `SET_s20_FA_Setting.md` — s20_FA_Setting
+- `SET_s21_Category_Tree.md` — s21_Category_Tree
+- `SET_s22_SMS_Settings.md` — s22_SMS_Settings
+- `SET_s23_Appointment_Fields.md` — s23_Appointment_Fields
+- `SET_s24_Additional_Licenses.md` — s24_Additional_Licenses
+- `SET_s25_Employee_Fields.md` — s25_Employee_Fields
+- `SET_s26_Time_Token.md` — s26_Time_Token

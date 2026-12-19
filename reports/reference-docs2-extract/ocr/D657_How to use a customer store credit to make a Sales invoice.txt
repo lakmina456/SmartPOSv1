@@ -1,0 +1,6 @@
+===== p01 =====
+How to accept payment by store credit . Run HDPOS smart. 2 On the main invoice screen, select items to make an invoice. 3 Select Customer name and click an Pay Now button. Hyper Drive Grocery e oes::: us
+===== p02 =====
+Note: Ta use customer's store credit you must select that customer name while making an invoice. 4. Naw tc use store credit of customer click on Store Credit tab irl Payment Detail section. S. You will see store credit amount of customer, enter the amount which you want to use from store credit. (Which means yau can use customers store credit amount either completely or partially). 6. On the right side of Pay Novv' screen yau will see pending amount of invoice 7. Now do the payment af pending amount through other made of payment and then click an Save or Save & Print button at the bottom of 'Pay Now screen.
+===== p03 =====
+a 100.00

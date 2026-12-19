@@ -1,0 +1,2 @@
+===== p01 =====
+How to change the business location from billing screen ? . Click on 'Change Business Location' button from tool strip in invoice screen. 2. Select the Business Location and cash register. 3. Click on '0K'.

@@ -1,0 +1,43 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart v2 Tutorials 
+ 
+ 
+ 
+ 
+ 
+To sell a manual batch item in HDPOS smart, follow the steps below.  
+ 
+1. Run HDPOS smart.  
+2. Scan or select the batch item. 
+ 
+ 
+ 
+3. In case of auto batch item, system will auto select the batch which as has earlier expiry date. 
+4. The item will get added to the main screen grid.  
+5. Complete the sale by clicking on Pay Now. 
+ 
+Note: You will be prompted with ‘Select Item with Batch’ screen to select the batch of an item that you 
+want to sell if Auto Batch has multiple sales prices.  
+ 
+ 
+ 
+How to sell a Auto Batch item? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart v2 Tutorials 
+ 
+ 
+ 
+• 
+Select the batch you want to sell and click on OK.  
+ 
+• 
+The item will get added to the main screen grid.  
+• 
+Complete the sale by clicking on Pay Now. 

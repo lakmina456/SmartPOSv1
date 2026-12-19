@@ -1,0 +1,136 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 1 of 6 
+ 
+ 
+ 
+ 
+To Add New Event Definition by using Object in HDPOS smart, follow the steps below. 
+1. Run HDPOS smart.  
+2. From main screen, click on Set-Up. 
+ 
+3. From 5th page of Set-Up, click on Event Logs. 
+ 
+How to add New Event Definition in HDPOS Smart (using 
+Object)? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 2 of 6 
+ 
+ 
+4. From Event Log Screen, click on Event Setting button in the tool strip. 
+ 
+ 
+5. From Event Settings Screen, click on Add New Event button. 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 3 of 6 
+ 
+ 
+6. This will bring the below screen of Add New Event. 
+ 
+a. Event code: You can enter any Event code here.  
+b. Event Name: You can enter any Event name here.  
+c. Object: If the object checkbox is checked, you can select field list, Action and Log Level. 
+ Select Field List: Click on Select Field List. This will bring screen of Field List.   
+ Select any primary Object which you want to add new event.   
+ For E.g. I want to select “Customer” and drag it in Primary Object and chose any 
+attribute, select and drag it in select columns.  
+  Click on OK. 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 4 of 6 
+ 
+ 
+ 
+d. Action: There are three actions   
+ Create: if the action is Create then event will occur when the primary object 
+selected is created.   
+ Modify: if the action is Modify then event will occur when the primary object 
+selected is modified.   
+ Delete: if the action is Delete then event will occur when the primary object 
+selected is deleted. 
+ 
+ 
+e. Log Level: There are three log levels   
+ Basic: if the log level is Basic then in the narration it shows the text that the user has 
+entered.   
+
+--- page 5 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 5 of 6 
+ 
+ 
+ With Data: if the log level is With Data then in the narration it shows the text that 
+the user has entered and also we can show the data with it. E.g.: In the narration, 
+“Sales invoice [Inv Number] is created”. When the event occurs it will show the 
+Sales invoice number in the narration.   
+ With Data Changes: if the log level is With Data Changes then in the narration it 
+shows the text that the user has entered along with the data. Here we can show the 
+old and new value of an attribute. 
+E.g.: In the narration, Customer code old [CUSTOMERCODE_OLD] and customer 
+code [CUSTOMERCODE_NEW]. This will show the old and the new customer code. 
+ 
+ 
+ 
+ 
+f. Condition: you can enter any condition or leave it blank also.  
+ For e.g.        “[PaymentStaus]”==”Cleared”  
+“[Status]”! =”In Progress” 
+g. Narration: You can enter any Narration here. For e.g. Customer [Name] with customer code 
+[Customer code] from city [City] is created or you can just enter {ALL_FIELDS} at Narration 
+box that will show all the field values that are selected.  
+h. Email:   
+ Email Event details Checkbox: if the checkbox is checked, you will get the 
+notification on your given Email id.   
+ HTML Email format Checkbox: if the checkbox is checked, you will get the 
+notification in HTML format.   
+ To email addresses: Here you can enter one or more than one Email address.  
+ For E.g. this is the notification you will get on your email id. 
+ 
+i. 
+SMS:   
+ SMS Event Details checkbox: when the checkbox is checked, you can send SMS  by 
+using Phone number.  
+j. 
+Enabled checkbox: If the checkbox is checked then the Event created will be Active 
+otherwise it will be Inactive.  
+k. Click on OK button to save the event details. 
+ 
+ 
+
+--- page 6 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                Hyper Drive Information Technologies Private Limited     |    Page 6 of 6 
+ 
+ 
+7. This will bring the below screen of Event Settings.   
+a. Here you see that “New Event” has been added. 
+ 

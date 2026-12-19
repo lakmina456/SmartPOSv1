@@ -1,0 +1,197 @@
+=== TEXT D248 LOW_TEXT ===
+--- page 1 ---
+
+               	 
+
+
+
+ 	           
+         	  	                                    	                
+       	       
+
+   	  	            	                           !  "#$%&  
+        	       
+
+  	                  
+   !   '  
+
+       
+
+    ' (           ) 
+ 
+
+           
+
+  
+
+* 
+
+        '         ' 	'               
+
+
+
+      	          +
+
+,  -   ./012 23 4  
+
+5  6
+
+ 	     27 89: 
+
+;  <     ,           27 89:     	
+
+ 	       73  
+
+
+
+--- page 2 ---
+
+         	
+
+     
+          
+          	
+
+ 
+
+        	    	
+
+          
+
+     
+              !              "                "         "# $    % &'   
+
+
+
+--- page 3 ---
+
+          	
+
+   
+                
+ 	            
+     
+
+                    
+         	        !   
+
+
+
+--- page 4 ---
+
+             	  
+
+     
+        	     	          
+                       
+  	  
+
+   
+
+  
+
+       	  
+
+  	   
+   	     	        	  
+
+               	  
+
+     
+              	         
+
+
+
+--- page 5 ---
+
+        	
+
+     
+                            
+        
+                                     
+  
+        
+
+
+ 
+      !       
+  "#$ 
+
+%  & 
+'     (   )      '     
+ !       
+  * #	
+
+# 
+
+
+
+--- page 6 ---
+
+         	
+
+    
+      
+     
+
+
+
+
+  
+
+ 
+
+    	
+
+       
+
+           
+  
+
+
+
+--- page 7 ---
+
+           	  
+
+    
+             	      	 
+ 	      	             	       	  
+
+ 
+
+ 
+
+ 
+
+
+=== OCR ===
+===== p01 =====
+
+How to create a kit of items in HDPOS smart? Kit is a set or collection of items for specific purpose For e.g. if you wanted to create kit for some products of a specific brand, you can use Is a Kit attribute. In HDPOS smart you can easily create a kit of items. In this tutorial we have used an example of utensils. Below are the steps which you need to follow to create kit m Name 1. Run HDPOS Smart. 2. Click on Set-up. Hyper Drive Grocery Store Site#167, Drive lane, Sobha Apartment Road. Sarjapur ORR, Bellandur, Bangalore, Karnataka HDpos HOAdmin 3. Ga to 1st page of Set-Up and click on Items wth • Pick Held set-up 0.00
+
+===== p02 =====
+
+00000 St«E Welcome to Set-Up Please select function from the side functions 4. From Items tool strip, select Add Item 000001 St«g sua a 24 Mantra 24 100037 5. Add New Item screen will display. Enter the Item name i.e. kit name and check the checkbox Is a Kit
+
+===== p03 =====
+
+6, The BOM button will also get enabled, click on BOM Add New t t" O tan SSm BOM management window will be displayed. 7. BOM QuantitV All with -T 00083 O.ge : e" price To iW-ü•g BON Aut o k roo categorv sae
+
+===== p04 =====
+
+8. Select the items to be added in a Kit through barcode, search code or by item name. BOM Managenent : TCOOZI Quantity Aut o Cot with BOM Price guc S"' guc ozrge C-.g•e : 9 The item will be listed in the grid. EOM Management CONE LA cocker 10_ Select all items to be added and click on 0K, 710.00 710-00 2, t 33-33
+
+===== p05 =====
+
+BOM Name T0004L cæ.. TCM93 710.00 710.00 Qty utersils No No 710.001 2,133.3 N I Me with Making BON 1 1 _ Information box will be displayed asking you have not entered any suggested basic price do you want to continue, click on Yes Information You have not selected any suggested basic price. DO you want to continue ? 12. From the Add New item window, click on Create
+
+===== p06 =====
+
+Add Item t Sat & 13. From the main billing screen select the kit item for billing. HopoS Hyper Drive Groce Site* 167 Drive laru Sarjapur ORR, Bellandur, HDPos 21 24 2' Ro_r 1 Set-Up 0.00
+
+===== p07 =====
+
+14. All the items have been added in the invoices which were used in the Kit. HOPOS Hyper Drive Grocery Store Site* 167. Hyper Drive lane, Sobha Apartment Road, Sarjapur ORR, Bellandur, Bangalore. Karnataka, 560103. HDPOS 2,aao.__ Uno Tot.' Set-Up 3,040.00
+

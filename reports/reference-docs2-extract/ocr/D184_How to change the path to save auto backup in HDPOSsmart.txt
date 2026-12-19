@@ -1,0 +1,2 @@
+===== p01 =====
+How to change the path to save auto backup in HDPOSsmart ? l. Go to Set-Up —+ Settings —+ Backup 2. Ensure if checkbox 'Backup on Application is Close' is marked 3. Click on 'Change' and select the path where auto backup should be saved and click on 'Apply'

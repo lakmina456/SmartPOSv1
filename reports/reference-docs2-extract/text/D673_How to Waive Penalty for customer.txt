@@ -1,0 +1,51 @@
+--- page 1 ---
+Hyper Drive Information Technologies Private Limited 
+| Page 1 
+ 
+How to Waive Penalty For Customers? 
+ 
+ 
+HDPOS smartV2 Tutorials 
+ 
+ 
+Penalty is calculated against a pending invoice according to the penalty settings 
+defined. The penalty thus calculated can be waived off if necessary. 
+The steps to waive penalty in HDPOS Smart is as given below: 
+ 
+ 
+1. Run HDPOS Smart 
+2. Click on Setup button. 
+ 
+ 
+
+--- page 2 ---
+Hyper Drive Information Technologies Private Limited 
+| Page 2 
+ 
+ 
+3. From the first page of setup, click on Rcv Payment 
+HDPOS smartV2 Tutorials 
+ 
+ 
+ 
+ 
+4. Click on Add button to create a new ‘Received Payment’ document. 
+
+--- page 3 ---
+Hyper Drive Information Technologies Private Limited 
+| Page 3 
+ 
+ 
+5. Select the customer. 
+HDPOS smartV2 Tutorials 
+ 
+ 
+ 
+6. Select the invoices from the list of pending invoices for completing the 
+payment in the ‘Invoice Info’ section. 
+ 
+7. Enter ‘0’ against both the Actual Penalty Amount and Adjusted 
+Penalty Amount columns to waive penalty. 
+ 
+8. Select the appropriate payment modes for creation of the receive payment 
+document, and click on Save. 

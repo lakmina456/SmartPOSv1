@@ -1,0 +1,42 @@
+--- page 1 ---
+AMC is a speciÕc period of warranty during which if anything goes wrong with the item purchased, the vendor
+would do the needful to Õx it at no additional cost.
+To see how to deÕne AMC for an item in HDPOS, please refer the document How to deÕne items with AMC
+(Annual Maintenance Contract) in HDPOS smart?
+Follow the steps below to extend AMC period of an item in HDPOS.
+Create extension for AMC item.
+Extend AMC by creating invoice for AMC item.
+Step-1: Create extension AMC item -
+1. Run HDPOS smart.
+2. From main screen, select Set-Up.
+How to extend AMC period of an item?
+
+--- page 2 ---
+3. From 1st page of Set-Up, select Items.
+
+--- page 3 ---
+4. Click on Add Item from items tool strip.
+
+--- page 4 ---
+5. Give required details to extension AMC item: tick on Is AMC Item checkbox, enter the AMC period in
+months, and click on Create.
+
+--- page 5 ---
+Step-2: Extend AMC by creating invoice for AMC item -
+1. From main screen, select extension AMC item (that was created in Step-1) to make an invoice.
+2. You will see AMC Manager screen with all previous invoices of AMC items.
+
+--- page 6 ---
+3. Select the item for which you are giving extension of AMC and click on Select AMC Date button.
+4. Select AMC Date pop-up will open give the date extension in AMC Start Date Õeld, and click on OK.
+
+--- page 7 ---
+5. Click on Pay Now.
+6. Enter the amount and all other required details and click on Save Invoice.
+
+--- page 8 ---
+7. To see the applied extension of AMC on item, either click on the AMC tool strip button from main screen, or
+select AMC from Set-up.
+8. AMC Management Window shows the item with extended AMC period.
+
+--- page 9 ---

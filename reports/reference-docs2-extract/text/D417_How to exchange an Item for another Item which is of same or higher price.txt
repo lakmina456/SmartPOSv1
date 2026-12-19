@@ -1,0 +1,26 @@
+--- page 1 ---
+You may come across scenarios in business where customers seek exchange of items they had purchased, with
+other items of same or higher price. This can be handled by using ‘Composite Sales Return’ feature of HDPOS
+smart.
+The steps for creating a composite sales return are as given below:
+1. Run HDPOS smart.
+2. Click on Composite Sales return toolbar button on the main invoice screen.
+How to exchange an Item for another Item which
+is of same or higher price?
+
+--- page 2 ---
+3. Create Sales return.
+a. Select the invoice against which the return is to be made.
+b. Select the item using barcode, item name, or search code. Change quantity if required.
+c. Click on Accept / Accept & Print.
+
+--- page 3 ---
+4. Add items to invoice in main invoice screen and click on Pay Now.
+
+--- page 4 ---
+5. Observe that the sales return amount is automatically adjusted against the invoice.
+
+--- page 5 ---
+6. Enter the pending amount, if any, and click on Save Invoice/ Save & Print Invoice.
+
+--- page 6 ---

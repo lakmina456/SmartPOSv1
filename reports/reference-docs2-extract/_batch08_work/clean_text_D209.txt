@@ -1,0 +1,86 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 1 of 4 
+ 
+ 
+ 
+To check the availability of an employee for an appointment, please follow the steps below. 
+1. Run HDPOS smart. Click on Set-Up. 
+ 
+2. From 4th page of Set-Up, click on Appointment. 
+ 
+How to check the availability of an employee for an 
+appointment? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 2 of 4 
+ 
+ 
+3. From Appointment Manager Screen, you can see all the scheduled appointments. For example you 
+can see the below screen where many appointments are created for employees. To check the 
+availability of an employee, click on 
+ View Appointment Availability button. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 3 of 4 
+ 
+ 
+4. In the Appointment Availability screen that got opened, enter required details. 
+ 
+??? 
+Start Date: Enter the start date and time from which you want to check the availability of 
+employee. 
+??? 
+End Date: Enter the end date and time till which you want to check the availability of 
+employee. 
+??? 
+Employee: Enter the employee for whom you want to check the availability. 
+??? 
+Working Hours: You can enter the working hours of the employee. 
+??? 
+Holidays: Enter the holidays of your store by checking the respective checkboxes. By default 
+Sunday checkbox is checked here. 
+??? 
+Show availability only if complete time slot is available: Check this checkbox if you want to 
+see if the employee is available for the whole duration mentioned. 
+??? 
+Click on Check Availability button. 
+??? 
+You can see the details during which dates and time the selected employee is available as 
+shown below. 
+
+--- page 4 ---
+ 
+ 
+ 
+        HDPOS smart Tutorials 
+                                                                     Hyper Drive Information Technologies Private Limited     |    Page 4 of 4 
+ 
+ 
+ 
+Now with this information, you can create a new appointment for the selected employee during which 
+he/she is available. 
+??? 
+Click on Close to close this window. 
+5.  You can check the same employee???s availability from Add Appointment screen also, while booking a 
+new appointment. 

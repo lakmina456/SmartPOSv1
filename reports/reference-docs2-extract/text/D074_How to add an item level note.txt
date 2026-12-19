@@ -1,0 +1,73 @@
+--- page 1 ---
+ 
+ 
+ 
+        HDPOS smart v2 Tutorials 
+ 
+ 
+ 
+ 
+Steps to add an item level note are as given below:  
+1. Run HDPOS smart.  
+2. Click on Manage Tool Strip button. By default, you cannot see Add Invoice Item Note button 
+on main screen tool strip. 
+ 
+ 
+To bring the Item Note button to main screen tool strip, follow the steps below. 
+• 
+Click on Manage Tool Strip button. 
+• 
+From the Manage Tool Strip Button screen, search for Item Note button and select it 
+from the available buttons section. 
+ 
+ 
+ 
+How to add an item level note? 
+
+--- page 2 ---
+ 
+ 
+ 
+        HDPOS smart v2 Tutorials 
+ 
+ 
+ 
+• 
+Click on up arrow 
+ to move it up to the invoice tool strip, and place it according to 
+your choice by moving it with 
+or 
+buttons. 
+ 
+• 
+Click on Apply. 
+• 
+Now you will see the button added to the main screen tool strip. 
+ 
+3. Add items to the invoice. Select any item for which you want to add an invoice item note. Click 
+on the Add Invoice Item Note button as shown below. 
+ 
+ 
+
+--- page 3 ---
+ 
+ 
+ 
+        HDPOS smart v2 Tutorials 
+ 
+ 
+ 
+4. You will see the following screen of Add Invoice Item Note.   
+ 
+• 
+You can see the selected item’s barcode and Name. 
+• 
+Enter the note which you want to add.  
+• 
+Click on OK.  
+ 
+5. You can see this note by keeping the mouse arrow on the S No. column of invoice grid as shown 
+below.  
+ 
+6. Complete the sales invoice by pressing on Express Pay or Pay Now.  
+ 

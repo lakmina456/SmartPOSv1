@@ -1,0 +1,28 @@
+D293_How to create invoice with Paytm as payment mode|1
+D294_How to create item quick collection in HDPOS smart_|1
+D295_How to create Loading Document in HDPOS smart_|2
+D296_How to create login group and assign functionality to it|1
+D297_How to create logins for HDPOS smart CS|1
+D298_How to Create My own Financial Account_|1
+D299_How to create new Business Location|1
+D300_How to create new financial account in software|1
+D301_How to create Receive Item Entry for In State Out State with item level purchase|1
+D302_how to create RIE through excel|3
+D303_How to create Sales Invoice by using Finance agencies in HDPOS smart|1
+D304_How to create Sales Invoice for In Stat...es with item level tax in HDPOS smart_|2
+D305_How to create sales invoice in back date|1
+D306_How to create sales invoice with pending amount|1
+D307_How to create Stock Transfer Request_|2
+D308_How to create time token for fixed unit time_|2
+D309_How to create time token for incremental time_|2
+D310_How to create unique item names using item template (For Garment Stores) in HDPO|2
+D311_How to customize Sales Invoice report to show Terms and Conditions in HDPOS smar|4
+D312_How to customize Sales Invoice report to show your business location logo in HDP|3
+D313_How to define a Happy Hours Offer_|1
+D314_How to define a salary parts in HDPOS smart_|3
+D315_How to define Alternate Barcode for an item in HDPOS Smart_|3
+D316_How to define an offer - Free Item on Invoice Amount|2
+D317_How to define an offer for a customer group_|2
+D318_How to define an offer that gives discount on category_|2
+D319_How to define an offer- Discount on Invoice Amount|1
+D320_How to define BOM of an Item and make Sales Invoice|2
