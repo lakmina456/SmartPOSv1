@@ -87,4 +87,4 @@ Unread on this PDF:
 - Page 4 and page 5 tile captions that were not shown on the crops named above.
 
 ## Next
-D562 page images were opened. Crops and findings are not written yet.
+D562 findings are in `cbatch_65.md`. D563 page images were opened. Crops and findings are not written yet.
