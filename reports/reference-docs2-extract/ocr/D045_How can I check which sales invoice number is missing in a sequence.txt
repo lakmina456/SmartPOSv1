@@ -1,8 +1,0 @@
-===== p01 =====
-Track missing sales invoice numbers Sometimes yau delete your old invoices and then in future you may want tc check what all invoice numbers that are missing in sequence. In this document we will take you through the steps required ta check missing invoice numbers. To do this, follow the steps below. Run HDPOS smart. 2. From main screen, select Set-up. Hyp« Oriæ Groc«y ORR 3. From 1st page of Set-up select 'Sales Invoice'
-===== p02 =====
-00 0 0 Welcome to Set-Up Please select function from the side functions 4. Click on "Missing Sales Invoice Numbers" in Manage Sales Invoice screen. 0000 0 — 5. You will see "Missing Sales Invoice Numbers" window. If you want you can change the prefix and date range
-===== p03 =====
-Missing Sales Invoice Numbers Prefix : . 15/05/2018 To: 15/05/2019 6. Click on "Load Missing Numbers" button to view all missing invoice number(s) in between specified date range.
-===== p04 =====
-Prefix Hyp-l Hyp-l Missing Sales Invoice Numbers From 15/05/2018 To : 15/05.Q01S D' Hissing Absolute Number 26 27 Niners Missing Document Number Hvp-t0002S Hyp-100026 Hyp-100027 Hyp-100028 Hyp-100029

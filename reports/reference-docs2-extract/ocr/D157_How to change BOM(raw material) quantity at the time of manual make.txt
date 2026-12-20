@@ -1,8 +1,0 @@
-===== p01 =====
-How to change BOM(raw material) quantity at the time of manual make? Following are the steps to change quantity at the time of make 1. Run HDPOS Smart. Click on Set-up button on Main Screen HOP0s Hyper Drive Grocery Store Site* 167, Hyper Drive lane, Sobha Apartment Road. Sarjapur ORR. Bellandur, Bangalore, Karnataka HDPOS HDLdmin •Qiv with Set-Up 0.00 2. Go to 2nd Page of Set-Up, click on Make & Break button. From Make & Break screen click on Add New Make.
-===== p02 =====
-a ogooo 9 Stoa 3. From the New Make screen. Select the item to be made in Item Name. Sect eeak : Rewve Date Wa-åouse • Made Batch Expiry 4. In Add BOM Item screen, select Total Quantity to make and then click on Apply
-===== p03 =====
-5. Select the button Change Quantity or press F2 to change the quantity of items. 6. Change Item Quantity window will open. There you can change the Quantity and click on Change or nan - Brown Bread Be-code : T00085 press F8 Add 80M Item Q..tny To We Needed Ba rcode Change Item Quantity Available e Measuring Unit code TOOOU ltvheä Rour 7. Click on 0K. 8. This way you can Edit your items BOM while performing manual Make
-===== p04 =====
-

@@ -1,4 +1,0 @@
-===== p01 =====
-How define offer applicable only for coupons To define offer applicable only for coupons, follow the steps below. Run HDPOS smart. From main screen, click on Set-Up. HDPOS smart v2 Tutorials 2. Go to Offers module. 3. From Offer Manager Screen, click on Add New Offer. 09m offer
-===== p02 =====
-4. HDPOS smart v2 Tutorials Enter the offer details like Offer Type, Offer Name etc. Add OHU CH. Type 'Yer Name Süd @ AopEcabJe TO Locations O my Gize wah x a X tern and y J LD Tuesday Fnday J Sauday oas9PM GrNp. O Cud. O Fer a. b. Check the checkbox Applied for Coupons' checkbox. Click on Save.

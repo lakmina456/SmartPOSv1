@@ -1,4 +1,0 @@
-===== p01 =====
-How to check outstanding/pending amount of customer ? l. To check outstanding amount of particular customer, you can go to Set-Up —+ Customers 2. Select the customer and click on 'View Ledger' from tool strip. Ifthe closing balance is in Debit (Db) in selected Date range, it is the outstanding amount of that customer 3. You can also go to Set-Up —s Reports Financial Transaction (group) —+ Customer (sub group), you will be able to find reports which will give you details about pending amount of customers. 4. Or directly go to Reports and search for below reports Customer's Outstanding Amount Outstanding Amount _ Text Customer Credit Aging With Opening Balance
-===== p02 =====
-• Customer Pending Invoices In Date Range • Customer Pending Invoices (Only SQL Server)

@@ -1,8 +1,0 @@
-===== p01 =====
-How to auto calculate the sales price based on purchase price Using sales price mark UP? To auto calculate the sales price of an item based on purchase price using sales price mark up, follow the steps below . 1 Run HDPOS smart. Click on the Set-Up button in the main screen HDPOS v2 Hyper Drive Electricals 167, Hyper Dnve Lane, 2nd Cross: Sobha Apanment Road. ORR Beliandur, Bengaluru, Karnataka, HDPOS —coo : HDAdm : 01 - Item weight 2. In the Set-Up screen, go to 4th page. Click on Settings Change with DetAüE Set-up o_oo
-===== p02 =====
-3 From Settings page, click on General Satings 00000 Ent t Sup"' Ctrqw e FVÄ DiMg . 4. In General Setting screen - • Click on the Item Definition tab. • Under Item Attribute group, you will see a field Default Sales Price Markup Enter the value of markup percentage that you want to use in the textbox. • Click on Apply a out
-===== p03 =====
-Gæal Setb ngs Use anode h Reset u_rnber In hem Pac v Purc:hase Liz Lilt Oy Lint ; ay 5 To see how this Sales Price Markup works, go to 1st page of Set-Up and click on Items. 6. From Items screen, click on Add Item button. 7. In the Add New Item screen - Enter the name of item. Enter the category Enter the last purchase unit price. As soon as you enter the price, you can see the sales price is calculated automatically and got updated. • Click on create button.
-===== p04 =====
-Add "Vdo s tMn @ O For Sees Code uRP MRP) [1 Bach CE*e 2zcooc 220000,

@@ -1,6 +1,0 @@
-===== p01 =====
-How to make an invoice with my choice of Invoice Number and Date? HDPOS smart Tutorials In many situations while billing you need to make an invoice with your choice of Invoice number and Date. In HDPOS smart you can change Invoice number and Date very easily and make an invoice of your choice. Follow the given below steps to change the invoice number and date. 1. Run HDPOS smart. 2. At the top Of the Main Invoice screen you will see 'Invoice# and 'Date'. HDIT variety store Green 2rd cross, HDPOS Lo.in Hyper Drive Information Technologies Private Limited Page 1 of 1
-===== p02 =====
-3. 4. 5. HDPOS smart Tutorials Double click on either invoice number or date. This will open Edit Document Number and Date window as shown below. HDIT variety store Glen 2nd Shob• apt. road, B&ngsore, Karnataka HDposn, ca.hRegi,'e,: 01 , Check on the Change Number and Change Date checkboxes. Enter the Invoice number and Date of your choice and then click on 0K button. Hyper Drive Information Technologies Private Limited Page 2 of 1
-===== p03 =====
-HDPOS smart Tutorials Variety Store Layout, cross, Bellandur. H DPOS— 01 20 21 29 Hyper Drive Information Technologies Private Limited Page 3 of 1

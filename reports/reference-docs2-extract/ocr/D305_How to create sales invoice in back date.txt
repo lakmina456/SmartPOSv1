@@ -1,2 +1,0 @@
-===== p01 =====
-How to create sales invoice in back Date ? i. In main billing screen invoice number gets displayed at the top in blue color, click on it. ii. 'Edit Document Number And Date' window will be open. iii. Mark the checkbox 'Change Date' and you can change the Date as required and click on '0K'. The current invoice will get saved in selected Date.

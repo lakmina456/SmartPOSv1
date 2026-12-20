@@ -1,8 +1,0 @@
-===== p01 =====
-How to Create My own Financial Account? HDPOS smart in addition to recording your sales and purchase related transactions helps you create your own financial accounts like an account for your additional expenses, electricity bills and so on. Follow the below given steps to create your desired financial account. 1 . Run HDPOS smart. 2. From the Main screen click on Setup Hyper Drive Mobile Store Site* 167. Onve Lane, 2nd Crass, Sobha Apartn*nt ORR. , 103 Cæh : HOMCR-O - He 3. From the 2nd page of Setup select Financial Accounts. unit 0.00
-===== p02 =====
-00000 Welcome to Set-Up Please select function from the side functions t 4. Click on Add Financial Account option from the tool strip a 000000 Ili
-===== p03 =====
-5. Enter the Account Name and Select the Account type and Account group as required (all other fields are optional) and click on Save 000000 9 Add a Auto 0104m" 12m 6, Your own financial account is now created and you can see your account listed with the auto generated accounts as shown below
-===== p04 =====
-000000 Cad

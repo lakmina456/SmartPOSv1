@@ -1,2 +1,0 @@
-===== p01 =====
-How to check the computer id ? i. If you are checking computer id soon after installation of software, you will get in the registration window ii. Ifthe software is working in trial period, you will get the computer id in 'Continue Trial' window iii. Once the software is started you can check the computer id by going to Set-Up and clicking on 'About Us' button

@@ -1,2 +1,0 @@
-===== p01 =====
-How to add a Bank and Bank Account in software i. Go to Set-Up —+ Banks ii. Click on 'Add Bank Branch' button from tool strip. Add all the required details and click on 'Save (F8)' iii. Go to Set-Up —+ Bank Accounts iv. Click on 'Add New Account' v. Select the 'Bank Branch' from saved list. Enter the 'Account Number'. Other fields are optional.

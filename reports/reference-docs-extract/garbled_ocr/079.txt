@@ -1,7 +1,0 @@
-PDF_FOLDER 079
-===== p01.png =====
-How to create a customer in To create a customer in HDPOS smart, you need to follow below steps: 1. Run HDPOS smart. Click on Set-up button from Main Screen HD•POS smut V2 Hyper Drive Grocery Store Site#167. Drive lane, Sabha Apartment Road, Sarjapur ORR. Bellandur, Bangalore, Karnataka : HDAdmin cash : CR-OOOOI - CRI HDPOS smart? a Se&Ch Total Qtv / unit Qty price weight unit with Am T o_oo 2. Go to 1st Page, click on Customers icon. From Manage Customer screen click on Add Customer button.
-===== p02.png =====
-0 0000 3. In Add New Customer screen, fill the required details of the customer. Is For 0 • • • • • • Customer Code: Enter the code manually for the customer by clicking on the Define My Own button, or let the application assign a code. Customer Details: Enter required details of customer. Address: Enter the Shipping Address and Billing Address of a customer. Customer Image: You can add image of a customer. Business Location. You can select the business location of a customer. Created by You can select an employee who created a customer. Customer Group: You can select the group in which customer is belongs to. Credit Limit/FA You need to uncheck the use system default credit limit and enter the required Credit Limit for a customer. Financial Account: Enter the opening balance you want to carry forward for a customer. Customer Loyalty- Check the checkbox if the customer is enrolled for loyalty points. 4 Click on Save
-===== p03.png =====
-67 VAT : CST No Every Guo GST

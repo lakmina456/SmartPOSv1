@@ -1,4 +1,0 @@
-===== p01 =====
-How to set same credit limit for all customers in HDPOS smart? To set same credit limit for all customers, follow the steps below: 1. 2. 3. Run HDPOS smart and from main invoice screen, click on Set-up. goøos Hyper Drive Grocery Store Sited 167 Drive Sobha Road. ORR, HOPOS„-,.-. cash 01 . From Set-up screen, go to 4th page, click on Settings. From System Settings screen, click on General setting. HDPOS smart Tutorials a set-up 000 NOW ooo 'NuoccF gRNTER GENERAC Hyper Drive Information Technologies Private Limited Page 1
-===== p02 =====
-HDPOS smart Tutorials 4. 5. From General setting Screen • Click on All Documents. • Enter Default Credit Limit for Customers. Click on Apply. G.I Setting Shaw F" To CuMa•w Ertr,' to PW * 'E to o 001 Pop Sae Lita 1B Lom A car-be-tee The same credit limit will be applied as default credit limit to all the new customers created. Hyper Drive Information Technologies Private Limited Page 2

@@ -1,2 +1,0 @@
-===== p01 =====
-How to create employee login id's ? i. Go to Set-Up —+ Employees ii. Click on 'Add Employee' iii. Enter all the required details along with 'Username' and 'Password'. iv. The same Username and Password can be used to login to software.

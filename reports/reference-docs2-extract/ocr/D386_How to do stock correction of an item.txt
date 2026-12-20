@@ -1,2 +1,0 @@
-===== p01 =====
-How to do stock correction of an item ? i. Go to Set-Up —+ Manage Stock ii. Select the warehouse in which correction has to be done. iii. Select the item for which correction has to be done iv. Click on 'Stock Correction' button from tool strip v. You will get a confirmation message, click on 'Yes' if you want to correct stock for selected item. Click 'No' and you can select all the items for which correction is required. vi. Enter the stock quantity available with you in 'Actual Stock' column and click on 'Save' or 'Save & Print'.

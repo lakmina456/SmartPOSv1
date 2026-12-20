@@ -1,2 +1,0 @@
-===== p01 =====
-Problem 4 - Unable to go online as 'Work as Online Client' button is not displayed in disconnected mode HDPOS smart Tutorials Solution: Enter HDPOS Synchronization Service Key for Computer ld displayed in 'Additional Licenses' window. . Click on the Additional Licenses toolbar button. Enter the Synchronization Service licence key in 'HDPOS Synchronization Service' edit box 2. 3. and click on Apply. Additional Licenses Your computer ld is : ICZRSCVML H OCRM Componert, 'Wy Restart the application. Hyper Drive Information Technologies Private Limited Page 1

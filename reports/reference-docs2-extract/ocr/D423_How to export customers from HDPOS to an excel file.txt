@@ -1,6 +1,0 @@
-===== p01 =====
-How to export customers from HDPOS to an excel file? To export customers from HDPOS smart to an excel file, you need to follow below steps: 1 Run HDPOS smart. Click on Set-Up from Main Screen HDPOS snwt V2 Hyper Drive Grocery Store Drive lane, SObha Sarjapur ORR, Bellandur, Bangalore. Karnataka _ HOAdmin CA-00001 - Total wth : 0.00 2. From 1st page click on Customers icon. In Manage Customer screen that opens, click on Export Customer button,
-===== p02 =====
-a 00000 Regu caocos 3 All the customers' along with their details will be exported to an excel file A screen will be shown to you to save this excel file Choose a folder and enter any name for excel file Click on Save. Save As Organize • G Data (D) New folder New folder Search New folder shared mint• Shared (HALIM Network Control panel Recycle Bin All JS File Friday Modificati HDIT-Web5ite Job Application New folder PJ750-HD File name Customer List Save as type Excel Hide Folders CRM Total Note New Price List 2019-2020 - Price
-===== p03 =====
-4 A success message will be shown to you as below with the location of file where it got saved. 5 Click on 0K. The saved excel file will open for you where you can see all customers that you have in HDPOS smart, 'Customer List' was saved successfully as folder\Customer List.xlsx". 0K

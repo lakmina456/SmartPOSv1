@@ -32,9 +32,13 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-20, E-078.
+Last updated: 2026-12-21, E-079.
 
-- **Doc2 page-read audit handoff (E-078):** Snapshot in `reports/reference-docs2-extract/HANDOFF.md`. Unique findings IDs **559**. Unread unique PDFs **142** / **633** pages. Resume **D561** `How to reorder the buttons in Set-Up screen.pdf`. Four `reports/reference-docs2-*.md` reports **not** written. Source chat e4672064 was still cropping D561 at snapshot time. No app change.
+- **Reports live on `develop` (E-079):** `main` no longer tracks `reports/reference-docs2-extract/` or `reports/reference-docs-extract/`. Those folders, including Doc2 findings, stay on branch `develop`. `main` keeps the small gap lists, `reports/original-system-map/`, and `reports/README.md`. `.gitignore` blocks the two extract folders.
+
+- **Doc2 page-read audit (E-079 recount, on `develop`):** Findings IDs **561**. Unique unread PDFs **140** / **622** pages. Resume **D563** `How to reserve a table for a customer.pdf`. Four `reports/reference-docs2-*.md` reports **not** written. Continue that audit on `develop`, not on `main`.
+
+- **Doc2 page-read audit handoff (E-078):** Snapshot was in `reports/reference-docs2-extract/HANDOFF.md` on `develop`. Unique findings IDs **559**. Unread unique PDFs **142** / **633** pages. Resume then was **D561**.
 
 - **Original system map (E-077):** Map written under `reports/original-system-map/`. 206 + 704 PDFs hashed to 695 unique documents. Original SQL catalog read-only: 903 tables, 0 FKs, 298 OM objects, 442 OBJREF. 122 component cards. Live original and SmartPOS **not** opened. No app change.
 
@@ -50,12 +54,12 @@ Last updated: 2026-12-20, E-078.
 - **Help-PDF audit (E-072):** 203 original help PDFs mapped. Catalogue `reports/reference-docs-pdf-catalogue.md`. Gap list `reports/reference-docs-uiux-gap-list.md` (DOC-001–DOC-073). No PARITY_OK. App UI not changed.
 
 - **Stack:** .NET 8 WPF, MVVM, `SmartPOSv1.csproj` + `Microsoft.Data.SqlClient`. Phase 3 slices **2–13** complete. Migrations **14–15** added original catalog tables **without** `tbl_DYN_`.
-- **Branch:** `main` (working tree dirty; not committed).
+- **Branch:** `main` is the app branch. Investigation extracts live on `develop`.
 - **Build:** E-075 `dotnet build` → **0/0** (**verified**).
 - **Strategy:** UI-first + DB Phase 3 slice plan finished. Next: optional 2-location fix, WPF SyncMasters QA.
 - **SQL Server:** `.\SQLEXPRESS` / DB **`SmartPOS`** at SchemaVersion **15** — **verified** (922 user tables, **0** `tbl_*` names). All 903 original names exist unprefixed (`Appointments`, `BankAccounts`, `OM_Objects`, …). 27 names already used by SmartPOS app tables were kept as the SmartPOS schema. App still reads/writes the 0001–0013 tables. Leftover `SmartPOSv1` DB **dropped** (E-071) after backup. DB still has 1 location from early slice-3 push.
 - **DB Phase 1 subset:** analysis was **133 keep / 770 skip**; user asked for all original tables, then without `tbl_DYN_` (E-068, E-070).
-- **Committed:** still up to `0b48ef6` on `main`.
+- **Committed:** before E-079, `main` and `origin/main` were at `252dd46c`. `develop` is local until the user asks to push.
 - **Main billing:** locked (`MainWindow.xaml`) — do not restyle unless user asks.
 
 ## Open work (update this block)
@@ -71,10 +75,10 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 6. **Later:** PDF plain-text stand-in; GiftCard/Cheque/Bank return ledgers deferred (DB depth also deferred beyond cheque manager tables).
 7. **Exchange picker / KOT rows:** empty until modules have sample docs.
 8. **Investigation still U:** original GiftCard radio enable rules; Accept/Print on live original only with user OK.
-9. **Help-PDF gaps (after E-072):** implement from `reports/reference-docs-uiux-gap-list.md` only when the user asks. Highest: Edit invoice to billing, offer apply, gift-card sale/pay dialogs, GRN against PO, CR Sessions / Start-Open-End register, Labels / Make Plans / Transfer Data from the PDFs. Live original Help F1 vs Keyboard Shortcuts still needs a user-approved check.
+9. **Help-PDF gaps (after E-072):** implement from `reports/reference-docs-uiux-gap-list.md` only when the user asks. Highest: Edit invoice to billing, offer apply, gift-card sale/pay dialogs, GRN against PO, CR Sessions / Start-Open-End register, Labels / Make Plans / Transfer Data from the PDFs. Live original Help F1 vs Keyboard Shortcuts still needs a user-approved check. The E-072 extract folder is on `develop`.
 10. **Tutorials PDF download (after E-074):** link list is done. Download PDFs only if the user asks. Keep them in `tutorials_en_hdpos_smart\`, not `referance_document\`.
 11. **Original system map live pass (after E-077):** map files exist. Live original and SmartPOS were not opened. Next: user-approved live doubt pass for Help `?`, GST UI, CR Sessions, Pay Now tabs, hidden modules. Then page-read the 8 non-identical `(1)` PDFs and the loyalty hash-conflict pair. Do not implement from `11_SMARTPOS_GAP.md` until the user asks.
-12. **Doc2 full-parity audit (after E-078):** continue from `reports/reference-docs2-extract/HANDOFF.md`. Finish unread unique PDFs from D561, including OLD1. Then map to SmartPOS and write the four `reports/reference-docs2-*.md` reports. Investigation only. Do not start a second reader while chat e4672064 is still writing findings.
+12. **Doc2 full-parity audit (after E-079):** check out `develop`. Recompute unread IDs from `findings/*.md` vs `extract.json`. Resume **D563**, including OLD1. Then map to SmartPOS and write the four `reports/reference-docs2-*.md` reports. Investigation only. Do not commit extract crops onto `main`.
 
 ## Where things live
 
@@ -94,6 +98,7 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 | Tools that drive the ORIGINAL app | `tools/hdpos-audit/` (see its README.md) |
 | Original app (the authority on behaviour) | `C:\ProgramData\HDPOSsmartV2.SA\HDPOSsmartV2.SA.exe` |
 | Investigation findings and screenshots | `F:\HDPOS_Files\HDPOS_Investigation\` |
+| Help-PDF extracts and Doc2 findings | branch `develop`: `reports/reference-docs2-extract/`, `reports/reference-docs-extract/` |
 | Button-by-button audit of the original | `F:\HDPOS_Files\HDPOS_Investigation\button_audit\` (`INDEX.md`, `screenshots/*.md`, `_log/*.jsonl`) |
 
 ## Gotchas (learned the hard way)
@@ -160,8 +165,16 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
   pushed earlier without updating balances, those rows are stale. First cash sync captures seed money before the pull
   and restores it when `CreditCardSlips`/`CashTransfers` are still empty, then writes balances.
 - **Doc2 audit resume (E-078):** `HANDOFF.md` goes stale if the first reader keeps writing. Recompute unread IDs from `findings/*.md` vs `extract.json` before continuing. Do not restart inventory/extract/OCR. Do not Glob the whole extract tree.
+- **Extract dumps on `main` (E-079):** Auto-commits after E-078 added thousands of `_view_tmp` JPGs to `main` under messages that claimed agent-log E-080–E-099. Those log entries were never written. Keep extract work on `develop`. Do not treat those commit messages as log entries. Checking out `main` removes the extract folders from the working tree; check out `develop` to get them back.
 
 ## Entries (newest first)
+
+### E-079  2026-12-21  Cursor (Composer / Grok Build)  Move Doc2 audit extracts onto develop
+- **Goal:** User asked to keep the referance_document2 parity-audit research, move those reports onto `develop`, and keep `main` free of bulky reports.
+- **Done:** Created local branch `develop` from `main` at `252dd46c` and committed the log recount there. On `main`, removed `reports/reference-docs2-extract/` and `reports/reference-docs-extract/` from the index, added `.gitignore` for those folders, and added `reports/README.md`. Small gap lists and `reports/original-system-map/` stayed on `main`. No app code changed. Live original and SmartPOS not opened. Audit reading was not continued. Nothing was pushed.
+- **Checked:** Findings IDs **561** (**verified** on `develop` before the `main` checkout). Unique unread **140** / **622** pages (**verified**). Resume **D563** (**verified**). Newest findings file `cbatch_65.md` (**verified**). Four `reports/reference-docs2-*.md` files absent (**verified**). After `git rm` on `main`, extract folders were gone from the working tree and `reports/original-system-map/00_INDEX.md` plus `reports/reference-docs-uiux-gap-list.md` were still present (**verified**). Origin had `main` and `merge-ui-update` only (**verified**).
+- **Not checked:** Live original. SmartPOS UI. Visual completeness of earlier findings. Clone size after a future history rewrite. `dotnet build` this pass.
+- **Left over / next:** Continue the Doc2 audit on `develop` from D563. Push `develop` and the cleaned `main` only when the user asks. Removing the extract blobs from `origin/main` history needs an explicit force-push OK. Checking out `main` deletes the local extract folders; keep `develop` checked out while the audit continues.
 
 ### E-078  2026-12-20  Cursor (Composer / Grok Build)  Handoff log for doc2 PDF audit resume
 - **Goal:** User asked what the other chat was doing, then asked to save a log and give a prompt so another agent can continue that same referance_document2 parity audit from the stop point.

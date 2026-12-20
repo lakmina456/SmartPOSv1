@@ -1,8 +1,0 @@
-===== p01 =====
-How to add a customer only by providing mobile number? 1. Run HDPOS smart. 2 Enter few digits of the customer's mobile number in customer field on billing screen. Cu<omer • 3. You will see a message box as "Do you want to create customer with this Mobile Number?' Click on Yes. HO POS v. Hyper Drive Grocery Store Drive SObha Apartment Sarjapur ORR. Bellandur, Bangalore, Karnataka : - CRI unit qtV is mth ; •99" to create customer with Number 7 Quantity ["tails Set-Up o_oo
-===== p02 =====
-4. You will see the Add New Customer screen, enter the phone number only A message box will be shown to you as below. Click on Yes • Click on Save New cocoli VAT UIN Note want first cu.cr,-e, sr,ce Mobile Ln FA OOO cr GST In case of creating new customers with only mobile number, you may want to have the cursor focus on Mobile Number field To change the cursor focus from First Name field to Mobile Number field, do the following setting. • Go to 4th page of Set-Up, click on Settings • Click on General Setting button and go to the tab of All Documents. Check the checkbox 'Keep focus on Mobile Text box for Customer". Click on Apply From the next time when you try to create a new customer from main screen, the cursor focus will be on Mobile Number field in Add New Customer screen.
-===== p03 =====
-General Settings "d WMTinæ Shem h Make S 10 To Wth TO Se Cu5tame Far to Add wth 5 You can see the customer detail as shown below 000001 coocoz cooco: cooc,oa coocog pmt up Stæk n Lrnt LoyaEy To Scan Frun Use Wth 0
-===== p04 =====
-

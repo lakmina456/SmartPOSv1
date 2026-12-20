@@ -1,0 +1,4 @@
+# Investigation extracts live on the develop branch.
+# Keep main free of page renders, OCR dumps, and crop images.
+reports/reference-docs2-extract/
+reports/reference-docs-extract/

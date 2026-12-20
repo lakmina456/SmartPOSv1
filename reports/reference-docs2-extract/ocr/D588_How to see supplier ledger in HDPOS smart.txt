@@ -1,6 +1,0 @@
-===== p01 =====
-How to see supplier ledger in HDPOS smart? To see supplier ledger in HDPOS smart, you need to follow below steps: 1 Run HDPOS smart. Click on Set-up button from Main Screen. Hyper Drive 2 Ga to 1st Page, click on Suppliers icorm Fram Manage Supplier screen click on View Ledger button.
-===== p02 =====
-a 0 00 0 0 e 3. View Ledger window will open; there yau can select Company. Business Location and Financial Account. 4 Enter date from where you want to see ledger. And click on View Details S, You can see the supplier ledger in a View Ledger screen and click on Close
-===== p03 =====
-

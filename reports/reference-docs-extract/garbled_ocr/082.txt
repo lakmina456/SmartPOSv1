@@ -1,7 +1,0 @@
-PDF_FOLDER 082
-===== p01.png =====
-How to create a new Cash Register? Follow the steps to add a cash Register in HDPOS smart : 1. Run HDPOS smart. From the Main Screen, click on Set-Up button. HOPOS s„wt V2 Hyper Drive Grocery Store Site* 167, Drive Lane. Sabha Awtnwnt Road, Sarppur ORR, Benandur, Bangalore, Karnataka : HOAdmin cash : ring unit price weight with Tax Details Pay Now a set-up o_oo 2. From the 1st page of Set-Up, click on Cash Register. You can see the default cash register "Manager's here. 3. From Manage Cash Register screen, click on Add Cash Register from the tool strip
-===== p02.png =====
-CUh Rqist" oaoa 00000 Register Register 4. In Add New Cash Register screen, enter the details as required. a. Select the Business Location for which you want to create a cash register. b. Enter the number for Cash Register. c. Enter a name for Cash Register. d. Enter the Cash Register Prefix. e. Click on Create Add New Cash Register Bueness Locon : Ca±l R"ster Nunber • Cash Regi<« Nane • Cash Register Prutx • Drive &ocery CRGSOI CR&oceyStore CRGS Cash Re$ter this Loen For Lo•n Man Cash Register 5. You can see the newly created cash register as shown below.
-===== p03.png =====
-CUh Rqist" oaoa GRN Register Register Hymr 37.45, 752.49

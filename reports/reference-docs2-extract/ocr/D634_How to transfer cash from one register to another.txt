@@ -1,2 +1,0 @@
-===== p01 =====
-How to transfer cash from one register to another i Go to Set-Up —4 Transfer cash (or you can directly click on Cash Register Transfer Document' button from tool strip. . Click on 'Add Cash Transfer' button from tool strip. Selectthe 'From Cash Register'. This is the cash register from which cash has to be transfered_ IV_ Select the To Cash Registed This is the cash register to which cash has to be transfered v. Enter the amount to be transferred in •Cash Amount' field. VI. Click on 'Save (58)' or 'Save & Print (FS).

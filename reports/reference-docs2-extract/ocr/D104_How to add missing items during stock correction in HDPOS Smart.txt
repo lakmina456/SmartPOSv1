@@ -1,6 +1,0 @@
-===== p01 =====
-How to add missing items during stock correction in HDPOS Smart? HDPOS smart Tutorials In HDPOS Smart you can easily do the stock correction and it is even easier to add the missing items while doing Stock correction, follow the steps below to know how it works: 1. 2. 3. Run HDPOS smart. From main invoice screen, click on Set-Up. Hyper Drive Grocery Store Site* 167 , Hypor Orivo lane: Sobha ApartmMt Sarjapur ORR. Bedandw Bangalore, Karnataka HDP0s—t Item : 01 - Mnw' 41 unit From 1st page of Set-up, click on Manage Stock. Set-Up 0000 Manage Stock Cash Registers Transfer Stock Sales Invoices Hyper Drive Information Technologies Private Limited Page 1
-===== p02 =====
-4. 5. 6. HDPOS smart Tutorials From Mange Stock window, click on Stock Correction Manage Stock 00000 Do Nd •ock Convection Warehouses Business Location Name Hyper Drive Store Manaw StcO Tmsfer Stock Seud' Warehouse Name Hyper Orive Grocery Store _Hyper Drive Scan the item under Barcode field or add them through Item Name. To add Missing items click on Add all Missing Items Tooooe Hyper Drive Information Technologies Private Limited Page 2
-===== p03 =====
-HDPOS smart Tutorials 7. 8. You can see all items have been added in the grid. C] cr. C) MAP C] Oil 59 T00063 Enter the Actual stock and click on Save or Save & Print Hyper Drive Information Technologies Private Limited Page 3

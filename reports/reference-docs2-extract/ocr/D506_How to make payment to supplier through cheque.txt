@@ -1,6 +1,0 @@
-===== p01 =====
-How to make payment to supplier through cheque? To make payment to supplier through a cheque, follow the steps below: 1 Run HDPOS smart. Click on Set-Up button from Main Screen Total with HDPOS snwt V2 Hyper Drive Grocery Store Drive lane, SObha Sarjapur ORR, Bellandur, Bangalore. Karnataka CRßS01 - unit weight wth : 0.00 2 Goto 1st page Click on Make Payments icon to open the Manage Payment to Supplier screen. Click on Add Make Payment button from the tool strip.
-===== p02 =====
-00000 90m 3. You will see Make Payment to Supplier screen as shown below. a. Select the supplier for payment. b. You will see all pending GRNs of selected supplier in the grid below. Select the GRNs for which you want tc clear the pending payment by checking the check boxes beside them. d. From the Payment Detail section, click on Cheque i Enter the Amount. ii. Enter the Cheque Number. iii_ Enter the Bank Branch v. Enter the Bank Account. v. Select the Cheque Date vi_ If you want to print cheque then check the checkbox Print Cheque and vii. Select Cheque Printer. e. You will see the pending and payable amount as shown in the screen.
-===== p03 =====
-f, Click on Save. Make To Supplie GRN om 11.30020 535587 220A012 Hyp•R00003 Hvp-Roooos Cheque : a supølie one oat" 21,0S3.e3 pending 29S.00 1 1,800 "0 XPS SS .00 1*'07/2017 11,800.20 11.80020

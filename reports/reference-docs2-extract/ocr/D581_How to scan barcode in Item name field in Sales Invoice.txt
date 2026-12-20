@@ -1,8 +1,0 @@
-===== p01 =====
-How to scan Barcode in Item Name Field? Steps to scan Barcode from Item Name fiéld on the main screen are as given below : 1 . Run HDPOS smart. Click on the Set-up button on the main screen. Drive ORR 2. From Set-Up screen, go to 4th page and click on Settings.
-===== p02 =====
-0 000 ill Welcome to Set-Up Please select function from the side functions t 3 From Settings screen, click an Invoice. 00000 4 From Invoice Settings screen, click an tab Page 1 and check the checkboxes Accept Barcode in Item Name and Warn when item not found on POS Main in Operations section.
-===== p03 =====
-can 5 Click on Apply 6. Ga back to the main screen and scan the Barcade from Item Name field. Hyper Elect' ORR
-===== p04 =====
-7, If the Barcode already exists in your database, the respective item will be added to the main screen. Drive Electricals ORR 2.400 oo 8. If the Barcode is a new one and doesn't exist in your database, the following message box will be shown to you. Drive Elecmcals L", 2ra ORR g, Click on 0K,

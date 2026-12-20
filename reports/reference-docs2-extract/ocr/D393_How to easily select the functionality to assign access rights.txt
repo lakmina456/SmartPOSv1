@@ -1,6 +1,0 @@
-===== p01 =====
-How to copy the functionality name to assign access rights To select the functionality easily in HDPOS smart, follow the Steps below. Run HDPOS smart. HDPOS smart v2 Tutorials 2. 3. 4. You can select any functionality name to assign access rights in two ways A. while holding down the Alt key, mouse right click on the functionality ( to copy functionality name one at time) OR B. While holding down the Shift and Alt key, mouse right click on the functionality (to copy one or more functionalities) For Example: I have selected the Composite Sales Return button on the POS main screen. HOP-OS Hyper Drive Electronics 10- Mouse Right Click on Functionality butto Hold Key Now go to Access Rights module. In Manage Access Rights screen, under the functionality section, right click to create a functionality group. Enter a name for the group and click on Save.
-===== p02 =====
-00000 HDPOS smart v2 Tutorials Mouse Right Click here aac 5. Select the group and right click on the mouse. You will see a menu as shown below. Click on Paste button.
-===== p03 =====
-00000 6. The functionality that you selected in Step2 will be copied here. 00000 HOAdmin HDPOS smart v2 Tutorials PO S"in • Return

@@ -1,27 +1,0 @@
---- page 1 ---
-To view tax denition of an item while creating a GRN, follow the steps below:
-1. Run HDPOS smart. Click on the Set-Up button in the main screen.
-2. From Set-Up screen, go to 1st page and click on GRN.
-How to view tax denition of an item 
-while creating a GRN?
-
---- page 2 ---
-3. From GRN Manager screen, click on Add Simple GRN button in the tool strip.
-4. In New GRN screen, add items. Select the supplier and Warehouse.
-
---- page 3 ---
-a. You can see I have added 2 items. 
-b. One item has simple tax and the one has Tax Structure.
-5. Select the item with simple tax and click on Show Tax Structure Details 
-button on the tool bar.
-a. You will see the following screen of Show Tax Structure Details.
-
---- page 4 ---
-b. Click on View tax Deﬁnition button. You will see the following screen.
-6. Select the item with tax structure and click on Show Tax Structure Details
-button on the tool bar.
-a. You will see the following screen of Show Tax Structure Details.
-b. Click on View Tax Deﬁnition button. You will see the following screen which 
-shows how this tax structure is dened.
-
---- page 5 ---

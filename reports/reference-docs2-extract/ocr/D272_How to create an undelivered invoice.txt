@@ -1,6 +1,0 @@
-===== p01 =====
-How to create an undelivered invoice? To create an undelivered invoice, follow the steps below. Run HDPOS smart. Click on the Set-Up button in the main screen. HD Variety Store #167, Green Glen Layout, SobhaApanmen1 Road, BE'1ar,dur, ear,galore, 560032 HDPOS—. Login : Register: 02 Neg COE unit HDPOS smart Tutorials Set-up 0.00 2. 3. Oiy / Go back to main screen. Select items for invoice. Click on Pay Now button. Hyper Drive Information Technologies Private Limited Page 1 Of 3
-===== p02 =====
-price Isono tso,oo HDPOS smart Tutorials 3, 100.00 4. 5. 6. HD Variety Store *167. Green Sobha Apartment Road, 8EIIandur, 8ængaIore, Karnataka, 560032. Hoposnt Login : Enter the amount to be paid. Uncheck the Goods Delivered checkbox. Click on Save & Print or Save button. Hyper Drive Information Technologies Private Limited page 2 of 3
-===== p03 =====
-HDPOS smart Tutorials Invoice Number: Sy-ily R So,uuoo 3.1000" Pending Cash : 00 own 3,100.00 00 7, You will see this sales invoice as shown below from Manage Sales Invoice screen. You can see the status of invoice as "Not Delivered". 00000 Hyper Drive Information Technologies Private Limited Page 3 Of 3

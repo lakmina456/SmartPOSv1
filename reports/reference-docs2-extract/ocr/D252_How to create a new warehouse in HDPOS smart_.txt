@@ -1,8 +1,0 @@
-===== p01 =====
-How to create a new warehouse in HDPOS smart? By default a Warehouse gets created in HDPOS smart when a Business location is created. That will be associated with business location. You can create a warehouse which is not associated with any business location To create a Warehouse in HDPOS smart, follow the steps below: 1. Run HDPOS smart and Click on Set-Up buttonÄetupÆIick HOP0s Hyper Drive Grocery Store Site* 167, Hyper Drive lane, Sobha Apartment Road. Sarjapur ORR. Bellandur, Bangalore, Karnataka HDPOS HDLdmin •Qiv with Set-Up 0.00 2. From 2nd page of Set-Up click on Warehouses.
-===== p02 =====
-00000 9 Stoa Welcome to Set-Up Please select function from the side functions 3. From Manage Warehouse screen, click on Add Warehouse a 0000 O Crt, Rte, Hyp« Ord" cud •add-new-warehouse
-===== p03 =====
-a 0000 stock St«i Drive I—ti_ Ordo credit cud Slip. Here you can see one stock Warehouse and one stock correction Warehouse that will be added by default when you create a Business Location. 4 Enter name and description for the Warehouse from Add New Warehouse screen. Add New Warehouse bcated in Bellandui 5. You can see the newly created Warehouse in Manage Warehouse screen.
-===== p04 =====
-a 0000 stock St«i Drive I—ti_ Ordo credit cud Slip. Note: When you create a new Warehouse it wont be specific to a particular business location. It will be common to all business locations in case af multiple business locations.

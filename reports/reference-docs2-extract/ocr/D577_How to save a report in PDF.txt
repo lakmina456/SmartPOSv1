@@ -1,2 +1,0 @@
-===== p01 =====
-How to save a report in PDF? l. Go to Set-Up —+ Reports. 2. Select the report and double click on it or click on 'Run' button. 3. Click on 'Save as PDF' button to save the report in PDF. Note: Make sure PDF creator is installed in your system.

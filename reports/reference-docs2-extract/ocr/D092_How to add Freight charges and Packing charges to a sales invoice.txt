@@ -1,8 +1,0 @@
-===== p01 =====
-How to add Freight charges and Packing charges to a sales invoice? HDPOS smart Tutorials Freight charges (also called as transportation charges) are the charges to transport goods from one place to another. In HDPOS smart while making a sales invoice you can also include freight and packaging charges of goods like wrapping paper, tape, bubble wrap, labels, jiffy bags etc. Follow the below steps to add freight charges and packing charges to a sales invoice. . Run HDPOS Smart. From Main Invoice screen, select Set-up. 2. 3. Drive From 4 page of Set-Up select Settings. 0 0 0 00 8 IA Welcome to Set-Up Please make your selection from the left side Hyper Drive Information Technologies Private Limited Page 1
-===== p02 =====
-HDPOS smart Tutorials 4. 5. Click on Invoice. Clicking on Invoice will bring up the Invoice Settings window. S— Gnd MRP OR we, FOS Cl SMS C.d Fm Cur TAN. CM popup to : 001 Lee Hyper Drive Information Technologies Private Limited Page 2
-===== p03 =====
-6. 7. 8. HDPOS smart Tutorials Click on checkbox Apply Additional Charges under Payment Settings section and click on Apply. 4] cow Now go back to Main Invoice screen and select the items you want to Invoice. Click on Pay Now button at the bottom of your invoice screen. eoeos Hyper Drive Grocery Store SW 161, Sobha ORR, ND pos gee 149.00 Hyper Drive Information Technologies Private Limited Page 3
-===== p04 =====
-9. HDPOS smart Tutorials You should see the Pay now screen as shown below with Additional charges section at the top right of the screen. Enter the Freight and Packing charges and click on Save. Pay : EC7,'2017 CGST'2. S pending Hyper Drive Information Technologies Private Limited 000 Page 4

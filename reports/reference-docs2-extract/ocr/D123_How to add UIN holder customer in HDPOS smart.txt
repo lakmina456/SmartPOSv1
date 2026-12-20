@@ -1,6 +1,0 @@
-===== p01 =====
-How to add UIN holder customer in HDPOS smart? Follow the steps below to add UIN holder customer in HDPOS smart. HDPOS smart Tutorials Note: 'Is UIN Holder 'checkbox in customer master will be available only if you have activated use India GST from general system settings. To activate the GST settings go to —> Set-Up o Settings select General check Use India GST. To add your customer's place of supply, follow the steps below: 2. 3. Run HDPOS smart. Click on Set-Up button from the main screen. Hyper Drive Mobile Store 167, SMiowORR. 560103 cash From the 1st page of Set-up, click on Customers. 0000 P - H opos a setup Hyper Drive Information Technologies Private Limited Page 1
-===== p02 =====
-4. 5. 6. HDPOS smart Tutorials From the Manage Customer screen, click on Add Customer tool strip button to add a new customer under composition scheme. Enter the re uired details and check 'Is UIN Holder checkbox. Add code CCCOZ VAT Gsrw GFTS3472346 Click on Save. Hyper Drive Information Technologies Private Limited Page 2
-===== p03 =====
-7. HDPOS smart Tutorials To update the existing customer as UIN holder, click on Edit Customer and check 'Is UIN holder' checkbox and click on update. code TIN". : 6DF6'23E.ø Hyper Drive Information Technologies Private Limited Page 3

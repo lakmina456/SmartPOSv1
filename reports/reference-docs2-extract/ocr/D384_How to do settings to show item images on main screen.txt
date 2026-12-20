@@ -1,4 +1,0 @@
-===== p01 =====
-How to do settings to show item images on main screen? To show item image on main screen, follow the steps below. 1. Run HDPOS smart. 2. Go to System Settings. 3. From System Settings screen, click on Invoice Settings button. HDPOS smart v2 Tutorials a 4. 5. From Invoice Settings screen, check the checkbox "Show Item Images in Main Invoice Screen". Invoice Settings Page2 fm * Ock Show when dae than today a: •k added Ask to Ask Hold Cr Key Click on Apply button. a MeaMng Show h MAP guic Add n LlkN OR Booking wth Tot* Wrth
-===== p02 =====
-6. 7, 8. HDPOS smart v2 Tutorials Go back to the main screen and add start adding items to sales invoice screen. You can see the item images are shown along with item details as name, barcode, sales price and quantity etc., oos Road ORR. O" Rieh In the same way, the item image is displayed while making a sales return entry also when the checkbox is checked in Invoice settings screen. 66.00

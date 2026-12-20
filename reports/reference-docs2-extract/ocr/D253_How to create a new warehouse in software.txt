@@ -1,2 +1,0 @@
-===== p01 =====
-How to create a new warehouse in software ? i. Go to Set-Up —+ Warehouses. ii. Click on 'Add Warehouse' button from tool strip. iii. Enter the Warehouse Name. iv. Enter the 'Description' if required. This is an optional field. v. Click on 'Save (F8)'.

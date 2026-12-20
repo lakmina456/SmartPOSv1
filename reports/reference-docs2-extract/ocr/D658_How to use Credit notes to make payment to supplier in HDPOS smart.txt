@@ -1,8 +1,0 @@
-===== p01 =====
-How to use Credit notes to make payment to supplier in HDPOS smart? To use credit notes to make payment to supplier, fallou the below steps: 1 . Run HDPOS smart. Click on Set-up button from the main screen. Hyper Drive Grocery ORR 2. Ga to 1st Page, click on Make Payments icon. From Manage Payment Supplier screen, click on Add Make Payment button.
-===== p02 =====
-0 00 00 3. Select Supplier fram Make Payment to Supplier window. Then check the checkbox to select GRN for Payment. 4. Select the Credit Notes as payment made and click on Add.
-===== p03 =====
-5, From Supplier Credit Note Manager Winciaw select the credit note want to apply far payment and click 0K 6 The Credit Note amount is used as shown below
-===== p04 =====
-7: Adjust the pending amount if not paid yet and click an Save Note: When you use credit nates to make payment then in FA transactions Supplier SCN account gets credited and Supplier Account gets debited 2.3 so. oo

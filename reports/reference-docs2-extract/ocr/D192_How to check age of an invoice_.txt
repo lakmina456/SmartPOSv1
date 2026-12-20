@@ -1,6 +1,0 @@
-===== p01 =====
-How to check age of an invoice? In HDPOS smart you can check age of any sales invoice. Age of an invoice will tell you how many days before an invoice was made or how old the invoice is. Follow the below steps to get age of an invoice. 1 . Run HDPOS smart. 2. From main screen, select Set-up. Hyper Drive Grocery Store , Hyper Drive lane, Sobha Aoartmemt Road, ORR. Karnataka : CR-OOOOI - weiuh' unit 3. From 1st page of SevlJp select Sales Invoice 0.00
-===== p02 =====
-(00 ooo Welcome to Set-Up Please select function from the side functions t Main Sa 4 Select the invoice for which you want to check aging from "Manage Sales Invoice" screen that opens and click on 'View Invoice" tool strip button a 00000 Hyp•t00034 Hyo-E00023 Hyo•tooon oate 09/05/2019 03:25 07/05/2019 12:02 03:27 08/07/2017 09:24 A" Qty 7S0.OO 854.62 210.00 Laos-so 1,916.00 7aa_oo 0.001 114.77 122.73 •g. 82 S .00 2.00 s.oo 13.00 s .00
-===== p03 =====
-5 'Sales Invoice Details" window will open; here you can see the aging of selected invoice at the top ofthe screen. : 0707m 7 unit Out . 278. ss s.g3 17 tso Nam

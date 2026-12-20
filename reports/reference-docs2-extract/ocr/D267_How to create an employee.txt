@@ -1,2 +1,0 @@
-===== p01 =====
-How to create an employee ? i. Go to Set-Up —+ Employees ii. Click on 'Add Employee' button from tool strip iii. Enter all the required details and click on 'Save (F8)'

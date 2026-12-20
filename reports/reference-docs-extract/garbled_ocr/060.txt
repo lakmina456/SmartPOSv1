@@ -1,9 +1,0 @@
-PDF_FOLDER 060
-===== p01.png =====
-How to change BOMCraw material) quantity at the time of manual make? Following are the steps to change quantity at the time of make : 1. Run HDPOS Smart . C ick on Set-up button on Main Screen. ADPOS v2 Hyper Drive Grocery Store Site#167, Hyper Drive lane, Sabha Apartment Road, Sarjapur ORR, Bellandur, Bangalore, Karnataka HDPOS *arch Cade Sesch wth : 01 - unit with Tax Change rota I with Measuring Barcode Item Name weight set-up o_oo Pay Now 2. Go to 2nd Page of Set-Up, click on Make & Break button. From Make & Break screen click on Add New Make.
-===== p02.png =====
-Make ogooo 9 Cateoories Cud Made 3. From the New Make screerm Select the item to be made in Item Name. New Make MS:e &eak P•kjmber Search Hyper Dru e G•ocey Store 04/06,'2013 Hyper Grocery Batch Barcod e ItemName Charge Expiry Quantity 4. In Add BOM Item screen, select Total Quantity to make and then click on Apply
-===== p03.png =====
-5. Select the button Change Quantity or press F2 to change the quantity of items. 6. Change Item Quantity window will open. There you can change the Quantity and click on Change or T00085 press F8 Add BOM Item hem Totd Q.n•tity To Müe Brown Bread LEVEL: 1 usteh For *ded Child Needed Available S No. 7. Click on 0K. Barcode Sales Measuring unit Change Item Quantity Code • Name T00084 Flour 8. This way you can Edit your items BOM while performing manual Make.
-===== p04.png =====
-

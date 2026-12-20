@@ -1,6 +1,0 @@
-===== p01 =====
-How to return only free items to the supplier? To return free items to the supplier, follow the steps below: Run HDPOS smart. Click on the Set-Up button in the main screen. Hyper Drive 2 From Set-Up screen, go to 3rd page. 3. Click on Purchase Return button. 4 From Manage Purchase Return screen, dick on Create Purchase Return Details button.
-===== p02 =====
-000 0 0 S In Purchase Return Details screen, Select the GRN which you want to return. Here in this example, one item is Batch Item and another is simple item, HDPOS smart allows return af free quantity only for simple items and batch items. • Enter the batch uise free quantity that you want ta return. • Enter the free quantity which you want to return. Click an Save
-===== p03 =====
-

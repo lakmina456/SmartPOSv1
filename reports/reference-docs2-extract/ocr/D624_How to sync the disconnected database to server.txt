@@ -1,2 +1,0 @@
-===== p01 =====
-How to sync the disconnected database to server To sync the disconnected database to server and vice versa click on 'Sync Data To Server' button from tool strip

@@ -1,2 +1,0 @@
-===== p01 =====
-How to Start/ Restart SQL server ? i. Go to Start —+ Services (You can also open 'Run' and type 'services.msc') ii. Look for 'SQL Server (MSSQLSERVER)' from the list of services (Instead of MSSQLSERVER it can be something else as well depending on your SQL server installation) iii. Right click and click on Start/Restart

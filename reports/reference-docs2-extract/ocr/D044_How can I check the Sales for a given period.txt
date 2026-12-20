@@ -1,6 +1,0 @@
-===== p01 =====
-How can I check the Sales for a given period? HDPOS smart Tutorials One of the most essential thing for any business is to know the daily sales made at the end of the day so they know how the business was for the day and what was the income they made for the day. In HDPOS smart you can very quickly check these details on a daily basis. Here is how you would do that. 1. 2. 3. Run HDPOS smart. From Main Invoice screen, select Set-up. •eeu From 3rd page of Set-Up select Daily Sales. Up Hyper Drive Information Technologies private Limited Page 1 of 3
-===== p02 =====
-HDPOS smart Tutorials 4. 0000 In the Daily sales screen that opens you can enter the date range and select the Business Location & click on View Details to view the daily sales for the selected period. From: '1505014 Total Amount: 122.6834 0000 Odak Hyper Drive Information Technologies private Limited Page 2 of 3
-===== p03 =====
-HDPOS smart Tutorials Note: Total amount displayed in daily Sales window is "Total sales amount-Total sales return amount" Hyper Drive Information Technologies private Limited Page 3 of 3

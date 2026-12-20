@@ -1,2 +1,0 @@
-===== p01 =====
-How to go to online mode while working in disconnected mode ? Click on 'Work As Online Client' button from the tool strip of billing screen.

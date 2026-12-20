@@ -1,6 +1,0 @@
-Add-Type -AssemblyName System.Runtime.WindowsRuntime
-$null = [Windows.Media.Ocr.OcrEngine, Windows.Foundation, ContentType = WindowsRuntime]
-$langs = [Windows.Media.Ocr.OcrEngine]::AvailableRecognizerLanguages
-foreach ($l in $langs) { Write-Output $l.LanguageTag }
-$engine = [Windows.Media.Ocr.OcrEngine]::TryCreateFromUserProfileLanguages()
-if ($engine) { Write-Output ("engine=" + $engine.RecognizerLanguage.LanguageTag) } else { Write-Output "engine=none" }
