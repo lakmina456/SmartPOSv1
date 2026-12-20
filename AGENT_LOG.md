@@ -59,7 +59,7 @@ Last updated: 2026-12-21, E-080.
 - **Strategy:** UI-first + DB Phase 3 slice plan finished. Next: optional 2-location fix, WPF SyncMasters QA.
 - **SQL Server:** `.\SQLEXPRESS` / DB **`SmartPOS`** at SchemaVersion **15** — **verified** (922 user tables, **0** `tbl_*` names). All 903 original names exist unprefixed (`Appointments`, `BankAccounts`, `OM_Objects`, …). 27 names already used by SmartPOS app tables were kept as the SmartPOS schema. App still reads/writes the 0001–0013 tables. Leftover `SmartPOSv1` DB **dropped** (E-071) after backup. DB still has 1 location from early slice-3 push.
 - **DB Phase 1 subset:** analysis was **133 keep / 770 skip**; user asked for all original tables, then without `tbl_DYN_` (E-068, E-070).
-- **Committed:** local `main` is `dd172bb3` (ahead of `origin/main` by 1). Local `develop` is `fdb96ce0` plus this log update. Neither branch was pushed.
+- **Committed:** local `main` is `dd172bb3` (ahead of `origin/main` by 1). `develop` holds the extract tree and the E-079 / E-080 log. Neither branch was pushed.
 - **Main billing:** locked (`MainWindow.xaml`) — do not restyle unless user asks.
 
 ## Open work (update this block)
