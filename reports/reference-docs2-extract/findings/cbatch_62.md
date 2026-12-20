@@ -79,4 +79,4 @@ Unread or right-cut on this PDF:
 - Page 5 search box text, if any.
 
 ## Next
-D560 not started in this file.
+D560 findings are in `cbatch_63.md`.
