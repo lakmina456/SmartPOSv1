@@ -1,0 +1,190 @@
+# reference-docs2 audit handoff
+
+- Snapshot time: 2026-12-20 14:12:44
+- Source chat: e4672064-005b-4024-a7b6-00b808d2a328
+- Task: investigation and spec only. Do not change app UI, code, DB, or PDF folders.
+- Findings IDs present: 559
+- Unique unread PDFs: 142
+- Unread pages: 633
+- Newest findings file: cbatch_63.md
+- Stop / resume PDF: D561 How to reorder the buttons in Set-Up screen.pdf
+- Resume pages: 5
+- Resume text quality: TEXT_OK
+- Resume page_dir: F:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\pages\D561_How to reorder the buttons in Set-Up screen
+- Resume text_file: F:\work\SaaS\SmartPOSv1\SmartPOSv1\reports\reference-docs2-extract\text\D561_How to reorder the buttons in Set-Up screen.txt
+- D561 crops present: 202
+- Newest D561 crop: d561j_p05foot.jpg @ 14:12:16
+- Four deliverable reports: not written
+- AGENT_LOG for this audit: not written by the reading chat
+- Live original / SmartPOS UI: not opened by this audit
+
+## Already done
+- Inventory, extract, render, OCR, contact sheets
+- extract.json: 706 results, pages_doc2 3844, images_doc2 21022
+- Findings: parent_manuals.md, cbatch_01.md through newest cbatch
+- D560 findings: findings/cbatch_63.md
+- OLD2 lock-POS PDF already in findings
+
+## Exact duplicates: catalogue both, do not re-read
+- D062 DUPLICATE_OF How to add a customer only by providing mobile number.pdf | How to add a customer only by providing mobile number (1).pdf
+- D163 DUPLICATE_OF How to change item price using Enter key while billing.pdf | How to change item price using Enter key while billing (1).pdf
+- D214 DUPLICATE_OF How to clear a cheque that has attracted penalty_ (Adjust Cheque Amount).pdf | How to clear a cheque that has attracted penalty_ (Adjust Cheque Amount) (1).pdf
+- D238 DUPLICATE_OF How to create a customer group and add customers in group.pdf | How to create a customer group and add customers in group (1).pdf
+- D241 DUPLICATE_OF How to create a Customer Receipt for tailoring shop using HDPOS Smart_.pdf | How to create a Customer Receipt for tailoring shop using HDPOS Smart_ (1).pdf
+- D243 DUPLICATE_OF How to create a customer user field.pdf | How to create a customer user field (1).pdf
+- D268 DUPLICATE_OF How to create an estimate invoice in HDPOSsmart.pdf | How to create an estimate invoice in HDPOSsmart (1).pdf
+- D369 DUPLICATE_OF How to do Offline Setting in HDPOS smart-CS(Client Server).pdf | How to do Offline Setting in HDPOS smart-CS(Client Server) (1).pdf
+- D383 DUPLICATE_OF How to do settings to show item images on main screen.pdf | How to do settings to show item images on main screen (1).pdf
+- D545 DUPLICATE_OF How to receive payment through multiple food coupon.pdf | How to receive payment through multiple food coupon (1).pdf
+
+## Unread unique PDFs (resume here)
+- D561|5|TEXT_OK|How to reorder the buttons in Set-Up screen.pdf
+- D562|6|TEXT_OK|How to request HDPOS smart to send a report to your phone.pdf
+- D563|7|TEXT_OK|How to reserve a table for a customer.pdf
+- D564|5|TEXT_OK|How to reset document numbers (code format).pdf
+- D565|5|TEXT_OK|How to reset printer settings in HDPOS.PDF
+- D566|5|TEXT_OK|How to reset SMS settings in HDPOS.PDF
+- D567|7|TEXT_OK|How to reset stock of all items to zero.pdf
+- D568|4|TEXT_OK|How to reset the stock to zero that is in stock correction warehouse_.pdf
+- D569|2|TEXT_OK|How to Resize Manager screen in HDPOS Smart.pdf
+- D570|3|TEXT_OK|How to restart the sales invoice number from one.pdf
+- D571|3|TEXT_OK|How to restore a database in HDPOS smart.pdf
+- D572|1|CUSTOM_FONT|How to restore database backup in software.pdf
+- D573|8|TEXT_OK|How to restrict an employee to give limited spot discount.pdf
+- D574|5|TEXT_OK|How to restrict your staff from selling negative stock items.pdf
+- D575|3|TEXT_OK|How to return only free items to the supplier.pdf
+- D576|3|TEXT_OK|How to run reports in HDReports Website_.pdf
+- D577|1|CUSTOM_FONT|How to save a report in PDF.pdf
+- D578|2|CUSTOM_FONT|How to save a report output in excel.pdf
+- D579|3|TEXT_OK|How to save report in pdf format in HDPOSsmart.pdf
+- D580|3|TEXT_OK|How to save Sales Return Amount as Customer’s Advance Amount_.pdf
+- D581|4|TEXT_OK|How to scan barcode in Item name field in Sales Invoice.pdf
+- D582|5|TEXT_OK|How to scan Batch Number from Barcode field in HDPOS smart.PDF
+- D583|4|TEXT_OK|How to scan Label Number from Barcode field_ (1).pdf
+- D584|4|TEXT_OK|How to scan partial label number from barcode field_ (1).pdf
+- D585|3|TEXT_OK|How to see a list of Item Collections created from Item Manager_.pdf
+- D586|3|TEXT_OK|How to see pending and held GRNs.pdf
+- D587|4|TEXT_OK|How to see print preview of a saved sales invoice.pdf
+- D588|3|TEXT_OK|How to see supplier ledger in HDPOS smart.pdf
+- D589|2|TEXT_OK|How to select a cash register which is in use at other location.pdf
+- D590|2|TEXT_OK|How to sell a Auto Batch item.pdf
+- D591|2|TEXT_OK|How to sell a manual batch item.pdf
+- D592|6|TEXT_OK|How to sell a package.pdf
+- D593|7|TEXT_OK|How to send a email of sales invoice to customer from HDPOS smart.pdf
+- D594|6|TEXT_OK|How to send an email or SMS about the status of customer’s item (given for servicing or stitching) when it gets updated.pdf
+- D595|5|TEXT_OK|How to send data from HDPOS smart to Weighing scale_.pdf
+- D596|12|LOW_TEXT|How to send Financial Account Transaction data to Tally.pdf
+- D597|9|TEXT_OK|How to send invoice estimate to customer though email.pdf
+- D598|4|TEXT_OK|How to send reports through Email or SMS.pdf
+- D599|6|TEXT_OK|How to send request from your phone to run a scheduler in HDPOS smart.PDF
+- D600|6|TEXT_OK|How to send SMS of pending payment to customers.pdf
+- D601|3|TEXT_OK|How to send time token SMS and Email notification to customers_.pdf
+- D602|6|TEXT_OK|How to set a customized report as a default print format for a document type in HDPOSsmart.PDF
+- D603|9|LOW_TEXT|How to set a customized sales invoice report as a default report in HDPOSsmart_.pdf
+- D604|4|TEXT_OK|How to set Indian Rupee symbol as currency Symbol in HDPOS smart.pdf
+- D605|3|TEXT_OK|How to set Loyalty Redemption Settings in HDPOS smart.pdf
+- D606|5|LOW_TEXT|How to Set reorder level for an item.pdf
+- D607|2|TEXT_OK|How to set same credit limit for all customers in HDPOS smart.pdf
+- D608|4|TEXT_OK|How to set SMS Gateway.PDF
+- D609|5|TEXT_OK|How to set up Scheduler for e-mail.PDF
+- D610|4|TEXT_OK|How to set up Scheduler for SMS.PDF
+- D611|6|TEXT_OK|How to set up scheduler in HDPOS.PDF
+- D612|12|LOW_TEXT|How to Setup to calculate employee sale commission per invoice and per item.pdf
+- D613|4|TEXT_OK|How to specify order to scan Barcode.PDF
+- D615|2|TEXT_OK|How to start a new database for HDPOS smart.CS in Windows XP, 7 and 8 Operating Systems.pdf
+- D616|2|TEXT_OK|How to start a new database for HDPOS smart.SA in Windows XP, 7 and 8 Operating Systems.pdf
+- D617|1|CUSTOM_FONT|How to start a new database in HDPOSsmart CS if I am using SQL server database.pdf
+- D618|1|CUSTOM_FONT|How to start a new database in HDPOSsmart SA if I am using SQL server database.pdf
+- D619|1|CUSTOM_FONT|How to Start and Restart SQL server.pdf
+- D620|6|TEXT_OK|How to start subscription for HD Products_.pdf
+- D621|2|TEXT_OK|How to submit an error in HDPOS smart.PDF
+- D622|2|TEXT_OK|How to switch Cash Register from POS main -Billing Screen.pdf
+- D623|4|TEXT_OK|How to switch license key from one computer to another.pdf
+- D624|1|CUSTOM_FONT|How to sync the disconnected database to server.pdf
+- D625|3|TEXT_OK|How to synchronize data when working in disconnected mode in HDPOS smart.pdf
+- D626|2|CUSTOM_FONT|How to take advance amount from customer.pdf
+- D627|2|TEXT_OK|How to take backup of my database in HDPOS Smart.pdf
+- D628|2|TEXT_OK|How to take cash out of Cash Register.pdf
+- D629|1|CUSTOM_FONT|How to take database backup.pdf
+- D630|4|TEXT_OK|How to take payment for a sales invoice through Gift Card.pdf
+- D631|2|TEXT_OK|How to track cash register transactions (sales invoices, sales returns, estimates, advance bookings,and received payments) (1).pdf
+- D632|4|TEXT_OK|How to track the stock that is in transit_ (2).pdf
+- D633|2|CUSTOM_FONT|How to transfer cash from one cash register to bank account.pdf
+- D634|1|CUSTOM_FONT|How to transfer cash from one register to another.pdf
+- D635|4|TEXT_OK|How to transfer labels from one warehouse to another warehouse_.pdf
+- D636|4|TEXT_OK|How to transfer money from Cash Register to Bank Account in HDPOS smart.pdf
+- D637|5|LOW_TEXT|How to Transfer money from one cash register to another.pdf
+- D638|2|TEXT_OK|How to transfer stock from one Warehouse to another Warehouse in HDPOS smart.pdf
+- D639|1|CUSTOM_FONT|How to transfer stock from one warehouse to another.pdf
+- D640|13|LOW_TEXT|How to translate any text displayed in HDPOS using Translation feature_.pdf
+- D641|5|TEXT_OK|How to update batch details on an item.pdf
+- D642|9|TEXT_OK|How to update item level In StateOut State tax for Sales and Purchase via excel in HDPOS smart.PDF
+- D643|3|TEXT_OK|How to update item's sales price while processing sales invoice_.pdf
+- D644|8|TEXT_OK|How to update my item tax in HDPOS smart.pdf
+- D645|8|LOW_TEXT|How to update sales price markup_margin percentage for an item.pdf
+- D646|5|LOW_TEXT|How to Update supplier invoice number and date in GRN.pdf
+- D647|9|LOW_TEXT|How to update the item's sales price by certain percentage using an excel_.pdf
+- D648|7|TEXT_OK|How to upgrade HDPOS smart.CS.pdf
+- D649|4|TEXT_OK|How to upgrade your HDPOS smart (Stand Alone) version.PDF
+- D650|5|TEXT_OK|How to upload additional images of Items in HDPOS smart.pdf
+- D651|6|TEXT_OK|How to upload items into GRN through excel.pdf
+- D652|8|TEXT_OK|How to upload items through excel in HDPOS smart_ (1).pdf
+- D653|8|TEXT_OK|How to upload items with batch and stock details through an excel file.pdf
+- D654|6|TEXT_OK|How to upload items with stock and supplier details through excel file_ (1).pdf
+- D655|7|TEXT_OK|How to upload labels in bulk for all the Items in HDPOS smart.pdf
+- D656|13|LOW_TEXT|How to Upload new price list using an excel in HDPOS smart.pdf
+- D657|3|TEXT_OK|How to use a customer store credit to make a Sales invoice.pdf
+- D658|4|TEXT_OK|How to use Credit notes to make payment to supplier in HDPOS smart.pdf
+- D659|5|TEXT_OK|How to use different measuring denominations.pdf
+- D660|5|TEXT_OK|How to use gift card with expiry date in HDPOS smart.pdf
+- D662|8|TEXT_OK|How to use item fields to filter items in Item manager.pdf
+- D663|8|TEXT_OK|How to use JIOMONEY as Payment Mode in HDPOSSmart.PDF
+- D664|5|TEXT_OK|How to use On Screen Numpad Keyboard that is provided in HDPOS smart.pdf
+- D665|7|TEXT_OK|How to use same EAN code for multiple items_.pdf
+- D666|3|TEXT_OK|How to view batch details of any particular item.pdf
+- D667|5|TEXT_OK|How to view daily sales drill down in HDPOS smart.pdf
+- D668|9|TEXT_OK|How to view Items using different types of filters.pdf
+- D669|3|TEXT_OK|How to view quantity drilldown.pdf
+- D670|5|TEXT_OK|how to view sales and purchase made with a gift card.pdf
+- D671|9|TEXT_OK|How to view stock drill down in HDPOS smart.pdf
+- D672|5|TEXT_OK|How to view tax definition of an item while creating a GRN.pdf
+- D673|3|TEXT_OK|How to Waive Penalty for customer.pdf
+- D674|4|TEXT_OK|Invoicing a customer with goods against the invoice are undelivered.pdf
+- D675|3|TEXT_OK|Item name is showing as blank.PDF
+- D676|12|TEXT_OK|Managing GST for In State and Out State purchases in HDPOS smart.pdf
+- D678|11|TEXT_OK|Pinelab Credit Card Integration with HDPOS Smart.pdf
+- D679|2|TEXT_OK|Pre-requisite for Software Re-installation and Suggested system requirement.PDF
+- D680|5|LOW_TEXT|Printer configuration to print sales in...wo different printers at the same time.pdf
+- D681|5|LOW_TEXT|Printing barcode stickers for inventory items.pdf
+- D682|2|TEXT_OK|Rebuild Index.PDF
+- D683|1|TEXT_OK|Set Database Auto Close Flag OFF.PDF
+- D684|3|TEXT_OK|Starting Cash Register at start of day.pdf
+- D685|2|TEXT_OK|Two similar Reports showing different data.PDF
+- D686|1|TEXT_OK|Unable to go online as  Work as Online Client button is not displayed in disconnected mode.PDF
+- D687|1|TEXT_OK|Unable to login in disconnected mode.PDF
+- D688|5|TEXT_OK|Unable to login to the application as SQL Server is not running.PDF
+- D689|1|CUSTOM_FONT|Unable to validate license key.pdf
+- D690|4|TEXT_OK|What are default business location printer settings in HDPOS smart.PDF
+- D691|3|TEXT_OK|What are the characteristics of HDPOS smart in offline(disconnected) mode.PDF
+- D692|7|LOW_TEXT|What are the settings to make sure cust...s defined as unique for all customers_.pdf
+- D693|1|CUSTOM_FONT|What can be done if I get registration window on opening the software even though I have license key applied earlier.pdf
+- D694|5|TEXT_OK|What do I need to do to start sending SMS – using SMS Dongle.pdf
+- D695|5|TEXT_OK|What happens to corresponding Purchase Order (PO) when my GRN is on hold.pdf
+- D696|12|LOW_TEXT|What is a collection of items and how to create it in HDPOS smart_.pdf
+- D697|3|TEXT_OK|What is Computer ID and where do I find it.pdf
+- D698|3|TEXT_OK|What is the default user id& password and how to change the same.pdf
+- D699|1|CUSTOM_FONT|What is the default username and password.pdf
+- D700|1|TEXT_OK|What is the difference between Auto Batch and Manual Batch.pdf
+- D701|2|CUSTOM_FONT|What needs to be checked if the client if the client is not working and giving error 'Failed in server call’ and server is in same LAN.pdf
+- D702|2|TEXT_OK|What to do when you forget the password of HDPOS smart.PDF
+- D703|1|CUSTOM_FONT|While creating the sales invoice in disconnected mode getting error ‘Document number already exist’.pdf
+- D704|5|TEXT_OK|Work as Disconnected Client toolbar button is not available.PDF
+- OLD1|3|TEXT_OK|How to know how many loyalty points a customer has_v2.pdf
+
+## After unread list is empty
+- Map findings to SmartPOS source
+- Write reports/reference-docs2-pdf-catalogue.md
+- Write reports/reference-docs2-logic-map.md
+- Write reports/reference-docs2-full-gap-list.md
+- Write reports/reference-docs2-build-backlog.md
+- Update AGENT_LOG.md last

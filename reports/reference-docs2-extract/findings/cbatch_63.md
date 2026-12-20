@@ -123,4 +123,4 @@ Unread on this PDF:
 - Page 7 New Changes row 1, if it exists above the visible row 2.
 
 ## Next
-D561 page images were opened. Crops and findings are not written yet.
+D561 findings are in `cbatch_64.md`. D562 page images were opened. Crops and findings are not written yet.

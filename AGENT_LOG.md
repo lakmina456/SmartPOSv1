@@ -32,7 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-19, E-077.
+Last updated: 2026-12-20, E-078.
+
+- **Doc2 page-read audit handoff (E-078):** Snapshot in `reports/reference-docs2-extract/HANDOFF.md`. Unique findings IDs **559**. Unread unique PDFs **142** / **633** pages. Resume **D561** `How to reorder the buttons in Set-Up screen.pdf`. Four `reports/reference-docs2-*.md` reports **not** written. Source chat e4672064 was still cropping D561 at snapshot time. No app change.
 
 - **Original system map (E-077):** Map written under `reports/original-system-map/`. 206 + 704 PDFs hashed to 695 unique documents. Original SQL catalog read-only: 903 tables, 0 FKs, 298 OM objects, 442 OBJREF. 122 component cards. Live original and SmartPOS **not** opened. No app change.
 
@@ -72,6 +74,7 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 9. **Help-PDF gaps (after E-072):** implement from `reports/reference-docs-uiux-gap-list.md` only when the user asks. Highest: Edit invoice to billing, offer apply, gift-card sale/pay dialogs, GRN against PO, CR Sessions / Start-Open-End register, Labels / Make Plans / Transfer Data from the PDFs. Live original Help F1 vs Keyboard Shortcuts still needs a user-approved check.
 10. **Tutorials PDF download (after E-074):** link list is done. Download PDFs only if the user asks. Keep them in `tutorials_en_hdpos_smart\`, not `referance_document\`.
 11. **Original system map live pass (after E-077):** map files exist. Live original and SmartPOS were not opened. Next: user-approved live doubt pass for Help `?`, GST UI, CR Sessions, Pay Now tabs, hidden modules. Then page-read the 8 non-identical `(1)` PDFs and the loyalty hash-conflict pair. Do not implement from `11_SMARTPOS_GAP.md` until the user asks.
+12. **Doc2 full-parity audit (after E-078):** continue from `reports/reference-docs2-extract/HANDOFF.md`. Finish unread unique PDFs from D561, including OLD1. Then map to SmartPOS and write the four `reports/reference-docs2-*.md` reports. Investigation only. Do not start a second reader while chat e4672064 is still writing findings.
 
 ## Where things live
 
@@ -156,8 +159,16 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Register cash vs location pull (E-061):** `ApplyLocations` replaces registers from `CashRegisters`. If sales were
   pushed earlier without updating balances, those rows are stale. First cash sync captures seed money before the pull
   and restores it when `CreditCardSlips`/`CashTransfers` are still empty, then writes balances.
+- **Doc2 audit resume (E-078):** `HANDOFF.md` goes stale if the first reader keeps writing. Recompute unread IDs from `findings/*.md` vs `extract.json` before continuing. Do not restart inventory/extract/OCR. Do not Glob the whole extract tree.
 
 ## Entries (newest first)
+
+### E-078  2026-12-20  Cursor (Composer / Grok Build)  Handoff log for doc2 PDF audit resume
+- **Goal:** User asked what the other chat was doing, then asked to save a log and give a prompt so another agent can continue that same referance_document2 parity audit from the stop point.
+- **Done:** Read `AGENT_LOG.md`. Snapshotted progress from `reports/reference-docs2-extract/findings/` vs `extract.json`. Wrote `reports/reference-docs2-extract/HANDOFF.md` with resume PDF, unread list, and remaining deliverables. No app code changed. Live original and SmartPOS not opened. The first reader chat was not stopped.
+- **Checked:** Findings IDs **559** (**verified**). Unique unread **142** / **633** pages (**verified**). Resume **D561** (**verified**). D560 findings in `cbatch_63.md` (**verified** by read). Four `reports/reference-docs2-*.md` files absent (**verified**). D561 crops still being written at 14:12 (**verified** by file time).
+- **Not checked:** Whether every earlier findings file is visually complete. Live original. SmartPOS UI. Page images of unread PDFs.
+- **Left over / next:** Stop the first reader before starting another. Continue from HANDOFF.md / the continuation prompt. Do not implement.
 
 ### E-077  2026-12-19  Cursor (Composer / Grok Build)  Original POS system map
 - **Goal:** User turned caveman off and asked to run the E-076 master prompt: map original workflow, component connections, and database using both help-PDF folders. Investigation only.
