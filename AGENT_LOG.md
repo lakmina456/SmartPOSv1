@@ -32,9 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-21, E-079.
+Last updated: 2026-12-21, E-080.
 
-- **Reports live on `develop` (E-079):** Branch `develop` holds the full investigation tree, including `reports/reference-docs2-extract/` and `reports/reference-docs-extract/`. `main` keeps the small gap lists and `reports/original-system-map/`, and ignores those two extract folders. Continue the Doc2 audit on `develop`.
+- **Reports live on `develop` (E-079, E-080):** Branch `develop` holds the full investigation tree, including `reports/reference-docs2-extract/` (**11315** files) and `reports/reference-docs-extract/`. Local `main` is at `dd172bb3`: it tracks **241** `reports` files, tracks **0** extract files, and ignores those two folders. Continue the Doc2 audit on `develop`. Working tree is on `develop`.
 
 - **Doc2 page-read audit (E-079 recount):** Findings IDs **561**. Unique unread PDFs **140** / **622** pages. Resume **D563** `How to reserve a table for a customer.pdf`. D561 is in `cbatch_64.md`. D562 is in `cbatch_65.md`. D563 crops exist under `_view_tmp`; D563 findings are not written. OLD1 is unread. OLD2 is in findings. Four `reports/reference-docs2-*.md` reports **not** written. `HANDOFF.md` is stale (E-078 snapshot). No app change.
 
@@ -59,7 +59,7 @@ Last updated: 2026-12-21, E-079.
 - **Strategy:** UI-first + DB Phase 3 slice plan finished. Next: optional 2-location fix, WPF SyncMasters QA.
 - **SQL Server:** `.\SQLEXPRESS` / DB **`SmartPOS`** at SchemaVersion **15** — **verified** (922 user tables, **0** `tbl_*` names). All 903 original names exist unprefixed (`Appointments`, `BankAccounts`, `OM_Objects`, …). 27 names already used by SmartPOS app tables were kept as the SmartPOS schema. App still reads/writes the 0001–0013 tables. Leftover `SmartPOSv1` DB **dropped** (E-071) after backup. DB still has 1 location from early slice-3 push.
 - **DB Phase 1 subset:** analysis was **133 keep / 770 skip**; user asked for all original tables, then without `tbl_DYN_` (E-068, E-070).
-- **Committed:** `main` and `origin/main` were at `252dd46c` before the E-079 branch split. `develop` is local until the user asks to push.
+- **Committed:** local `main` is `dd172bb3` (ahead of `origin/main` by 1). Local `develop` is `fdb96ce0` plus this log update. Neither branch was pushed.
 - **Main billing:** locked (`MainWindow.xaml`) — do not restyle unless user asks.
 
 ## Open work (update this block)
@@ -165,9 +165,17 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
   pushed earlier without updating balances, those rows are stale. First cash sync captures seed money before the pull
   and restores it when `CreditCardSlips`/`CashTransfers` are still empty, then writes balances.
 - **Doc2 audit resume (E-078):** `HANDOFF.md` goes stale if the first reader keeps writing. Recompute unread IDs from `findings/*.md` vs `extract.json` before continuing. Do not restart inventory/extract/OCR. Do not Glob the whole extract tree.
-- **Extract dumps on `main` (E-079):** Auto-commits after E-078 added thousands of `_view_tmp` JPGs to `main` under messages that claimed agent-log E-080–E-099. Those log entries were never written. Keep extract work on `develop`. Do not treat those commit messages as log entries.
+- **Extract dumps on `main` (E-079):** Auto-commits after E-078 added thousands of `_view_tmp` JPGs to `main` under messages that claimed agent-log E-080–E-099. Those log entries were never written. Keep extract work on `develop`. Do not treat those commit messages as log entries. Checking out `main` removes the extract folders from the working tree; check out `develop` to get them back.
 
 ## Entries (newest first)
+
+### E-080  2026-12-21  Cursor (Composer / Grok Build)  Confirm main cleanup and restore develop working tree
+- **Goal:** Finish the E-079 branch split: strip extract dumps from `main`, then leave the working tree on `develop` so the audit files stay on disk.
+- **Done:** On `main`, committed `dd172bb3`, which deletes the two extract folders from the index, adds `.gitignore`, `reports/README.md`, and the `main` copy of E-079. Checked out `develop` afterwards. `origin/main` was not updated. No app code changed.
+- **Checked:** After the `main` commit, tracked `reports` files **241** and tracked extract files **0** (**verified**). After `git checkout develop`, `cbatch_65.md`, `HANDOFF.md`, and `reference-docs-extract/readable_all.md` were present, and `reference-docs2-extract` had **11315** files (**verified**). `git ls-tree` on `main` showed **241** report paths and **0** doc2 extract paths; `develop` still had **11315** doc2 extract paths (**verified**).
+- **Not checked:** Push. History rewrite. Live original. SmartPOS UI. `dotnet build`.
+- **Left over / next:** Continue the Doc2 audit on `develop` from D563. Ask before pushing `develop` or the cleaned `main`. Ask before any force-push that would drop extract blobs from `origin/main` history.
+- **Note:** E-079 on `develop` was written before the `main` cleanup commit, so that entry does not itself record `dd172bb3`. This entry does.
 
 ### E-079  2026-12-21  Cursor (Composer / Grok Build)  Move Doc2 audit extracts onto develop
 - **Goal:** User asked to keep the referance_document2 parity-audit research, move those reports onto `develop`, and keep `main` free of bulky reports.
