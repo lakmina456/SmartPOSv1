@@ -170,6 +170,28 @@ public sealed class ProductCatalog
     /// <summary>True when the item is picked by batch (Select Item With Batch opens when it is added).</summary>
     public bool IsBatchItem(Product product) => _batches.ContainsKey(product.Code);
 
+    /// <summary>Item Batch Manager > Update Batch details: renames a batch and sets its expiry date.</summary>
+    public void UpdateBatch(Product product, string batchNo, string newBatchNo, DateTime? expiry)
+    {
+        if (!_batches.TryGetValue(product.Code, out var list)) throw new InvalidOperationException($"{product.Name} is not sold by batch.");
+        var index = list.FindIndex(b => b.BatchNo == batchNo);
+        if (index < 0) throw new InvalidOperationException($"Batch {batchNo} was not found.");
+        newBatchNo = newBatchNo.Trim();
+        if (newBatchNo.Length == 0) throw new InvalidOperationException("Enter a batch number.");
+        if (newBatchNo != batchNo && list.Any(b => b.BatchNo == newBatchNo))
+            throw new InvalidOperationException($"{product.Name} already has a batch {newBatchNo}.");
+        list[index] = list[index] with { BatchNo = newBatchNo, ExpiryDate = expiry };
+        PersistItem(_products.First(p => p.Code == product.Code));
+    }
+
+    /// <summary>Item Batch Manager > Delete Item Batch Detail. The caller checks that no transaction used the batch.</summary>
+    public void DeleteBatch(Product product, string batchNo)
+    {
+        if (!_batches.TryGetValue(product.Code, out var list) || list.RemoveAll(b => b.BatchNo == batchNo) == 0)
+            throw new InvalidOperationException($"Batch {batchNo} was not found.");
+        PersistItem(_products.First(p => p.Code == product.Code));
+    }
+
     /// <summary>Batches of an item, or its one built-in batch for items not sold by batch.</summary>
     public IReadOnlyList<ProductBatch> BatchesOf(Product product) =>
         _batches.TryGetValue(product.Code, out var list)

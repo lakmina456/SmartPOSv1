@@ -425,17 +425,18 @@ public partial class ItemManagerView : UserControl, ISetUpPage
         ]);
     }
 
+    /// <summary>Show Batch Detail (tutorial D666): the Item Batch Manager; a non-batch item is refused as in the live original.</summary>
     private void BatchDetail_Click(object sender, RoutedEventArgs e)
     {
         if (Selected is not { } item) return;
-        var rows = Catalog.BatchesOf(item).ToList();
-        ShowReport("Batch Detail", Catalog.IsBatchItem(item) ? $"Batches of {item.Name}" : $"{item.Name} is not sold by batch: its one stock line",
-            rows,
-        [
-            new("Batch No", "BatchNo", 110), new("Expiry Date", "ExpiryDate", 100, Format: "dd/MM/yyyy"),
-            new("Sales Price", "SalesPrice", 90, true, "N2"), new("MRP", "Mrp", 80, true, "N2"),
-            new("Purchase Price", "PurchasePrice", 100, true, "N2"), new("Stock", "Stock", 80, true, "0.###"),
-        ]);
+        if (!Catalog.IsBatchItem(item))
+        {
+            MessageWindow.ShowInfo(Owner, "Information", ItemBatchManagerWindow.NotBatchMessage);
+            FocusList();
+            return;
+        }
+        new ItemBatchManagerWindow(_context, item) { Owner = Owner }.ShowDialog();
+        FocusList();
     }
 
     private void ShowReport(string title, string heading, System.Collections.IList rows, IReadOnlyList<ReportColumn> columns)

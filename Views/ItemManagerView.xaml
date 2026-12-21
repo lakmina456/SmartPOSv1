@@ -69,7 +69,7 @@
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_export.png" Tag="/Assets/Toolbar/im_export_off.png" ToolTip="Export to Excel" Click="Export_Click"/>
                 <Rectangle Width="23"/>
                 <Button x:Name="StockTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_show_stock.png" Tag="/Assets/Toolbar/im_show_stock_off.png" ToolTip="Show Stock" Click="ShowStock_Click"/>
-                <Button x:Name="BatchTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_batch_detail.png" Tag="/Assets/Toolbar/im_batch_detail_off.png" ToolTip="Batch Detail" Click="BatchDetail_Click"/>
+                <Button x:Name="BatchTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_batch_detail.png" Tag="/Assets/Toolbar/im_batch_detail_off.png" ToolTip="Show Batch Detail" Click="BatchDetail_Click"/>
                 <Rectangle Width="23"/>
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_item_group.png" Tag="/Assets/Toolbar/im_item_group_off.png" ToolTip="Item Group" Click="ItemGroup_Click"/>
                 <Button x:Name="ChangePriceTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_change_price.png" Tag="/Assets/Toolbar/im_change_price_off.png" ToolTip="Change Price" Click="ChangePrice_Click"/>

@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-21, E-087.
+Last updated: 2026-12-21, E-088.
 
 - **Doc2 live check (E-084, E-085):** Top 20 + D2-362–D2-365 checked on the live original and SmartPOS. Report `reports/doc2-live-check/LIVE_CHECK.md`. D2-363 gap text corrected to the live original Yes/No add prompt. Access Rights stopped on request; D2-022 stays open. Wave 1 not started. Next recommended slice, only when the user says go: D2-001, D2-363, D2-021, D2-365, then D2-362. App code unchanged. Original still has the unsaved test invoice line; SmartPOS test invoice was cancelled. Both apps left running.
 
@@ -174,6 +174,15 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Other-AI zip is a snapshot (E-081):** `new_finding` zips contain a full SmartPOS tree plus the finished Doc2 audit. Copy the findings and the four reports. Do not unpack the zip over this repo: app source matches after newline normalisation, and `AGENT_LOG.md` inside the zip uses E-079 / E-080 for the other AI's audit, which already mean the branch split here.
 
 ## Entries (newest first)
+
+### E-088  2026-12-21  Claude Code (Opus 5.5)  Start Cash Register Save proven; D2-004 Item Batch Manager built; Upload Items wizard seen live
+
+- **D2-020 Save path (verified, SmartPOS):** inserted a temporary register `99 - TEST Kasun` (login kasun) in `dbo.CashRegisters`, logged in as kasun, added Start Cash Register through Manage Tool Strip (in memory), Select Denomination 100 x 2 + 50 x 1: the box filled 250.00 and showed `100(2); 50(1);`. Save: master 5650.00 -> 5400.00, test register 250.00, `dbo.CashTransfers` row SP-TD00001, status text shown. **Reverted and checked:** transfer row and test register deleted, master Cash set back to 5650.00, 1 register, 0 transfers, 0 slips (transfer numbers are in-memory counters).
+- **Original, live (real mouse, guarded):** `rm.ps1`-style RealClick now checks that the top-level window under the point is the original before clicking (an unguarded first click went to the inactive Set-Up window and opened nothing). Set-Up > Items opened. The yellow table tile is an Excel export (Save As `Item List.xlsx`, cancelled). The orange table tile is Upload Items: first a `Warning` Yes/No/Cancel "This functionality makes bulk changes to your data. We suggest that you backup your database before making bulk changes to your data. Do you want to backup your database now?"; No opens **Import Data for Items** (Excel 2007+ / older Excel / help / `|` text-file template links, Select File + `...`, Start Import, Do not Create new Suppliers [on], Do not Create new Warehouses [on], Allow Special Characters in Barcode, Ignore Errors and Import valid records, two log panes). Closed without importing. Start Import with no file was not pressed (blocked by the permission check). Show Batch Detail on a non-batch item: Information "Selected Item is not a batch item, to view batch wise stock details please select a batch item." The original's batch window itself was not opened (no batch item found in its test data). Original returned to billing, empty invoice.
+- **D2-004 (code):** new `Views/ItemBatchManagerWindow` from tutorial D666: tiles Update Batch details, View Item Batch Detail, Delete Item Batch Detail, Item Batch Sales History, Item Batch Sales Return History, Item Batch Purchase History, Item Batch Purchase Return History; Barcode / Item Name / Search Code (with `...` batch-item picker), From, To, Apply Creation Date, Show Batches With Zero Stock, search, grid Total Quantity / Sales Measuring Unit / Batch Number / Expiry Date / Supplier Name / Manufacturing Date (+ Sales Price, MRP), Total Records, Close. Supplier and creation date come from the GRN named like the batch. Delete is refused once any GRN, sale or return used the batch, or while it holds stock. `ProductCatalog.UpdateBatch` / `DeleteBatch`. Items > Show Batch Detail now opens it, or shows the original's non-batch message.
+- **Verified (SmartPOS live):** build 0 errors, 0 warnings. Non-batch message; Corn Flakes opens with 2 batches (30 and 12); View shows details; Delete refused ("A transaction is made with batch 569820 ..."); Sales History lists SP-I00009 and SP-I00004.
+- **Not checked:** Update Batch details save (would change data); a real Delete; date filters; the `...` picker; purchase history for a GRN batch; manufacturing date is not modelled (column empty).
+- **Next:** D2-005 Upload Items wizard, now that the original's window is captured (needs an Excel reader decision).
 
 ### E-087  2026-12-21  Claude Code (Opus 5.5)  Original Daily Sales Drill Down opened live; D2-020 Start Cash Register built
 
