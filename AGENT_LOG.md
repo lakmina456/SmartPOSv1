@@ -32,7 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-21, E-093.
+Last updated: 2026-12-21, E-094.
+
+- **Phase 2 live proofs (E-094):** D2-001 (Quantity Drill Down) and D2-363 (message boxes) are PARITY_OK with evidence in `F:\HDPOS_Files\HDPOS_Investigation\live_parity\<id>\`. Every SmartPOS message box now matches the original to 1 px. Next: the 10 other BUILT_UNPROVEN rows (`ledger.py next`), then Wave 1.
 
 - **Parity ledger (E-093):** `reports/PARITY_LEDGER.csv` (855 rows) built by `tools/parity/ledger.py` from every gap source; see `tools/parity/README.md`. Status today: OPEN 550, VERIFY 190, BUILT_UNPROVEN 12, POST_RELEASE 38, OUT_OF_SCOPE 1, DUPLICATE 64. Pick work with `ledger.py next`; close a row only with `set <id> PARITY_OK --proof <folder>`. Next: Phase 2, live proof of the 12 BUILT_UNPROVEN rows against the original (observe only), then Wave 1.
 
@@ -185,6 +187,17 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Other-AI zip is a snapshot (E-081):** `new_finding` zips contain a full SmartPOS tree plus the finished Doc2 audit. Copy the findings and the four reports. Do not unpack the zip over this repo: app source matches after newline normalisation, and `AGENT_LOG.md` inside the zip uses E-079 / E-080 for the other AI's audit, which already mean the branch split here.
 
 ## Entries (newest first)
+
+### E-094  2026-12-21  Claude Code (Opus 5.5)  Phase 2: D2-001 and D2-363 proven against the original; message boxes; Pick Held order
+
+- **Method:** capture SmartPOS with PrintWindow, compare with the original capture pixel by pixel (scripts measure edges, column lines, text ink boxes), fix, repeat until within 1 px. Evidence and NOTES.md per row under `live_parity\`.
+- **D2-001 Sales Invoice Quantity Drill Down:** window 1008 x 715, tree 0-233, grid 236-998, column lines 397/505/667, header 42 px with 16 px wrapping text, rows 24 px font, Total Records line, Close 66 wide, Total Quantity `#006400` (`DrillTotalBrush`). All measured equal.
+- **Message boxes (`Views/MessageWindow`):** ToolWindow caption with no system menu (no icon, no X), Verdana 11 px (`MessageFont`), 13 px lines, text at x 51 / y 12, 62 x 21 buttons; Error without icon text at x 8; MaxWidth 900 so the long in-progress Error stays one line (709 wide). Plain kind (Change Business Location Warning Message) keeps icon and X, bold 8.25pt, buttons 73 / 100 / 73. Six box kinds measured within 1 px.
+- **Live original today (observe only):** original was minimized; restored with SW_SHOWNOACTIVATE (foreground unchanged), posted T00001 + Enter (weighed item: Get Weight, 1), F7, OK, F10, Yes, minimized again. Row counts of all 278 non-empty tables equal before and after. Finding: F7 with a line and no held invoices shows the in-progress Error first; SmartPOS checked the held list first. Fixed in `BillingViewModel.PickHeldInvoice` (ledger LIVE-B01).
+- **Ledger:** `ledger.py add` for live findings (kept across rebuilds). New rows LIVE-G01 (white Win11 buttons), LIVE-G02 (WinForms tree look), LIVE-G03 (Win11 radios), LIVE-B01. Status: PARITY_OK 3.
+- **Checked:** build 0 errors 0 warnings after every change; each capture re-taken after the last change.
+- **Not checked:** drill-down Search / Items radio / -> in the original; Yes path of the not-found box in the original; Upload Items warning (also Plain kind) was not re-captured after the button change.
+- **Gotcha:** the original ignores posted Enter while minimized; restore it with ShowWindow(4) (no activation) first and minimize it again after.
 
 ### E-093  2026-12-21  Claude Code (Opus 5.5)  Phase 1: one parity ledger for every gap source
 
