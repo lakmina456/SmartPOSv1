@@ -117,6 +117,8 @@ It was re-measured against `HDPOS_Investigation/screenshots/01_Main_Billing_Scre
   Daily Sales Drill Down (`DailySalesDrillDownWindow`, Set-Up > Daily Sales tile; tutorial D667),
   Start Cash Register (`StartCashRegisterWindow`, tool-strip button; tutorial D684),
   Item Batch Manager (`ItemBatchManagerWindow`, Set-Up > Items > Show Batch Detail; tutorial D666).
+  Import Data for Items (`ImportItemsWindow`, Set-Up > Items > Upload Items; reads .xlsx / .csv / '|' .txt through
+  `Services/ItemImport.cs`; tutorial D652), Item Template for Received Item Entry (`GrnTemplateWindow`, New GRN; D651).
 - Set-Up (`06_SetUp_Hub`) is a maximized window (`SetUpWindow`, not a `DialogBase`) that hosts pages
   (`ISetUpPage`: `ItemManagerView`, `GrnManagerView`, `SetUpPlaceholderView` for unbuilt functions) beside the
   side functions tool bar (`Models/SetUpModule.cs`, reorder in `SetupReorderWindow`). Shared state goes through
