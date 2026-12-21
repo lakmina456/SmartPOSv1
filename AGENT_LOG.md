@@ -32,13 +32,15 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-21, E-080.
+Last updated: 2026-12-21, E-081.
 
-- **Reports live on `develop` (E-079, E-080):** Branch `develop` holds the full investigation tree, including `reports/reference-docs2-extract/` (**11315** files) and `reports/reference-docs-extract/`. Local `main` is at `dd172bb3`: it tracks **241** `reports` files, tracks **0** extract files, and ignores those two folders. Continue the Doc2 audit on `develop`. Working tree is on `develop`.
+- **Doc2 audit merged from the other AI (E-081):** Reading is complete on `develop`. Findings now include `cbatch_66.md`–`cbatch_83.md` (D563–D704, OLD1; Deep pass blocks). Four reports are in `reports/`: `reference-docs2-pdf-catalogue.md` (706 unique PDFs), `reference-docs2-logic-map.md`, `reference-docs2-full-gap-list.md` (D2-001–D2-365), `reference-docs2-build-backlog.md`. No PARITY_OK. Mapping was done against GitHub main `252dd46`. Live original and SmartPOS were not opened. App code unchanged. Do not implement waves until the user asks.
 
-- **Doc2 page-read audit (E-079 recount):** Findings IDs **561**. Unique unread PDFs **140** / **622** pages. Resume **D563** `How to reserve a table for a customer.pdf`. D561 is in `cbatch_64.md`. D562 is in `cbatch_65.md`. D563 crops exist under `_view_tmp`; D563 findings are not written. OLD1 is unread. OLD2 is in findings. Four `reports/reference-docs2-*.md` reports **not** written. `HANDOFF.md` is stale (E-078 snapshot). No app change.
+- **Reports live on `develop` (E-079, E-080):** Branch `develop` holds the full investigation tree, including `reports/reference-docs2-extract/` and `reports/reference-docs-extract/`. Local `main` is at `dd172bb3`: it tracks **241** `reports` files, tracks **0** extract files, and ignores those two folders. Working tree is on `develop`.
 
-- **Doc2 page-read audit handoff (E-078):** Snapshot in `reports/reference-docs2-extract/HANDOFF.md`. Unique findings IDs **559**. Unread unique PDFs **142** / **633** pages. Resume **D561** `How to reorder the buttons in Set-Up screen.pdf`. Four `reports/reference-docs2-*.md` reports **not** written. Source chat e4672064 was still cropping D561 at snapshot time. No app change.
+- **Doc2 page-read audit (E-079 recount):** superseded by E-081. Earlier stop was D563; that reading and the four reports are now merged.
+
+- **Doc2 page-read audit handoff (E-078):** superseded by E-081. The 14:12 snapshot in `HANDOFF.md` is kept below a current-status banner.
 
 - **Original system map (E-077):** Map written under `reports/original-system-map/`. 206 + 704 PDFs hashed to 695 unique documents. Original SQL catalog read-only: 903 tables, 0 FKs, 298 OM objects, 442 OBJREF. 122 component cards. Live original and SmartPOS **not** opened. No app change.
 
@@ -78,7 +80,7 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 9. **Help-PDF gaps (after E-072):** implement from `reports/reference-docs-uiux-gap-list.md` only when the user asks. Highest: Edit invoice to billing, offer apply, gift-card sale/pay dialogs, GRN against PO, CR Sessions / Start-Open-End register, Labels / Make Plans / Transfer Data from the PDFs. Live original Help F1 vs Keyboard Shortcuts still needs a user-approved check.
 10. **Tutorials PDF download (after E-074):** link list is done. Download PDFs only if the user asks. Keep them in `tutorials_en_hdpos_smart\`, not `referance_document\`.
 11. **Original system map live pass (after E-077):** map files exist. Live original and SmartPOS were not opened. Next: user-approved live doubt pass for Help `?`, GST UI, CR Sessions, Pay Now tabs, hidden modules. Then page-read the 8 non-identical `(1)` PDFs and the loyalty hash-conflict pair. Do not implement from `11_SMARTPOS_GAP.md` until the user asks.
-12. **Doc2 full-parity audit (after E-079):** work on branch `develop`. Recompute unread IDs from `findings/*.md` vs `extract.json`. Resume **D563**, including OLD1. Then map to SmartPOS and write the four `reports/reference-docs2-*.md` reports. Investigation only. Do not commit extract crops onto `main`.
+12. **Doc2 gaps (after E-081):** reports and findings are merged on `develop`. Next, only when the user asks: live-check the Top 20 plus D2-362–D2-365 against the original and SmartPOS, then build from `reports/reference-docs2-build-backlog.md`. Re-check source citations: the other AI mapped against `252dd46`, and this tree has later login / onboard work. Do not commit extract crops onto `main`.
 
 ## Where things live
 
@@ -98,7 +100,7 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 | Tools that drive the ORIGINAL app | `tools/hdpos-audit/` (see its README.md) |
 | Original app (the authority on behaviour) | `C:\ProgramData\HDPOSsmartV2.SA\HDPOSsmartV2.SA.exe` |
 | Investigation findings and screenshots | `F:\HDPOS_Files\HDPOS_Investigation\` |
-| Help-PDF extracts and Doc2 findings | branch `develop`: `reports/reference-docs2-extract/`, `reports/reference-docs-extract/` |
+| Help-PDF extracts and Doc2 findings | branch `develop`: `reports/reference-docs2-extract/`, `reports/reference-docs-extract/`, plus `reports/reference-docs2-pdf-catalogue.md`, `-logic-map.md`, `-full-gap-list.md`, `-build-backlog.md` |
 | Button-by-button audit of the original | `F:\HDPOS_Files\HDPOS_Investigation\button_audit\` (`INDEX.md`, `screenshots/*.md`, `_log/*.jsonl`) |
 
 ## Gotchas (learned the hard way)
@@ -166,8 +168,17 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
   and restores it when `CreditCardSlips`/`CashTransfers` are still empty, then writes balances.
 - **Doc2 audit resume (E-078):** `HANDOFF.md` goes stale if the first reader keeps writing. Recompute unread IDs from `findings/*.md` vs `extract.json` before continuing. Do not restart inventory/extract/OCR. Do not Glob the whole extract tree.
 - **Extract dumps on `main` (E-079):** Auto-commits after E-078 added thousands of `_view_tmp` JPGs to `main` under messages that claimed agent-log E-080–E-099. Those log entries were never written. Keep extract work on `develop`. Do not treat those commit messages as log entries. Checking out `main` removes the extract folders from the working tree; check out `develop` to get them back.
+- **Other-AI zip is a snapshot (E-081):** `new_finding` zips contain a full SmartPOS tree plus the finished Doc2 audit. Copy the findings and the four reports. Do not unpack the zip over this repo: app source matches after newline normalisation, and `AGENT_LOG.md` inside the zip uses E-079 / E-080 for the other AI's audit, which already mean the branch split here.
 
 ## Entries (newest first)
+
+### E-081  2026-12-21  Cursor (Composer / Grok Build)  Merge other-AI Doc2 deep-pass findings and reports
+- **Goal:** User pointed at `F:\HDPOS_Files\HDPOS_Investigation\new_finding` (another AI's complete investigation: four zip parts plus four reports) and asked to unzip and merge what belongs in this project.
+- **Done:** Unpacked and compared all four zips against `develop`. App source in the zips matched this tree after newline normalisation, so no `.cs` / `.xaml` / theme / icon file was overwritten. Copied the deep-pass findings `reports/reference-docs2-extract/findings/cbatch_66.md`–`cbatch_83.md` and the four reports `reports/reference-docs2-pdf-catalogue.md`, `-logic-map.md`, `-full-gap-list.md`, `-build-backlog.md`. Appended the doc2 billing notes to `reports/main-billing-gap-list.md`. Marked `HANDOFF.md` complete. Pages zip (3796 jpgs) and crops zip contacts / `_view_tmp` images already matched this extract; kept the current `ocr_one.ps1`. Left zip `AGENT_LOG.md`, `.vs`, and first-pass (pre-deep) findings unused. No commit. `main` not touched.
+- **Checked:** Deep-pass zip reports match the loose four `.md` files (**verified**). Existing findings `cbatch_01`–`65` and `parent_manuals.md` match the other AI's first-pass copies after newline normalisation (**verified**). New findings files **18** (**verified**). Catalogue unique IDs **706** (**verified**). Gap IDs **D2-001–D2-365** (**verified**). Pages zip vs current: **3796** same size (**verified**). Crops contacts **1210** same; `_view_tmp` **4499** present (**verified**). `git status` stayed on `develop` (**verified**).
+- **Not checked:** Live original. SmartPOS UI. Pixel match of PDF pages. Whether every Deep pass block is visually complete. `dotnet build` (no app code changed). Re-mapping citations against today's login / onboard source. Push. Commit.
+- **Gotcha:** The other AI numbered its own log E-079 / E-080 for the audit and deep pass. Those numbers already mean the branch split in this log. This merge is E-081. The other AI mapped SmartPOS at `252dd46`; generated gap rows need a source re-check before building. Do not copy the zip project over this repo: it is a snapshot, not a newer app.
+- **Left over / next:** User decides whether to live-check the Top 20 and D2-362–D2-365, then which backlog wave to build. Commit on `develop` only when asked. Keep extract dumps off `main`.
 
 ### E-080  2026-12-21  Cursor (Composer / Grok Build)  Confirm main cleanup and restore develop working tree
 - **Goal:** Finish the E-079 branch split: strip extract dumps from `main`, then leave the working tree on `develop` so the audit files stay on disk.

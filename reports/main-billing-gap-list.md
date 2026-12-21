@@ -66,3 +66,16 @@ Full table: `hdpos-coverage.md`.
 - Still open: offers are not applied and F12 Offer Details stays empty. The reference keeps no discount rule on an offer (Add New Offer 0161 has type, dates and weightage only), so there is nothing to compute from; capture the offer detail screen to build it.
 - Still open: a held invoice (F6) drops an applied coupon; Hold Invoice Note is still not asked.
 - Our own layout: the printed slips (DocumentPrint) and the coupon number form; the reference shows neither.
+
+## From the doc2 help-PDF audit (20 Dec 2026)
+
+Full rows in `reports/reference-docs2-full-gap-list.md`. Billing-screen items (MainWindow.xaml stays locked; these are dialogs and commands):
+- D2-001 Quantity Total link opens a message box, not the Quantity Drill Down window (WRONG_SCREEN).
+- D2-003 Use Measuring Denomination items do not open the denomination popup at sale (SETTING_DEAD).
+- D2-014 Alternate Barcode scans with several matches have no picker (PARTIAL).
+- D2-020 Start Cash Register dialog and denomination link differ (WRONG_SCREEN).
+- D2-021 Wrong-password, reset and change-password prompts differ in wording and steps (PARTIAL).
+- D2-362 Employee spot-discount limit is stored but never checked at Spot Discount OK (SETTING_DEAD; deep pass).
+- D2-363 Item-not-found box: original title "Item Not Found.", text 'Item "<code>" not found!', button "OK (F8)" (PARTIAL; deep pass).
+- D2-365 Admin password start-up prompt should ask Yes / No and open Password Change (PARTIAL; deep pass).
+- D2-364 (Pay Now) Additional Charges and Additional Tax are missing although the settings exist (SETTING_DEAD; deep pass).

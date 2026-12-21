@@ -1,5 +1,7 @@
 # reference-docs2 audit handoff
 
+**Current (2026-12-21, E-081):** Reading is complete. Findings run through `cbatch_83.md`, including D563–D704 and OLD1, with Deep pass blocks on those later guides. The four reports exist: `reports/reference-docs2-pdf-catalogue.md`, `reports/reference-docs2-logic-map.md`, `reports/reference-docs2-full-gap-list.md`, `reports/reference-docs2-build-backlog.md`. Do not resume D561 or D563. The snapshot below is the 2026-12-20 14:12 stop point and is stale.
+
 - Snapshot time: 2026-12-20 14:12:44
 - Source chat: e4672064-005b-4024-a7b6-00b808d2a328
 - Task: investigation and spec only. Do not change app UI, code, DB, or PDF folders.
