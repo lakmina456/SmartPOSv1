@@ -471,7 +471,11 @@ public partial class ItemManagerView : UserControl, ISetUpPage
     private void SizeBox_SelectionChanged(object sender, SelectionChangedEventArgs e) => SetSize();
 
     /// <summary>Picture size of a tile: Default 110, Small 80, Large 160 (the tile width follows).</summary>
-    private void SetSize() => PictureList.Tag = SizeBox.SelectedIndex switch { 1 => 80d, 2 => 160d, _ => 110d };
+    private void SetSize()
+    {
+        if (PictureList is null) return; // SizeBox raises SelectionChanged while the XAML is still loading
+        PictureList.Tag = SizeBox.SelectedIndex switch { 1 => 80d, 2 => 160d, _ => 110d };
+    }
 
     // ================= Add / edit / view / delete =================
 

@@ -32,7 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-21, E-090.
+Last updated: 2026-12-21, E-091.
+
+- **D2-015 Item Manager filter strip (E-091):** the five filter modes, Hide Filters and Picture View are built and tested live. Next: D2-016 apply the item name template to all items.
 
 - **D2-007 GRN Excel (E-090):** New GRN has Create Excel Template for GRN and Upload Items for GRN. Tested live; no GRN saved. Next: D2-015 Item Manager filter strip.
 
@@ -178,6 +180,39 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Other-AI zip is a snapshot (E-081):** `new_finding` zips contain a full SmartPOS tree plus the finished Doc2 audit. Copy the findings and the four reports. Do not unpack the zip over this repo: app source matches after newline normalisation, and `AGENT_LOG.md` inside the zip uses E-079 / E-080 for the other AI's audit, which already mean the branch split here.
 
 ## Entries (newest first)
+
+### E-091  2026-12-21  Claude Code (Opus 5.5)  D2-015 Item Manager filter strip: five modes, Hide Filters, Picture View
+
+- **Changed (`Views/ItemManagerView.xaml(.cs)`):**
+  - The filter panel now has the five modes of D668 / live `o_items.png`:
+    - Show Categories List: Categories, Show All, search, list.
+    - Show Filter (the default): Refresh Filters, Unselect All, and the Category / Brand / Type ticked lists, ANDed.
+    - Show Categories Tree: Select Category Tree "Default" with a disabled `...` and Apply; then a tree of All > category > brand.
+    - Show Categories by Level: Category and Type lists with Extended multi-select. Lists are ANDed; entries within a list are ORed.
+    - Show Collection List: Collections with Search / ! / ->, the Collection Name / Description / Display Index grid, and Total Records. It reads Item collections from Set-Up > Collections.
+  - Only the active mode filters the items. The active tile has a pale blue frame (new theme keys `ActiveModeFrameBrush` and `ActiveModeBackBrush`).
+  - The items strip now has Hide Filters / Show Filters (the panel collapses and the grid takes the full width) and Show Picture View / Show List:
+    - Picture View shows white tiles on grey, with the picture and the name on two lines, and a frame on the selected tile.
+    - A Size box (Default 110 / Small 80 / Large 160) sits beside the search.
+    - Picture View shares the grid's selection, so Enter, Delete and every tool tile keep working.
+  - The old "Show Items As Tiles" placeholder is gone.
+  - `make_icons.py` adds `im_list_view`. Only that tile and its `_off` copy are committed; the other regenerated PNGs were restored.
+- **Verified (SmartPOS live, UIA plus messages posted to SmartPOS):**
+  - `dotnet build` gives 0 errors and 0 warnings.
+  - Captures of all five modes and of Picture View look right.
+  - Item counts:
+    - All gives 14.
+    - Filter: Dairy gives 2; Dairy + brand Lanka Dairy gives 2; adding Type Bread gives 0; Unselect All gives 14.
+    - Tree: Dairy node gives 2.
+    - Level: Bakery gives 1, and Dairy alone gives 2.
+    - Collection: Best Sellers gives 0, which is correct because the sample collections have no members.
+  - Hide Filters gives the grid the full width.
+- **Not checked:**
+  - Ctrl/Shift multi-select in the Level lists. Posted Ctrl does not set WPF's modifier state, so only single selection was driven.
+  - A collection with members.
+  - The Size box sizes.
+  - The original's user-field lists (SmartPOS has Brand and Type, not custom fields).
+  - The original was not opened this session; the layout comes from the earlier capture and D668.
 
 ### E-090  2026-12-21  Claude Code (Opus 5.5)  D2-007 GRN Excel template and Upload Items for GRN
 
