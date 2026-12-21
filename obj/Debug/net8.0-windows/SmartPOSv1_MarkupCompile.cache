@@ -4,15 +4,15 @@
 winexe
 C#
 .cs
-f:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\
+F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\
 SmartPOSv1
 none
 false
 TRACE;DEBUG;NET;NET8_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NETCOREAPP1_0_OR_GREATER;NETCOREAPP1_1_OR_GREATER;NETCOREAPP2_0_OR_GREATER;NETCOREAPP2_1_OR_GREATER;NETCOREAPP2_2_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;WINDOWS7_0_OR_GREATER
-f:\work\SaaS\SmartPOSv1\SmartPOSv1\App.xaml
+F:\work\SaaS\SmartPOSv1\SmartPOSv1\App.xaml
 481046480112
 
-180-73755899
+181304387040
 221574470365
 MainWindow.xaml;Themes\Theme.xaml;Views\BatchPickerWindow.xaml;Views\BulkEditWindow.xaml;Views\CashRegisterAmountWindow.xaml;Views\CashRegisterTransactionWindow.xaml;Views\CashTransferWindow.xaml;Views\CategoryManagerWindow.xaml;Views\ChangePriceWindow.xaml;Views\ChangeRegisterWindow.xaml;Views\CompositeSalesReturnWindow.xaml;Views\DailySalesDrillDownWindow.xaml;Views\EstimateManagerView.xaml;Views\ExpressReturnableWindow.xaml;Views\GrnManagerView.xaml;Views\GrnWindow.xaml;Views\HeldInvoicesWindow.xaml;Views\InitializingWindow.xaml;Views\InvoiceDetailsWindow.xaml;Views\ItemBatchManagerWindow.xaml;Views\ItemFormWindow.xaml;Views\ItemManagerView.xaml;Views\ItemPriceWindow.xaml;Views\ListReportWindow.xaml;Views\LoyaltyTransactionWindow.xaml;Views\ManageStockView.xaml;Views\ManageToolStripWindow.xaml;Views\MessageWindow.xaml;Views\PaymentTabs.xaml;Views\PayNowWindow.xaml;Views\PictorialBillingWindow.xaml;Views\QuantityDrillDownWindow.xaml;Views\QuantityWindow.xaml;Views\ReceivePaymentWindow.xaml;Views\ReturnableAmountWindow.xaml;Views\SalesInvoiceManagerWindow.xaml;Views\SalesReturnManagerWindow.xaml;Views\SetUpPlaceholderView.xaml;Views\SetupReorderWindow.xaml;Views\SetUpWindow.xaml;Views\SpotDiscountWindow.xaml;Views\StockDetailsWindow.xaml;Views\StockDocumentWindow.xaml;Views\StockDrillDownWindow.xaml;Views\StockLedgerWindow.xaml;Views\TaxDefinitionWindow.xaml;Views\TaxManagerWindow.xaml;Views\ViewLedgerWindow.xaml;
 
