@@ -1743,6 +1743,9 @@ def manager_tiles():
     im, d = _tt("#D6EE50"); _tree_nodes(d); t["im_variant_groups"] = im
     im, d = _tt("#C9C9C9"); people(d, "#333333"); _bars(d, 0.56, 0.42, ("#E2231A", "#2D7FD8", "#2D7FD8"), 0.07, (0.10, 0.22, 0.16)); t["im_customer_prices"] = im
     im, d = _tt("#C9C9C9"); _table(d, "#8A1A1A", "#FFFFFF", "check"); t["im_expiry"] = im
+    # Item Batch Manager > Update Batch details (live original, live_parity/D2-004): bars with a clock, aqua tile.
+    im, d = _tt("#9FE0D4"); _bars(d, 0.16, 0.56, ("#C0392B", "#2D7FD8", "#2E9E3A"), 0.10, (0.24, 0.38, 0.30))
+    _clock(d, 0.62, 0.62, 0.22, "#FFFFFF", "#222222", "#222222"); t["bm_update"] = im
     im, d = _tt("#7FE0D0"); _table(d, "#F47A20", "#FFFFFF", "up"); t["im_upload_pictures"] = im
     im, d = _tt("#9FE0D4")
     for (x, y, c) in ((0.18, 0.18, "#D7262E"), (0.52, 0.18, "#E040C0"), (0.18, 0.52, "#36A84A"), (0.52, 0.52, "#F47A20")):

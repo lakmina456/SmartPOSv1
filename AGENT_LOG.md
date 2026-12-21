@@ -32,7 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-21, E-094.
+Last updated: 2026-12-21, E-095.
+
+- **Phase 2 live proofs (E-095):** D2-004 (Item Batch Manager) is PARITY_OK, within 1 px of the original. The Date Format setting now applies to every date box (`Services/DateFormatting.cs`, LIVE-G04). Ledger: PARITY_OK 5, BUILT_UNPROVEN 9. Next: D2-002 Daily Sales Drill Down, then the other BUILT_UNPROVEN rows (`ledger.py next`), then Wave 1.
 
 - **Phase 2 live proofs (E-094):** D2-001 (Quantity Drill Down) and D2-363 (message boxes) are PARITY_OK with evidence in `F:\HDPOS_Files\HDPOS_Investigation\live_parity\<id>\`. Every SmartPOS message box now matches the original to 1 px. Next: the 10 other BUILT_UNPROVEN rows (`ledger.py next`), then Wave 1.
 
@@ -187,6 +189,15 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Other-AI zip is a snapshot (E-081):** `new_finding` zips contain a full SmartPOS tree plus the finished Doc2 audit. Copy the findings and the four reports. Do not unpack the zip over this repo: app source matches after newline normalisation, and `AGENT_LOG.md` inside the zip uses E-079 / E-080 for the other AI's audit, which already mean the branch split here.
 
 ## Entries (newest first)
+
+### E-095  2026-12-21  Claude Code (Opus 5.5)  Phase 2: D2-004 Item Batch Manager proven; Date Format applied app-wide
+
+- **D2-004 Item Batch Manager (`Views/ItemBatchManagerWindow.xaml`):** rebuilt on a Canvas from the live original capture (`reports/doc2-live-check/orig_batch_manager.png`): 739 x 554, seven 40 px tiles (new `bm_update` tile drawn in `make_icons.py`), labels right-aligned at x 99, boxes from x 108, Search 66 / ! 22 / -> 22, grid with a 1 px black frame (2 px top, grey and white lines under it), header 75 px with 16 px text that wraps (right padding 24), rows 32 px, Total Records centred, Close 79 x 23 at client 639,486.
+- **Date Format:** `date.format` was stored but never applied, so every WPF DatePicker showed the US format. `Services/DateFormatting.cs` sets the app culture (short date and time patterns) from the settings at startup and on every change (`App.xaml.cs`). Batch Manager now shows `21/12/2026` like the original. Ledger LIVE-G04.
+- **Proof:** `F:\HDPOS_Files\HDPOS_Investigation\live_parity\D2-004\` (original.png, smartpos.png, side_by_side.png, NOTES.md with the measured table). Every measured edge, line and text box is within 1 px.
+- **Ledger:** D2-004 and LIVE-G04 PARITY_OK. New OPEN rows LIVE-G05 (WinForms DatePicker look) and LIVE-G06 (Win11 thin scroll bar, sort glyph at the right of the header).
+- **Checked:** build 0 errors 0 warnings; SmartPOS opened live (Set-Up > Items > Corn Flakes > Show Batch Detail, UIA only) and captured after the last change.
+- **Not checked:** the original was not opened today (the capture is from E-084); the batch tiles were not clicked in this pass; the alternate row colour could not be compared (the original test item had one batch); a date format other than `dd/MM/yyyy` was not tried.
 
 ### E-094  2026-12-21  Claude Code (Opus 5.5)  Phase 2: D2-001 and D2-363 proven against the original; message boxes; Pick Held order
 

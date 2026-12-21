@@ -69,6 +69,7 @@ public partial class App : Application
             Shutdown();
             return;
         }
+        DateFormatting.Track(store.Settings);
 
         if (!OnboardService.IsOnboarded(store))
         {
