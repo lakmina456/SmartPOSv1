@@ -157,3 +157,11 @@ F:\work\SaaS\SmartPOSv1\SmartPOSv1\bin\Debug\net8.0-windows\runtimes\win-arm64\n
 F:\work\SaaS\SmartPOSv1\SmartPOSv1\bin\Debug\net8.0-windows\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
 F:\work\SaaS\SmartPOSv1\SmartPOSv1\bin\Debug\net8.0-windows\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
 F:\work\SaaS\SmartPOSv1\SmartPOSv1\bin\Debug\net8.0-windows\runtimes\win\lib\net8.0\System.Runtime.Caching.dll
+C:\Users\LENOVO\AppData\Local\Temp\claude\s\293645927522\scratchpad\out\SmartPOSv1.exe
+C:\Users\LENOVO\AppData\Local\Temp\claude\s\293645927522\scratchpad\out\SmartPOSv1.deps.json
+C:\Users\LENOVO\AppData\Local\Temp\claude\s\293645927522\scratchpad\out\SmartPOSv1.runtimeconfig.json
+C:\Users\LENOVO\AppData\Local\Temp\claude\s\293645927522\scratchpad\out\SmartPOSv1.runtimeconfig.dev.json
+C:\Users\LENOVO\AppData\Local\Temp\claude\s\293645927522\scratchpad\out\SmartPOSv1.dll
+C:\Users\LENOVO\AppData\Local\Temp\claude\s\293645927522\scratchpad\out\SmartPOSv1.pdb
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\Views\QuantityDrillDownWindow.g.cs
+f:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\Views\QuantityDrillDownWindow.baml
