@@ -32,7 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-21, E-092.
+Last updated: 2026-12-21, E-093.
+
+- **Parity ledger (E-093):** `reports/PARITY_LEDGER.csv` (855 rows) built by `tools/parity/ledger.py` from every gap source; see `tools/parity/README.md`. Status today: OPEN 550, VERIFY 190, BUILT_UNPROVEN 12, POST_RELEASE 38, OUT_OF_SCOPE 1, DUPLICATE 64. Pick work with `ledger.py next`; close a row only with `set <id> PARITY_OK --proof <folder>`. Next: Phase 2, live proof of the 12 BUILT_UNPROVEN rows against the original (observe only), then Wave 1.
 
 - **Master parity plan (E-092):** approved plan at `C:\Users\LENOVO\.claude\plans\mutable-swinging-tide-of-57587592-3f9f-4b8b-b7ca-365540518bcc.md` (copy the outline from E-092 if that file is gone). Phases: 0 finish D2-016 (done), 1 one parity ledger `reports/PARITY_LEDGER.csv`, 2 live inventory of the original, 3 posting core, 4 Waves 1-9, 5 retail hidden modules, 6 whole-system QA. User decisions: keep SmartPOS tables (map them in `reports/db-feature-map.csv`); saves in the original allowed but ask before each one; retail scope first, restaurant / salon / garments / payroll are POST_RELEASE.
 - **D2-016 Item Unique name Template (E-092):** built and tested live. Next: Phase 1 parity ledger.
@@ -183,6 +185,15 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Other-AI zip is a snapshot (E-081):** `new_finding` zips contain a full SmartPOS tree plus the finished Doc2 audit. Copy the findings and the four reports. Do not unpack the zip over this repo: app source matches after newline normalisation, and `AGENT_LOG.md` inside the zip uses E-079 / E-080 for the other AI's audit, which already mean the branch split here.
 
 ## Entries (newest first)
+
+### E-093  2026-12-21  Claude Code (Opus 5.5)  Phase 1: one parity ledger for every gap source
+
+- **Added:** `tools/parity/ledger.py` (build / status / next / set, standard library only) and `tools/parity/README.md`; output `reports/PARITY_LEDGER.csv`.
+  - Sources merged: 365 D2 rows (Doc2 gap list, all parsed), 73 DOC rows (64 marked DUPLICATE through the `DOC-0xx` references inside D2 rows), 14 BM rows, 158 Set-Up tile names from the behaviour-map deep pass (re-checked against today's source), 117 "Still different" bullets of the older screen gap lists, 128 "not built" messages / NotBuilt clicks / NotBuilt tiles in today's source.
+  - BUILT_UNPROVEN: D2-001, 002, 004, 005, 007, 015, 016, 020, 021, 362, 363, 365 (built and logged, no side-by-side proof yet). D2-022 and D2-364 stay OPEN.
+  - POST_RELEASE by regex (decision Q3); two false hits fixed with `set` (D2-018 back to OPEN, OLD setup-page4 list to VERIFY). Manual rows survive a rebuild (checked).
+- **Checked:** script runs; every D2 / DOC header parses (fixed: tags with digits, mixed DOC headers); ids are unique; counts add up per source; `next` lists the BUILT_UNPROVEN rows first, then Wave 1.
+- **Not checked:** OLD and TILE rows are not de-duplicated against D2 rows (they are VERIFY / OPEN so a live look settles them); dependencies (`depends_on`) are still empty — fill them while planning Phase 3 (posting core).
 
 ### E-092  2026-12-21  Claude Code (Opus 5.5)  D2-016 Item Unique name Template; master parity plan approved
 
