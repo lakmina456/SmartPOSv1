@@ -32,9 +32,11 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-21, E-081.
+Last updated: 2026-12-21, E-085.
 
-- **Doc2 audit merged from the other AI (E-081):** Reading is complete on `develop`. Findings now include `cbatch_66.md`–`cbatch_83.md` (D563–D704, OLD1; Deep pass blocks). Four reports are in `reports/`: `reference-docs2-pdf-catalogue.md` (706 unique PDFs), `reference-docs2-logic-map.md`, `reference-docs2-full-gap-list.md` (D2-001–D2-365), `reference-docs2-build-backlog.md`. No PARITY_OK. Mapping was done against GitHub main `252dd46`. Live original and SmartPOS were not opened. App code unchanged. Do not implement waves until the user asks.
+- **Doc2 live check (E-084, E-085):** Top 20 + D2-362–D2-365 checked on the live original and SmartPOS. Report `reports/doc2-live-check/LIVE_CHECK.md`. D2-363 gap text corrected to the live original Yes/No add prompt. Access Rights stopped on request; D2-022 stays open. Wave 1 not started. Next recommended slice, only when the user says go: D2-001, D2-363, D2-021, D2-365, then D2-362. App code unchanged. Original still has the unsaved test invoice line; SmartPOS test invoice was cancelled. Both apps left running.
+
+- **Doc2 audit merged from the other AI (E-081):** Reading is complete on `develop`. Findings now include `cbatch_66.md`–`cbatch_83.md` (D563–D704, OLD1; Deep pass blocks). Four reports are in `reports/`: `reference-docs2-pdf-catalogue.md` (706 unique PDFs), `reference-docs2-logic-map.md`, `reference-docs2-full-gap-list.md` (D2-001–D2-365), `reference-docs2-build-backlog.md`. No PARITY_OK. Mapping was done against GitHub main `252dd46`. Live check of the Top 20 is E-084. Do not implement waves until the user asks.
 
 - **Reports live on `develop` (E-079, E-080):** Branch `develop` holds the full investigation tree, including `reports/reference-docs2-extract/` and `reports/reference-docs-extract/`. Local `main` is at `dd172bb3`: it tracks **241** `reports` files, tracks **0** extract files, and ignores those two folders. Working tree is on `develop`.
 
@@ -80,7 +82,7 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 9. **Help-PDF gaps (after E-072):** implement from `reports/reference-docs-uiux-gap-list.md` only when the user asks. Highest: Edit invoice to billing, offer apply, gift-card sale/pay dialogs, GRN against PO, CR Sessions / Start-Open-End register, Labels / Make Plans / Transfer Data from the PDFs. Live original Help F1 vs Keyboard Shortcuts still needs a user-approved check.
 10. **Tutorials PDF download (after E-074):** link list is done. Download PDFs only if the user asks. Keep them in `tutorials_en_hdpos_smart\`, not `referance_document\`.
 11. **Original system map live pass (after E-077):** map files exist. Live original and SmartPOS were not opened. Next: user-approved live doubt pass for Help `?`, GST UI, CR Sessions, Pay Now tabs, hidden modules. Then page-read the 8 non-identical `(1)` PDFs and the loyalty hash-conflict pair. Do not implement from `11_SMARTPOS_GAP.md` until the user asks.
-12. **Doc2 gaps (after E-081):** reports and findings are merged on `develop`. Next, only when the user asks: live-check the Top 20 plus D2-362–D2-365 against the original and SmartPOS, then build from `reports/reference-docs2-build-backlog.md`. Re-check source citations: the other AI mapped against `252dd46`, and this tree has later login / onboard work. Do not commit extract crops onto `main`.
+12. **Doc2 gaps (after E-085):** live check is in `reports/doc2-live-check/LIVE_CHECK.md`. Recommended next build, only when the user says go: a small Wave 1 slice of the live-confirmed billing/login gaps D2-001, D2-363, D2-021, D2-365, then D2-362. Do not start all 47 Wave 1 rows or all 365 gaps. D2-022 Edit Login stays closed unless the user reopens Access Rights. Original unsaved test invoice line is still on billing; cancel it only if the user asks. Do not commit extract crops onto `main`.
 
 ## Where things live
 
@@ -167,10 +169,69 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
   pushed earlier without updating balances, those rows are stale. First cash sync captures seed money before the pull
   and restores it when `CreditCardSlips`/`CashTransfers` are still empty, then writes balances.
 - **Doc2 audit resume (E-078):** `HANDOFF.md` goes stale if the first reader keeps writing. Recompute unread IDs from `findings/*.md` vs `extract.json` before continuing. Do not restart inventory/extract/OCR. Do not Glob the whole extract tree.
+- **Set-Up tile open (E-084):** On the original, posted double-click opened some Set-Up modules earlier on 2026-12-21, then stopped. A stuck search filter can hide page buttons even after the search box is cleared. Go Back To Main Screen and open Set-Up again restored the four pages. Do not use Close-HdFront on a hosted Set-Up page: the title becomes the module name.
 - **Extract dumps on `main` (E-079):** Auto-commits after E-078 added thousands of `_view_tmp` JPGs to `main` under messages that claimed agent-log E-080–E-099. Those log entries were never written. Keep extract work on `develop`. Do not treat those commit messages as log entries. Checking out `main` removes the extract folders from the working tree; check out `develop` to get them back.
 - **Other-AI zip is a snapshot (E-081):** `new_finding` zips contain a full SmartPOS tree plus the finished Doc2 audit. Copy the findings and the four reports. Do not unpack the zip over this repo: app source matches after newline normalisation, and `AGENT_LOG.md` inside the zip uses E-079 / E-080 for the other AI's audit, which already mean the branch split here.
 
 ## Entries (newest first)
+
+### E-085  2026-12-21  Cursor (Composer / Grok Build)  Next-target advice after the Doc2 live check
+- **Goal:** User asked what to do next after the live check.
+- **Done:** Answered in chat. No app code, gap-list, or extract change. Recommended a small Wave 1 slice of gaps confirmed live today: D2-001 Quantity Total drill-down, D2-363 item-not-found Yes/No box, D2-021 wrong-password wording, D2-365 admin password Yes/No prompt, then D2-362 spot-discount limit. Leave D2-020 until the original Start Cash Register dialog is opened, and leave D2-022 closed. Do not build the other Wave 1 PDF rows until each is live-checked. `MainWindow.xaml` stays locked.
+- **Checked:** Read `AGENT_LOG.md` current state and open work, `reports/doc2-live-check/LIVE_CHECK.md`, Wave 1 list in `reports/reference-docs2-build-backlog.md`, and the gap-list Top 20 (**read**, not a new live pass).
+- **Not checked:** Live original. SmartPOS UI. `dotnet build`.
+- **Left over / next:** Wait for the user to approve that slice. Original unsaved test invoice line is still on billing.
+
+### E-085  2026-12-21  Claude Code (Sonnet 5.5)  Wave 1 first slice: live proof of D2-362 / D2-365, build gate, drill-down polish
+
+- **Done:** Closed the old SmartPOS and ran `dotnet build`: **0 errors, 0 warnings** (verified, also after the last edit). Category Tree box in `QuantityDrillDownWindow` is now white like the original (text stays "Default").
+- **Live-checked in SmartPOS (verified, via posted messages and UI Automation on my own process only):**
+  - D2-365: with `gen.warn_admin_password` on, Admin login shows "Password change" "We suggest you to change the password for Admin. Do you want to change it now?" Yes / No. Yes opens Password Change (Login Id, Password, Re-Type Password, Show Password, Save (F8), Cancel). Save with empty fields shows the 4-character error. Cancel: password unchanged.
+  - D2-362: kasun with a 2% limit, spot discount 5% then OK: Information `You cannot give spot discount more than "2" percentage.`, dialog stays open. 1.5%: accepted.
+- **Test data changes, all reverted and checked:** inserted then deleted the `gen.warn_admin_password` row in `dbo.ConfigSettings`; set kasun to limited 2%, then back to not limited / 0. Invoice count unchanged. Nothing saved on the invoices.
+- **Not checked:** Show Password toggle and a real Save of the new password; the No button of the not-found box; the second-failure "Did you forget your password ?" path; drill-down tree click, search, Items radio; D2-363 for search-code misses in the original.
+- **Next:** live-check D2-020 Start Cash Register and Daily Sales Drill Down in the original, then ask before building them.
+
+### E-084  2026-12-21  Cursor (Composer / Grok Build)  Doc2 live check finished; Access Rights stopped
+- **Goal:** User said stop the Access Rights investigation, decide that item from the live evidence already gathered, and continue the rest of the Top 20 + D2-362–D2-365 live check.
+- **Done:** Continued posted / UIA observation only. No Save, Delete, Post, Apply, or import. Wrote `reports/doc2-live-check/LIVE_CHECK.md`. Corrected D2-363 in `reports/reference-docs2-full-gap-list.md`, `reports/reference-docs2-logic-map.md`, `reports/reference-docs2-build-backlog.md`, and `reports/main-billing-gap-list.md` to the live original Yes/No add prompt. No app code change. No commit.
+- **Access Rights decision:** Stopped. Live today the Access Rights screen opened. Double-click on the login raised `Index was out of range`; Continue was used. Edit Login never opened. SQL: one login, Super User on, Allow Multiple Login off, and those columns exist. D2-022 stays open.
+- **Checked, live today:** Original D2-001 drill-down, D2-363 Yes/No not-found box, D2-362 and D2-364 dialogs opened and cancelled, D2-004 batch manager, D2-015 filters, Set-Up pages 1–4 (Gift Cards absent), GRN manager, Business Locations list, Manage Tool Strip cancelled. SmartPOS D2-001 message box, D2-363 wording, Pay Now, Spot Discount, Daily Sales, Price Lists, Collections add, Items filters, Upload Items file dialog cancelled, Batch Detail report, Item Name Template not-built box, New GRN Import Items From Excel and no template tile, Edit Business Location printer/second-receipt placeholders, General numpad radios, phone length 10, Invoice Settings warn-on and additional charges/tax off, wrong-password Error `The password is not correct.` Settings dialogs were cancelled. SmartPOS test invoice cancelled.
+- **Not checked:** Original Edit Login form. Original Upload Items wizard, item-name template, New GRN Excel dialogs, Daily Sales / Price Lists / Collections windows after tile open stopped, Start Cash Register dialog, Gift Card history, denomination popup (no such item), alternate-barcode picker (tables empty), spot-limit refusal, Pay Now with additional charges on, admin password prompt, original login wording (no login window). SmartPOS keypad, phone-length enforcement, Gift Card manager, Start Cash Register Session form. `dotnet build` (no app code changed).
+- **Left over / next:** Wave 1 only when the user asks. Original billing still holds the unsaved test line; Cancel Invoice there was not clicked. Both apps left running.
+
+### E-084  2026-12-21  Claude Code (Sonnet 5.5)  Wave 1 first slice: D2-001, D2-363, D2-021 / D2-365, D2-362
+
+- **Done (code):**
+  - D2-001: new `Views/QuantityDrillDownWindow` (Category Tree row, tree, Show Next level / Items Under Selected Group, search, grid Category / Quantity / Total Sales Price / Total Purchase Price, Close). `BillingViewModel.ShowQuantityTotal` opens it through `DialogService.ShowQuantityDrillDown`. The empty-invoice Information box and the locked `MainWindow.xaml` are unchanged. `StockDrillDownWindow.TreeHeader` is now `internal`.
+  - D2-363: unknown barcode with `inv.warn_not_found` on asks `Information` "Item not found with barcode "<code>". Do you want to add this item ?" Yes / No. Yes opens Add New Item with the barcode filled in (`ItemFormWindow` got a `presetBarcode`, `DialogService.AddItemForBarcode`). Needs Set-Up access. Search-code misses keep the old OK box (not checked live in the original).
+  - D2-021: wrong password shows Error with the PDF wording and a Close button ("Send Error to Support Team" is vendor-only, left out). Repeat failure on Admin asks Confirm "Did you forget your password ?", then the existing recovery-code reset.
+  - D2-365: with `gen.warn_admin_password` on, Admin login asks "Password change": "We suggest you to change the password for <login>. Do you want to change it now?" Yes / No. Yes opens `ChangeAdminPasswordWindow` (Login Id, Password, Re-Type Password, Show Password, Save, Cancel). `LoginService.SetAdminPassword` is now shared with the recovery reset.
+  - D2-362: `LoginService.SpotDiscountLimit` feeds `SpotDiscountWindow`; OK above the limit shows Information `You cannot give spot discount more than "<n>" percentage.` and keeps the dialog open.
+- **Live-checked (SmartPOS, build run from a scratch folder because an older SmartPOS held the exe):** wrong-password Error text and Close button; unknown barcode, Yes opens Add New Item with the barcode (cancelled, nothing saved); Quantity Total with one line opens the drill down with the same numbers as the original (1 / 149.00 / 135.00, Total Quantity 1.00). Original live: Yes on item-not-found opens Add New Item (cancelled).
+- **NOT checked:** D2-362 (no employee with a limit was set up, so the new box was never shown); D2-365 and the forgot-password question (warn flag is off; the second-failure path was not driven); the No button of the not-found box; drill-down tree click, search and the Items radio; Category Tree box is grey read-only, the original's is white. A final `dotnet build` into `bin/` was blocked by the running old SmartPOS; the scratch build has 0 errors and no CS warnings. Rerun `dotnet build` after closing it.
+- **Left alone:** the original app still shows an unsaved test line on its billing screen (not mine). An older SmartPOS (PID 29424) is still running.
+- **Next:** run `dotnet build`, exercise D2-362 and D2-365 with a limited employee / warn flag, then ask before the next slice. Not committed.
+
+### E-083  2026-12-21  Claude Code (Sonnet 5.5)  Live check, part 1 (Top 20 + D2-362..365), test-login rule
+
+- **Done:** Added AGENTS.md section 8 and a pointer in `.cursor/rules/smartpos-ui.mdc`: where SmartPOS test logins live (they are in section 8 of AGENTS.md, not in this log). Started the live check with the user's go-ahead. Only posted messages and BM_CLICK via `tools/hdpos-audit/`. No Save, Delete or Post. Original left on an empty invoice. Both apps closed.
+- **Original, live (verified):**
+  - Opens straight on billing as HDAdmin, no Login window (cannot check D2-021 / D2-365 login wording there).
+  - D2-363 differs from the gap list. Unknown barcode shows a `Information` box: `Item not found with barcode "<code>". Do you want to add this item ?` with **No / Yes** buttons (not "Item Not Found." with `OK (F8)`). Re-check the list text before building.
+  - D2-001 confirmed. Quantity Total link with no item: `Information` "There is no item in invoice." (SmartPOS already matches). With an item: window `Sales Invoice Quantity Drill Down`: Category Tree `Default` + `...` + Apply, Total Quantity, category tree on the left, radios Show Next level / Show Items Under Selected Group, search box + `!` + `->` + Search, grid Category / Quantity / Total Sales Price / Total Purchase Price, Total Records, Close. Screens in the session scratchpad only, not saved to the repo.
+  - F10 Cancel Invoice: `Confirm` "Are you sure, you want to cancel the current invoice ?" Yes/No (as in AGENTS.md).
+  - Spot Discount dialog opens (cancelled, nothing applied). The limit check for D2-362 was **not** exercised.
+- **SmartPOS, live (verified):** Built 0 errors, 0 warnings. Login window appears at start. Admin login works. Unknown barcode shows status text `Item with barcode "ZZNOPE99" not found.` No modal box was seen by UIA or by window enumeration, although `inv.warn_not_found` defaults to True (`ViewModels/BillingViewModel.cs:1388`); the installed DB value was not read. So SmartPOS differs from the original on D2-363 (wording, Yes/No add prompt).
+- **Not checked:** D2-362 spot limit in both apps, D2-364 Pay Now additional charges, D2-365 admin password prompt, login wording (D2-021), the rest of the Top 20 (items 2-19), SmartPOS Quantity Total link with an item. Whether the missing SmartPOS modal is a setting value or a bug.
+- **Next:** Finish the remaining live checks, correct D2-363 in `reports/reference-docs2-*`, then ask before Wave 1.
+
+### E-082  2026-12-21  Cursor (Composer / Grok Build)  Next target after Doc2 investigation merge
+- **Goal:** User asked whether the investigation phase is complete, and whether the next target is to finish SmartPOS so UI and functionality match the original.
+- **Done:** Answered in chat. No app code, report, or extract change. Recommended next target: live-check the Top 20 and D2-362–D2-365, then build Wave 1 only after the user says go. Full original parity stays the product goal, in waves, with SmartPOS branding and the locked main billing look.
+- **Checked:** Read `AGENT_LOG.md` current state, open work, `reports/reference-docs2-build-backlog.md` wave list, gap-list Top 20, and catalogue status counts (**read**, not a live UI pass).
+- **Not checked:** Live original. SmartPOS UI. Any gap row on screen. `dotnet build`.
+- **Left over / next:** Wait for the user to approve the live check and/or Wave 1. Ask before driving the original app.
 
 ### E-081  2026-12-21  Cursor (Composer / Grok Build)  Merge other-AI Doc2 deep-pass findings and reports
 - **Goal:** User pointed at `F:\HDPOS_Files\HDPOS_Investigation\new_finding` (another AI's complete investigation: four zip parts plus four reports) and asked to unzip and merge what belongs in this project.

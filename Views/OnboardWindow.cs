@@ -217,3 +217,75 @@ public sealed class ResetAdminPasswordWindow : DialogBase
         FontSize = 11.5,
     };
 }
+
+/// <summary>
+/// Password Change, opened by Yes on the start-up "Password change" question (setting "Warn To Change Admin Password", D698 p3):
+/// Login Id (read-only), Password, Re-Type Password, Show Password, Save, Cancel.
+/// </summary>
+public sealed class ChangeAdminPasswordWindow : DialogBase
+{
+    private readonly LoginService _login;
+    private readonly PasswordBox _password = new() { Height = 22, Margin = new Thickness(0, 0, 0, 6) };
+    private readonly PasswordBox _confirm = new() { Height = 22, Margin = new Thickness(0, 0, 0, 6) };
+    private readonly TextBox _passwordText = new() { Height = 22, Margin = new Thickness(0, 0, 0, 6), Visibility = Visibility.Collapsed };
+    private readonly TextBox _confirmText = new() { Height = 22, Margin = new Thickness(0, 0, 0, 6), Visibility = Visibility.Collapsed };
+
+    public ChangeAdminPasswordWindow(LoginService login, string loginName)
+    {
+        _login = login;
+        Title = "Password Change";
+        Width = 360;
+        SizeToContent = SizeToContent.Height;
+        var root = new StackPanel { Margin = new Thickness(14) };
+        root.Children.Add(Label("Login Id"));
+        var id = new TextBox { Text = loginName, IsReadOnly = true, Height = 22, Margin = new Thickness(0, 0, 0, 6) };
+        id.SetResourceReference(StyleProperty, "EntryTextBox");
+        root.Children.Add(id);
+        root.Children.Add(Label("Password"));
+        root.Children.Add(_password);
+        root.Children.Add(_passwordText);
+        root.Children.Add(Label("Re-Type Password"));
+        root.Children.Add(_confirm);
+        root.Children.Add(_confirmText);
+        _passwordText.SetResourceReference(StyleProperty, "EntryTextBox");
+        _confirmText.SetResourceReference(StyleProperty, "EntryTextBox");
+        var show = new CheckBox { Content = "Show Password", Margin = new Thickness(0, 2, 0, 10) };
+        show.Click += (_, _) => ShowPasswords(show.IsChecked == true);
+        root.Children.Add(show);
+        var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
+        var save = new Button { Content = "Save (F8)", MinWidth = 90, Margin = new Thickness(0, 0, 6, 0), IsDefault = true };
+        save.SetResourceReference(StyleProperty, "DialogButton");
+        save.Click += Accept_Click;
+        var cancel = new Button { Content = "Cancel", MinWidth = 70, IsCancel = true };
+        cancel.SetResourceReference(StyleProperty, "DialogButton");
+        buttons.Children.Add(save);
+        buttons.Children.Add(cancel);
+        root.Children.Add(buttons);
+        Content = root;
+        Loaded += (_, _) => _password.Focus();
+    }
+
+    /// <summary>Swaps each password box for a plain text box holding the same text, and back.</summary>
+    private void ShowPasswords(bool show)
+    {
+        if (show) { _passwordText.Text = _password.Password; _confirmText.Text = _confirm.Password; }
+        else { _password.Password = _passwordText.Text; _confirm.Password = _confirmText.Text; }
+        _password.Visibility = _confirm.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
+        _passwordText.Visibility = _confirmText.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    protected override void Accept()
+    {
+        var shown = _passwordText.Visibility == Visibility.Visible;
+        if (_login.SetAdminPassword(this, shown ? _passwordText.Text : _password.Password, shown ? _confirmText.Text : _confirm.Password))
+            DialogResult = true;
+    }
+
+    private static TextBlock Label(string text) => new()
+    {
+        Text = text,
+        Margin = new Thickness(0, 2, 0, 2),
+        FontFamily = new System.Windows.Media.FontFamily("Microsoft Sans Serif"),
+        FontSize = 11.5,
+    };
+}

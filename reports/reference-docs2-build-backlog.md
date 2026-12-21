@@ -59,7 +59,7 @@ Nothing here is implemented. Each wave lists gap ids from `reports/reference-doc
 - D2-205 D537 How to receive an email of every invoice made in your store (PARTIAL)
 - D2-206 D570 How to restart the sales invoice number from one (PARTIAL)
 - D2-362 Employee spot-discount limit is stored but never enforced (SETTING_DEAD) — deep pass
-- D2-363 Item-not-found box wording and button differ from the original (PARTIAL) — deep pass
+- D2-363 Item-not-found box differs from the live original Yes/No add prompt (PARTIAL) — live check 2026-12-21; PDF wording was wrong for this install
 - D2-365 Admin password start-up prompt is a plain notice, not the Yes/No change flow (PARTIAL) — deep pass
 
 ## Wave 2: Pay Now and item-at-sale dialogs, cash register start/close

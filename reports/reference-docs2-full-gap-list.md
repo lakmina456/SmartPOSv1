@@ -289,9 +289,9 @@ Found by the zoomed re-read of D563–D704 and OLD1 and checked in SmartPOS sour
 
 **D2-363** `PARTIAL` · D581 · `NEW_DETAIL_FROM_DOC2` · Wave 1
 - Title: Item-not-found box wording and button differ from the original
-- Original: With "Warn when item not found on POS Main" on, an unknown code typed in Barcode or Item Name opens a small box whose first line is "Item Not Found.", text 'Item "T00042" not found!', one button "OK (F8)"; the typed text stays in the box.
-- SmartPOS today: ItemNotFound shows an Information box 'Item with barcode "x" not found.' (or 'Item with search code …') with an OK button, then selects the text. The behaviour matches; title, wording and the F8 button caption do not.
-- Change needed: Use title "Item Not Found.", text 'Item "<code>" not found!' for every lookup field, and button caption "OK (F8)" with F8 as its key.
+- Original: Live check 2026-12-21 on this install, with "Warn when item not found on POS Main" on: unknown barcode opens Information `Item not found with barcode "<code>". Do you want to add this item ?` with Yes / No. The help-PDF reading (title "Item Not Found.", text 'Item "<code>" not found!', OK (F8)) does not match this installed original. The live original wins.
+- SmartPOS today: Live check 2026-12-21, warn setting on: Information `Item with barcode "<code>" not found.` with OK. No Yes/No add prompt.
+- Change needed: Match the live original box: Information, `Item not found with barcode "<code>". Do you want to add this item ?`, Yes / No. Keep SmartPOS branding. Do not copy the PDF-only "Item Not Found." / OK (F8) wording unless a later live original shows that box.
 - PDF: D581 p3–p4 (deep pass) · SmartPOS: `ViewModels/BillingViewModel.cs:345-361`, `ViewModels/BillingViewModel.cs:570-573`, `ViewModels/BillingViewModel.cs:1388-1393`
 
 **D2-364** `SETTING_DEAD` · D612, D657 · `NEW_DETAIL_FROM_DOC2` · Wave 2

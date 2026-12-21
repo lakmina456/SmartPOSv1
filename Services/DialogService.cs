@@ -50,6 +50,16 @@ public sealed class DialogService
         }
     }
 
+    /// <summary>Add New Item opened from billing after an unknown barcode (the Yes of "Do you want to add this item ?"). The item created, or null.</summary>
+    public Product? AddItemForBarcode(SetUpContext context, string barcode)
+    {
+        var form = new ItemFormWindow(context, null, ItemFormMode.Add, barcode);
+        ShowModal(form);
+        return form.Saved.Count > 0 ? form.Saved[^1] : null;
+    }
+
+    public void ShowQuantityDrillDown(IReadOnlyList<InvoiceLine> lines) => ShowModal(new QuantityDrillDownWindow(lines));
+
     public decimal? EnterQuantity(InvoiceLine line)
     {
         var dialog = new QuantityWindow(line);
@@ -93,9 +103,9 @@ public sealed class DialogService
     public void ShowItemPrice(InvoiceLine line, IEnumerable<InvoiceLine> lines, decimal invoiceSales) =>
         ShowModal(new ItemPriceWindow(line, lines, invoiceSales));
 
-    public SpotDiscountResult? SpotDiscount(decimal linesTotal, decimal linesBeforeTax, InvoiceLine? selectedLine, SpotDiscount? current)
+    public SpotDiscountResult? SpotDiscount(decimal linesTotal, decimal linesBeforeTax, InvoiceLine? selectedLine, SpotDiscount? current, decimal? maxPercent = null)
     {
-        var dialog = new SpotDiscountWindow(linesTotal, linesBeforeTax, selectedLine, current);
+        var dialog = new SpotDiscountWindow(linesTotal, linesBeforeTax, selectedLine, current, maxPercent);
         return ShowModal(dialog) == true ? dialog.Result : null;
     }
 

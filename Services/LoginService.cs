@@ -11,6 +11,10 @@ public sealed class LoginService(StoreData store)
     public StoreData Store { get; } = store;
     private int _adminFails;
 
+    /// <summary>Wrong-password text, from the reference tutorial (D702): "Invalid Password. Password is case sensitive ...".</summary>
+    public const string InvalidPassword =
+        "Invalid Password. Password is case sensitive please check upper/lower casing of your password while typing.";
+
     public string? SignedInLogin { get; private set; }
 
     public LoginAttempt TryLogin(string userName, string password)
@@ -26,7 +30,7 @@ public sealed class LoginService(StoreData store)
               ?? Store.Employees.FirstOrDefault(e => e.UserName.Equals(login.Name, StringComparison.OrdinalIgnoreCase));
 
         var passwordRequired = Store.Settings.Flag("gen.login_password");
-        var invalid = LoginAttempt.Fail("The password is not correct.");
+        var invalid = LoginAttempt.Fail(InvalidPassword);
 
         if (login is null || employee is null)
         {
@@ -46,7 +50,7 @@ public sealed class LoginService(StoreData store)
             {
                 CountAdminFail(login.Name);
                 var offer = IsAdminLogin(login.Name) && _adminFails >= 2;
-                return LoginAttempt.Fail("The password is not correct.", offer);
+                return LoginAttempt.Fail(InvalidPassword, offer);
             }
 
             if (!PasswordHasher.IsPbkdf2(employee.PasswordHash))
@@ -59,7 +63,7 @@ public sealed class LoginService(StoreData store)
         {
             CountAdminFail(login.Name);
             var offer = IsAdminLogin(login.Name) && _adminFails >= 2;
-            return LoginAttempt.Fail("The password is not correct.", offer);
+            return LoginAttempt.Fail(InvalidPassword, offer);
         }
 
         if (employee.NeedsAdministratorPermission && !HasOpenSession())
@@ -74,10 +78,14 @@ public sealed class LoginService(StoreData store)
     {
         if (!IsAdminLogin(loginName)) return;
         if (!Store.Settings.Flag("gen.warn_admin_password")) return;
-        var box = new MessageWindow("Information",
-            "Please change the Admin password.", MessageKind.Info, ["OK"], 0);
-        if (owner is { IsVisible: true }) box.Owner = owner;
-        box.ShowDialog();
+        var question = new MessageWindow("Password change",
+            $"We suggest you to change the password for {loginName}. Do you want to change it now?", MessageKind.Question, ["Yes", "No"], 0);
+        if (owner is { IsVisible: true }) question.Owner = owner;
+        question.ShowDialog();
+        if (question.Choice != 0) return;
+        var form = new ChangeAdminPasswordWindow(this, loginName);
+        if (owner is { IsVisible: true }) form.Owner = owner;
+        form.ShowDialog();
     }
 
     public bool ResetAdminPassword(Window owner, string recoveryCode, string newPassword, string confirm)
@@ -87,6 +95,12 @@ public sealed class LoginService(StoreData store)
             MessageWindow.ShowInfo(owner, "Error", "The recovery code is not correct.");
             return false;
         }
+        return SetAdminPassword(owner, newPassword, confirm);
+    }
+
+    /// <summary>Validates and stores a new Admin password. Shared by the recovery-code reset and the Password Change prompt.</summary>
+    public bool SetAdminPassword(Window owner, string newPassword, string confirm)
+    {
         if (newPassword.Length < 4)
         {
             MessageWindow.ShowInfo(owner, "Error", "The Admin password must have at least 4 characters.");
@@ -108,6 +122,16 @@ public sealed class LoginService(StoreData store)
         _adminFails = 0;
         MessageWindow.ShowInfo(owner, "Information", "The Admin password is changed.");
         return true;
+    }
+
+    /// <summary>Maximum spot discount percentage for this login ("Has Limited Spot Discount Authority"), or null when not limited.</summary>
+    public static decimal? SpotDiscountLimit(StoreData store, string loginName)
+    {
+        var login = store.Logins.FirstOrDefault(l => l.Name.Equals(loginName, StringComparison.OrdinalIgnoreCase));
+        if (login is null) return null;
+        var employee = store.Employees.FirstOrDefault(e => e.Code == login.EmployeeCode)
+                       ?? store.Employees.FirstOrDefault(e => e.UserName.Equals(login.Name, StringComparison.OrdinalIgnoreCase));
+        return employee is { HasLimitedSpotDiscount: true } ? employee.MaximumSpotDiscountPercent : null;
     }
 
     public static bool IsSuperUser(StoreData store, string loginName)

@@ -96,13 +96,15 @@ public sealed class LoginWindow : Window
             return;
         }
 
-        var box = new MessageWindow("Error", attempt.Error ?? "The password is not correct.", MessageKind.Error, ["OK"], 0) { Owner = this };
+        var invalidPassword = attempt.Error == LoginService.InvalidPassword;
+        var box = new MessageWindow("Error", attempt.Error ?? LoginService.InvalidPassword, MessageKind.Error,
+            [invalidPassword ? "Close" : "OK"], 0) { Owner = this };
         box.ShowDialog();
         _password.Clear();
         _password.Focus();
 
         if (attempt.OfferRecovery &&
-            MessageWindow.Confirm(this, "Reset Admin Password", "Reset the Admin password with the recovery code?"))
+            MessageWindow.Confirm(this, "Confirm", "Did you forget your password ?"))
         {
             new ResetAdminPasswordWindow(_login) { Owner = this }.ShowDialog();
         }

@@ -9,3 +9,5 @@ Key points: on QA, test original functionality/UI-UX via
 `C:\ProgramData\HDPOSsmartV2.SA\HDPOSsmartV2.SA.exe` and `F:\HDPOS_Files\HDPOS_Investigation\`, then apply
 parity to SmartPOS (no HDPOS branding); main billing screen (`MainWindow.xaml`) is locked; use
 `Themes/Theme.xaml` keys; keyboard-first F-keys; UI automation targets only the SmartPOS window.
+SmartPOS test logins: see AGENTS.md section 8 (Admin, kasun, Admin recovery code). Use them only in the SmartPOS
+window; never copy them into reports, logs or commits.

@@ -14,12 +14,15 @@ public partial class SpotDiscountWindow : DialogBase
     private readonly InvoiceLine? _line;
     private readonly decimal _invoiceAmount;
     private readonly decimal _invoiceBeforeTax;
+    private readonly decimal? _maxPercent;
     private bool _ready;
 
     /// <param name="linesTotal">Invoice amount after item discounts, before any invoice discount.</param>
-    public SpotDiscountWindow(decimal linesTotal, decimal linesBeforeTax, InvoiceLine? selectedLine, SpotDiscount? current)
+    /// <param name="maxPercent">The signed-in employee's "Maximum Spot Discount" percentage, or null when not limited.</param>
+    public SpotDiscountWindow(decimal linesTotal, decimal linesBeforeTax, InvoiceLine? selectedLine, SpotDiscount? current, decimal? maxPercent = null)
     {
         InitializeComponent();
+        _maxPercent = maxPercent;
         _line = selectedLine;
         _invoiceAmount = linesTotal;
         _invoiceBeforeTax = linesBeforeTax;
@@ -58,6 +61,14 @@ public partial class SpotDiscountWindow : DialogBase
         if (error is not null || amount <= 0)
         {
             ErrorText.Text = error ?? "Enter a discount.";
+            FocusActiveBox();
+            return;
+        }
+        if (_maxPercent is { } max && percent > max)
+        {
+            // Live original (D573): the box shows after the amounts are recalculated; the discount is not applied and the dialog stays open.
+            Recalculate();
+            MessageWindow.ShowInfo(this, "Information", $"You cannot give spot discount more than \"{max.ToString("0.##", CultureInfo.CurrentCulture)}\" percentage.");
             FocusActiveBox();
             return;
         }

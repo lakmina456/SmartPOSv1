@@ -60,7 +60,7 @@ public partial class StockDrillDownWindow : DialogBase
     }
 
     /// <summary>A folder picture and the node's name (the reference tree's yellow and blue folders).</summary>
-    private static StackPanel TreeHeader(string text, bool open)
+    internal static StackPanel TreeHeader(string text, bool open)
     {
         var panel = new StackPanel { Orientation = Orientation.Horizontal };
         panel.Children.Add(new Image

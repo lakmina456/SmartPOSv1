@@ -342,9 +342,10 @@ public sealed class BillingViewModel : ObservableObject
         var product = _catalog.FindByBarcode(text);
         if (product is null)
         {
-            // Invoice Settings > "Warn when item not found on POS Main" (inv.warn_not_found, on by default):
-            // a modal Information box, then the scanned text stays in the Barcode box, selected, for the next scan.
-            ItemNotFound($"Item with barcode \"{text}\" not found.");
+            // Invoice Settings > "Warn when item not found on POS Main" (inv.warn_not_found, on by default): the original asks
+            // Yes / No whether to add the item (live 21 Dec 2026); Yes opens Add New Item with this barcode. Either way the
+            // scanned text stays in the Barcode box, selected, for the next scan.
+            BarcodeNotFound(text);
             return;
         }
         BarcodeText = "";
@@ -663,7 +664,7 @@ public sealed class BillingViewModel : ObservableObject
             return;
         }
         var linesBeforeTax = Lines.Sum(l => l.BaseTotal);
-        var result = _dialogs.SpotDiscount(LinesTotal, linesBeforeTax, SelectedLine, _invoiceDiscount);
+        var result = _dialogs.SpotDiscount(LinesTotal, linesBeforeTax, SelectedLine, _invoiceDiscount, LoginService.SpotDiscountLimit(_store, LoginName));
         if (result is not null)
         {
             if (result.ForInvoice)
@@ -712,9 +713,7 @@ public sealed class BillingViewModel : ObservableObject
             Notify("There is no item in invoice.");
             return;
         }
-        var byUnit = Lines.GroupBy(l => l.Product.Unit)
-            .Select(g => $"{g.Key} : {g.Sum(l => l.Quantity):0.###}  ({g.Count()} line{(g.Count() == 1 ? "" : "s")})");
-        _dialogs.Info("Quantity Total", string.Join("\n", byUnit));
+        _dialogs.ShowQuantityDrillDown(Lines.ToList());
         RequestEntryFocus();
     }
 
@@ -1384,7 +1383,30 @@ public sealed class BillingViewModel : ObservableObject
         RequestEntryFocus();
     }
 
-    /// <summary>Unknown barcode or search code: status text always, plus the Information box when inv.warn_not_found is on.</summary>
+    private void BarcodeNotFound(string barcode)
+    {
+        SetError($"Item with barcode \"{barcode}\" not found.");
+        if (_store.Settings.Flag("inv.warn_not_found")
+            && _dialogs.Ask("Information", $"Item not found with barcode \"{barcode}\". Do you want to add this item ?",
+                MessageKind.Question, 0, "Yes", "No") == 0)
+        {
+            if (!LoginService.CanOpenSetUp(_store, LoginName))
+                _dialogs.Info("Error", "You do not have access to Set-Up.");
+            else
+            {
+                var context = new SetUpContext(_catalog, _store, _dialogs, _register, _setUpLayout);
+                if (_dialogs.AddItemForBarcode(context, barcode) is { } item)
+                {
+                    OnPropertyChanged(nameof(Products));
+                    OnPropertyChanged(nameof(ProductCategories));
+                    SetStatus($"Item {item.Name} ({item.Barcode}) created.");
+                }
+            }
+        }
+        SelectEntryTextRequested?.Invoke(this, EventArgs.Empty);
+    }
+
+    /// <summary>Unknown search code: status text always, plus the Information box when inv.warn_not_found is on.</summary>
     private void ItemNotFound(string message)
     {
         SetError(message);

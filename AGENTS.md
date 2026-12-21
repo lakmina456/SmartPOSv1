@@ -112,7 +112,8 @@ It was re-measured against `HDPOS_Investigation/screenshots/01_Main_Billing_Scre
   Show Tax Definition (`TaxDefinitionWindow`), View Ledger (`ViewLedgerWindow`),
   Sales Return Manager (`SalesReturnManagerWindow`; New and View return reuse `CompositeSalesReturnWindow` modes),
   Receive Payment (`ReceivePaymentWindow`), Pay Now (`PayNowWindow`), Returnable Amount (`ReturnableAmountWindow`),
-  Customer Manager picker (`CustomerManagerWindow`), Select Item With Batch (`BatchPickerWindow`).
+  Customer Manager picker (`CustomerManagerWindow`), Select Item With Batch (`BatchPickerWindow`),
+  Sales Invoice Quantity Drill Down (`QuantityDrillDownWindow`, opened by the Quantity Total link when the invoice has a line).
 - Set-Up (`06_SetUp_Hub`) is a maximized window (`SetUpWindow`, not a `DialogBase`) that hosts pages
   (`ISetUpPage`: `ItemManagerView`, `GrnManagerView`, `SetUpPlaceholderView` for unbuilt functions) beside the
   side functions tool bar (`Models/SetUpModule.cs`, reorder in `SetupReorderWindow`). Shared state goes through
@@ -209,3 +210,15 @@ Test the original software first, then apply the findings to this project:
    full-screen capture: the user works on the same machine, and global input goes into their other apps.
    Posted mouse clicks do not reach WPF, so ask before you drive the real mouse. If you cannot test an
    action, report it as untested.
+
+## 8. Test logins (SmartPOS on this PC)
+
+Use these when a QA or automation run needs to sign in to SmartPOS (the Login window, Switch User):
+
+- **Admin** password: `Admin#2026`
+- **Admin recovery code** (one-time reset code from first Onboard): `NUJZ-XYPQ-8J6F`
+- **kasun** password: `Kasun#2026`
+
+Rules: type them only into the SmartPOS window. Never put them in screenshots, report files, commit messages,
+logs or any request to an outside service. If the Admin password is changed or the recovery code is used,
+update this section. The original HDPOS app has no login screen on this PC (it opens straight on billing).

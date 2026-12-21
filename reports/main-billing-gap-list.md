@@ -76,6 +76,6 @@ Full rows in `reports/reference-docs2-full-gap-list.md`. Billing-screen items (M
 - D2-020 Start Cash Register dialog and denomination link differ (WRONG_SCREEN).
 - D2-021 Wrong-password, reset and change-password prompts differ in wording and steps (PARTIAL).
 - D2-362 Employee spot-discount limit is stored but never checked at Spot Discount OK (SETTING_DEAD; deep pass).
-- D2-363 Item-not-found box: original title "Item Not Found.", text 'Item "<code>" not found!', button "OK (F8)" (PARTIAL; deep pass).
+- D2-363 Item-not-found box: live original 2026-12-21 shows Information `Item not found with barcode "<code>". Do you want to add this item ?` Yes/No. SmartPOS shows Information `Item with barcode "<code>" not found.` OK. The PDF "Item Not Found." / OK (F8) text is not what this install does (PARTIAL).
 - D2-365 Admin password start-up prompt should ask Yes / No and open Password Change (PARTIAL; deep pass).
 - D2-364 (Pay Now) Additional Charges and Additional Tax are missing although the settings exist (SETTING_DEAD; deep pass).

@@ -33,10 +33,14 @@ public partial class ItemFormWindow : DialogBase
     private string _description = "";
     private string _websiteDescription = "";
 
-    public ItemFormWindow(SetUpContext context, Product? item, ItemFormMode mode)
+    /// <summary>Barcode scanned on billing that matched no item (Add mode): the form opens with it instead of the next code.</summary>
+    private readonly string? _presetBarcode;
+
+    public ItemFormWindow(SetUpContext context, Product? item, ItemFormMode mode, string? presetBarcode = null)
     {
         InitializeComponent();
         _context = context;
+        _presetBarcode = presetBarcode;
         _original = item;
         _mode = mode;
         _flagBoxes = new()
@@ -94,7 +98,7 @@ public partial class ItemFormWindow : DialogBase
         _ownBarcode = false;
         BarcodeBox.IsReadOnly = true;
         BarcodeBox.Background = System.Windows.Media.Brushes.Gainsboro;
-        BarcodeBox.Text = p?.Barcode ?? Catalog.NextCode();
+        BarcodeBox.Text = p?.Barcode ?? _presetBarcode ?? Catalog.NextCode();
         NameBox.Text = p?.Name ?? "";
         _groupName = p?.GroupName ?? "";
         _groupNameTyped = p is not null && p.GroupName.Length > 0 && p.GroupName != p.Name;
@@ -225,7 +229,7 @@ public partial class ItemFormWindow : DialogBase
             BarcodeBox.Focus();
             BarcodeBox.SelectAll();
         }
-        else BarcodeBox.Text = _original?.Barcode ?? Catalog.NextCode();
+        else BarcodeBox.Text = _original?.Barcode ?? _presetBarcode ?? Catalog.NextCode();
     }
 
     /// <summary>The two radio buttons share one box: Item Description, or Item Description For Website.</summary>
