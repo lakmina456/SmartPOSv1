@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-21, E-086.
+Last updated: 2026-12-21, E-087.
 
 - **Doc2 live check (E-084, E-085):** Top 20 + D2-362–D2-365 checked on the live original and SmartPOS. Report `reports/doc2-live-check/LIVE_CHECK.md`. D2-363 gap text corrected to the live original Yes/No add prompt. Access Rights stopped on request; D2-022 stays open. Wave 1 not started. Next recommended slice, only when the user says go: D2-001, D2-363, D2-021, D2-365, then D2-362. App code unchanged. Original still has the unsaved test invoice line; SmartPOS test invoice was cancelled. Both apps left running.
 
@@ -174,6 +174,18 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Other-AI zip is a snapshot (E-081):** `new_finding` zips contain a full SmartPOS tree plus the finished Doc2 audit. Copy the findings and the four reports. Do not unpack the zip over this repo: app source matches after newline normalisation, and `AGENT_LOG.md` inside the zip uses E-079 / E-080 for the other AI's audit, which already mean the branch split here.
 
 ## Entries (newest first)
+
+### E-087  2026-12-21  Claude Code (Opus 5.5)  Original Daily Sales Drill Down opened live; D2-020 Start Cash Register built
+
+- **Original, live (user approved the real mouse and one tool-strip change):**
+  - Set-Up tiles open only with a real mouse click (posted clicks and MSAA do nothing). Used `SetCursorPos` + `mouse_event`, cursor put back. Daily Sales Drill Down opened: same captions and order as tutorial D667 and as SmartPOS. The tree lists every catalogue category even with no sales; the tiles are greyed with no item row.
+  - Manage Tool Strip: added Start Cash Register, Apply, then removed it and Apply again. The final strip is the same 14 tiles as before (checked).
+  - Start Cash Register with a line on the invoice: Information `Invoice is in progress, you cannot start cash register.` On an empty invoice: Information `You will have to set master cash register for <location>` (this install has no master register), so the Start dialog itself was **not** reached. Its layout is from tutorial D684 p3.
+  - To get an empty invoice I cancelled the original's old unsaved test line (F10, Yes). Nothing was saved.
+  - The original was left on billing, empty invoice, restored (not minimized).
+- **SmartPOS (code):** `DailySalesDrillDownWindow` tree now lists all catalogue categories. New `Views/StartCashRegisterWindow` (Cash Register, Add Opening Balance, Select Denomination link with counts like `100(2); 50(2);`, Save, Cancel). `CurrencyDenominationsWindow.Summary`. Billing tool-strip `start_register` now runs `BillingViewModel.StartCashRegister`: refuses with a bill in progress (original text), refuses without a master (original text; SmartPOS's master is `IsMain`, the original's "Is Main Cash Register" / `IsMasterCashRegister`), and saves a cash transfer from the master to this register. The master register itself is refused with a SmartPOS message (original behaviour unknown). End / Open Cash Register still open the sessions page.
+- **Verified:** `dotnet build` 0 errors, 0 warnings. SmartPOS live (button added through Manage Tool Strip, in memory only): master refusal and invoice-in-progress refusal both shown.
+- **NOT checked:** the Start dialog and its Save in SmartPOS. This DB has one register (Admin's, the master), so testing needs a second register. The original's Start dialog with a master set.
 
 ### E-086  2026-12-21  Claude Code (Opus 5.5)  D2-002 Daily Sales Drill Down built; D2-020 blocked on the original
 

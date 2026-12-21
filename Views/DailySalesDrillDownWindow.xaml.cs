@@ -19,7 +19,7 @@ public sealed record SalesDrillRow(string Name, string Category, string Brand, d
 }
 
 /// <summary>
-/// Daily Sales Drill Down (tutorial D667), opened from Set-Up > Daily Sales. The Default category tree is All, the categories,
+/// Daily Sales Drill Down (tutorial D667; window opened live in the original on 21 Dec 2026), opened from Set-Up > Daily Sales. The Default category tree is All, the categories,
 /// and the brands under each category (the original's next user-field level). "Show Next level" lists the children of the node
 /// picked; a brand, or "Show Items Under Selected Group", lists the items. View Details reloads for the business location and
 /// dates; Time Range adds times to the dates (12:00 AM to 11:59 PM by default). View Sales Invoices / View Sales Returns list
@@ -98,10 +98,11 @@ public partial class DailySalesDrillDownWindow : DialogBase
     {
         CategoryTree.Items.Clear();
         var root = new TreeViewItem { Header = StockDrillDownWindow.TreeHeader(AllNode, open: true), Tag = AllNode, IsExpanded = true };
-        foreach (var category in _sales.GroupBy(s => s.Category).OrderBy(g => g.Key))
+        // Live original (21 Dec 2026): the tree lists every category of the catalogue, sold or not; the grid lists only sales.
+        foreach (var category in _store.Catalog.All().GroupBy(p => p.Category).Where(g => g.Key.Length > 0).OrderBy(g => g.Key))
         {
             var node = new TreeViewItem { Header = StockDrillDownWindow.TreeHeader(category.Key, open: false), Tag = category.Key };
-            foreach (var brand in category.Select(s => s.Brand).Where(b => b.Length > 0).Distinct().Order())
+            foreach (var brand in category.Select(p => p.Brand).Where(b => b.Length > 0).Distinct().Order())
                 node.Items.Add(new TreeViewItem { Header = StockDrillDownWindow.TreeHeader(brand, open: false), Tag = (category.Key, brand) });
             root.Items.Add(node);
         }

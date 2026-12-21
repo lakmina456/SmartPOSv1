@@ -78,9 +78,16 @@ public sealed class CurrencyDenominationsWindow : DialogBase
 
     public decimal Total { get; private set; }
 
+    /// <summary>The counts entered, as the reference shows them beside Select Denomination: "100(2); 50(2); 5(10);".</summary>
+    public string Summary { get; private set; } = "";
+
     protected override void Accept()
     {
         Total = ComputeTotal();
+        Summary = string.Concat(_rows
+            .Select(r => (r.Value, Count: int.TryParse(r.Qty.Text.Trim(), NumberStyles.Integer, CultureInfo.CurrentCulture, out var n) ? n : 0))
+            .Where(r => r.Count > 0)
+            .Select(r => $"{r.Value.ToString("0.##", CultureInfo.CurrentCulture)}({r.Count}); "));
         DialogResult = true;
     }
 

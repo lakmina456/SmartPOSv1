@@ -3,8 +3,7 @@
               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
               xmlns:v="clr-namespace:SmartPOSv1.Views"
               Title="Daily Sales Drill Down" Width="1100" Height="720" SizeToContent="Manual" ResizeMode="CanResize" FontSize="11">
-    <!-- Reference: tutorial D667 p2-p4 (Set-Up > Daily Sales > Daily Sales Drill Down). The original's own window was not opened
-         live: its Set-Up tiles do not answer posted clicks. Tiles View Sales Invoices / View Sales Returns, Select Category Tree,
+    <!-- Reference: tutorial D667 p2-p4 and the live original (21 Dec 2026, opened with the real mouse; same captions and order). Tiles View Sales Invoices / View Sales Returns, Select Category Tree,
          Select Business Location, Time Range, From, To, View Details, Total Amount, path, radios, search, grid. -->
     <v:DialogBase.Resources>
         <Style x:Key="DrillCell" TargetType="TextBlock" BasedOn="{StaticResource WrapCell}">

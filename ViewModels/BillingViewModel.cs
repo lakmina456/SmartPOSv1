@@ -746,6 +746,52 @@ public sealed class BillingViewModel : ObservableObject
         RequestEntryFocus();
     }
 
+    /// <summary>
+    /// Start Cash Register tool-strip button (tutorial D684, refusals checked live 21 Dec 2026): refused while a bill is in
+    /// progress; otherwise asks the opening balance and moves it from the location's main (master) cash register to this one,
+    /// as a cash transfer.
+    /// </summary>
+    private void StartCashRegister()
+    {
+        if (HasLines)
+        {
+            Notify("Invoice is in progress, you cannot start cash register.");
+            return;
+        }
+        var master = Location.Registers.FirstOrDefault(r => r.IsMain);
+        if (master is null)
+        {
+            Notify($"You will have to set master cash register for {Location.ShopName}");
+            return;
+        }
+        if (ReferenceEquals(master, _register))
+        {
+            Notify($"{_register.Name} is the master cash register of {Location.ShopName}. Start Cash Register adds an opening balance to another cash register.");
+            return;
+        }
+        if (_dialogs.StartCashRegister(_register.Name) is not { } amount)
+        {
+            RequestEntryFocus();
+            return;
+        }
+        if (amount == 0)
+        {
+            SetStatus($"{_register.Name} started with no opening balance.");
+            RequestEntryFocus();
+            return;
+        }
+        try
+        {
+            var documentNo = _store.SaveCashTransfer(master, _register, amount, []);
+            SetStatus($"{_register.Name} started with {amount:N2} from {master.Name} (cash transfer {documentNo}).");
+        }
+        catch (InvalidOperationException ex)
+        {
+            _dialogs.Info("Information", ex.Message);
+        }
+        RequestEntryFocus();
+    }
+
     /// <summary>Save &amp; Print of Add New Cash Transfer: the transfer slip on the default printer.</summary>
     private bool PrintCashTransfer(string documentNo, Views.CashTransfer transfer)
     {
@@ -878,7 +924,8 @@ public sealed class BillingViewModel : ObservableObject
             "time_token" => Page("time_token"),
             "time_in_out" => Page("time_in_out"),
             "stock_transfer" => Page("transfer_stock"),
-            "start_register" or "end_register" or "open_register" => Page("cr_sessions"),
+            "start_register" => new RelayCommand(StartCashRegister),
+            "end_register" or "open_register" => Page("cr_sessions"),
             "add_notes" => Page("notes"),
             "add_label" => Page("labels"),
             _ => NotBuiltCommand,

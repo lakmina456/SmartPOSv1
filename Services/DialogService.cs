@@ -58,6 +58,13 @@ public sealed class DialogService
         return form.Saved.Count > 0 ? form.Saved[^1] : null;
     }
 
+    /// <summary>Start Cash Register: the opening balance entered, or null when cancelled.</summary>
+    public decimal? StartCashRegister(string registerName)
+    {
+        var dialog = new StartCashRegisterWindow(registerName);
+        return ShowModal(dialog) == true ? dialog.Amount : null;
+    }
+
     public void ShowQuantityDrillDown(IReadOnlyList<InvoiceLine> lines) => ShowModal(new QuantityDrillDownWindow(lines));
 
     public decimal? EnterQuantity(InvoiceLine line)
