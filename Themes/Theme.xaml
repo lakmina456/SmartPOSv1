@@ -11,6 +11,9 @@
     <FontFamily x:Key="UiFont">Microsoft Sans Serif, Tahoma, Arial</FontFamily>
     <FontFamily x:Key="ButtonFont">Arial</FontFamily>
     <FontFamily x:Key="GridFont">Verdana</FontFamily>
+    <!-- Message boxes (Information / Error / Confirm): Verdana 8.25pt (11px) with a 13px line pitch, measured on the live
+         original (live_parity/D2-363: two strings match to the pixel) -->
+    <FontFamily x:Key="MessageFont">Verdana</FontFamily>
     <FontFamily x:Key="IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
     <!-- Window.Icon must be a PNG: BitmapImage on .ico often picks the 16x16 frame and the
          taskbar shows a tiny blurry cart. Assets/app.ico stays as ApplicationIcon for the EXE. -->

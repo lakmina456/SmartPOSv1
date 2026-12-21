@@ -1056,14 +1056,15 @@ public sealed class BillingViewModel : ObservableObject
 
     private void PickHeldInvoice()
     {
-        if (_store.HeldInvoices.Count == 0)
-        {
-            Notify("There are no held invoices.", "Error");
-            return;
-        }
+        // The invoice-in-progress check comes first, even with no held invoices (live original, live_parity/D2-363).
         if (HasLines)
         {
             Notify("There is already an invoice in progress. Please cancel or hold the current invoice before picking another held invoice.", "Error");
+            return;
+        }
+        if (_store.HeldInvoices.Count == 0)
+        {
+            Notify("There are no held invoices.", "Error");
             return;
         }
 
@@ -1433,8 +1434,9 @@ public sealed class BillingViewModel : ObservableObject
     private void BarcodeNotFound(string barcode)
     {
         SetError($"Item with barcode \"{barcode}\" not found.");
+        // Two lines, broken after the barcode, as in the live original (D2-363).
         if (_store.Settings.Flag("inv.warn_not_found")
-            && _dialogs.Ask("Information", $"Item not found with barcode \"{barcode}\". Do you want to add this item ?",
+            && _dialogs.Ask("Information", $"Item not found with barcode \"{barcode}\".\nDo you want to add this item ?",
                 MessageKind.Question, 0, "Yes", "No") == 0)
         {
             if (!LoginService.CanOpenSetUp(_store, LoginName))

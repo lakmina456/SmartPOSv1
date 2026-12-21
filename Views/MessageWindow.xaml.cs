@@ -28,9 +28,26 @@ public partial class MessageWindow : Window
         MessageText.Text = message;
         // Callers that only pass a title of "Error" get the reference's Error box (no icon).
         if (kind == MessageKind.Info && title == "Error") kind = MessageKind.Error;
-        if (kind == MessageKind.Plain) MessageText.FontWeight = FontWeights.Bold;
+        // The Plain box (Change Business Location Warning Message, button_audit 02/014) is a form of its own in the original:
+        // app icon and close button, bold Microsoft Sans Serif 8.25pt text, buttons 73 wide or 100 for a long caption
+        // (73 / 100 / 73 for Hold Invoice / Cancel Invoice / Do Nothing), all measured on the capture.
+        var plain = kind == MessageKind.Plain;
+        if (plain)
+        {
+            MessageText.FontWeight = FontWeights.Bold;
+            WindowStyle = WindowStyle.SingleBorderWindow;
+            SetResourceReference(FontFamilyProperty, "UiFont");
+            FontSize = 11;
+            ((FrameworkElement)Content).Margin = new Thickness(22, 14, 22, 8);
+            ButtonPanel.Margin = new Thickness(0, 25, 0, 0);
+        }
         IconImage.Source = SystemIcon(kind);
-        if (IconImage.Source is null) IconImage.Visibility = Visibility.Collapsed;
+        if (IconImage.Source is null)
+        {
+            IconImage.Visibility = Visibility.Collapsed;
+            // Without an icon the original's text starts 8 px in (button_audit 01/004, measured).
+            if (!plain) MessageText.Margin = new Thickness(3, 0, 1, 0);
+        }
 
         var accessKeys = new Dictionary<Key, Button>();
         for (var i = 0; i < buttons.Count; i++)
@@ -45,12 +62,34 @@ public partial class MessageWindow : Window
                 IsDefault = i == defaultIndex,
                 IsCancel = buttons.Count == 1,
             };
+            button.Height = 21;
+            if (plain)
+            {
+                button.MinWidth = 0;
+                button.Width = caption.Length > 12 ? 100 : 73;
+                button.Margin = new Thickness(4, 0, 4, 0);
+                button.Padding = new Thickness(0);
+            }
+            else
+            {
+                button.MinWidth = 0;
+                button.Width = 62;
+                button.Margin = new Thickness(3.5, 0, 3.5, 0);
+                button.Padding = new Thickness(0);
+            }
             button.Click += (_, _) => { Choice = index; DialogResult = true; };
             ButtonPanel.Children.Add(button);
             if (caption == "Yes") accessKeys[Key.Y] = button;
             if (caption == "No") accessKeys[Key.N] = button;
             if (i == defaultIndex) Loaded += (_, _) => button.Focus();
         }
+
+        // The original's boxes have no system menu: no icon and no close button in the caption (Esc still answers).
+        if (!plain) SourceInitialized += (_, _) =>
+        {
+            var hwnd = new WindowInteropHelper(this).Handle;
+            SetWindowLong(hwnd, GwlStyle, GetWindowLong(hwnd, GwlStyle) & ~WsSysMenu);
+        };
 
         Loaded += (_, _) =>
         {
@@ -101,6 +140,14 @@ public partial class MessageWindow : Window
     }
 
     // ---- The classic Windows icons (not Segoe MDL2, which older Windows lacks; ui-review 5.7) ----
+
+    private const int GwlStyle = -16, WsSysMenu = 0x00080000;
+
+    [DllImport("user32.dll")]
+    private static extern int GetWindowLong(IntPtr hwnd, int index);
+
+    [DllImport("user32.dll")]
+    private static extern int SetWindowLong(IntPtr hwnd, int index, int value);
 
     private const int IdiQuestion = 32514, IdiExclamation = 32515, IdiAsterisk = 32516;
 

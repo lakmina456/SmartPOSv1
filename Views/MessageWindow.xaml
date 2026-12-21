@@ -1,15 +1,21 @@
 <Window x:Class="SmartPOSv1.Views.MessageWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Style="{StaticResource DialogWindow}" WindowStartupLocation="CenterOwner" MinWidth="200" MaxWidth="640">
-    <!-- Reference: button_audit 01/001 (Information), 01/004 (Error), 02/007 (Confirm), 02/014 (in-progress warning).
-         Regular text beside the classic Windows icon, a compact box sized to the text, buttons centred under it. -->
-    <StackPanel Margin="12,14,14,10">
+        Style="{StaticResource DialogWindow}" WindowStyle="ToolWindow" WindowStartupLocation="CenterOwner" MinWidth="190" MaxWidth="900"
+        FontFamily="{StaticResource MessageFont}" FontSize="11">
+    <!-- Reference: button_audit 01/001 (Information), 01/004 (Error), 02/007 (Confirm), 02/014 (in-progress warning),
+         live_parity/D2-363. Small caption with no icon and no close button, Verdana 11px text beside the classic Windows
+         icon, a compact box sized to the text, 62 x 21 buttons centred under it. -->
+    <!-- Offsets measured on the live captures: text 51 px from the left and 12 px under the caption, buttons 27 px under
+         the text (the icon may hang below the text and does not push the buttons down). -->
+    <StackPanel Margin="5,9,28,10">
         <DockPanel>
-            <Image x:Name="IconImage" DockPanel.Dock="Left" Width="32" Height="32" Margin="0,0,10,0" VerticalAlignment="Top"
+            <!-- Negative margins: the icon takes no height (a one-line message gives a short box) and sits centred on the
+                 text, 6 px low, as in the original. -->
+            <Image x:Name="IconImage" DockPanel.Dock="Left" Width="32" Height="32" Margin="0,-38,13,-50" VerticalAlignment="Center"
                    RenderOptions.BitmapScalingMode="NearestNeighbor"/>
-            <TextBlock x:Name="MessageText" TextWrapping="Wrap" VerticalAlignment="Center" LineHeight="17"/>
+            <TextBlock x:Name="MessageText" TextWrapping="Wrap" VerticalAlignment="Top" LineHeight="13" LineStackingStrategy="BlockLineHeight"/>
         </DockPanel>
-        <StackPanel x:Name="ButtonPanel" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,14,0,0"/>
+        <StackPanel x:Name="ButtonPanel" Orientation="Horizontal" HorizontalAlignment="Center" Margin="23,25,0,0"/>
     </StackPanel>
 </Window>
