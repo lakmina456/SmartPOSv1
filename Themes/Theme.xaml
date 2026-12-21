@@ -27,6 +27,9 @@
     <SolidColorBrush x:Key="KeyHintBrush" Color="#9A9A9A"/>
     <SolidColorBrush x:Key="LinkBrush" Color="#0000EE"/>
     <SolidColorBrush x:Key="InputBorderBrush" Color="#ABADB3"/>
+    <!-- Active filter-mode tile in Set-Up > Items (pale blue frame, D668) -->
+    <SolidColorBrush x:Key="ActiveModeFrameBrush" Color="#7EB4EA"/>
+    <SolidColorBrush x:Key="ActiveModeBackBrush" Color="#DCEBFA"/>
     <SolidColorBrush x:Key="InputFocusBrush" Color="#0078D7"/>
     <SolidColorBrush x:Key="InputFocusBackBrush" Color="#FFFDE7"/>
     <SolidColorBrush x:Key="ReadOnlyBackBrush" Color="#F0F0F0"/>

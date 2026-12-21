@@ -42,6 +42,13 @@
             <Setter Property="MaxHeight" Value="84"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
         </Style>
+        <!-- Frame round a filter-mode tile: pale blue on the active mode (D668 deep pass) -->
+        <Style x:Key="ModeFrame" TargetType="Border">
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Margin" Value="0,0,1,0"/>
+        </Style>
         <Style x:Key="FilterHeading" TargetType="TextBlock">
             <Setter Property="Margin" Value="9,8,0,2"/>
         </Style>
@@ -100,37 +107,110 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <!-- ===== Filter panel (x 150-357 in the reference) ===== -->
+            <!-- ===== Filter panel (x 150-357 in the reference). Five modes (D668 p1-p5): Show Categories List, Show Filter
+                 (the default, 0053), Show Categories Tree, Show Categories by Level, Show Collection List. The active
+                 mode's tile has a pale blue frame. Only the active mode filters the items. ===== -->
             <DockPanel x:Name="FilterPanel" Grid.Column="0" Margin="0,10,6,6">
-                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Height="40" Margin="18,0,0,0">
-                    <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/cm_list.png" Tag="/Assets/Toolbar/cm_list_off.png" ToolTip="Show Items Of Ticked Filters" Click="ApplyFilters_Click"/>
-                    <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/cm_filter.png" Tag="/Assets/Toolbar/cm_filter_off.png" ToolTip="Filter Items Like The Selected Item" Click="FilterLikeSelected_Click"/>
-                    <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/cm_tree.png" Tag="/Assets/Toolbar/cm_tree_off.png" ToolTip="Category Manager" Click="Categories_Click"/>
-                    <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/cm_filters.png" Tag="/Assets/Toolbar/cm_filters_off.png" ToolTip="Show All Filter Lists" Click="ExpandFilters_Click"/>
-                    <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/cm_collapse.png" Tag="/Assets/Toolbar/cm_collapse_off.png" ToolTip="Collapse Filter Lists" Click="CollapseFilters_Click"/>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Height="40" Margin="16,0,0,0">
+                    <Border x:Name="ListModeFrame" Style="{StaticResource ModeFrame}">
+                        <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/cm_list.png" Tag="/Assets/Toolbar/cm_list_off.png" ToolTip="Show Categories List" Click="ListMode_Click"/>
+                    </Border>
+                    <Border x:Name="FilterModeFrame" Style="{StaticResource ModeFrame}">
+                        <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/cm_filter.png" Tag="/Assets/Toolbar/cm_filter_off.png" ToolTip="Show Filter" Click="FilterMode_Click"/>
+                    </Border>
+                    <Border x:Name="TreeModeFrame" Style="{StaticResource ModeFrame}">
+                        <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/cm_tree.png" Tag="/Assets/Toolbar/cm_tree_off.png" ToolTip="Show Categories Tree" Click="TreeMode_Click"/>
+                    </Border>
+                    <Border x:Name="LevelModeFrame" Style="{StaticResource ModeFrame}">
+                        <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/cm_filters.png" Tag="/Assets/Toolbar/cm_filters_off.png" ToolTip="Show Categories by Level" Click="LevelMode_Click"/>
+                    </Border>
+                    <Border x:Name="CollectionModeFrame" Style="{StaticResource ModeFrame}">
+                        <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/cm_collapse.png" Tag="/Assets/Toolbar/cm_collapse_off.png" ToolTip="Show Collection List" Click="CollectionMode_Click"/>
+                    </Border>
                 </StackPanel>
-                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="9,8,0,0">
-                    <Button Style="{StaticResource MiniTile}" Content="/Assets/Toolbar/im_small_refresh.png" ToolTip="Refresh Filter Lists" Click="RefreshFilters_Click"/>
-                    <Button Style="{StaticResource MiniTile}" Content="/Assets/Toolbar/im_small_clear.png" Margin="4,0,0,0" ToolTip="Clear Every Tick" Click="ClearFilters_Click"/>
-                </StackPanel>
-                <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <StackPanel>
-                        <TextBlock Style="{StaticResource FilterHeading}" Text="Category"/>
-                        <ListBox x:Name="CategoryList" Style="{StaticResource FilterList}" Height="108" Margin="9,0,24,0"/>
-                        <TextBlock Style="{StaticResource FilterHeading}" Text="Brand"/>
-                        <ListBox x:Name="BrandList" Style="{StaticResource FilterList}" Height="154" Margin="9,0,24,0"/>
-                        <TextBlock Style="{StaticResource FilterHeading}" Text="Type"/>
-                        <ListBox x:Name="TypeList" Style="{StaticResource FilterList}" Height="154" Margin="9,0,24,0"/>
-                    </StackPanel>
-                </ScrollViewer>
+                <Border BorderThickness="1" Margin="2,6,0,0" BorderBrush="{StaticResource PanelBorderBrush}">
+                    <Grid>
+                        <!-- Show Categories List: Show All (ticked = every item), category search, the category list -->
+                        <DockPanel x:Name="ListPane" Visibility="Collapsed">
+                            <TextBlock DockPanel.Dock="Top" Text="Categories" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                            <CheckBox x:Name="ShowAllCheck" DockPanel.Dock="Top" Content="Show All" IsChecked="True" Margin="6,6,0,0" Click="ModeSelection_Changed"/>
+                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="6,6,0,6" Height="20">
+                                <TextBox x:Name="CategorySearchBox" Width="150" Style="{StaticResource FormBox}" KeyDown="CategorySearchBox_KeyDown"/>
+                                <Button Content="Search" Width="60" Margin="4,0,0,0" Style="{StaticResource WinButton}" Click="CategorySearch_Click"/>
+                            </StackPanel>
+                            <ListBox x:Name="CategoryPickList" Margin="6,0,6,6" BorderBrush="#828790" SelectionChanged="ModeSelection_Changed"/>
+                        </DockPanel>
+
+                        <!-- Show Filter: Refresh Filters / Unselect All, then one ticked list per field (ANDed) -->
+                        <DockPanel x:Name="FilterPane">
+                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="6,6,0,0">
+                                <Button Style="{StaticResource MiniTile}" Content="/Assets/Toolbar/im_small_refresh.png" ToolTip="Refresh Filters" Click="RefreshFilters_Click"/>
+                                <Button Style="{StaticResource MiniTile}" Content="/Assets/Toolbar/im_small_clear.png" Margin="4,0,0,0" ToolTip="Unselect All" Click="ClearFilters_Click"/>
+                            </StackPanel>
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource FilterHeading}" Text="Category"/>
+                                    <ListBox x:Name="CategoryList" Style="{StaticResource FilterList}" Height="108" Margin="6,0,18,0"/>
+                                    <TextBlock Style="{StaticResource FilterHeading}" Text="Brand"/>
+                                    <ListBox x:Name="BrandList" Style="{StaticResource FilterList}" Height="154" Margin="6,0,18,0"/>
+                                    <TextBlock Style="{StaticResource FilterHeading}" Text="Type"/>
+                                    <ListBox x:Name="TypeList" Style="{StaticResource FilterList}" Height="154" Margin="6,0,18,0"/>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </DockPanel>
+
+                        <!-- Show Categories Tree: Select Category Tree (Default) + ... + Apply, then All > category > brand -->
+                        <DockPanel x:Name="TreePane" Visibility="Collapsed">
+                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="6,6,0,6" Height="20">
+                                <TextBlock Text="Select Category Tree :" VerticalAlignment="Center"/>
+                                <TextBox Text="Default" Width="70" Margin="4,0,0,0" IsReadOnly="True" Style="{StaticResource FormBox}"/>
+                                <Button Content="..." Width="22" Margin="2,0,0,0" Style="{StaticResource WinButton}" ToolTip="SmartPOS has one category tree (Default)" IsEnabled="False"/>
+                                <Button Content="Apply" Width="44" Margin="4,0,0,0" Style="{StaticResource WinButton}" Click="TreeApply_Click"/>
+                            </StackPanel>
+                            <TreeView x:Name="CategoryTreeView" Margin="6,0,6,6" BorderBrush="#828790" SelectedItemChanged="CategoryTreeView_SelectedItemChanged"/>
+                        </DockPanel>
+
+                        <!-- Show Categories by Level: multi-select lists (Ctrl / Shift click); lists AND, entries in a list OR -->
+                        <DockPanel x:Name="LevelPane" Visibility="Collapsed">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource FilterHeading}" Text="Category"/>
+                                    <ListBox x:Name="LevelCategoryList" SelectionMode="Extended" Height="190" Margin="6,0,18,0" BorderBrush="#828790" SelectionChanged="ModeSelection_Changed"/>
+                                    <TextBlock Style="{StaticResource FilterHeading}" Text="Type"/>
+                                    <ListBox x:Name="LevelTypeList" SelectionMode="Extended" Height="190" Margin="6,0,18,0" BorderBrush="#828790" SelectionChanged="ModeSelection_Changed"/>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </DockPanel>
+
+                        <!-- Show Collection List: Collections, search + Search + ! + ->, the item collections, Total Records -->
+                        <DockPanel x:Name="CollectionPane" Visibility="Collapsed">
+                            <TextBlock DockPanel.Dock="Top" Text="Collections" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,4,8" Height="20">
+                                <TextBox x:Name="CollectionSearchBox" Width="110" Style="{StaticResource FormBox}" KeyDown="CollectionSearchBox_KeyDown"/>
+                                <Button Content="Search" Width="56" Margin="4,0,0,0" Style="{StaticResource WinButton}" Click="CollectionSearch_Click"/>
+                                <Button Content="!" Width="17" Margin="4,0,0,0" Style="{StaticResource WinButton}" ToolTip="Show all collections" Click="CollectionReset_Click"/>
+                                <Button Content="-&gt;" Width="21" Margin="4,0,0,0" Style="{StaticResource WinButton}" ToolTip="Next collection" Click="CollectionNext_Click"/>
+                            </StackPanel>
+                            <TextBlock x:Name="CollectionRecordsText" DockPanel.Dock="Bottom" HorizontalAlignment="Center" Margin="0,4"/>
+                            <DataGrid x:Name="CollectionGrid" Style="{StaticResource HdListGrid}" FontSize="12" ColumnHeaderHeight="36" Margin="2,0"
+                                      SelectionChanged="ModeSelection_Changed">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Collection Name" Width="120" Binding="{Binding Name}" SortDirection="Ascending"/>
+                                    <DataGridTextColumn Header="Description" Width="110" Binding="{Binding Description}"/>
+                                    <DataGridTextColumn Header="Display Index" Width="60" Binding="{Binding DisplayIndex}"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </Grid>
+                </Border>
             </DockPanel>
 
             <!-- ===== Item list ===== -->
             <DockPanel Grid.Column="1" Margin="0,10,4,0">
                 <Grid DockPanel.Dock="Top" Height="40">
                     <StackPanel Orientation="Horizontal">
-                        <Button x:Name="PanelTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/cm_back.png" Tag="/Assets/Toolbar/cm_back_off.png" ToolTip="Hide Filter Panel" Click="TogglePanel_Click"/>
-                        <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_tiles_view.png" Tag="/Assets/Toolbar/im_tiles_view_off.png" ToolTip="Show Items As Tiles" Click="ShowAsTiles_Click"/>
+                        <Button x:Name="PanelTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/cm_back.png" Tag="/Assets/Toolbar/cm_back_off.png" ToolTip="Hide Filters" Click="TogglePanel_Click"/>
+                        <Button x:Name="ViewTile2" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_tiles_view.png" Tag="/Assets/Toolbar/im_tiles_view_off.png" ToolTip="Show Picture View" Click="TogglePictureView_Click"/>
                     </StackPanel>
                 </Grid>
                 <!-- Title, options and search: the grid starts 76 px under the tiles in the reference -->
@@ -142,6 +222,14 @@
                     <CheckBox x:Name="VariantsCheck" Content="Show Variants also" Margin="144,77,0,0" VerticalAlignment="Top" Click="Option_Click"
                               ToolTip="Items have no variants in SmartPOS yet, so the list does not change"/>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,68,6,0" Height="20">
+                        <StackPanel x:Name="SizePanel" Orientation="Horizontal" Visibility="Collapsed" Margin="0,0,8,0">
+                            <TextBlock Text="Size :" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                            <ComboBox x:Name="SizeBox" Width="80" SelectedIndex="0" SelectionChanged="SizeBox_SelectionChanged">
+                                <ComboBoxItem Content="Default"/>
+                                <ComboBoxItem Content="Small"/>
+                                <ComboBoxItem Content="Large"/>
+                            </ComboBox>
+                        </StackPanel>
                         <TextBox x:Name="SearchBox" Width="121" Style="{StaticResource FormBox}"
                                  ToolTip="Search item name, barcode, search code, category, brand or type (Ctrl+F)" KeyDown="SearchBox_KeyDown"/>
                         <Button Content="Search" Width="66" Margin="4,0,0,0" Style="{StaticResource WinButton}" Click="Search_Click"/>
@@ -156,6 +244,7 @@
                     <TextBlock x:Name="RecordsText" HorizontalAlignment="Center" Margin="0,4,0,0"/>
                 </StackPanel>
 
+                <Grid>
                 <DataGrid x:Name="ItemGrid" Style="{StaticResource HdListGrid}" FontSize="20" ColumnHeaderHeight="59"
                           CanUserResizeColumns="True" CanUserSortColumns="True" HorizontalScrollBarVisibility="Visible"
                           VerticalScrollBarVisibility="Auto" MouseDoubleClick="ItemGrid_MouseDoubleClick"
@@ -189,6 +278,46 @@
                         <DataGridTextColumn Header="HSN/SAC" Width="100" Binding="{Binding Hsn}" ElementStyle="{StaticResource ItemCell}"/>
                     </DataGrid.Columns>
                 </DataGrid>
+                <!-- Show Picture View (D668 p7, live original): white tiles, picture over the name on two lines -->
+                <ListBox x:Name="PictureList" Visibility="Collapsed" Background="#D3D3D3" BorderBrush="#828790"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionChanged="PictureList_SelectionChanged"
+                         MouseDoubleClick="ItemGrid_MouseDoubleClick" PreviewKeyDown="ItemGrid_PreviewKeyDown">
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel/>
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Margin" Value="4"/>
+                            <Setter Property="Padding" Value="0"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <Border x:Name="Frame" Background="White" BorderBrush="White" BorderThickness="3">
+                                            <ContentPresenter/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter TargetName="Frame" Property="BorderBrush" Value="#7A7A7A"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Width="{Binding Tag, ElementName=PictureList}" Margin="4">
+                                <Image Source="{Binding PicturePath}" Height="{Binding Tag, ElementName=PictureList}" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                <TextBlock Text="{Binding Name}" TextAlignment="Center" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"
+                                           MaxHeight="30" FontSize="12" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                </Grid>
             </DockPanel>
         </Grid>
     </DockPanel>

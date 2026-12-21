@@ -1748,6 +1748,8 @@ def manager_tiles():
     for (x, y, c) in ((0.18, 0.18, "#D7262E"), (0.52, 0.18, "#E040C0"), (0.18, 0.52, "#36A84A"), (0.52, 0.52, "#F47A20")):
         _R(d, x, y, x + 0.30, y + 0.30, c)
     t["im_tiles_view"] = im
+    # Show List (picture view back to the grid): orange tile with a white table (live original, D668 p7).
+    im, d = _tt("#F47A20"); _table(d, "#2D7FD8", "#FFFFFF"); t["im_list_view"] = im
     # GRN Manager
     im, d = _tt("#4DAA2C")
     for (cx, cy, s) in ((0.36, 0.38, 0.22), (0.66, 0.64, 0.20)):

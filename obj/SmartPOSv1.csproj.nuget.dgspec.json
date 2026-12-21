@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "F:\\work\\SaaS\\SmartPOSv1\\SmartPOSv1\\SmartPOSv1.csproj": {}
+    "f:\\work\\SaaS\\SmartPOSv1\\SmartPOSv1\\SmartPOSv1.csproj": {}
   },
   "projects": {
-    "F:\\work\\SaaS\\SmartPOSv1\\SmartPOSv1\\SmartPOSv1.csproj": {
+    "f:\\work\\SaaS\\SmartPOSv1\\SmartPOSv1\\SmartPOSv1.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "F:\\work\\SaaS\\SmartPOSv1\\SmartPOSv1\\SmartPOSv1.csproj",
+        "projectUniqueName": "f:\\work\\SaaS\\SmartPOSv1\\SmartPOSv1\\SmartPOSv1.csproj",
         "projectName": "SmartPOSv1",
-        "projectPath": "F:\\work\\SaaS\\SmartPOSv1\\SmartPOSv1\\SmartPOSv1.csproj",
+        "projectPath": "f:\\work\\SaaS\\SmartPOSv1\\SmartPOSv1\\SmartPOSv1.csproj",
         "packagesPath": "C:\\Users\\LENOVO\\.nuget\\packages\\",
-        "outputPath": "F:\\work\\SaaS\\SmartPOSv1\\SmartPOSv1\\obj\\",
+        "outputPath": "f:\\work\\SaaS\\SmartPOSv1\\SmartPOSv1\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\LENOVO\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -48,6 +48,10 @@
           "framework": "net8.0-windows7.0",
           "targetAlias": "net8.0-windows",
           "dependencies": {
+            "ClosedXML": {
+              "target": "Package",
+              "version": "[0.105.1, )"
+            },
             "Microsoft.Data.SqlClient": {
               "target": "Package",
               "version": "[5.2.2, )"

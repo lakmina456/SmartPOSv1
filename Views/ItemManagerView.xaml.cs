@@ -6,6 +6,7 @@ using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 using Microsoft.Win32;
 using SmartPOSv1.Infrastructure;
 using SmartPOSv1.Models;
@@ -36,6 +37,8 @@ public partial class ItemManagerView : UserControl, ISetUpPage
     private readonly ObservableCollection<FilterOption> _categories = [];
     private readonly ObservableCollection<FilterOption> _brands = [];
     private readonly ObservableCollection<FilterOption> _types = [];
+    private FilterMode _mode = FilterMode.Filter;
+    private bool _pictureView;
     private List<Product> _matches = [];
     private int _shown;
     private string _searchText = "";
@@ -49,11 +52,19 @@ public partial class ItemManagerView : UserControl, ISetUpPage
         BrandList.ItemsSource = _brands;
         TypeList.ItemsSource = _types;
         PreviewKeyDown += View_PreviewKeyDown;
+        SetSize();
+        ShowMode(FilterMode.Filter);
         Loaded += (_, _) => FocusList();
     }
 
     private ProductCatalog Catalog => _context.Catalog;
     private Product? Selected => ItemGrid.SelectedItem as Product;
+
+    /// <summary>The five panes of the filter panel (D668 p1-p5).</summary>
+    private enum FilterMode { List, Filter, Tree, Level, Collection }
+
+    /// <summary>A row of Show Collection List: an item collection from Set-Up > Collections.</summary>
+    private sealed record CollectionRow(string Name, string Description, decimal DisplayIndex, IReadOnlyCollection<string> Members);
     private Window Owner => Window.GetWindow(this)!;
 
     /// <summary>Runs each time Items is opened from the side tool bar: the catalog may have changed (GRN, billing).</summary>
@@ -67,10 +78,15 @@ public partial class ItemManagerView : UserControl, ISetUpPage
 
     private void LoadFilterLists()
     {
-        Fill(_categories, Catalog.ItemCategories.Select(c => c.Name).Concat(Catalog.Categories()));
+        Fill(_categories, CategoryNames());
         Fill(_brands, Catalog.Brands());
         Fill(_types, Catalog.ItemTypes());
+        LoadModeLists();
     }
+
+    private List<string> CategoryNames() =>
+        Catalog.ItemCategories.Select(c => c.Name).Concat(Catalog.Categories())
+            .Distinct(StringComparer.OrdinalIgnoreCase).Order(StringComparer.OrdinalIgnoreCase).ToList();
 
     /// <summary>Refills a filter list and keeps the ticks of names still in use.</summary>
     private static void Fill(ObservableCollection<FilterOption> list, IEnumerable<string> names)
@@ -85,14 +101,10 @@ public partial class ItemManagerView : UserControl, ISetUpPage
     private void Reload(Product? keep = null)
     {
         var inactiveOnly = InactiveCheck.IsChecked == true;
-        var cats = Ticked(_categories);
-        var brands = Ticked(_brands);
-        var types = Ticked(_types);
+        var inPane = PaneFilter();
         _matches = Catalog.AllForManager()
             .Where(p => inactiveOnly ? !p.IsActive : p.IsActive)
-            .Where(p => cats.Count == 0 || cats.Contains(p.Category))
-            .Where(p => brands.Count == 0 || brands.Contains(p.Brand))
-            .Where(p => types.Count == 0 || types.Contains(p.ItemType))
+            .Where(inPane)
             .Where(Matches)
             .ToList();
         _shown = Math.Min(PageSize, _matches.Count);
@@ -118,11 +130,17 @@ public partial class ItemManagerView : UserControl, ISetUpPage
     {
         var rows = _matches.Take(_shown).ToList();
         ItemGrid.ItemsSource = rows;
+        PictureList.ItemsSource = rows;
         // Newest items stay on top (0058); a header click sorts as the user asks.
         foreach (var column in ItemGrid.Columns) column.SortDirection = null;
         var select = keep is null ? null : rows.FirstOrDefault(p => p.Code == keep.Code);
         ItemGrid.SelectedItem = select ?? rows.FirstOrDefault();
-        if (ItemGrid.SelectedItem is not null) ItemGrid.ScrollIntoView(ItemGrid.SelectedItem);
+        PictureList.SelectedItem = ItemGrid.SelectedItem;
+        if (ItemGrid.SelectedItem is not null)
+        {
+            ItemGrid.ScrollIntoView(ItemGrid.SelectedItem);
+            PictureList.ScrollIntoView(ItemGrid.SelectedItem);
+        }
         RecordsText.Text = $"Showing \"{rows.Count}\" Records";
         NextPageLink.Visibility = _shown < _matches.Count ? Visibility.Visible : Visibility.Hidden;
         UpdateToolBar();
@@ -148,8 +166,20 @@ public partial class ItemManagerView : UserControl, ISetUpPage
 
     private void ItemGrid_SelectionChanged(object sender, SelectionChangedEventArgs e) => UpdateToolBar();
 
+    /// <summary>Picture View shares the grid's selection, so every tile on the tool strip works on the picked picture.</summary>
+    private void PictureList_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (PictureList.SelectedItem is Product item && !ReferenceEquals(ItemGrid.SelectedItem, item)) ItemGrid.SelectedItem = item;
+    }
+
     private void FocusList()
     {
+        if (_pictureView)
+        {
+            if (PictureList.SelectedItem is { } picked && PictureList.ItemContainerGenerator.ContainerFromItem(picked) is ListBoxItem tile) tile.Focus();
+            else PictureList.Focus();
+            return;
+        }
         ItemGrid.Focus();
         if (ItemGrid.SelectedItem is null) return;
         ItemGrid.ScrollIntoView(ItemGrid.SelectedItem);
@@ -179,7 +209,7 @@ public partial class ItemManagerView : UserControl, ISetUpPage
     private void Reset_Click(object sender, RoutedEventArgs e)
     {
         SearchBox.Text = _searchText = "";
-        foreach (var o in _categories.Concat(_brands).Concat(_types)) o.IsChecked = false;
+        ClearPaneSelection();
         InactiveCheck.IsChecked = false;
         Reload();
         FocusList();
@@ -214,59 +244,234 @@ public partial class ItemManagerView : UserControl, ISetUpPage
         if (ReferenceEquals(sender, InactiveCheck)) Reload(Selected);
     }
 
-    // ================= Filter panel =================
+    // ================= Filter panel: five modes (D668) =================
+
+    /// <summary>The filter of the active pane only; the other panes keep their state but do not filter.</summary>
+    private Func<Product, bool> PaneFilter()
+    {
+        switch (_mode)
+        {
+            case FilterMode.List:
+                if (ShowAllCheck.IsChecked == true || CategoryPickList.SelectedItem is not string category) return _ => true;
+                return p => p.Category.Equals(category, StringComparison.OrdinalIgnoreCase);
+            case FilterMode.Tree:
+                return (CategoryTreeView.SelectedItem as TreeViewItem)?.Tag switch
+                {
+                    (string c, string b) => p => p.Category.Equals(c, StringComparison.OrdinalIgnoreCase) && p.Brand.Equals(b, StringComparison.OrdinalIgnoreCase),
+                    (string c, null) => p => p.Category.Equals(c, StringComparison.OrdinalIgnoreCase),
+                    _ => _ => true,
+                };
+            case FilterMode.Level:
+                var levelCats = LevelCategoryList.SelectedItems.Cast<string>().ToHashSet(StringComparer.OrdinalIgnoreCase);
+                var levelTypes = LevelTypeList.SelectedItems.Cast<string>().ToHashSet(StringComparer.OrdinalIgnoreCase);
+                return p => (levelCats.Count == 0 || levelCats.Contains(p.Category)) && (levelTypes.Count == 0 || levelTypes.Contains(p.ItemType));
+            case FilterMode.Collection:
+                if (CollectionGrid.SelectedItem is not CollectionRow row) return _ => true;
+                return p => row.Members.Contains(p.Code);
+            default:
+                var cats = Ticked(_categories);
+                var brands = Ticked(_brands);
+                var types = Ticked(_types);
+                return p => (cats.Count == 0 || cats.Contains(p.Category)) && (brands.Count == 0 || brands.Contains(p.Brand))
+                    && (types.Count == 0 || types.Contains(p.ItemType));
+        }
+    }
+
+    private void ShowMode(FilterMode mode)
+    {
+        _mode = mode;
+        var panes = new (FilterMode Mode, FrameworkElement Pane, Border Frame)[]
+        {
+            (FilterMode.List, ListPane, ListModeFrame), (FilterMode.Filter, FilterPane, FilterModeFrame), (FilterMode.Tree, TreePane, TreeModeFrame),
+            (FilterMode.Level, LevelPane, LevelModeFrame), (FilterMode.Collection, CollectionPane, CollectionModeFrame),
+        };
+        foreach (var (m, pane, frame) in panes)
+        {
+            var on = m == mode;
+            pane.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
+            if (on)
+            {
+                frame.SetResourceReference(Border.BorderBrushProperty, "ActiveModeFrameBrush");
+                frame.SetResourceReference(Border.BackgroundProperty, "ActiveModeBackBrush");
+            }
+            else
+            {
+                frame.BorderBrush = Brushes.Transparent;
+                frame.Background = Brushes.Transparent;
+            }
+        }
+    }
+
+    private void SwitchMode(FilterMode mode)
+    {
+        ShowMode(mode);
+        Reload(Selected);
+    }
+
+    private void ListMode_Click(object sender, RoutedEventArgs e) => SwitchMode(FilterMode.List);
+    private void FilterMode_Click(object sender, RoutedEventArgs e) => SwitchMode(FilterMode.Filter);
+    private void TreeMode_Click(object sender, RoutedEventArgs e) => SwitchMode(FilterMode.Tree);
+    private void LevelMode_Click(object sender, RoutedEventArgs e) => SwitchMode(FilterMode.Level);
+    private void CollectionMode_Click(object sender, RoutedEventArgs e) => SwitchMode(FilterMode.Collection);
+
+    /// <summary>Fills the Categories List, the tree, the level lists and the collections; keeps what is picked where it still exists.</summary>
+    private void LoadModeLists()
+    {
+        var categories = CategoryNames();
+        var picked = CategoryPickList.SelectedItem as string;
+        var key = CategorySearchBox.Text.Trim();
+        CategoryPickList.ItemsSource = categories.Where(c => key.Length == 0 || c.Contains(key, StringComparison.OrdinalIgnoreCase)).ToList();
+        CategoryPickList.SelectedItem = picked;
+
+        var levelCats = LevelCategoryList.SelectedItems.Cast<string>().ToList();
+        var levelTypes = LevelTypeList.SelectedItems.Cast<string>().ToList();
+        LevelCategoryList.ItemsSource = categories;
+        LevelTypeList.ItemsSource = Catalog.ItemTypes().Distinct(StringComparer.OrdinalIgnoreCase).Order(StringComparer.OrdinalIgnoreCase).ToList();
+        foreach (var c in levelCats.Where(categories.Contains)) LevelCategoryList.SelectedItems.Add(c);
+        foreach (var t in levelTypes) if (LevelTypeList.Items.Contains(t)) LevelTypeList.SelectedItems.Add(t);
+
+        LoadTree();
+        LoadCollections();
+    }
+
+    /// <summary>Show Categories Tree: All > category > brand, with the folder pictures of the drill-down trees.</summary>
+    private void LoadTree()
+    {
+        CategoryTreeView.Items.Clear();
+        var root = new TreeViewItem { Header = StockDrillDownWindow.TreeHeader("All", open: true), Tag = "All", IsExpanded = true };
+        var items = Catalog.AllForManager();
+        foreach (var category in CategoryNames())
+        {
+            var node = new TreeViewItem { Header = StockDrillDownWindow.TreeHeader(category, open: false), Tag = (category, (string?)null) };
+            foreach (var brand in items.Where(p => p.Category.Equals(category, StringComparison.OrdinalIgnoreCase) && p.Brand.Length > 0)
+                         .Select(p => p.Brand).Distinct(StringComparer.OrdinalIgnoreCase).Order(StringComparer.OrdinalIgnoreCase))
+                node.Items.Add(new TreeViewItem { Header = StockDrillDownWindow.TreeHeader(brand, open: false), Tag = (category, (string?)brand) });
+            root.Items.Add(node);
+        }
+        CategoryTreeView.Items.Add(root);
+    }
+
+    private void LoadCollections()
+    {
+        var key = CollectionSearchBox.Text.Trim();
+        var picked = (CollectionGrid.SelectedItem as CollectionRow)?.Name;
+        var rows = _context.Store.Table("collections")
+            .Where(r => r.Text("ObjectType") != "Customer")
+            .Select(r => new CollectionRow(r.Text("CollectionName"), r.Text("Description"), r.Number("DisplayIndex"),
+                r.Raw("Members") is List<string> members ? members.ToHashSet() : []))
+            .Where(r => key.Length == 0 || r.Name.Contains(key, StringComparison.OrdinalIgnoreCase) || r.Description.Contains(key, StringComparison.OrdinalIgnoreCase))
+            .OrderBy(r => r.Name, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+        CollectionGrid.ItemsSource = rows;
+        CollectionGrid.SelectedItem = rows.FirstOrDefault(r => r.Name == picked);
+        CollectionRecordsText.Text = $"Total Records : {rows.Count}";
+    }
+
+    private void ModeSelection_Changed(object sender, RoutedEventArgs e)
+    {
+        if (IsLoaded) Reload(Selected);
+    }
+
+    private void CategoryTreeView_SelectedItemChanged(object sender, RoutedPropertyChangedEventArgs<object> e)
+    {
+        if (IsLoaded) Reload(Selected);
+    }
+
+    /// <summary>Apply reloads the tree (SmartPOS has the one Default tree) and shows the items of the picked node.</summary>
+    private void TreeApply_Click(object sender, RoutedEventArgs e)
+    {
+        LoadTree();
+        Reload(Selected);
+    }
+
+    private void CategorySearch_Click(object sender, RoutedEventArgs e) => LoadModeLists();
+
+    private void CategorySearchBox_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Enter) return;
+        e.Handled = true;
+        LoadModeLists();
+    }
+
+    private void CollectionSearch_Click(object sender, RoutedEventArgs e) => LoadCollections();
+
+    private void CollectionSearchBox_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Enter) return;
+        e.Handled = true;
+        LoadCollections();
+    }
+
+    private void CollectionReset_Click(object sender, RoutedEventArgs e)
+    {
+        CollectionSearchBox.Text = "";
+        LoadCollections();
+        Reload(Selected);
+    }
+
+    private void CollectionNext_Click(object sender, RoutedEventArgs e)
+    {
+        if (CollectionGrid.Items.Count == 0) return;
+        CollectionGrid.SelectedIndex = (CollectionGrid.SelectedIndex + 1) % CollectionGrid.Items.Count;
+        CollectionGrid.ScrollIntoView(CollectionGrid.SelectedItem);
+    }
 
     private void FilterOption_Click(object sender, RoutedEventArgs e) => Reload(Selected);
 
-    private void ApplyFilters_Click(object sender, RoutedEventArgs e) => Reload(Selected);
-
-    /// <summary>Ticks the selected item's category, brand and type, so the list shows items like it.</summary>
-    private void FilterLikeSelected_Click(object sender, RoutedEventArgs e)
-    {
-        if (Selected is not { } item) return;
-        foreach (var o in _categories) o.IsChecked = o.Name == item.Category;
-        foreach (var o in _brands) o.IsChecked = item.Brand.Length > 0 && o.Name == item.Brand;
-        foreach (var o in _types) o.IsChecked = item.ItemType.Length > 0 && o.Name == item.ItemType;
-        Reload(item);
-    }
-
-    private void Categories_Click(object sender, RoutedEventArgs e)
-    {
-        new CategoryManagerWindow(Catalog, isPicker: false) { Owner = Owner }.ShowDialog();
-        LoadFilterLists();
-        Reload(Selected);
-    }
-
-    private void ExpandFilters_Click(object sender, RoutedEventArgs e)
-    {
-        foreach (var list in new[] { CategoryList, BrandList, TypeList }) list.Visibility = Visibility.Visible;
-    }
-
-    private void CollapseFilters_Click(object sender, RoutedEventArgs e)
-    {
-        foreach (var list in new[] { CategoryList, BrandList, TypeList }) list.Visibility = Visibility.Collapsed;
-    }
-
+    /// <summary>Refresh Filters: reloads the lists (new categories and fields) and clears the ticks (D668 p4).</summary>
     private void RefreshFilters_Click(object sender, RoutedEventArgs e)
     {
+        foreach (var o in _categories.Concat(_brands).Concat(_types)) o.IsChecked = false;
         LoadFilterLists();
         Reload(Selected);
     }
 
+    /// <summary>Unselect All: clears every tick.</summary>
     private void ClearFilters_Click(object sender, RoutedEventArgs e)
     {
         foreach (var o in _categories.Concat(_brands).Concat(_types)) o.IsChecked = false;
         Reload(Selected);
     }
 
-    /// <summary>The orange back arrow hides the filter panel so the list gets the full width; pressed again it comes back.</summary>
+    /// <summary>The "!" button: clears the picks of every pane.</summary>
+    private void ClearPaneSelection()
+    {
+        foreach (var o in _categories.Concat(_brands).Concat(_types)) o.IsChecked = false;
+        CategoryPickList.SelectedItem = null;
+        ShowAllCheck.IsChecked = true;
+        LevelCategoryList.UnselectAll();
+        LevelTypeList.UnselectAll();
+        CollectionGrid.UnselectAll();
+        if (CategoryTreeView.Items.Count > 0 && CategoryTreeView.Items[0] is TreeViewItem root) root.IsSelected = true;
+    }
+
+    /// <summary>Hide Filters: the filter panel collapses and the list takes the full width; Show Filters brings it back.</summary>
     private void TogglePanel_Click(object sender, RoutedEventArgs e)
     {
         var hide = FilterPanel.Visibility == Visibility.Visible;
         FilterPanel.Visibility = hide ? Visibility.Collapsed : Visibility.Visible;
         FilterColumn.Width = hide ? new GridLength(0) : new GridLength(273);
-        PanelTile.ToolTip = hide ? "Show Filter Panel" : "Hide Filter Panel";
+        PanelTile.ToolTip = hide ? "Show Filters" : "Hide Filters";
     }
+
+    /// <summary>Show Picture View / Show List (D668 p7): tiles with picture and name, and a Size box beside the search.</summary>
+    private void TogglePictureView_Click(object sender, RoutedEventArgs e)
+    {
+        _pictureView = !_pictureView;
+        PictureList.Visibility = _pictureView ? Visibility.Visible : Visibility.Collapsed;
+        ItemGrid.Visibility = _pictureView ? Visibility.Collapsed : Visibility.Visible;
+        SizePanel.Visibility = _pictureView ? Visibility.Visible : Visibility.Collapsed;
+        ViewTile2.Content = _pictureView ? "/Assets/Toolbar/im_list_view.png" : "/Assets/Toolbar/im_tiles_view.png";
+        ViewTile2.Tag = _pictureView ? "/Assets/Toolbar/im_list_view_off.png" : "/Assets/Toolbar/im_tiles_view_off.png";
+        ViewTile2.ToolTip = _pictureView ? "Show List" : "Show Picture View";
+        PictureList.SelectedItem = ItemGrid.SelectedItem;
+        FocusList();
+    }
+
+    private void SizeBox_SelectionChanged(object sender, SelectionChangedEventArgs e) => SetSize();
+
+    /// <summary>Picture size of a tile: Default 110, Small 80, Large 160 (the tile width follows).</summary>
+    private void SetSize() => PictureList.Tag = SizeBox.SelectedIndex switch { 1 => 80d, 2 => 160d, _ => 110d };
 
     // ================= Add / edit / view / delete =================
 
@@ -789,12 +994,5 @@ public partial class ItemManagerView : UserControl, ISetUpPage
             new("Expiry Date", "Expiry", 110, Format: "dd/MM/yyyy"), new("Stock", "Stock", 80, true, "0.###"),
             new("Expired", "Expired", 70),
         ]);
-    }
-
-    private void ShowAsTiles_Click(object sender, RoutedEventArgs e)
-    {
-        MessageWindow.ShowInfo(Owner, "Show Items As Tiles",
-            "Tile view is not switched yet. The list grid stays the default until a pictorial item browser is added.");
-        FocusList();
     }
 }
