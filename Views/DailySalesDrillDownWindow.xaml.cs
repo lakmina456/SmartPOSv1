@@ -1,15 +1,14 @@
 ﻿using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
 using System.Windows.Input;
 using SmartPOSv1.Models;
 using SmartPOSv1.Services;
 
 namespace SmartPOSv1.Views;
 
-/// <summary>One row of the drill down: a category, a brand under it, or an item (then <see cref="Item"/> is set).</summary>
-public sealed record SalesDrillRow(string Name, string Category, string Brand, decimal SalesQuantity, decimal SalesAmount,
+/// <summary>One row of the drill down: a category, brand or type group, or an item (then <see cref="Item"/> is set).</summary>
+public sealed record SalesDrillRow(string Name, string Category, string Brand, string Type, decimal SalesQuantity, decimal SalesAmount,
     decimal ReturnQuantity, decimal ReturnAmount, StoreData.ItemSalesRow? Item)
 {
     public decimal TotalAmount => SalesAmount - ReturnAmount;
@@ -19,18 +18,24 @@ public sealed record SalesDrillRow(string Name, string Category, string Brand, d
 }
 
 /// <summary>
-/// Daily Sales Drill Down (tutorial D667; window opened live in the original on 21 Dec 2026), opened from Set-Up > Daily Sales. The Default category tree is All, the categories,
-/// and the brands under each category (the original's next user-field level). "Show Next level" lists the children of the node
-/// picked; a brand, or "Show Items Under Selected Group", lists the items. View Details reloads for the business location and
-/// dates; Time Range adds times to the dates (12:00 AM to 11:59 PM by default). View Sales Invoices / View Sales Returns list
-/// the documents of the selected item.
+/// Daily Sales Drill Down (tutorial D667; checked on the live original 21 Dec 2026, live_parity/D2-002), opened from
+/// Set-Up > Daily Sales. The Default category tree is All > Category > ufBrand > ufType. "Show Next level" lists the
+/// groups one level under the node picked (double-click or Enter on a group picks it in the tree); under a type there is
+/// no next level, so the grid empties and Total Records keeps its last count, as in the original. "Show Items Under
+/// Selected Group" lists the items, and only then View Sales Invoices / View Sales Returns are on. Total Amount is the
+/// total of the rows shown. Column widths and row heights follow the original's auto-size grid (<see cref="AutoGrid"/>).
 /// </summary>
 public partial class DailySalesDrillDownWindow : DialogBase
 {
-    private const string AllNode = "All";
+    /// <summary>A tree node: depth 0 All, 1 a category, 2 a brand, 3 a type.</summary>
+    private sealed record DrillNode(int Depth, string Category, string Brand, string Type);
+
+    private static readonly string[] LevelHeaders = ["Category", "ufBrand", "ufType"];
+
     private readonly StoreData _store;
-    private readonly CashRegisterInfo? _register;
     private readonly TextBox _location;
+    private readonly AutoGrid _auto;
+    private readonly Dictionary<string, double> _widths = [];
     private IReadOnlyList<StoreData.ItemSalesRow> _sales = [];
     private List<SalesDrillRow> _rows = [];
     private string _search = "";
@@ -39,27 +44,33 @@ public partial class DailySalesDrillDownWindow : DialogBase
     {
         InitializeComponent();
         _store = store;
-        _register = register;
-        (_location, _) = PageBits.LocationPicker(LocationRow, store, this, LoadSales);
+        _auto = new AutoGrid(DrillGrid);
+        (_location, var dots) = PageBits.LocationPicker(LocationRow, store, this, LoadSales);
+        var label = (TextBlock)LocationRow.Children[0];
+        label.Text = "Select Business Location :";
+        label.Width = 129;
+        label.Margin = new Thickness(3, 0, 0, 0);
+        label.VerticalAlignment = VerticalAlignment.Top;
+        _location.Width = 253;
+        _location.Height = 20;
+        _location.Background = (System.Windows.Media.Brush)FindResource("WindowBrush"); // white in the original
+        dots.Width = 26;
+        dots.Height = 20;
+        dots.Margin = new Thickness(0);
         _location.Text = location.Length > 0 ? location : store.Locations.FirstOrDefault()?.ShopName ?? "";
         FromDate.SelectedDate = from;
         ToDate.SelectedDate = to;
         // White like the reference; SmartPOS has one tree, so the text always stays "Default".
         TreeBox.TextChanged += (_, _) => TreeBox.Text = "Default";
         PreviewKeyDown += Window_PreviewKeyDown;
+        RecordsText.Text = "Total Records : 0";
         LoadSales();
         Loaded += (_, _) => FocusGrid(DrillGrid);
     }
 
     private SalesDrillRow? Selected => DrillGrid.SelectedItem as SalesDrillRow;
 
-    /// <summary>The tree node picked: (category, brand); null parts mean "all".</summary>
-    private (string? Category, string? Brand) Node => (CategoryTree.SelectedItem as TreeViewItem)?.Tag switch
-    {
-        ValueTuple<string, string> t => (t.Item1, t.Item2),
-        string c when c != AllNode => (c, null),
-        _ => (null, null),
-    };
+    private DrillNode Node => (CategoryTree.SelectedItem as TreeViewItem)?.Tag as DrillNode ?? new DrillNode(0, "", "", "");
 
     protected override void Accept() => DialogResult = true;
 
@@ -85,99 +96,97 @@ public partial class DailySalesDrillDownWindow : DialogBase
         return true;
     }
 
+    private string? LocationFilter => _location.Text.Length > 0 ? _location.Text : null;
+
     private void LoadSales()
     {
         if (Range() is not { } range) return;
-        _sales = _store.ItemSales(range.From, range.To, _location.Text.Length > 0 ? _location.Text : null, withTime: true)
+        _sales = _store.ItemSales(range.From, range.To, LocationFilter, withTime: true)
             .Where(r => r.SalesQuantity != 0 || r.ReturnQuantity != 0).ToList();
-        TotalText.Text = _sales.Sum(r => r.TotalAmount).ToString("N2", CultureInfo.CurrentCulture);
         BuildTree();
     }
 
+    private static TreeViewItem TreeNode(string text, DrillNode node, bool open = false) =>
+        new() { Header = StockDrillDownWindow.TreeHeader(text, open), Tag = node, IsExpanded = open };
+
+    /// <summary>Every category of the catalogue (sold or not, as in the original), its brands and their types.</summary>
     private void BuildTree()
     {
         CategoryTree.Items.Clear();
-        var root = new TreeViewItem { Header = StockDrillDownWindow.TreeHeader(AllNode, open: true), Tag = AllNode, IsExpanded = true };
-        // Live original (21 Dec 2026): the tree lists every category of the catalogue, sold or not; the grid lists only sales.
-        foreach (var category in _store.Catalog.All().GroupBy(p => p.Category).Where(g => g.Key.Length > 0).OrderBy(g => g.Key))
+        var root = TreeNode("All", new DrillNode(0, "", "", ""), open: true);
+        foreach (var category in _store.Catalog.All().Where(p => p.Category.Length > 0).GroupBy(p => p.Category).OrderBy(g => g.Key))
         {
-            var node = new TreeViewItem { Header = StockDrillDownWindow.TreeHeader(category.Key, open: false), Tag = category.Key };
-            foreach (var brand in category.Select(p => p.Brand).Where(b => b.Length > 0).Distinct().Order())
-                node.Items.Add(new TreeViewItem { Header = StockDrillDownWindow.TreeHeader(brand, open: false), Tag = (category.Key, brand) });
-            root.Items.Add(node);
+            var categoryNode = TreeNode(category.Key, new DrillNode(1, category.Key, "", ""));
+            foreach (var brand in category.Where(p => p.Brand.Length > 0).GroupBy(p => p.Brand).OrderBy(g => g.Key))
+            {
+                var brandNode = TreeNode(brand.Key, new DrillNode(2, category.Key, brand.Key, ""));
+                foreach (var type in brand.Select(p => p.ItemType).Where(t => t.Length > 0).Distinct().Order())
+                    brandNode.Items.Add(TreeNode(type, new DrillNode(3, category.Key, brand.Key, type)));
+                categoryNode.Items.Add(brandNode);
+            }
+            root.Items.Add(categoryNode);
         }
         CategoryTree.Items.Add(root);
         root.IsSelected = true;
         Reload();
     }
 
-    private static SalesDrillRow Sum(string name, string category, string brand, IEnumerable<StoreData.ItemSalesRow> rows)
+    private static SalesDrillRow Sum(string name, DrillNode node, string brand, string type, IEnumerable<StoreData.ItemSalesRow> rows)
     {
         var list = rows.ToList();
-        return new(name, category, brand, list.Sum(r => r.SalesQuantity), list.Sum(r => r.SalesAmount), list.Sum(r => r.ReturnQuantity), list.Sum(r => r.ReturnAmount), null);
+        return new(name, list.Count > 0 ? list[0].Category : node.Category, brand, type, list.Sum(r => r.SalesQuantity), list.Sum(r => r.SalesAmount),
+            list.Sum(r => r.ReturnQuantity), list.Sum(r => r.ReturnAmount), null);
     }
+
+    private static readonly AutoColumn[] Numbers =
+    [
+        new("Sales Quantity", "SalesQuantity", "0.###"), new("Sales Amount", "SalesAmount", "N2", Number: true),
+        new("Return Quantity", "ReturnQuantity", "0.###"), new("Return Amount", "ReturnAmount", "N2", Number: true),
+        new("Total Amount", "TotalAmount", "N2", Number: true), new("Total Quantity", "TotalQuantity", "0.###"),
+    ];
+
+    private static readonly AutoColumn[] ItemColumns =
+    [
+        new("Barcode", "Barcode"), new("Item Name", "Name", HeaderOnly: true), new("Search Code", "SearchCode"), new("Category", "Category"), .. Numbers,
+    ];
 
     private void Reload()
     {
-        var (category, brand) = Node;
-        var under = _sales.Where(s => (category is null || s.Category == category) && (brand is null || s.Brand == brand)).ToList();
-        string level;
-        if (ItemsRadio.IsChecked == true || brand is not null)
+        var node = Node;
+        var under = _sales.Where(s => (node.Depth < 1 || s.Category == node.Category) && (node.Depth < 2 || s.Brand == node.Brand)
+            && (node.Depth < 3 || s.ItemType == node.Type)).ToList();
+        AutoColumn[] columns;
+        var leaf = false;
+        if (ItemsRadio.IsChecked == true)
         {
-            level = "Items";
-            _rows = under.Select(s => new SalesDrillRow(s.ItemName, s.Category, s.Brand, s.SalesQuantity, s.SalesAmount, s.ReturnQuantity, s.ReturnAmount, s))
+            columns = ItemColumns;
+            _rows = under.Select(s => new SalesDrillRow(s.ItemName, s.Category, s.Brand, s.ItemType, s.SalesQuantity, s.SalesAmount, s.ReturnQuantity, s.ReturnAmount, s))
                 .OrderBy(r => r.Name).ToList();
-        }
-        else if (category is null)
-        {
-            level = "Category";
-            _rows = under.GroupBy(s => s.Category).Select(g => Sum(g.Key, g.Key, "", g)).OrderBy(r => r.Name).ToList();
         }
         else
         {
-            level = "Brand";
-            _rows = under.GroupBy(s => s.Brand).Select(g => Sum(g.Key.Length > 0 ? g.Key : "(No Brand)", category, g.Key, g)).OrderBy(r => r.Name).ToList();
+            leaf = node.Depth >= LevelHeaders.Length;
+            columns = [new(LevelHeaders[Math.Min(node.Depth, LevelHeaders.Length - 1)], "Name"), .. Numbers];
+            _rows = node.Depth switch
+            {
+                0 => under.GroupBy(s => s.Category).Select(g => Sum(g.Key, node, "", "", g)).ToList(),
+                1 => under.GroupBy(s => s.Brand).Select(g => Sum(g.Key, node, g.Key, "", g)).ToList(),
+                2 => under.GroupBy(s => s.ItemType).Select(g => Sum(g.Key, node, node.Brand, g.Key, g)).ToList(),
+                _ => [],
+            };
+            _rows = _rows.OrderBy(r => r.Name).ToList();
         }
         if (_search.Length > 0) _rows = _rows.Where(r => $"{r.Name} {r.Barcode} {r.SearchCode}".Contains(_search, StringComparison.OrdinalIgnoreCase)).ToList();
-        SetColumns(level);
-        DrillGrid.ItemsSource = _rows;
+        _auto.Show(columns, _rows, keepWidths: _widths);
         DrillGrid.SelectedItem = _rows.FirstOrDefault();
-        PathText.Text = string.Join("  ", new[] { category, brand }.Where(p => p is not null));
-        RecordsText.Text = $"Total Records : {_rows.Count}";
+        PathText.Text = GridAutoSize.AsLabel(string.Join(" > ", new[] { node.Category, node.Brand, node.Type }.Where(p => p.Length > 0)));
+        TotalText.Text = Format(_rows.Sum(r => r.TotalAmount));
+        // Live original: under a type there is no next level; the grid empties and the count is not refreshed.
+        if (!leaf) RecordsText.Text = $"Total Records : {_rows.Count}";
         UpdateTiles();
     }
 
-    private void SetColumns(string level)
-    {
-        DrillGrid.Columns.Clear();
-        if (level == "Items")
-        {
-            Text("Barcode", "Barcode", 112);
-            Text("Item Name", "Name", 170);
-            Text("Search Code", "SearchCode", 80);
-            Text("Category", "Category", 110);
-        }
-        else Text(level, "Name", 170);
-        Number("Sales Quantity", "SalesQuantity", 80, "0.###");
-        Number("Sales Amount", "SalesAmount", 95, "N2");
-        Number("Return Quantity", "ReturnQuantity", 80, "0.###");
-        Number("Return Amount", "ReturnAmount", 95, "N2");
-        Number("Total Amount", "TotalAmount", 95, "N2");
-        Number("Total Quantity", "TotalQuantity", 80, "0.###");
-    }
-
-    private void Text(string header, string path, double width) => DrillGrid.Columns.Add(new DataGridTextColumn
-    {
-        Header = header, Width = width, Binding = new Binding(path), ElementStyle = (Style)Resources["DrillCell"],
-    });
-
-    private void Number(string header, string path, double width, string format) => DrillGrid.Columns.Add(new DataGridTextColumn
-    {
-        Header = header, Width = width, Binding = new Binding(path) { StringFormat = format }, SortMemberPath = path,
-        ElementStyle = (Style)Resources["DrillNumberCell"],
-    });
-
-    /// <summary>The document tiles need an item row, as in the reference (greyed at category level).</summary>
+    /// <summary>The document tiles need an item row (greyed for groups, as in the original).</summary>
     private void UpdateTiles() => InvoicesTile.IsEnabled = ReturnsTile.IsEnabled = Selected?.Item is not null;
 
     private void CategoryTree_SelectedItemChanged(object sender, RoutedPropertyChangedEventArgs<object> e)
@@ -194,8 +203,13 @@ public partial class DailySalesDrillDownWindow : DialogBase
 
     private void ViewDetails_Click(object sender, RoutedEventArgs e) => LoadSales();
 
-    private void TimeRange_Click(object sender, RoutedEventArgs e) =>
-        FromTime.Visibility = ToTime.Visibility = TimeRangeCheck.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+    /// <summary>Time Range: the original shows the time inside the date box; SmartPOS splits the same 150 px into date and time.</summary>
+    private void TimeRange_Click(object sender, RoutedEventArgs e)
+    {
+        var on = TimeRangeCheck.IsChecked == true;
+        FromTime.Visibility = ToTime.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
+        FromDate.Width = ToDate.Width = on ? 90 : 150;
+    }
 
     /// <summary>Radio Checked (mouse, Space or UI Automation). Ignored while the window is still being built.</summary>
     private void Filter_Click(object sender, RoutedEventArgs e)
@@ -203,21 +217,31 @@ public partial class DailySalesDrillDownWindow : DialogBase
         if (IsLoaded) Reload();
     }
 
-    /// <summary>Opens a category or brand row: selects it in the tree.</summary>
+    /// <summary>Opens a group row: picks its node in the tree (the tree opens down to it).</summary>
     private void Drill()
     {
-        if (Selected is not { Item: null } row) return;
-        var root = (TreeViewItem)CategoryTree.Items[0];
-        foreach (TreeViewItem category in root.Items)
+        if (Selected is not { Item: null } row || ItemsRadio.IsChecked == true) return;
+        var depth = Node.Depth + 1;
+        if (depth > LevelHeaders.Length) return;
+        var target = depth switch
         {
-            if ((string)category.Tag != row.Category) continue;
-            category.IsExpanded = true;
-            if (row.Brand.Length == 0 || Node.Category == null) { category.IsSelected = true; break; }
-            foreach (TreeViewItem brand in category.Items)
-                if (brand.Tag is (string _, string b) && b == row.Brand) { brand.IsSelected = true; break; }
-            break;
-        }
+            1 => new DrillNode(1, row.Category, "", ""),
+            2 => new DrillNode(2, row.Category, row.Brand, ""),
+            _ => new DrillNode(3, row.Category, row.Brand, row.Type),
+        };
+        var item = Find((TreeViewItem)CategoryTree.Items[0], target);
+        if (item is null) return;
+        for (var parent = item.Parent as TreeViewItem; parent is not null; parent = parent.Parent as TreeViewItem) parent.IsExpanded = true;
+        item.IsSelected = true;
         FocusGrid(DrillGrid);
+    }
+
+    private static TreeViewItem? Find(TreeViewItem from, DrillNode node)
+    {
+        if (Equals(from.Tag, node)) return from;
+        foreach (TreeViewItem child in from.Items)
+            if (Find(child, node) is { } hit) return hit;
+        return null;
     }
 
     private void DrillGrid_MouseDoubleClick(object sender, MouseButtonEventArgs e) => Drill();
@@ -271,27 +295,16 @@ public partial class DailySalesDrillDownWindow : DialogBase
         else if (e.Key == Key.F && Keyboard.Modifiers == ModifierKeys.Control) { SearchBox.Focus(); e.Handled = true; }
     }
 
-    private void Invoices_Click(object sender, RoutedEventArgs e)
+    private void ShowDocuments(bool returns)
     {
-        if (Selected?.Item is not { } row) return;
-        if (_register is null) { MessageWindow.ShowInfo(this, Title, "View Sales Invoices needs a cash register."); return; }
-        var context = new SalesInvoiceManagerContext(_store, [], _register) { ItemCode = row.Item.Code };
-        new SalesInvoiceManagerWindow(context, isPicker: false) { Owner = this }.ShowDialog();
+        if (Selected?.Item is not { } row || Range() is not { } range) return;
+        var lines = returns
+            ? _store.ItemReturnLines(row.Item.Code, range.From, range.To, LocationFilter, withTime: true)
+            : _store.ItemInvoiceLines(row.Item.Code, range.From, range.To, LocationFilter, withTime: true);
+        new ItemDocumentsWindow(returns, lines) { Owner = this }.ShowDialog();
     }
 
-    private void Returns_Click(object sender, RoutedEventArgs e)
-    {
-        if (Selected?.Item is not { } row) return;
-        var code = row.Item.Code;
-        var rows = _store.Returns
-            .SelectMany(r => r.Items.Where(i => i.Line.Product.Code == code)
-                .Select(i => new { r.Date, r.Number, Invoice = r.Invoice?.Number ?? "", r.Customer, i.Line.Quantity, Amount = i.Line.LineTotal }))
-            .OrderByDescending(r => r.Date).ToList();
-        new ListReportWindow("Sales Returns", $"Sales returns of {row.ItemName}",
-        [
-            new ReportColumn("Date", "Date", 120, Format: "dd/MM/yyyy HH:mm"), new ReportColumn("Sales Return Number", "Number", 130),
-            new ReportColumn("Invoice Number", "Invoice", 110), new ReportColumn("Customer", "Customer", 160),
-            new ReportColumn("Quantity", "Quantity", 70, true), new ReportColumn("Amount", "Amount", 90, true, "N2"),
-        ], rows) { Owner = this }.ShowDialog();
-    }
+    private void Invoices_Click(object sender, RoutedEventArgs e) => ShowDocuments(returns: false);
+
+    private void Returns_Click(object sender, RoutedEventArgs e) => ShowDocuments(returns: true);
 }

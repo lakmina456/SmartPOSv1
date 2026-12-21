@@ -1163,7 +1163,9 @@ def flow_tiles():
         finish(greyed(img), f"{name}_off.png")
     # Disabled copies of tiles drawn by the full (Windows) run or the main run
     for src, dst in (("rt_item_discount.png", "rt_item_discount_off.png"), ("rt_return_discount.png", "rt_return_discount_off.png"),
-                     ("11_spot_discount.png", "pn_spot_off.png"), ("12_cancel_spot.png", "pn_cancel_spot_off.png")):
+                     ("11_spot_discount.png", "pn_spot_off.png"), ("12_cancel_spot.png", "pn_cancel_spot_off.png"),
+                     # Daily Sales Drill Down tiles (live_parity/D2-002): the billing invoice / return tiles, grey when off
+                     ("05_sales_invoice.png", "05_sales_invoice_off.png"), ("06_sales_return.png", "06_sales_return_off.png")):
         if os.path.exists(os.path.join(OUT, src)):
             finish(greyed(load(src)), dst)
     customers = os.path.join(OUT, "..", "Customers")

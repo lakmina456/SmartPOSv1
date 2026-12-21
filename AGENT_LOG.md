@@ -32,9 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-21, E-096.
+Last updated: 2026-12-21, E-097.
 
-- **Phase 2 live proofs (E-095):** D2-004 (Item Batch Manager) is PARITY_OK, within 1 px of the original. The Date Format setting now applies to every date box (`Services/DateFormatting.cs`, LIVE-G04). Ledger: PARITY_OK 5, BUILT_UNPROVEN 9. Next: D2-015 / D2-005 / D2-007 against the original captures. D2-002 is blocked (E-096): the original opens Set-Up icons only on a real mouse double-click, which needs the user's OK. D2-020 / 021 / 362 / 365 need a settings change in the original (ask first).
+- **Phase 2 live proofs (E-097):** D2-001, D2-002, D2-004, D2-363 PARITY_OK (evidence in `F:\HDPOS_Files\HDPOS_Investigation\live_parity\<id>\`). New shared parts: `Services/GridAutoSize` + `Views/AutoGrid` (grid sizes from a hidden DataGridView, exact to the original), Theme `GridFrame`, `Services/DateFormatting` (Date Format app-wide). Ledger: PARITY_OK 6, BUILT_UNPROVEN 8. Next: D2-015 / D2-005 / D2-007, then D2-020 / 021 / 362 / 365 (each needs a settings change in the original: ask first), then Wave 1. Set-Up icons in the original open only with a real mouse double-click (ask first).
 
 - **Phase 2 live proofs (E-094):** D2-001 (Quantity Drill Down) and D2-363 (message boxes) are PARITY_OK with evidence in `F:\HDPOS_Files\HDPOS_Investigation\live_parity\<id>\`. Every SmartPOS message box now matches the original to 1 px. Next: the 10 other BUILT_UNPROVEN rows (`ledger.py next`), then Wave 1.
 
@@ -189,6 +189,15 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Other-AI zip is a snapshot (E-081):** `new_finding` zips contain a full SmartPOS tree plus the finished Doc2 audit. Copy the findings and the four reports. Do not unpack the zip over this repo: app source matches after newline normalisation, and `AGENT_LOG.md` inside the zip uses E-079 / E-080 for the other AI's audit, which already mean the branch split here.
 
 ## Entries (newest first)
+
+### E-097  2026-12-21  Claude Code (Opus 5.5)  D2-002 Daily Sales Drill Down proven live; auto-size grids like the original
+
+- **Original (user approved one real mouse double-click):** Set-Up page 3 > Daily Sales opened with one real double-click (window under the point checked first, cursor put back); all else posted. Observed with 10/12/2026 to 21/12/2026 (4 categories, 4,547.89): levels Category > ufBrand > ufType, path label, Total Amount = rows shown, leaf level empty with the old Total Records, items mode, both item tiles ("Sales Invoices For  Item" with a fixed 140 px Date, "Sales Returns For Item"), Time Range, tree click. Read only; nothing saved; windows closed; original minimized. Original DB read with SELECTs only.
+- **Sizing rule:** a hidden WinForms DataGridView with Verdana 18 pt bold cells, 12 pt bold headers, wrap and AllCells gives every original width exactly. `Services/GridAutoSize.cs` runs it (`UseWindowsForms` on, global usings of System.Windows.Forms / System.Drawing removed in the csproj) and `Views/AutoGrid.cs` applies widths, row heights and header height to a WPF DataGrid (GDI text metrics, word joiners after - and / so lines break only at spaces like GDI, text taller than its row starts at the top). Theme: `AutoGridHeader`, `AutoGridCell`, `AutoGridNumberCell`, `GridFrame`, `GridFrameInnerBrush`.
+- **SmartPOS changes:** `DailySalesDrillDownWindow` rebuilt (measured layout; tree All > category > brand > type; next-level drill by double-click / Enter; leaf behaviour; Total Amount of the rows shown; tiles only in items mode). New `ItemDocumentsWindow` for the two tiles, fed by `StoreData.ItemInvoiceLines` / `ItemReturnLines` (period and location of the drill down). Grey `05_sales_invoice_off` / `06_sales_return_off` tiles (`make_icons.py flow`).
+- **Proof:** `live_parity\D2-002\` (NOTES.md, original*.png, smartpos*.png, side_by_side_*.png). Grid frame, column lines, cell text gaps, labels, boxes, search rows, Total Records and Close within 1 px.
+- **Checked:** build 0 errors 0 warnings; SmartPOS run live by UIA through every level, items mode, both tiles, Show all.
+- **Not checked / left:** button chrome, check and radio glyphs, date picker, tree look and scroll bar stay as the global rows LIVE-G01/02/03/05/06; Time Range time box (LIVE-G08); other list grids do not use AutoGrid yet (LIVE-G07); the original's Search / ! / -> in this window.
 
 ### E-096  2026-12-21  Claude Code (Opus 5.5)  D2-002 blocked: original Set-Up icons need a real mouse
 

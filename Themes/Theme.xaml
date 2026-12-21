@@ -50,6 +50,7 @@
     <SolidColorBrush x:Key="GridHeaderBrush" Color="#D6E2E2"/>
     <SolidColorBrush x:Key="GridHeaderTextBrush" Color="#8A9494"/>
     <SolidColorBrush x:Key="GridLineBrush" Color="#A0A0A0"/>
+    <SolidColorBrush x:Key="GridFrameInnerBrush" Color="#BDBFC2"/>
     <SolidColorBrush x:Key="SelectedRowBrush" Color="#0000FE"/>
     <SolidColorBrush x:Key="ListSelectBrush" Color="#0078D7"/>
 
@@ -471,6 +472,56 @@
                 </Style>
             </Setter.Value>
         </Setter>
+    </Style>
+
+    <!-- Grids sized like the original's auto-size WinForms grids (Services/GridAutoSize): 24 px cells that wrap whole
+         words on 29 px lines, 16 px wrapping headers with room for the sort glyph. Daily Sales Drill Down, Sales Invoices /
+         Sales Returns For Item. -->
+    <!-- Frame of the original's list grids: 1 px black (2 px on top), then a grey and a white line on top and a light
+         line on the left. Wrap the DataGrid: <ContentControl Style="{StaticResource GridFrame}"><DataGrid .../></ContentControl>. -->
+    <Style x:Key="GridFrame" TargetType="ContentControl">
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Border BorderBrush="{StaticResource TextBrush}" BorderThickness="1,2,1,1">
+                        <Border BorderBrush="{StaticResource GridLineBrush}" BorderThickness="0,1,0,0">
+                            <Border BorderBrush="{StaticResource WindowBrush}" BorderThickness="0,1,0,0">
+                                <Border BorderBrush="{StaticResource GridFrameInnerBrush}" BorderThickness="1,0,0,0">
+                                    <ContentPresenter/>
+                                </Border>
+                            </Border>
+                        </Border>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="AutoGridHeader" TargetType="DataGridColumnHeader" BasedOn="{StaticResource HdGridHeader}">
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="Padding" Value="6,2,20,2"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="ContentTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <TextBlock Text="{Binding}" TextWrapping="Wrap" LineHeight="18" LineStackingStrategy="BlockLineHeight"/>
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="AutoGridCell" TargetType="TextBlock">
+        <Setter Property="TextWrapping" Value="WrapWithOverflow"/>
+        <Setter Property="LineHeight" Value="29"/>
+        <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Margin" Value="1,0,3,0"/>
+        <!-- Centred when it fits; text taller than the row starts at the top and is cut at the bottom, as in the original. -->
+        <Setter Property="MaxHeight" Value="{Binding ActualHeight, RelativeSource={RelativeSource AncestorType=DataGridCell}}"/>
+    </Style>
+    <Style x:Key="AutoGridNumberCell" TargetType="TextBlock" BasedOn="{StaticResource AutoGridCell}">
+        <Setter Property="TextAlignment" Value="Right"/>
+        <Setter Property="HorizontalAlignment" Value="Right"/>
     </Style>
 
     <!-- Small plain grid (card slips, setup lists): Microsoft Sans Serif rows, system-blue selection -->

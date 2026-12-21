@@ -114,13 +114,18 @@ It was re-measured against `HDPOS_Investigation/screenshots/01_Main_Billing_Scre
   Receive Payment (`ReceivePaymentWindow`), Pay Now (`PayNowWindow`), Returnable Amount (`ReturnableAmountWindow`),
   Customer Manager picker (`CustomerManagerWindow`), Select Item With Batch (`BatchPickerWindow`),
   Sales Invoice Quantity Drill Down (`QuantityDrillDownWindow`, opened by the Quantity Total link when the invoice has a line),
-  Daily Sales Drill Down (`DailySalesDrillDownWindow`, Set-Up > Daily Sales tile; tutorial D667),
+  Daily Sales Drill Down (`DailySalesDrillDownWindow`, Set-Up > Daily Sales tile; tutorial D667; its item tiles open
+  `ItemDocumentsWindow`, "Sales Invoices For  Item" / "Sales Returns For Item"),
   Start Cash Register (`StartCashRegisterWindow`, tool-strip button; tutorial D684),
   Item Batch Manager (`ItemBatchManagerWindow`, Set-Up > Items > Show Batch Detail; tutorial D666).
   Import Data for Items (`ImportItemsWindow`, Set-Up > Items > Upload Items; reads .xlsx / .csv / '|' .txt through
   `Services/ItemImport.cs`; tutorial D652), Item Template for Received Item Entry (`GrnTemplateWindow`, New GRN; D651).
   Item Unique name Template (`ItemNameTemplateWindow`, Edit Item > Item Name Template; with Change Item Name With
   Template for Apply to all Items; template in `Services/ItemNameTemplate.cs`, setting `item.name_template`; D675).
+- A list grid that the original auto-sizes (WinForms AllCells: wrapping Verdana 18 pt bold cells) uses `Views/AutoGrid`
+  with `AutoColumn`s: it runs a hidden DataGridView (`Services/GridAutoSize`) and copies its column widths and row
+  heights. Wrap such a grid in `<ContentControl Style="{StaticResource GridFrame}">` for the original's frame.
+  Do not guess fixed widths for these grids.
 - Set-Up (`06_SetUp_Hub`) is a maximized window (`SetUpWindow`, not a `DialogBase`) that hosts pages
   (`ISetUpPage`: `ItemManagerView`, `GrnManagerView`, `SetUpPlaceholderView` for unbuilt functions) beside the
   side functions tool bar (`Models/SetUpModule.cs`, reorder in `SetupReorderWindow`). Shared state goes through

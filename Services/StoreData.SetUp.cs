@@ -349,8 +349,8 @@ public sealed partial class StoreData
     /// (Daily Sales Drill Down "Time Range"); otherwise whole days.</param>
     public IReadOnlyList<ItemSalesRow> ItemSales(DateTime from, DateTime to, string? location = null, bool withTime = false)
     {
-        bool InRange(DateTime d) => withTime ? d >= from && d <= to : d.Date >= from.Date && d.Date <= to.Date;
-        bool AtLocation(string register, string loc) => location is null || (loc.Length > 0 ? loc : LocationOfRegister(register)) == location;
+        bool InRange(DateTime d) => InPeriod(d, from, to, withTime);
+        bool AtLocation(string register, string loc) => AtBusinessLocation(register, loc, location);
         var sold = Invoices.Where(i => !i.IsCanceled && InRange(i.SavedAt) && AtLocation(i.CashRegister, i.BusinessLocation))
             .SelectMany(i => i.Lines).GroupBy(l => l.Product.Code)
             .ToDictionary(g => g.Key, g => (Qty: g.Sum(l => l.Quantity), Amount: g.Sum(l => l.LineTotal)));
@@ -367,6 +367,31 @@ public sealed partial class StoreData
                 received.TryGetValue(p.Code, out var g) ? g.Qty : 0, g.Amount, Catalog.DefaultWarehouse))
             .OrderBy(r => r.ItemName).ToList();
     }
+
+    private static bool InPeriod(DateTime d, DateTime from, DateTime to, bool withTime) =>
+        withTime ? d >= from && d <= to : d.Date >= from.Date && d.Date <= to.Date;
+
+    private bool AtBusinessLocation(string register, string documentLocation, string? location) =>
+        location is null || (documentLocation.Length > 0 ? documentLocation : LocationOfRegister(register)) == location;
+
+    /// <summary>One sold or returned line of an item (Daily Sales Drill Down > View Sales Invoices / View Sales Returns).</summary>
+    public sealed record ItemDocumentLine(string Number, string AdvanceBookingNumber, DateTime Date, string Item, decimal Quantity, decimal Amount, string Customer);
+
+    /// <summary>Lines of <paramref name="code"/> on saved invoices in the period, oldest first, one row per invoice line.</summary>
+    public IReadOnlyList<ItemDocumentLine> ItemInvoiceLines(string code, DateTime from, DateTime to, string? location, bool withTime) =>
+        Invoices.Where(i => !i.IsCanceled && InPeriod(i.SavedAt, from, to, withTime) && AtBusinessLocation(i.CashRegister, i.BusinessLocation, location))
+            .OrderBy(i => i.SavedAt)
+            .SelectMany(i => i.Lines.Where(l => l.Product.Code == code)
+                .Select(l => new ItemDocumentLine(i.Number, "", i.SavedAt, l.Product.Name, l.Quantity, l.LineTotal, i.Customer)))
+            .ToList();
+
+    /// <summary>Lines of <paramref name="code"/> on sales returns in the period, oldest first.</summary>
+    public IReadOnlyList<ItemDocumentLine> ItemReturnLines(string code, DateTime from, DateTime to, string? location, bool withTime) =>
+        Returns.Where(r => InPeriod(r.Date, from, to, withTime) && AtBusinessLocation(r.CashRegister, r.BusinessLocation, location))
+            .OrderBy(r => r.Date)
+            .SelectMany(r => r.Items.Where(i => i.Line.Product.Code == code)
+                .Select(i => new ItemDocumentLine(r.Number, "", r.Date, i.Line.Product.Name, i.Line.Quantity, i.Line.LineTotal, r.Customer)))
+            .ToList();
 
     // ================= Seed =================
 
