@@ -69,19 +69,19 @@
             <Border Canvas.Left="9" Canvas.Top="561" Width="913" Height="138" BorderBrush="#D0D0D0" BorderThickness="1"/>
             <TextBlock Canvas.Left="15" Canvas.Top="554" Text="User Field List" Background="White" Padding="2,0"/>
             <TextBlock Canvas.Left="18" Canvas.Top="578" Text="Brand :"/>
-            <TextBox x:Name="BrandBox" Canvas.Left="61" Canvas.Top="576" Width="124" Height="19" Style="{StaticResource ItemBox}"/>
+            <TextBox x:Name="BrandBox" TextChanged="TemplateField_TextChanged" Canvas.Left="61" Canvas.Top="576" Width="124" Height="19" Style="{StaticResource ItemBox}"/>
             <Button x:Name="BrandLookup" Canvas.Left="187" Canvas.Top="576" Width="22" Height="19" Style="{StaticResource FormButton}" Content="..." Click="Brand_Click" ToolTip="Pick Brand"/>
             <TextBlock Canvas.Left="244" Canvas.Top="578" Text="Type :"/>
-            <TextBox x:Name="TypeBox" Canvas.Left="282" Canvas.Top="576" Width="124" Height="19" Style="{StaticResource ItemBox}"/>
+            <TextBox x:Name="TypeBox" TextChanged="TemplateField_TextChanged" Canvas.Left="282" Canvas.Top="576" Width="124" Height="19" Style="{StaticResource ItemBox}"/>
             <Button x:Name="TypeLookup" Canvas.Left="409" Canvas.Top="576" Width="22" Height="19" Style="{StaticResource FormButton}" Content="..." Click="Type_Click" ToolTip="Pick Type"/>
             <!-- Names, barcode, category -->
             <TextBlock Canvas.Left="129" Canvas.Top="18" Width="257" TextAlignment="Right" Text="Barcode :"/>
-            <TextBox x:Name="BarcodeBox" Canvas.Left="396" Canvas.Top="16" Width="210" Height="21" Style="{StaticResource ItemBox}" IsReadOnly="True" Background="#E8E8E8"/>
+            <TextBox x:Name="BarcodeBox" TextChanged="TemplateField_TextChanged" Canvas.Left="396" Canvas.Top="16" Width="210" Height="21" Style="{StaticResource ItemBox}" IsReadOnly="True" Background="#E8E8E8"/>
             <Button x:Name="DefineBarcodeButton" Canvas.Left="610" Canvas.Top="15" Width="96" Height="22" Style="{StaticResource FormButton}" Click="DefineBarcode_Click" ToolTip="Type your own barcode instead of the automatic one">Define my own</Button>
             <Button Canvas.Left="902" Canvas.Top="16" Style="{StaticResource HelpTile}" ToolTip="Shortcut keys" Click="Help_Click"/>
             <TextBlock Canvas.Left="129" Canvas.Top="43" Width="257" TextAlignment="Right" Text="Name :"/>
             <TextBox x:Name="NameBox" Canvas.Left="396" Canvas.Top="41" Width="387" Height="21" Style="{StaticResource ItemBox}" TextChanged="NameBox_TextChanged"/>
-            <Button Canvas.Left="791" Canvas.Top="41" Width="132" Height="21" Style="{StaticResource FormButton}" Click="NotBuilt_Click" Tag="Item Name Template">Item Name Template</Button>
+            <Button Canvas.Left="791" Canvas.Top="41" Width="132" Height="21" Style="{StaticResource FormButton}" Click="NameTemplate_Click">Item Name Template</Button>
             <TextBlock Canvas.Left="129" Canvas.Top="70" Width="257" TextAlignment="Right" Text="Item Unique Name :"/>
             <TextBlock x:Name="UniqueNameText" Canvas.Left="396" Canvas.Top="70"/>
             <TextBlock Canvas.Left="129" Canvas.Top="95" Width="257" TextAlignment="Right" Text="Item Group Name :"/>
@@ -92,10 +92,10 @@
             <TextBox x:Name="RegionalBox" Canvas.Left="396" Canvas.Top="123" Width="445" Height="21" Style="{StaticResource ItemBox}"/>
             <Button Canvas.Left="850" Canvas.Top="123" Width="73" Height="21" Style="{StaticResource FormButton}" Click="NotBuilt_Click" Tag="Regional Language Settings">Settings...</Button>
             <TextBlock Canvas.Left="129" Canvas.Top="150" Width="257" TextAlignment="Right" Text="Category :"/>
-            <TextBox x:Name="CategoryBox" Canvas.Left="396" Canvas.Top="148" Width="183" Height="19" Style="{StaticResource ItemBox}"/>
+            <TextBox x:Name="CategoryBox" TextChanged="TemplateField_TextChanged" Canvas.Left="396" Canvas.Top="148" Width="183" Height="19" Style="{StaticResource ItemBox}"/>
             <Button x:Name="CategoryLookup" Canvas.Left="585" Canvas.Top="148" Width="21" Height="19" Style="{StaticResource FormButton}" Content="..." Click="Category_Click" ToolTip="Pick Category (Category Manager)"/>
             <TextBlock Canvas.Left="458" Canvas.Top="150" Width="257" TextAlignment="Right" Text="Search Code :"/>
-            <TextBox x:Name="SearchCodeBox" Canvas.Left="723" Canvas.Top="148" Width="199" Height="19" Style="{StaticResource ItemBox}"/>
+            <TextBox x:Name="SearchCodeBox" TextChanged="TemplateField_TextChanged" Canvas.Left="723" Canvas.Top="148" Width="199" Height="19" Style="{StaticResource ItemBox}"/>
             <Border Canvas.Left="282" Canvas.Top="187" Width="640" Height="146" BorderBrush="#D0D0D0" BorderThickness="1"/>
             <TextBlock Canvas.Left="288" Canvas.Top="180" Text="Item Attributes" Background="White" Padding="2,0"/>
             <CheckBox x:Name="ActiveCheck" Canvas.Left="294" Canvas.Top="194" Content="Is Active" Foreground="Chocolate" IsChecked="True" Click="Attribute_Click"/>

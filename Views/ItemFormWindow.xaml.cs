@@ -99,7 +99,7 @@ public partial class ItemFormWindow : DialogBase
         BarcodeBox.IsReadOnly = true;
         BarcodeBox.Background = System.Windows.Media.Brushes.Gainsboro;
         BarcodeBox.Text = p?.Barcode ?? _presetBarcode ?? Catalog.NextCode();
-        NameBox.Text = p?.Name ?? "";
+        NameBox.Text = p?.TypedName ?? "";
         _groupName = p?.GroupName ?? "";
         _groupNameTyped = p is not null && p.GroupName.Length > 0 && p.GroupName != p.Name;
         ShowNames();
@@ -138,6 +138,7 @@ public partial class ItemFormWindow : DialogBase
         _pictureFile = p?.PictureFile;
         _hasPicture = p?.HasPicture ?? false;
         ShowPicture(p is null ? null : p.PicturePath);
+        ShowNames();
     }
 
     private void ShowStockText(Product? p)
@@ -151,12 +152,38 @@ public partial class ItemFormWindow : DialogBase
     private void ShowNames()
     {
         var name = NameBox.Text.Trim();
-        UniqueNameText.Text = name;
+        UniqueNameText.Text = UniqueName(name);
         if (!_groupNameTyped) _groupName = name;
         GroupNameText.Text = _groupName;
     }
 
     private void NameBox_TextChanged(object sender, TextChangedEventArgs e) => ShowNames();
+
+    /// <summary>Any box a template field reads: the Item Unique Name follows it.</summary>
+    private void TemplateField_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        if (IsLoaded) ShowNames();
+    }
+
+    /// <summary>The Item Unique Name of the form's values under the saved Item Name Template (D675).</summary>
+    private string UniqueName(string name) => ItemNameTemplate.Build(ItemNameTemplate.Current(_context.Store),
+        new Product("", BarcodeBox.Text.Trim(), name, "", 0, 0, 0, 0)
+        {
+            Category = CategoryBox.Text.Trim(), SearchCode = SearchCodeBox.Text.Trim(),
+            Brand = BrandBox.Text.Trim(), ItemType = TypeBox.Text.Trim(),
+        });
+
+    /// <summary>Item Name Template: edit the template (Apply) or rename every item with it (Apply to all Items).</summary>
+    private void NameTemplate_Click(object sender, RoutedEventArgs e)
+    {
+        var window = new ItemNameTemplateWindow(_context.Store, Catalog) { Owner = this };
+        if (window.ShowDialog() != true) return;
+        if (window.Renamed) RenamedOthers = true;
+        ShowNames();
+    }
+
+    /// <summary>True when Apply to all Items renamed items from this form, so the Item Manager reloads even on Cancel.</summary>
+    public bool RenamedOthers { get; private set; }
 
     /// <summary>"!": the group name follows the item name again.</summary>
     private void ResetGroupName_Click(object sender, RoutedEventArgs e)
@@ -475,7 +502,8 @@ public partial class ItemFormWindow : DialogBase
         var item = basis with
         {
             Barcode = barcode,
-            Name = name,
+            Name = UniqueName(name),
+            BaseName = name,
             Unit = salesUnit.Name,
             Price = salesPrice,
             Mrp = mrp,

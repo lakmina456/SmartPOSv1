@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SmartPOSv1")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+026348dd3d249329c2baf61c1c261fd9e713cf7c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d579b74d995e9b9da427cafad5bd8c864bde90b0")]
 [assembly: System.Reflection.AssemblyProductAttribute("SmartPOSv1")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SmartPOSv1")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

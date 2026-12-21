@@ -485,7 +485,11 @@ public partial class ItemManagerView : UserControl, ISetUpPage
     {
         var form = new ItemFormWindow(_context, null, ItemFormMode.Add) { Owner = Owner };
         form.ShowDialog();
-        if (form.Saved.Count == 0) return;
+        if (form.Saved.Count == 0)
+        {
+            ReloadAfterRename(form);
+            return;
+        }
         foreach (var item in form.Saved) _context.Messages.Add($"Item {item.Name} ({item.Barcode}) created.");
         LoadFilterLists();
         // A new item lists first (0058), so clear a search or a filter that would hide it.
@@ -503,10 +507,22 @@ public partial class ItemManagerView : UserControl, ISetUpPage
         if (Selected is not { } item) return;
         var form = new ItemFormWindow(_context, item, ItemFormMode.Edit) { Owner = Owner };
         form.ShowDialog();
-        if (form.Saved.Count == 0) return;
+        if (form.Saved.Count == 0)
+        {
+            ReloadAfterRename(form);
+            return;
+        }
         _context.Messages.Add($"Item {form.Saved[^1].Name} updated.");
         LoadFilterLists();
         Reload(form.Saved[^1]);
+        FocusList();
+    }
+
+    /// <summary>The form was cancelled after Item Name Template > Apply to all Items renamed the items: show the new names.</summary>
+    private void ReloadAfterRename(ItemFormWindow form)
+    {
+        if (!form.RenamedOthers) return;
+        Reload(Selected is { } item ? Catalog.FindByCode(item.Code) : null);
         FocusList();
     }
 

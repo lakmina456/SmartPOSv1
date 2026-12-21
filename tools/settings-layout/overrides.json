@@ -506,5 +506,11 @@
     "online_shop@361,475": {
       "act": "clear:shop.slot4_from,shop.slot4_to"
     }
+  },
+  "item_fields.item_unique_name_template": {
+    "item_fields.item_unique_name_template@16,69": {
+      "key": "item.name_template",
+      "def": "[Name]"
+    }
   }
 }

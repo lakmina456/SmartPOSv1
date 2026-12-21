@@ -105,7 +105,7 @@ public sealed class ItemRepository(IDbConnectionFactory factory) : IItemReposito
                        MRP, BatchNumber, ExpiryDate, CategoryName, HasPicture, PictureFile, SearchCode, Brand, ItemType,
                        ItemGroupName, NameInRegionalLanguage, HSNSAC, KeyWords, AccessoriesKeyword, Description, DescriptionHTML,
                        PreferredSupplierName, DisplayIndex, LowWaterMark, MaxQtyInEshop, PurchaseTaxRate, IsPriceIncludesTax,
-                       PurchaseMeasuringUnit, ConversionFactor, LastPurchasePrice, ItemFlags, CreatedOrder, SalesTaxName, PurchaseTaxName
+                       PurchaseMeasuringUnit, ConversionFactor, LastPurchasePrice, ItemFlags, CreatedOrder, SalesTaxName, PurchaseTaxName, BaseName
                 FROM dbo.Items ORDER BY CreatedOrder DESC, Name
                 """;
             cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
@@ -151,6 +151,7 @@ public sealed class ItemRepository(IDbConnectionFactory factory) : IItemReposito
                     CreatedOrder = SqlUtil.Int(reader, 34),
                     SalesTaxLabel = reader.IsDBNull(35) ? null : reader.GetString(35),
                     PurchaseTaxLabel = reader.IsDBNull(36) ? null : reader.GetString(36),
+                    BaseName = SqlUtil.Str(reader, 37),
                 });
             }
         }
@@ -375,14 +376,15 @@ public sealed class ItemRepository(IDbConnectionFactory factory) : IItemReposito
              Brand, ItemType, ItemGroupName, NameInRegionalLanguage, HSNSAC, KeyWords, AccessoriesKeyword, Description, DescriptionHTML,
              PreferredSupplierName, DisplayIndex, CreatedOrder, SalesPrice, MRP, PurchasePrice, LastPurchasePrice, Stock,
              LowWaterMark, MaxQtyInEshop, SalesTaxRate, PurchaseTaxRate, SalesTaxName, PurchaseTaxName, IsPriceIncludesTax,
-             BatchNumber, ExpiryDate, HasPicture, PictureFile, ItemFlags, HasManualBatch)
+             BatchNumber, ExpiryDate, HasPicture, PictureFile, ItemFlags, HasManualBatch, BaseName)
             VALUES
             (@code,@bc,@name,@sc,@smu,@pmu,@cf,@cat,@brand,@type,@grp,@reg,@hsn,@kw,@ak,@desc,@html,@sup,@di,@co,
-             @price,@mrp,@cost,@lpp,@stock,@low,@max,@str,@ptr,@stn,@ptn,@inc,@batch,@exp,@pic,@pfile,@flags,@hman)
+             @price,@mrp,@cost,@lpp,@stock,@low,@max,@str,@ptr,@stn,@ptn,@inc,@batch,@exp,@pic,@pfile,@flags,@hman,@base)
             """;
         SqlUtil.Add(cmd, "@code", p.Code);
         SqlUtil.Add(cmd, "@bc", p.Barcode);
         SqlUtil.Add(cmd, "@name", p.Name);
+        SqlUtil.Add(cmd, "@base", p.BaseName);
         SqlUtil.Add(cmd, "@sc", p.SearchCode);
         SqlUtil.Add(cmd, "@smu", p.Unit);
         SqlUtil.Add(cmd, "@pmu", p.PurchaseUnit);

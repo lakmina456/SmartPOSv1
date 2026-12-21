@@ -28,6 +28,16 @@ public sealed record Product(
     public string PicturePath => PictureFile ?? (HasPicture ? $"/Assets/Products/{Code}.png" : "/Assets/Products/no_image.png");
 
     // ---- Item master fields (Set-Up > Items, 07_Items/0054) ----
+
+    /// <summary>
+    /// The Name typed in the item form. Name itself is the Item Unique Name that the item name template
+    /// (Services/ItemNameTemplate, tutorial D675) builds from it; empty means Name was never built by a template.
+    /// </summary>
+    public string BaseName { get; init; } = "";
+
+    /// <summary>The typed name: what the item form shows in Name and what [Name] stands for in a template.</summary>
+    public string TypedName => BaseName.Length > 0 ? BaseName : Name;
+
     public string SearchCode { get; init; } = "";
     public string Brand { get; init; } = "";
     public string ItemType { get; init; } = "";

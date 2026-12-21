@@ -33,6 +33,10 @@
     <SolidColorBrush x:Key="InputFocusBrush" Color="#0078D7"/>
     <SolidColorBrush x:Key="InputFocusBackBrush" Color="#FFFDE7"/>
     <SolidColorBrush x:Key="ReadOnlyBackBrush" Color="#F0F0F0"/>
+    <!-- Item Unique name Template example (19_Settings_Deep/12_Item_Fields child): sample values, template fields, item names -->
+    <SolidColorBrush x:Key="TemplateSampleBrush" Color="#7B4CAA"/>
+    <SolidColorBrush x:Key="TemplateFieldBrush" Color="#D2853F"/>
+    <SolidColorBrush x:Key="TemplateResultBrush" Color="#2E8B61"/>
     <SolidColorBrush x:Key="ErrorBrush" Color="#C00000"/>
     <SolidColorBrush x:Key="GoodBrush" Color="#008000"/>
 

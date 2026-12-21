@@ -1958,7 +1958,7 @@ internal static partial class SettingsLayouts
         F(K.Panel, "", 3, 26, 562, 496, kids:
         [
             F(K.Label, "Specify the Item Unique name Template below:", 15, 44, 230, 13, fg: "#474646"),
-            F(K.Text, "[ufBrand] [Name]", 16, 69, 539, 22, key: "uf.item_unique.field_16_69", def: "[ufBrand] [Name]"),
+            F(K.Text, "[ufBrand] [Name]", 16, 69, 539, 22, key: "item.name_template", def: "[Name]"),
             F(K.Label, "DOUBLE CLICK the field name from the below list box to add into the template", 15, 98, 374, 13, fg: "#4E494B"),
             F(K.List, "", 15, 121, 287, 108),
             F(K.Label, "Example:", 17, 232, 58, 13, fg: "#2C0014"),
