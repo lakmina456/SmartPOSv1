@@ -32,9 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-21, E-095.
+Last updated: 2026-12-21, E-096.
 
-- **Phase 2 live proofs (E-095):** D2-004 (Item Batch Manager) is PARITY_OK, within 1 px of the original. The Date Format setting now applies to every date box (`Services/DateFormatting.cs`, LIVE-G04). Ledger: PARITY_OK 5, BUILT_UNPROVEN 9. Next: D2-002 Daily Sales Drill Down, then the other BUILT_UNPROVEN rows (`ledger.py next`), then Wave 1.
+- **Phase 2 live proofs (E-095):** D2-004 (Item Batch Manager) is PARITY_OK, within 1 px of the original. The Date Format setting now applies to every date box (`Services/DateFormatting.cs`, LIVE-G04). Ledger: PARITY_OK 5, BUILT_UNPROVEN 9. Next: D2-015 / D2-005 / D2-007 against the original captures. D2-002 is blocked (E-096): the original opens Set-Up icons only on a real mouse double-click, which needs the user's OK. D2-020 / 021 / 362 / 365 need a settings change in the original (ask first).
 
 - **Phase 2 live proofs (E-094):** D2-001 (Quantity Drill Down) and D2-363 (message boxes) are PARITY_OK with evidence in `F:\HDPOS_Files\HDPOS_Investigation\live_parity\<id>\`. Every SmartPOS message box now matches the original to 1 px. Next: the 10 other BUILT_UNPROVEN rows (`ledger.py next`), then Wave 1.
 
@@ -189,6 +189,12 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Other-AI zip is a snapshot (E-081):** `new_finding` zips contain a full SmartPOS tree plus the finished Doc2 audit. Copy the findings and the four reports. Do not unpack the zip over this repo: app source matches after newline normalisation, and `AGENT_LOG.md` inside the zip uses E-079 / E-080 for the other AI's audit, which already mean the branch split here.
 
 ## Entries (newest first)
+
+### E-096  2026-12-21  Claude Code (Opus 5.5)  D2-002 blocked: original Set-Up icons need a real mouse
+
+- **Tried (original, posted messages only):** restored with SW_SHOWNOACTIVATE; Set-Up opens with BM_CLICK (a posted mouse click on that button does nothing); page 3 with BM_CLICK on the "3" button. The Daily Sales icon (49 x 49 `Window.8` child) did not open with a posted double-click on the icon, on its 89 x 70 panel or on its label, nor with a single click. The Set-Up search box (BM_CLICK the magnifier, type, Enter) filters the icons (Sales Invoices, Sales Returns, Daily Sales) but does not open one. Tab + Enter from the search box opened About Us by accident; it was closed with SC_CLOSE. Then Go Back To Main Screen and the original was minimized again. Nothing was saved.
+- **Finding:** `reports/doc2-live-check/orig_daily_sales.png` is only the Set-Up hub, and `behaviour_map/25_Set_Up/deep/p3_04_Daily_Sales.md` marks the Daily Sales Drill Down tile [SKIP], so the original drill-down window has never been captured. D2-002 stays BUILT_UNPROVEN until the user allows one real mouse double-click on the original.
+- **Not checked:** MSAA DoDefaultAction on the Set-Up icons (they are not listed by `Get-HdTiles`).
 
 ### E-095  2026-12-21  Claude Code (Opus 5.5)  Phase 2: D2-004 Item Batch Manager proven; Date Format applied app-wide
 
