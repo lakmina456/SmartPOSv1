@@ -118,7 +118,8 @@
             <Button x:Name="StockTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_show_stock.png" Tag="/Assets/Toolbar/im_show_stock_off.png" ToolTip="Show Stock" Click="ShowStock_Click"/>
             <Rectangle Width="25"/>
             <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/gr_calculator.png" Tag="/Assets/Toolbar/gr_calculator_off.png" ToolTip="Calculator" Click="Calculator_Click"/>
-            <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_upload_pictures.png" Tag="/Assets/Toolbar/im_upload_pictures_off.png" ToolTip="Import Items From Excel" Click="ImportExcel_Click"/>
+            <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/gr_excel_template.png" Tag="/Assets/Toolbar/gr_excel_template_off.png" ToolTip="Create Excel Template for GRN" Click="GrnTemplate_Click"/>
+            <Button x:Name="UploadGrnTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/gr_excel_upload.png" Tag="/Assets/Toolbar/gr_excel_upload_off.png" ToolTip="Upload Items for GRN" Click="ImportExcel_Click"/>
             <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_expiry.png" Tag="/Assets/Toolbar/im_expiry_off.png" ToolTip="Set Expiry Dates" Click="SetExpiry_Click"/>
             <Button x:Name="CreateItemTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/gr_add_item.png" Tag="/Assets/Toolbar/gr_add_item_off.png" ToolTip="Create New Item (F2)" Click="CreateItem_Click"/>
             <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/gr_variants.png" Tag="/Assets/Toolbar/gr_variants_off.png" ToolTip="Item Variants" Click="ItemVariants_Click"/>

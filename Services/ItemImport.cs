@@ -255,6 +255,89 @@ public sealed class ItemImport(ProductCatalog catalog, StoreData store, Business
         return added;
     }
 
+    // ================= GRN: Create Excel Template for GRN / Upload Items for GRN (D651) =================
+
+    /// <summary>"Simple Item Template" of Item Template for Received Item Entry (D651 p2).</summary>
+    public static readonly string[] GrnSimpleColumns =
+    [
+        "Category", "ItemName", "Barcode", "HSN", "Searchcode", "ReceivedPaidQtyorWeight", "ItemLevelDiscountPercent",
+        "SubTotalAfterTax", "ItemUnitPriceBeforeTax", "SalesPrice", "MRP",
+    ];
+
+    /// <summary>"ItemTemplate with Batch": the simple columns and BatchNumber, ExpiryDate.</summary>
+    public static readonly string[] GrnBatchColumns = [.. GrnSimpleColumns, "BatchNumber", "ExpiryDate"];
+
+    /// <summary>One GRN line read from the file. A blank (null) discount or price keeps the line's current value.</summary>
+    public sealed record GrnRow(int LineNo, Product Item, decimal Quantity, decimal? DiscountPercent, decimal? UnitPriceBeforeTax,
+        decimal? SubTotalAfterTax, decimal? SalesPrice, decimal? Mrp, string BatchNumber, string ExpiryDate);
+
+    /// <summary>
+    /// Reads the rows of an Upload Items for GRN file. An item is found by Barcode, else by ItemName; it must already exist.
+    /// Each row is logged as the original's Processing Excel File log does ('LineNo: "5" Item with barcode "T00011" added successfully.').
+    /// </summary>
+    public static List<GrnRow> ReadGrnRows(ProductCatalog catalog, IReadOnlyList<Dictionary<string, string>> rows, Action<string> log)
+    {
+        var result = new List<GrnRow>();
+        for (var i = 0; i < rows.Count; i++)
+        {
+            var r = rows[i];
+            var lineNo = i + 2;
+            var errors = new List<string>();
+            string Get(string column) => r.TryGetValue(Key(column), out var v) ? v : "";
+            decimal? Num(string column)
+            {
+                var text = Get(column);
+                if (text.Length == 0) return null;
+                if (decimal.TryParse(text, NumberStyles.Number, CultureInfo.CurrentCulture, out var v)
+                    || decimal.TryParse(text, NumberStyles.Number, CultureInfo.InvariantCulture, out v)) return v;
+                errors.Add($"{column} \"{text}\" is not a number.");
+                return null;
+            }
+
+            var barcode = Get("Barcode");
+            var name = Get("ItemName");
+            var item = barcode.Length > 0 ? catalog.FindByBarcode(barcode) ?? catalog.FindByCode(barcode)
+                : name.Length > 0 ? catalog.AllForManager().FirstOrDefault(p => p.Name.Equals(name, StringComparison.OrdinalIgnoreCase))
+                : null;
+            var label = barcode.Length > 0 ? $"barcode \"{barcode}\"" : $"name \"{name}\"";
+            if (item is null) errors.Add(barcode.Length == 0 && name.Length == 0 ? "Barcode and ItemName are empty." : $"Item with {label} does not exist.");
+
+            var quantity = Num("ReceivedPaidQtyorWeight") ?? 0;
+            if (quantity <= 0) errors.Add("ReceivedPaidQtyorWeight must be more than 0.");
+            var discount = Num("ItemLevelDiscountPercent");
+            if (discount is < 0 or > 100) errors.Add("ItemLevelDiscountPercent must be from 0 to 100.");
+            var unitPrice = Num("ItemUnitPriceBeforeTax");
+            var subTotal = Num("SubTotalAfterTax");
+            var sales = Num("SalesPrice");
+            var mrp = Num("MRP");
+            if (unitPrice < 0 || subTotal < 0 || sales < 0 || mrp < 0) errors.Add("Prices cannot be negative.");
+            if (item is not null && (sales ?? item.Price) > (mrp ?? item.Mrp) && (mrp ?? item.Mrp) > 0)
+                errors.Add("Sales Price cannot be more than the MRP.");
+
+            if (errors.Count > 0)
+            {
+                log($"LineNo: \"{lineNo}\" {string.Join(" ", errors)}");
+                continue;
+            }
+            result.Add(new GrnRow(lineNo, item!, quantity, discount, unitPrice, subTotal, sales, mrp, Get("BatchNumber"), Get("ExpiryDate")));
+            log($"LineNo: \"{lineNo}\" Item with barcode \"{item!.Barcode}\" added successfully.");
+        }
+        return result;
+    }
+
+    /// <summary>
+    /// Writes ItemListForGRN.xlsx in the folder. When the file already exists it is kept and a timestamped copy
+    /// (ItemListForGRN_yyyy-MM-dd HH-mm-ss-fff.xlsx) is written instead, as in the original (D651).
+    /// </summary>
+    public static string WriteGrnTemplate(string folder, IReadOnlyList<string> columns)
+    {
+        Directory.CreateDirectory(folder);
+        var path = Path.Combine(folder, "ItemListForGRN.xlsx");
+        if (File.Exists(path)) path = Path.Combine(folder, $"ItemListForGRN_{DateTime.Now:yyyy-MM-dd HH-mm-ss-fff}.xlsx");
+        WriteTemplate(path, columns);
+        return path;
+    }
+
     /// <summary>Writes an empty template with the given columns (Item Template Wizard).</summary>
     public static void WriteTemplate(string path, IReadOnlyList<string> columns)
     {

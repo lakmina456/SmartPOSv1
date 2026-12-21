@@ -32,7 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-21, E-089.
+Last updated: 2026-12-21, E-090.
+
+- **D2-007 GRN Excel (E-090):** New GRN has Create Excel Template for GRN and Upload Items for GRN. Tested live; no GRN saved. Next: D2-015 Item Manager filter strip.
 
 - **D2-005 Upload Items (E-089):** built. Warning Yes/No/Cancel, then `ImportItemsWindow` reads .xlsx (ClosedXML 0.105.1), .csv and '|' .txt through `Services/ItemImport.cs`. Tested live in SmartPOS; test items removed from the DB. Next: D2-007 GRN Excel template / upload.
 
@@ -176,6 +178,25 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Other-AI zip is a snapshot (E-081):** `new_finding` zips contain a full SmartPOS tree plus the finished Doc2 audit. Copy the findings and the four reports. Do not unpack the zip over this repo: app source matches after newline normalisation, and `AGENT_LOG.md` inside the zip uses E-079 / E-080 for the other AI's audit, which already mean the branch split here.
 
 ## Entries (newest first)
+
+### E-090  2026-12-21  Claude Code (Opus 5.5)  D2-007 GRN Excel template and Upload Items for GRN
+
+- **Changed:**
+  - **New GRN toolbar:** the old "Import Items From Excel" tile became two tiles: Create Excel Template for GRN (`gr_excel_template`) and Upload Items for GRN (`gr_excel_upload`). Both are drawn in `make_icons.py`; only these 4 PNGs are committed, and the other regenerated PNGs were restored.
+  - **Template:** new `Views/GrnTemplateWindow.cs` is "Item Template for Received Item Entry", with the Simple Item Template and ItemTemplate with Batch radios and their D651 column lists. OK writes `Documents\SmartPOS\ItemListForGRN.xlsx`, or a timestamped copy if that file exists, then shows "Your start up Import data file is created as "...". " and opens the file.
+  - **Upload:** `ItemImport.ReadGrnRows` finds each item by Barcode, then by ItemName (the item must already exist). It reads quantity, item discount, unit price before tax (or works it back from SubTotalAfterTax), SalesPrice and MRP. It logs `LineNo: "n" Item with barcode "x" added successfully.` or the row's errors, and the log is shown in a "Processing Excel File" list. A blank cell keeps the line's value, because repeated items merge into one line.
+- **Verified (SmartPOS live, UIA plus Win32 messages to SmartPOS's own Open dialog):**
+  - `dotnet build` gives 0 errors and 0 warnings.
+  - The template dialog shows the right texts. It was cancelled.
+  - The upload of 3 lines added 2 lines and logged 1 error (`NOPE999` does not exist). Basmati Rice got qty 12, unit 100 and 5% discount: subtotal 1,140.00, tax 57.00, total 1,197.00.
+  - The first run showed two bugs, both fixed:
+    - a `|` in the Open dialog filter made the filter invalid and crashed the dialog
+    - a blank discount on a merged row reset the discount to 0.
+  - The GRN was never saved; the DB has no SP-R00007.
+- **Not checked:**
+  - Template OK, because it would write a file and open Excel on the user's desktop.
+  - BatchNumber and ExpiryDate are read but not applied, because GRN lines have no batch field yet.
+  - The original's GRN Excel flow, because its upload would change the live DB.
 
 ### E-089  2026-12-21  Claude Code (Opus 5.5)  D2-005 Upload Items: Import Data for Items window and file import
 

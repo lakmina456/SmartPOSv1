@@ -1774,6 +1774,9 @@ def manager_tiles():
         for c in range(3):
             _R(d, 0.33 + c * 0.12, 0.40 + r * 0.11, 0.41 + c * 0.12, 0.47 + r * 0.11, "#C8DE1A")
     t["gr_calculator"] = im
+    # Create Excel Template for GRN (yellow table) and Upload Items for GRN (table with an up arrow), D651.
+    im, d = _tt("#F5C518"); _table(d, "#2E8B3E", "#FFFFFF"); t["gr_excel_template"] = im
+    im, d = _tt("#F5C518"); _table(d, "#2E8B3E", "#E6F4E8", "up"); t["gr_excel_upload"] = im
     t["gr_add_item"] = t_plus("#4DAA2C")
     im, d = _tt("#F5C518"); _tree_nodes(d); t["gr_variants"] = im
     im, d = _tt("#C9C9C9"); _G(d, [(0.18, 0.18), (0.18, 0.82), (0.82, 0.82)], "#F2F2F2", "#666666")

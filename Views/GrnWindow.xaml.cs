@@ -1057,22 +1057,79 @@ public partial class GrnWindow : DialogBase
         }
     }
 
+    /// <summary>
+    /// Create Excel Template for GRN (D651 p2-p3): Item Template for Received Item Entry, then ItemListForGRN.xlsx in
+    /// Documents\SmartPOS (a timestamped copy when one exists), reported in an Information box and opened.
+    /// </summary>
+    private void GrnTemplate_Click(object sender, RoutedEventArgs e)
+    {
+        var pick = new GrnTemplateWindow { Owner = this };
+        if (pick.ShowDialog() != true) return;
+        string path;
+        try
+        {
+            path = ItemImport.WriteGrnTemplate(
+                System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "SmartPOS"),
+                pick.WithBatch ? ItemImport.GrnBatchColumns : ItemImport.GrnSimpleColumns);
+        }
+        catch (Exception ex)
+        {
+            MessageWindow.ShowWarning(this, "Error", $"The template cannot be created.\n{ex.Message}");
+            return;
+        }
+        MessageWindow.ShowInfo(this, "Information", $"Your start up Import data file is created as \"{path}\".");
+        try { Process.Start(new ProcessStartInfo(path) { UseShellExecute = true }); }
+        catch (Exception ex) { MessageWindow.ShowWarning(this, "Error", $"The file cannot be opened.\n{ex.Message}"); }
+    }
+
+    /// <summary>
+    /// Upload Items for GRN (D651 p4-p5): reads the template file, logs each line in Processing Excel File and adds the
+    /// lines to this GRN with the file's quantity, discount and prices. Items must already exist.
+    /// </summary>
     private void ImportExcel_Click(object sender, RoutedEventArgs e)
     {
         if (_mode == GrnWindowMode.View)
         {
-            MessageWindow.ShowInfo(this, "Import Items From Excel", "Import is not available while viewing a GRN.");
+            MessageWindow.ShowInfo(this, "Upload Items for GRN", "Items cannot be added while viewing a GRN.");
             return;
         }
         var dialog = new OpenFileDialog
         {
-            Title = "Import Items From Excel",
-            Filter = "Excel / CSV (*.xlsx;*.csv)|*.xlsx;*.csv|All files (*.*)|*.*",
+            Title = "Upload Items for GRN",
+            Filter = "Excel Files|*.xlsx;*.xlsm|CSV Files (*.csv)|*.csv|Text Files (*.txt)|*.txt",
         };
         if (dialog.ShowDialog(this) != true) return;
-        MessageWindow.ShowInfo(this, "Import Items From Excel",
-            $"Selected: {dialog.FileName}\nParsing rows into this GRN is deferred until the Excel import is built.");
-        BarcodeBox.Focus();
+        UploadGrnFile(dialog.FileName);
+    }
+
+    /// <summary>Adds the rows of an Upload Items for GRN file to the lines (also used by automation tests through the file path).</summary>
+    private void UploadGrnFile(string path)
+    {
+        var log = new List<string>();
+        List<ItemImport.GrnRow> rows;
+        try { rows = ItemImport.ReadGrnRows(Catalog, ItemImport.Read(path, out _), log.Add); }
+        catch (Exception ex)
+        {
+            MessageWindow.ShowWarning(this, "Error", ex.Message);
+            return;
+        }
+        foreach (var row in rows)
+        {
+            AddItem(row.Item, row.Quantity);
+            var line = _lines.Last(l => l.Product.Code == row.Item.Code);
+            if (row.DiscountPercent is { } discount) line.ItemDiscountPercent = discount;
+            if (row.UnitPriceBeforeTax is { } unit) line.UnitPriceBeforeTax = unit;
+            else if (row.SubTotalAfterTax is { } sub && line.Quantity > 0 && line.ItemDiscountPercent < 100)
+            {
+                // Work the unit price back out of the line total: total = unit * qty * (1 - discount) * (1 + tax).
+                line.UnitPriceBeforeTax = sub / line.Quantity / (1 - line.ItemDiscountPercent / 100m) / (1 + line.TaxRate / 100m);
+            }
+            if (row.Mrp is { } mrp) line.Mrp = mrp;
+            if (row.SalesPrice is { } sales) line.SalesPrice = sales;
+        }
+        ShareCharges();
+        new ListReportWindow("Processing Excel File", $"{rows.Count} of {log.Count} line(s) added to the GRN.",
+            [new ReportColumn("Processing Excel File", "Line", 620)], log.Select(l => new { Line = l }).ToList()) { Owner = this }.ShowDialog();
     }
 
     private void SetExpiry_Click(object sender, RoutedEventArgs e)
