@@ -259,7 +259,7 @@ public sealed class ProductCatalog
     }
 
     /// <summary>Adds an item created in Set-Up > Items. It is sellable at once (billing reads the catalog).</summary>
-    public Product Add(Product item, decimal openingStock)
+    public Product Add(Product item, decimal openingStock, string? warehouse = null)
     {
         var added = item with { Stock = openingStock, CreatedOrder = ++_createdCount, Cost = item.LastPurchasePrice };
         _products.Add(added);
@@ -267,7 +267,7 @@ public sealed class ProductCatalog
         {
             var opening = new StockMove(DateTime.Now, added.Code, openingStock, "OPENING STOCK")
             {
-                Warehouse = DefaultWarehouse, DocumentType = "OPENING STOCK", DocumentNumber = added.Code,
+                Warehouse = string.IsNullOrWhiteSpace(warehouse) ? DefaultWarehouse : warehouse.Trim(), DocumentType = "OPENING STOCK", DocumentNumber = added.Code,
             };
             StockMoves.Add(opening);
             PersistStockMove(opening);

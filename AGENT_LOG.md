@@ -32,7 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-21, E-088.
+Last updated: 2026-12-21, E-089.
+
+- **D2-005 Upload Items (E-089):** built. Warning Yes/No/Cancel, then `ImportItemsWindow` reads .xlsx (ClosedXML 0.105.1), .csv and '|' .txt through `Services/ItemImport.cs`. Tested live in SmartPOS; test items removed from the DB. Next: D2-007 GRN Excel template / upload.
 
 - **Doc2 live check (E-084, E-085):** Top 20 + D2-362–D2-365 checked on the live original and SmartPOS. Report `reports/doc2-live-check/LIVE_CHECK.md`. D2-363 gap text corrected to the live original Yes/No add prompt. Access Rights stopped on request; D2-022 stays open. Wave 1 not started. Next recommended slice, only when the user says go: D2-001, D2-363, D2-021, D2-365, then D2-362. App code unchanged. Original still has the unsaved test invoice line; SmartPOS test invoice was cancelled. Both apps left running.
 
@@ -174,6 +176,42 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Other-AI zip is a snapshot (E-081):** `new_finding` zips contain a full SmartPOS tree plus the finished Doc2 audit. Copy the findings and the four reports. Do not unpack the zip over this repo: app source matches after newline normalisation, and `AGENT_LOG.md` inside the zip uses E-079 / E-080 for the other AI's audit, which already mean the branch split here.
 
 ## Entries (newest first)
+
+### E-089  2026-12-21  Claude Code (Opus 5.5)  D2-005 Upload Items: Import Data for Items window and file import
+
+- **Changed:** `SmartPOSv1.csproj` adds the ClosedXML 0.105.1 package. New `Services/ItemImport.cs`:
+  - reads .xlsx, .csv (quoted values) and '|' .txt files; the first row holds the column names, with case and spaces ignored
+  - checks every row (Category and ItemName required; blank Barcode uses the item code; barcode special characters; repeats in the file; tax names; units; warehouse and supplier existence when the "Do not Create" boxes are ticked; `catalog.Validate`, which includes price above MRP)
+  - creates the items, new categories and suppliers, and (only when the file has no errors) the opening stock in the named warehouse
+  - holds the Simple and Standard template columns from D652.
+
+  New `Views/ImportItemsWindow.cs` copies the live original's window (`o_upload.png`, 777x668):
+  - banner and four icon links (Excel 2007+ = .xlsx template, older Excel = .csv template, column help, '|' text template)
+  - Select File with `...`, a grey Start Import button (F8), the four check boxes, and progress / error panes
+  - a success box titled "Import": `Import of "<path>" is completed successfully.`
+  - when any row has errors and Ignore Errors is off, an Error box appears and no item is created.
+
+  Other changes:
+  - Item Manager Upload Items now shows the Warning text copied from the live original ("This functionality makes bulk changes ... Do you want to backup your database now?"), with Yes / No / Cancel. Yes reports that backup is not built yet, then opens the window.
+  - `ProductCatalog.Add` takes an optional warehouse for the opening stock.
+  - `make_icons.py upload` draws `up_xlsx`, `up_xls` and `up_txt`.
+- **Verified (SmartPOS live, UIA only):**
+  - `dotnet build` gives 0 errors and 0 warnings.
+  - The Warning text is correct, and No opens the window. Its size and layout match the original's capture.
+  - An .xlsx with 4 rows and errors off gave the Error box, the row errors "Row 4: ItemName cannot be empty." and "Row 5: Sales Price cannot be more than the MRP.", and created nothing.
+  - With Ignore Errors on, 2 items were created (T00085 with barcode ZZIMP001, and T00086 whose barcode is its own code). The category was created and there was no stock.
+  - A '|' .txt row was created.
+  - A .csv row with a quoted comma and Stock 7 was created with stock 7 (an OPENING STOCK transaction).
+  - The DB rows matched. Item Manager listed the new items on top.
+  - The template prompt (Simple / Standard / Cancel) opened the Save Template dialog, which was then cancelled.
+  - All 4 test items, their stock transaction and the "ZZ Import Test" category were deleted from the DB afterwards (counts 0).
+- **Not checked:**
+  - Saving a template file. This would open Excel on the user's desktop, so `WriteTemplate` has not been run.
+  - Standard-template columns with measuring units.
+  - Supplier and warehouse creation with the boxes unticked.
+  - .xls files are refused with a message, not read.
+  - The original's Start Import was not run, because the original is a live DB.
+- **Next:** D2-007 GRN Excel template and Upload Items for GRN (reuse `ItemImport`).
 
 ### E-088  2026-12-21  Claude Code (Opus 5.5)  Start Cash Register Save proven; D2-004 Item Batch Manager built; Upload Items wizard seen live
 

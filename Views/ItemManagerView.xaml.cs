@@ -598,16 +598,20 @@ public partial class ItemManagerView : UserControl, ISetUpPage
         ]);
     }
 
+    /// <summary>
+    /// Upload Items (live original, tutorial D652): the bulk-change Warning (Yes / No / Cancel) and then Import Data for Items.
+    /// </summary>
     private void UploadItems_Click(object sender, RoutedEventArgs e)
     {
-        var dialog = new OpenFileDialog
-        {
-            Title = "Upload Items",
-            Filter = "Excel / CSV (*.xlsx;*.csv)|*.xlsx;*.csv|All files (*.*)|*.*",
-        };
-        if (dialog.ShowDialog(Owner) != true) return;
-        MessageWindow.ShowInfo(Owner, "Upload Items",
-            $"Selected: {dialog.FileName}\nImport into the catalog is deferred until the upload parser is built.");
+        var warn = new MessageWindow("Warning",
+            "This functionality makes bulk changes to your data.\n\nWe suggest that you backup your database before making bulk changes to your data. Do you want to backup your database now?",
+            MessageKind.Plain, ["Yes", "No", "Cancel"], 0) { Owner = Owner };
+        warn.ShowDialog();
+        if (warn.Choice is not (0 or 1)) { FocusList(); return; }
+        if (warn.Choice == 0) MessageWindow.ShowInfo(Owner, "Backup Database", "Backing up the database is not built yet.");
+        var import = new ImportItemsWindow(Catalog, _context.Store, _context.Register.Location) { Owner = Owner };
+        import.ShowDialog();
+        if (import.Imported) Refresh();
         FocusList();
     }
 

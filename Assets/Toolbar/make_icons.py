@@ -2154,8 +2154,42 @@ def picker_tiles():
     return t
 
 
+def upload_tiles():
+    """Import Data for Items (Set-Up > Items > Upload Items): plain sheet icons on no tile, as in the original window."""
+    t = {}
+
+    def sheet(older):
+        im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        x0, x1 = (0.26, 0.82) if not older else (0.30, 0.80)
+        plain_doc(d, x0, 0.08, x1, 0.92, "#FFFFFF", "#6A6A6A")
+        for y in (0.30, 0.42, 0.54, 0.66, 0.78):
+            _L(d, [(x0 + 0.08, y), (x1 - 0.06, y)], "#9AC6A0", 0.012)
+        for x in ((x0 + x1) / 2 - 0.08, (x0 + x1) / 2 + 0.08):
+            _L(d, [(x, 0.30), (x, 0.84)], "#9AC6A0", 0.012)
+        _R(d, 0.10, 0.12, 0.46, 0.46, "#1E7A3C" if not older else "#2E8B3E", "#145A2A", 2)
+        text_mark(d, (0.28, 0.29), "X", 0.26, "#FFFFFF")
+        return im
+
+    t["up_xlsx"] = sheet(False)
+    t["up_xls"] = sheet(True)
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    plain_doc(d, 0.24, 0.14, 0.78, 0.92, "#FFFFFF", "#6A6A6A")
+    for x in (0.32, 0.44, 0.56, 0.68):
+        _E(d, x - 0.03, 0.08, x + 0.03, 0.20, None, "#444444", 3)
+    for y in (0.34, 0.46, 0.58, 0.70, 0.82):
+        _L(d, [(0.32, y), (0.70, y)], "#555555", 0.02)
+    t["up_txt"] = im
+    for name, img in t.items():
+        finish(img, f"{name}.png", 64)
+    return t
+
+
 if __name__ == "__main__":
     import sys
+    if "upload" in sys.argv[1:]:  # Import Data for Items file icons (any OS)
+        written = upload_tiles()
+        print("wrote", len(written), "upload icons")
+        sys.exit(0)
     if "app" in sys.argv[1:]:  # EXE + window icon (any OS): Assets/app.ico + Assets/logo.png
         logo_path, ico_path, sizes = write_app_icons()
         print("wrote", logo_path, "and", ico_path, "sizes", ",".join(str(s) for s in sizes))
