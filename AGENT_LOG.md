@@ -32,7 +32,10 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-21, E-091.
+Last updated: 2026-12-21, E-092.
+
+- **Master parity plan (E-092):** approved plan at `C:\Users\LENOVO\.claude\plans\mutable-swinging-tide-of-57587592-3f9f-4b8b-b7ca-365540518bcc.md` (copy the outline from E-092 if that file is gone). Phases: 0 finish D2-016 (done), 1 one parity ledger `reports/PARITY_LEDGER.csv`, 2 live inventory of the original, 3 posting core, 4 Waves 1-9, 5 retail hidden modules, 6 whole-system QA. User decisions: keep SmartPOS tables (map them in `reports/db-feature-map.csv`); saves in the original allowed but ask before each one; retail scope first, restaurant / salon / garments / payroll are POST_RELEASE.
+- **D2-016 Item Unique name Template (E-092):** built and tested live. Next: Phase 1 parity ledger.
 
 - **D2-015 Item Manager filter strip (E-091):** the five filter modes, Hide Filters and Picture View are built and tested live. Next: D2-016 apply the item name template to all items.
 
@@ -180,6 +183,27 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Other-AI zip is a snapshot (E-081):** `new_finding` zips contain a full SmartPOS tree plus the finished Doc2 audit. Copy the findings and the four reports. Do not unpack the zip over this repo: app source matches after newline normalisation, and `AGENT_LOG.md` inside the zip uses E-079 / E-080 for the other AI's audit, which already mean the branch split here.
 
 ## Entries (newest first)
+
+### E-092  2026-12-21  Claude Code (Opus 5.5)  D2-016 Item Unique name Template; master parity plan approved
+
+- **Built (D675 p1-p3, capture `19_Settings_Deep/12_Item_Fields/child_Item_Fields_Item_Unique_name_Template.png`):**
+  - `Services/ItemNameTemplate.cs`: setting `item.name_template` (default `[Name]`), fields [Name] [Category] [Barcode] [SearchCode] plus `[uf<Field>]` for each item user field, `Build` and `Rename`.
+  - `Views/ItemNameTemplateWindow.cs`: Item Unique name Template (568 x 562, double-click or Enter adds a field at the caret, example block in the reference colours, Apply to all Items / Apply (F8) / Close) and Change Item Name With Template (Start Update, green success pane, error pane, footer `"n"  Completed out of  "n".  "n"  Successful.  "n"  Failed.`, then Information "All Item names are updated successfully.").
+  - Confirm text: "This will change all the existing item's unique name. Are you sure, you want to continue ?"
+  - `Product.BaseName` / `TypedName` and migration `0016_item_base_name.sql`: Name is the unique name, BaseName the typed name, so a template applied twice never stacks. `ItemRepository` reads and inserts BaseName.
+  - Item form: Name shows the typed name; Item Unique Name follows the template live (Barcode, Category, Search Code, Brand, Type boxes); the Item Name Template button opens the dialog (was "not built yet"). Item Manager reloads after a rename even when Edit Item is cancelled.
+  - Generator: `overrides.json` key `item.name_template`, default `[Name]`; `SettingsLayouts.cs` regenerated (one line).
+  - Theme keys `TemplateSampleBrush`, `TemplateFieldBrush`, `TemplateResultBrush`.
+  - Note: the code itself was committed by the user in 6ba0f2e6 (message says D668). This entry's commit adds only the button padding fix and the docs.
+- **Checked live in SmartPOS (Admin, UIA + PrintWindow):**
+  - Dialog opens from Edit Item; capture matches the reference. Fixed: "Apply to all Items" was clipped (theme padding); now fits.
+  - Apply with `[Name] - [Category]`: Item Unique Name showed "Basmati Rice - Grocery", Name box kept "Basmati Rice".
+  - Apply to all Items: confirm text exact; 14 success lines; footer 14 / 14 / 14 / 0; Information text exact. DB: Name "Basmati Rice - Grocery", BaseName "Basmati Rice".
+  - Ran it again with the same template: names unchanged (no stacking).
+  - Set back to `[Name]` and ran Apply to all Items: all 14 names identical to the backup taken before the test. Setting stored as `[Name]`.
+  - Build 0 errors 0 warnings.
+- **Not checked:** the original's dialog live (layout from the capture, behaviour from D675 only); the error pane (no failing item to provoke one); double-click adding a field (posted mouse does not reach WPF); Settings > Item Fields does not open this dialog yet (the original capture says "Opened from tab ''", source unknown).
+- **Master plan:** see Current state. Phase 1 next: build `reports/PARITY_LEDGER.csv` and `tools/parity/ledger.py`.
 
 ### E-091  2026-12-21  Claude Code (Opus 5.5)  D2-015 Item Manager filter strip: five modes, Hide Filters, Picture View
 

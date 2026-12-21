@@ -139,6 +139,8 @@ public sealed class ItemNameTemplateWindow : DialogBase
         b.Height = 23;
         b.MinWidth = 0;
         b.Margin = new Thickness(0);
+        // The theme's dialog button padding clips "Apply to all Items" at the reference width (109).
+        b.Padding = new Thickness(0);
         Put(b, x, 530);
         return b;
     }
