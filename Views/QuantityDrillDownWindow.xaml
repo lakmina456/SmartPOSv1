@@ -43,8 +43,8 @@
             <DockPanel Grid.Column="1" Margin="4,0,0,0">
                 <Grid DockPanel.Dock="Top" Height="44" Margin="2,10,0,0">
                     <StackPanel Orientation="Horizontal" Height="20" VerticalAlignment="Top">
-                        <RadioButton x:Name="NextLevelRadio" Content="Show Next level" IsChecked="True" Width="150" VerticalAlignment="Center" Click="Filter_Click"/>
-                        <RadioButton x:Name="ItemsRadio" Content="Show Items Under Selected Group" VerticalAlignment="Center" Click="Filter_Click"/>
+                        <RadioButton x:Name="NextLevelRadio" Content="Show Next level" IsChecked="True" Width="150" VerticalAlignment="Center" Checked="Filter_Click"/>
+                        <RadioButton x:Name="ItemsRadio" Content="Show Items Under Selected Group" VerticalAlignment="Center" Checked="Filter_Click"/>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Height="20" Margin="0,0,0,2">
                         <TextBox x:Name="SearchBox" Width="120" Style="{StaticResource FormBox}" KeyDown="SearchBox_KeyDown"/>

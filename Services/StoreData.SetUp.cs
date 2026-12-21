@@ -345,9 +345,11 @@ public sealed partial class StoreData
         public decimal SalesPrice => SalesQuantity == 0 ? Item.Price : Math.Round(SalesAmount / SalesQuantity, 2);
     }
 
-    public IReadOnlyList<ItemSalesRow> ItemSales(DateTime from, DateTime to, string? location = null)
+    /// <param name="withTime">Compare the full date and time against <paramref name="from"/> / <paramref name="to"/>
+    /// (Daily Sales Drill Down "Time Range"); otherwise whole days.</param>
+    public IReadOnlyList<ItemSalesRow> ItemSales(DateTime from, DateTime to, string? location = null, bool withTime = false)
     {
-        bool InRange(DateTime d) => d.Date >= from.Date && d.Date <= to.Date;
+        bool InRange(DateTime d) => withTime ? d >= from && d <= to : d.Date >= from.Date && d.Date <= to.Date;
         bool AtLocation(string register, string loc) => location is null || (loc.Length > 0 ? loc : LocationOfRegister(register)) == location;
         var sold = Invoices.Where(i => !i.IsCanceled && InRange(i.SavedAt) && AtLocation(i.CashRegister, i.BusinessLocation))
             .SelectMany(i => i.Lines).GroupBy(l => l.Product.Code)

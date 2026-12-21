@@ -271,6 +271,8 @@ public sealed class DailySalesView : RecordManagerView
         AddTile("sim_print", "Print", null);
         AddGap();
         AddTile("refresh", "Refresh", (_, _) => Reload(Selected));
+        AddGap();
+        AddTile("st_drill_down", "Daily Sales Drill Down", (_, _) => OpenDrillDown());
         var row = AddFilterRow();
         (_location, _) = PageBits.LocationPicker(row, store, null, () => Reload());
         _range = AddCheck(row, "Time Range", left: 4);
@@ -297,6 +299,13 @@ public sealed class DailySalesView : RecordManagerView
     }
 
     protected override string Title => "Daily Sales";
+
+    /// <summary>Daily Sales Drill Down (D667), opened for this page's business location and dates.</summary>
+    private void OpenDrillDown()
+    {
+        var (from, to) = Dates();
+        new DailySalesDrillDownWindow(Store, Register, _location.Text, from, to) { Owner = Window.GetWindow(this) }.ShowDialog();
+    }
 
     private void UpdateDates() => _from.IsEnabled = _to.IsEnabled = _range.IsChecked == true;
 

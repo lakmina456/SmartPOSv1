@@ -32,6 +32,7 @@ internal static class FormBits
     {
         var b = new Button { Content = "...", Width = 22, Height = 20, Margin = new Thickness(2, 0, 0, 0), Padding = new Thickness(0) };
         b.SetResourceReference(FrameworkElement.StyleProperty, "PlainButton");
+        b.MinWidth = 0; // PlainButton's MinWidth (84) would stretch the small lookup button.
         b.Click += click;
         return b;
     }

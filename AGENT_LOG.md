@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-21, E-085.
+Last updated: 2026-12-21, E-086.
 
 - **Doc2 live check (E-084, E-085):** Top 20 + D2-362–D2-365 checked on the live original and SmartPOS. Report `reports/doc2-live-check/LIVE_CHECK.md`. D2-363 gap text corrected to the live original Yes/No add prompt. Access Rights stopped on request; D2-022 stays open. Wave 1 not started. Next recommended slice, only when the user says go: D2-001, D2-363, D2-021, D2-365, then D2-362. App code unchanged. Original still has the unsaved test invoice line; SmartPOS test invoice was cancelled. Both apps left running.
 
@@ -174,6 +174,15 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Other-AI zip is a snapshot (E-081):** `new_finding` zips contain a full SmartPOS tree plus the finished Doc2 audit. Copy the findings and the four reports. Do not unpack the zip over this repo: app source matches after newline normalisation, and `AGENT_LOG.md` inside the zip uses E-079 / E-080 for the other AI's audit, which already mean the branch split here.
 
 ## Entries (newest first)
+
+### E-086  2026-12-21  Claude Code (Opus 5.5)  D2-002 Daily Sales Drill Down built; D2-020 blocked on the original
+
+- **Done (code):** new `Views/DailySalesDrillDownWindow` from tutorial D667 p2-p4: tiles View Sales Invoices / View Sales Returns (enabled on an item row), Select Category Tree (Default, `...`, Apply), tree All > categories > brands, Select Business Location, Time Range (adds 12:00 AM / 11:59 PM time boxes), From, To, View Details, Total Amount, path text, Show Next level / Show Items Under Selected Group, search with `!` and `->`, grid Category (or Brand, or Barcode / Item Name / Search Code / Category) with Sales Quantity, Sales Amount, Return Quantity, Return Amount, Total Amount, Total Quantity, Total Records, Close. Daily Sales page has a new "Daily Sales Drill Down" tile (`st_drill_down`). `StoreData.ItemSales` got `withTime` for Time Range. View Sales Invoices reuses the Sales Invoice Manager item history; View Sales Returns lists returns in `ListReportWindow`.
+- **Shared fix:** `FormBits.Dots` set `MinWidth = 0`; `PlainButton`'s MinWidth 84 had stretched every Set-Up `...` lookup button. Radios in both drill-down windows now use `Checked` (works from mouse, Space and UI Automation) with an `IsLoaded` guard.
+- **Verified:** `dotnet build` 0 errors, 0 warnings. SmartPOS live: Set-Up page 3 > Daily Sales > tile opens the window; From 12/1/2026 to today shows 6 categories, Total Amount 2,269.00; Beverages lists brand Highland Leaf; Items radio lists 10 items; View Sales Invoices opens Sales Invoice Manager. My test processes were stopped.
+- **Original:** Set-Up tiles still ignore posted clicks and MSAA (they are plain panes with no default action), so the original Daily Sales Drill Down window was **not** opened; the spec is the tutorial only. The original was returned from Set-Up to billing (it is minimized; the earlier unsaved test line is still there, not mine).
+- **Not checked:** Time Range with typed times; View Sales Returns (no returns in range); search / `->`; double-click drill; Category Tree `...`; the visual detail of the original window (row colours in the PDF are an old theme).
+- **D2-020 Start Cash Register not started:** the original dialog has never been opened. Reaching it needs Manage Tool Strip > Apply in the original (a settings write to its live DB) and Start would post a cash transfer from the Master Cash Register. Waiting for the user.
 
 ### E-085  2026-12-21  Cursor (Composer / Grok Build)  Next-target advice after the Doc2 live check
 - **Goal:** User asked what to do next after the live check.

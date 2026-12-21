@@ -113,7 +113,8 @@ It was re-measured against `HDPOS_Investigation/screenshots/01_Main_Billing_Scre
   Sales Return Manager (`SalesReturnManagerWindow`; New and View return reuse `CompositeSalesReturnWindow` modes),
   Receive Payment (`ReceivePaymentWindow`), Pay Now (`PayNowWindow`), Returnable Amount (`ReturnableAmountWindow`),
   Customer Manager picker (`CustomerManagerWindow`), Select Item With Batch (`BatchPickerWindow`),
-  Sales Invoice Quantity Drill Down (`QuantityDrillDownWindow`, opened by the Quantity Total link when the invoice has a line).
+  Sales Invoice Quantity Drill Down (`QuantityDrillDownWindow`, opened by the Quantity Total link when the invoice has a line),
+  Daily Sales Drill Down (`DailySalesDrillDownWindow`, Set-Up > Daily Sales tile; tutorial D667).
 - Set-Up (`06_SetUp_Hub`) is a maximized window (`SetUpWindow`, not a `DialogBase`) that hosts pages
   (`ISetUpPage`: `ItemManagerView`, `GrnManagerView`, `SetUpPlaceholderView` for unbuilt functions) beside the
   side functions tool bar (`Models/SetUpModule.cs`, reorder in `SetupReorderWindow`). Shared state goes through

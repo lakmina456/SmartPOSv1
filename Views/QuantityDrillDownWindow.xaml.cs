@@ -77,7 +77,11 @@ public partial class QuantityDrillDownWindow : DialogBase
         RecordsText.Text = $"Total Records : {_rows.Count}";
     }
 
-    private void Filter_Click(object sender, RoutedEventArgs e) => Reload(Selected);
+    /// <summary>Radio Checked (mouse, Space or UI Automation). Ignored while the window is still being built.</summary>
+    private void Filter_Click(object sender, RoutedEventArgs e)
+    {
+        if (IsLoaded) Reload(Selected);
+    }
 
     /// <summary>Opens a category: selects it in the tree.</summary>
     private void Drill()
