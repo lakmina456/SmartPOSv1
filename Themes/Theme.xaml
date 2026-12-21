@@ -39,6 +39,8 @@
     <SolidColorBrush x:Key="TemplateResultBrush" Color="#2E8B61"/>
     <SolidColorBrush x:Key="ErrorBrush" Color="#C00000"/>
     <SolidColorBrush x:Key="GoodBrush" Color="#008000"/>
+    <!-- Total Quantity of Sales Invoice Quantity Drill Down (live original: dark green #006400) -->
+    <SolidColorBrush x:Key="DrillTotalBrush" Color="#006400"/>
 
     <!-- Invoice grid -->
     <SolidColorBrush x:Key="GridEmptyBrush" Color="#D3D3D3"/>

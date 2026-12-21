@@ -6,6 +6,7 @@ Run from the SmartPOSv1 root (any OS, standard library only):
     python -I tools/parity/ledger.py status    # counts per status, per source and per wave
     python -I tools/parity/ledger.py next [N]  # the next N rows that are ready to work on (default 15)
     python -I tools/parity/ledger.py set ID STATUS [--proof PATH] [--note TEXT] [--depends ID,ID]
+    python -I tools/parity/ledger.py add ID MODULE TITLE [--original ..] [--smartpos ..] [--note ..]  # a live finding
 
 Sources (see tools/parity/README.md):
   D2-nnn   reports/reference-docs2-full-gap-list.md (help-PDF audit, the main backlog)
@@ -405,6 +406,22 @@ def main(argv: list[str]) -> None:
                 r[col] = args[args.index(flag) + 1]
         save(list(rows.values()))
         print(f"{rid} -> {new}")
+    elif cmd == "add" and len(argv) >= 5:
+        # A gap found during a live check (no source list has it): kept across rebuilds because manual = 1.
+        rows = load()
+        rid, module, title = argv[2], argv[3], argv[4]
+        if rid in rows:
+            sys.exit(f"row {rid} exists; use set")
+        r = row(id=rid, source="live", module=module, title=clean(title), status="OPEN")
+        r["manual"] = "1"
+        args = argv[5:]
+        for flag, col in (("--original", "evidence"), ("--smartpos", "smartpos"), ("--note", "notes"),
+                          ("--depends", "depends_on"), ("--wave", "wave")):
+            if flag in args:
+                r[col] = args[args.index(flag) + 1]
+        rows[rid] = r
+        save(list(rows.values()))
+        print(f"added {rid}")
     else:
         print(__doc__)
 
