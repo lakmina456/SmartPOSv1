@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "f:\\work\\SaaS\\SmartPOSv1\\SmartPOSv1\\SmartPOSv1.csproj": {}
+    "F:\\work\\SaaS\\SmartPOSv1\\SmartPOSv1\\SmartPOSv1.csproj": {}
   },
   "projects": {
-    "f:\\work\\SaaS\\SmartPOSv1\\SmartPOSv1\\SmartPOSv1.csproj": {
+    "F:\\work\\SaaS\\SmartPOSv1\\SmartPOSv1\\SmartPOSv1.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "f:\\work\\SaaS\\SmartPOSv1\\SmartPOSv1\\SmartPOSv1.csproj",
+        "projectUniqueName": "F:\\work\\SaaS\\SmartPOSv1\\SmartPOSv1\\SmartPOSv1.csproj",
         "projectName": "SmartPOSv1",
-        "projectPath": "f:\\work\\SaaS\\SmartPOSv1\\SmartPOSv1\\SmartPOSv1.csproj",
+        "projectPath": "F:\\work\\SaaS\\SmartPOSv1\\SmartPOSv1\\SmartPOSv1.csproj",
         "packagesPath": "C:\\Users\\LENOVO\\.nuget\\packages\\",
-        "outputPath": "f:\\work\\SaaS\\SmartPOSv1\\SmartPOSv1\\obj\\",
+        "outputPath": "F:\\work\\SaaS\\SmartPOSv1\\SmartPOSv1\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\LENOVO\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -94,7 +94,7 @@
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             },
-            "Microsoft.WindowsDesktop.App.WPF": {
+            "Microsoft.WindowsDesktop.App": {
               "privateAssets": "none"
             }
           },
