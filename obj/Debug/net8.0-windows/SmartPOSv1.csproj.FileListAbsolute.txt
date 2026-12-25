@@ -183,3 +183,5 @@ f:\work\SaaS\SmartPOSv1\SmartPOSv1\bin\Debug\net8.0-windows\ExcelNumberFormat.dl
 f:\work\SaaS\SmartPOSv1\SmartPOSv1\bin\Debug\net8.0-windows\RBush.dll
 f:\work\SaaS\SmartPOSv1\SmartPOSv1\bin\Debug\net8.0-windows\SixLabors.Fonts.dll
 f:\work\SaaS\SmartPOSv1\SmartPOSv1\bin\Debug\net8.0-windows\System.IO.Packaging.dll
+F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\Views\PurchaseReturnWindow.g.cs
+F:\work\SaaS\SmartPOSv1\SmartPOSv1\obj\Debug\net8.0-windows\Views\PurchaseReturnWindow.baml
