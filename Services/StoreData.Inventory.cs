@@ -323,7 +323,7 @@ public sealed partial class StoreData
         foreach (var r in Returns.Where(r => r.IsCashRefund && r.CashRegister == register.Name))
             list.Add(new(r.Date, "Sales Return", "Cash", "", 0, r.ReturnAmount, $"Cash refund for {r.Number}", r.Number));
         foreach (var p in SupplierPayments.Where(p => p.Mode == "Cash" && p.CashRegister == register.Name))
-            list.Add(new(p.Date, p.Allocations.Count > 0 ? "made GRN payment" : "Supplier Payment", "Cash", "", 0, p.Amount,
+            list.Add(new(p.Date, p.Allocations.Count > 0 ? "made GRN payment" : "Supplier Payment", "Cash", "", 0, p.MoneyPaid,
                 p.Narration, p.Number));
         foreach (var t in CashTransfers)
         {
@@ -376,6 +376,7 @@ public sealed partial class StoreData
         var record = new CashTransferRecord(documentNo, DateTime.Now, from.Name, to.Name, cash);
         CashTransfers.Add(record);
         PersistCashTransfer(record, slips);
+        PostAccounts(EntriesOf(record));
         PersistRegisterState(from);
         PersistRegisterState(to);
         return documentNo;

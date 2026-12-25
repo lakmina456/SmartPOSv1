@@ -122,6 +122,7 @@ public sealed partial class StoreData
             [new InvoiceLine(catalog.FindByCode("T00077")!, 1), new InvoiceLine(catalog.FindByCode("T00076")!, 2)],
             0, "C00006", drawer, today.AddHours(9).AddMinutes(30), note: "");
         foreach (var c in Customers) c.SplitName();
+        LoadAccountEntries([]);
         _seeding = false;
     }
 
@@ -244,6 +245,7 @@ public sealed partial class StoreData
         if (!delivered) invoice.SetDelivered(false);
         UseCoupon(coupon, invoice);
         PersistInvoice(invoice);
+        PostAccounts(EntriesOf(invoice, invoice.IsCanceled));
         PersistRegisterState(register);
         if (known is not null) PersistCustomer(known);
         PersistSalesSeries();
@@ -326,6 +328,7 @@ public sealed partial class StoreData
         PersistRegisterState(register);
         PersistCustomer(customer);
         PersistReceipt(saved);
+        PostAccounts(EntriesOf(saved));
         PersistReceiptSeries();
         return receipt;
     }
@@ -349,6 +352,7 @@ public sealed partial class StoreData
         Returns.Add(draft);
         MoveReturnStock(draft, +1, draft.Date);
         PersistReturn(draft);
+        PostAccounts(EntriesOf(draft));
         if (draft.Invoice is { } savedInvoice) PersistInvoice(savedInvoice);
         if (draft.CustomerInfo is { } cust) PersistCustomer(cust);
         PersistRegisterState(register);
@@ -378,6 +382,7 @@ public sealed partial class StoreData
         Returns.Remove(record);
         MoveReturnStock(record, -1, DateTime.Now);
         PersistDeleteReturn(record.Number);
+        RemoveAccounts(record.Number);
         if (record.Invoice is { } savedInvoice) PersistInvoice(savedInvoice);
         if (record.CustomerInfo is { } cust) PersistCustomer(cust);
         if (register is not null) PersistRegisterState(register);
@@ -478,6 +483,7 @@ public sealed partial class StoreData
         if (known is not null && !_seeding) RefreshLoyaltyPoints(known);
         UseCoupon(coupon, invoice);
         PersistInvoice(invoice);
+        PostAccounts(EntriesOf(invoice, invoice.IsCanceled));
         if (intoRegister) PersistRegisterState(register);
         PersistSalesSeries();
         return invoice;
@@ -573,9 +579,10 @@ public sealed partial class StoreData
     {
         if (amount <= 0 || amount > invoice.PendingAmount)
             throw new InvalidOperationException($"The payment must be above 0 and at most {invoice.PendingAmount:N2}.");
-        invoice.AddPayment(new InvoicePayment(at, amount, "Cash") { Narration = "Pending amount received", InRegister = true });
+        invoice.AddPayment(new InvoicePayment(at, amount, "Cash") { Narration = PendingAmountReceived, InRegister = true });
         register.Cash += amount;
         PersistInvoice(invoice);
+        PostAccounts(EntriesOf(invoice, invoice.IsCanceled));
         PersistRegisterState(register);
     }
 
@@ -587,10 +594,11 @@ public sealed partial class StoreData
     {
         invoice.Cancel(DateTime.Now);
         ReverseRegisterMoney(invoice);
-        RefundGiftCards(invoice);
+        RefundBalances(invoice);
         if (invoice.CustomerInfo is { } customer) RefreshLoyaltyPoints(customer);
         MoveInvoiceStock(invoice, +1, "SALES CANCEL", invoice.CanceledAt ?? DateTime.Now);
         PersistInvoice(invoice);
+        PostAccounts(EntriesOf(invoice, invoice.IsCanceled));
         if (FindRegister(invoice.CashRegister) is { } register) PersistRegisterState(register);
     }
 
@@ -613,6 +621,7 @@ public sealed partial class StoreData
         if (before is not null) RefreshLoyaltyPoints(before);
         RefreshLoyaltyPoints(customer);
         PersistInvoice(invoice);
+        PostAccounts(EntriesOf(invoice, invoice.IsCanceled));
     }, invoice);
 
     private void DeleteInvoiceCore(SavedInvoice invoice)
@@ -622,12 +631,13 @@ public sealed partial class StoreData
         if (!invoice.IsCanceled)
         {
             ReverseRegisterMoney(invoice);
-            RefundGiftCards(invoice);
+            RefundBalances(invoice);
             MoveInvoiceStock(invoice, +1, "SALES DELETE", DateTime.Now);
         }
         Invoices.Remove(invoice);
         if (invoice.CustomerInfo is { } customer) RefreshLoyaltyPoints(customer);
         PersistDeleteDocument(invoice.Number);
+        PostAccounts(EntriesOf(invoice, withdrawn: true));
         if (register is not null) PersistRegisterState(register);
         PersistSalesSeries();
     }
@@ -709,9 +719,20 @@ public sealed partial class StoreData
         return entries.OrderBy(e => e.Date).ToList();
     }
 
-    /// <summary>A cancelled or deleted invoice puts what its gift cards paid back on them.</summary>
-    private void RefundGiftCards(SavedInvoice invoice)
+    /// <summary>
+    /// A cancelled or deleted invoice gives back what its gift cards, the customer's store credit and the advance paid.
+    /// What a receipt paid is given back when that receipt is cancelled.
+    /// </summary>
+    private void RefundBalances(SavedInvoice invoice)
     {
+        if (invoice.CustomerInfo is { } customer)
+        {
+            decimal Paid(string mode) => invoice.Payments.Where(p => p.Mode == mode && p.ReceiptNumber.Length == 0).Sum(p => p.Amount);
+            var (credit, advance) = (Paid("Store Credit"), Paid("Advance Amount"));
+            customer.StoreCredit += credit;
+            customer.AdvanceAmount += advance;
+            if (credit + advance > 0) PersistCustomer(customer);
+        }
         foreach (var payment in invoice.Payments.Where(p => p.Mode == "Gift Card" && p.GiftCardNumber.Length > 0 && p.ReceiptNumber.Length == 0))
             if (FindGiftCard(payment.GiftCardNumber) is not null)
                 RefundToGiftCard(payment.GiftCardNumber, payment.Amount, invoice.Number, DateTime.Now);

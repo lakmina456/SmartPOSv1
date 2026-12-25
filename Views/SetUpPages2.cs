@@ -408,6 +408,7 @@ public sealed class ChequesView : RecordManagerView
     {
         if (Selected is not ChequeRecord c) return;
         if (Problem(c.ChequeStatus, status) is { } why) { MessageWindow.ShowWarning(Owner, "Error", why); return; }
+        var bank = c.DepositedBankName;
         if (status == "Deposited To Bank")
         {
             var banks = Store.Table("bank_accounts").Select(a => $"{a.Text("BankName")} - {a.Text("BankAccountNumber")}").ToList();
@@ -416,12 +417,11 @@ public sealed class ChequesView : RecordManagerView
                 [new DetailSection(null, 0, new DetailField("bank", "Deposited Bank Name", banks[0], DetailKind.Combo) { Options = banks, BoxWidth = 260 })],
                 acceptText: "OK (F8)") { Owner = Owner };
             if (form.ShowDialog() != true) return;
-            c.DepositedBankName = form.Text("bank");
+            bank = form.Text("bank");
         }
         else if (!MessageWindow.Confirm(Owner, Title, $"Mark cheque {c.ChequeNumber} ({c.ChequeAmount:N2}) as {status.ToLowerInvariant()}?")) return;
-        c.ChequeStatus = status;
-        c.LastUpdatedDate = DateTime.Now;
-        c.Note += $"\n- {status} on {DateTime.Now:dd/MM/yyyy hh:mm tt}";
+        try { Store.SetChequeStatus(c, status, bank); }
+        catch (InvalidOperationException ex) { MessageWindow.ShowWarning(Owner, "Error", ex.Message); return; }
         Store.LogEvent("CHEQUE_STATUS", "Change Cheque Status", $"Cheque {c.ChequeNumber} of {c.CustomerName}: {status}.");
         Reload(c);
     }
@@ -512,24 +512,26 @@ public sealed class TransferCashView : RecordManagerView
 }
 
 /// <summary>
-/// Financial Transactions (0145, 0146): the postings of every saved document plus journal entries, with From / To,
-/// Apply Time Range, View Details, the documents / transactions radios, Show Related Transactions, company, business
-/// location and financial account filters, paged 25 ("Showing "26" Records").
+/// Financial Transactions (0145, 0146; live original 25 Dec 2026, log E-108): the account lines of every document and
+/// journal entry. It opens with all of them, newest first, 15 on a page. The dates, company, business location and
+/// financial account count only after View Details. Show FA Transaction Documents lists the journal entries.
 /// </summary>
 public sealed class FinancialTransactionsView : RecordManagerView
 {
-    private const int PageSize = 25;
+    private const int PageSize = 15;
     private readonly DatePicker _from, _to;
     private readonly CheckBox _timeRange, _related;
     private readonly RadioButton _documents, _transactions;
     private readonly ComboBox _company, _location, _account;
-    private int _pages = 1;
+    private readonly TextBlock _previous, _next;
+    private bool _filtered, _chequesOnly;
+    private int _page, _matching;
 
     public FinancialTransactionsView(StoreData store) : base(store, false, 3)
     {
         AddTile("im_add", "Add Journal Entry (Insert)", (_, _) => Add());
         AddTile("sim_delete", "Delete Journal Entry (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true);
-        AddTile("ts_cheque_fa", "Cheque Transactions", (_, _) => { _related!.IsChecked = false; _account!.Text = "Cheques In Hand"; FilterChanged(); });
+        AddTile("ts_cheque_fa", "Cheque Transactions", (_, _) => { _chequesOnly = !_chequesOnly; FilterChanged(); });
         AddTile("pk_ledger", "Financial Account Ledger", (_, _) => ShowLedger(), needsRow: true);
         AddTile("cm_check", "Trial Balance", (_, _) => ShowTrialBalance());
         AddTile("cm_doc", "Export Financial Transactions", (_, _) => CsvExport.Save(Owner, "Financial Transactions", "FinancialTransactions.csv",
@@ -545,7 +547,7 @@ public sealed class FinancialTransactionsView : RecordManagerView
         _timeRange = AddCheck(row1, "Apply Time Range", left: 8);
         var details = new Button { Content = "View Details", Width = 72, Margin = new Thickness(6, 0, 0, 0) };
         details.SetResourceReference(StyleProperty, "WinButton");
-        details.Click += (_, _) => { if (Selected is { } r) Open(r); };
+        details.Click += (_, _) => { _filtered = true; FilterChanged(); };
         row1.Children.Add(details);
         var row2 = AddFilterRow();
         _documents = AddRadio(row2, "fa", "Show FA Transaction Documents", left: 14);
@@ -561,23 +563,35 @@ public sealed class FinancialTransactionsView : RecordManagerView
         _account = Combo(row4, Store.Table("financial_accounts").Select(a => a.Text("AccountName")).Order());
         FilterPanel.Height = 92;
 
-        AddColumn("Business Location", "BusinessLocation", 120);
-        AddColumn("Transaction Type", "TransactionType", 120);
-        AddColumn("Account Name", "AccountName", 82);
-        AddColumn("Transaction Date", "TransactionDate", 100, format: "dd/MM/yyyy hh:mm tt");
-        AddColumn("Credit Amount", "CreditAmount", 100, CellKind.Number, "N2");
-        AddColumn("Debit Amount", "DebitAmount", 95, CellKind.Number, "N2");
-        AddColumn("Narration Text", "NarrationText", 335);
-        AddColumn("Cheque Date", "ChequeDate", 95);
-        AddColumn("Cheque Number", "ChequeNumber", 110);
-        AddColumn("Document Number", "DocumentNumber", 130);
+        // Header height and widths as the live original shows them.
+        Grid.ColumnHeaderHeight = 60;
+        AddColumn("Business Location", "BusinessLocation", 171);
+        AddColumn("Transaction Type", "TransactionType", 169);
+        AddColumn("Account Name", "AccountName", 120);
+        AddColumn("Transaction Date", "TransactionDate", 218, format: "dd/MM/yyyy hh:mm tt");
+        AddColumn("Credit Amount", "CreditAmount", 145, CellKind.Number, "N2");
+        AddColumn("Debit Amount", "DebitAmount", 139, CellKind.Number, "N2");
+        AddColumn("Narration Text", "NarrationText", 344);
+        AddColumn("Cheque Date", "ChequeDate", 140);
+        AddColumn("Cheque Number", "ChequeNumber", 160);
+        AddColumn("Bank Name", "BankName", 120);
+        AddColumn("Cash Register Name", "CashRegister", 120);
 
-        var link = new System.Windows.Documents.Hyperlink(new System.Windows.Documents.Run("Next Page"));
-        link.Click += (_, _) => { _pages++; Reload(Selected); };
-        var next = new TextBlock(link) { HorizontalAlignment = HorizontalAlignment.Center };
-        DockPanel.SetDock(next, Dock.Bottom);
-        Body.Children.Insert(0, next);
+        _previous = PageLink("Previous Page", -1);
+        _next = PageLink("Next Page", +1);
+        var links = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center, Height = 18 };
+        links.Children.Add(_previous);
+        links.Children.Add(_next);
+        DockPanel.SetDock(links, Dock.Bottom);
+        Body.Children.Insert(Body.Children.IndexOf(RecordsText) + 1, links); // above the count
         Reload();
+    }
+
+    private TextBlock PageLink(string text, int step)
+    {
+        var link = new System.Windows.Documents.Hyperlink(new System.Windows.Documents.Run(text));
+        link.Click += (_, _) => { _page += step; Reload(); };
+        return new TextBlock(link) { FontWeight = FontWeights.Bold, Margin = new Thickness(8, 0, 8, 0) };
     }
 
     private ComboBox Combo(StackPanel row, IEnumerable<string> items)
@@ -585,8 +599,6 @@ public sealed class FinancialTransactionsView : RecordManagerView
         var box = new ComboBox { Width = 170, Height = 18, IsEditable = true, FontSize = 11 };
         box.Items.Add("");
         foreach (var item in items) box.Items.Add(item);
-        box.SelectionChanged += (_, _) => { if (IsLoaded) FilterChanged(); };
-        box.LostFocus += (_, _) => FilterChanged();
         row.Children.Add(box);
         return box;
     }
@@ -596,6 +608,18 @@ public sealed class FinancialTransactionsView : RecordManagerView
     protected override IEnumerable<object> LoadRows()
     {
         IEnumerable<FaPosting> rows = Store.FaPostings();
+        if (_chequesOnly) rows = rows.Where(p => p.TransactionType == "Cheque");
+        if (_filtered) rows = Filtered(rows);
+        if (_documents.IsChecked == true)
+            rows = rows.Where(p => p.TransactionType == "JOURNAL").GroupBy(p => p.DocumentNumber).Select(g => g.First() with
+            {
+                AccountName = $"{g.Count()} posting(s)", CreditAmount = g.Sum(p => p.CreditAmount), DebitAmount = g.Sum(p => p.DebitAmount),
+            });
+        return rows.OrderByDescending(p => p.TransactionDate);
+    }
+
+    private IEnumerable<FaPosting> Filtered(IEnumerable<FaPosting> rows)
+    {
         var from = _from.SelectedDate ?? DateTime.Today;
         var to = (_to.SelectedDate ?? DateTime.Today).AddDays(1);
         if (_timeRange.IsChecked == true) rows = rows.Where(p => p.TransactionDate >= from && p.TransactionDate < to);
@@ -613,26 +637,32 @@ public sealed class FinancialTransactionsView : RecordManagerView
             // Show Related Transactions: the other side of each matching document as well.
             rows = _related.IsChecked == true ? rows.Where(p => matches.Any(m => m.DocumentNumber == p.DocumentNumber)) : matches;
         }
-        if (_documents.IsChecked == true)
-            rows = rows.GroupBy(p => (p.DocumentNumber, p.TransactionType)).Select(g => g.First() with
-            {
-                AccountName = $"{g.Count()} posting(s)", CreditAmount = g.Sum(p => p.CreditAmount), DebitAmount = g.Sum(p => p.DebitAmount),
-            });
-        return rows.OrderByDescending(p => p.TransactionDate).Take(PageSize * _pages).Cast<object>();
+        return rows;
+    }
+
+    protected override IReadOnlyList<object> PageOf(IReadOnlyList<object> rows)
+    {
+        _matching = rows.Count;
+        _page = Math.Clamp(_page, 0, Math.Max(0, (_matching - 1) / PageSize));
+        _previous.Visibility = _page > 0 ? Visibility.Visible : Visibility.Collapsed;
+        _next.Visibility = (_page + 1) * PageSize < _matching ? Visibility.Visible : Visibility.Collapsed;
+        return rows.Skip(_page * PageSize).Take(PageSize).ToList();
     }
 
     protected override void FilterChanged()
     {
-        _pages = 1;
+        _page = 0;
         base.FilterChanged();
     }
 
-    protected override string RecordsCaption(int count) => $"Showing \"{count}\" Records";
+    protected override string RecordsCaption(int count) => _matching > PageSize ? $"Showing \"{count}\" Records" : $"Total Records : {count}";
 
     protected override string SearchTextOf(object row) => row is FaPosting p ? $"{p.AccountName} {p.NarrationText} {p.DocumentNumber} {p.TransactionType}" : "";
 
     protected override void ResetFilters()
     {
+        _filtered = _chequesOnly = false;
+        _page = 0;
         _from.SelectedDate = _to.SelectedDate = DateTime.Today;
         _timeRange.IsChecked = _related.IsChecked = false;
         _transactions.IsChecked = true;

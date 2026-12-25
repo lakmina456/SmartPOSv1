@@ -264,6 +264,12 @@ public sealed record SupplierPayment(string Number, DateTime Date, Supplier Supp
     /// <summary>Part of the payment kept as the supplier's advance.</summary>
     public decimal AdvanceAmount { get; init; }
 
+    /// <summary>Part of the payment taken from the supplier's advance: no money moved for it.</summary>
+    public decimal AdvanceUsed { get; init; }
+
+    /// <summary>Cash, cheque or transfer that really left the shop.</summary>
+    public decimal MoneyPaid => Amount - AdvanceUsed;
+
     /// <summary>Part of the payment that cleared the supplier's other pending amount.</summary>
     public decimal OtherPendingCleared { get; init; }
 

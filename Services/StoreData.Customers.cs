@@ -70,6 +70,7 @@ public sealed partial class StoreData
         if (session is null) return;
         try { session.Customers.UpsertCustomerAsync(customer).GetAwaiter().GetResult(); }
         catch (Exception ex) { throw new InvalidOperationException("Could not save the customer to the database.\n" + ex.Message, ex); }
+        RenameAccount($"C-{customer.Code}", customer.LedgerAccount);
     }
 
     private void PersistDeleteCustomer(string customerCode)

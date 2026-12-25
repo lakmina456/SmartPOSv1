@@ -27,6 +27,7 @@ public sealed class DatabaseSession
     public IReceivePaymentRepository ReceivedPayments { get; }
     public IReportRepository Reports { get; }
     public ISetupMiscRepository SetupMisc { get; }
+    public IAccountEntryRepository Accounts { get; }
     public int SchemaVersion { get; private set; }
 
     private DatabaseSession(DbOptions options)
@@ -47,6 +48,7 @@ public sealed class DatabaseSession
         ReceivedPayments = new ReceivePaymentRepository(Factory);
         Reports = new ReportRepository(Factory);
         SetupMisc = new SetupMiscRepository(Factory);
+        Accounts = new AccountEntryRepository(Factory);
     }
 
     public static DatabaseSession? TryAttach(DbOptions options)

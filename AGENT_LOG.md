@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-25, E-107.
+Last updated: 2026-12-25, E-108.
 
 - **Phase 3 all documents (E-107):** sales returns, customer receipts, cash transfers and stock documents go through `StoreData.Post` too, so every document that moves stock, cash or balances is saved whole or not at all. The next number of every series except cash transfers is stored with the document (`PersistSeries`); cash transfers are never deleted, so theirs is worked out at load. Next in Phase 3: posting to the accounts (FA entries).
 
@@ -100,6 +100,10 @@ Last updated: 2026-12-25, E-107.
 - **Main billing:** locked (`MainWindow.xaml`) — do not restyle unless user asks.
 
 ## Open work (update this block)
+
+- **Accounts (after E-108):** Purchase Returns still changes no stock, money or accounts (it is only a Set-Up list), so it
+  has no account entries. Not built: card and coupon commission, exchange, opening balances, the account
+  group filter of Financial Accounts. D2-065 to D2-093 are not proven row by row yet.
 
 Ordered by value. Remove a line when it is done, and mention it in your entry.
 
@@ -216,6 +220,34 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-108  2026-12-25  Claude Code (Opus 5.6)  Phase 3: every document posts its account entries in the same save
+- **Original, read live** (looked only, nothing saved; the user signed in when it asked for the password): all 92 financial
+  transactions, the accounts and the 11 account groups. Evidence: `live_parity/FA-posting/`. A sale credits Sales A/c before
+  tax and `<tax> - Sales A/c` for each tax, and debits Petty Cash, Credit Card or the customer (credit and cheque). The
+  Transaction Type is the payment mode. A purchase, a return, a receipt and a supplier payment follow the same pattern.
+  The page opens with every transaction, 15 a page, newest first; the filters count only after View Details.
+- **Before:** SmartPOS worked the entries out on screen with other account names, stored nothing, and left out receipts,
+  cash transfers and discounts.
+- **Done:** migration 0019 (`AccountEntries`, `SupplierPayments.AdvanceUsed`), `Services/StoreData.Accounts.cs`,
+  `AccountEntryRepository`. Entries are written, replaced or removed inside `StoreData.Post`. Documents saved earlier are
+  posted once at load. Clearing a cheque posts bank and customer. A new customer, supplier or shop name renames its account.
+  Profit And Loss, Balance Sheet and Trial Balance use the account groups. Twelve sample accounts that the new ones replace
+  go away at load unless a journal entry or a setting uses them. Financial Transactions follows the original's columns,
+  widths, paging and View Details.
+- **Two older faults fixed on the way:** cancelling or deleting an invoice did not give back store credit and advance that
+  paid it; deleting a supplier payment that used advance put the advance into the cash drawer.
+- **Our own choice, not seen in the original's data:** the entries for discount, round off, food coupon, gift card, store
+  credit, bank transfer, cash transfer, cleared cheque, kept change and withdrawn invoices.
+- **Checked:** build 0/0; `tools/posting-probe` 442 of 442 on a copy (each document balances; drawers, customers and suppliers
+  agree with their accounts; a forced failure of the entries undoes the document; same after a restart). The page widths were
+  changed after that run. In the window, on the copy: Express Pay with a forced failure (error, nothing saved, bill kept),
+  then saved with 4 entries; Financial Transactions with View Details. The working database was not changed: 39 tables equal
+  to the backup `SmartPOS_before_E108.bak`. It gets migration 0019 at the next start of SmartPOS.
+- **Not checked:** Pay Now, returns, receipts, GRN, supplier payments, cheques, journal entries and the statement pages in
+  their windows (probe only, journal entries not at all); the page side by side within 1 px; D2 rows stay as they were.
+- **Gotcha:** `tools/hdpos-audit` listed the text of every box, also a filled password box of the original. `HD` now skips
+  password boxes. Never go back to an older copy of `hd.cs.txt`. `[Msaa]::Grid(hwnd)` reads a grid of the original.
 
 ### E-107  2026-12-25  Claude Code (Opus 5.6)  Phase 3: returns, receipts, cash transfers and stock documents saved whole or not at all
 - **Found:** on a copy database a failed sales return left stock, cash and the return changed, and could not be tried again

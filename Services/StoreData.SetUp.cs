@@ -200,89 +200,6 @@ public sealed partial class StoreData
         })).OrderByDescending(r => r.Date).ToList();
     }
 
-    // ================= Financial transactions (0145, 0146) =================
-
-    /// <summary>
-    /// The double-entry postings of every saved document: an invoice credits Sales A/c and the output taxes and
-    /// debits Petty Cash / the card or cheque account / the customer; a GRN debits Purchase A/c and the input taxes
-    /// and credits the supplier (and pays it from Petty Cash when paid by cash); returns and supplier payments the same
-    /// way. Account names follow Settings > FA Setting (0200).
-    /// </summary>
-    public IReadOnlyList<FaPosting> FaPostings()
-    {
-        var list = new List<FaPosting>();
-        var sales = Settings.Get("fa.sales", "Sales A/c");
-        var purchase = Settings.Get("fa.purchase", "Purchase A/c");
-        foreach (var invoice in Invoices.Where(i => !i.IsCanceled))
-        {
-            var location = invoice.BusinessLocation.Length > 0 ? invoice.BusinessLocation : LocationOfRegister(invoice.CashRegister);
-            var date = invoice.SavedAt;
-            var narration = $"Sales Invoice {invoice.Number}";
-            list.Add(new(location, "SALES INVOICE", sales, date, invoice.Total - invoice.TaxTotal, 0, narration, invoice.Number));
-            if (invoice.TaxTotal != 0)
-            {
-                var half = Math.Round(invoice.TaxTotal / 2, 2);
-                list.Add(new(location, "SALES INVOICE", "CGST Output", date, half, 0, narration, invoice.Number));
-                list.Add(new(location, "SALES INVOICE", "SGST Output", date, invoice.TaxTotal - half, 0, narration, invoice.Number));
-            }
-            foreach (var payment in invoice.Payments)
-                list.Add(new(location, "SALES INVOICE", AccountOfMode(payment.Mode), payment.Date, 0, payment.Amount, narration, invoice.Number)
-                {
-                    ChequeNumber = payment.ChequeNumber, ChequeDate = payment.Mode == "Cheque" ? payment.Date.ToString("dd/MM/yyyy") : "",
-                });
-            if (invoice.Total - invoice.PaidAmount is var pending and > 0)
-                list.Add(new(location, "SALES INVOICE", invoice.Customer.Length > 0 ? invoice.Customer : "Cash Customer", date, 0, pending, narration, invoice.Number));
-        }
-        foreach (var ret in Returns)
-        {
-            var location = ret.BusinessLocation.Length > 0 ? ret.BusinessLocation : LocationOfRegister(ret.CashRegister);
-            var narration = $"Sales Return {ret.Number}";
-            list.Add(new(location, "SALES RETURN", Settings.Get("fa.sales_return", sales), ret.Date, 0, ret.ReturnAmount, narration, ret.Number));
-            list.Add(new(location, "SALES RETURN", ret.IsCashRefund ? "Petty Cash" : ret.Customer.Length > 0 ? ret.Customer : "Cash Customer",
-                ret.Date, ret.ReturnAmount, 0, narration, ret.Number));
-        }
-        foreach (var grn in Grns.Where(g => g.Status == GrnStatus.Saved))
-        {
-            var narration = $"GRN {grn.Number}";
-            var supplier = grn.SupplierName.Length > 0 ? grn.SupplierName : "Cash Supplier";
-            list.Add(new(grn.BusinessLocation, "PURCHASE", purchase, grn.Date, 0, grn.TotalAmount - grn.TotalTax, narration, grn.Number));
-            if (grn.TotalTax != 0)
-            {
-                var half = Math.Round(grn.TotalTax / 2, 2);
-                list.Add(new(grn.BusinessLocation, "PURCHASE", "CGST Input", grn.Date, 0, half, narration, grn.Number));
-                list.Add(new(grn.BusinessLocation, "PURCHASE", "SGST Input", grn.Date, 0, grn.TotalTax - half, narration, grn.Number));
-            }
-            list.Add(new(grn.BusinessLocation, "PURCHASE", supplier, grn.Date, grn.TotalAmount, 0, narration, grn.Number));
-            if (grn.IsPaymentByCash && grn.PaidAmount > 0)
-            {
-                list.Add(new(grn.BusinessLocation, "PAYMENT", supplier, grn.Date, 0, grn.PaidAmount, $"Cash paid for {grn.Number}", grn.Number));
-                list.Add(new(grn.BusinessLocation, "PAYMENT", "Petty Cash", grn.Date, grn.PaidAmount, 0, $"Cash paid for {grn.Number}", grn.Number));
-            }
-        }
-        foreach (var payment in SupplierPayments)
-        {
-            var location = LocationOfRegister(payment.CashRegister);
-            var narration = $"Supplier Payment {payment.Number}";
-            list.Add(new(location, "PAYMENT", payment.Supplier.Name, payment.Date, 0, payment.Amount, narration, payment.Number));
-            list.Add(new(location, "PAYMENT", AccountOfMode(payment.Mode), payment.Date, payment.Amount, 0, narration, payment.Number));
-        }
-        foreach (var row in Table("fa_manual"))
-            list.Add(new(row.Text("BusinessLocation"), row.Text("TransactionType"), row.Text("AccountName"), row.Date("TransactionDate") ?? DateTime.Today,
-                row.Number("CreditAmount"), row.Number("DebitAmount"), row.Text("NarrationText"), row.Text("DocumentNumber")));
-        return list.OrderBy(p => p.TransactionDate).ToList();
-    }
-
-    private static string AccountOfMode(string mode) => mode switch
-    {
-        "Cash" => "Petty Cash",
-        "Card" => "Credit Card Receivable",
-        "Cheque" => "Cheques In Hand",
-        "Food Coupon" => "Food Coupon Receivable",
-        "Gift Card" => "Gift Card Liability",
-        "Store Credit" or "Advance" => "Customer Advance",
-        _ => "Petty Cash",
-    };
-
     // ================= Statements (0213, 0214) =================
 
     /// <summary>Value of all stock at cost on a day (Opening / Closing Stock of the statements).</summary>
@@ -295,17 +212,35 @@ public sealed partial class StoreData
         return Math.Round(total, 2);
     }
 
-    /// <summary>Profit And Loss: left Purchase Accounts and Opening Stock, right Sales Accounts and Closing Stock.</summary>
+    /// <summary>Debit minus credit of each account group. An account without a group stands under its own type.</summary>
+    private Dictionary<string, decimal> GroupBalances(DateTime from, DateTime to)
+    {
+        var groups = Table("financial_accounts").GroupBy(a => a.Text("AccountName"), StringComparer.OrdinalIgnoreCase).ToDictionary(g => g.Key,
+            g => g.First().Text("AccountGroup") is { Length: > 0 } group ? group
+                : g.First().Text("AccountType") == "Profit And Loss" ? "Indirect Expenses" : "Capital Account", StringComparer.OrdinalIgnoreCase);
+        return AccountBalances(from, to).GroupBy(b => groups.GetValueOrDefault(b.Key, "Capital Account"))
+            .ToDictionary(g => g.Key, g => g.Sum(b => b.Value));
+    }
+
+    /// <summary>
+    /// Profit And Loss: left Purchase Accounts and Opening Stock, right Sales Accounts and Closing Stock. The expense and
+    /// income groups show when something was posted to them.
+    /// </summary>
     public (List<StatementLine> Left, List<StatementLine> Right, decimal NetProfit) ProfitAndLoss(DateTime from, DateTime to)
     {
-        var postings = FaPostings().Where(p => p.TransactionDate.Date >= from.Date && p.TransactionDate.Date <= to.Date).ToList();
-        var purchases = postings.Where(p => p.AccountName == Settings.Get("fa.purchase", "Purchase A/c")).Sum(p => p.DebitAmount - p.CreditAmount);
-        var sales = postings.Where(p => p.AccountName == Settings.Get("fa.sales", "Sales A/c")).Sum(p => p.CreditAmount - p.DebitAmount);
-        var opening = StockValue(from.Date.AddTicks(-1));
-        var closing = StockValue(to.Date.AddDays(1).AddTicks(-1));
-        var profit = sales + closing - purchases - opening;
-        return (new List<StatementLine> { new("Purchase Accounts", purchases), new("Opening Stock", opening) },
-                new List<StatementLine> { new("Sales Accounts", sales), new("Closing Stock", closing) }, profit);
+        var groups = GroupBalances(from, to);
+        var left = new List<StatementLine>
+        {
+            new("Purchase Accounts", groups.GetValueOrDefault("Purchase Accounts")), new("Opening Stock", from.Date == DateTime.MinValue ? 0 : StockValue(from.Date.AddTicks(-1))),
+        };
+        var right = new List<StatementLine>
+        {
+            new("Sales Accounts", -groups.GetValueOrDefault("Sales Accounts")), new("Closing Stock", StockValue(to.Date.AddDays(1).AddTicks(-1))),
+        };
+        foreach (var group in new[] { "Direct Expenses", "Indirect Expenses" })
+            if (groups.GetValueOrDefault(group) is var amount and not 0) left.Add(new(group, amount));
+        if (groups.GetValueOrDefault("Indirect Incomes") is var income and not 0) right.Add(new("Indirect Incomes", -income));
+        return (left, right, right.Sum(l => l.Amount) - left.Sum(l => l.Amount));
     }
 
     /// <summary>Balance of every account up to a day: debit minus credit.</summary>
@@ -313,22 +248,25 @@ public sealed partial class StoreData
         FaPostings().Where(p => p.TransactionDate.Date >= from.Date && p.TransactionDate.Date <= to.Date)
             .GroupBy(p => p.AccountName).ToDictionary(g => g.Key, g => g.Sum(p => p.DebitAmount - p.CreditAmount));
 
+    /// <summary>Balance Sheet by account group. The capital is what the assets leave over.</summary>
     public (List<StatementLine> Left, List<StatementLine> Right) BalanceSheet(DateTime from, DateTime to)
     {
-        var balances = AccountBalances(from, to);
-        var customers = Customers.Select(c => c.Name).Append("Cash Customer").ToHashSet();
-        var suppliers = Suppliers.Select(s => s.Name).Append("Cash Supplier").ToHashSet();
-        decimal Sum(Func<string, bool> test) => balances.Where(b => test(b.Key)).Sum(b => b.Value);
-        var cash = Sum(a => a == "Petty Cash");
-        var receivables = Sum(a => customers.Contains(a)) + Sum(a => a is "Credit Card Receivable" or "Cheques In Hand" or "Food Coupon Receivable");
-        var creditors = -Sum(a => suppliers.Contains(a));
-        var taxes = -Sum(a => a.EndsWith("Output") || a.EndsWith("Input"));
-        var closing = StockValue(to.Date.AddDays(1).AddTicks(-1));
+        var groups = GroupBalances(from, to);
         var (_, _, profit) = ProfitAndLoss(from, to);
-        var assets = cash + receivables + closing;
-        var capital = assets - creditors - taxes - profit;
-        return (new List<StatementLine> { new("Capital Account", capital), new("Sundry Creditors", creditors), new("Duties & Taxes", taxes), new(profit >= 0 ? "Net Profit" : "Net Loss", profit) },
-                new List<StatementLine> { new("Cash-in-Hand", cash), new("Sundry Debtors", receivables), new("Closing Stock", closing) });
+        var right = new List<StatementLine>
+        {
+            new("Cash-in-Hand", groups.GetValueOrDefault("Cash-in-hand")), new("Sundry Debtors", groups.GetValueOrDefault("Sundry Debtors")),
+            new("Closing Stock", StockValue(to.Date.AddDays(1).AddTicks(-1))),
+        };
+        if (groups.GetValueOrDefault("Bank Accounts") is var bank and not 0) right.Insert(1, new("Bank Accounts", bank));
+        var left = new List<StatementLine>
+        {
+            new("Sundry Creditors", -groups.GetValueOrDefault("Sundry Creditors")), new("Duties & Taxes", -groups.GetValueOrDefault("Duties & Taxes")),
+            new(profit >= 0 ? "Net Profit" : "Net Loss", profit),
+        };
+        if (groups.GetValueOrDefault("Current Liabilities") is var liabilities and not 0) left.Insert(1, new("Current Liabilities", -liabilities));
+        left.Insert(0, new("Capital Account", right.Sum(l => l.Amount) - left.Sum(l => l.Amount)));
+        return (left, right);
     }
 
     public (List<StatementLine> Debit, List<StatementLine> Credit) TrialBalance(DateTime from, DateTime to)
@@ -434,19 +372,16 @@ public sealed partial class StoreData
         foreach (var (name, code, type, desc) in new[]
         {
             ("Capital Account", "CAP", "Balance Sheet", "Owner's capital"), ("Cash-in-Hand", "CASH", "Balance Sheet", "Cash kept in the shop"),
-            ("Petty Cash", "PETTY", "Balance Sheet", "Cash in the cash registers"), ("Bank Accounts", "BANK", "Balance Sheet", "Balances held in banks"),
-            ("Cheques In Hand", "CHQ", "Balance Sheet", "Customer cheques not yet cleared"), ("Credit Card Receivable", "CCR", "Balance Sheet", "Card slips not yet settled"),
-            ("Food Coupon Receivable", "FCR", "Balance Sheet", "Food coupons not yet settled"), ("Sundry Debtors", "DEBT", "Balance Sheet", "Customers who owe the shop"),
-            ("Sundry Creditors", "CRED", "Balance Sheet", "Suppliers the shop owes"), ("Customer Advance", "ADV", "Balance Sheet", "Advances and store credit"),
-            ("Gift Card Liability", "GIFT", "Balance Sheet", "Gift cards sold and not used"), ("Duties & Taxes", "TAX", "Balance Sheet", "Taxes collected and paid"),
-            ("CGST Input", "CGSTI", "Balance Sheet", "CGST paid on purchases"), ("SGST Input", "SGSTI", "Balance Sheet", "SGST paid on purchases"),
-            ("CGST Output", "CGSTO", "Balance Sheet", "CGST collected on sales"), ("SGST Output", "SGSTO", "Balance Sheet", "SGST collected on sales"),
+            ("Bank Accounts", "BANK", "Balance Sheet", "Balances held in banks"),
+            ("Sundry Debtors", "DEBT", "Balance Sheet", "Customers who owe the shop"),
+            ("Sundry Creditors", "CRED", "Balance Sheet", "Suppliers the shop owes"),
+            ("Duties & Taxes", "TAX", "Balance Sheet", "Taxes collected and paid"),
             ("Fixed Assets", "FIX", "Balance Sheet", "Furniture, fittings and equipment"), ("Loans (Liability)", "LOAN", "Balance Sheet", "Bank and other loans"),
-            ("Stock-in-Hand", "STOCK", "Balance Sheet", "Value of goods in stock"), ("Purchase A/c", "PUR", "Profit And Loss", "Purchases of goods"),
-            ("Sales A/c", "SAL", "Profit And Loss", "Sales of goods"), ("Direct Expenses", "DEXP", "Profit And Loss", "Freight and carriage inwards"),
+            ("Stock-in-Hand", "STOCK", "Balance Sheet", "Value of goods in stock"),
+            ("Direct Expenses", "DEXP", "Profit And Loss", "Freight and carriage inwards"),
             ("Indirect Expenses", "IEXP", "Profit And Loss", "Rent, salaries and utilities"), ("Direct Incomes", "DINC", "Profit And Loss", "Income from trading"),
-            ("Indirect Incomes", "IINC", "Profit And Loss", "Interest and other income"), ("Discount Allowed", "DALL", "Profit And Loss", "Discounts given on sales"),
-            ("Discount Received", "DREC", "Profit And Loss", "Discounts received on purchases"), ("Round Off", "ROUND", "Profit And Loss", "Bill round off"),
+            ("Indirect Incomes", "IINC", "Profit And Loss", "Interest and other income"),
+            ("Discount Received", "DREC", "Profit And Loss", "Discounts received on purchases"),
         })
             AddRow("financial_accounts", ("AccountName", name), ("SearchCode", code), ("AccountType", type), ("Description", desc), ("IsAutoGenerated", true));
 

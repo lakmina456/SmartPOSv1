@@ -191,6 +191,9 @@ public static class MasterDataSync
             store.ApplySetupMiscSnapshot(snapshot);
         }
 
+        // After every document and the Set-Up tables: a document without stored account entries is posted here.
+        store.LoadAccountEntries(await session.Accounts.LoadAllAsync(cancellationToken).ConfigureAwait(false));
+
         // Last: the points come from the invoices and from the loyalty settings, which are Set-Up rows.
         store.RefreshLoyaltyPoints();
     }

@@ -325,7 +325,7 @@ public sealed class CashRegisterManagerView : RecordManagerView
         ShowList("Cash Register Payment To Supplier", $"Supplier payments made from {r.Name} ({r.LocationName})",
         [
             new ReportColumn("Payment Number", "Number", 130), new ReportColumn("Date", "Date", 100, Format: "dd/MM/yyyy"),
-            new ReportColumn("Supplier", "SupplierName", 180), new ReportColumn("Paid Amount", "Amount", 110, true, "N2"),
+            new ReportColumn("Supplier", "SupplierName", 180), new ReportColumn("Paid Amount", "MoneyPaid", 110, true, "N2"),
             new ReportColumn("Note", "Note", 240),
         ], rows);
     }

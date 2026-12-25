@@ -114,6 +114,7 @@ public static class OnboardService
         }
 
         RenameInDatabase(oldShop, newShop);
+        store.RenameShopAccounts(oldShop, newShop);
         foreach (var customer in store.Customers.Where(c => c.BusinessLocation.Equals(newShop, StringComparison.OrdinalIgnoreCase)))
             store.SaveCustomer(customer, isNew: false);
         foreach (var employee in store.Employees)

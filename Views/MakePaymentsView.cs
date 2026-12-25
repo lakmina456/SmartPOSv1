@@ -111,7 +111,7 @@ public sealed class MakePaymentsView : RecordManagerView
         var p = (SupplierPayment)row;
         if (!MessageWindow.Confirm(Owner, "Delete Supplier Payment",
                 $"Delete {p.Number} ({p.Amount:N2} to {p.SupplierName})? Its GRNs become pending again" +
-                (p.Mode == "Cash" ? $" and {p.Amount:N2} goes back to {p.CashRegister}." : ".")))
+                (p.Mode == "Cash" ? $" and {p.MoneyPaid:N2} goes back to {p.CashRegister}." : ".")))
             return;
         try { Store.DeleteSupplierPayment(p); }
         catch (InvalidOperationException ex)

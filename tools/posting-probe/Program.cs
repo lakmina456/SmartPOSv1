@@ -18,6 +18,7 @@ if (args.Length != 1 || string.Equals(args[0], saved.Database, StringComparison.
 saved.Database = args[0];
 var session = DatabaseSession.TryAttach(saved) ?? throw new InvalidOperationException("The database is not enabled.");
 var failures = 0;
+var books = "";
 
 StoreData Load()
 {
@@ -42,7 +43,7 @@ string Tables()
                  "SupplierPaymentAllocations", "Suppliers", "CashRegisters", "CreditCardSlips", "DocumentNumberSeries",
                  "SalesInvoices", "InvoiceItems", "InvoicePayments", "Customers", "SetUpTableRows", "SalesReturns", "SalesReturnItems",
                  "ReceivedPayments", "ReceivedPaymentTenders", "ReceivedPaymentAllocations", "StockDocuments", "StockDocumentItems",
-                 "CashTransfers", "CashTransferSlips" })
+                 "CashTransfers", "CashTransferSlips", "AccountEntries", "Cheques" })
     {
         using var cols = new SqlCommand($"SELECT STUFF((SELECT ',' + QUOTENAME(name) FROM sys.columns WHERE object_id = OBJECT_ID('dbo.{t}') " +
             "AND is_identity = 0 AND name NOT IN ('ModificationDate','CreationDate','Id') ORDER BY column_id FOR XML PATH('')),1,1,'')", c);
@@ -76,6 +77,10 @@ string Memory(StoreData s, bool counters = true)
     lines.AddRange(s.Receipts.Select(x => $"receipt {x.Number} {x.CustomerName} {x.Amount:0.##} {x.PaymentMode} {x.InvoiceNumbers} {x.Returnable:0.##} {x.CanceledAt is null}").Order());
     lines.AddRange(s.CashTransfers.Select(x => $"cash transfer {x.Number} {x.FromRegister} {x.ToRegister} {x.Amount:0.##}").Order());
     lines.AddRange(s.StockDocuments.Select(x => $"stock document {x.Number} {x.Type} {x.Status} {x.FromWarehouse} {x.ToWarehouse} {x.DriverName} {x.TotalQuantity:0.###}").Order());
+    lines.AddRange(s.FaPostings().Select(e => $"entry {e.DocumentNumber} {e.TransactionType} {e.AccountName} Cr {e.CreditAmount:0.00} Dr {e.DebitAmount:0.00} " +
+        $"{e.TransactionDate:yyyyMMddHHmmss} {e.CashRegister} {e.ChequeNumber} {e.BankName} {e.BusinessLocation} {e.NarrationText}").Order());
+    lines.AddRange(s.Table("financial_accounts").Select(a => $"account {a.Text("AccountName")} {a.Text("AccountGroup")} {a.Text("AccountType")}").Order());
+    lines.AddRange(s.Cheques.Select(c => $"cheque {c.InvoiceNumber} {c.ChequeNumber} {c.ChequeStatus} {c.DepositedBankName}").Order());
     lines.AddRange(s.Table("event_logs").Select(x => $"event {x.Text("EventCode")} {x.Text("Narration")}").Order());
     if (counters) lines.Add($"next {s.NextGrnNumber} {s.NextSupplierPaymentNumber} {s.NextInvoiceNumber} {s.NextEstimateNumber} " +
         $"{s.NextReturnNumber} {s.NextReceiptNumber} {s.NextStockTransferNumber} {s.NextStockCorrectionNumber} {s.PeekTransferNumber(s.Locations[0])}");
@@ -122,11 +127,43 @@ void MustRollBack(string name, StoreData s, string table, Action action)
     Same($"{name} [{table} fails]: memory unchanged", memory, Memory(s));
 }
 
-void MatchesRestart(string name, StoreData s) => Same($"{name}: same after a restart", Memory(s), Memory(Load()));
+// The accounts against the documents: what stands between them must never change, whatever is saved or deleted.
+// Customers: pending invoices and cheques not cleared yet, less the advance. Suppliers: the advance less what the shop owes.
+string Books(StoreData s)
+{
+    var balances = s.AccountBalances(DateTime.MinValue, DateTime.MaxValue.Date);
+    decimal Of(Func<string, bool> account) => balances.Where(b => account(b.Key)).Sum(b => b.Value);
+    var drawers = s.Locations.SelectMany(l => l.Registers).Sum(r => r.Cash);
+    var lines = new List<string> { $"petty cash less drawers {Of(a => a.StartsWith("Petty Cash A/c")) - drawers:0.00}" };
+    foreach (var c in s.Customers)
+    {
+        var invoices = s.Invoices.Where(i => i.CustomerInfo == c && !i.IsCanceled).ToList();
+        var cheques = invoices.SelectMany(i => i.Payments).Where(p => p.Mode == "Cheque" && p.ReceiptNumber.Length == 0).Sum(p => p.Amount)
+            + s.Receipts.Where(r => r.Customer == c && r.CanceledAt is null).SelectMany(r => r.Tenders).Where(p => p.Mode == "Cheque").Sum(p => p.Amount);
+        lines.Add($"customer {c.Code} {Of(a => a == c.LedgerAccount) - invoices.Sum(i => i.PendingAmount) - cheques + c.AdvanceAmount:0.00}");
+    }
+    foreach (var x in s.Suppliers)
+        lines.Add($"supplier {x.Code} {Of(a => a.Contains($"[S-{x.Code}]")) + s.PendingToSupplier(x) + x.OtherPendingAmount - x.AdvanceAmount:0.00}");
+    return string.Join("\n", lines);
+}
 
-var untouched = Tables();
+string Unbalanced(StoreData s) => string.Join("\n", s.FaPostings().GroupBy(e => e.DocumentNumber).Where(g => g.Sum(e => e.CreditAmount - e.DebitAmount) != 0)
+    .Select(g => $"      {g.Key} {g.Sum(e => e.CreditAmount - e.DebitAmount):0.00}: " + string.Join("; ", g.Select(e => $"{e.AccountName} {e.CreditAmount - e.DebitAmount:0.00}"))));
+
+void MatchesRestart(string name, StoreData s)
+{
+    Same($"{name}: same after a restart", Memory(s), Memory(Load()));
+    Check($"{name}: every document has equal debits and credits", Unbalanced(s).Length == 0, Unbalanced(s));
+    Same($"{name}: drawers, customers and suppliers agree with their accounts", books, Books(s));
+}
+
 var store = Load();
-Same("Loading the store writes nothing", untouched, Tables());
+var untouched = Tables();
+store = Load();
+Same("Loading the store again writes nothing", untouched, Tables());
+Check("Every document already there has account entries", store.Invoices.Where(i => !i.IsCanceled && i.Total > 0).All(i => store.FaPostings().Any(e => e.DocumentNumber == i.Number)));
+Check("Every document already there has equal debits and credits", Unbalanced(store).Length == 0, Unbalanced(store));
+books = Books(store);
 var catalog = store.Catalog;
 var drawer = store.Locations[0].Registers[0];
 var second = store.Locations.SelectMany(l => l.Registers).FirstOrDefault(r => r != drawer);
@@ -142,6 +179,7 @@ store.PersistRegisterState(second);
 var batchItem = catalog.AllForManager().FirstOrDefault(catalog.IsBatchItem)?.Code ?? "T00081";
 (string, decimal)[] lines = [("T00071", 5), ("T00076", 3), (batchItem, 4)];
 
+books = Books(store); // the drawers were filled by hand above
 MatchesRestart("Start", store);
 
 foreach (var table in new[] { "StockTransactions", "Items", "ItemBatchs", "Grns", "GrnItems", "Suppliers", "SupplierPayments", "CashRegisters" })
@@ -270,6 +308,7 @@ IReadOnlyList<InvoicePayment> Tenders()
 SavedInvoice Express(string customer = "") => store.SaveInvoice(InvoiceNo(), Bill(), 0, customer, drawer, "Cash", DateTime.Now);
 SavedInvoice PayNow() => store.SavePaidInvoice(InvoiceNo(), Bill(), 0, buyer.Name, drawer, DateTime.Now, "", Tenders(), 40, false, "", true);
 
+books = Books(store); // the buyer's credit and advance were given by hand above
 MatchesRestart("Sales start", store);
 foreach (var table in new[] { "SalesInvoices", "InvoiceItems", "InvoicePayments", "StockTransactions", "Items", "ItemBatchs", "CashRegisters" })
     MustRollBack("Express Pay", store, table, () => Express());
@@ -475,6 +514,64 @@ store.SaveStockCorrection(Draft(StockDocumentType.StockCorrection, StockDocument
 Check("Stock correction: 7 counted, 7 in stock", catalog.StockIn("T00071", main) == 7);
 MatchesRestart("Stock correction", store);
 
+// ================= Accounts =================
+
+string Entries(string document, StoreData? s = null) => string.Join("\n", (s ?? store).FaPostings().Where(e => e.DocumentNumber == document)
+    .Select(e => $"{e.TransactionType} | {e.AccountName} | {(e.CreditAmount > 0 ? "Cr" : "Dr")} {e.CreditAmount + e.DebitAmount:0.00}").Order());
+books = Books(store);
+MustRollBack("Express Pay", store, "AccountEntries", () => Express());
+MustRollBack("Pay Now", store, "AccountEntries", () => PayNow());
+MustRollBack("Save cash GRN", store, "AccountEntries", () => store.SaveGrn(NewGrn(store, GrnStatus.Saved, true, ("T00071", 3)), catalog, drawer));
+MustRollBack("Sales return", store, "AccountEntries", () => Return("Return Cash", 1));
+MustRollBack("Cash transfer", store, "AccountEntries", () => store.SaveCashTransfer(drawer, second, 5, []));
+var unpaid = Owing();
+MustRollBack("Receive payment", store, "AccountEntries", () => store.ReceiveCustomerPayment(buyer, [(unpaid, 5)], [new InvoicePayment(DateTime.Now, 5, "Cash")], drawer, DateTime.Now, 0, false));
+
+var cash = Express();
+Console.WriteLine($"--- cash sale {cash.Number}\n{Entries(cash.Number)}");
+Console.WriteLine($"--- credit sale {unpaid.Number}\n{Entries(unpaid.Number)}");
+var every = PayNow();
+Console.WriteLine($"--- sale with every tender {every.Number}\n{Entries(every.Number)}");
+var bought = store.SaveGrn(NewGrn(store, GrnStatus.Saved, true, ("T00071", 3), ("T00080", 2)), catalog, drawer);
+var boughtBy = store.SupplierPayments.Last();
+Console.WriteLine($"--- cash GRN {bought.Number}\n{Entries(bought.Number)}\n--- its payment {boughtBy.Number}\n{Entries(boughtBy.Number)}");
+var back = Return("Return Cash", 1);
+Console.WriteLine($"--- cash return {back.Number}\n{Entries(back.Number)}");
+MatchesRestart("Accounts of each document", store);
+
+// Withdrawn invoices: credit and advance go back to the customer, and money that stayed or left keeps its lines.
+var (creditHeld, advanceHeld) = (buyer.StoreCredit, buyer.AdvanceAmount);
+store.CancelInvoice(every);
+Check("Cancel a sale paid with 15 store credit and 25 advance: both are back", buyer.StoreCredit == creditHeld + 15 && buyer.AdvanceAmount == advanceHeld + 25);
+MatchesRestart("Cancel a sale with every tender", store);
+var kept = store.SavePaidInvoice(InvoiceNo(), Bill(), 0, buyer.Name, drawer, DateTime.Now, "",
+    [new InvoicePayment(DateTime.Now, BillTotal() + 40, "Cash")], 40, true, "", true);
+Console.WriteLine($"--- cash sale, 40 change kept as advance {kept.Number}\n{Entries(kept.Number)}");
+MatchesRestart("Sale with the change kept as advance", store);
+store.CancelInvoice(kept);
+MatchesRestart("Cancel the sale with the change kept as advance", store);
+var receiptPaid = Owing();
+var receiptOf = store.ReceiveCustomerPayment(buyer, [(receiptPaid, 50)], [new InvoicePayment(DateTime.Now, 50, "Cash")], drawer, DateTime.Now, 0, false);
+Console.WriteLine($"--- receipt {receiptOf}\n{Entries(receiptOf)}");
+store.CancelInvoice(receiptPaid);
+Console.WriteLine($"--- its invoice canceled {receiptPaid.Number}\n{Entries(receiptPaid.Number)}");
+MatchesRestart("Cancel an invoice that a receipt paid", store);
+MustRollBack("Delete invoice", store, "Customers", () => store.DeleteInvoice(PaidByCredit()));
+SavedInvoice PaidByCredit() => store.Invoices.Last(i => !i.IsCanceled && !i.HasReturns && i.Payments.Any(p => p.Mode == "Store Credit") && i.CustomerInfo == buyer);
+
+// Clearing a cheque pays the customer's account from the bank.
+var cheque = store.SavePaidInvoice(InvoiceNo(), Bill(), 0, buyer.Name, drawer, DateTime.Now, "",
+    [new InvoicePayment(DateTime.Now, BillTotal(), "Cheque") { ChequeNumber = "PROBE-1", BankName = "Probe Bank" }], 0, false, "", true);
+Console.WriteLine($"--- cheque sale {cheque.Number}\n{Entries(cheque.Number)}");
+var paper = store.SyncCheques().Single(c => c.ChequeNumber == "PROBE-1");
+var bank = store.Table("bank_accounts").Select(a => $"{a.Text("BankName")} - {a.Text("BankAccountNumber")}").First();
+store.SetChequeStatus(paper, "Deposited To Bank", bank);
+MustRollBack("Clear cheque", store, "AccountEntries", () => store.SetChequeStatus(paper, "Cleared", bank));
+store.SetChequeStatus(paper, "Cleared", bank);
+Console.WriteLine($"--- cleared cheque\n{Entries($"{cheque.Number}/PROBE-1")}");
+Same("Clear cheque: same after a restart", Memory(store), Memory(Load()));
+Check("Clear cheque: equal debits and credits", Unbalanced(store).Length == 0, Unbalanced(store));
+
 NumberSurvives("Sales return", s => s.Returns.Count, s => s.SaveReturn(new SalesReturnRecord
 {
     Number = s.PeekReturnNumber(s.Locations[0]), Date = DateTime.Now, Items = [new ReturnedItem(new InvoiceLine(s.Catalog.FindByCode("T00071")!, 1), -1)],
@@ -491,6 +588,37 @@ NumberSurvives("Stock transfer", s => s.StockDocuments.Count, s => s.SaveStockTr
     Number = s.PeekStockTransferNumber(s.Locations[0]), Type = StockDocumentType.StockTransfer, Date = DateTime.Now, BusinessLocation = shop.ShopName,
     FromWarehouse = main, ToWarehouse = spare, Lines = [new StockDocumentLine(s.Catalog.FindByCode("T00071")!, 1, 0)],
 }).Number);
+
+store = Load();
+catalog = store.Catalog;
+drawer = store.FindRegister(drawer.Name)!;
+// Advance used in a supplier payment is not cash: deleting the payment gives both back as they were.
+var supplier = store.Suppliers.First(x => x.IsActive);
+store.MakeSupplierPayment(supplier, store.Locations[0], DateTime.Now, 30, "Cash", drawer, [], false, "advance");
+var toPay = store.SaveGrn(NewGrn(store, GrnStatus.Saved, false, ("T00071", 5)), catalog, drawer);
+var (drawerBefore, advanceBefore) = (drawer.Cash, supplier.AdvanceAmount);
+var half = store.MakeSupplierPayment(supplier, store.Locations[0], DateTime.Now, 10, "Cash", drawer, [(toPay, 30)], false, "", useAdvance: 20);
+Check("Payment with 20 advance: 10 left the drawer", drawer.Cash == drawerBefore - 10 && half.MoneyPaid == 10 && supplier.AdvanceAmount == advanceBefore - 20);
+var reloaded = Load();
+var again = reloaded.SupplierPayments.Single(p => p.Number == half.Number);
+reloaded.DeleteSupplierPayment(again);
+Check("Delete it after a restart: 10 back in the drawer, 20 back as advance",
+    reloaded.FindRegister(drawer.Name)!.Cash == drawerBefore && reloaded.Suppliers.Single(x => x.Code == supplier.Code).AdvanceAmount == advanceBefore);
+store = reloaded;
+
+// A new name keeps one account.
+var renamed = store.Customers.First(c => c.Code == buyer.Code);
+var (oldAccount, count) = (renamed.LedgerAccount, store.FaPostings().Count(e => e.AccountName == renamed.LedgerAccount));
+renamed.Name += " Probe";
+store.SaveCustomer(renamed, isNew: false);
+Check("Rename customer: the entries follow", count > 0 && store.FaPostings().Count(e => e.AccountName == renamed.LedgerAccount) == count &&
+    store.FaPostings().All(e => e.AccountName != oldAccount));
+Same("Rename customer: same after a restart", Memory(store), Memory(Load()));
+
+var (debit, credit2) = store.TrialBalance(DateTime.MinValue, DateTime.Today);
+Check("Trial Balance: debit equals credit", debit.Sum(l => l.Amount) == credit2.Sum(l => l.Amount));
+var (assetsSide, capitalSide) = store.BalanceSheet(DateTime.MinValue, DateTime.Today);
+Check("Balance Sheet: both sides equal", assetsSide.Sum(l => l.Amount) == capitalSide.Sum(l => l.Amount));
 
 Console.WriteLine(failures == 0 ? "ALL PASS" : $"{failures} FAILED");
 return failures == 0 ? 0 : 1;

@@ -84,6 +84,8 @@ public sealed record FaPosting(string BusinessLocation, string TransactionType, 
 {
     public string ChequeDate { get; init; } = "";
     public string ChequeNumber { get; init; } = "";
+    public string BankName { get; init; } = "";
+    public string CashRegister { get; init; } = "";
 }
 
 /// <summary>A row of a two-column statement (Balance Sheet / Profit And Loss / Trial Balance, 20_SetUp_Page4/0213, 0214).</summary>

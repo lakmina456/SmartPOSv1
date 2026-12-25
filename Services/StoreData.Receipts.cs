@@ -52,6 +52,7 @@ public sealed partial class StoreData
         receipt.CanceledAt = DateTime.Now;
         PersistAfterReceiptReverse(receipt);
         PersistReceipt(receipt);
+        PostAccounts(EntriesOf(receipt));
     }
 
     /// <summary>Delete Receive Payment: as Cancel, then the receipt leaves the list.</summary>
@@ -61,6 +62,7 @@ public sealed partial class StoreData
         Receipts.Remove(receipt);
         PersistAfterReceiptReverse(receipt);
         PersistDeleteReceipt(receipt.Number);
+        RemoveAccounts(receipt.Number);
         PersistReceiptSeries();
     }, InvoicesOf(receipt));
 

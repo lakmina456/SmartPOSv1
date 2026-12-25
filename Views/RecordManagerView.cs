@@ -286,6 +286,9 @@ public abstract class RecordManagerView : UserControl, ISetUpPage, IManagerView
     /// <summary>"!" also puts the filters back to how the page opened.</summary>
     protected virtual void ResetFilters() { }
 
+    /// <summary>The rows to show out of all that match, for a list with pages.</summary>
+    protected virtual IReadOnlyList<object> PageOf(IReadOnlyList<object> rows) => rows;
+
     /// <summary>Records counted in "Total Records" (Manage Stock leaves out its "All" row, the others count all).</summary>
     protected virtual int CountOf(IReadOnlyList<object> rows) => rows.Count;
 
@@ -298,7 +301,7 @@ public abstract class RecordManagerView : UserControl, ISetUpPage, IManagerView
     {
         var rows = LoadRows();
         if (_searchText.Length > 0) rows = rows.Where(r => SearchTextOf(r).Contains(_searchText, StringComparison.OrdinalIgnoreCase));
-        _rows = rows.ToList();
+        _rows = [.. PageOf(rows.ToList())];
         Grid.ItemsSource = _rows;
         Grid.SelectedItem = keep is not null && _rows.Contains(keep) ? keep : _rows.FirstOrDefault();
         RecordsText.Text = RecordsCaption(CountOf(_rows));

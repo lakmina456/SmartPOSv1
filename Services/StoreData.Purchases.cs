@@ -103,8 +103,13 @@ public sealed partial class StoreData
             }
         }
         PersistGrn(saved);
+        PostAccounts(EntriesOf(saved));
         if (saved.Supplier is not null) PersistSupplier(saved.Supplier);
-        if (autoPayment is not null) PersistPayment(autoPayment);
+        if (autoPayment is not null)
+        {
+            PersistPayment(autoPayment);
+            PostAccounts(EntriesOf(autoPayment));
+        }
         if (cashRegister is not null && saved.IsPaymentByCash) PersistRegisterState(cashRegister);
         PersistPurchaseSeries();
         return saved;
@@ -133,11 +138,13 @@ public sealed partial class StoreData
                 {
                     if (payment.Mode == "Cash" && FindRegister(payment.CashRegister) is { } register)
                     {
-                        register.Cash += payment.Amount;
+                        register.Cash += payment.MoneyPaid;
                         PersistRegisterState(register);
                     }
+                    grn.Supplier!.AdvanceAmount += payment.AdvanceUsed;
                     SupplierPayments.Remove(payment);
                     PersistDeletePayment(payment.Number);
+                    RemoveAccounts(payment.Number);
                 }
                 else if (grn.Supplier is { } owner)
                 {
@@ -159,6 +166,7 @@ public sealed partial class StoreData
         }
         Grns.Remove(grn);
         PersistDeleteGrn(grn.Number);
+        RemoveAccounts(grn.Number);
     }
 
     /// <summary>True when the payment was made only for this GRN, so deleting the GRN deletes the payment too.</summary>
@@ -168,7 +176,7 @@ public sealed partial class StoreData
 
     /// <summary>Cash that a register gets back when a GRN is deleted or edited.</summary>
     public decimal CashReturnedByDeleting(Grn grn, CashRegisterInfo register) =>
-        SupplierPayments.Where(p => p.Mode == "Cash" && p.CashRegister == register.Name && IsOnlyFor(p, grn)).Sum(p => p.Amount);
+        SupplierPayments.Where(p => p.Mode == "Cash" && p.CashRegister == register.Name && IsOnlyFor(p, grn)).Sum(p => p.MoneyPaid);
 
     /// <summary>
     /// Pays a supplier against a saved GRN (GRN Manager > Pay Supplier). Cash comes out of the chosen register and a
@@ -196,6 +204,7 @@ public sealed partial class StoreData
         SupplierPayments.Add(payment);
         PersistGrn(grn);
         PersistPayment(payment);
+        PostAccounts(EntriesOf(payment));
         PersistRegisterState(register);
         PersistPurchaseSeries();
         return payment;
@@ -259,6 +268,7 @@ public sealed partial class StoreData
         {
             Allocations = allocations.Where(a => a.Amount > 0).Select(a => (a.Grn.Number, a.Amount)).ToList(),
             AdvanceAmount = left,
+            AdvanceUsed = useAdvance,
             OtherPendingCleared = other,
             BusinessLocation = location.ShopName,
             ChequeNumber = chequeNumber.Trim(),
@@ -268,6 +278,7 @@ public sealed partial class StoreData
         foreach (var (grn, _) in allocations.Where(a => a.Amount > 0)) PersistGrn(grn);
         PersistSupplier(supplier);
         PersistPayment(payment);
+        PostAccounts(EntriesOf(payment));
         if (mode == "Cash" && register is not null) PersistRegisterState(register);
         PersistPurchaseSeries();
         return payment;
@@ -288,16 +299,17 @@ public sealed partial class StoreData
                 grn.PaidAmount = Math.Max(0, grn.PaidAmount - amount);
                 touched.Add(grn);
             }
-        payment.Supplier.AdvanceAmount -= payment.AdvanceAmount;
+        payment.Supplier.AdvanceAmount += payment.AdvanceUsed - payment.AdvanceAmount;
         payment.Supplier.OtherPendingAmount += payment.OtherPendingCleared;
         CashRegisterInfo? register = null;
         if (payment.Mode == "Cash" && FindRegister(payment.CashRegister) is { } found)
         {
-            found.Cash += payment.Amount;
+            found.Cash += payment.MoneyPaid;
             register = found;
         }
         SupplierPayments.Remove(payment);
         PersistDeletePayment(payment.Number);
+        RemoveAccounts(payment.Number);
         foreach (var grn in touched) PersistGrn(grn);
         PersistSupplier(payment.Supplier);
         if (register is not null) PersistRegisterState(register);
@@ -326,6 +338,7 @@ public sealed partial class StoreData
         if (session is null) return;
         try { session.Purchases.UpsertSupplierAsync(supplier).GetAwaiter().GetResult(); }
         catch (Exception ex) { throw new InvalidOperationException("Could not save the supplier to the database.\n" + ex.Message, ex); }
+        RenameAccount($"S-{supplier.Code}", SupplierAccount(supplier).Name);
     }
 
     private void PersistDeleteSupplier(string supplierCode)

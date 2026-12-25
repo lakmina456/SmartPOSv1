@@ -220,7 +220,7 @@ public sealed class GrnRepository(IDbConnectionFactory factory) : IGrnRepository
         {
             cmd.CommandText = """
                 SELECT PaymentNumber, PaymentDate, SupplierCode, Amount, Mode, CashRegisterName, Narration,
-                       AdvanceAmount, OtherPendingCleared, Creator, BusinessLocationName, ChequeNumber, BankName
+                       AdvanceAmount, OtherPendingCleared, Creator, BusinessLocationName, ChequeNumber, BankName, AdvanceUsed
                 FROM dbo.SupplierPayments ORDER BY PaymentDate, PaymentNumber
                 """;
             cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
@@ -232,7 +232,7 @@ public sealed class GrnRepository(IDbConnectionFactory factory) : IGrnRepository
                     SqlUtil.Dec(reader, 3), SqlUtil.Str(reader, 4), SqlUtil.Str(reader, 5),
                     SqlUtil.Str(reader, 6), SqlUtil.Dec(reader, 7), SqlUtil.Dec(reader, 8),
                     SqlUtil.Str(reader, 9), SqlUtil.Str(reader, 10), SqlUtil.Str(reader, 11),
-                    SqlUtil.Str(reader, 12)));
+                    SqlUtil.Str(reader, 12), SqlUtil.Dec(reader, 13)));
             }
         }
 
@@ -270,6 +270,7 @@ public sealed class GrnRepository(IDbConnectionFactory factory) : IGrnRepository
             {
                 Allocations = allocByPayment.GetValueOrDefault(header.Number) ?? [],
                 AdvanceAmount = header.AdvanceAmount,
+                AdvanceUsed = header.AdvanceUsed,
                 OtherPendingCleared = header.OtherPendingCleared,
                 Creator = header.Creator,
                 BusinessLocation = header.BusinessLocation,
@@ -487,9 +488,9 @@ public sealed class GrnRepository(IDbConnectionFactory factory) : IGrnRepository
             cmd.CommandText = """
                 INSERT INTO dbo.SupplierPayments
                 (PaymentNumber, PaymentDate, SupplierCode, Amount, Mode, CashRegisterName, Narration,
-                 AdvanceAmount, OtherPendingCleared, Creator, BusinessLocationName, ChequeNumber, BankName)
+                 AdvanceAmount, OtherPendingCleared, Creator, BusinessLocationName, ChequeNumber, BankName, AdvanceUsed)
                 VALUES
-                (@n,@d,@sc,@amt,@mode,@cr,@nar,@adv,@other,@creator,@bl,@chq,@bank)
+                (@n,@d,@sc,@amt,@mode,@cr,@nar,@adv,@other,@creator,@bl,@chq,@bank,@used)
                 """;
             SqlUtil.Add(cmd, "@n", payment.Number);
             SqlUtil.Add(cmd, "@d", payment.Date);
@@ -504,6 +505,7 @@ public sealed class GrnRepository(IDbConnectionFactory factory) : IGrnRepository
             SqlUtil.Add(cmd, "@bl", payment.BusinessLocation);
             SqlUtil.Add(cmd, "@chq", payment.ChequeNumber);
             SqlUtil.Add(cmd, "@bank", payment.BankName);
+            SqlUtil.Add(cmd, "@used", payment.AdvanceUsed);
             cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
             await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
         }
@@ -603,5 +605,5 @@ public sealed class GrnRepository(IDbConnectionFactory factory) : IGrnRepository
     private sealed record PaymentHeader(
         string Number, DateTime PaymentDate, string SupplierCode, decimal Amount, string Mode, string CashRegister,
         string Narration, decimal AdvanceAmount, decimal OtherPendingCleared, string Creator, string BusinessLocation,
-        string ChequeNumber, string BankName);
+        string ChequeNumber, string BankName, decimal AdvanceUsed);
 }

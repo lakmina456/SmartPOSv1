@@ -15,6 +15,9 @@ public interface ISetupMiscRepository
 
     /// <summary>Rewrites the rows of one Set-Up table.</summary>
     Task ReplaceTableAsync(string tableName, IReadOnlyList<SetUpRecord> rows, CancellationToken cancellationToken = default);
+
+    /// <summary>Adds one row at the end of a Set-Up table.</summary>
+    Task AppendRowAsync(string tableName, SetUpRecord row, CancellationToken cancellationToken = default);
 }
 
 public sealed record SetupMiscSnapshot(
@@ -292,6 +295,24 @@ public sealed class SetupMiscRepository(IDbConnectionFactory factory) : ISetupMi
             await del.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
         }
         await InsertRowsAsync(uow, tableName, rows, cancellationToken).ConfigureAwait(false);
+        await uow.CommitAsync(cancellationToken).ConfigureAwait(false);
+    }
+
+    public async Task AppendRowAsync(string tableName, SetUpRecord row, CancellationToken cancellationToken = default)
+    {
+        await using var uow = await UnitOfWork.BeginAsync(factory, cancellationToken).ConfigureAwait(false);
+        await using (var cmd = uow.Connection.CreateCommand())
+        {
+            cmd.Transaction = uow.Transaction;
+            cmd.CommandText = """
+                INSERT INTO dbo.SetUpTableRows (TableName, RowIndex, RowXml)
+                SELECT @t, ISNULL(MAX(RowIndex), -1) + 1, @xml FROM dbo.SetUpTableRows WHERE TableName = @t
+                """;
+            SqlUtil.Add(cmd, "@t", tableName);
+            SqlUtil.Add(cmd, "@xml", ToXml(row));
+            cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
+            await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+        }
         await uow.CommitAsync(cancellationToken).ConfigureAwait(false);
     }
 

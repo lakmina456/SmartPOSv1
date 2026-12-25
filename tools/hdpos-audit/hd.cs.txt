@@ -39,6 +39,12 @@ public static class HD
     static string Txt(IntPtr h)
     {
         var sb = new StringBuilder(512); IntPtr res;
+        // A password box (ES_PASSWORD, or a password char) is never read: its text would land in logs and transcripts.
+        if (Cls(h).IndexOf("EDIT", StringComparison.OrdinalIgnoreCase) >= 0)
+        {
+            IntPtr mask;
+            if ((GetWindowLong(h, -16) & 0x20) != 0 || SendMessageTimeout(h, 0x00D2, IntPtr.Zero, IntPtr.Zero, 2, 500, out mask) == IntPtr.Zero || mask != IntPtr.Zero) return "(password box, not read)";
+        }
         SendMessageTimeout(h, 0x000D, (IntPtr)512, sb, 2, 500, out res); // WM_GETTEXT, SMTO_ABORTIFHUNG
         return sb.ToString().Replace("\r", " ").Replace("\n", " ");
     }

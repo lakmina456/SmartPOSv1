@@ -21,6 +21,7 @@ public sealed partial class StoreData
     {
         if (_posting || _seeding) return work();
         var undo = CaptureForUndo(changedInvoices);
+        _accountUndo.Clear();
         var session = DatabaseSession.Current;
         _posting = true;
         try
@@ -33,6 +34,7 @@ public sealed partial class StoreData
         catch (Exception ex)
         {
             undo();
+            for (var i = _accountUndo.Count - 1; i >= 0; i--) _accountUndo[i]();
             if (ex is InvalidOperationException) throw;
             throw new InvalidOperationException(failure + "\n" + ex.Message, ex);
         }

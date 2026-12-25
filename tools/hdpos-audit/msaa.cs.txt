@@ -13,4 +13,14 @@ public static class Msaa {
         int role=0, st=0; try{ role=(int)a.get_accRole(cid);}catch{} try{ st=(int)a.get_accState(cid);}catch{}
         res.Add(i+"|"+nm+"|"+role+"|"+st+"|"+l+","+t+","+w+","+h); }catch{} }
     return res; }
+  // Rows of a WinForms DataGridView, header first: the cells' text joined with '|'. Read only.
+  public static List<string> Grid(long hwnd){
+    var res=new List<string>(); Guid g=new Guid("618736E0-3C3D-11CF-810C-00AA00389B71"); IAccessible root;
+    if(AccessibleObjectFromWindow(new IntPtr(hwnd),0xFFFFFFFC,ref g,out root)!=0||root==null) return res;
+    int n=root.accChildCount; if(n<=0||n>5000) return res; var rows=new object[n]; int got; AccessibleChildren(root,0,n,rows,out got);
+    foreach(var o in rows){ IAccessible r=o as IAccessible; if(r==null) continue; int role=0; try{ role=(int)r.get_accRole(0);}catch{} if(role!=28) continue;
+      int m=0; try{ m=r.accChildCount; }catch{} if(m<=0) continue; var cells=new object[m]; int k; AccessibleChildren(r,0,m,cells,out k); var line=new List<string>();
+      foreach(var q in cells){ IAccessible c=q as IAccessible; string v=null; if(c!=null){ try{ v=res.Count==0?c.get_accName(0):c.get_accValue(0);}catch{} } line.Add((v??"").Replace("\r"," ").Replace("\n"," ")); }
+      res.Add(string.Join("|",line.ToArray())); }
+    return res; }
 }
