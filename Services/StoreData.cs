@@ -170,6 +170,12 @@ public sealed partial class StoreData
         if (nextReceipt > 0) _nextReceiptNo = nextReceipt;
     }
 
+    /// <summary>The next cash transfer number follows the transfers loaded from the database, so none is used twice.</summary>
+    public void ContinueTransferNumbers() =>
+        _nextTransferNo = CashTransfers
+            .Select(t => int.TryParse(t.Number[(t.Number.LastIndexOf("-TD", StringComparison.Ordinal) + 3)..], out var n) ? n : 0)
+            .DefaultIfEmpty(0).Max() + 1;
+
     public string TakeTransferNumber(BusinessLocation location) => $"{location.DocumentPrefix}-TD{_nextTransferNo++:00000}";
     public string PeekTransferNumber(BusinessLocation location) => $"{location.DocumentPrefix}-TD{_nextTransferNo:00000}";
     public string PeekReturnNumber(BusinessLocation location) => $"{location.DocumentPrefix}-SR{_nextReturnNo:00000}";

@@ -386,6 +386,23 @@ public sealed class ProductCatalog
             batches);
     }
 
+    /// <summary>Copies items, batches and the stock ledger; the returned action puts them back (a posting that failed).</summary>
+    public Action CaptureForUndo()
+    {
+        var products = _products.ToList();
+        var batches = _batches.ToDictionary(b => b.Key, b => b.Value.ToList());
+        var moves = StockMoves.ToList();
+        return () =>
+        {
+            _products.Clear();
+            _products.AddRange(products);
+            _batches.Clear();
+            foreach (var (code, list) in batches) _batches[code] = list;
+            StockMoves.Clear();
+            StockMoves.AddRange(moves);
+        };
+    }
+
     /// <summary>Replaces the in-memory catalogue from the database (Phase 3 catalogue sync).</summary>
     public void ApplySnapshot(CatalogueSnapshot snapshot)
     {

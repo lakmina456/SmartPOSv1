@@ -33,9 +33,17 @@ public sealed partial class StoreData
     /// <summary>
     /// Saves a GRN. Saved: stock goes up, the item's purchase price, sales price and MRP are updated, and a cash GRN
     /// pays the supplier from the chosen register. Held and Draft GRNs only keep the entry for later.
-    /// A held or draft GRN that is saved again keeps its number.
+    /// A held or draft GRN that is saved again keeps its number. An edited GRN first takes back the saved one it
+    /// <paramref name="replaces"/>. The save is whole or nothing (Post).
     /// </summary>
-    public Grn SaveGrn(Grn grn, ProductCatalog catalog, CashRegisterInfo? cashRegister)
+    public Grn SaveGrn(Grn grn, ProductCatalog catalog, CashRegisterInfo? cashRegister, Grn? replaces = null) =>
+        Post("Could not save the GRN.", () =>
+        {
+            if (replaces is not null) DeleteGrnCore(replaces, catalog);
+            return SaveGrnCore(grn, catalog, cashRegister);
+        });
+
+    private Grn SaveGrnCore(Grn grn, ProductCatalog catalog, CashRegisterInfo? cashRegister)
     {
         var location = LocationNamed(grn.BusinessLocation);
         var existing = Grns.FirstOrDefault(g => g.Number == grn.Number);
@@ -65,7 +73,12 @@ public sealed partial class StoreData
         };
         if (existing is not null) Grns.Remove(existing);
         Grns.Add(saved);
-        if (saved.Status != GrnStatus.Saved) return saved;
+        if (saved.Status != GrnStatus.Saved)
+        {
+            PersistGrn(saved);
+            PersistPurchaseSeries();
+            return saved;
+        }
 
         foreach (var line in saved.Lines.Where(l => l.TotalQuantity > 0))
             line.Product = catalog.ReceiveStock(line.Product, line.SalesQuantity, line.PurchasePriceForItem, line.SalesPrice,
@@ -93,11 +106,15 @@ public sealed partial class StoreData
         if (saved.Supplier is not null) PersistSupplier(saved.Supplier);
         if (autoPayment is not null) PersistPayment(autoPayment);
         if (cashRegister is not null && saved.IsPaymentByCash) PersistRegisterState(cashRegister);
+        PersistPurchaseSeries();
         return saved;
     }
 
     /// <summary>Deletes a GRN. A saved one takes its stock back out and puts its cash payments back in their registers.</summary>
-    public void DeleteGrn(Grn grn, ProductCatalog catalog)
+    public void DeleteGrn(Grn grn, ProductCatalog catalog) =>
+        Post("Could not delete the GRN.", () => DeleteGrnCore(grn, catalog));
+
+    private void DeleteGrnCore(Grn grn, ProductCatalog catalog)
     {
         if (grn.Status == GrnStatus.Saved)
         {
@@ -112,10 +129,15 @@ public sealed partial class StoreData
             foreach (var payment in SupplierPayments.Where(p => p.Allocations.Any(a => a.GrnNumber == grn.Number)).ToList())
             {
                 var part = payment.Allocations.Where(a => a.GrnNumber == grn.Number).Sum(a => a.Amount);
-                if (payment.Allocations.All(a => a.GrnNumber == grn.Number) && payment.AdvanceAmount == 0 && payment.OtherPendingCleared == 0)
+                if (IsOnlyFor(payment, grn))
                 {
-                    if (payment.Mode == "Cash" && FindRegister(payment.CashRegister) is { } cashReg) cashReg.Cash += payment.Amount;
+                    if (payment.Mode == "Cash" && FindRegister(payment.CashRegister) is { } register)
+                    {
+                        register.Cash += payment.Amount;
+                        PersistRegisterState(register);
+                    }
                     SupplierPayments.Remove(payment);
+                    PersistDeletePayment(payment.Number);
                 }
                 else if (grn.Supplier is { } owner)
                 {
@@ -126,38 +148,36 @@ public sealed partial class StoreData
                         Allocations = payment.Allocations.Where(a => a.GrnNumber != grn.Number).ToList(),
                         AdvanceAmount = payment.AdvanceAmount + part,
                     };
+                    PersistPayment(SupplierPayments[index]);
                 }
             }
-            if (grn.Supplier is { } supplier) supplier.AdvanceAmount += grn.SupplierAdvanceUsed;
+            if (grn.Supplier is { } supplier)
+            {
+                supplier.AdvanceAmount += grn.SupplierAdvanceUsed;
+                PersistSupplier(supplier);
+            }
         }
         Grns.Remove(grn);
-        // Allocations / advances / payment rows can all change together — rewrite the purchase set.
-        PersistPurchaseSnapshot();
-        if (grn.CashRegister.Length > 0 && FindRegister(grn.CashRegister) is { } register)
-            PersistRegisterState(register);
-        foreach (var payment in SupplierPayments.Where(p => p.Mode == "Cash" && p.CashRegister.Length > 0))
-        {
-            if (FindRegister(payment.CashRegister) is { } reg) PersistRegisterState(reg);
-        }
+        PersistDeleteGrn(grn.Number);
     }
 
-    private void PersistPurchaseSnapshot()
-    {
-        if (_seeding) return;
-        var session = DatabaseSession.Current;
-        if (session is null) return;
-        try { session.Purchases.ReplaceAllAsync(Suppliers, Grns, SupplierPayments).GetAwaiter().GetResult(); }
-        catch (Exception ex)
-        {
-            throw new InvalidOperationException("Could not update purchases in the database.\n" + ex.Message, ex);
-        }
-    }
+    /// <summary>True when the payment was made only for this GRN, so deleting the GRN deletes the payment too.</summary>
+    private static bool IsOnlyFor(SupplierPayment payment, Grn grn) =>
+        payment.Allocations.Count > 0 && payment.Allocations.All(a => a.GrnNumber == grn.Number) &&
+        payment.AdvanceAmount == 0 && payment.OtherPendingCleared == 0;
+
+    /// <summary>Cash that a register gets back when a GRN is deleted or edited.</summary>
+    public decimal CashReturnedByDeleting(Grn grn, CashRegisterInfo register) =>
+        SupplierPayments.Where(p => p.Mode == "Cash" && p.CashRegister == register.Name && IsOnlyFor(p, grn)).Sum(p => p.Amount);
 
     /// <summary>
     /// Pays a supplier against a saved GRN (GRN Manager > Pay Supplier). Cash comes out of the chosen register and a
     /// supplier payment is recorded. Returns the payment.
     /// </summary>
-    public SupplierPayment PaySupplier(Grn grn, decimal amount, CashRegisterInfo register, DateTime at)
+    public SupplierPayment PaySupplier(Grn grn, decimal amount, CashRegisterInfo register, DateTime at) =>
+        Post("Could not save the supplier payment.", () => PaySupplierCore(grn, amount, register, at));
+
+    private SupplierPayment PaySupplierCore(Grn grn, decimal amount, CashRegisterInfo register, DateTime at)
     {
         if (grn.Status != GrnStatus.Saved) throw new InvalidOperationException($"{grn.Number} is not saved yet.");
         if (grn.Supplier is null) throw new InvalidOperationException($"{grn.Number} has no supplier.");
@@ -177,6 +197,7 @@ public sealed partial class StoreData
         PersistGrn(grn);
         PersistPayment(payment);
         PersistRegisterState(register);
+        PersistPurchaseSeries();
         return payment;
     }
 
@@ -199,7 +220,13 @@ public sealed partial class StoreData
     /// </summary>
     public SupplierPayment MakeSupplierPayment(Supplier supplier, BusinessLocation location, DateTime at, decimal amount,
         string mode, CashRegisterInfo? register, IReadOnlyList<(Grn Grn, decimal Amount)> allocations, bool clearOtherPending,
-        string note, string chequeNumber = "", string bankName = "", decimal useAdvance = 0)
+        string note, string chequeNumber = "", string bankName = "", decimal useAdvance = 0) =>
+        Post("Could not save the supplier payment.", () => MakeSupplierPaymentCore(supplier, location, at, amount, mode, register,
+            allocations, clearOtherPending, note, chequeNumber, bankName, useAdvance));
+
+    private SupplierPayment MakeSupplierPaymentCore(Supplier supplier, BusinessLocation location, DateTime at, decimal amount,
+        string mode, CashRegisterInfo? register, IReadOnlyList<(Grn Grn, decimal Amount)> allocations, bool clearOtherPending,
+        string note, string chequeNumber, string bankName, decimal useAdvance)
     {
         if (amount < 0 || useAdvance < 0) throw new InvalidOperationException("Amounts cannot be negative.");
         if (amount + useAdvance <= 0) throw new InvalidOperationException("Enter an amount more than zero.");
@@ -242,11 +269,15 @@ public sealed partial class StoreData
         PersistSupplier(supplier);
         PersistPayment(payment);
         if (mode == "Cash" && register is not null) PersistRegisterState(register);
+        PersistPurchaseSeries();
         return payment;
     }
 
     /// <summary>Deletes a supplier payment: its GRNs are pending again, its advance is taken back and cash returns to the register.</summary>
-    public void DeleteSupplierPayment(SupplierPayment payment)
+    public void DeleteSupplierPayment(SupplierPayment payment) =>
+        Post("Could not delete the supplier payment.", () => DeleteSupplierPaymentCore(payment));
+
+    private void DeleteSupplierPaymentCore(SupplierPayment payment)
     {
         if (payment.AdvanceAmount > payment.Supplier.AdvanceAmount)
             throw new InvalidOperationException($"The advance from {payment.Number} has already been used, so it cannot be deleted.");
@@ -340,6 +371,20 @@ public sealed partial class StoreData
         if (session is null) return;
         try { session.Purchases.DeletePaymentAsync(paymentNumber).GetAwaiter().GetResult(); }
         catch (Exception ex) { throw new InvalidOperationException("Could not delete the supplier payment from the database.\n" + ex.Message, ex); }
+    }
+
+    /// <summary>Keeps the next GRN and supplier payment numbers, so a restart does not offer a used number again.</summary>
+    private void PersistPurchaseSeries()
+    {
+        if (_seeding) return;
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        try
+        {
+            session.Purchases.SyncPurchaseSeriesAsync(Locations[0].DocumentPrefix, _nextGrnNo, _nextSupplierPaymentNo)
+                .GetAwaiter().GetResult();
+        }
+        catch (Exception ex) { throw new InvalidOperationException("Could not save the document numbers to the database.\n" + ex.Message, ex); }
     }
 
     public string NextSupplierCode() =>

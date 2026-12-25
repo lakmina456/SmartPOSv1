@@ -169,5 +169,60 @@ store.DeleteGrn(credit, catalog);
 Check("Delete GRN: cash back in the register that paid", second.Cash == secondCash);
 MatchesRestart("Delete GRN", store);
 
+// Editing a saved GRN takes the old one back and saves the new one in the same transaction.
+var original = store.SaveGrn(NewGrn(store, GrnStatus.Saved, true, ("T00071", 6)), catalog, drawer);
+Grn Edited() => new()
+{
+    Number = original.Number, Date = original.Date, ReceivedOn = original.ReceivedOn, BusinessLocation = original.BusinessLocation,
+    Warehouse = original.Warehouse, Supplier = original.Supplier, IsPaymentByCash = true, Status = GrnStatus.Saved,
+    Lines = [new GrnLine(catalog.FindByCode("T00071")!, 2)],
+};
+Check("Edit GRN: cash given back is known before the save", store.CashReturnedByDeleting(original, drawer) == original.GrandTotal);
+var (editStock, editCash) = (catalog.FindByCode("T00071")!.Stock, drawer.Cash);
+MustRollBack("Edit GRN", store, "SupplierPayments", () => store.SaveGrn(Edited(), catalog, drawer, original));
+Check("Edit GRN refused: the old GRN is still there", store.Grns.Contains(original));
+var changed = store.SaveGrn(Edited(), catalog, drawer, original);
+Check("Edit GRN: stock and cash moved by the difference", catalog.FindByCode("T00071")!.Stock == editStock - 4 &&
+    drawer.Cash == editCash + original.GrandTotal - changed.GrandTotal);
+MatchesRestart("Edit GRN", store);
+
+// Supplier payment with a part for a GRN and the rest as advance.
+var owed = store.SaveGrn(NewGrn(store, GrnStatus.Saved, false, ("T00076", 1)), catalog, null);
+SupplierPayment Pay() => store.MakeSupplierPayment(owed.Supplier!, store.Locations[0], DateTime.Now, owed.GrandTotal + 25, "Cash", second,
+    [(owed, owed.GrandTotal)], false, "");
+MustRollBack("Make payment", store, "SupplierPaymentAllocations", () => Pay());
+var paid = Pay();
+MatchesRestart("Make payment", store);
+MustRollBack("Delete payment", store, "Suppliers", () => store.DeleteSupplierPayment(paid));
+store.DeleteGrn(owed, catalog);
+Check("Delete GRN with a shared payment: its part is an advance now", store.SupplierPayments.Single(p => p.Number == paid.Number).AdvanceAmount == paid.Amount);
+MatchesRestart("Delete GRN with a shared payment", store);
+store.DeleteSupplierPayment(store.SupplierPayments.Single(p => p.Number == paid.Number));
+MatchesRestart("Delete payment", store);
+
+// A document saved after a restart must never take the number of one that is already there: the save would replace it.
+void NumberSurvives(string name, Func<StoreData, int> count, Func<StoreData, string> save)
+{
+    var a = Load();
+    var (before, number) = (count(a), save(a));
+    var b = Load();
+    var again = save(b);
+    Check($"{name}: a new number after a restart", number != again, $"      {number} was used twice");
+    var kept = count(Load());
+    Check($"{name}: both documents are kept", kept == before + 2, $"      {before} before, 2 saved, {kept} in the database");
+}
+
+NumberSurvives("Sales invoice", s => s.Invoices.Count, s => s.SaveInvoice(
+    $"{s.Locations[0].DocumentPrefix}-I{s.NextInvoiceNumber:00000}", [new InvoiceLine(s.Catalog.FindByCode("T00071")!, 1)], 0, "",
+    s.Locations[0].Registers[0], "Cash", DateTime.Now).Number);
+NumberSurvives("Estimate", s => s.Estimates.Count, s => s.SaveEstimate(
+    $"{s.Locations[0].DocumentPrefix}-E{s.NextEstimateNumber:00000}", [new InvoiceLine(s.Catalog.FindByCode("T00071")!, 1)], 0, "",
+    s.Locations[0].Registers[0], DateTime.Now).Number);
+NumberSurvives("Cash transfer", s => s.CashTransfers.Count, s => s.SaveCashTransfer(s.FindRegister(drawer.Name)!, s.FindRegister(second.Name)!, 1, []));
+
+// The next number is kept with the document.
+var last = store.PeekGrnNumber(store.Locations[0]);
+Check("After a restart: same next number", Load().PeekGrnNumber(store.Locations[0]) == last);
+
 Console.WriteLine(failures == 0 ? "ALL PASS" : $"{failures} FAILED");
 return failures == 0 ? 0 : 1;

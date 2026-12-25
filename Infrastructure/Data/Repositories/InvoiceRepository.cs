@@ -179,10 +179,9 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
 
         var nextInvoice = await ReadSeriesAsync(connection, "SalesInvoice", cancellationToken).ConfigureAwait(false);
         var nextEstimate = await ReadSeriesAsync(connection, "Estimate", cancellationToken).ConfigureAwait(false);
-        if (nextInvoice <= 0)
-            nextInvoice = invoices.Select(ParseTrailingNumber).DefaultIfEmpty(0).Max() + 1;
-        if (nextEstimate <= 0)
-            nextEstimate = estimates.Select(e => ParseTrailingNumber(e.Number)).DefaultIfEmpty(0).Max() + 1;
+        // Never at or below a number in use: a save under a used number would replace that document.
+        nextInvoice = Math.Max(nextInvoice, invoices.Select(ParseTrailingNumber).DefaultIfEmpty(0).Max() + 1);
+        nextEstimate = Math.Max(nextEstimate, estimates.Select(e => ParseTrailingNumber(e.Number)).DefaultIfEmpty(0).Max() + 1);
 
         return new SalesDocumentSnapshot(invoices, estimates, held, (int)Math.Min(int.MaxValue, nextInvoice),
             (int)Math.Min(int.MaxValue, nextEstimate));

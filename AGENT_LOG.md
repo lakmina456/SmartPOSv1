@@ -32,7 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-25, E-104.
+Last updated: 2026-12-25, E-105.
+
+- **Phase 3 posting core started (E-105):** purchase documents (GRN save / hold / draft / edit / delete, supplier payments) are saved whole or not at all through `StoreData.Post` (`Services/StoreData.Posting.cs`) and `UnitOfWork.BeginShared`. Next: put sales, returns, received payments, cash transfers and stock documents through `Post` too (extend `CaptureForUndo` with what they change) and keep their document series in the same transaction, as `PersistPurchaseSeries` does. FA entries are not posted yet.
 
 - **D2-016 Item Unique name Template (E-104):** window, field insertion and confirm match the live original; the row stays BUILT_UNPROVEN because the update run renames every live item. All five Phase 2 rows are now checked as far as possible without a password login or a live write. Next: Phase 3 (posting core, no original needed) or LIVE-G11 / the two live writes if the user approves.
 
@@ -97,6 +99,7 @@ Last updated: 2026-12-25, E-104.
 
 Ordered by value. Remove a line when it is done, and mention it in your entry.
 
+- **Posting core, next documents (E-105):** a sales invoice, return, receipt, cash transfer or stock document still writes stock, document and register in separate transactions, so a failure half-way leaves a part of it.
 0. **Database Phase 3 wrap:** Optional: fix locations to 2 shops. Full WPF SyncMasters still probe-only; commit Phase 3 when user asks. Original tables are present unprefixed and empty; app persist is still the SmartPOS 0001–0013 tables unless the user asks to switch.
 1. **Post-E-039 QA (cont):** pixel compare vs HDPOS / screenshots; remaining Set-Up modules not sample-walked; SIM print tiles; Pay Now print path.
 2. **UI Wave A (cont):** visual re-QA 01–08; SIM Edit load-to-billing later. Items/GRN PO/template/batch-expiry depth still deferred.
@@ -204,8 +207,29 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Set-Up tile open (E-084):** On the original, posted double-click opened some Set-Up modules earlier on 2026-12-21, then stopped. A stuck search filter can hide page buttons even after the search box is cleared. Go Back To Main Screen and open Set-Up again restored the four pages. Do not use Close-HdFront on a hosted Set-Up page: the title becomes the module name.
 - **Extract dumps on `main` (E-079):** Auto-commits after E-078 added thousands of `_view_tmp` JPGs to `main` under messages that claimed agent-log E-080–E-099. Those log entries were never written. Keep extract work on `develop`. Do not treat those commit messages as log entries. Checking out `main` removes the extract folders from the working tree; check out `develop` to get them back.
 - **Other-AI zip is a snapshot (E-081):** `new_finding` zips contain a full SmartPOS tree plus the finished Doc2 audit. Copy the findings and the four reports. Do not unpack the zip over this repo: app source matches after newline normalisation, and `AGENT_LOG.md` inside the zip uses E-079 / E-080 for the other AI's audit, which already mean the branch split here.
+- **Document numbers (E-105):** every document save is delete + insert by number, so a number used twice silently replaces the older document. A counter must be stored with the document or worked out from the documents at load, never taken from `DocumentNumberSeries` alone.
+- **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-105  2026-12-25  Claude Code (Opus 5.6)  Phase 3: purchase documents saved whole or not at all; document numbers not reused
+- **Found (reproduced on a copy database):** a failure half-way through a GRN save left stock, batches, cash and payments
+  changed, in the tables and in memory. Held and draft GRNs were never written to the database. After a restart the next
+  sales invoice, estimate, GRN or cash transfer took a number already in use, and saving it replaced the older document.
+- **Done:** `Services/StoreData.Posting.cs` `Post`: one transaction, and the store in memory is put back on failure.
+  `UnitOfWork.BeginShared`: repository writes join it. GRN save, hold, draft, edit (old one out and new one in together),
+  delete, Pay Supplier, Make Payment and Delete Payment use it. GRN and payment numbers are kept in the same transaction.
+  At load the next number of every document type is above the highest in use. Deleting a GRN now writes only the rows it
+  changes, not the whole purchase set. `GrnWindow` gets the cash an edit gives back from the payment, not its narration.
+- **Checked:** build 0/0. `tools/posting-probe` (new, refuses the working database): 70 checks pass on a copy: a forced
+  failure in each table a cash GRN writes, plus one or more for held, edited, paid and deleted ones, leaves tables and
+  memory as before; after each save a fresh load equals memory. New GRN window on the copy: forced failure shows the error
+  and changes nothing, F8 again saves it, and after a restart Hold is stored with the next number. Working database
+  compared equal by table checksum with the backup taken before; copy dropped, connection file restored.
+- **Not checked:** edit, delete, draft auto-save and supplier payments in the windows (probe only); returns, receipts and
+  stock document numbers after a restart (same change, no probe case); two PCs saving at the same time.
+- **Left over / next:** see Open work. A last invoice that is deleted before a restart gives its number out again, until
+  the sales series is stored with each save.
 
 ### E-104  2026-12-25  Claude Code (Opus 5.6)  D2-016 Item Unique name Template matched to the live original
 - **Original (user approved):** opened from Settings > Item Fields, two fields added by double-click, Apply to all Items

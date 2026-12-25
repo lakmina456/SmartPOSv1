@@ -197,6 +197,9 @@ It was re-measured against `HDPOS_Investigation/screenshots/01_Main_Billing_Scre
 - Selling price must never go above MRP. A quantity must be above 0.
 - Business rules belong in `ViewModels/BillingViewModel.cs`. Views only handle keys, focus and column
   visibility.
+- A document that changes stock, cash or balances is saved and deleted through `StoreData.Post`
+  (`Services/StoreData.Posting.cs`): one transaction, and memory is put back on failure. Check such a change with
+  `tools/posting-probe` on a copy of the database.
 - An unfinished feature keeps its button and reports "not built yet" in the status text. Do not hide it.
 
 ## 7. Verification

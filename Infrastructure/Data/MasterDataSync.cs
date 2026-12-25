@@ -288,6 +288,7 @@ public static class MasterDataSync
     {
         store.CashTransfers.Clear();
         store.CashTransfers.AddRange(transfers);
+        store.ContinueTransferNumbers();
         foreach (var register in store.Locations.SelectMany(l => l.Registers))
         {
             register.CardSlips.Clear();

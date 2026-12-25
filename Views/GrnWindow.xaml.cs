@@ -921,9 +921,8 @@ public partial class GrnWindow : DialogBase
         try
         {
             var grn = Build(status);
-            if (_mode == GrnWindowMode.Edit && _original is not null)
-                Store.DeleteGrn(_original, Catalog); // takes the old stock and cash payment back; refuses if the stock is sold
-            var saved = Store.SaveGrn(grn, Catalog, register);
+            // An edit takes the old stock and cash payment back first; it is refused if the stock is sold.
+            var saved = Store.SaveGrn(grn, Catalog, register, _mode == GrnWindowMode.Edit ? _original : null);
             SavedGrn = saved;
             _saved = true;
             _autoSave.Stop();
@@ -967,9 +966,7 @@ public partial class GrnWindow : DialogBase
 
     /// <summary>Cash an edited GRN gives back to the register before it is saved again.</summary>
     private decimal CashBackOnEdit(CashRegisterInfo register) =>
-        _mode != GrnWindowMode.Edit || _original is null ? 0
-        : Store.SupplierPayments.Where(p => p.Narration.StartsWith(_original.Number + " ", StringComparison.Ordinal) &&
-                                            p.Mode == "Cash" && p.CashRegister == register.Name).Sum(p => p.Amount);
+        _mode != GrnWindowMode.Edit || _original is null ? 0 : Store.CashReturnedByDeleting(_original, register);
 
     private void Clone_Click(object sender, RoutedEventArgs e)
     {

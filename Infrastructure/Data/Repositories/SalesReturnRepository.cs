@@ -129,8 +129,8 @@ public sealed class SalesReturnRepository(IDbConnectionFactory factory) : ISales
         }
 
         var next = await ReadSeriesAsync(connection, cancellationToken).ConfigureAwait(false);
-        if (next <= 0)
-            next = returns.Select(ParseTrailing).DefaultIfEmpty(0).Max() + 1;
+        // Never at or below a number in use: a save under a used number would replace that document.
+        next = Math.Max(next, returns.Select(ParseTrailing).DefaultIfEmpty(0).Max() + 1);
         return (returns, (int)Math.Min(int.MaxValue, next));
     }
 

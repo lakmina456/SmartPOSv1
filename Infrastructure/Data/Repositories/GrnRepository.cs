@@ -280,10 +280,9 @@ public sealed class GrnRepository(IDbConnectionFactory factory) : IGrnRepository
 
         var nextGrn = await ReadSeriesAsync(connection, "Grn", cancellationToken).ConfigureAwait(false);
         var nextPay = await ReadSeriesAsync(connection, "SupplierPayment", cancellationToken).ConfigureAwait(false);
-        if (nextGrn <= 0)
-            nextGrn = grns.Select(ParseTrailing).DefaultIfEmpty(0).Max() + 1;
-        if (nextPay <= 0)
-            nextPay = payments.Select(p => ParseTrailing(p.Number)).DefaultIfEmpty(0).Max() + 1;
+        // Databases written before the series was kept with each save hold a number that is already used.
+        nextGrn = Math.Max(nextGrn, grns.Select(ParseTrailing).DefaultIfEmpty(0).Max() + 1);
+        nextPay = Math.Max(nextPay, payments.Select(p => ParseTrailing(p.Number)).DefaultIfEmpty(0).Max() + 1);
 
         return (suppliers, grns, payments,
             (int)Math.Min(int.MaxValue, nextGrn),
@@ -358,16 +357,18 @@ public sealed class GrnRepository(IDbConnectionFactory factory) : IGrnRepository
 
     public async Task SyncPurchaseSeriesAsync(string prefix, int nextGrn, int nextPayment, CancellationToken cancellationToken = default)
     {
-        await using var connection = await factory.CreateOpenConnectionAsync(cancellationToken).ConfigureAwait(false);
-        await UpsertSeriesAsync(connection, "Grn", prefix, nextGrn, cancellationToken).ConfigureAwait(false);
-        await UpsertSeriesAsync(connection, "SupplierPayment", prefix, nextPayment, cancellationToken).ConfigureAwait(false);
+        await using var uow = await UnitOfWork.BeginAsync(factory, cancellationToken).ConfigureAwait(false);
+        await UpsertSeriesAsync(uow, "Grn", prefix, nextGrn, cancellationToken).ConfigureAwait(false);
+        await UpsertSeriesAsync(uow, "SupplierPayment", prefix, nextPayment, cancellationToken).ConfigureAwait(false);
+        await uow.CommitAsync(cancellationToken).ConfigureAwait(false);
     }
 
     private static async Task UpsertSeriesAsync(
-        Microsoft.Data.SqlClient.SqlConnection connection, string series, string prefix, int next,
+        UnitOfWork uow, string series, string prefix, int next,
         CancellationToken cancellationToken)
     {
-        await using var cmd = connection.CreateCommand();
+        await using var cmd = uow.Connection.CreateCommand();
+        cmd.Transaction = uow.Transaction;
         cmd.CommandText = """
             IF EXISTS (SELECT 1 FROM dbo.DocumentNumberSeries WHERE Series = @s AND Prefix = @p)
                 UPDATE dbo.DocumentNumberSeries SET NextValue = @n, ModificationDate = SYSUTCDATETIME()

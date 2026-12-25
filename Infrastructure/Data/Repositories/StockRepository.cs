@@ -147,12 +147,11 @@ public sealed class StockRepository(IDbConnectionFactory factory) : IStockReposi
 
         var nextTransfer = await ReadSeriesAsync(connection, "StockTransfer", cancellationToken).ConfigureAwait(false);
         var nextCorrection = await ReadSeriesAsync(connection, "StockCorrection", cancellationToken).ConfigureAwait(false);
-        if (nextTransfer <= 0)
-            nextTransfer = documents.Where(d => d.Type == StockDocumentType.StockTransfer)
-                .Select(d => ParseTrailing(d.Number)).DefaultIfEmpty(0).Max() + 1;
-        if (nextCorrection <= 0)
-            nextCorrection = documents.Where(d => d.Type == StockDocumentType.StockCorrection)
-                .Select(d => ParseTrailing(d.Number)).DefaultIfEmpty(0).Max() + 1;
+        // Never at or below a number in use: a save under a used number would replace that document.
+        nextTransfer = Math.Max(nextTransfer, documents.Where(d => d.Type == StockDocumentType.StockTransfer)
+                .Select(d => ParseTrailing(d.Number)).DefaultIfEmpty(0).Max() + 1);
+        nextCorrection = Math.Max(nextCorrection, documents.Where(d => d.Type == StockDocumentType.StockCorrection)
+                .Select(d => ParseTrailing(d.Number)).DefaultIfEmpty(0).Max() + 1);
 
         return (documents, moves,
             (int)Math.Min(int.MaxValue, nextTransfer),
