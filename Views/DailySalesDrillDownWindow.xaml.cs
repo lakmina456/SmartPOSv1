@@ -107,7 +107,7 @@ public partial class DailySalesDrillDownWindow : DialogBase
     }
 
     private static TreeViewItem TreeNode(string text, DrillNode node, bool open = false) =>
-        new() { Header = StockDrillDownWindow.TreeHeader(text, open), Tag = node, IsExpanded = open };
+        new() { Header = text, Tag = node, IsExpanded = open };
 
     /// <summary>Every category of the catalogue (sold or not, as in the original), its brands and their types.</summary>
     private void BuildTree()

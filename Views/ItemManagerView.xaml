@@ -21,14 +21,23 @@
                 </Setter.Value>
             </Setter>
         </Style>
-        <!-- A ticked list of the filter panel (Category / Brand / Type) -->
+        <!-- A ticked list of the filter panel (Category / Brand / Type): 15 px rows, as in the live original (D2-015) -->
         <Style x:Key="FilterList" TargetType="ListBox">
             <Setter Property="BorderBrush" Value="#828790"/>
+            <Setter Property="Padding" Value="1"/>
             <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+            <Setter Property="ItemContainerStyle">
+                <Setter.Value>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="Padding" Value="1,0"/>
+                        <Setter Property="Height" Value="15"/>
+                    </Style>
+                </Setter.Value>
+            </Setter>
             <Setter Property="ItemTemplate">
                 <Setter.Value>
                     <DataTemplate>
-                        <CheckBox Content="{Binding Name}" IsChecked="{Binding IsChecked}" Margin="0,1" Click="FilterOption_Click"/>
+                        <CheckBox Content="{Binding Name}" IsChecked="{Binding IsChecked}" VerticalAlignment="Center" Click="FilterOption_Click"/>
                     </DataTemplate>
                 </Setter.Value>
             </Setter>
@@ -134,11 +143,23 @@
                         <DockPanel x:Name="ListPane" Visibility="Collapsed">
                             <TextBlock DockPanel.Dock="Top" Text="Categories" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center" Margin="0,4,0,0"/>
                             <CheckBox x:Name="ShowAllCheck" DockPanel.Dock="Top" Content="Show All" IsChecked="True" Margin="6,6,0,0" Click="ModeSelection_Changed"/>
-                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="6,6,0,6" Height="20">
-                                <TextBox x:Name="CategorySearchBox" Width="150" Style="{StaticResource FormBox}" KeyDown="CategorySearchBox_KeyDown"/>
-                                <Button Content="Search" Width="60" Margin="4,0,0,0" Style="{StaticResource WinButton}" Click="CategorySearch_Click"/>
+                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,8,10" Height="20">
+                                <TextBox x:Name="CategorySearchBox" Width="121" Style="{StaticResource FormBox}" KeyDown="CategorySearchBox_KeyDown"/>
+                                <Button Content="Search" Width="66" Margin="4,0,0,0" Style="{StaticResource WinButton}" Click="CategorySearch_Click"/>
+                                <Button Content="!" Width="21" Margin="2,0,0,0" Style="{StaticResource WinButton}" ToolTip="Show all categories" Click="CategoryReset_Click"/>
+                                <Button Content="-&gt;" Width="22" Margin="2,0,0,0" Style="{StaticResource WinButton}" ToolTip="Next category" Click="CategoryNext_Click"/>
                             </StackPanel>
-                            <ListBox x:Name="CategoryPickList" Margin="6,0,6,6" BorderBrush="#828790" SelectionChanged="ModeSelection_Changed"/>
+                            <TextBlock x:Name="CategoryRecordsText" DockPanel.Dock="Bottom" HorizontalAlignment="Center" Margin="0,4"/>
+                            <ContentControl Style="{StaticResource GridFrame}" Margin="1,0">
+                                <DataGrid x:Name="CategoryPickGrid" Style="{StaticResource HdListGrid}" BorderThickness="0" FontSize="11" FontWeight="Normal" TextOptions.TextFormattingMode="Display"
+                                          RowHeight="30" ColumnHeaderHeight="16" ColumnHeaderStyle="{StaticResource SmallGridHeader}"
+                                          CellStyle="{StaticResource PickGridCell}" HorizontalScrollBarVisibility="Visible"
+                                          SelectionChanged="ModeSelection_Changed">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Category Name" Width="*" Binding="{Binding}"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </ContentControl>
                         </DockPanel>
 
                         <!-- Show Filter: Refresh Filters / Unselect All, then one ticked list per field (ANDed) -->
@@ -161,25 +182,41 @@
 
                         <!-- Show Categories Tree: Select Category Tree (Default) + ... + Apply, then All > category > brand -->
                         <DockPanel x:Name="TreePane" Visibility="Collapsed">
-                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="6,6,0,6" Height="20">
-                                <TextBlock Text="Select Category Tree :" VerticalAlignment="Center"/>
-                                <TextBox Text="Default" Width="70" Margin="4,0,0,0" IsReadOnly="True" Style="{StaticResource FormBox}"/>
-                                <Button Content="..." Width="22" Margin="2,0,0,0" Style="{StaticResource WinButton}" ToolTip="SmartPOS has one category tree (Default)" IsEnabled="False"/>
-                                <Button Content="Apply" Width="44" Margin="4,0,0,0" Style="{StaticResource WinButton}" Click="TreeApply_Click"/>
+                            <TextBlock DockPanel.Dock="Top" Text="Select Category Tree :" Margin="11,6,0,2"/>
+                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="6,0,0,6" Height="20">
+                                <TextBox Text="Default" Width="99" IsReadOnly="True" Background="White" Style="{StaticResource FormBox}"/>
+                                <Button Content="..." Width="24" Margin="2,0,0,0" Style="{StaticResource WinButton}" ToolTip="SmartPOS has one category tree (Default)" IsEnabled="False"/>
+                                <Button Content="Apply" Width="46" Margin="9,0,0,0" Style="{StaticResource WinButton}" Click="TreeApply_Click"/>
                             </StackPanel>
-                            <TreeView x:Name="CategoryTreeView" Margin="6,0,6,6" BorderBrush="#828790" SelectedItemChanged="CategoryTreeView_SelectedItemChanged"/>
+                            <TreeView x:Name="CategoryTreeView" Style="{StaticResource WinTree}" BorderBrush="#828790" SelectedItemChanged="CategoryTreeView_SelectedItemChanged"/>
                         </DockPanel>
 
-                        <!-- Show Categories by Level: multi-select lists (Ctrl / Shift click); lists AND, entries in a list OR -->
+                        <!-- Show Categories by Level (live original, D2-015): Select Category Tree, then a framed pane with Refresh Filters /
+                             Unselect All and a ticked Category list. Ticking a category adds a ticked Brand list of the brands of
+                             the ticked categories. Ticked categories OR, ticked brands narrow them. -->
                         <DockPanel x:Name="LevelPane" Visibility="Collapsed">
-                            <ScrollViewer VerticalScrollBarVisibility="Auto">
-                                <StackPanel>
-                                    <TextBlock Style="{StaticResource FilterHeading}" Text="Category"/>
-                                    <ListBox x:Name="LevelCategoryList" SelectionMode="Extended" Height="190" Margin="6,0,18,0" BorderBrush="#828790" SelectionChanged="ModeSelection_Changed"/>
-                                    <TextBlock Style="{StaticResource FilterHeading}" Text="Type"/>
-                                    <ListBox x:Name="LevelTypeList" SelectionMode="Extended" Height="190" Margin="6,0,18,0" BorderBrush="#828790" SelectionChanged="ModeSelection_Changed"/>
-                                </StackPanel>
-                            </ScrollViewer>
+                            <TextBlock DockPanel.Dock="Top" Text="Select Category Tree :" Margin="11,6,0,2"/>
+                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="6,0,0,6" Height="20">
+                                <TextBox Text="Default" Width="99" IsReadOnly="True" Background="White" Style="{StaticResource FormBox}"/>
+                                <Button Content="..." Width="24" Margin="2,0,0,0" Style="{StaticResource WinButton}" ToolTip="SmartPOS has one category tree (Default)" IsEnabled="False"/>
+                                <Button Content="Apply" Width="46" Margin="9,0,0,0" Style="{StaticResource WinButton}" Click="LevelApply_Click"/>
+                            </StackPanel>
+                            <Border BorderThickness="0,1,0,0" BorderBrush="{StaticResource PanelBorderBrush}">
+                                <DockPanel>
+                                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="6,6,0,0">
+                                        <Button Style="{StaticResource MiniTile}" Content="/Assets/Toolbar/im_small_refresh.png" ToolTip="Refresh Filters" Click="LevelRefresh_Click"/>
+                                        <Button Style="{StaticResource MiniTile}" Content="/Assets/Toolbar/im_small_clear.png" Margin="4,0,0,0" ToolTip="Unselect All" Click="LevelClear_Click"/>
+                                    </StackPanel>
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                        <StackPanel>
+                                            <TextBlock Style="{StaticResource FilterHeading}" Text="Category"/>
+                                            <ListBox x:Name="LevelCategoryList" Style="{StaticResource FilterList}" MaxHeight="154" Margin="6,0,18,0"/>
+                                            <TextBlock x:Name="LevelBrandHeading" Style="{StaticResource FilterHeading}" Text="Brand" Visibility="Collapsed"/>
+                                            <ListBox x:Name="LevelBrandList" Style="{StaticResource FilterList}" MaxHeight="154" Margin="6,0,18,0" Visibility="Collapsed"/>
+                                        </StackPanel>
+                                    </ScrollViewer>
+                                </DockPanel>
+                            </Border>
                         </DockPanel>
 
                         <!-- Show Collection List: Collections, search + Search + ! + ->, the item collections, Total Records -->

@@ -37,6 +37,8 @@ public partial class ItemManagerView : UserControl, ISetUpPage
     private readonly ObservableCollection<FilterOption> _categories = [];
     private readonly ObservableCollection<FilterOption> _brands = [];
     private readonly ObservableCollection<FilterOption> _types = [];
+    private readonly ObservableCollection<FilterOption> _levelCategories = [];
+    private readonly ObservableCollection<FilterOption> _levelBrands = [];
     private FilterMode _mode = FilterMode.Filter;
     private bool _pictureView;
     private List<Product> _matches = [];
@@ -51,6 +53,8 @@ public partial class ItemManagerView : UserControl, ISetUpPage
         CategoryList.ItemsSource = _categories;
         BrandList.ItemsSource = _brands;
         TypeList.ItemsSource = _types;
+        LevelCategoryList.ItemsSource = _levelCategories;
+        LevelBrandList.ItemsSource = _levelBrands;
         PreviewKeyDown += View_PreviewKeyDown;
         SetSize();
         ShowMode(FilterMode.Filter);
@@ -252,7 +256,7 @@ public partial class ItemManagerView : UserControl, ISetUpPage
         switch (_mode)
         {
             case FilterMode.List:
-                if (ShowAllCheck.IsChecked == true || CategoryPickList.SelectedItem is not string category) return _ => true;
+                if (ShowAllCheck.IsChecked == true || CategoryPickGrid.SelectedItem is not string category) return _ => true;
                 return p => p.Category.Equals(category, StringComparison.OrdinalIgnoreCase);
             case FilterMode.Tree:
                 return (CategoryTreeView.SelectedItem as TreeViewItem)?.Tag switch
@@ -262,9 +266,9 @@ public partial class ItemManagerView : UserControl, ISetUpPage
                     _ => _ => true,
                 };
             case FilterMode.Level:
-                var levelCats = LevelCategoryList.SelectedItems.Cast<string>().ToHashSet(StringComparer.OrdinalIgnoreCase);
-                var levelTypes = LevelTypeList.SelectedItems.Cast<string>().ToHashSet(StringComparer.OrdinalIgnoreCase);
-                return p => (levelCats.Count == 0 || levelCats.Contains(p.Category)) && (levelTypes.Count == 0 || levelTypes.Contains(p.ItemType));
+                var levelCats = Ticked(_levelCategories);
+                var levelBrands = Ticked(_levelBrands);
+                return p => (levelCats.Count == 0 || levelCats.Contains(p.Category)) && (levelBrands.Count == 0 || levelBrands.Contains(p.Brand));
             case FilterMode.Collection:
                 if (CollectionGrid.SelectedItem is not CollectionRow row) return _ => true;
                 return p => row.Members.Contains(p.Code);
@@ -318,34 +322,49 @@ public partial class ItemManagerView : UserControl, ISetUpPage
     private void LoadModeLists()
     {
         var categories = CategoryNames();
-        var picked = CategoryPickList.SelectedItem as string;
-        var key = CategorySearchBox.Text.Trim();
-        CategoryPickList.ItemsSource = categories.Where(c => key.Length == 0 || c.Contains(key, StringComparison.OrdinalIgnoreCase)).ToList();
-        CategoryPickList.SelectedItem = picked;
-
-        var levelCats = LevelCategoryList.SelectedItems.Cast<string>().ToList();
-        var levelTypes = LevelTypeList.SelectedItems.Cast<string>().ToList();
-        LevelCategoryList.ItemsSource = categories;
-        LevelTypeList.ItemsSource = Catalog.ItemTypes().Distinct(StringComparer.OrdinalIgnoreCase).Order(StringComparer.OrdinalIgnoreCase).ToList();
-        foreach (var c in levelCats.Where(categories.Contains)) LevelCategoryList.SelectedItems.Add(c);
-        foreach (var t in levelTypes) if (LevelTypeList.Items.Contains(t)) LevelTypeList.SelectedItems.Add(t);
+        LoadCategoryGrid(categories);
+        Fill(_levelCategories, categories);
+        LoadLevelBrands();
 
         LoadTree();
         LoadCollections();
     }
 
-    /// <summary>Show Categories Tree: All > category > brand, with the folder pictures of the drill-down trees.</summary>
+    /// <summary>Show Categories List: the categories matching the search; the first row is picked, as in the original.</summary>
+    private void LoadCategoryGrid(List<string> categories)
+    {
+        var picked = CategoryPickGrid.SelectedItem as string;
+        var key = CategorySearchBox.Text.Trim();
+        var rows = categories.Where(c => key.Length == 0 || c.Contains(key, StringComparison.OrdinalIgnoreCase)).ToList();
+        CategoryPickGrid.ItemsSource = rows;
+        CategoryPickGrid.SelectedItem = rows.FirstOrDefault(c => c == picked) ?? rows.FirstOrDefault();
+        CategoryRecordsText.Text = $"Total Records : {rows.Count}";
+    }
+
+    /// <summary>Show Categories by Level: the Brand list holds the brands of the ticked categories and shows only when one is ticked.</summary>
+    private void LoadLevelBrands()
+    {
+        var categories = Ticked(_levelCategories);
+        Fill(_levelBrands, Catalog.AllForManager()
+            .Where(p => categories.Contains(p.Category) && p.Brand.Length > 0)
+            .Select(p => p.Brand));
+        var show = categories.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        LevelBrandHeading.Visibility = show;
+        LevelBrandList.Visibility = show;
+    }
+
+    /// <summary>Show Categories Tree: All > category > brand, drawn by the classic WinTree style.</summary>
     private void LoadTree()
     {
         CategoryTreeView.Items.Clear();
-        var root = new TreeViewItem { Header = StockDrillDownWindow.TreeHeader("All", open: true), Tag = "All", IsExpanded = true };
+        var root = new TreeViewItem { Header = "All", Tag = "All", IsExpanded = true };
         var items = Catalog.AllForManager();
         foreach (var category in CategoryNames())
         {
-            var node = new TreeViewItem { Header = StockDrillDownWindow.TreeHeader(category, open: false), Tag = (category, (string?)null) };
+            var node = new TreeViewItem { Header = category, Tag = (category, (string?)null) };
             foreach (var brand in items.Where(p => p.Category.Equals(category, StringComparison.OrdinalIgnoreCase) && p.Brand.Length > 0)
                          .Select(p => p.Brand).Distinct(StringComparer.OrdinalIgnoreCase).Order(StringComparer.OrdinalIgnoreCase))
-                node.Items.Add(new TreeViewItem { Header = StockDrillDownWindow.TreeHeader(brand, open: false), Tag = (category, (string?)brand) });
+                node.Items.Add(new TreeViewItem { Header = brand, Tag = (category, (string?)brand) });
             root.Items.Add(node);
         }
         CategoryTreeView.Items.Add(root);
@@ -386,6 +405,45 @@ public partial class ItemManagerView : UserControl, ISetUpPage
 
     private void CategorySearch_Click(object sender, RoutedEventArgs e) => LoadModeLists();
 
+    /// <summary>"!": clears the category search and lists every category again.</summary>
+    private void CategoryReset_Click(object sender, RoutedEventArgs e)
+    {
+        CategorySearchBox.Text = "";
+        LoadModeLists();
+        Reload(Selected);
+    }
+
+    /// <summary>"->": picks the next category.</summary>
+    private void CategoryNext_Click(object sender, RoutedEventArgs e)
+    {
+        if (CategoryPickGrid.Items.Count == 0) return;
+        CategoryPickGrid.SelectedIndex = (CategoryPickGrid.SelectedIndex + 1) % CategoryPickGrid.Items.Count;
+        CategoryPickGrid.ScrollIntoView(CategoryPickGrid.SelectedItem);
+    }
+
+    /// <summary>Apply (by level): reloads the lists from the one Default tree and keeps the ticks.</summary>
+    private void LevelApply_Click(object sender, RoutedEventArgs e)
+    {
+        Fill(_levelCategories, CategoryNames());
+        LoadLevelBrands();
+        Reload(Selected);
+    }
+
+    /// <summary>Refresh Filters (by level): reloads the lists and clears the ticks.</summary>
+    private void LevelRefresh_Click(object sender, RoutedEventArgs e)
+    {
+        foreach (var o in _levelCategories.Concat(_levelBrands)) o.IsChecked = false;
+        LevelApply_Click(sender, e);
+    }
+
+    /// <summary>Unselect All (by level): clears the ticks; the Brand list goes away.</summary>
+    private void LevelClear_Click(object sender, RoutedEventArgs e)
+    {
+        foreach (var o in _levelCategories.Concat(_levelBrands)) o.IsChecked = false;
+        LoadLevelBrands();
+        Reload(Selected);
+    }
+
     private void CategorySearchBox_KeyDown(object sender, KeyEventArgs e)
     {
         if (e.Key != Key.Enter) return;
@@ -416,7 +474,11 @@ public partial class ItemManagerView : UserControl, ISetUpPage
         CollectionGrid.ScrollIntoView(CollectionGrid.SelectedItem);
     }
 
-    private void FilterOption_Click(object sender, RoutedEventArgs e) => Reload(Selected);
+    private void FilterOption_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.DataContext is FilterOption option && _levelCategories.Contains(option)) LoadLevelBrands();
+        Reload(Selected);
+    }
 
     /// <summary>Refresh Filters: reloads the lists (new categories and fields) and clears the ticks (D668 p4).</summary>
     private void RefreshFilters_Click(object sender, RoutedEventArgs e)
@@ -437,10 +499,9 @@ public partial class ItemManagerView : UserControl, ISetUpPage
     private void ClearPaneSelection()
     {
         foreach (var o in _categories.Concat(_brands).Concat(_types)) o.IsChecked = false;
-        CategoryPickList.SelectedItem = null;
+        foreach (var o in _levelCategories.Concat(_levelBrands)) o.IsChecked = false;
+        LoadLevelBrands();
         ShowAllCheck.IsChecked = true;
-        LevelCategoryList.UnselectAll();
-        LevelTypeList.UnselectAll();
         CollectionGrid.UnselectAll();
         if (CategoryTreeView.Items.Count > 0 && CategoryTreeView.Items[0] is TreeViewItem root) root.IsSelected = true;
     }

@@ -1973,7 +1973,29 @@ def stock_customer_tiles():
         else:
             _R(d, 0.06, 0.40, 0.94, 0.86, "#F2C744", "#8A6408", 2)
         finish(im, f"{name}.png", 32)
+    tree_folder()
     return t
+
+
+def tree_folder():
+    """Blue folder of the classic category trees (Daily Sales Drill Down, Item Manager), drawn pixel by pixel at 16 px."""
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0)); px = im.load()
+    def fill(x0, y0, x1, y1, c):
+        for x in range(x0, x1 + 1):
+            for y in range(y0, y1 + 1):
+                px[x, y] = c
+    edge, light, mid, body, base = "#346799", "#99CCCC", "#9999CC", "#6799CC", "#0101CC"
+    rgb = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5)) + (255,)
+    fill(2, 2, 6, 2, rgb("#3434CC"))                    # tab top
+    fill(1, 3, 7, 3, rgb(body)); px[1, 3] = px[7, 3] = rgb("#3467CC")
+    fill(1, 4, 14, 14, rgb(body))                       # body
+    fill(2, 4, 6, 5, rgb(light)); fill(7, 4, 13, 4, rgb("#679999")); px[14, 4] = rgb("#3434CC")
+    fill(2, 5, 13, 5, rgb(light)); fill(2, 6, 13, 6, rgb(mid)); fill(2, 8, 13, 8, rgb(light))
+    for y in range(5, 15):                              # side edges
+        px[1, y] = px[14, y] = rgb(edge if y in (6, 10, 11, 12, 13) or y > 9 else "#679999")
+    fill(1, 14, 14, 14, rgb(edge)); px[1, 14] = px[14, 14] = rgb("#343499")
+    fill(2, 15, 13, 15, rgb(base))                      # shadow line
+    im.save(os.path.join(OUT, "tree_folder.png"))
 
 
 # ---- Reports (rp_) and Barcode Printing (bp_) tiles, 14_Reports / 16_Barcode_Printing; each with _off ----

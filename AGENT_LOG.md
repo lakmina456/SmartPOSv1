@@ -32,7 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-21, E-097.
+Last updated: 2026-12-25, E-098.
+
+- **Phase 2 live proofs (E-098):** D2-015 Item Manager filter strip PARITY_OK (Categories List grid, by-level Category > Brand cascade, 15 px filter rows). New shared Theme `WinTree` (classic +/- tree, dotted lines, blue `tree_folder.png`, `Infrastructure/TreeLineConverter`) now draws the Item Manager and Daily Sales trees. Ledger: OPEN 558, VERIFY 190, BUILT_UNPROVEN 7, PARITY_OK 7, POST_RELEASE 38, OUT_OF_SCOPE 1, DUPLICATE 64. Next: D2-005 / D2-007, then D2-020 / 021 / 362 / 365 (settings changes in the original: ask first), LIVE-G09 (maximized original Items capture). The original is closed: ask before starting it.
 
 - **Phase 2 live proofs (E-097):** D2-001, D2-002, D2-004, D2-363 PARITY_OK (evidence in `F:\HDPOS_Files\HDPOS_Investigation\live_parity\<id>\`). New shared parts: `Services/GridAutoSize` + `Views/AutoGrid` (grid sizes from a hidden DataGridView, exact to the original), Theme `GridFrame`, `Services/DateFormatting` (Date Format app-wide). Ledger: PARITY_OK 6, BUILT_UNPROVEN 8. Next: D2-015 / D2-005 / D2-007, then D2-020 / 021 / 362 / 365 (each needs a settings change in the original: ask first), then Wave 1. Set-Up icons in the original open only with a real mouse double-click (ask first).
 
@@ -189,6 +191,30 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Other-AI zip is a snapshot (E-081):** `new_finding` zips contain a full SmartPOS tree plus the finished Doc2 audit. Copy the findings and the four reports. Do not unpack the zip over this repo: app source matches after newline normalisation, and `AGENT_LOG.md` inside the zip uses E-079 / E-080 for the other AI's audit, which already mean the branch split here.
 
 ## Entries (newest first)
+
+### E-098  2026-12-25  Claude Code (Opus 5.5)  D2-015 Item Manager filter strip proven live; classic tree style
+- **Goal:** close D2-015 against the live original (observed 2026-12-25, read-only, Items opened with one real
+  double-click the user approved).
+- **Done:**
+  - `Views/ItemManagerView.xaml(.cs)`: Show Categories List is a grid "Category Name" (`CategoryPickGrid`, first row
+    picked, light salmon) with Search, `!` (clear search), `->` (next category) and "Total Records : N". Show
+    Categories by Level is now the tree selector, Refresh Filters / Unselect All tiles, a ticked Category list and a
+    ticked Brand list that appears with the brands of the ticked categories (old Category + Type multi-select
+    removed). Filter lists use 15 px rows. Tree selector: label on its own line, box 99, white.
+  - `Themes/Theme.xaml`: `PickRowBrush`, `SmallGridHeader`, `PickGridCell`, and the classic tree `WinTree` /
+    `WinTreeItem` / `WinTreeExpander` / `TreeDotBrush`. `Infrastructure/TreeLineConverter.cs` (Root / Middle / Last
+    for the dotted lines). `make_icons.py` `tree_folder()` (pixel-drawn 16 px blue folder, written with the `setup`
+    group; generated alone this time, no other PNG touched).
+  - `Views/DailySalesDrillDownWindow` uses `WinTree` too; tree nodes carry plain text headers now.
+  - AGENTS.md: rule for `WinTree`.
+- **Checked:** build 0/0 (verified). SmartPOS run live at 1008x734, every mode captured by UIA (verified):
+  `live_parity/D2-015/side_by_side_modes2.png`, `side_by_side_tree.png`, `NOTES.md`. Measured equal to the original:
+  grid header 15 px, header text position and width, 30 px rows, 4 px cell text offset, tree box / folder /
+  highlight offsets and 16 px rows. Daily Sales tree recaptured (`live_parity/D2-002/smartpos_wintree.png`).
+  By-level cascade checked with Breakfast ticked (Brand list shows its brand).
+- **Not checked:** the panes sit about 60 px lower in SmartPOS (40 px Set-Up tiles; the original shows small
+  tiles at this window size); a maximized original capture was not taken (ledger LIVE-G09). `!` / `->` / Apply /
+  Refresh on the by-level pane were not clicked live. Picture view and Collection List unchanged in this pass.
 
 ### E-097  2026-12-21  Claude Code (Opus 5.5)  D2-002 Daily Sales Drill Down proven live; auto-size grids like the original
 

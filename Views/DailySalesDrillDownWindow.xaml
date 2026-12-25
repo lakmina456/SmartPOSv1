@@ -51,7 +51,7 @@
             <Button Canvas.Left="161" Canvas.Top="111" Content="Apply" Width="48" Height="22" Style="{StaticResource WinButton}" Click="Apply_Click"/>
         </Canvas>
 
-        <TreeView x:Name="CategoryTree" Grid.Row="1" Grid.RowSpan="2" BorderBrush="{StaticResource PanelBorderBrush}" SelectedItemChanged="CategoryTree_SelectedItemChanged"/>
+        <TreeView x:Name="CategoryTree" Grid.Row="1" Grid.RowSpan="2" Style="{StaticResource WinTree}" SelectedItemChanged="CategoryTree_SelectedItemChanged"/>
 
         <Grid Grid.Row="1" Grid.Column="2">
             <Grid.RowDefinitions>
