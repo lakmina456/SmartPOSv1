@@ -34,7 +34,7 @@ Entry template:
 
 Last updated: 2026-12-25, E-100.
 
-- **Gaps fixed (E-100):** LIVE-G10 (Item Manager export is now Item List.xlsx, 67 original columns) and LIVE-G12 (GRN free quantity: grid, upload, migration 0017, stock) PARITY_OK. Ledger: . Still open from E-099: LIVE-G11 (import run vs original, DB write: ask). Next: D2-016 / D2-020 / D2-021 / D2-362 / D2-365 (settings changes in the original: ask first).
+- **Gaps fixed (E-100):** LIVE-G10 (Item Manager export is now Item List.xlsx, 67 original columns) and LIVE-G12 (GRN free quantity: grid, upload, migration 0017, stock) PARITY_OK. Ledger: OPEN 558, VERIFY 191, BUILT_UNPROVEN 5, PARITY_OK 11, POST_RELEASE 38, OUT_OF_SCOPE 1, DUPLICATE 64. Still open from E-099: LIVE-G11 (import run vs original, DB write: ask). Next: D2-016 / D2-020 / D2-021 / D2-362 / D2-365 (settings changes in the original: ask first).
 
 - **Phase 2 live proofs (E-099):** D2-005 (Import Data for Items) and D2-007 (GRN template / upload) PARITY_OK against the live original. New Theme `WhiteButton`, `GreenOkButton`. New gaps: LIVE-G10 (item export should be Item List.xlsx, 67 columns), LIVE-G11 (import run vs original, needs a DB write), LIVE-G12 (GRN free quantity). LIVE-G09 likely a non-issue (fresh original Items window has 40 px tiles too). Ledger: OPEN 560, VERIFY 191, BUILT_UNPROVEN 5, PARITY_OK 9, POST_RELEASE 38, OUT_OF_SCOPE 1, DUPLICATE 64. Next BUILT_UNPROVEN: D2-016, D2-020, D2-021, D2-362, D2-365 (settings changes in the original: ask first). The original was left running, minimized at billing.
 
