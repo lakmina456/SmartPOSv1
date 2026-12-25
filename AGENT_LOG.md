@@ -32,7 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-25, E-103.
+Last updated: 2026-12-25, E-104.
+
+- **D2-016 Item Unique name Template (E-104):** window, field insertion and confirm match the live original; the row stays BUILT_UNPROVEN because the update run renames every live item. All five Phase 2 rows are now checked as far as possible without a password login or a live write. Next: Phase 3 (posting core, no original needed) or LIVE-G11 / the two live writes if the user approves.
 
 - **D2-021 / D2-365 login (E-103):** both stay BUILT_UNPROVEN. The original shows no login window and no password prompt while "Login Only With Password" is off; turning it on needs the HDAdmin password from the user (lock-out risk). SmartPOS windows now follow tutorial D698 p3. Next: D2-362 (spot-discount limit), D2-016, LIVE-G11. The original's trial key expires on 08 Jan 2027: finish live proofs before that.
 
@@ -204,6 +206,19 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Other-AI zip is a snapshot (E-081):** `new_finding` zips contain a full SmartPOS tree plus the finished Doc2 audit. Copy the findings and the four reports. Do not unpack the zip over this repo: app source matches after newline normalisation, and `AGENT_LOG.md` inside the zip uses E-079 / E-080 for the other AI's audit, which already mean the branch split here.
 
 ## Entries (newest first)
+
+### E-104  2026-12-25  Claude Code (Opus 5.6)  D2-016 Item Unique name Template matched to the live original
+- **Original (user approved):** opened from Settings > Item Fields, two fields added by double-click, Apply to all Items
+  answered No, Close. Reopened: template unchanged. Nothing applied.
+- **Done:** `ItemNameTemplateWindow`: a field no longer replaces the selected template, exact fonts / colours / positions,
+  bevelled buttons, Apply without a key, template saved only after Yes. Manage Item User Field has the original's tiles
+  (own icons `uf_*`, `make_icons.py setup2`) and column order. Theme `WinEntryBox` (base of `WinNumberBox`),
+  `ClassicListItem`, `ListFrameBrush`.
+- **Checked:** build 0/0. SmartPOS live: tile, both insertions (Enter), Confirm > No, saved template still [Name]. Pay Now >
+  Denomination Calculator puts 300.00 in Amount Received (open since E-102). Database equal to before by table checksum
+  after the first run; the last run was cancelled without saving.
+- **Not checked:** the update run after these changes, in either app; mouse double-click in SmartPOS; Add New Cash Transfer
+  > Select Denomination (plain text link, needs the real mouse).
 
 ### E-103  2026-12-25  Claude Code (Opus 5.6)  D2-021 / D2-365 tried live; Password Change laid out as in the tutorial
 - **Original (user approved):** Switch User > Yes restarts the program and returns to billing without a login window, so no

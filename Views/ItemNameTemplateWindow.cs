@@ -8,8 +8,8 @@ using SmartPOSv1.Services;
 namespace SmartPOSv1.Views;
 
 /// <summary>
-/// Item Unique name Template (19_Settings_Deep/12_Item_Fields child, 568 x 562; tutorial D675), opened by the
-/// Item Name Template button of the item form. The template box, a list of fields (double click adds one at the caret),
+/// Item Unique name Template (live original, live_parity/D2-016/original_template.png, 568 x 562; tutorial D675), opened by
+/// the Item Name Template button of the item form and the tile of Manage Item User Field. The template box, a list of fields (double click adds one at the caret),
 /// the example block, and Apply to all Items / Apply / Close. Apply saves the template, which the item form then uses
 /// for the Item Unique Name. Apply to all Items saves it, asks, and renames every item in Change Item Name With Template.
 /// Positions are the capture's, less the 3 x 26 window frame.
@@ -30,13 +30,14 @@ public sealed class ItemNameTemplateWindow : DialogBase
         FontSize = 11;
 
         Text("Specify the Item Unique name Template below:", 15, 44);
-        _template = new TextBox { Width = 539, Height = 22, FontSize = 14.5, Text = ItemNameTemplate.Current(store), VerticalContentAlignment = VerticalAlignment.Center };
-        _template.SetResourceReference(StyleProperty, "EntryTextBox");
+        _template = new TextBox { Width = 539, Height = 22, FontSize = 13, Text = ItemNameTemplate.Current(store), VerticalContentAlignment = VerticalAlignment.Center };
+        _template.SetResourceReference(StyleProperty, "WinEntryBox");
         Put(_template, 16, 69);
         Text("DOUBLE CLICK the field name from the below list box to add into the template", 15, 98);
 
         var fields = new ListBox { Width = 287, Height = 108, ItemsSource = ItemNameTemplate.Fields(store), Padding = new Thickness(0) };
-        fields.SetResourceReference(BorderBrushProperty, "InputBorderBrush");
+        fields.SetResourceReference(BorderBrushProperty, "ListFrameBrush");
+        fields.SetResourceReference(ItemsControl.ItemContainerStyleProperty, "ClassicListItem");
         fields.MouseDoubleClick += (_, _) => AddField(fields.SelectedItem as string);
         fields.KeyDown += (_, e) =>
         {
@@ -58,13 +59,12 @@ public sealed class ItemNameTemplateWindow : DialogBase
         Sample(3, 479, "[Name]-[Size]_[Type], Color: [Color] ([Code])", "Cotton Shirt-XXL_Designer Shirts, Color: Red(144567)");
 
         Button("Apply to all Items", 15, 109, (_, _) => ApplyToAll());
-        Button("Apply (F8)", 401, 75, Accept_Click);
+        Button("Apply", 401, 75, Accept_Click);
         var close = Button("Close", 480, 75, (_, _) => Close());
         close.IsCancel = true;
 
-        var panel = new Border { BorderThickness = new Thickness(1), Child = _canvas, Background = Brushes.White };
-        panel.SetResourceReference(Border.BorderBrushProperty, "InputBorderBrush");
-        Content = panel;
+        Background = Brushes.White;
+        Content = _canvas;
         Loaded += (_, _) =>
         {
             _template.Focus();
@@ -77,29 +77,31 @@ public sealed class ItemNameTemplateWindow : DialogBase
 
     protected override void Accept()
     {
-        if (!Save()) return;
+        if (!HasTemplate()) return;
+        Save();
         DialogResult = true;
     }
 
-    private bool Save()
+    private bool HasTemplate()
     {
-        var template = _template.Text.Trim();
-        if (template.Length == 0)
-        {
-            MessageWindow.ShowWarning(this, "Error", "Please specify the Item Unique name Template.");
-            _template.Focus();
-            return false;
-        }
-        _store.Settings.Set(ItemNameTemplate.SettingKey, template);
+        if (_template.Text.Trim().Length > 0) return true;
+        MessageWindow.ShowWarning(this, "Error", "Please specify the Item Unique name Template.");
+        _template.Focus();
+        return false;
+    }
+
+    private void Save()
+    {
+        _store.Settings.Set(ItemNameTemplate.SettingKey, _template.Text.Trim());
         _store.PersistSettings();
-        return true;
     }
 
     private void ApplyToAll()
     {
-        if (!Save()) return;
+        if (!HasTemplate()) return;
         if (!MessageWindow.Confirm(this, "Confirm", "This will change all the existing item's unique name. Are you sure, you want to continue ?"))
             return;
+        Save();
         var update = new ChangeItemNameWindow(_catalog, ItemNameTemplate.Current(_store)) { Owner = this };
         update.ShowDialog();
         Renamed |= update.Updated > 0;
@@ -109,9 +111,9 @@ public sealed class ItemNameTemplateWindow : DialogBase
     private void AddField(string? field)
     {
         if (field is null) return;
+        // As in the original: the field goes in front of a selection, it does not replace it.
         var caret = _template.SelectionStart;
-        _template.SelectedText = field;
-        _template.SelectionLength = 0;
+        _template.Text = _template.Text.Insert(caret, field);
         _template.CaretIndex = caret + field.Length;
         _template.Focus();
     }
@@ -120,27 +122,24 @@ public sealed class ItemNameTemplateWindow : DialogBase
     {
         Text($"Template {n} :", 24, y + 2);
         Text(template, 89, y, brush: "TemplateFieldBrush", size: 13, bold: true);
-        Text($"Item Name {n} :", 17, y + 23);
-        Text(result, 89, y + 20, brush: "TemplateResultBrush", size: 13, bold: true);
+        Text($"Item Name {n} :", 17, n == 1 ? y + 23 : y + 21);
+        Text(result, 89, n == 3 ? y + 19 : y + 20, brush: "TemplateResultBrush", size: 13, bold: true);
     }
 
     private void Text(string text, double x, double y, string? brush = null, double size = 11, bool bold = false)
     {
         var block = new TextBlock { Text = text, FontSize = size, FontWeight = bold ? FontWeights.Bold : FontWeights.Normal };
         if (brush is not null) block.SetResourceReference(TextBlock.ForegroundProperty, brush);
-        if (size > 11) block.SetResourceReference(TextBlock.FontFamilyProperty, "ButtonFont");
-        Put(block, x, y);
+        if (size > 11) block.SetResourceReference(TextBlock.FontFamilyProperty, "GridFont");
+        // A WinForms label starts its text 3 px inside its own left edge.
+        Put(block, x + 3, y);
     }
 
     private Button Button(string text, double x, double width, RoutedEventHandler click)
     {
-        var b = FormBits.Green(text, width, click);
-        b.Width = width;
-        b.Height = 23;
-        b.MinWidth = 0;
-        b.Margin = new Thickness(0);
-        // The theme's dialog button padding clips "Apply to all Items" at the reference width (109).
-        b.Padding = new Thickness(0);
+        var b = new Button { Content = text, Width = width, Height = 23 };
+        b.SetResourceReference(StyleProperty, "GreenBevelButton");
+        b.Click += click;
         Put(b, x, 530);
         return b;
     }

@@ -2115,6 +2115,18 @@ def setup2_tiles():
     im, d = _tt("#FFFFFF"); _R(d, 0.14, 0.14, 0.86, 0.86, "#FFFFFF", "#3A3A3A", 3)
     _R(d, 0.18, 0.18, 0.48, 0.48, "#2D7FD8"); _R(d, 0.52, 0.18, 0.82, 0.48, "#36A84A"); _R(d, 0.18, 0.52, 0.48, 0.82, "#F59A23"); _R(d, 0.52, 0.52, 0.82, 0.82, "#D7262E"); t["db_layout"] = im
 
+    # Manage Item User Field: export / import definitions, name template, suggested fields.
+    def squares(d, x, y, colours):
+        for i, c in enumerate(colours):
+            _R(d, x + i * 0.23, y, x + i * 0.23 + 0.19, y + 0.19, c)
+    im, d = _tt("#A8F0E6"); _A(d, 0.24, 0.18, 0.24, 0.84, "#E07A1E", 0.11); squares(d, 0.46, 0.42, ("#8E24AA", "#B83A26")); t["uf_export"] = im
+    im, d = _tt("#EFC318"); _A(d, 0.24, 0.82, 0.24, 0.16, "#2F8A1E", 0.11); squares(d, 0.46, 0.42, ("#8E24AA", "#B83A26")); t["uf_import"] = im
+    im, d = _tt("#EFC318"); squares(d, 0.17, 0.40, ("#36C81E", "#8E24AA", "#B83A26")); t["uf_template"] = im
+    im, d = _tt("#6FA008")
+    for x, y in ((0.36, 0.40), (0.64, 0.60)):
+        _R(d, x - 0.17, y - 0.045, x + 0.17, y + 0.045, WHITE); _R(d, x - 0.045, y - 0.17, x + 0.045, y + 0.17, WHITE)
+    t["uf_suggested"] = im
+
     # Settings hub (0168): 27 blue squares.
     def invoice(d): _doc(d, 0.24, 0.14, 0.76, 0.86, 5, "#FFFFFF", "#1E64C8")
     def printer_(d): printer(d, rgb("#FFFFFF"), rgb("#1E64C8"))

@@ -37,9 +37,9 @@
     <SolidColorBrush x:Key="InputFocusBackBrush" Color="#FFFDE7"/>
     <SolidColorBrush x:Key="ReadOnlyBackBrush" Color="#F0F0F0"/>
     <!-- Item Unique name Template example (19_Settings_Deep/12_Item_Fields child): sample values, template fields, item names -->
-    <SolidColorBrush x:Key="TemplateSampleBrush" Color="#7B4CAA"/>
-    <SolidColorBrush x:Key="TemplateFieldBrush" Color="#D2853F"/>
-    <SolidColorBrush x:Key="TemplateResultBrush" Color="#2E8B61"/>
+    <SolidColorBrush x:Key="TemplateSampleBrush" Color="#4B0082"/>
+    <SolidColorBrush x:Key="TemplateFieldBrush" Color="#CD853F"/>
+    <SolidColorBrush x:Key="TemplateResultBrush" Color="#2E8B57"/>
     <SolidColorBrush x:Key="ErrorBrush" Color="#C00000"/>
     <SolidColorBrush x:Key="GoodBrush" Color="#008000"/>
     <!-- Total Quantity of Sales Invoice Quantity Drill Down (live original: dark green #006400) -->
@@ -434,25 +434,24 @@
             </Setter.Value>
         </Setter>
     </Style>
-    <!-- Number box of the same forms: Windows 11 edit, light frame and a grey line under it; lilac with a 2 px blue line
-         while it has the focus. -->
-    <Style x:Key="WinNumberBox" TargetType="TextBox">
+    <!-- Text box of the same forms: Windows 11 edit, light frame and a grey line under it, a 2 px blue line while it has
+         the focus. -->
+    <Style x:Key="WinEntryBox" TargetType="TextBox">
         <Setter Property="FontSize" Value="11"/>
-        <Setter Property="TextAlignment" Value="Right"/>
+        <Setter Property="Background" Value="White"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="TextBox">
                     <Border BorderBrush="#ECECEC" BorderThickness="1,1,1,0" Background="White" SnapsToDevicePixels="True">
                         <Grid>
-                            <Rectangle x:Name="Fill" Fill="White" Margin="1,1,1,2"/>
+                            <Rectangle Fill="{TemplateBinding Background}" Margin="1,1,1,2"/>
                             <ScrollViewer x:Name="PART_ContentHost" Margin="0,0,0,3"/>
                             <Rectangle x:Name="Line" Fill="#838383" Height="1" VerticalAlignment="Bottom" Margin="-1,0"/>
                         </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsKeyboardFocused" Value="True">
-                            <Setter TargetName="Fill" Property="Fill" Value="#CCCCFF"/>
                             <Setter TargetName="Line" Property="Fill" Value="#0067C0"/>
                             <Setter TargetName="Line" Property="Height" Value="2"/>
                         </Trigger>
@@ -460,6 +459,37 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+    </Style>
+    <!-- Classic list box row (Item Unique name Template): 13 px rows, text 3 px from the frame. The list keeps it with
+         ListFrameBrush. -->
+    <SolidColorBrush x:Key="ListFrameBrush" Color="#828790"/>
+    <Style x:Key="ClassicListItem" TargetType="ListBoxItem">
+        <Setter Property="Height" Value="13"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <Border x:Name="Row" Background="Transparent" Padding="2,0,0,0">
+                        <ContentPresenter VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Row" Property="Background" Value="#0078D7"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <!-- Number box: right-aligned, lilac while it has the focus. -->
+    <Style x:Key="WinNumberBox" TargetType="TextBox" BasedOn="{StaticResource WinEntryBox}">
+        <Setter Property="TextAlignment" Value="Right"/>
+        <Style.Triggers>
+            <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter Property="Background" Value="#CCCCFF"/>
+            </Trigger>
+        </Style.Triggers>
     </Style>
     <!-- White Windows 11 push button (the original's newer windows, e.g. Import Data for Items, D2-005): #FDFDFD fill,
          1 px white ring, #D0D0D0 rounded border with a darker bottom edge. -->
