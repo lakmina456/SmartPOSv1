@@ -134,7 +134,7 @@ public sealed class GrnRepository(IDbConnectionFactory factory) : IGrnRepository
         {
             cmd.CommandText = """
                 SELECT GrnNumber, LineIndex, ItemCode, Quantity, UnitPriceBeforeTax, ItemDiscountPercent,
-                       InvoiceDiscountPercent, ChargesSharePerUnit, SalesPrice, MRP, TaxRate, TaxLabel
+                       InvoiceDiscountPercent, ChargesSharePerUnit, SalesPrice, MRP, TaxRate, TaxLabel, FreeQuantity
                 FROM dbo.GrnItems ORDER BY GrnNumber, LineIndex
                 """;
             cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
@@ -148,7 +148,7 @@ public sealed class GrnRepository(IDbConnectionFactory factory) : IGrnRepository
                     SqlUtil.Int(reader, 1), SqlUtil.Str(reader, 2), SqlUtil.Dec(reader, 3),
                     SqlUtil.Dec(reader, 4), SqlUtil.Dec(reader, 5), SqlUtil.Dec(reader, 6),
                     SqlUtil.Dec(reader, 7), SqlUtil.Dec(reader, 8), SqlUtil.Dec(reader, 9),
-                    SqlUtil.Dec(reader, 10), reader.IsDBNull(11) ? null : reader.GetString(11)));
+                    SqlUtil.Dec(reader, 10), reader.IsDBNull(11) ? null : reader.GetString(11), SqlUtil.Dec(reader, 12)));
             }
         }
 
@@ -181,6 +181,7 @@ public sealed class GrnRepository(IDbConnectionFactory factory) : IGrnRepository
                     ChargesSharePerUnit = row.ChargesSharePerUnit,
                     SalesPrice = row.SalesPrice,
                     Mrp = row.Mrp,
+                    FreeQuantity = row.FreeQuantity,
                     SerialNo = i + 1,
                 };
                 lines.Add(line);
@@ -473,9 +474,9 @@ public sealed class GrnRepository(IDbConnectionFactory factory) : IGrnRepository
             cmd.CommandText = """
                 INSERT INTO dbo.GrnItems
                 (GrnNumber, LineIndex, ItemCode, Quantity, UnitPriceBeforeTax, ItemDiscountPercent,
-                 InvoiceDiscountPercent, ChargesSharePerUnit, SalesPrice, MRP, TaxRate, TaxLabel)
+                 InvoiceDiscountPercent, ChargesSharePerUnit, SalesPrice, MRP, TaxRate, TaxLabel, FreeQuantity)
                 VALUES
-                (@n,@i,@code,@qty,@up,@idisc,@invdisc,@chg,@sp,@mrp,@tr,@tl)
+                (@n,@i,@code,@qty,@up,@idisc,@invdisc,@chg,@sp,@mrp,@tr,@tl,@free)
                 """;
             SqlUtil.Add(cmd, "@n", grn.Number);
             SqlUtil.Add(cmd, "@i", i);
@@ -489,6 +490,7 @@ public sealed class GrnRepository(IDbConnectionFactory factory) : IGrnRepository
             SqlUtil.Add(cmd, "@mrp", line.Mrp);
             SqlUtil.Add(cmd, "@tr", line.TaxRate);
             SqlUtil.Add(cmd, "@tl", line.TaxLabel);
+            SqlUtil.Add(cmd, "@free", line.FreeQuantity);
             cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
             await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
         }
@@ -613,7 +615,7 @@ public sealed class GrnRepository(IDbConnectionFactory factory) : IGrnRepository
     private sealed record GrnLineRow(
         int LineIndex, string ItemCode, decimal Quantity, decimal UnitPriceBeforeTax, decimal ItemDiscountPercent,
         decimal InvoiceDiscountPercent, decimal ChargesSharePerUnit, decimal SalesPrice, decimal Mrp, decimal TaxRate,
-        string? TaxLabel);
+        string? TaxLabel, decimal FreeQuantity);
 
     private sealed record PaymentHeader(
         string Number, DateTime PaymentDate, string SupplierCode, decimal Amount, string Mode, string CashRegister,

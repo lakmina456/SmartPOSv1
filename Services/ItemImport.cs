@@ -255,6 +255,71 @@ public sealed class ItemImport(ProductCatalog catalog, StoreData store, Business
         return added;
     }
 
+    // ================= Item Manager export: Item List.xlsx (live original, LIVE-G10) =================
+
+    /// <summary>The 67 columns of the original's item list export, in its order (live_parity/D2-005).</summary>
+    public static readonly string[] ItemListColumns =
+    [
+        "CATEGORY", "BARCODE", "ITEMNAME", "UFBRAND", "UFTYPE", "SEARCHCODE", "NAMEINREGIONALLANGUAGE", "DESCRIPTION",
+        "DESCRIPTIONHTML", "CONVERSIONFACTOR", "WEIGHINGSCALEITEMCODE", "HSN", "SALESPRICEBEFORETAX", "SALESTAXNAME",
+        "SALESTAXPERCENT", "SALESPRICEAFTERTAX", "MRP", "SALESMEASURINGUNIT", "PURCHASEPRICEBEFORETAX", "PURCHASETAXNAME",
+        "PURCHASETAXPERCENT", "PURCHASEPRICEAFTERTAX", "PURCHASEMEASURINGUNIT", "STOCK", "WAREHOUSENAME",
+        "LOCATIONINWAREHOUSE", "ISACTIVE", "HASLABEL", "LABELHEADINGS", "SUPPLIERNAME", "ITEMRECEIVEDDATE",
+        "SUPPLIERINVOICENUMBER", "SUPPLIERINVOICEDATE", "NEEDTOPRINTBARCODESTICKER", "ISSERVICEITEM", "ISPURCHASED",
+        "ISAUTOMAKE", "ISAUTOBREAK", "ISSORTABLEITEM", "ISGIFTCARD", "GIFTCARDVALUE", "NOTFORSALE",
+        "ISMEASUREDATTHETIMEOFSALE", "ISMEASUREDINWEIGHT", "ISPHOENIXWEIGHINGSCALEUSED", "HASBOM", "ISDENOMINATIONSTRING",
+        "ONLYFORPORTAL", "NOTFORPORTAL", "HASAUTOBATCH", "HASMANUALBATCH", "STOCKBATCHNUMBER", "STOCKBATCHEXPIRYDATE",
+        "OPENINGSTOCKBATCHNUMBER", "OPENINGSTOCKBATCHEXPIRYDATE", "DISPLAYINDEX", "ITEMIMAGE", "CATEGORYIMAGE",
+        "UNIQUEITEMNAME", "KEYWORDS", "ACCESSORIESKEYWORD", "ALLOWTOSALESINESHOPWHENNOTINSTOCK", "SYSTEMNUMBER", "ISAKIT",
+        "DURATION", "CREATETIMETOKEN", "PREFERREDSUPPLIER",
+    ];
+
+    /// <summary>
+    /// Writes the items as the original's "Item List.xlsx": sheet ItemList, upper-case headers, flags as 1 / 0, empty
+    /// text as an empty cell. As in the original, ITEMNAME is the name before the name template, UNIQUEITEMNAME the
+    /// full name, and STOCK is left empty (the file is an upload template, not a stock report).
+    /// </summary>
+    public static void WriteItemList(string path, IEnumerable<Product> items)
+    {
+        using var book = new XLWorkbook();
+        var sheet = book.Worksheets.Add("ItemList");
+        for (var c = 0; c < ItemListColumns.Length; c++) sheet.Cell(1, c + 1).Value = ItemListColumns[c];
+        var row = 2;
+        foreach (var p in items)
+        {
+            int F(ItemFlags flag) => p.Flags.HasFlag(flag) ? 1 : 0;
+            var purchaseBefore = p.PriceIncludesTax
+                ? Math.Round(p.LastPurchasePrice / (1 + p.PurchaseTaxRate / 100m), 2, MidpointRounding.AwayFromZero) : p.LastPurchasePrice;
+            var values = new Dictionary<string, XLCellValue>
+            {
+                ["CATEGORY"] = p.Category, ["BARCODE"] = p.Barcode, ["ITEMNAME"] = p.BaseName.Length > 0 ? p.BaseName : p.Name,
+                ["UFBRAND"] = p.Brand, ["UFTYPE"] = p.ItemType, ["SEARCHCODE"] = p.SearchCode, ["NAMEINREGIONALLANGUAGE"] = p.RegionalName,
+                ["DESCRIPTION"] = p.Description, ["DESCRIPTIONHTML"] = p.WebsiteDescription, ["CONVERSIONFACTOR"] = p.SalesUnitsPerPurchaseUnit,
+                ["WEIGHINGSCALEITEMCODE"] = 0, ["HSN"] = p.Hsn, ["SALESPRICEBEFORETAX"] = p.PriceBeforeTax, ["SALESTAXNAME"] = p.SalesTaxName,
+                ["SALESTAXPERCENT"] = p.SalesTaxPercentText, ["SALESPRICEAFTERTAX"] = p.Price, ["MRP"] = p.Mrp, ["SALESMEASURINGUNIT"] = p.Unit,
+                ["PURCHASEPRICEBEFORETAX"] = purchaseBefore, ["PURCHASETAXNAME"] = p.PurchaseTaxName,
+                ["PURCHASETAXPERCENT"] = p.PurchaseTaxPercentText, ["PURCHASEPRICEAFTERTAX"] = p.LastPurchasePrice,
+                ["PURCHASEMEASURINGUNIT"] = p.PurchaseUnit, ["ISACTIVE"] = F(ItemFlags.IsActive), ["HASLABEL"] = F(ItemFlags.HasLabel),
+                ["NEEDTOPRINTBARCODESTICKER"] = F(ItemFlags.PrintBarcodeSticker), ["ISSERVICEITEM"] = F(ItemFlags.IsServiceItem),
+                ["ISPURCHASED"] = F(ItemFlags.IsPurchased), ["ISAUTOMAKE"] = F(ItemFlags.IsAutoMake), ["ISAUTOBREAK"] = F(ItemFlags.IsAutoBreak),
+                ["ISSORTABLEITEM"] = F(ItemFlags.IsSortable), ["ISGIFTCARD"] = F(ItemFlags.IsGiftCard), ["GIFTCARDVALUE"] = 0,
+                ["NOTFORSALE"] = F(ItemFlags.NotForSale), ["ISMEASUREDATTHETIMEOFSALE"] = F(ItemFlags.MeasuredAtSale),
+                ["ISMEASUREDINWEIGHT"] = p.IsWeighed ? 1 : 0, ["ISPHOENIXWEIGHINGSCALEUSED"] = F(ItemFlags.WeighingScale),
+                ["HASBOM"] = F(ItemFlags.HasBom), ["ISDENOMINATIONSTRING"] = F(ItemFlags.UseMeasuringDenomination),
+                ["ONLYFORPORTAL"] = F(ItemFlags.OnlyOnline), ["NOTFORPORTAL"] = F(ItemFlags.NotOnline), ["HASAUTOBATCH"] = F(ItemFlags.HasAutoBatch),
+                ["HASMANUALBATCH"] = F(ItemFlags.HasManualBatch), ["DISPLAYINDEX"] = p.DisplayIndex, ["UNIQUEITEMNAME"] = p.Name,
+                ["KEYWORDS"] = p.Keywords, ["ACCESSORIESKEYWORD"] = p.AccessoriesKeywords,
+                ["ALLOWTOSALESINESHOPWHENNOTINSTOCK"] = F(ItemFlags.EshopWhenOutOfStock), ["SYSTEMNUMBER"] = p.Code,
+                ["ISAKIT"] = F(ItemFlags.IsKit), ["CREATETIMETOKEN"] = F(ItemFlags.CreateTimeToken), ["PREFERREDSUPPLIER"] = p.PreferredSupplier,
+            };
+            for (var c = 0; c < ItemListColumns.Length; c++)
+                if (values.TryGetValue(ItemListColumns[c], out var v) && !(v.IsText && v.GetText().Length == 0))
+                    sheet.Cell(row, c + 1).Value = v;
+            row++;
+        }
+        book.SaveAs(path);
+    }
+
     // ================= GRN: Create Excel Template for GRN / Upload Items for GRN (D651) =================
 
     /// <summary>
@@ -281,7 +346,7 @@ public sealed class ItemImport(ProductCatalog catalog, StoreData store, Business
     ];
 
     /// <summary>One GRN line read from the file. A blank (null) discount or price keeps the line's current value.</summary>
-    public sealed record GrnRow(int LineNo, Product Item, decimal Quantity, decimal? DiscountPercent, decimal? UnitPriceBeforeTax,
+    public sealed record GrnRow(int LineNo, Product Item, decimal Quantity, decimal? FreeQuantity, decimal? DiscountPercent, decimal? UnitPriceBeforeTax,
         decimal? SubTotalAfterTax, decimal? SalesPrice, decimal? Mrp, string BatchNumber, string ExpiryDate);
 
     /// <summary>
@@ -316,7 +381,8 @@ public sealed class ItemImport(ProductCatalog catalog, StoreData store, Business
             if (item is null) errors.Add(barcode.Length == 0 && name.Length == 0 ? "Barcode and ItemName are empty." : $"Item with {label} does not exist.");
 
             var quantity = Num("ReceivedPaidQtyorWeight") ?? 0;
-            if (quantity <= 0) errors.Add("ReceivedPaidQtyorWeight must be more than 0.");
+            var free = Num("ReceivedFreeQtyorWeight");
+            if (quantity < 0 || free < 0 || quantity + (free ?? 0) <= 0) errors.Add("ReceivedPaidQtyorWeight must be more than 0.");
             var discount = Num("ItemLevelDiscountPercent");
             if (discount is < 0 or > 100) errors.Add("ItemLevelDiscountPercent must be from 0 to 100.");
             var unitPrice = Num("ItemUnitPriceBeforeTax");
@@ -332,7 +398,7 @@ public sealed class ItemImport(ProductCatalog catalog, StoreData store, Business
                 log($"LineNo: \"{lineNo}\" {string.Join(" ", errors)}");
                 continue;
             }
-            result.Add(new GrnRow(lineNo, item!, quantity, discount, unitPrice, subTotal, sales, mrp, Get("BatchNumber"), Get("ExpiryDate")));
+            result.Add(new GrnRow(lineNo, item!, quantity, free, discount, unitPrice, subTotal, sales, mrp, Get("BatchNumber"), Get("ExpiryDate")));
             log($"LineNo: \"{lineNo}\" Item with barcode \"{item!.Barcode}\" added successfully.");
         }
         return result;

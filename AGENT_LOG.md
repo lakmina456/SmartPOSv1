@@ -32,7 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-25, E-099.
+Last updated: 2026-12-25, E-100.
+
+- **Gaps fixed (E-100):** LIVE-G10 (Item Manager export is now Item List.xlsx, 67 original columns) and LIVE-G12 (GRN free quantity: grid, upload, migration 0017, stock) PARITY_OK. Ledger: . Still open from E-099: LIVE-G11 (import run vs original, DB write: ask). Next: D2-016 / D2-020 / D2-021 / D2-362 / D2-365 (settings changes in the original: ask first).
 
 - **Phase 2 live proofs (E-099):** D2-005 (Import Data for Items) and D2-007 (GRN template / upload) PARITY_OK against the live original. New Theme `WhiteButton`, `GreenOkButton`. New gaps: LIVE-G10 (item export should be Item List.xlsx, 67 columns), LIVE-G11 (import run vs original, needs a DB write), LIVE-G12 (GRN free quantity). LIVE-G09 likely a non-issue (fresh original Items window has 40 px tiles too). Ledger: OPEN 560, VERIFY 191, BUILT_UNPROVEN 5, PARITY_OK 9, POST_RELEASE 38, OUT_OF_SCOPE 1, DUPLICATE 64. Next BUILT_UNPROVEN: D2-016, D2-020, D2-021, D2-362, D2-365 (settings changes in the original: ask first). The original was left running, minimized at billing.
 
@@ -193,6 +195,23 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Other-AI zip is a snapshot (E-081):** `new_finding` zips contain a full SmartPOS tree plus the finished Doc2 audit. Copy the findings and the four reports. Do not unpack the zip over this repo: app source matches after newline normalisation, and `AGENT_LOG.md` inside the zip uses E-079 / E-080 for the other AI's audit, which already mean the branch split here.
 
 ## Entries (newest first)
+
+### E-100  2026-12-25  Claude Code (Opus 5.5)  Fix LIVE-G10 (item export) and LIVE-G12 (GRN free quantity)
+- **Done:**
+  - `Services/ItemImport.cs`: `ItemListColumns` (the original's 67 headers) and `WriteItemList` (sheet ItemList, flags 1/0,
+    STOCK empty as in the original). `ItemManagerView.Export_Click`: Save As "Item List.xlsx" (Excel Workbook), "Success"
+    box with the original's text, opens the file. Old CSV helpers removed.
+  - GRN free quantity: `GrnLine.FreeQuantity` / `TotalQuantity` (Models/Purchase.cs), grid columns "Received Free
+    Qty/Weight" and "Total Qty/Weight", save check and stock posting on paid + free (`StoreData.Purchases`), amounts stay
+    on paid quantity, upload reads RECEIVEDFREEQTYORWEIGHT (free-only rows allowed), `GrnRepository` reads / writes
+    FreeQuantity, migration `0017_grn_free_quantity.sql`.
+- **Checked:** build 0/0. Export run live: 67 headers equal to the original file, Success text equal. GRN run live
+  with a test file (paid 2 + free 1, free 3 only): grid totals 3 / 3, saved rows 2/1 and 0/3, stock +3 / +3. Migration
+  applied on start. The test GRN SP-R00007 was deleted with its stock moves, ItemBatchs row and item stock / purchase
+  price; series back to 7. A first revert missed the ItemBatchs row, which made one rerun fail half-way (stock move
+  written, rest not): also cleaned. That shows GRN save is not atomic (Phase 3 posting core).
+- **Not checked:** the original's posting of free units (needs a saved GRN there); export of items with batches or
+  gift cards (GIFTCARDVALUE / batch columns are written empty).
 
 ### E-099  2026-12-25  Claude Code (Opus 5.5)  D2-005 and D2-007 proven live against the original
 - **Goal:** close D2-005 (Upload Items) and D2-007 (GRN Excel template / upload). User OK'd starting the original.

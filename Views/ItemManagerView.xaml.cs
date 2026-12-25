@@ -762,37 +762,25 @@ public partial class ItemManagerView : UserControl, ISetUpPage
 
     // ================= Export =================
 
-    /// <summary>Export to Excel: writes the listed items as a CSV file, which Excel opens.</summary>
+    /// <summary>
+    /// Export to Excel (live original, LIVE-G10): Save As "Item List.xlsx" (Excel Workbook) with the listed items in the
+    /// original's 67 columns, then a "Success" box, then the file opens in Excel.
+    /// </summary>
     private void Export_Click(object sender, RoutedEventArgs e)
     {
         if (_matches.Count == 0) return;
-        var dialog = new SaveFileDialog { Title = "Export to Excel", FileName = "Items.csv", Filter = "CSV file (*.csv)|*.csv" };
+        var dialog = new SaveFileDialog { FileName = "Item List.xlsx", Filter = "Excel Workbook(*.xlsx)|*.xlsx" };
         if (dialog.ShowDialog(Owner) != true) return;
-        var sb = new StringBuilder();
-        sb.AppendLine("Item Name,Barcode,Search Code,Category,Brand,Type,MRP,Sales Price,Last Purchase Price,Sales Measuring Unit," +
-                      "Purchase Measuring Unit,Sales Tax Name,Purchase Tax Name,Stock,HSN/SAC,Is Active");
-        foreach (var p in _matches)
-            sb.AppendLine(string.Join(",", new[]
-            {
-                p.Name, p.Barcode, p.SearchCode, p.Category, p.Brand, p.ItemType, Num(p.Mrp), Num(p.Price), Num(p.LastPurchasePrice),
-                p.Unit, p.PurchaseUnit, p.SalesTaxName, p.PurchaseTaxName, p.Stock.ToString("0.###", CultureInfo.InvariantCulture),
-                p.Hsn, p.IsActive ? "Yes" : "No",
-            }.Select(Csv)));
-        try
-        {
-            File.WriteAllText(dialog.FileName, sb.ToString(), Encoding.UTF8);
-            MessageWindow.ShowInfo(Owner, "Export to Excel", $"{_matches.Count} item(s) written to {dialog.FileName}.");
-        }
+        try { ItemImport.WriteItemList(dialog.FileName, _matches); }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            MessageWindow.ShowWarning(Owner, "Export to Excel", $"The file could not be written: {ex.Message}");
+            MessageWindow.ShowWarning(Owner, "Error", $"The file could not be written: {ex.Message}");
+            return;
         }
+        MessageWindow.ShowInfo(Owner, "Success", $"'Item List' was saved successfully as \"{dialog.FileName}\".");
+        try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(dialog.FileName) { UseShellExecute = true }); }
+        catch (Exception ex) { MessageWindow.ShowWarning(Owner, "Error", $"The file cannot be opened.\n{ex.Message}"); }
     }
-
-    private static string Num(decimal value) => value.ToString("0.00", CultureInfo.InvariantCulture);
-
-    private static string Csv(string value) =>
-        value.IndexOfAny([',', '"', '\n']) >= 0 ? $"\"{value.Replace("\"", "\"\"")}\"" : value;
 
     // ================= Keys and the rest =================
 

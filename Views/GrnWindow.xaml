@@ -221,6 +221,8 @@
                 <DataGridTextColumn Header="Barcode" Width="74" Binding="{Binding Barcode}" IsReadOnly="True" CellStyle="{StaticResource WhiteCell}" ElementStyle="{StaticResource CellText}"/>
                 <DataGridTextColumn Header="Item Name" Width="352" Binding="{Binding ItemName}" IsReadOnly="True" CellStyle="{StaticResource WhiteCell}" ElementStyle="{StaticResource CellText}"/>
                 <DataGridTextColumn x:Name="QtyColumn" Header="Received Paid Qty/Weight" Width="102" Binding="{Binding Quantity, StringFormat=0.###}" ElementStyle="{StaticResource CellNumber}" EditingElementStyle="{StaticResource CellEdit}"/>
+                <DataGridTextColumn Header="Received Free Qty/Weight" Width="102" Binding="{Binding FreeQuantity, StringFormat=0.###}" ElementStyle="{StaticResource CellNumber}" EditingElementStyle="{StaticResource CellEdit}"/>
+                <DataGridTextColumn Header="Total Qty/Weight" Width="102" Binding="{Binding TotalQuantity, StringFormat=0.###, Mode=OneWay}" IsReadOnly="True" ElementStyle="{StaticResource CellNumber}"/>
                 <DataGridTextColumn Header="Measuring Unit" Width="74" Binding="{Binding MeasuringUnit}" IsReadOnly="True" ElementStyle="{StaticResource CellText}"/>
                 <DataGridTextColumn Header="Item Unit Price Before Tax" Width="73" Binding="{Binding UnitPriceBeforeTax, StringFormat=0.00}" ElementStyle="{StaticResource CellNumber}" EditingElementStyle="{StaticResource CellEdit}"/>
                 <DataGridTextColumn Header="Item Level Discount Percent" Width="100" Binding="{Binding ItemDiscountPercent, StringFormat=0.##}" ElementStyle="{StaticResource CellNumber}" EditingElementStyle="{StaticResource CellEdit}"/>

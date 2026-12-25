@@ -67,7 +67,7 @@ public sealed partial class StoreData
         Grns.Add(saved);
         if (saved.Status != GrnStatus.Saved) return saved;
 
-        foreach (var line in saved.Lines.Where(l => l.Quantity > 0))
+        foreach (var line in saved.Lines.Where(l => l.TotalQuantity > 0))
             line.Product = catalog.ReceiveStock(line.Product, line.SalesQuantity, line.PurchasePriceForItem, line.SalesPrice,
                 line.Mrp, saved.Number, saved.Date, saved.Warehouse);
 

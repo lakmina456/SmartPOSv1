@@ -102,6 +102,7 @@ public sealed class GrnLine : ObservableObject
 {
     private int _serialNo;
     private decimal _quantity;
+    private decimal _freeQuantity;
     private decimal _unitPriceBeforeTax;
     private decimal _itemDiscountPercent;
     private decimal _invoiceDiscountPercent;
@@ -157,6 +158,12 @@ public sealed class GrnLine : ObservableObject
 
     public decimal Quantity { get => _quantity; set { if (SetProperty(ref _quantity, Math.Max(0, value))) Changed(); } }
 
+    /// <summary>Received Free Qty/Weight: units received free. They add to stock but not to the amounts.</summary>
+    public decimal FreeQuantity { get => _freeQuantity; set { if (SetProperty(ref _freeQuantity, Math.Max(0, value))) Changed(); } }
+
+    /// <summary>Total Qty/Weight = paid + free.</summary>
+    public decimal TotalQuantity => Quantity + FreeQuantity;
+
     public decimal UnitPriceBeforeTax { get => _unitPriceBeforeTax; set { if (SetProperty(ref _unitPriceBeforeTax, Math.Max(0, Round(value)))) Changed(); } }
 
     public decimal ItemDiscountPercent
@@ -210,14 +217,15 @@ public sealed class GrnLine : ObservableObject
     public decimal MarkupPercent => EffectiveBeforeTax == 0 ? 0 : Round((SalesBeforeTax - EffectiveBeforeTax) / EffectiveBeforeTax * 100m);
     public decimal MarginPercent => SalesBeforeTax == 0 ? 0 : Round((SalesBeforeTax - EffectiveBeforeTax) / SalesBeforeTax * 100m);
 
-    /// <summary>Quantity in sales units, added to stock when the GRN is saved.</summary>
-    public decimal SalesQuantity => Quantity * Product.SalesUnitsPerPurchaseUnit;
+    /// <summary>Quantity in sales units (paid and free), added to stock when the GRN is saved.</summary>
+    public decimal SalesQuantity => TotalQuantity * Product.SalesUnitsPerPurchaseUnit;
 
     /// <summary>Purchase price kept on the item (tax included, like the item form's Last Purchase Unit Price).</summary>
     public decimal PurchasePriceForItem => Quantity == 0 ? UnitPriceAfterTax : Round(SubTotalAfterTax / Quantity);
 
     public GrnLine Copy() => new(Product, Quantity)
     {
+        _freeQuantity = _freeQuantity,
         TaxRate = TaxRate,
         TaxLabel = TaxLabel,
         _unitPriceBeforeTax = _unitPriceBeforeTax,
@@ -230,6 +238,7 @@ public sealed class GrnLine : ObservableObject
 
     private void Changed()
     {
+        OnPropertyChanged(nameof(TotalQuantity));
         OnPropertyChanged(nameof(SubTotalBeforeTax));
         OnPropertyChanged(nameof(TotalTax));
         OnPropertyChanged(nameof(UnitPriceAfterTax));

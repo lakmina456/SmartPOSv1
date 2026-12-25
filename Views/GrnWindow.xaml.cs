@@ -329,7 +329,7 @@ public partial class GrnWindow : DialogBase
     /// <summary>Print Barcode Labels: the sticker sheet form of Barcode Printing with this GRN's items, one sticker per unit received.</summary>
     private void PrintBarcodes_Click(object sender, RoutedEventArgs e)
     {
-        var items = _lines.Where(l => l.Quantity > 0).Select(l => (l.Product, l.Quantity)).ToList();
+        var items = _lines.Where(l => l.TotalQuantity > 0).Select(l => (l.Product, l.TotalQuantity)).ToList();
         if (items.Count == 0)
         {
             MessageWindow.ShowInfo(this, Title, "Add an item to print its barcode labels.");
@@ -886,7 +886,7 @@ public partial class GrnWindow : DialogBase
         CashRegisterInfo? register = null;
         if (status == GrnStatus.Saved)
         {
-            if (_lines.FirstOrDefault(l => l.Quantity <= 0) is { } empty)
+            if (_lines.FirstOrDefault(l => l.TotalQuantity <= 0) is { } empty)
             {
                 MessageWindow.ShowWarning(this, Title, $"{empty.ItemName} has no quantity. Type the quantity or remove the item.");
                 LineGrid.SelectedItem = empty;
@@ -1116,6 +1116,7 @@ public partial class GrnWindow : DialogBase
         {
             AddItem(row.Item, row.Quantity);
             var line = _lines.Last(l => l.Product.Code == row.Item.Code);
+            if (row.FreeQuantity is { } free) line.FreeQuantity += free;
             if (row.DiscountPercent is { } discount) line.ItemDiscountPercent = discount;
             if (row.UnitPriceBeforeTax is { } unit) line.UnitPriceBeforeTax = unit;
             else if (row.SubTotalAfterTax is { } sub && line.Quantity > 0 && line.ItemDiscountPercent < 100)
