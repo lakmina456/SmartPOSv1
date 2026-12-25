@@ -32,7 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-25, E-109.
+Last updated: 2026-12-25, E-110.
+
+- **Purchase return proven live (E-110):** one 1-unit return was saved, read and deleted in the original with the user's approval. SmartPOS now posts the same entries.
 
 - **Purchase Returns (E-109):** a purchase return is a real document now: it takes stock out of the warehouse, clears the supplier's pending GRNs (the rest becomes advance) and posts its account entries, all in one `StoreData.Post`. Tables `SupplierReturns`, `SupplierReturnItems`, `SupplierReturnAllocations` (migration 0020). Its ledger rows are BUILT_UNPROVEN: the original's save was not run.
 
@@ -104,7 +106,8 @@ Last updated: 2026-12-25, E-109.
 ## Open work (update this block)
 
 - **Purchase Returns leftovers (E-109):** not built: Supplier Credit Note, Return Discount (%), Select Item label, the Purchase
-  Return tile of Manage Stock. One real return saved in the original would prove the entries and close six ledger rows (ask first).
+  Return tile of Manage Stock. Not compared live: an edit of a draft, Adjust Pending GRN with a
+  pending GRN, and the upload.
 - **Merge Suppliers (seen in E-109):** `SupplierManagerView.Merge` changes memory only and is lost at the next start.
 - **Accounts (after E-108):** Not built: card and coupon commission, exchange, opening balances, the account
   group filter of Financial Accounts. D2-065 to D2-093 are not proven row by row yet.
@@ -224,6 +227,23 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-110  2026-12-25  Claude Code (Opus 5.6)  Purchase return: one real save and delete in the original, compared
+- **Original, live write approved by the user:** saved Hyp-PR00003 (GRN Hyp-R00002, a cash GRN; T00061, 1 unit, 100.00), read it,
+  then deleted it. Afterwards: two returns, no entries of that day, stock 55 again, next number Hyp-PR00003 again.
+  Evidence: `live_parity/purchase-return/` 14 to 23.
+- **Entries of the original:** Purchase A/c Cr 94.79, VAT - Purchase A/c Cr 5.21, supplier Dr 100.00; all of type "Purchase Return", no
+  cash register, no Petty Cash line. Stock went 55 to 54 and the maximum return 15 to 14. The supplier ledger shows 100.00 Db.
+  No Adjust Pending GRN window opens when nothing is pending (SmartPOS did this already).
+- **Corrects E-109:** a cash GRN does not post as type "Cash" with the register. The sample returns of 2016 in the original
+  have that, but the program does not write it today. Now "Purchase Return" without a register in every case.
+- **Also matched:** the delete question, the "deleted successfully" box, and the question "Do you want to cancel purchase return ?" when
+  a return with items is closed without saving (seen on Cancel; SmartPOS asks it on Esc and X too).
+- **Known difference, kept:** the original gives the number of a deleted last return out again; SmartPOS never reuses a number.
+- **Probe fix:** one run failed 25 "same after a restart" checks, because SQL Server `datetime` rounds 48.999 s to 49.000. The
+  check now compares the time as the database stores it. No program fault.
+- **Checked:** build 0/0, probe 552 of 552 on a copy, and in the window on a copy: cancel empty, cancel with items (No keeps
+  the form), save, delete with both messages. **Not compared live:** upload, Edit / Convert To Draft save, Adjust Pending GRN with a pending GRN.
 
 ### E-109  2026-12-25  Claude Code (Opus 5.6)  Purchase Returns as a real document (stock, supplier balance, accounts)
 - **Original, read live** (looked only, nothing saved; the user signed in): the list, a new return, Add All Item, quantities, a

@@ -81,8 +81,9 @@ string Memory(StoreData s, bool counters = true)
     lines.AddRange(s.Receipts.Select(x => $"receipt {x.Number} {x.CustomerName} {x.Amount:0.##} {x.PaymentMode} {x.InvoiceNumbers} {x.Returnable:0.##} {x.CanceledAt is null}").Order());
     lines.AddRange(s.CashTransfers.Select(x => $"cash transfer {x.Number} {x.FromRegister} {x.ToRegister} {x.Amount:0.##}").Order());
     lines.AddRange(s.StockDocuments.Select(x => $"stock document {x.Number} {x.Type} {x.Status} {x.FromWarehouse} {x.ToWarehouse} {x.DriverName} {x.TotalQuantity:0.###}").Order());
+    // Rounded as SQL Server stores it: 21:45:48.999 comes back as 21:45:49.000.
     lines.AddRange(s.FaPostings().Select(e => $"entry {e.DocumentNumber} {e.TransactionType} {e.AccountName} Cr {e.CreditAmount:0.00} Dr {e.DebitAmount:0.00} " +
-        $"{e.TransactionDate:yyyyMMddHHmmss} {e.CashRegister} {e.ChequeNumber} {e.BankName} {e.BusinessLocation} {e.NarrationText}").Order());
+        $"{new System.Data.SqlTypes.SqlDateTime(e.TransactionDate).Value:yyyyMMddHHmmss} {e.CashRegister} {e.ChequeNumber} {e.BankName} {e.BusinessLocation} {e.NarrationText}").Order());
     lines.AddRange(s.Table("financial_accounts").Select(a => $"account {a.Text("AccountName")} {a.Text("AccountGroup")} {a.Text("AccountType")}").Order());
     lines.AddRange(s.Cheques.Select(c => $"cheque {c.InvoiceNumber} {c.ChequeNumber} {c.ChequeStatus} {c.DepositedBankName}").Order());
     lines.AddRange(s.Table("event_logs").Select(x => $"event {x.Text("EventCode")} {x.Text("Narration")}").Order());
@@ -713,8 +714,8 @@ MatchesRestart("Delete return draft", store);
 var paidGrn = store.SaveGrn(NewGrn(store, GrnStatus.Saved, true, ("T00071", 5)), catalog, drawer);
 var cashBack = store.SavePurchaseReturn(Back(paidGrn, PurchaseReturnStatus.Saved, "", ("T00071", 2, 0)));
 Console.WriteLine($"--- purchase return of a cash GRN\n{Entries(cashBack.Number)}");
-Check("Return of a cash GRN: type Cash with the register, all of it advance", cashBack.AdvanceAmount == cashBack.TotalAmount &&
-    store.FaPostings().Where(e => e.DocumentNumber == cashBack.Number && e.TransactionType == "Cash").All(e => e.CashRegister == drawer.Name));
+Check("Return of a cash GRN: type Purchase Return without a register, all of it advance", cashBack.AdvanceAmount == cashBack.TotalAmount &&
+    store.FaPostings().Where(e => e.DocumentNumber == cashBack.Number).All(e => e.TransactionType == "Purchase Return" && e.CashRegister.Length == 0));
 var noGrn = store.SavePurchaseReturn(Back(null, PurchaseReturnStatus.Saved, "", ("T00071", 1, 0), ("T00077", 1, 0)), [(owedGrn, 5)]);
 Console.WriteLine($"--- purchase return without a GRN\n{Entries(noGrn.Number)}");
 MatchesRestart("Return of a cash GRN, and one without a GRN", store);

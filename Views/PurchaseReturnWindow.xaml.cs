@@ -60,6 +60,12 @@ public partial class PurchaseReturnWindow : DialogBase
         Loaded += (_, _) => (view ? CancelButton : (UIElement)(_grn is null && NoGrnCheck.IsChecked != true ? GrnBox : ItemNameBox)).Focus();
     }
 
+    protected override void OnClosing(System.ComponentModel.CancelEventArgs e)
+    {
+        base.OnClosing(e);
+        if (!_view && DialogResult != true && _lines.Count > 0) e.Cancel = !MessageWindow.Confirm(this, "Confirm", "Do you want to cancel purchase return ?");
+    }
+
     private StoreData Store => _context.Store;
     private ProductCatalog Catalog => Store.Catalog;
     private PurchaseReturnLine? SelectedLine => LineGrid.SelectedItem as PurchaseReturnLine;

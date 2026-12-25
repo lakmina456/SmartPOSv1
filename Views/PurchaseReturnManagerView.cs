@@ -86,9 +86,10 @@ public sealed class PurchaseReturnManagerView : RecordManagerView
     protected override void Delete(object row)
     {
         var entry = (PurchaseReturn)row;
-        if (!MessageWindow.Confirm(Owner, "Confirm", $"Do you want to delete this Purchase Return ?\n{entry.Number}, {entry.TotalAmount:N2}")) return;
-        Try(() => Store.DeletePurchaseReturn(entry));
+        if (!MessageWindow.Confirm(Owner, "Information", "Are you sure, you want to delete selected Purchase Return ?")) return;
+        if (!Try(() => Store.DeletePurchaseReturn(entry))) return;
         Reload();
+        MessageWindow.ShowInfo(Owner, "Information", $"Purchase Return Number \"{entry.Number}\" deleted successfully.");
     }
 
     private void ConvertToDraft()
@@ -106,9 +107,9 @@ public sealed class PurchaseReturnManagerView : RecordManagerView
         if (draft is not null) MessageWindow.ShowInfo(Owner, "Information", "Purchase Return successfully deleted and converted to draft.");
     }
 
-    private void Try(Action action)
+    private bool Try(Action action)
     {
-        try { action(); }
-        catch (InvalidOperationException ex) { MessageWindow.ShowWarning(Owner, Title, ex.Message); }
+        try { action(); return true; }
+        catch (InvalidOperationException ex) { MessageWindow.ShowWarning(Owner, Title, ex.Message); return false; }
     }
 }
