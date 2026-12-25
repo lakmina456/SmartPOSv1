@@ -1006,14 +1006,22 @@ public sealed class BillingViewModel : ObservableObject
     }
 
     /// <summary>The coupon on the bill and the discount it gave, read before the save clears the bill.</summary>
-    private (string Number, decimal Discount)? TakeCoupon() =>
-        _coupon is { } number ? (number, InvoiceDiscountAmount + Lines.Sum(l => l.Discount)) : null;
+    private CouponUse? AppliedCoupon() =>
+        _coupon is { } number ? new(number, InvoiceDiscountAmount + Lines.Sum(l => l.Discount)) : null;
 
-    private void RecordCoupon((string Number, decimal Discount)? coupon, string invoiceNumber)
+    /// <summary>
+    /// Runs a save. When it fails nothing was saved: the reason is shown and the result is null, so the caller leaves the
+    /// bill on the screen to try again.
+    /// </summary>
+    private T? TrySave<T>(Func<T> save) where T : class
     {
-        if (coupon is not { } c) return;
-        try { _store.RecordCouponUse(c.Number, invoiceNumber, c.Discount, DateTime.Now); }
-        catch (InvalidOperationException) { /* coupon deleted while the bill was open: nothing to record */ }
+        try { return save(); }
+        catch (InvalidOperationException ex)
+        {
+            _dialogs.Ask("Error", ex.Message, MessageKind.Error, 0, "OK");
+            RequestEntryFocus();
+            return null;
+        }
     }
 
     /// <summary>Rebuilds the tool strip from button ids. Unknown ids are skipped.</summary>
@@ -1047,7 +1055,7 @@ public sealed class BillingViewModel : ObservableObject
             Notify("There is no invoice in progress.");
             return;
         }
-        _store.HoldInvoice(Lines, Customer, SalesExecutive, CashRegister, _invoiceDiscount);
+        if (TrySave(() => _store.HoldInvoice(Lines, Customer, SalesExecutive, CashRegister, _invoiceDiscount)) is null) return;
         ClearInvoice();
         OnPropertyChanged(nameof(HeldInvoiceCount));
         SetStatus("Invoice held. Press F7 to pick it up again.");
@@ -1071,7 +1079,7 @@ public sealed class BillingViewModel : ObservableObject
         var held = _dialogs.PickHeldInvoice(_store.HeldInvoices);
         if (held is not null)
         {
-            _store.RemoveHeldInvoice(held);
+            if (TrySave(() => { _store.RemoveHeldInvoice(held); return held; }) is null) return;
             foreach (var line in held.Lines) Lines.Add(line.Clone());
             _invoiceDiscount = held.InvoiceDiscount;
             Customer = held.Customer;
@@ -1129,9 +1137,8 @@ public sealed class BillingViewModel : ObservableObject
             RequestEntryFocus();
             return;
         }
-        var coupon = TakeCoupon();
-        var invoice = _store.SaveInvoice(InvoiceNumber, Lines, InvoiceDiscountAmount, Customer, _register, mode, DateTime.Now, SalesExecutive);
-        RecordCoupon(coupon, invoice.Number);
+        if (TrySave(() => _store.SaveInvoice(InvoiceNumber, Lines, InvoiceDiscountAmount, Customer, _register, mode, DateTime.Now,
+                SalesExecutive, coupon: AppliedCoupon())) is not { } invoice) return;
         OnPropertyChanged(nameof(InvoiceNumber));
         ClearInvoice();
         var printed = settings.PrintInExpressPay && PrintCopies(invoice);
@@ -1160,10 +1167,9 @@ public sealed class BillingViewModel : ObservableObject
             }
             else if (vm.Result is { } result)
             {
-                var coupon = TakeCoupon();
-                var invoice = _store.SavePaidInvoice(InvoiceNumber, Lines, InvoiceDiscountAmount, _customerInfo?.Name ?? Customer, _register,
-                    DateTime.Now, SalesExecutive, result.Tenders, result.Returnable, result.ReturnableAsAdvance, result.Note, result.Delivered);
-                RecordCoupon(coupon, invoice.Number);
+                if (TrySave(() => _store.SavePaidInvoice(InvoiceNumber, Lines, InvoiceDiscountAmount, _customerInfo?.Name ?? Customer,
+                        _register, DateTime.Now, SalesExecutive, result.Tenders, result.Returnable, result.ReturnableAsAdvance, result.Note,
+                        result.Delivered, AppliedCoupon())) is not { } invoice) return;
                 OnPropertyChanged(nameof(InvoiceNumber));
                 ClearInvoice();
                 var received = result.Tenders.Where(t => t.Mode != "Discount").Sum(t => t.Amount);
@@ -1308,7 +1314,7 @@ public sealed class BillingViewModel : ObservableObject
     {
         if (!HasLines) { Notify("There is no invoice in progress."); return; }
         var print = caption.Contains("Print", StringComparison.OrdinalIgnoreCase);
-        var estimate = CommitEstimate(print);
+        if (TrySave(() => CommitEstimate(print)) is not { } estimate) return;
         SetStatus($"Estimate {estimate.Number} saved: {estimate.Total:N2}." + (print ? " Printed." : ""));
         InvoiceSaved?.Invoke(this, EventArgs.Empty);
         RequestEntryFocus();

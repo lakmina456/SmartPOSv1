@@ -190,6 +190,9 @@ public static class MasterDataSync
             var snapshot = await setupMisc.LoadAllAsync(cancellationToken).ConfigureAwait(false);
             store.ApplySetupMiscSnapshot(snapshot);
         }
+
+        // Last: the points come from the invoices and from the loyalty settings, which are Set-Up rows.
+        store.RefreshLoyaltyPoints();
     }
 
     private static void ApplyReturns(StoreData store, IReadOnlyList<SalesReturnRecord> returns, int nextReturnNumber)
@@ -405,7 +408,5 @@ public static class MasterDataSync
             if (ret.CustomerInfo is not null || ret.Customer.Length > 0)
                 ret.RebindCustomer(store.FindCustomer(ret.CustomerInfo?.Name ?? ret.Customer));
         }
-
-        store.RefreshLoyaltyPoints();
     }
 }

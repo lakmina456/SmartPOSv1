@@ -150,7 +150,7 @@ public partial class EstimateManagerView : UserControl, ISetUpPage
         if (Selected is not { } estimate) return;
         if (!MessageWindow.Confirm(Owner, "Delete Estimate", $"Delete estimate {estimate.Number}?")) return;
         var index = _matches.IndexOf(estimate);
-        Store.DeleteEstimate(estimate);
+        if (!Try(() => Store.DeleteEstimate(estimate), "Delete Estimate")) return;
         _context.Messages.Add($"Estimate {estimate.Number} deleted.");
         Reload();
         if (_matches.Count > 0) EstimateGrid.SelectedItem = _matches[Math.Min(index, _matches.Count - 1)];
@@ -161,11 +161,28 @@ public partial class EstimateManagerView : UserControl, ISetUpPage
     {
         if (Selected is not { } estimate) return;
         var number = Store.PeekEstimateNumber(_context.Register.Location);
-        var clone = Store.SaveEstimate(number, estimate.Lines, estimate.InvoiceDiscount, estimate.Customer,
-            _context.Register, DateTime.Now, estimate.SalesExecutive, estimate.Note);
+        SavedEstimate? clone = null;
+        if (!Try(() => clone = Store.SaveEstimate(number, estimate.Lines, estimate.InvoiceDiscount, estimate.Customer,
+                _context.Register, DateTime.Now, estimate.SalesExecutive, estimate.Note), "Clone Estimate") || clone is null) return;
         _context.Messages.Add($"Estimate {clone.Number} cloned from {estimate.Number}.");
         Reload(clone);
         FocusList();
+    }
+
+    /// <summary>Runs a save or delete. A failure changed nothing; its reason is shown.</summary>
+    private bool Try(Action action, string title)
+    {
+        try
+        {
+            action();
+            return true;
+        }
+        catch (InvalidOperationException ex)
+        {
+            MessageWindow.ShowWarning(Owner, title, ex.Message);
+            FocusList();
+            return false;
+        }
     }
 
     /// <summary>UI shell: save as a Credit invoice from the estimate lines, then remove the estimate.</summary>
@@ -178,11 +195,9 @@ public partial class EstimateManagerView : UserControl, ISetUpPage
             FocusList();
             return;
         }
-        var invoice = Store.SaveInvoice(
-            $"{_context.Register.Location.DocumentPrefix}-I{Store.NextInvoiceNumber:00000}",
-            estimate.Lines, estimate.InvoiceDiscount, estimate.Customer, _context.Register, "Credit",
-            DateTime.Now, estimate.SalesExecutive, paidAmount: 0, intoRegister: false);
-        Store.DeleteEstimate(estimate);
+        SavedInvoice? invoice = null;
+        if (!Try(() => invoice = Store.ConvertEstimate(estimate, _context.Register, DateTime.Now), "Convert Estimate To Invoice") ||
+            invoice is null) return;
         _context.Messages.Add($"Estimate converted to invoice {invoice.Number}.");
         MessageWindow.ShowInfo(Owner, "Convert Estimate To Invoice",
             $"Invoice {invoice.Number} created (Credit / pending). Open Sales Invoices to view it.");

@@ -119,6 +119,19 @@ public sealed partial class StoreData
         catch (Exception ex) { throw new InvalidOperationException("Could not save Set-Up data to the database.\n" + ex.Message, ex); }
     }
 
+    /// <summary>Rewrites only these Set-Up tables (a sale paid by gift card or with a coupon).</summary>
+    private void PersistTables(params string[] names)
+    {
+        if (_seeding || _hiddenSeeding) return;
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        try
+        {
+            foreach (var name in names) session.SetupMisc.ReplaceTableAsync(name, Table(name)).GetAwaiter().GetResult();
+        }
+        catch (Exception ex) { throw new InvalidOperationException("Could not save Set-Up data to the database.\n" + ex.Message, ex); }
+    }
+
     /// <summary>Writes AppSettings into ConfigSettings when a database session is attached.</summary>
     public void PersistSettings()
     {

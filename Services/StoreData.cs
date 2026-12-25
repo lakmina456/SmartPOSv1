@@ -3,6 +3,9 @@ using SmartPOSv1.Models;
 
 namespace SmartPOSv1.Services;
 
+/// <summary>The coupon applied to a bill and the discount it gave.</summary>
+public sealed record CouponUse(string Number, decimal Discount);
+
 /// <summary>
 /// In-memory business locations, cash registers, saved invoices and document counters for this session.
 /// Masters and sales documents sync to SQL when DatabaseSession is attached (Phase 3).
@@ -186,10 +189,18 @@ public sealed partial class StoreData
     /// Saves an invoice paid from the Pay Now window. Each tender goes where it belongs (cash and food coupons into the
     /// drawer, card slips, cheques, the customer's store credit or advance). Approved Pending leaves the rest unpaid.
     /// The returnable balance (change) is given back from the cash, or kept as the customer's advance.
+    /// The coupon that was applied to the bill counts as used in the same save.
     /// </summary>
     public SavedInvoice SavePaidInvoice(string number, IEnumerable<InvoiceLine> lines, decimal invoiceDiscount,
         string customer, CashRegisterInfo register, DateTime savedAt, string salesExecutive,
-        IReadOnlyList<InvoicePayment> tenders, decimal returnable, bool returnableAsAdvance, string note, bool delivered)
+        IReadOnlyList<InvoicePayment> tenders, decimal returnable, bool returnableAsAdvance, string note, bool delivered,
+        CouponUse? coupon = null) =>
+        Post("Could not save the invoice.", () => SavePaidInvoiceCore(number, lines, invoiceDiscount, customer, register, savedAt,
+            salesExecutive, tenders, returnable, returnableAsAdvance, note, delivered, coupon));
+
+    private SavedInvoice SavePaidInvoiceCore(string number, IEnumerable<InvoiceLine> lines, decimal invoiceDiscount,
+        string customer, CashRegisterInfo register, DateTime savedAt, string salesExecutive,
+        IReadOnlyList<InvoicePayment> tenders, decimal returnable, bool returnableAsAdvance, string note, bool delivered, CouponUse? coupon)
     {
         var known = FindCustomer(customer);
         var modes = tenders.Select(t => t.Mode).Distinct().ToList();
@@ -202,8 +213,6 @@ public sealed partial class StoreData
             Note = note.Trim(),
         };
         invoice.ApplyRoundOff(RoundOffFor(invoice.Total));
-        if (invoice.RoundOff != 0)
-            RecordRoundOff(savedAt, invoice.RoundOff, $"Round off on Sales Invoice {number}", "Customer", invoice.Customer, number);
         Invoices.Add(invoice);
         NextInvoiceNumber++;
         MoveInvoiceStock(invoice, -1, "SALES", savedAt);
@@ -228,18 +237,24 @@ public sealed partial class StoreData
                 invoice.AddPayment(tender with { Amount = Math.Min(kept, invoice.PendingAmount), InRegister = intoRegister });
         }
         if (returnableAsAdvance && returnable > 0 && known is not null)
-        {
             known.AdvanceAmount += returnable;
-            if (!_seeding) PersistCustomer(known);
-        }
         if (known is not null) RefreshLoyaltyPoints(known);
         invoice.TenderedAmount = tenders.Where(t => t.Mode != "Discount").Sum(t => t.Amount);
         invoice.ChangeDue = returnableAsAdvance ? 0 : Math.Max(0, returnable);
         if (!delivered) invoice.SetDelivered(false);
+        UseCoupon(coupon, invoice);
         PersistInvoice(invoice);
         PersistRegisterState(register);
-        if (known is not null && !_seeding) PersistCustomer(known);
+        if (known is not null) PersistCustomer(known);
+        PersistSalesSeries();
         return invoice;
+    }
+
+    /// <summary>A coupon that was deleted while the bill was open leaves nothing to record.</summary>
+    private void UseCoupon(CouponUse? coupon, SavedInvoice invoice)
+    {
+        if (coupon is not null && FindCoupon(coupon.Number) is not null)
+            RecordCouponUse(coupon.Number, invoice.Number, coupon.Discount, invoice.SavedAt);
     }
 
     /// <summary>Puts one tender where it belongs. Returns true when it went into the cash register.</summary>
@@ -406,7 +421,13 @@ public sealed partial class StoreData
     /// </summary>
     public SavedInvoice SaveInvoice(string number, IEnumerable<InvoiceLine> lines, decimal invoiceDiscount,
         string customer, CashRegisterInfo register, string paymentMode, DateTime savedAt,
-        string salesExecutive = "", decimal? paidAmount = null, bool intoRegister = true)
+        string salesExecutive = "", decimal? paidAmount = null, bool intoRegister = true, CouponUse? coupon = null) =>
+        Post("Could not save the invoice.", () => SaveInvoiceCore(number, lines, invoiceDiscount, customer, register, paymentMode,
+            savedAt, salesExecutive, paidAmount, intoRegister, coupon));
+
+    private SavedInvoice SaveInvoiceCore(string number, IEnumerable<InvoiceLine> lines, decimal invoiceDiscount,
+        string customer, CashRegisterInfo register, string paymentMode, DateTime savedAt,
+        string salesExecutive, decimal? paidAmount, bool intoRegister, CouponUse? coupon)
     {
         var known = FindCustomer(customer);
         var invoice = new SavedInvoice(number, savedAt, lines, invoiceDiscount, known?.Name ?? customer.Trim(), register.Name, paymentMode)
@@ -434,8 +455,11 @@ public sealed partial class StoreData
                 else register.Cash += paid;
             }
         }
+        if (known is not null && !_seeding) RefreshLoyaltyPoints(known);
+        UseCoupon(coupon, invoice);
         PersistInvoice(invoice);
         if (intoRegister) PersistRegisterState(register);
+        PersistSalesSeries();
         return invoice;
     }
 
@@ -447,7 +471,12 @@ public sealed partial class StoreData
 
     /// <summary>Saves a quotation from the billing screen. Does not move stock or cash.</summary>
     public SavedEstimate SaveEstimate(string number, IEnumerable<InvoiceLine> lines, decimal invoiceDiscount,
-        string customer, CashRegisterInfo register, DateTime savedAt, string salesExecutive = "", string note = "")
+        string customer, CashRegisterInfo register, DateTime savedAt, string salesExecutive = "", string note = "") =>
+        Post("Could not save the estimate.", () => SaveEstimateCore(number, lines, invoiceDiscount, customer, register, savedAt,
+            salesExecutive, note));
+
+    private SavedEstimate SaveEstimateCore(string number, IEnumerable<InvoiceLine> lines, decimal invoiceDiscount,
+        string customer, CashRegisterInfo register, DateTime savedAt, string salesExecutive, string note)
     {
         var known = FindCustomer(customer);
         var estimate = new SavedEstimate(number, savedAt, lines, invoiceDiscount, known?.Name ?? customer.Trim(),
@@ -458,31 +487,43 @@ public sealed partial class StoreData
         Estimates.Add(estimate);
         NextEstimateNumber++;
         PersistEstimate(estimate);
+        PersistSalesSeries();
         return estimate;
     }
 
-    public void DeleteEstimate(SavedEstimate estimate)
+    public void DeleteEstimate(SavedEstimate estimate) => Post("Could not delete the estimate.", () =>
     {
         Estimates.Remove(estimate);
         PersistDeleteDocument(estimate.Number);
-    }
+        PersistSalesSeries();
+    });
+
+    /// <summary>Convert Estimate To Invoice: a credit invoice with the estimate's lines takes the place of the estimate.</summary>
+    public SavedInvoice ConvertEstimate(SavedEstimate estimate, CashRegisterInfo register, DateTime at) =>
+        Post("Could not convert the estimate.", () =>
+        {
+            var invoice = SaveInvoice($"{register.Location.DocumentPrefix}-I{NextInvoiceNumber:00000}", estimate.Lines,
+                estimate.InvoiceDiscount, estimate.Customer, register, "Credit", at, estimate.SalesExecutive, paidAmount: 0, intoRegister: false);
+            DeleteEstimate(estimate);
+            return invoice;
+        });
 
     /// <summary>Holds the current bill for later (F6). Persists when the database session is attached.</summary>
     public HeldInvoice HoldInvoice(IEnumerable<InvoiceLine> lines, string customer, string salesExecutive,
-        string cashRegister, SpotDiscount? invoiceDiscount)
+        string cashRegister, SpotDiscount? invoiceDiscount) => Post("Could not hold the invoice.", () =>
     {
         var held = new HeldInvoice(lines, customer, salesExecutive, cashRegister, invoiceDiscount);
         HeldInvoices.Add(held);
         PersistHeld(held);
         return held;
-    }
+    });
 
     /// <summary>Removes a held bill after it is picked back onto the billing screen.</summary>
-    public void RemoveHeldInvoice(HeldInvoice held)
+    public void RemoveHeldInvoice(HeldInvoice held) => Post("Could not pick up the held invoice.", () =>
     {
         HeldInvoices.Remove(held);
         PersistDeleteDocument(held.HoldKey);
-    }
+    });
 
     /// <summary>Finds a registered customer by name, code or mobile number (the billing screen's Customer box).</summary>
     public Customer? FindCustomer(string text)
@@ -498,7 +539,17 @@ public sealed partial class StoreData
         Locations.SelectMany(l => l.Registers).FirstOrDefault(r => r.Name == name);
 
     /// <summary>Receives money against an invoice that still has an amount pending. Cash goes into the given register.</summary>
-    public void ReceivePayment(SavedInvoice invoice, decimal amount, CashRegisterInfo register, DateTime at)
+    public void ReceivePayment(SavedInvoice invoice, decimal amount, CashRegisterInfo register, DateTime at) =>
+        Post("Could not save the payment.", () => ReceivePaymentCore(invoice, amount, register, at), invoice);
+
+    /// <summary>Receives everything still pending on these invoices, all of it or nothing.</summary>
+    public void ReceivePendingPayments(IReadOnlyList<SavedInvoice> invoices, CashRegisterInfo register, DateTime at) =>
+        Post("Could not save the payments.", () =>
+        {
+            foreach (var invoice in invoices) ReceivePaymentCore(invoice, invoice.PendingAmount, register, at);
+        }, [.. invoices]);
+
+    private void ReceivePaymentCore(SavedInvoice invoice, decimal amount, CashRegisterInfo register, DateTime at)
     {
         if (amount <= 0 || amount > invoice.PendingAmount)
             throw new InvalidOperationException($"The payment must be above 0 and at most {invoice.PendingAmount:N2}.");
@@ -509,7 +560,10 @@ public sealed partial class StoreData
     }
 
     /// <summary>Cancels an invoice and takes this session's payments for it back out of the register.</summary>
-    public void CancelInvoice(SavedInvoice invoice)
+    public void CancelInvoice(SavedInvoice invoice) =>
+        Post("Could not cancel the invoice.", () => CancelInvoiceCore(invoice), invoice);
+
+    private void CancelInvoiceCore(SavedInvoice invoice)
     {
         invoice.Cancel(DateTime.Now);
         ReverseRegisterMoney(invoice);
@@ -521,7 +575,27 @@ public sealed partial class StoreData
     }
 
     /// <summary>Deletes an invoice completely. Its number then shows under Missing Sales Invoice Numbers.</summary>
-    public void DeleteInvoice(SavedInvoice invoice)
+    public void DeleteInvoice(SavedInvoice invoice) =>
+        Post("Could not delete the invoice.", () => DeleteInvoiceCore(invoice), invoice);
+
+    /// <summary>Mark as Delivered / Not Delivered.</summary>
+    public void SetInvoiceDelivered(SavedInvoice invoice, bool delivered) => Post("Could not save the delivery.", () =>
+    {
+        invoice.SetDelivered(delivered);
+        PersistInvoice(invoice);
+    }, invoice);
+
+    /// <summary>Change Customer (Sales Invoice Manager). The points of the invoice move to the new customer.</summary>
+    public void ChangeInvoiceCustomer(SavedInvoice invoice, Customer customer) => Post("Could not change the customer.", () =>
+    {
+        var before = invoice.CustomerInfo;
+        invoice.SetCustomer(customer);
+        if (before is not null) RefreshLoyaltyPoints(before);
+        RefreshLoyaltyPoints(customer);
+        PersistInvoice(invoice);
+    }, invoice);
+
+    private void DeleteInvoiceCore(SavedInvoice invoice)
     {
         if (invoice.HasReturns) throw new InvalidOperationException($"Invoice {invoice.Number} has sales returns, so it cannot be deleted.");
         var register = FindRegister(invoice.CashRegister);
@@ -532,8 +606,24 @@ public sealed partial class StoreData
             MoveInvoiceStock(invoice, +1, "SALES DELETE", DateTime.Now);
         }
         Invoices.Remove(invoice);
+        if (invoice.CustomerInfo is { } customer) RefreshLoyaltyPoints(customer);
         PersistDeleteDocument(invoice.Number);
         if (register is not null) PersistRegisterState(register);
+        PersistSalesSeries();
+    }
+
+    /// <summary>Keeps the next invoice and estimate numbers, so a deleted last number is not given out again after a restart.</summary>
+    private void PersistSalesSeries()
+    {
+        if (_seeding) return;
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        try
+        {
+            session.Invoices.SyncDocumentSeriesAsync(Locations[0].DocumentPrefix, NextInvoiceNumber, NextEstimateNumber)
+                .GetAwaiter().GetResult();
+        }
+        catch (Exception ex) { throw new InvalidOperationException("Could not save the document numbers to the database.\n" + ex.Message, ex); }
     }
 
     private void PersistInvoice(SavedInvoice invoice)

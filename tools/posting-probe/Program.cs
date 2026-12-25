@@ -1,4 +1,4 @@
-// Checks that a purchase document is saved whole or not at all. Runs only on a COPY of the SmartPOS database:
+// Checks that a purchase or sales document is saved whole or not at all. Runs only on a COPY of the SmartPOS database:
 //   dotnet run --project tools/posting-probe -- <copy database name>
 // Each check compares three things: the store in memory, the tables, and a second store loaded from the tables (a restart).
 using System.Globalization;
@@ -39,7 +39,8 @@ string Tables()
     var parts = new List<string>();
     // Row ids and time stamps change when a row is written again with the same values, so they are left out.
     foreach (var t in new[] { "Items", "ItemBatchs", "StockTransactions", "Grns", "GrnItems", "SupplierPayments",
-                 "SupplierPaymentAllocations", "Suppliers", "CashRegisters", "CreditCardSlips", "DocumentNumberSeries" })
+                 "SupplierPaymentAllocations", "Suppliers", "CashRegisters", "CreditCardSlips", "DocumentNumberSeries",
+                 "SalesInvoices", "InvoiceItems", "InvoicePayments", "Customers", "SetUpTableRows" })
     {
         using var cols = new SqlCommand($"SELECT STUFF((SELECT ',' + QUOTENAME(name) FROM sys.columns WHERE object_id = OBJECT_ID('dbo.{t}') " +
             "AND is_identity = 0 AND name NOT IN ('ModificationDate','CreationDate','Id') ORDER BY column_id FOR XML PATH('')),1,1,'')", c);
@@ -61,7 +62,15 @@ string Memory(StoreData s, bool counters = true)
         string.Join(";", p.Allocations.Select(a => $"{a.GrnNumber}/{a.Amount:0.##}"))).Order());
     lines.AddRange(s.Suppliers.Select(x => $"supplier {x.Code} {x.AdvanceAmount:0.##} {x.OtherPendingAmount:0.##}").Order());
     lines.AddRange(s.Locations.SelectMany(l => l.Registers).Select(r => $"register {r.Name} {r.Cash:0.##} {r.CardSlips.Count}").Order());
-    if (counters) lines.Add($"next {s.NextGrnNumber} {s.NextSupplierPaymentNumber}");
+    lines.AddRange(s.Invoices.Select(i => $"invoice {i.Number} {i.Total:0.##} {i.RoundOff:0.##} {i.Customer} {i.IsCanceled} {i.IsDelivered} " +
+        string.Join(";", i.Lines.Select((l, n) => $"{l.Product.Code}/{l.Quantity:0.###}/{i.ReturnedQuantity(n):0.###}")) + " " +
+        string.Join(";", i.Payments.Select(p => $"{p.Mode}/{p.Amount:0.##}/{p.InRegister}"))).Order());
+    lines.AddRange(s.Estimates.Select(e => $"estimate {e.Number} {e.Total:0.##}").Order());
+    lines.AddRange(s.HeldInvoices.Select(h => $"held {h.HoldKey} {h.ItemCount}").Order());
+    lines.AddRange(s.Customers.Select(c => $"customer {c.Code} {c.StoreCredit:0.##} {c.AdvanceAmount:0.##} {c.LoyaltyPoints:0.##}").Order());
+    foreach (var t in new[] { StoreData.HiddenTables.GiftCards, StoreData.HiddenTables.GiftCardHistory, StoreData.HiddenTables.Coupons, StoreData.HiddenTables.CouponUsage })
+        lines.AddRange(s.HiddenTable(t).Select(x => $"{t} " + string.Join(";", x.Keys.Order().Select(k => $"{k}={x.Text(k)}"))).Order());
+    if (counters) lines.Add($"next {s.NextGrnNumber} {s.NextSupplierPaymentNumber} {s.NextInvoiceNumber} {s.NextEstimateNumber}");
     return string.Join("\n", lines);
 }
 
@@ -223,6 +232,109 @@ NumberSurvives("Cash transfer", s => s.CashTransfers.Count, s => s.SaveCashTrans
 // The next number is kept with the document.
 var last = store.PeekGrnNumber(store.Locations[0]);
 Check("After a restart: same next number", Load().PeekGrnNumber(store.Locations[0]) == last);
+
+// ================= Sales =================
+
+store = Load(); catalog = store.Catalog;
+drawer = store.FindRegister(drawer.Name)!;
+store.Settings.Set("inv.round_off", "1");
+var buyer = store.Customers.First(c => c.IsLoyaltyEnrolled);
+buyer.StoreCredit += 500; buyer.AdvanceAmount += 500;
+store.SaveCustomer(buyer, false);
+const string giftCard = "GC24110001";
+
+string InvoiceNo() => $"{store.Locations[0].DocumentPrefix}-I{store.NextInvoiceNumber:00000}";
+List<InvoiceLine> Bill() => lines.Select(l => new InvoiceLine(catalog.FindByCode(l.Item1)!, l.Item2)).ToList();
+decimal BillTotal() { var total = Bill().Sum(l => l.LineTotal); return total + store.RoundOffFor(total); }
+
+// Every kind of tender at once, so one sale touches the drawer, a slip, a gift card and the customer.
+IReadOnlyList<InvoicePayment> Tenders()
+{
+    var now = DateTime.Now;
+    return
+    [
+        new(now, 20, "Card") { ApprovalNumber = "PROBE" + store.NextInvoiceNumber }, new(now, 10, "Cheque") { ChequeNumber = "1", BankName = "Probe" },
+        new(now, 5, "Food Coupon"), new(now, 15, "Store Credit"), new(now, 25, "Advance Amount"),
+        new(now, 30, "Gift Card") { GiftCardNumber = giftCard }, new(now, BillTotal() - 105 + 40, "Cash"),
+    ];
+}
+
+SavedInvoice Express(string customer = "") => store.SaveInvoice(InvoiceNo(), Bill(), 0, customer, drawer, "Cash", DateTime.Now);
+SavedInvoice PayNow() => store.SavePaidInvoice(InvoiceNo(), Bill(), 0, buyer.Name, drawer, DateTime.Now, "", Tenders(), 40, false, "", true);
+
+MatchesRestart("Sales start", store);
+foreach (var table in new[] { "SalesInvoices", "InvoiceItems", "InvoicePayments", "StockTransactions", "Items", "ItemBatchs", "CashRegisters" })
+    MustRollBack("Express Pay", store, table, () => Express());
+foreach (var table in new[] { "SalesInvoices", "InvoicePayments", "StockTransactions", "CashRegisters", "CreditCardSlips", "Customers" })
+    MustRollBack("Pay Now", store, table, () => PayNow());
+
+var (saleStock, saleCash) = (catalog.FindByCode("T00071")!.Stock, drawer.Cash);
+var express = Express(buyer.Name);
+Check("Express Pay: stock down 5, cash up by the total", catalog.FindByCode("T00071")!.Stock == saleStock - 5 && drawer.Cash == saleCash + express.Total);
+MatchesRestart("Express Pay", store);
+var giftBefore = store.FindGiftCard(giftCard)!.Number("GiftCardBalance");
+var mixed = PayNow();
+Check("Pay Now: paid in full", mixed.PendingAmount == 0 && mixed.PaidAmount == mixed.Total);
+Check("Pay Now: gift card pays 30", store.FindGiftCard(giftCard)!.Number("GiftCardBalance") == giftBefore - 30);
+MatchesRestart("Pay Now", store);
+
+MustRollBack("Cancel invoice", store, "CashRegisters", () => store.CancelInvoice(mixed));
+MustRollBack("Cancel invoice", store, "SalesInvoices", () => store.CancelInvoice(mixed));
+store.CancelInvoice(mixed);
+Check("Cancel invoice: gift card has its money back", store.FindGiftCard(giftCard)!.Number("GiftCardBalance") == giftBefore);
+MatchesRestart("Cancel invoice", store);
+MustRollBack("Delete invoice", store, "CashRegisters", () => store.DeleteInvoice(express));
+var usedNumber = store.NextInvoiceNumber;
+store.DeleteInvoice(mixed);
+store.DeleteInvoice(express);
+Check("Delete invoice: stock and cash as before the sale", catalog.FindByCode("T00071")!.Stock == saleStock && drawer.Cash == saleCash);
+MatchesRestart("Delete invoice", store);
+Check("Delete the last invoice: its number is not given out again after a restart", Load().NextInvoiceNumber == usedNumber);
+
+var onCredit = store.SaveInvoice(InvoiceNo(), Bill(), 0, buyer.Name, drawer, "Credit", DateTime.Now);
+MustRollBack("Receive pending amount", store, "CashRegisters", () => store.ReceivePayment(onCredit, 10, drawer, DateTime.Now));
+store.ReceivePayment(onCredit, 10, drawer, DateTime.Now);
+MatchesRestart("Receive pending amount", store);
+
+store.ReceivePendingPayments([onCredit], drawer, DateTime.Now);
+Check("Receive all pending: nothing left", onCredit.PendingAmount == 0);
+
+MustRollBack("Mark as not delivered", store, "SalesInvoices", () => store.SetInvoiceDelivered(onCredit, false));
+store.SetInvoiceDelivered(onCredit, false);
+MatchesRestart("Mark as not delivered", store);
+var other = store.Customers.First(c => c != buyer && c.IsLoyaltyEnrolled);
+MustRollBack("Change customer", store, "SalesInvoices", () => store.ChangeInvoiceCustomer(onCredit, other));
+store.ChangeInvoiceCustomer(onCredit, other);
+MatchesRestart("Change customer", store);
+
+var coupon = store.HiddenTable(StoreData.HiddenTables.Coupons).First(c => c.Text("CouponStatus") == "Active").Text("CouponNumber");
+SavedInvoice WithCoupon() => store.SaveInvoice(InvoiceNo(), Bill(), 0, "", drawer, "Cash", DateTime.Now, coupon: new CouponUse(coupon, 5));
+foreach (var table in new[] { "SetUpTableRows", "CashRegisters", "DocumentNumberSeries" })
+    MustRollBack("Sale with a coupon", store, table, () => WithCoupon());
+WithCoupon();
+Check("Sale with a coupon: one use counted", store.CouponUsage(store.FindCoupon(coupon)!).Count == 1);
+MatchesRestart("Sale with a coupon", store);
+MustRollBack("Pay Now", store, "SetUpTableRows", () => PayNow());
+
+var bill = store.HoldInvoice(Bill(), buyer.Name, "", drawer.Name, null);
+MatchesRestart("Hold invoice", store);
+MustRollBack("Hold invoice", store, "InvoiceItems", () => store.HoldInvoice(Bill(), "", "", drawer.Name, null));
+store.RemoveHeldInvoice(bill);
+MatchesRestart("Pick held invoice", store);
+
+SavedEstimate Quote() => store.SaveEstimate(store.PeekEstimateNumber(store.Locations[0]), Bill(), 0, buyer.Name, drawer, DateTime.Now);
+MustRollBack("Save estimate", store, "InvoiceItems", () => Quote());
+var quote = Quote();
+MatchesRestart("Save estimate", store);
+MustRollBack("Convert estimate", store, "StockTransactions", () => store.ConvertEstimate(quote, drawer, DateTime.Now));
+store.ConvertEstimate(quote, drawer, DateTime.Now);
+Check("Convert estimate: the estimate is gone", !store.Estimates.Contains(quote));
+MatchesRestart("Convert estimate", store);
+
+var clock = System.Diagnostics.Stopwatch.StartNew();
+for (var n = 0; n < 20; n++) Express();
+Console.WriteLine($"      a sale of 3 lines takes {clock.ElapsedMilliseconds / 20.0:0.#} ms");
+MatchesRestart("20 sales", store);
 
 Console.WriteLine(failures == 0 ? "ALL PASS" : $"{failures} FAILED");
 return failures == 0 ? 0 : 1;

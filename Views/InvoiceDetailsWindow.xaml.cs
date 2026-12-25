@@ -207,7 +207,7 @@ public partial class InvoiceDetailsWindow : DialogBase
     {
         try
         {
-            _invoice.SetDelivered(delivered);
+            _store.SetInvoiceDelivered(_invoice, delivered);
         }
         catch (InvalidOperationException ex)
         {

@@ -234,8 +234,13 @@ public static class SetUpListSpecs
             .Tile("sim_delivered", "Mark As Delivered", needsRow: true, run: (v, r) =>
             {
                 if (r!.Date("DeliveryDate") is not null) { MessageWindow.ShowInfo(v.Owner, "Deliveries", $"{r.Text("InvNumber")} is already delivered."); return; }
+                try
+                {
+                    if (v.Store.Invoices.FirstOrDefault(i => i.Number == r.Text("InvNumber")) is { } invoice)
+                        v.Store.SetInvoiceDelivered(invoice, true);
+                }
+                catch (InvalidOperationException ex) { MessageWindow.ShowWarning(v.Owner, "Deliveries", ex.Message); return; }
                 r["DeliveryDate"] = DateTime.Now;
-                v.Store.Invoices.FirstOrDefault(i => i.Number == r.Text("InvNumber"))?.SetDelivered(true);
                 v.Store.LogEvent("DELIVERY", "Mark As Delivered", $"Invoice {r.Text("InvNumber")} delivered.");
             });
         s.Col("Inv Number", "InvNumber", 140, readOnly: true).Col("Date", "Date", 150, format: DT, readOnly: true, edit: null)

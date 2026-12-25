@@ -460,7 +460,7 @@ public partial class SalesInvoiceManagerWindow : DialogBase
                 : "Please Select Record to Mark as Not Delivered."))
             return;
         if (SelectedInvoice is not { IsCanceled: false } invoice) return;
-        Try(() => invoice.SetDelivered(delivered));
+        Try(() => Store.SetInvoiceDelivered(invoice, delivered));
         Reload();
     }
 
@@ -528,10 +528,7 @@ public partial class SalesInvoiceManagerWindow : DialogBase
         if (!MessageWindow.Confirm(this, "Receive Payment",
                 $"{customer.Name} owes {Format(total)} on {due.Count} invoice(s): {string.Join(", ", due.Select(i => i.Number))}.\n" +
                 $"Receive {Format(total)} in cash into cash register {register.Name}?")) return;
-        Try(() =>
-        {
-            foreach (var invoice in due) Store.ReceivePayment(invoice, invoice.PendingAmount, register, DateTime.Now);
-        });
+        Try(() => Store.ReceivePendingPayments(due, register, DateTime.Now));
         Reload();
     }
 
@@ -652,7 +649,7 @@ public partial class SalesInvoiceManagerWindow : DialogBase
         if (SelectedInvoice is not { IsCanceled: false } invoice) return;
         var picker = new CustomerManagerWindow(Store) { Owner = this };
         if (picker.ShowDialog() != true || picker.Picked is not { } customer) return;
-        Try(() => invoice.SetCustomer(customer));
+        Try(() => Store.ChangeInvoiceCustomer(invoice, customer));
         Reload();
     }
 

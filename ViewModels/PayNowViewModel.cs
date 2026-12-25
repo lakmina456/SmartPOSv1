@@ -147,7 +147,12 @@ public sealed class PayNowViewModel : ObservableObject
             Error = "Invoice Quantity is zero.";
             return false;
         }
-        EstimateResult = _billing.CommitEstimate(print);
+        try { EstimateResult = _billing.CommitEstimate(print); }
+        catch (InvalidOperationException ex)
+        {
+            Error = ex.Message;
+            return false;
+        }
         return true;
     }
 

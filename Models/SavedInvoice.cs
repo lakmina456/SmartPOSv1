@@ -120,7 +120,7 @@ public sealed class SavedInvoice
         IsDelivered = delivered;
     }
 
-    /// <summary>Change Customer tile on Sales Invoice Manager (in-memory until DB).</summary>
+    /// <summary>Change Customer tile on Sales Invoice Manager. Call it through StoreData, which also saves it.</summary>
     public void SetCustomer(Customer? customer)
     {
         if (IsCanceled) throw new InvalidOperationException($"Invoice {Number} is canceled.");
@@ -133,6 +133,21 @@ public sealed class SavedInvoice
     {
         _customerInfo = customer;
         if (customer is not null) Customer = customer.Name;
+    }
+
+    /// <summary>Copies what can change after saving; the returned action puts it back (a posting that failed).</summary>
+    public Action CaptureForUndo()
+    {
+        var payments = _payments.ToList();
+        var returned = _returned.ToArray();
+        var (canceled, canceledAt, delivered, info, customer) = (IsCanceled, CanceledAt, IsDelivered, _customerInfo, Customer);
+        return () =>
+        {
+            _payments.Clear();
+            _payments.AddRange(payments);
+            returned.CopyTo(_returned, 0);
+            (IsCanceled, CanceledAt, IsDelivered, _customerInfo, Customer) = (canceled, canceledAt, delivered, info, customer);
+        };
     }
 
     /// <summary>Net selling price per unit of a line, after its item and invoice discounts.</summary>

@@ -12,6 +12,9 @@ public interface ISetupMiscRepository
     Task<SetupMiscSnapshot> LoadAllAsync(CancellationToken cancellationToken = default);
 
     Task ReplaceAllAsync(SetupMiscSnapshot snapshot, CancellationToken cancellationToken = default);
+
+    /// <summary>Rewrites the rows of one Set-Up table.</summary>
+    Task ReplaceTableAsync(string tableName, IReadOnlyList<SetUpRecord> rows, CancellationToken cancellationToken = default);
 }
 
 public sealed record SetupMiscSnapshot(
@@ -231,19 +234,7 @@ public sealed class SetupMiscRepository(IDbConnectionFactory factory) : ISetupMi
         }
 
         foreach (var (tableName, rows) in snapshot.Tables)
-        {
-            for (var i = 0; i < rows.Count; i++)
-            {
-                await using var cmd = uow.Connection.CreateCommand();
-                cmd.Transaction = uow.Transaction;
-                cmd.CommandText = "INSERT INTO dbo.SetUpTableRows (TableName, RowIndex, RowXml) VALUES (@t,@i,@xml)";
-                SqlUtil.Add(cmd, "@t", tableName);
-                SqlUtil.Add(cmd, "@i", i);
-                SqlUtil.Add(cmd, "@xml", ToXml(rows[i]));
-                cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
-                await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
-            }
-        }
+            await InsertRowsAsync(uow, tableName, rows, cancellationToken).ConfigureAwait(false);
 
         foreach (var (tableName, next) in snapshot.Numbers)
         {
@@ -287,6 +278,36 @@ public sealed class SetupMiscRepository(IDbConnectionFactory factory) : ISetupMi
             await InsertExtra("CardSlipStatus", key, value, "", 0, 0, 0).ConfigureAwait(false);
 
         await uow.CommitAsync(cancellationToken).ConfigureAwait(false);
+    }
+
+    public async Task ReplaceTableAsync(string tableName, IReadOnlyList<SetUpRecord> rows, CancellationToken cancellationToken = default)
+    {
+        await using var uow = await UnitOfWork.BeginAsync(factory, cancellationToken).ConfigureAwait(false);
+        await using (var del = uow.Connection.CreateCommand())
+        {
+            del.Transaction = uow.Transaction;
+            del.CommandText = "DELETE FROM dbo.SetUpTableRows WHERE TableName = @t";
+            SqlUtil.Add(del, "@t", tableName);
+            del.CommandTimeout = factory.Options.CommandTimeoutSeconds;
+            await del.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+        }
+        await InsertRowsAsync(uow, tableName, rows, cancellationToken).ConfigureAwait(false);
+        await uow.CommitAsync(cancellationToken).ConfigureAwait(false);
+    }
+
+    private async Task InsertRowsAsync(UnitOfWork uow, string tableName, IReadOnlyList<SetUpRecord> rows, CancellationToken cancellationToken)
+    {
+        for (var i = 0; i < rows.Count; i++)
+        {
+            await using var cmd = uow.Connection.CreateCommand();
+            cmd.Transaction = uow.Transaction;
+            cmd.CommandText = "INSERT INTO dbo.SetUpTableRows (TableName, RowIndex, RowXml) VALUES (@t,@i,@xml)";
+            SqlUtil.Add(cmd, "@t", tableName);
+            SqlUtil.Add(cmd, "@i", i);
+            SqlUtil.Add(cmd, "@xml", ToXml(rows[i]));
+            cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
+            await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+        }
     }
 
     internal static string ToXml(SetUpRecord row)

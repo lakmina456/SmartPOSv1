@@ -241,9 +241,10 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
 
     public async Task SyncDocumentSeriesAsync(string prefix, int nextInvoice, int nextEstimate, CancellationToken cancellationToken = default)
     {
-        await using var connection = await factory.CreateOpenConnectionAsync(cancellationToken).ConfigureAwait(false);
-        await UpsertSeriesAsync(connection, null, "SalesInvoice", prefix, nextInvoice, cancellationToken).ConfigureAwait(false);
-        await UpsertSeriesAsync(connection, null, "Estimate", prefix, nextEstimate, cancellationToken).ConfigureAwait(false);
+        await using var uow = await UnitOfWork.BeginAsync(factory, cancellationToken).ConfigureAwait(false);
+        await UpsertSeriesAsync(uow, "SalesInvoice", prefix, nextInvoice, cancellationToken).ConfigureAwait(false);
+        await UpsertSeriesAsync(uow, "Estimate", prefix, nextEstimate, cancellationToken).ConfigureAwait(false);
+        await uow.CommitAsync(cancellationToken).ConfigureAwait(false);
     }
 
     private async Task InsertSalesAsync(UnitOfWork uow, SavedInvoice invoice, CancellationToken cancellationToken)
@@ -436,11 +437,10 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
     }
 
     private static async Task UpsertSeriesAsync(
-        SqlConnection connection, SqlTransaction? transaction, string series, string prefix, int nextValue,
-        CancellationToken cancellationToken)
+        UnitOfWork uow, string series, string prefix, int nextValue, CancellationToken cancellationToken)
     {
-        await using var cmd = connection.CreateCommand();
-        cmd.Transaction = transaction;
+        await using var cmd = uow.Connection.CreateCommand();
+        cmd.Transaction = uow.Transaction;
         cmd.CommandText = """
             IF EXISTS (SELECT 1 FROM dbo.DocumentNumberSeries WHERE Series = @s AND Prefix = @p)
                 UPDATE dbo.DocumentNumberSeries SET NextValue = @n, ModificationDate = SYSUTCDATETIME()

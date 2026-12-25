@@ -19,7 +19,7 @@ public sealed record LoyaltyRedemptionSetting(decimal PointsForOneStoreCredit, d
 /// reference database (database_schema.xlsx, tbl_DYN_*), so the list pages and billing read the same rows. The sample
 /// rows are made the first time any of these tables is asked for, so StoreData's own seed does not change.
 /// <para>Billing uses the methods under "Billing API" (gift card payment, coupons, loyalty, round off, exchange,
-/// CR sessions, penalties). Each one is in memory only, like the rest of this build.</para>
+/// CR sessions, penalties). Gift card payments and coupon uses are saved with their document; the rest is in memory only.</para>
 /// </summary>
 public sealed partial class StoreData
 {
@@ -103,6 +103,7 @@ public sealed partial class StoreData
         card["GiftCardBalance"] = check.Balance - amount;
         card["IsDeletable"] = false;
         AddGiftCardHistory(card, at, "Used", -amount, documentNumber, "");
+        PersistTables(HiddenTables.GiftCards, HiddenTables.GiftCardHistory);
     }
 
     /// <summary>Puts money back on a gift card (a cancelled invoice, a sales return refunded as Issue GiftCard).</summary>
@@ -111,6 +112,7 @@ public sealed partial class StoreData
         var card = FindGiftCard(number) ?? throw new InvalidOperationException($"Gift card number {number.Trim()} is not found.");
         card["GiftCardBalance"] = card.Number("GiftCardBalance") + amount;
         AddGiftCardHistory(card, at, "Refunded", amount, documentNumber, "");
+        PersistTables(HiddenTables.GiftCards, HiddenTables.GiftCardHistory);
     }
 
     /// <summary>A new gift card code that is not used yet (the Get Code button of Issue Gift Card).</summary>
@@ -241,6 +243,7 @@ public sealed partial class StoreData
         if (coupon.Number("AllowedUseCount") > 0 && coupon.Number("ActualUsedCount") >= coupon.Number("AllowedUseCount")) coupon["CouponStatus"] = "Used";
         AddRow(HiddenTables.CouponUsage, ("CouponNumber", coupon.Text("CouponNumber")), ("UseDate", at), ("DiscountAmount", discountAmount),
             ("SalesInvoice", invoiceNumber));
+        PersistTables(HiddenTables.Coupons, HiddenTables.CouponUsage);
     }
 
     public IReadOnlyList<SetUpRecord> CouponUsage(SetUpRecord coupon) =>
@@ -332,15 +335,16 @@ public sealed partial class StoreData
         return Math.Round(rounded - total, 2);
     }
 
-    /// <summary>Keeps a round off (tbl_DYN_RoundOffs: date, amount, narration, and the customer, supplier or employee).</summary>
-    public SetUpRecord RecordRoundOff(DateTime at, decimal amount, string narration, string partyType = "", string partyName = "", string documentNumber = "") =>
-        AddRow(HiddenTables.RoundOffs, ("Date", at), ("Amount", amount), ("NarrationText", narration), ("PartyType", partyType),
-            ("PartyName", partyName), ("DocumentNumber", documentNumber), ("Source", "Manual"));
-
-    /// <summary>Round offs kept here plus those already on GRNs and sales returns (they keep their own amounts).</summary>
+    /// <summary>
+    /// Round offs of invoices, GRNs and sales returns, which keep their own amounts, plus the rows of the table itself
+    /// (tbl_DYN_RoundOffs; earlier versions also wrote a row there for each invoice).
+    /// </summary>
     public IEnumerable<SetUpRecord> RoundOffRows()
     {
         var rows = new List<SetUpRecord>(HiddenTable(HiddenTables.RoundOffs));
+        var recorded = rows.Select(r => r.Text("DocumentNumber")).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        foreach (var invoice in Invoices.Where(i => i.RoundOff != 0 && !recorded.Contains(i.Number)))
+            rows.Add(Derived(invoice.SavedAt, invoice.RoundOff, $"Round off on Sales Invoice {invoice.Number}", "Customer", invoice.Customer, invoice.Number, "Sales Invoice"));
         foreach (var grn in Grns.Where(g => g.RoundOff != 0 && g.Status == GrnStatus.Saved))
             rows.Add(Derived(grn.Date, grn.RoundOff, $"Round off on GRN {grn.Number}", "Supplier", grn.Supplier?.Name ?? "", grn.Number, "GRN"));
         foreach (var ret in Returns.Where(r => r.RoundOff != 0))

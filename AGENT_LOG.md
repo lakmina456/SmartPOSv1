@@ -32,7 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-25, E-105.
+Last updated: 2026-12-25, E-106.
+
+- **Phase 3 sales documents (E-106):** Express Pay, Pay Now, hold / pick held, cancel, delete, estimates (save, delete, convert), receiving a pending amount, delivery status and change of customer go through `StoreData.Post`. A saved invoice that the work changes must be named in `changedInvoices`. Next: sales returns, customer receipts (Receive Payment), cash transfers, stock documents. FA entries are not posted yet.
 
 - **Phase 3 posting core started (E-105):** purchase documents (GRN save / hold / draft / edit / delete, supplier payments) are saved whole or not at all through `StoreData.Post` (`Services/StoreData.Posting.cs`) and `UnitOfWork.BeginShared`. Next: put sales, returns, received payments, cash transfers and stock documents through `Post` too (extend `CaptureForUndo` with what they change) and keep their document series in the same transaction, as `PersistPurchaseSeries` does. FA entries are not posted yet.
 
@@ -99,7 +101,7 @@ Last updated: 2026-12-25, E-105.
 
 Ordered by value. Remove a line when it is done, and mention it in your entry.
 
-- **Posting core, next documents (E-105):** a sales invoice, return, receipt, cash transfer or stock document still writes stock, document and register in separate transactions, so a failure half-way leaves a part of it.
+- **Posting core, next documents (E-105):** (sales invoices done in E-106) a sales return, customer receipt, cash transfer or stock document still writes stock, document and register in separate transactions, so a failure half-way leaves a part of it.
 0. **Database Phase 3 wrap:** Optional: fix locations to 2 shops. Full WPF SyncMasters still probe-only; commit Phase 3 when user asks. Original tables are present unprefixed and empty; app persist is still the SmartPOS 0001–0013 tables unless the user asks to switch.
 1. **Post-E-039 QA (cont):** pixel compare vs HDPOS / screenshots; remaining Set-Up modules not sample-walked; SIM print tiles; Pay Now print path.
 2. **UI Wave A (cont):** visual re-QA 01–08; SIM Edit load-to-billing later. Items/GRN PO/template/batch-expiry depth still deferred.
@@ -211,6 +213,26 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-106  2026-12-25  Claude Code (Opus 5.6)  Phase 3: sales documents saved whole or not at all
+- **Found (reproduced on a copy database):** a failure in any part of Express Pay or Pay Now left stock, cash or the
+  invoice changed. Lost at a restart: gift card balances and coupon uses, the delivery status and the customer changed in
+  Sales Invoice Manager. Loyalty points were worked out before the loyalty settings were loaded. A deleted last invoice
+  gave its number out again after a restart.
+- **Done:** all sales saves, cancels and deletes run in `StoreData.Post`; `CaptureForUndo` also covers invoices, estimates,
+  held bills, customers, gift cards and coupons (`SavedInvoice.CaptureForUndo`). The coupon is recorded inside the save
+  (`CouponUse`), not after it. `SetupMiscRepository.ReplaceTableAsync` writes one Set-Up table. Invoice and estimate
+  numbers are kept in the same transaction. New `ConvertEstimate`, `ReceivePendingPayments`, `SetInvoiceDelivered`,
+  `ChangeInvoiceCustomer`. Billing shows an `Error` box when a save fails and keeps the bill. Round Offs lists an
+  invoice's round off from the invoice itself, so there is no second row to keep in step.
+- **Checked:** build 0/0; `tools/posting-probe` 171 of 171 on a copy (a 3-line sale takes about 6 ms). In the windows, on
+  the copy: Express Pay, Pay Now and Hold each with a forced failure (nothing changed, bill kept), then again without it;
+  the held bill was picked up after a restart. Working database equal to its backup; copy dropped, connection restored.
+  Read-only look at the working database: no invoice was saved twice under one number, and there are no cash transfers.
+- **Not checked:** cancel, delete, estimates, delivery, change of customer and coupons in their windows (probe only);
+  printing; two PCs at the same time; whether an estimate was replaced in the past (estimates leave no other trace).
+- **Known limits:** deleting many invoices by condition is whole per invoice, not for the whole list. When Pay Now fails
+  the bill stays, but the payment has to be typed again.
 
 ### E-105  2026-12-25  Claude Code (Opus 5.6)  Phase 3: purchase documents saved whole or not at all; document numbers not reused
 - **Found (reproduced on a copy database):** a failure half-way through a GRN save left stock, batches, cash and payments
