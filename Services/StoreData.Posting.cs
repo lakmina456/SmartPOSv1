@@ -46,12 +46,13 @@ public sealed partial class StoreData
         Post(failure, () => { work(); return true; }, changedInvoices);
 
     /// <summary>
-    /// Copies what purchase and sales documents change and returns the action that puts it back. The same Grn, Supplier,
-    /// SavedInvoice, Customer and CashRegisterInfo objects stay in use, because open windows hold them.
+    /// Copies what the documents change and returns the action that puts it back. The same Grn, Supplier, SavedInvoice,
+    /// Customer, CustomerReceipt, StockDocument and CashRegisterInfo objects stay in use, because open windows hold them.
     /// </summary>
     private Action CaptureForUndo(SavedInvoice[] changedInvoices)
     {
         var undoSales = CaptureSales(changedInvoices);
+        var undoOthers = CaptureReturnsReceiptsAndTransfers();
         var undoCatalog = _catalog.CaptureForUndo();
         var registers = CaptureRegisterMoney();
         var suppliers = Suppliers.Select(s => (Supplier: s, s.AdvanceAmount, s.OtherPendingAmount)).ToList();
@@ -61,6 +62,7 @@ public sealed partial class StoreData
         return () =>
         {
             undoSales();
+            undoOthers();
             undoCatalog();
             registers();
             foreach (var (supplier, advance, other) in suppliers)
@@ -101,15 +103,56 @@ public sealed partial class StoreData
             }
             (NextInvoiceNumber, NextEstimateNumber) = (nextInvoice, nextEstimate);
         };
-
-        static void Restore<T>(List<T> list, IEnumerable<T> before)
-        {
-            list.Clear();
-            list.AddRange(before);
-        }
     }
 
-    /// <summary>Set-Up tables that a sale changes: the gift cards that pay and the coupon that was used.</summary>
+    private Action CaptureReturnsReceiptsAndTransfers()
+    {
+        var returns = Returns.ToList();
+        var receipts = Receipts.Select(r => (Receipt: r, r.CanceledAt)).ToList();
+        var transfers = CashTransfers.ToList();
+        var documents = StockDocuments.Select(d => (Document: d, d.IsContainerTransfer, d.DriverName)).ToList();
+        var events = Table("event_logs").ToList();
+        var numbers = (_nextReturnNo, _nextReceiptNo, _nextTransferNo, _nextStockTransferNo, _nextStockCorrectionNo);
+        return () =>
+        {
+            Restore(Returns, returns);
+            foreach (var (receipt, canceledAt) in receipts) receipt.CanceledAt = canceledAt;
+            Restore(Receipts, receipts.Select(r => r.Receipt));
+            Restore(CashTransfers, transfers);
+            foreach (var (document, container, driver) in documents)
+                (document.IsContainerTransfer, document.DriverName) = (container, driver);
+            Restore(StockDocuments, documents.Select(d => d.Document));
+            Restore(Table("event_logs"), events);
+            (_nextReturnNo, _nextReceiptNo, _nextTransferNo, _nextStockTransferNo, _nextStockCorrectionNo) = numbers;
+        };
+    }
+
+    private static void Restore<T>(List<T> list, IEnumerable<T> before)
+    {
+        list.Clear();
+        list.AddRange(before);
+    }
+
+    /// <summary>
+    /// Keeps the next numbers of a document type with the document, so the number of a deleted last one is not given out
+    /// again after a restart.
+    /// </summary>
+    private void PersistSeries(Func<DatabaseSession, string, Task> save)
+    {
+        if (_seeding) return;
+        var session = DatabaseSession.Current;
+        if (session is null) return;
+        try { save(session, Locations[0].DocumentPrefix).GetAwaiter().GetResult(); }
+        catch (Exception ex) { throw new InvalidOperationException("Could not save the document numbers to the database.\n" + ex.Message, ex); }
+    }
+
+    private void PersistSalesSeries() => PersistSeries((db, prefix) => db.Invoices.SyncDocumentSeriesAsync(prefix, NextInvoiceNumber, NextEstimateNumber));
+    private void PersistPurchaseSeries() => PersistSeries((db, prefix) => db.Purchases.SyncPurchaseSeriesAsync(prefix, _nextGrnNo, _nextSupplierPaymentNo));
+    private void PersistReturnSeries() => PersistSeries((db, prefix) => db.SalesReturns.SyncReturnSeriesAsync(prefix, _nextReturnNo));
+    private void PersistReceiptSeries() => PersistSeries((db, prefix) => db.ReceivedPayments.SyncReceiptSeriesAsync(prefix, _nextReceiptNo));
+    private void PersistStockSeries() => PersistSeries((db, prefix) => db.Stock.SyncStockSeriesAsync(prefix, _nextStockTransferNo, _nextStockCorrectionNo));
+
+    /// <summary>Set-Up tables that a sale or return changes: gift cards and the coupon that was used.</summary>
     private static readonly string[] SalesTables =
         [HiddenTables.GiftCards, HiddenTables.GiftCardHistory, HiddenTables.Coupons, HiddenTables.CouponUsage];
 

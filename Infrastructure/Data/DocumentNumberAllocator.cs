@@ -43,4 +43,24 @@ public static class DocumentNumberAllocator
         cmd.Parameters.AddWithValue("@prefix", prefix);
         return Convert.ToInt64(cmd.ExecuteScalar());
     }
+
+    /// <summary>Keeps the next number of a series, in the transaction of the document that used the last one.</summary>
+    public static async Task SetNextAsync(UnitOfWork uow, string series, string prefix, int next, int commandTimeout,
+        CancellationToken cancellationToken)
+    {
+        await using var cmd = uow.Connection.CreateCommand();
+        cmd.Transaction = uow.Transaction;
+        cmd.CommandText = """
+            IF EXISTS (SELECT 1 FROM dbo.DocumentNumberSeries WHERE Series = @s AND Prefix = @p)
+                UPDATE dbo.DocumentNumberSeries SET NextValue = @n, ModificationDate = SYSUTCDATETIME()
+                WHERE Series = @s AND Prefix = @p;
+            ELSE
+                INSERT INTO dbo.DocumentNumberSeries (Series, Prefix, NextValue) VALUES (@s, @p, @n);
+            """;
+        SqlUtil.Add(cmd, "@s", series);
+        SqlUtil.Add(cmd, "@p", prefix);
+        SqlUtil.Add(cmd, "@n", Math.Max(1, next));
+        cmd.CommandTimeout = commandTimeout;
+        await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+    }
 }

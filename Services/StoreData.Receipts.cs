@@ -40,7 +40,12 @@ public sealed partial class StoreData
     /// into (cash, card slips, cheques, food coupons), store credit or advance used is given back, and an advance made
     /// from the returnable balance is taken back. The receipt stays in the list as Canceled.
     /// </summary>
-    public void CancelReceipt(CustomerReceipt receipt)
+    public void CancelReceipt(CustomerReceipt receipt) =>
+        Post("Could not cancel the receive payment.", () => CancelReceiptCore(receipt), InvoicesOf(receipt));
+
+    private static SavedInvoice[] InvoicesOf(CustomerReceipt receipt) => receipt.Allocations.Select(a => a.Invoice).Distinct().ToArray();
+
+    private void CancelReceiptCore(CustomerReceipt receipt)
     {
         if (receipt.CanceledAt is not null) throw new InvalidOperationException($"Receive payment {receipt.Number} is already canceled.");
         Reverse(receipt);
@@ -50,18 +55,18 @@ public sealed partial class StoreData
     }
 
     /// <summary>Delete Receive Payment: as Cancel, then the receipt leaves the list.</summary>
-    public void DeleteReceipt(CustomerReceipt receipt)
+    public void DeleteReceipt(CustomerReceipt receipt) => Post("Could not delete the receive payment.", () =>
     {
         if (receipt.CanceledAt is null) Reverse(receipt);
         Receipts.Remove(receipt);
         PersistAfterReceiptReverse(receipt);
         PersistDeleteReceipt(receipt.Number);
-    }
+        PersistReceiptSeries();
+    }, InvoicesOf(receipt));
 
     private void PersistAfterReceiptReverse(CustomerReceipt receipt)
     {
-        foreach (var invoice in receipt.Allocations.Select(a => a.Invoice).Distinct())
-            PersistInvoice(invoice);
+        foreach (var invoice in InvoicesOf(receipt)) PersistInvoice(invoice);
         PersistRegisterState(receipt.Register);
         PersistCustomer(receipt.Customer);
     }
@@ -86,7 +91,7 @@ public sealed partial class StoreData
 
     private void Reverse(CustomerReceipt receipt)
     {
-        foreach (var invoice in receipt.Allocations.Select(a => a.Invoice).Distinct())
+        foreach (var invoice in InvoicesOf(receipt))
             invoice.RemovePayments(p => p.ReceiptNumber == receipt.Number);
         var register = receipt.Register;
         foreach (var tender in receipt.Tenders)

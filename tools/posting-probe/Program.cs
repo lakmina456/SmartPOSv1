@@ -1,4 +1,4 @@
-// Checks that a purchase or sales document is saved whole or not at all. Runs only on a COPY of the SmartPOS database:
+// Checks that a purchase, sales, cash or stock document is saved whole or not at all. Runs only on a COPY of the SmartPOS database:
 //   dotnet run --project tools/posting-probe -- <copy database name>
 // Each check compares three things: the store in memory, the tables, and a second store loaded from the tables (a restart).
 using System.Globalization;
@@ -40,7 +40,9 @@ string Tables()
     // Row ids and time stamps change when a row is written again with the same values, so they are left out.
     foreach (var t in new[] { "Items", "ItemBatchs", "StockTransactions", "Grns", "GrnItems", "SupplierPayments",
                  "SupplierPaymentAllocations", "Suppliers", "CashRegisters", "CreditCardSlips", "DocumentNumberSeries",
-                 "SalesInvoices", "InvoiceItems", "InvoicePayments", "Customers", "SetUpTableRows" })
+                 "SalesInvoices", "InvoiceItems", "InvoicePayments", "Customers", "SetUpTableRows", "SalesReturns", "SalesReturnItems",
+                 "ReceivedPayments", "ReceivedPaymentTenders", "ReceivedPaymentAllocations", "StockDocuments", "StockDocumentItems",
+                 "CashTransfers", "CashTransferSlips" })
     {
         using var cols = new SqlCommand($"SELECT STUFF((SELECT ',' + QUOTENAME(name) FROM sys.columns WHERE object_id = OBJECT_ID('dbo.{t}') " +
             "AND is_identity = 0 AND name NOT IN ('ModificationDate','CreationDate','Id') ORDER BY column_id FOR XML PATH('')),1,1,'')", c);
@@ -70,7 +72,13 @@ string Memory(StoreData s, bool counters = true)
     lines.AddRange(s.Customers.Select(c => $"customer {c.Code} {c.StoreCredit:0.##} {c.AdvanceAmount:0.##} {c.LoyaltyPoints:0.##}").Order());
     foreach (var t in new[] { StoreData.HiddenTables.GiftCards, StoreData.HiddenTables.GiftCardHistory, StoreData.HiddenTables.Coupons, StoreData.HiddenTables.CouponUsage })
         lines.AddRange(s.HiddenTable(t).Select(x => $"{t} " + string.Join(";", x.Keys.Order().Select(k => $"{k}={x.Text(k)}"))).Order());
-    if (counters) lines.Add($"next {s.NextGrnNumber} {s.NextSupplierPaymentNumber} {s.NextInvoiceNumber} {s.NextEstimateNumber}");
+    lines.AddRange(s.Returns.Select(x => $"return {x.Number} {x.ReturnAmount:0.##} {x.RefundMode} {x.InvoiceNumber} {x.Customer} {x.GiftCardNumber}").Order());
+    lines.AddRange(s.Receipts.Select(x => $"receipt {x.Number} {x.CustomerName} {x.Amount:0.##} {x.PaymentMode} {x.InvoiceNumbers} {x.Returnable:0.##} {x.CanceledAt is null}").Order());
+    lines.AddRange(s.CashTransfers.Select(x => $"cash transfer {x.Number} {x.FromRegister} {x.ToRegister} {x.Amount:0.##}").Order());
+    lines.AddRange(s.StockDocuments.Select(x => $"stock document {x.Number} {x.Type} {x.Status} {x.FromWarehouse} {x.ToWarehouse} {x.DriverName} {x.TotalQuantity:0.###}").Order());
+    lines.AddRange(s.Table("event_logs").Select(x => $"event {x.Text("EventCode")} {x.Text("Narration")}").Order());
+    if (counters) lines.Add($"next {s.NextGrnNumber} {s.NextSupplierPaymentNumber} {s.NextInvoiceNumber} {s.NextEstimateNumber} " +
+        $"{s.NextReturnNumber} {s.NextReceiptNumber} {s.NextStockTransferNumber} {s.NextStockCorrectionNumber} {s.PeekTransferNumber(s.Locations[0])}");
     return string.Join("\n", lines);
 }
 
@@ -335,6 +343,154 @@ var clock = System.Diagnostics.Stopwatch.StartNew();
 for (var n = 0; n < 20; n++) Express();
 Console.WriteLine($"      a sale of 3 lines takes {clock.ElapsedMilliseconds / 20.0:0.#} ms");
 MatchesRestart("20 sales", store);
+
+// ================= Sales returns =================
+
+second = store.FindRegister(second.Name)!;
+var source = Express(buyer.Name);
+SalesReturnRecord Return(string refund, decimal quantity, bool withInvoice = true)
+{
+    var line = source.Lines[0].Clone();
+    line.Quantity = quantity;
+    return store.SaveReturn(new SalesReturnRecord
+    {
+        Number = store.PeekReturnNumber(store.Locations[0]), Date = DateTime.Now, Invoice = withInvoice ? source : null,
+        Items = [new ReturnedItem(line, withInvoice ? 0 : -1)], RefundMode = refund, CashRegister = drawer.Name,
+        BusinessLocation = store.Locations[0].ShopName, Warehouse = store.DefaultWarehouseOf(store.Locations[0]).Name,
+        Customer = buyer.Name, CustomerInfo = buyer,
+    }, drawer);
+}
+
+foreach (var table in new[] { "SalesReturns", "SalesReturnItems", "StockTransactions", "InvoiceItems", "Customers", "CashRegisters" })
+    MustRollBack("Sales return", store, table, () => Return("Return Cash", 1));
+MustRollBack("Sales return on a gift card", store, "CashRegisters", () => Return("Issue GiftCard", 1));
+var (returnStock, returnCash) = (catalog.FindByCode("T00071")!.Stock, drawer.Cash);
+var cashReturn = Return("Return Cash", 1);
+Check("Sales return: stock up 1, cash down by the refund", catalog.FindByCode("T00071")!.Stock == returnStock + 1 && drawer.Cash == returnCash - cashReturn.ReturnAmount);
+MatchesRestart("Sales return", store);
+MustRollBack("Delete sales return", store, "CashRegisters", () => store.DeleteReturn(cashReturn));
+foreach (var refund in new[] { "Issue StoreCredit", "Save Advance Amount", "Issue GiftCard" })
+{
+    var other1 = Return(refund, 1);
+    MatchesRestart($"Sales return, {refund}", store);
+    MustRollBack($"Delete sales return, {refund}", store, "StockTransactions", () => store.DeleteReturn(other1));
+    store.DeleteReturn(other1);
+    MatchesRestart($"Delete sales return, {refund}", store);
+}
+var nextReturn = store.NextReturnNumber;
+store.DeleteReturn(cashReturn);
+Check("Delete sales return: stock and cash as before", catalog.FindByCode("T00071")!.Stock == returnStock && drawer.Cash == returnCash);
+MatchesRestart("Delete sales return", store);
+Check("Delete the last sales return: its number is not given out again after a restart", Load().NextReturnNumber == nextReturn);
+
+// ================= Customer receipts =================
+
+SavedInvoice Owing() => store.SaveInvoice(InvoiceNo(), Bill(), 0, buyer.Name, drawer, "Credit", DateTime.Now);
+var (dueOne, dueTwo) = (Owing(), Owing());
+CustomerReceipt Receive()
+{
+    var now = DateTime.Now;
+    store.ReceiveCustomerPayment(buyer, [(dueOne, dueOne.PendingAmount), (dueTwo, 50)],
+    [
+        new(now, 20, "Card") { ApprovalNumber = "RECEIPT" }, new(now, 10, "Cheque") { ChequeNumber = "2", BankName = "Probe" },
+        new(now, 5, "Store Credit"), new(now, 5, "Advance Amount"), new(now, 10, "Gift Card") { GiftCardNumber = giftCard },
+        new(now, dueOne.PendingAmount + 50 - 50 + 7, "Cash"),
+    ], drawer, now, 7, false);
+    return store.Receipts[^1];
+}
+
+foreach (var table in new[] { "ReceivedPayments", "ReceivedPaymentTenders", "ReceivedPaymentAllocations", "InvoicePayments", "SetUpTableRows", "CashRegisters", "CreditCardSlips", "Customers" })
+    MustRollBack("Receive payment", store, table, () => Receive());
+var receiptGift = store.FindGiftCard(giftCard)!.Number("GiftCardBalance");
+var receiptCash = drawer.Cash;
+var receipt = Receive();
+Check("Receive payment: first invoice paid, 50 on the second", dueOne.PendingAmount == 0 && dueTwo.PaidAmount == 50);
+MatchesRestart("Receive payment", store);
+MustRollBack("Cancel receive payment", store, "Customers", () => store.CancelReceipt(receipt));
+MustRollBack("Cancel receive payment", store, "ReceivedPayments", () => store.CancelReceipt(receipt));
+store.CancelReceipt(receipt);
+Check("Cancel receive payment: invoices pending, cash and gift card as before",
+    dueOne.PaidAmount == 0 && dueTwo.PaidAmount == 0 && drawer.Cash == receiptCash && store.FindGiftCard(giftCard)!.Number("GiftCardBalance") == receiptGift);
+MatchesRestart("Cancel receive payment", store);
+var receiptAgain = Receive();
+MustRollBack("Delete receive payment", store, "CashRegisters", () => store.DeleteReceipt(receiptAgain));
+var nextReceipt = store.NextReceiptNumber;
+store.DeleteReceipt(receiptAgain);
+MatchesRestart("Delete receive payment", store);
+Check("Delete the last receive payment: its number is not given out again after a restart", Load().NextReceiptNumber == nextReceipt);
+
+// ================= Cash transfers =================
+
+drawer.CardSlips.Add(new CardSlip("TRANSFER", DateTime.Now, 33));
+store.PersistRegisterState(drawer);
+CardSlip Slip() => drawer.CardSlips.First(x => x.ApprovalNumber == "TRANSFER");
+foreach (var table in new[] { "CashTransfers", "CashTransferSlips", "CashRegisters", "CreditCardSlips" })
+    MustRollBack("Cash transfer", store, table, () => store.SaveCashTransfer(drawer, second, 12, [Slip()]));
+var (fromCash, toCash) = (drawer.Cash, second.Cash);
+store.SaveCashTransfer(drawer, second, 12, [Slip()]);
+Check("Cash transfer: 12 and the slip moved", drawer.Cash == fromCash - 12 && second.Cash == toCash + 12 && second.CardSlips.Any(x => x.ApprovalNumber == "TRANSFER"));
+MatchesRestart("Cash transfer", store);
+
+// ================= Stock documents =================
+
+var shop = store.Locations[0];
+var main = store.DefaultWarehouseOf(shop).Name;
+Check("The shop has a stock correction warehouse", store.CorrectionWarehouseOf(shop).Name == shop.ShopName + "-Stock Correction");
+if (!store.Warehouses.Any(w => !w.IsDefault && !w.IsUsedForStockCorrection))
+    store.SaveWarehouse(new Warehouse { Name = "Probe Warehouse", Location = shop }, null, "");
+var spare = store.Warehouses.First(w => !w.IsDefault && !w.IsUsedForStockCorrection).Name;
+var correction = store.Warehouses.First(w => w.IsUsedForStockCorrection).Name;
+StockDocument Draft(StockDocumentType type, StockDocumentStatus status, decimal quantity, string? number = null) => new()
+{
+    Number = number ?? (type == StockDocumentType.StockTransfer ? store.PeekStockTransferNumber(shop) : store.PeekStockCorrectionNumber(shop)),
+    Type = type, Date = DateTime.Now, BusinessLocation = shop.ShopName, FromWarehouse = main,
+    ToWarehouse = type == StockDocumentType.StockTransfer ? spare : correction, Status = status,
+    Lines = [new StockDocumentLine(catalog.FindByCode("T00071")!, quantity, 0), new StockDocumentLine(catalog.FindByCode("T00076")!, quantity, 0)],
+};
+StockDocument Transfer(StockDocumentStatus status, string? number = null) => store.SaveStockTransfer(Draft(StockDocumentType.StockTransfer, status, 2, number));
+
+foreach (var table in new[] { "StockDocuments", "StockDocumentItems", "StockTransactions" })
+    MustRollBack("Stock transfer", store, table, () => Transfer(StockDocumentStatus.Saved));
+var spareStock = catalog.StockIn("T00071", spare);
+Transfer(StockDocumentStatus.Saved);
+Check("Stock transfer: 2 more in the other warehouse", catalog.StockIn("T00071", spare) == spareStock + 2);
+MatchesRestart("Stock transfer", store);
+var heldTransfer = Transfer(StockDocumentStatus.Held);
+MatchesRestart("Hold stock transfer", store);
+MustRollBack("Save the held stock transfer", store, "StockTransactions", () => Transfer(StockDocumentStatus.Saved, heldTransfer.Number));
+Transfer(StockDocumentStatus.Saved, heldTransfer.Number);
+MatchesRestart("Save the held stock transfer", store);
+heldTransfer = Transfer(StockDocumentStatus.Held);
+MustRollBack("Container transfer", store, "StockDocuments", () => store.SetStockDocumentDriver(heldTransfer, true, "Driver"));
+store.SetStockDocumentDriver(heldTransfer, true, "Driver");
+MatchesRestart("Container transfer", store);
+var nextTransfer = store.NextStockTransferNumber;
+store.DeleteStockDocument(heldTransfer);
+MatchesRestart("Delete held stock transfer", store);
+Check("Delete the last stock transfer: its number is not given out again after a restart", Load().NextStockTransferNumber == nextTransfer);
+
+foreach (var table in new[] { "StockDocuments", "StockTransactions", "Items" })
+    MustRollBack("Stock correction", store, table, () => store.SaveStockCorrection(Draft(StockDocumentType.StockCorrection, StockDocumentStatus.Saved, 7)));
+store.SaveStockCorrection(Draft(StockDocumentType.StockCorrection, StockDocumentStatus.Saved, 7));
+Check("Stock correction: 7 counted, 7 in stock", catalog.StockIn("T00071", main) == 7);
+MatchesRestart("Stock correction", store);
+
+NumberSurvives("Sales return", s => s.Returns.Count, s => s.SaveReturn(new SalesReturnRecord
+{
+    Number = s.PeekReturnNumber(s.Locations[0]), Date = DateTime.Now, Items = [new ReturnedItem(new InvoiceLine(s.Catalog.FindByCode("T00071")!, 1), -1)],
+    RefundMode = "Return Cash", CashRegister = s.Locations[0].Registers[0].Name,
+}, s.Locations[0].Registers[0]).Number);
+NumberSurvives("Receive payment", s => s.Receipts.Count, s =>
+{
+    var customer = s.Customers.First(c => s.PendingInvoicesOf(c).Any(i => i.PendingAmount > 5));
+    return s.ReceiveCustomerPayment(customer, [(s.PendingInvoicesOf(customer).First(i => i.PendingAmount > 5), 1)],
+        [new InvoicePayment(DateTime.Now, 1, "Cash")], s.Locations[0].Registers[0], DateTime.Now, 0, false);
+});
+NumberSurvives("Stock transfer", s => s.StockDocuments.Count, s => s.SaveStockTransfer(new StockDocument
+{
+    Number = s.PeekStockTransferNumber(s.Locations[0]), Type = StockDocumentType.StockTransfer, Date = DateTime.Now, BusinessLocation = shop.ShopName,
+    FromWarehouse = main, ToWarehouse = spare, Lines = [new StockDocumentLine(s.Catalog.FindByCode("T00071")!, 1, 0)],
+}).Number);
 
 Console.WriteLine(failures == 0 ? "ALL PASS" : $"{failures} FAILED");
 return failures == 0 ? 0 : 1;

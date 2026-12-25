@@ -101,8 +101,11 @@ public sealed class ReceivePaymentManagerView : RecordManagerView
         if (!MessageWindow.Confirm(Owner, "Delete Receive Payment",
                 $"Delete {r.Number} ({r.Amount:N2} from {r.CustomerName})?" + (r.CanceledAt is null ? " Its invoices become pending again." : "")))
             return;
-        Store.DeleteReceipt(r);
-        Store.LogEvent("RECEIVE_PAYMENT", "Delete Receive Payment", $"{r.Number} ({r.Amount:N2}) deleted.");
+        Try("Delete Receive Payment", () =>
+        {
+            Store.DeleteReceipt(r);
+            Store.LogEvent("RECEIVE_PAYMENT", "Delete Receive Payment", $"{r.Number} ({r.Amount:N2}) deleted.");
+        });
         Reload();
     }
 
@@ -115,8 +118,17 @@ public sealed class ReceivePaymentManagerView : RecordManagerView
         }
         if (!MessageWindow.Confirm(Owner, "Cancel Receive Payment", $"Cancel {r.Number} ({r.Amount:N2} from {r.CustomerName})? Its invoices become pending again."))
             return;
-        Store.CancelReceipt(r);
-        Store.LogEvent("RECEIVE_PAYMENT", "Cancel Receive Payment", $"{r.Number} ({r.Amount:N2}) canceled.");
+        Try("Cancel Receive Payment", () =>
+        {
+            Store.CancelReceipt(r);
+            Store.LogEvent("RECEIVE_PAYMENT", "Cancel Receive Payment", $"{r.Number} ({r.Amount:N2}) canceled.");
+        });
         Reload(r);
+    }
+
+    private void Try(string title, Action action)
+    {
+        try { action(); }
+        catch (InvalidOperationException ex) { MessageWindow.ShowWarning(Owner, title, ex.Message); }
     }
 }

@@ -157,8 +157,8 @@ public sealed class TransferStockView : RecordManagerView
                 new DetailField("driver", "Driver Name", doc.DriverName) { BoxWidth = 200 }),
         ]) { Owner = Owner };
         if (form.ShowDialog() != true) return;
-        doc.IsContainerTransfer = form.Checked("container");
-        doc.DriverName = form.Text("driver");
+        try { Store.SetStockDocumentDriver(doc, form.Checked("container"), form.Text("driver")); }
+        catch (InvalidOperationException ex) { MessageWindow.ShowWarning(Owner, "Container Transfer", ex.Message); }
         Reload(doc);
     }
 

@@ -358,29 +358,11 @@ public sealed class GrnRepository(IDbConnectionFactory factory) : IGrnRepository
     public async Task SyncPurchaseSeriesAsync(string prefix, int nextGrn, int nextPayment, CancellationToken cancellationToken = default)
     {
         await using var uow = await UnitOfWork.BeginAsync(factory, cancellationToken).ConfigureAwait(false);
-        await UpsertSeriesAsync(uow, "Grn", prefix, nextGrn, cancellationToken).ConfigureAwait(false);
-        await UpsertSeriesAsync(uow, "SupplierPayment", prefix, nextPayment, cancellationToken).ConfigureAwait(false);
+        await DocumentNumberAllocator.SetNextAsync(uow, "Grn", prefix, nextGrn, factory.Options.CommandTimeoutSeconds, cancellationToken)
+            .ConfigureAwait(false);
+        await DocumentNumberAllocator.SetNextAsync(uow, "SupplierPayment", prefix, nextPayment, factory.Options.CommandTimeoutSeconds, cancellationToken)
+            .ConfigureAwait(false);
         await uow.CommitAsync(cancellationToken).ConfigureAwait(false);
-    }
-
-    private static async Task UpsertSeriesAsync(
-        UnitOfWork uow, string series, string prefix, int next,
-        CancellationToken cancellationToken)
-    {
-        await using var cmd = uow.Connection.CreateCommand();
-        cmd.Transaction = uow.Transaction;
-        cmd.CommandText = """
-            IF EXISTS (SELECT 1 FROM dbo.DocumentNumberSeries WHERE Series = @s AND Prefix = @p)
-                UPDATE dbo.DocumentNumberSeries SET NextValue = @n, ModificationDate = SYSUTCDATETIME()
-                WHERE Series = @s AND Prefix = @p;
-            ELSE
-                INSERT INTO dbo.DocumentNumberSeries (Series, Prefix, NextValue) VALUES (@s, @p, @n);
-            """;
-        SqlUtil.Add(cmd, "@s", series);
-        SqlUtil.Add(cmd, "@p", prefix);
-        SqlUtil.Add(cmd, "@n", Math.Max(1, next));
-        cmd.CommandTimeout = 60;
-        await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
     }
 
     private async Task InsertSupplierAsync(UnitOfWork uow, Supplier supplier, CancellationToken cancellationToken)

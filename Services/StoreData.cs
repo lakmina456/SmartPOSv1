@@ -292,7 +292,13 @@ public sealed partial class StoreData
     /// </summary>
     public string ReceiveCustomerPayment(Customer customer, IReadOnlyList<(SavedInvoice Invoice, decimal Amount)> allocations,
         IReadOnlyList<InvoicePayment> tenders, CashRegisterInfo register, DateTime at, decimal returnable, bool returnableAsAdvance,
-        string note = "")
+        string note = "") =>
+        Post("Could not save the payment.", () => ReceiveCustomerPaymentCore(customer, allocations, tenders, register, at, returnable,
+            returnableAsAdvance, note), [.. allocations.Select(a => a.Invoice)]);
+
+    private string ReceiveCustomerPaymentCore(Customer customer, IReadOnlyList<(SavedInvoice Invoice, decimal Amount)> allocations,
+        IReadOnlyList<InvoicePayment> tenders, CashRegisterInfo register, DateTime at, decimal returnable, bool returnableAsAdvance,
+        string note)
     {
         var receipt = TakeReceiptNumber(register.Location);
         foreach (var tender in tenders.Where(t => t.Mode == "Gift Card" && t.GiftCardNumber.Length > 0))
@@ -320,6 +326,7 @@ public sealed partial class StoreData
         PersistRegisterState(register);
         PersistCustomer(customer);
         PersistReceipt(saved);
+        PersistReceiptSeries();
         return receipt;
     }
 
@@ -328,7 +335,12 @@ public sealed partial class StoreData
         Invoices.Where(i => i.CustomerInfo == customer && i.PendingAmount > 0).OrderBy(i => i.SavedAt).ToList();
 
     /// <summary>Saves a sales return: marks the items returned on the invoice and pays the refund out.</summary>
-    public SalesReturnRecord SaveReturn(SalesReturnRecord draft, CashRegisterInfo register)
+    public SalesReturnRecord SaveReturn(SalesReturnRecord draft, CashRegisterInfo register) =>
+        Post("Could not save the sales return.", () => SaveReturnCore(draft, register), InvoiceOf(draft));
+
+    private static SavedInvoice[] InvoiceOf(SalesReturnRecord record) => record.Invoice is { } invoice ? [invoice] : [];
+
+    private SalesReturnRecord SaveReturnCore(SalesReturnRecord draft, CashRegisterInfo register)
     {
         if (draft.Invoice is { } invoice)
             foreach (var item in draft.Items.Where(i => i.SourceIndex >= 0)) invoice.RecordReturn(item.SourceIndex, item.Line.Quantity);
@@ -340,11 +352,15 @@ public sealed partial class StoreData
         if (draft.Invoice is { } savedInvoice) PersistInvoice(savedInvoice);
         if (draft.CustomerInfo is { } cust) PersistCustomer(cust);
         PersistRegisterState(register);
+        PersistReturnSeries();
         return draft;
     }
 
     /// <summary>Deletes a saved sales return: the items go back on the invoice and the refund is taken back.</summary>
-    public void DeleteReturn(SalesReturnRecord record)
+    public void DeleteReturn(SalesReturnRecord record) =>
+        Post("Could not delete the sales return.", () => DeleteReturnCore(record), InvoiceOf(record));
+
+    private void DeleteReturnCore(SalesReturnRecord record)
     {
         if (record.IsStoreCreditRefund && record.CustomerInfo is { } customer && customer.StoreCredit < record.ReturnAmount)
             throw new InvalidOperationException(
@@ -365,6 +381,7 @@ public sealed partial class StoreData
         if (record.Invoice is { } savedInvoice) PersistInvoice(savedInvoice);
         if (record.CustomerInfo is { } cust) PersistCustomer(cust);
         if (register is not null) PersistRegisterState(register);
+        PersistReturnSeries();
     }
 
     private void PersistReturn(SalesReturnRecord record)
@@ -398,7 +415,10 @@ public sealed partial class StoreData
                     record.BusinessLocation.Length > 0 ? record.BusinessLocation : Locations[0].ShopName, record.Date, null, record.Number);
             }
             else if (FindGiftCard(record.GiftCardNumber) is { } issued)
+            {
                 HiddenTable(HiddenTables.GiftCards).Remove(issued);
+                PersistTables(HiddenTables.GiftCards);
+            }
             return;
         }
         if (record.IsCashRefund)
@@ -610,20 +630,6 @@ public sealed partial class StoreData
         PersistDeleteDocument(invoice.Number);
         if (register is not null) PersistRegisterState(register);
         PersistSalesSeries();
-    }
-
-    /// <summary>Keeps the next invoice and estimate numbers, so a deleted last number is not given out again after a restart.</summary>
-    private void PersistSalesSeries()
-    {
-        if (_seeding) return;
-        var session = DatabaseSession.Current;
-        if (session is null) return;
-        try
-        {
-            session.Invoices.SyncDocumentSeriesAsync(Locations[0].DocumentPrefix, NextInvoiceNumber, NextEstimateNumber)
-                .GetAwaiter().GetResult();
-        }
-        catch (Exception ex) { throw new InvalidOperationException("Could not save the document numbers to the database.\n" + ex.Message, ex); }
     }
 
     private void PersistInvoice(SavedInvoice invoice)

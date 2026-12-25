@@ -114,7 +114,10 @@ public sealed partial class StoreData
     /// Saves a warehouse to warehouse transfer (0075-0080). Saved: each line moves out of the From warehouse and into
     /// the To warehouse (the item's total stock stays the same). Held: kept for later, no stock moves.
     /// </summary>
-    public StockDocument SaveStockTransfer(StockDocument draft)
+    public StockDocument SaveStockTransfer(StockDocument draft) =>
+        Post("Could not save the stock transfer.", () => SaveStockTransferCore(draft));
+
+    private StockDocument SaveStockTransferCore(StockDocument draft)
     {
         if (draft.FromWarehouse.Length == 0 || draft.ToWarehouse.Length == 0)
             throw new InvalidOperationException("Warehouse not found.");
@@ -142,7 +145,10 @@ public sealed partial class StoreData
     /// counted warehouse, and the opposite goes to the location's stock correction warehouse, so the item's stock
     /// becomes the actual stock counted.
     /// </summary>
-    public StockDocument SaveStockCorrection(StockDocument draft)
+    public StockDocument SaveStockCorrection(StockDocument draft) =>
+        Post("Could not save the stock correction.", () => SaveStockCorrectionCore(draft));
+
+    private StockDocument SaveStockCorrectionCore(StockDocument draft)
     {
         if (draft.Lines.Count == 0) throw new InvalidOperationException("Add at least one item to correct.");
         if (draft.FromWarehouse.Length == 0 || draft.ToWarehouse.Length == 0) throw new InvalidOperationException("Warehouse not found.");
@@ -194,6 +200,7 @@ public sealed partial class StoreData
         StockDocuments.Add(saved);
         if (saved.Status == StockDocumentStatus.Held)
             PersistStockDocument(saved);
+        PersistStockSeries();
         return saved;
     }
 
@@ -202,9 +209,21 @@ public sealed partial class StoreData
     {
         if (document.Status == StockDocumentStatus.Saved)
             throw new InvalidOperationException($"{document.Number} is saved and has moved stock, so it cannot be deleted.");
-        StockDocuments.Remove(document);
-        PersistDeleteStockDocument(document.Number);
+        Post("Could not delete the stock document.", () =>
+        {
+            StockDocuments.Remove(document);
+            PersistDeleteStockDocument(document.Number);
+        });
     }
+
+    /// <summary>Container Transfer (Transfer Stock): the driver who takes the goods.</summary>
+    public void SetStockDocumentDriver(StockDocument document, bool isContainerTransfer, string driverName) =>
+        Post("Could not save the container transfer.", () =>
+        {
+            document.IsContainerTransfer = isContainerTransfer;
+            document.DriverName = driverName;
+            PersistStockDocument(document);
+        });
 
     private void PersistStockDocument(StockDocument document)
     {
@@ -336,7 +355,10 @@ public sealed partial class StoreData
     /// slips from one register to another and records it, so both registers' transaction lists show it (0082).
     /// Returns the transfer document number.
     /// </summary>
-    public string SaveCashTransfer(CashRegisterInfo from, CashRegisterInfo to, decimal cash, IReadOnlyList<CardSlip> slips)
+    public string SaveCashTransfer(CashRegisterInfo from, CashRegisterInfo to, decimal cash, IReadOnlyList<CardSlip> slips) =>
+        Post("Could not save the cash transfer.", () => SaveCashTransferCore(from, to, cash, slips));
+
+    private string SaveCashTransferCore(CashRegisterInfo from, CashRegisterInfo to, decimal cash, IReadOnlyList<CardSlip> slips)
     {
         if (ReferenceEquals(from, to)) throw new InvalidOperationException("Cash cannot be transferred to the same cash register.");
         if (cash < 0) throw new InvalidOperationException("The cash amount cannot be negative.");

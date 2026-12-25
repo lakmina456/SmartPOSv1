@@ -746,7 +746,7 @@ public sealed class SalesReturnViewModel : ObservableObject
         }
 
         var refundCaption = RefundModeCaption(_refundMode);
-        var record = _store.SaveReturn(new SalesReturnRecord
+        var draft = new SalesReturnRecord
         {
             Number = ReturnNumber,
             Date = ReturnDate.Date == DateTime.Today ? DateTime.Now : ReturnDate,
@@ -766,7 +766,14 @@ public sealed class SalesReturnViewModel : ObservableObject
             FreightCharge = FreightCharge,
             PackingCharge = PackingCharge,
             AdditionalTax = AdditionalTaxAmount,
-        }, _register);
+        };
+        SalesReturnRecord record;
+        try { record = _store.SaveReturn(draft, _register); }
+        catch (InvalidOperationException ex)
+        {
+            _dialogs.Ask("Error", ex.Message, MessageKind.Error, 0, "OK");
+            return false;
+        }
         SavedRecord = record;
         var printed = print && PrintReturn(record);
         SavedMessage = $"Sales return {record.Number} saved: {GrandTotal:N2} ({refundCaption})." +

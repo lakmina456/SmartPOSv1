@@ -313,6 +313,9 @@ public static class MasterDataSync
         store.Locations.AddRange(locations);
         store.Warehouses.Clear();
         store.Warehouses.AddRange(warehouses);
+        // Every location needs its stock correction warehouse; a database without the row could not open Stock Correction.
+        foreach (var location in locations.Where(l => !warehouses.Any(w => w.Location == l && w.IsUsedForStockCorrection)))
+            store.Warehouses.Add(new Warehouse { Name = location.ShopName + "-Stock Correction", Location = location, IsUsedForStockCorrection = true });
         if (store.Locations.Count > 0)
             store.Catalog.DefaultWarehouse = store.Locations[0].DefaultWarehouse.Length > 0
                 ? store.Locations[0].DefaultWarehouse

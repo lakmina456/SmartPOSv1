@@ -161,19 +161,10 @@ public sealed class SalesReturnRepository(IDbConnectionFactory factory) : ISales
 
     public async Task SyncReturnSeriesAsync(string prefix, int nextReturn, CancellationToken cancellationToken = default)
     {
-        await using var connection = await factory.CreateOpenConnectionAsync(cancellationToken).ConfigureAwait(false);
-        await using var cmd = connection.CreateCommand();
-        cmd.CommandText = """
-            IF EXISTS (SELECT 1 FROM dbo.DocumentNumberSeries WHERE Series = N'SalesReturn' AND Prefix = @p)
-                UPDATE dbo.DocumentNumberSeries SET NextValue = @n, ModificationDate = SYSUTCDATETIME()
-                WHERE Series = N'SalesReturn' AND Prefix = @p;
-            ELSE
-                INSERT INTO dbo.DocumentNumberSeries (Series, Prefix, NextValue) VALUES (N'SalesReturn', @p, @n);
-            """;
-        SqlUtil.Add(cmd, "@p", prefix);
-        SqlUtil.Add(cmd, "@n", Math.Max(1, nextReturn));
-        cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
-        await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+        await using var uow = await UnitOfWork.BeginAsync(factory, cancellationToken).ConfigureAwait(false);
+        await DocumentNumberAllocator.SetNextAsync(uow, "SalesReturn", prefix, nextReturn, factory.Options.CommandTimeoutSeconds, cancellationToken)
+            .ConfigureAwait(false);
+        await uow.CommitAsync(cancellationToken).ConfigureAwait(false);
     }
 
     private async Task InsertAsync(UnitOfWork uow, SalesReturnRecord record, CancellationToken cancellationToken)

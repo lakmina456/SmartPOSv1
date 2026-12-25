@@ -373,20 +373,6 @@ public sealed partial class StoreData
         catch (Exception ex) { throw new InvalidOperationException("Could not delete the supplier payment from the database.\n" + ex.Message, ex); }
     }
 
-    /// <summary>Keeps the next GRN and supplier payment numbers, so a restart does not offer a used number again.</summary>
-    private void PersistPurchaseSeries()
-    {
-        if (_seeding) return;
-        var session = DatabaseSession.Current;
-        if (session is null) return;
-        try
-        {
-            session.Purchases.SyncPurchaseSeriesAsync(Locations[0].DocumentPrefix, _nextGrnNo, _nextSupplierPaymentNo)
-                .GetAwaiter().GetResult();
-        }
-        catch (Exception ex) { throw new InvalidOperationException("Could not save the document numbers to the database.\n" + ex.Message, ex); }
-    }
-
     public string NextSupplierCode() =>
         $"S{Suppliers.Select(x => int.TryParse(x.Code.TrimStart('S'), out var n) ? n : 0).DefaultIfEmpty(0).Max() + 1:00000}";
 

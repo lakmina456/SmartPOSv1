@@ -185,8 +185,17 @@ public sealed class ReceivePaymentViewModel : ObservableObject
         var allocations = Rows.Where(r => r.IsSelected && r.AdjustedAmount > 0).Select(r => (r.Invoice, r.AdjustedAmount)).ToList();
         var returnable = Payment.ReturnableBalance;
         var tenders = Payment.BuildTenders(DateTime.Now);
-        var receipt = _store.ReceiveCustomerPayment(customer, allocations, tenders, _register, DateTime.Now,
-            returnable, SaveReturnableAsAdvance && returnable > 0, Note.Trim());
+        string receipt;
+        try
+        {
+            receipt = _store.ReceiveCustomerPayment(customer, allocations, tenders, _register, DateTime.Now,
+                returnable, SaveReturnableAsAdvance && returnable > 0, Note.Trim());
+        }
+        catch (InvalidOperationException ex)
+        {
+            Error = ex.Message;
+            return false;
+        }
         var received = allocations.Sum(a => a.AdjustedAmount);
         var printed = print && PrintReceipt(receipt, customer.Name, allocations, tenders, returnable);
         SavedMessage = $"Payment {receipt} saved: {received:N2} received from {customer.Name}" +

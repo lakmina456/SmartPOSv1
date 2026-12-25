@@ -242,8 +242,10 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
     public async Task SyncDocumentSeriesAsync(string prefix, int nextInvoice, int nextEstimate, CancellationToken cancellationToken = default)
     {
         await using var uow = await UnitOfWork.BeginAsync(factory, cancellationToken).ConfigureAwait(false);
-        await UpsertSeriesAsync(uow, "SalesInvoice", prefix, nextInvoice, cancellationToken).ConfigureAwait(false);
-        await UpsertSeriesAsync(uow, "Estimate", prefix, nextEstimate, cancellationToken).ConfigureAwait(false);
+        await DocumentNumberAllocator.SetNextAsync(uow, "SalesInvoice", prefix, nextInvoice, factory.Options.CommandTimeoutSeconds, cancellationToken)
+            .ConfigureAwait(false);
+        await DocumentNumberAllocator.SetNextAsync(uow, "Estimate", prefix, nextEstimate, factory.Options.CommandTimeoutSeconds, cancellationToken)
+            .ConfigureAwait(false);
         await uow.CommitAsync(cancellationToken).ConfigureAwait(false);
     }
 
@@ -434,25 +436,6 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
         cmd.CommandTimeout = 60;
         var value = await cmd.ExecuteScalarAsync(cancellationToken).ConfigureAwait(false);
         return value is null or DBNull ? 0 : Convert.ToInt64(value);
-    }
-
-    private static async Task UpsertSeriesAsync(
-        UnitOfWork uow, string series, string prefix, int nextValue, CancellationToken cancellationToken)
-    {
-        await using var cmd = uow.Connection.CreateCommand();
-        cmd.Transaction = uow.Transaction;
-        cmd.CommandText = """
-            IF EXISTS (SELECT 1 FROM dbo.DocumentNumberSeries WHERE Series = @s AND Prefix = @p)
-                UPDATE dbo.DocumentNumberSeries SET NextValue = @n, ModificationDate = SYSUTCDATETIME()
-                WHERE Series = @s AND Prefix = @p;
-            ELSE
-                INSERT INTO dbo.DocumentNumberSeries (Series, Prefix, NextValue) VALUES (@s, @p, @n);
-            """;
-        SqlUtil.Add(cmd, "@s", series);
-        SqlUtil.Add(cmd, "@p", prefix);
-        SqlUtil.Add(cmd, "@n", Math.Max(1, nextValue));
-        cmd.CommandTimeout = 60;
-        await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
     }
 
     private async Task ExecAsync(UnitOfWork uow, string sql, CancellationToken cancellationToken)
