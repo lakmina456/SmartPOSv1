@@ -65,8 +65,7 @@ public sealed class PayNowViewModel : ObservableObject
         });
         DenominationCalculatorCommand = new RelayCommand(() =>
         {
-            var current = decimal.TryParse(Payment.CashText, out var cash) ? cash : 0;
-            if (_dialogs.CountDenominations(current) is { } counted)
+            if (_dialogs.CountDenominations() is { } counted)
                 Payment.CashText = counted.ToString("0.00", System.Globalization.CultureInfo.CurrentCulture);
         });
     }

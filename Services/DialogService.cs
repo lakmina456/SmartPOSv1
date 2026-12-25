@@ -124,9 +124,9 @@ public sealed class DialogService
     }
 
     /// <summary>Currency Denominations as Pay Now's Denomination Calculator; the counted total, or null on Cancel.</summary>
-    public decimal? CountDenominations(decimal initial)
+    public decimal? CountDenominations()
     {
-        var dialog = new CurrencyDenominationsWindow(initial);
+        var dialog = new CurrencyDenominationsWindow();
         return ShowModal(dialog) == true ? dialog.Total : null;
     }
 

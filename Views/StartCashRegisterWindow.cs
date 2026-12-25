@@ -2,91 +2,101 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using SmartPOSv1.Infrastructure;
 
 namespace SmartPOSv1.Views;
 
 /// <summary>
-/// Start Cash Register (tutorial D684 p3): Cash Register (read-only), Add Opening Balance, the Select Denomination link with the
-/// counts beside it, Save, Cancel. Save returns the amount; the caller moves it from the main (master) cash register.
+/// Start Cash Register (live original D2-020, live_parity/D2-020/original_start.png): Cash Register (read-only), Add
+/// Opening Balance, the Select Denomination link with the counts beside it ("..." before any count), Save and Cancel.
+/// Client 454 x 124 at the original's control positions. Built in code, so it has no XAML file.
 /// </summary>
 public sealed class StartCashRegisterWindow : DialogBase
 {
+    private const string NoCounts = "...";
+
     private readonly TextBox _amount;
     private readonly TextBlock _denominations;
+    private IReadOnlyList<int>? _counts;
 
     public StartCashRegisterWindow(string registerName)
     {
         Title = "Start Cash Register";
-        Width = 500;
-        SizeToContent = SizeToContent.Height;
-        ResizeMode = ResizeMode.NoResize;
+        FontSize = 11;
+        Background = Brushes.White;
 
-        var grid = new Grid { Margin = new Thickness(14, 12, 14, 6) };
-        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(170) });
-        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        for (var i = 0; i < 3; i++) grid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(26) });
+        var canvas = new Canvas { Width = 454, Height = 124, Background = Brushes.White };
+        Label(canvas, "Cash Register :", 11);
+        At(canvas, new TextBlock { Text = registerName }, 167, 11);
+        Label(canvas, "Add Opening Balance :", 34);
+        _amount = new TextBox { Width = 98, Height = 20, Text = Money(0) };
+        _amount.SetResourceReference(StyleProperty, "WinNumberBox");
+        AmountEntry.Attach(_amount, decimals: true);
+        // As in the original: the box shows "300" while it has the focus and "300.00" after it.
+        _amount.GotKeyboardFocus += (_, _) =>
+        {
+            _amount.Text = Entered.ToString("0.##", CultureInfo.CurrentCulture);
+            _amount.SelectAll();
+        };
+        _amount.LostKeyboardFocus += (_, _) => _amount.Text = Money(Entered);
+        At(canvas, _amount, 167, 31);
 
-        Add(grid, 0, 0, Label("Cash Register :"));
-        Add(grid, 0, 1, new TextBlock { Text = registerName, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6, 0, 0, 0) });
-        Add(grid, 1, 0, Label("Add Opening Balance :"));
-        _amount = new TextBox { Width = 105, Height = 20, HorizontalAlignment = HorizontalAlignment.Left, TextAlignment = TextAlignment.Right, Margin = new Thickness(6, 0, 0, 0) };
-        _amount.SetResourceReference(StyleProperty, "EntryTextBox");
-        Add(grid, 1, 1, _amount);
-
-        var link = new Button { Content = "Select Denomination :", HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center };
+        var link = new Button { Content = "Select Denomination :" };
         link.SetResourceReference(StyleProperty, "LinkButton");
         link.Click += (_, _) => PickDenominations();
-        Add(grid, 2, 0, link);
-        _denominations = new TextBlock { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6, 0, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis };
-        Add(grid, 2, 1, _denominations);
+        Canvas.SetRight(link, 454 - 154);
+        Canvas.SetTop(link, 58);
+        canvas.Children.Add(link);
+        _denominations = new TextBlock { Text = NoCounts, Width = 280, TextTrimming = TextTrimming.CharacterEllipsis };
+        At(canvas, _denominations, 167, 58);
 
-        var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(14, 6, 14, 12) };
-        var save = new Button { Content = "Save", MinWidth = 90, Margin = new Thickness(0, 0, 6, 0) };
-        save.SetResourceReference(StyleProperty, "DialogButton");
+        var save = new Button { Content = "Save", Width = 81, Height = 24 };
+        save.SetResourceReference(StyleProperty, "GreenBevelButton");
         save.Click += Accept_Click;
-        var cancel = new Button { Content = "Cancel", MinWidth = 90, IsCancel = true };
-        cancel.SetResourceReference(StyleProperty, "DialogButton");
-        buttons.Children.Add(save);
-        buttons.Children.Add(cancel);
+        At(canvas, save, 273, 91);
+        var cancel = new Button { Content = "Cancel", Width = 81, Height = 24, IsCancel = true };
+        cancel.SetResourceReference(StyleProperty, "GreenBevelButton");
+        At(canvas, cancel, 360, 91);
 
-        var root = new StackPanel();
-        root.Children.Add(grid);
-        root.Children.Add(buttons);
-        Content = root;
+        Content = canvas;
         Loaded += (_, _) => { _amount.Focus(); _amount.SelectAll(); };
     }
 
     public decimal Amount { get; private set; }
 
+    private decimal Entered => TryParseAmount(_amount.Text, out var amount) ? Math.Round(amount, 2, MidpointRounding.AwayFromZero) : 0;
+
+    /// <summary>The counts are kept, so the link opens again with them. A typed amount does not change them.</summary>
     private void PickDenominations()
     {
-        var dialog = new CurrencyDenominationsWindow { Owner = this };
+        var dialog = new CurrencyDenominationsWindow(_counts) { Owner = this };
         if (dialog.ShowDialog() != true) return;
-        _amount.Text = dialog.Total.ToString("0.00", CultureInfo.CurrentCulture);
-        _denominations.Text = dialog.Summary;
-        _denominations.ToolTip = dialog.Summary;
+        _counts = dialog.Counts;
+        _amount.Text = Money(dialog.Total);
+        _denominations.Text = dialog.Summary.Length > 0 ? dialog.Summary : NoCounts;
+        _denominations.ToolTip = dialog.Summary.Length > 0 ? dialog.Summary : null;
     }
 
     protected override void Accept()
     {
-        var text = _amount.Text.Trim();
-        if (!decimal.TryParse(text.Length == 0 ? "0" : text, NumberStyles.Number, CultureInfo.CurrentCulture, out var amount) || amount < 0)
-        {
-            MessageWindow.ShowInfo(this, "Information", "Enter an opening balance of 0 or more.");
-            _amount.Focus();
-            _amount.SelectAll();
-            return;
-        }
-        Amount = amount;
+        Amount = Entered;
         DialogResult = true;
     }
 
-    private static TextBlock Label(string text) => new() { Text = text, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center };
+    private static string Money(decimal value) => value.ToString("0.00", CultureInfo.CurrentCulture);
 
-    private static void Add(Grid grid, int row, int column, UIElement child)
+    private static void Label(Canvas canvas, string text, double y)
     {
-        Grid.SetRow(child, row);
-        Grid.SetColumn(child, column);
-        grid.Children.Add(child);
+        var label = new TextBlock { Text = text };
+        Canvas.SetRight(label, 454 - 154);
+        Canvas.SetTop(label, y);
+        canvas.Children.Add(label);
+    }
+
+    private static void At(Canvas canvas, UIElement element, double x, double y)
+    {
+        Canvas.SetLeft(element, x);
+        Canvas.SetTop(element, y);
+        canvas.Children.Add(element);
     }
 }

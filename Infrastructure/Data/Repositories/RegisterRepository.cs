@@ -85,7 +85,7 @@ public sealed class RegisterRepository(IDbConnectionFactory factory) : IRegister
         {
             cmd.CommandText = """
                 SELECT BusinessLocationId, Name, Prefix, Login, Cash, ChequeCount, ChequeAmount, FoodCouponAmount,
-                       IsInUse, IsAdjustment, IsLimitedItem
+                       IsInUse, IsAdjustment, IsLimitedItem, IsMaster
                 FROM dbo.CashRegisters ORDER BY SortOrder, Name
                 """;
             cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
@@ -107,6 +107,7 @@ public sealed class RegisterRepository(IDbConnectionFactory factory) : IRegister
                     IsInUse = SqlUtil.Bit(reader, 8),
                     IsAdjustment = SqlUtil.Bit(reader, 9),
                     IsLimitedItem = SqlUtil.Bit(reader, 10),
+                    IsMaster = SqlUtil.Bit(reader, 11),
                 });
             }
         }
@@ -210,8 +211,8 @@ public sealed class RegisterRepository(IDbConnectionFactory factory) : IRegister
                 cmd.CommandText = """
                     INSERT INTO dbo.CashRegisters
                     (BusinessLocationId, Name, Prefix, Login, Cash, ChequeCount, ChequeAmount, FoodCouponAmount,
-                     IsInUse, IsAdjustment, IsLimitedItem, SortOrder)
-                    VALUES (@lid,@name,@pfx,@login,@cash,@cc,@ca,@fc,@use,@adj,@lim,@ord)
+                     IsInUse, IsAdjustment, IsLimitedItem, IsMaster, SortOrder)
+                    VALUES (@lid,@name,@pfx,@login,@cash,@cc,@ca,@fc,@use,@adj,@lim,@mas,@ord)
                     """;
                 SqlUtil.Add(cmd, "@lid", id);
                 SqlUtil.Add(cmd, "@name", reg.Name);
@@ -224,6 +225,7 @@ public sealed class RegisterRepository(IDbConnectionFactory factory) : IRegister
                 SqlUtil.Add(cmd, "@use", reg.IsInUse);
                 SqlUtil.Add(cmd, "@adj", reg.IsAdjustment);
                 SqlUtil.Add(cmd, "@lim", reg.IsLimitedItem);
+                SqlUtil.Add(cmd, "@mas", reg.IsMaster);
                 SqlUtil.Add(cmd, "@ord", regOrder++);
                 cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
                 await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);

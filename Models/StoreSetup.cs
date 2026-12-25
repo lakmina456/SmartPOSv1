@@ -89,6 +89,9 @@ public sealed class CashRegisterInfo
     public string Login { get; set; } = "";
     /// <summary>An adjustment register only takes adjustments (Show Adjusted Cash Register).</summary>
     public bool IsAdjustment { get; set; }
+    /// <summary>The location's master cash register: Start Cash Register takes the opening balance from it. Set by hand
+    /// (Is Master Cash Register, shown while gen.master_register_only is on); it is not the main register.</summary>
+    public bool IsMaster { get; set; }
     public bool IsLimitedItem { get; set; }
     public string IsAdjustmentText => IsAdjustment ? "Yes" : "No";
     public string IsLimitedItemText => IsLimitedItem ? "Yes" : "No";

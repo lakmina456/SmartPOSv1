@@ -217,8 +217,7 @@ public partial class CashTransferWindow : DialogBase
     private void SelectDenomination_Click(object sender, RoutedEventArgs e)
     {
         e.Handled = true;
-        var initial = TryParseAmount(CashBox.Text, out var c) ? c : 0;
-        var dialog = new CurrencyDenominationsWindow(initial) { Owner = this };
+        var dialog = new CurrencyDenominationsWindow { Owner = this };
         if (dialog.ShowDialog() != true) return;
         CashBox.Text = Format(dialog.Total);
         CashBox.Focus();

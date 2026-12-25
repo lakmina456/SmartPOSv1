@@ -758,7 +758,7 @@ public sealed class BillingViewModel : ObservableObject
             Notify("Invoice is in progress, you cannot start cash register.");
             return;
         }
-        var master = Location.Registers.FirstOrDefault(r => r.IsMain);
+        var master = Location.Registers.FirstOrDefault(r => r.IsMaster);
         if (master is null)
         {
             Notify($"You will have to set master cash register for {Location.ShopName}");

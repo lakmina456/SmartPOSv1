@@ -32,7 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-25, E-100.
+Last updated: 2026-12-25, E-102.
+
+- **D2-020 Start Cash Register (E-102):** dialog, Currency Denominations, entry rules and the master register flag match the live original. The row stays BUILT_UNPROVEN: what the original's Save posts was not run (live DB write, ask first). New row LIVE-G13 (the master-only setting must lock Add New Cash Transfer). SchemaVersion 18. The original was put back as it was and left running at billing. Next: D2-021 / D2-365 (login wording), D2-362, D2-016, LIVE-G11. There is no E-101 entry: commit 6bbb85ba has that title but holds only bin/ and obj/ files.
 
 - **Gaps fixed (E-100):** LIVE-G10 (Item Manager export is now Item List.xlsx, 67 original columns) and LIVE-G12 (GRN free quantity: grid, upload, migration 0017, stock) PARITY_OK. Ledger: OPEN 558, VERIFY 191, BUILT_UNPROVEN 5, PARITY_OK 11, POST_RELEASE 38, OUT_OF_SCOPE 1, DUPLICATE 64. Still open from E-099: LIVE-G11 (import run vs original, DB write: ask). Next: D2-016 / D2-020 / D2-021 / D2-362 / D2-365 (settings changes in the original: ask first).
 
@@ -155,6 +157,11 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **PowerShell aliases win over functions:** do not name a function `rd`, `rm`, `sc`, `mv`.
 - **Modal box convention in the original:** a refused action opens a modal box titled `Information` or `Error`
   with one OK button. It does not write to a status line. SmartPOS now does the same (E-004).
+- **The original's live database is `C:\ProgramData\HDPOSsmartV2.SA\Database.db3` (E-102):** an encrypted SQLite file. The app had
+  no connection to the SQL Server catalog `HDPOSsmartV2.2026.11.12`, which did not change when a setting was applied. Use
+  that catalog for the schema only, never to check what the original saved. Check through the original's own windows.
+- **General tile in the original's Settings (E-102):** after one Apply, posted clicks on the tiles do nothing. Go Back To
+  Main Screen, open Set-Up again, then click.
 - **Original data is shared.** The original app keeps a real database. Only the test item that the audit
   added was cancelled (Cancel Invoice, Yes). Do not add records to it without asking.
 - **Set-Up icon open:** posted Mouse often fails; use `mouse_event` or Computer Use double-click. Pin Set-Up
@@ -195,6 +202,29 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Other-AI zip is a snapshot (E-081):** `new_finding` zips contain a full SmartPOS tree plus the finished Doc2 audit. Copy the findings and the four reports. Do not unpack the zip over this repo: app source matches after newline normalisation, and `AGENT_LOG.md` inside the zip uses E-079 / E-080 for the other AI's audit, which already mean the branch split here.
 
 ## Entries (newest first)
+
+### E-102  2026-12-25  Claude Code (Opus 5.6)  D2-020 Start Cash Register seen live and matched; master register flag
+- **Original (user approved each step):** turned on General Settings > "Allow Cash Transfer to Only Master Cash Register",
+  made 02 Cashier the master, added the Start Cash Register button, opened the dialog and Select Denomination, tried the
+  entry rules, Cancel. Then removed the button, unticked master and turned the setting off, each checked by reopening the
+  form. Save was not clicked. The modification dates of register 02 and of the settings may have changed.
+- **Finding:** the master box shows only while that setting is on, and master is not the main register. SmartPOS had used
+  the main register as the master.
+- **Done:**
+  - `Views/StartCashRegisterWindow.cs`, `Views/CurrencyDenominationsWindow.cs` rebuilt at the original positions (row
+    totals, small coins, counts kept for the next visit). `Infrastructure/AmountEntry.cs`: digits and one separator only.
+  - Theme `GreenBevelButton`, `WinNumberBox`.
+  - `CashRegisterInfo.IsMaster`, `RegisterRepository`, migration `0018_master_cash_register.sql`, master box in
+    `CashRegisterManagerView`. One master per location is our own rule, not seen in the original.
+  - Cash register add / edit / delete / disable are now written to the database (before, they were lost on restart).
+  - Pay Now's Denomination Calculator and Add New Cash Transfer open the new window with counts at 0.
+- **Checked:** build 0/0. SmartPOS run live: register 02 added with the master box and still there after a restart; dialog
+  and denominations within 1 px; every entry case as in the original; Save of 250 moved cash 02 to 01 and wrote one
+  cash transfer; 5000 refused (over the master's cash); Cancel posts nothing. Test register, transfer, cash and setting
+  removed; registers, slips, warehouses, locations and settings compared equal with a backup taken before.
+- **Not checked:** what the original's Save posts, its limit check and its message when the current register is the master;
+  which control has the first focus there; Pay Now and Add New Cash Transfer with the new window; edit / delete /
+  disable of a register (same save call as add).
 
 ### E-100  2026-12-25  Claude Code (Opus 5.5)  Fix LIVE-G10 (item export) and LIVE-G12 (GRN free quantity)
 - **Done:**

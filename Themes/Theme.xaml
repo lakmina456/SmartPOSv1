@@ -397,6 +397,70 @@
             </Setter.Value>
         </Setter>
     </Style>
+    <!-- Bevelled green button of the original's small forms (Start Cash Register, Currency Denominations, D2-020), 81 x 24:
+         #80BB06 face, 2 px light top, 4 px light left, 4 px dark right, 2 px dark bottom. A default button has a black
+         outline. -->
+    <Style x:Key="GreenBevelButton" TargetType="Button">
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid Background="White">
+                        <Grid Margin="0,1,0,0" SnapsToDevicePixels="True">
+                            <Rectangle x:Name="Face" Fill="#80BB06"/>
+                            <Rectangle Fill="#9ECB40" Height="2" VerticalAlignment="Top"/>
+                            <Rectangle Fill="#A9D155" Width="4" HorizontalAlignment="Left"/>
+                            <Rectangle Fill="#557C04" Height="2" VerticalAlignment="Bottom" Margin="2,0,0,0"/>
+                            <Rectangle Fill="#557C04" Width="4" HorizontalAlignment="Right" Margin="0,1,0,0"/>
+                            <Border x:Name="Focus" Margin="5,3" BorderThickness="1" BorderBrush="Transparent"/>
+                        </Grid>
+                        <Border x:Name="Outline" BorderThickness="1" BorderBrush="Transparent"/>
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,1,2"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Face" Property="Fill" Value="#9FD12A"/>
+                        </Trigger>
+                        <Trigger Property="IsDefault" Value="True">
+                            <Setter TargetName="Outline" Property="BorderBrush" Value="Black"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Focus" Property="BorderBrush" Value="#517110"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <!-- Number box of the same forms: Windows 11 edit, light frame and a grey line under it; lilac with a 2 px blue line
+         while it has the focus. -->
+    <Style x:Key="WinNumberBox" TargetType="TextBox">
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="TextAlignment" Value="Right"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border BorderBrush="#ECECEC" BorderThickness="1,1,1,0" Background="White" SnapsToDevicePixels="True">
+                        <Grid>
+                            <Rectangle x:Name="Fill" Fill="White" Margin="1,1,1,2"/>
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="0,0,0,3"/>
+                            <Rectangle x:Name="Line" Fill="#838383" Height="1" VerticalAlignment="Bottom" Margin="-1,0"/>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Fill" Property="Fill" Value="#CCCCFF"/>
+                            <Setter TargetName="Line" Property="Fill" Value="#0067C0"/>
+                            <Setter TargetName="Line" Property="Height" Value="2"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
     <!-- White Windows 11 push button (the original's newer windows, e.g. Import Data for Items, D2-005): #FDFDFD fill,
          1 px white ring, #D0D0D0 rounded border with a darker bottom edge. -->
     <Style x:Key="WhiteButton" TargetType="Button">

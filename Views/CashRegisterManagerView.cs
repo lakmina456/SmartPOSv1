@@ -105,10 +105,15 @@ public sealed class CashRegisterManagerView : RecordManagerView
         var nextNumber = (location.Registers
             .Select(r => int.TryParse(r.RegisterNumber, out var n) ? n : 0).DefaultIfEmpty(0).Max() + 1).ToString("00");
         var limited = register?.IsLimitedItem ?? false;
+        // The original shows Is Master Cash Register only while this General setting is on (D2-020).
+        var showMaster = Store.Settings.Flag("gen.master_register_only");
+        DetailField[] masterField = showMaster
+            ? [new DetailField("master", "Is Master Cash Register", (register?.IsMaster ?? false).ToString(), DetailKind.Check)] : [];
         var title = register is null ? "Add New Cash Register" : readOnly ? "View Cash Register" : "Edit Cash Register";
         var form = new DetailFormWindow(title,
         [
             new DetailSection(null, 0,
+            [
                 new DetailField("location", "Business Location", register is null ? "" : location.ShopName, DetailKind.Lookup)
                 {
                     Required = true, BoxWidth = 172, ReadOnly = register is not null,
@@ -135,7 +140,9 @@ public sealed class CashRegisterManagerView : RecordManagerView
                 },
                 new DetailField("main", "Is Main Cash Register", (register?.IsMain ?? location.Registers.Count == 0).ToString(), DetailKind.Check) { ReadOnly = true },
                 new DetailField("adjustment", "Is Adjustment Cash Register", (register?.IsAdjustment ?? false).ToString(), DetailKind.Check)
-                    { ReadOnly = register is { IsMain: true } }),
+                    { ReadOnly = register is { IsMain: true } },
+                .. masterField,
+            ]),
         ], readOnly, validate: f =>
         {
             if (f.Checked("associate") && f.Text("login").Length == 0) return "Select the login to associate the cash register with.";
@@ -168,6 +175,13 @@ public sealed class CashRegisterManagerView : RecordManagerView
             if (!register.IsMain) register.IsAdjustment = form.Checked("adjustment");
         }
         register.IsLimitedItem = limited;
+        if (showMaster)
+        {
+            // A location has one master cash register.
+            if (form.Checked("master")) foreach (var other in register.Location.Registers) other.IsMaster = false;
+            register.IsMaster = form.Checked("master");
+        }
+        SaveRegisters(title);
         if (register.IsAdjustment != (_adjusted.IsChecked == true) && _all.IsChecked != true) _all.IsChecked = true;
         Reload(register);
     }
@@ -201,6 +215,7 @@ public sealed class CashRegisterManagerView : RecordManagerView
         }
         if (!MessageWindow.Confirm(Owner, "Delete Cash Register", $"Delete cash register {r.Name}?")) return;
         r.Location.Registers.Remove(r);
+        SaveRegisters("Delete Cash Register");
         Reload();
     }
 
@@ -215,7 +230,15 @@ public sealed class CashRegisterManagerView : RecordManagerView
         }
         if (!MessageWindow.Confirm(Owner, Title, $"{(r.IsInUse ? "Disable" : "Enable")} cash register {r.Name}?")) return;
         r.IsInUse = !r.IsInUse;
+        SaveRegisters(Title);
         Reload(r);
+    }
+
+    /// <summary>Writes the registers to the database, so an added, edited, disabled or deleted register survives a restart.</summary>
+    private void SaveRegisters(string title)
+    {
+        try { Store.PersistLocations(); }
+        catch (InvalidOperationException ex) { MessageWindow.ShowWarning(Owner, title, ex.Message); }
     }
 
     private void AmountDetails()
