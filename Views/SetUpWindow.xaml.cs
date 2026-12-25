@@ -267,6 +267,7 @@ public partial class SetUpWindow : Window
         "suppliers" => new SupplierManagerView(context.Store) { Register = context.Register },
         "make_payments" => new MakePaymentsView(context),
         // behaviour_map/25_Set_Up/deep/p1_07: a list of saved receive payments, not the entry window.
+        "purchase_returns" => new PurchaseReturnManagerView(context),
         "receive_payments" => new ReceivePaymentManagerView(context),
         "customer_groups" => new CustomerGroupManagerView(context.Store) { Register = context.Register },
         "business_location" => new BusinessLocationManagerView(context.Store) { Register = context.Register },

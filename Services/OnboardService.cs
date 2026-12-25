@@ -91,6 +91,8 @@ public static class OnboardService
             ret.BusinessLocation = newShop;
         foreach (var grn in store.Grns.Where(i => i.BusinessLocation.Equals(oldShop, StringComparison.OrdinalIgnoreCase)))
             grn.BusinessLocation = newShop;
+        foreach (var entry in store.PurchaseReturns.Where(i => i.BusinessLocation.Equals(oldShop, StringComparison.OrdinalIgnoreCase)))
+            entry.BusinessLocation = newShop;
         foreach (var pay in store.SupplierPayments.Where(i => i.BusinessLocation.Equals(oldShop, StringComparison.OrdinalIgnoreCase)))
             pay.BusinessLocation = newShop;
         foreach (var doc in store.StockDocuments.Where(i => i.BusinessLocation.Equals(oldShop, StringComparison.OrdinalIgnoreCase)))
@@ -138,6 +140,7 @@ public static class OnboardService
             "UPDATE dbo.SalesInvoices SET BusinessLocationName = @n WHERE BusinessLocationName = @o",
             "UPDATE dbo.SalesReturns SET BusinessLocationName = @n WHERE BusinessLocationName = @o",
             "UPDATE dbo.Grns SET BusinessLocationName = @n WHERE BusinessLocationName = @o",
+            "UPDATE dbo.SupplierReturns SET BusinessLocationName = @n WHERE BusinessLocationName = @o",
             "UPDATE dbo.SupplierPayments SET BusinessLocationName = @n WHERE BusinessLocationName = @o",
             "UPDATE dbo.StockDocuments SET BusinessLocationName = @n WHERE BusinessLocationName = @o",
             "UPDATE dbo.ReceivedPayments SET BusinessLocationName = @n WHERE BusinessLocationName = @o",

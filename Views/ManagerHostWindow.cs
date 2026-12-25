@@ -27,6 +27,9 @@ public abstract class ManagerHostWindow : DialogBase
 {
     private readonly IManagerView _view;
 
+    /// <summary>OK and Cancel (picker) or Close.</summary>
+    protected StackPanel Buttons { get; }
+
     protected ManagerHostWindow(UserControl view, string title, double width, double height, bool isPicker)
     {
         _view = (IManagerView)view;
@@ -36,21 +39,21 @@ public abstract class ManagerHostWindow : DialogBase
         Width = width;
         Height = height;
 
-        var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 4, 6, 6) };
+        Buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 4, 6, 6) };
         if (isPicker)
         {
             var ok = new Button { Content = "OK", MinWidth = 79 };
             ok.SetResourceReference(StyleProperty, "DialogButton");
             ok.Click += Accept_Click;
-            buttons.Children.Add(ok);
+            Buttons.Children.Add(ok);
         }
         var cancel = new Button { Content = isPicker ? "Cancel" : "Close", MinWidth = 79, IsCancel = true };
         cancel.SetResourceReference(StyleProperty, "DialogButton");
-        buttons.Children.Add(cancel);
+        Buttons.Children.Add(cancel);
 
         var root = new DockPanel();
-        DockPanel.SetDock(buttons, Dock.Bottom);
-        root.Children.Add(buttons);
+        DockPanel.SetDock(Buttons, Dock.Bottom);
+        root.Children.Add(Buttons);
         root.Children.Add(view);
         Content = root;
         _view.PickRequested += (_, _) => Accept();

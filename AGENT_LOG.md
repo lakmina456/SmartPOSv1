@@ -32,7 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-25, E-108.
+Last updated: 2026-12-25, E-109.
+
+- **Purchase Returns (E-109):** a purchase return is a real document now: it takes stock out of the warehouse, clears the supplier's pending GRNs (the rest becomes advance) and posts its account entries, all in one `StoreData.Post`. Tables `SupplierReturns`, `SupplierReturnItems`, `SupplierReturnAllocations` (migration 0020). Its ledger rows are BUILT_UNPROVEN: the original's save was not run.
 
 - **Phase 3 all documents (E-107):** sales returns, customer receipts, cash transfers and stock documents go through `StoreData.Post` too, so every document that moves stock, cash or balances is saved whole or not at all. The next number of every series except cash transfers is stored with the document (`PersistSeries`); cash transfers are never deleted, so theirs is worked out at load. Next in Phase 3: posting to the accounts (FA entries).
 
@@ -101,8 +103,10 @@ Last updated: 2026-12-25, E-108.
 
 ## Open work (update this block)
 
-- **Accounts (after E-108):** Purchase Returns still changes no stock, money or accounts (it is only a Set-Up list), so it
-  has no account entries. Not built: card and coupon commission, exchange, opening balances, the account
+- **Purchase Returns leftovers (E-109):** not built: Supplier Credit Note, Return Discount (%), Select Item label, the Purchase
+  Return tile of Manage Stock. One real return saved in the original would prove the entries and close six ledger rows (ask first).
+- **Merge Suppliers (seen in E-109):** `SupplierManagerView.Merge` changes memory only and is lost at the next start.
+- **Accounts (after E-108):** Not built: card and coupon commission, exchange, opening balances, the account
   group filter of Financial Accounts. D2-065 to D2-093 are not proven row by row yet.
 
 Ordered by value. Remove a line when it is done, and mention it in your entry.
@@ -220,6 +224,35 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-109  2026-12-25  Claude Code (Opus 5.6)  Purchase Returns as a real document (stock, supplier balance, accounts)
+- **Original, read live** (looked only, nothing saved; the user signed in): the list, a new return, Add All Item, quantities, a
+  return without GRN, a returned GRN and a saved return. Evidence: `live_parity/purchase-return/` (01 to 13 original, `sp_*`
+  SmartPOS). Adjust Pending GRN comes from tutorial D374 p8. Money never goes back into the cash drawer.
+- **Before:** Purchase Returns was a sample list that changed nothing.
+- **Done:** migration 0020, `Models/PurchaseReturn.cs`, `PurchaseReturnRepository`, `Services/StoreData.PurchaseReturns.cs`,
+  `Views/PurchaseReturnManagerView.cs`, `PurchaseReturnWindow`, `PurchaseReturnDialogs.cs`. Save, Save In Draft, Edit draft, View,
+  Convert To Draft, Delete, Excel template and upload, F2 / F4 / F5 / F8 / F9. A GRN, supplier or item used by a return cannot be
+  deleted. Item, batch and supplier histories, the supplier ledger and warehouse / shop renames include returns.
+  `RecordManagerView` takes a line height (25 px on these two lists, 29 px elsewhere as before).
+- **Our own choice, not seen in the original:** a return takes its share of the GRN's invoice discount and round off; round
+  off and adjustment go to Round Off A/c; the type is "Purchase Return" for a credit GRN and "Cash" for a cash GRN; Edit on a saved
+  return says to convert it to draft first; the text of the delete question; the Tax Detail list; the freight columns show 0.00.
+- **Changed on purpose:** the old sample row SP-PR00001 (240.00) is no longer listed. It stays in `SetUpTableRows` and new numbers
+  go on after it.
+- **Checked:** build 0/0; `tools/posting-probe` 552 of 552 on a copy (refusals, forced failures, delete, restart, Trial Balance).
+  In the window on the copy: list, pick a GRN, Add All Item, too large a quantity, draft, edit, save with Adjust Pending GRN,
+  view, convert, save again, forced failure (error shown, nothing saved, the same return saved afterwards), a GRN already
+  returned, return without GRN with round off, delete, template, upload of a .csv, F4, tax list, FIFO list. Side by side with the original:
+  the item grid's lines are on the same pixels, the rest compared by eye. The list row height and the picker buttons were
+  changed after the probe run and checked in the window. The working database was not opened by the new build; it gets migrations 0019
+  and 0020 at the next start of SmartPOS.
+- **Found by the window test and fixed:** the upload read every barcode as empty (`ItemImport.Read` keys are lower case).
+- **Not checked:** a printed return (F5 reached the PDF printer's file dialog, which was closed); upload of a real .xlsx; Save & Print;
+  Select GRN by Item Name; Show Images; what the original posts for its own save. The shared list frame still differs from the
+  original by a few pixels (tiles 2 px, search buttons, grid border), as on the other Set-Up lists.
+- **Gotcha:** migration 0014 already holds empty tables with the original's names (`PurchaseReturns` and more). Give a new SmartPOS table another
+  name, or `IF OBJECT_ID IS NULL` skips it without a word.
 
 ### E-108  2026-12-25  Claude Code (Opus 5.6)  Phase 3: every document posts its account entries in the same save
 - **Original, read live** (looked only, nothing saved; the user signed in when it asked for the password): all 92 financial

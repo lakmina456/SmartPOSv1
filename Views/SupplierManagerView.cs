@@ -231,9 +231,9 @@ public sealed class SupplierManagerView : RecordManagerView
     protected override void Delete(object row)
     {
         var s = (Supplier)row;
-        if (Store.Grns.Any(g => g.Supplier == s) || Store.SupplierPayments.Any(p => p.Supplier == s))
+        if (Store.Grns.Any(g => g.Supplier == s) || Store.SupplierPayments.Any(p => p.Supplier == s) || Store.PurchaseReturns.Any(r => r.Supplier == s))
         {
-            MessageWindow.ShowWarning(Owner, "Delete Supplier", $"{s.Name} is used on GRNs or payments, so it cannot be deleted. Mark it inactive instead.");
+            MessageWindow.ShowWarning(Owner, "Delete Supplier", $"{s.Name} is used on GRNs, payments or purchase returns, so it cannot be deleted. Mark it inactive instead.");
             return;
         }
         if (!MessageWindow.Confirm(Owner, "Delete Supplier", $"Delete supplier {s.Name}?")) return;
@@ -248,7 +248,7 @@ public sealed class SupplierManagerView : RecordManagerView
 
     // ================= Other tiles =================
 
-    /// <summary>Supplier Ledger: GRNs owed and payments made, oldest first, with a running balance.</summary>
+    /// <summary>Supplier Ledger: GRNs owed, payments made and goods returned, oldest first, with a running balance.</summary>
     private void Ledger()
     {
         if (SelectedSupplier is not { } supplier) return;
@@ -256,6 +256,8 @@ public sealed class SupplierManagerView : RecordManagerView
             .Select(g => (g.Date, Text: $"GRN {g.Number}", Owed: g.GrandTotal, Paid: 0m))
             .Concat(Store.SupplierPayments.Where(p => p.Supplier == supplier)
                 .Select(p => (p.Date, Text: $"Payment {p.Number} ({p.Mode})", Owed: 0m, Paid: p.Amount)))
+            .Concat(Store.PurchaseReturns.Where(r => r.Supplier == supplier && r.Status == PurchaseReturnStatus.Saved)
+                .Select(r => (r.Date, Text: $"Purchase Return {r.Number}", Owed: 0m, Paid: r.TotalAmount)))
             .OrderBy(l => l.Date)
             .ToList();
         decimal balance = supplier.OpeningBalance;
@@ -318,6 +320,7 @@ public sealed class SupplierManagerView : RecordManagerView
         if (!MessageWindow.Confirm(Owner, "Merge Suppliers",
                 $"Move every GRN and payment of {from.Name} to {into.Name} and delete {from.Name}? This cannot be undone.")) return;
         foreach (var grn in Store.Grns.Where(g => g.Supplier == from)) grn.Supplier = into;
+        foreach (var entry in Store.PurchaseReturns.Where(r => r.Supplier == from)) entry.Supplier = into;
         for (var i = 0; i < Store.SupplierPayments.Count; i++)
             if (Store.SupplierPayments[i].Supplier == from) Store.SupplierPayments[i] = Store.SupplierPayments[i] with { Supplier = into };
         into.AdvanceAmount += from.AdvanceAmount;

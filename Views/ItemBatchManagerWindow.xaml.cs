@@ -212,7 +212,10 @@ public partial class ItemBatchManagerWindow : DialogBase
     {
         if (Selected is not { } row) return;
         Report("Item Batch Purchase Return History", $"Purchase returns of {_item.Name}, batch {row.BatchNo}", "Purchase Return Number",
-            Array.Empty<object>(), "Supplier");
+            _context.Store.PurchaseReturns.Where(r => r.GrnNumber == row.BatchNo && r.Status == PurchaseReturnStatus.Saved)
+                .SelectMany(r => r.Lines.Where(l => l.Item.Product.Code == _item.Code)
+                    .Select(l => new { r.Date, r.Number, Customer = r.SupplierName, Quantity = l.Item.TotalQuantity, Amount = l.Item.SubTotalAfterTax }))
+                .OrderByDescending(r => r.Date).ToList(), "Supplier");
     }
 
     private void Report(string title, string heading, string numberHeader, System.Collections.IList rows, string partyHeader = "Customer") =>

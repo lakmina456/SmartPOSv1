@@ -347,6 +347,8 @@ public sealed partial class StoreData
             rows.Add(Derived(invoice.SavedAt, invoice.RoundOff, $"Round off on Sales Invoice {invoice.Number}", "Customer", invoice.Customer, invoice.Number, "Sales Invoice"));
         foreach (var grn in Grns.Where(g => g.RoundOff != 0 && g.Status == GrnStatus.Saved))
             rows.Add(Derived(grn.Date, grn.RoundOff, $"Round off on GRN {grn.Number}", "Supplier", grn.Supplier?.Name ?? "", grn.Number, "GRN"));
+        foreach (var entry in PurchaseReturns.Where(r => r.RoundOff != 0 && r.Status == PurchaseReturnStatus.Saved))
+            rows.Add(Derived(entry.Date, entry.RoundOff, $"Round off on Purchase Return {entry.Number}", "Supplier", entry.SupplierName, entry.Number, "Purchase Return"));
         foreach (var ret in Returns.Where(r => r.RoundOff != 0))
             rows.Add(Derived(ret.Date, ret.RoundOff, $"Round off on Sales Return {ret.Number}", "Customer", ret.Customer, ret.Number, "Sales Return"));
         return rows.OrderByDescending(r => r.Date("Date"));

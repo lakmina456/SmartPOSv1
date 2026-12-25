@@ -1174,6 +1174,21 @@ def flow_tiles():
     return tiles
 
 
+def purchase_return_tiles():
+    """Purchase Return Details and Purchase Returns (live original, log E-109): each with its _off copy."""
+    t = {}
+    im, d = _tt("#7FE3D6"); _table(d, "#F47A20", "#FFF1E2", "up"); t["pr_upload"] = im
+    im, d = _tt("#C9C9C9"); _table(d, "#9E1B1B", "#FFFFFF", "check"); t["pr_template"] = im
+    im, d = _tt("#F79CC0"); text_mark(d, (0.36, 0.36), "%", 0.40, "#111111")
+    arrow_arc(d, S * 0.60, S * 0.60, S * 0.20, 300, 120, S * 0.07, rgb("#111111")); t["pr_discount"] = im
+    im, d = _tt("#8FF0E4"); _R(d, 0.26, 0.16, 0.76, 0.86, "#FFFFFF", "#111111", 5)
+    check_mark(d, 0.36, 0.34, 0.68, 0.68, "#D7262E", 0.08); t["pr_to_draft"] = im
+    for name, img in t.items():
+        finish(img, f"{name}.png")
+        finish(greyed(img), f"{name}_off.png")
+    return t
+
+
 # ---------------------------------------------------------------------------------------------
 # Set-Up hub tiles (mode: setup). One tile per Set-Up function (su_{id}.png, ids from
 # Models/SetUpModule.cs) plus the search and reorder tiles. Rounder than the tool strip tiles,
@@ -2256,6 +2271,9 @@ if __name__ == "__main__":
     if "flow" in sys.argv[1:]:  # sales return / Pay Now / Receive Payment / Customer Manager tiles (any OS)
         written = flow_tiles()
         print("wrote", len(written) * 2, "flow tiles, disabled copies and Customers/person.png")
+        sys.exit(0)
+    if "purchase_return" in sys.argv[1:]:  # Purchase Return Details / Purchase Returns tiles (any OS)
+        print("wrote", len(purchase_return_tiles()) * 2, "purchase return tiles")
         sys.exit(0)
     if "pickers" in sys.argv[1:]:  # Item Manager picker and the other added dialog tiles (any OS)
         written = picker_tiles()

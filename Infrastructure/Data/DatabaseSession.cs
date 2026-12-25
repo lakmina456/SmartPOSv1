@@ -23,6 +23,7 @@ public sealed class DatabaseSession
     public ICashRepository Cash { get; }
     public ISalesReturnRepository SalesReturns { get; }
     public IGrnRepository Purchases { get; }
+    public PurchaseReturnRepository PurchaseReturns { get; }
     public IStockRepository Stock { get; }
     public IReceivePaymentRepository ReceivedPayments { get; }
     public IReportRepository Reports { get; }
@@ -44,6 +45,7 @@ public sealed class DatabaseSession
         Cash = new CashRepository(Factory);
         SalesReturns = new SalesReturnRepository(Factory);
         Purchases = new GrnRepository(Factory);
+        PurchaseReturns = new PurchaseReturnRepository(Factory);
         Stock = new StockRepository(Factory);
         ReceivedPayments = new ReceivePaymentRepository(Factory);
         Reports = new ReportRepository(Factory);

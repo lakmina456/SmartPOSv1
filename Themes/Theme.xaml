@@ -397,6 +397,50 @@
             </Setter.Value>
         </Setter>
     </Style>
+    <!-- Blue key button of the original's larger forms (Purchase Return Details, E-109): 72 x 71, glossy blue with a hard
+         break at 56 %, up to four centred lines. -->
+    <Style x:Key="BlueKeyButton" TargetType="Button">
+        <Setter Property="Width" Value="72"/>
+        <Setter Property="Height" Value="70"/>
+        <Setter Property="Margin" Value="0,0,3.2,0"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd" CornerRadius="1" BorderThickness="1">
+                        <Border.BorderBrush>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Color="#A4DFF5" Offset="0"/>
+                                <GradientStop Color="#48BEEC" Offset="0.02"/>
+                                <GradientStop Color="#48BEEC" Offset="0.98"/>
+                                <GradientStop Color="#104855" Offset="0.98"/>
+                            </LinearGradientBrush>
+                        </Border.BorderBrush>
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Color="#6DCBF0" Offset="0"/>
+                                <GradientStop Color="#50BBEA" Offset="0.54"/>
+                                <GradientStop Color="#23A9E5" Offset="0.54"/>
+                                <GradientStop Color="#2DCDF3" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <TextBlock Text="{TemplateBinding Content}" TextAlignment="Center" LineHeight="13" LineStackingStrategy="BlockLineHeight"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="#0B6A97"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="#6D6D6D"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
     <!-- Bevelled green button of the original's small forms (Start Cash Register, Currency Denominations, D2-020), 81 x 24:
          #80BB06 face, 2 px light top, 4 px light left, 4 px dark right, 2 px dark bottom. A default button has a black
          outline. -->
@@ -428,6 +472,9 @@
                         </Trigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
                             <Setter TargetName="Focus" Property="BorderBrush" Value="#517110"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="#6D6D6D"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

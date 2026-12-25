@@ -60,7 +60,8 @@ public sealed partial class StoreData
         var suppliers = Suppliers.Select(s => (Supplier: s, s.AdvanceAmount, s.OtherPendingAmount)).ToList();
         var grns = Grns.Select(g => (Grn: g, g.PaidAmount)).ToList();
         var payments = SupplierPayments.ToList();
-        var (nextGrn, nextPayment) = (_nextGrnNo, _nextSupplierPaymentNo);
+        var purchaseReturns = PurchaseReturns.ToList();
+        var (nextGrn, nextPayment, nextPurchaseReturn) = (_nextGrnNo, _nextSupplierPaymentNo, _nextPurchaseReturnNo);
         return () =>
         {
             undoSales();
@@ -77,7 +78,9 @@ public sealed partial class StoreData
             }
             SupplierPayments.Clear();
             SupplierPayments.AddRange(payments);
-            (_nextGrnNo, _nextSupplierPaymentNo) = (nextGrn, nextPayment);
+            PurchaseReturns.Clear();
+            PurchaseReturns.AddRange(purchaseReturns);
+            (_nextGrnNo, _nextSupplierPaymentNo, _nextPurchaseReturnNo) = (nextGrn, nextPayment, nextPurchaseReturn);
         };
     }
 

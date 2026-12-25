@@ -30,13 +30,15 @@ public enum CellKind { Text, Number, Center }
 /// </summary>
 public abstract class RecordManagerView : UserControl, ISetUpPage, IManagerView
 {
-    private const double LineHeight = 29;
+    private readonly double _lineHeight;
     private readonly List<(Button Tile, Func<object?, bool> Enabled)> _rowTiles = [];
     private List<object> _rows = [];
     private string _searchText = "";
 
-    protected RecordManagerView(StoreData store, bool isPicker, int lines = 2)
+    /// <param name="lineHeight">Height of one text line in a row, as measured on the page's screenshot.</param>
+    protected RecordManagerView(StoreData store, bool isPicker, int lines = 2, double lineHeight = 29)
     {
+        _lineHeight = lineHeight;
         Store = store;
         IsPicker = isPicker;
         Lines = lines;
@@ -80,7 +82,7 @@ public abstract class RecordManagerView : UserControl, ISetUpPage, IManagerView
         {
             FontSize = 22,
             ColumnHeaderHeight = 30,
-            RowHeight = lines * LineHeight + 3,
+            RowHeight = lines * _lineHeight + 3,
             CanUserResizeColumns = true,
             CanUserSortColumns = true,
             HorizontalScrollBarVisibility = ScrollBarVisibility.Visible,
@@ -235,8 +237,8 @@ public abstract class RecordManagerView : UserControl, ISetUpPage, IManagerView
         var binding = new Binding(path);
         if (format is not null) binding.StringFormat = format;
         var style = new Style(typeof(TextBlock), (Style)FindResource(kind == CellKind.Number ? "WrapNumberCell" : "WrapCell"));
-        style.Setters.Add(new Setter(TextBlock.LineHeightProperty, LineHeight));
-        style.Setters.Add(new Setter(TextBlock.MaxHeightProperty, Lines * LineHeight));
+        style.Setters.Add(new Setter(TextBlock.LineHeightProperty, _lineHeight));
+        style.Setters.Add(new Setter(TextBlock.MaxHeightProperty, Lines * _lineHeight));
         style.Setters.Add(new Setter(VerticalAlignmentProperty, VerticalAlignment.Center));
         if (kind == CellKind.Center) style.Setters.Add(new Setter(TextBlock.TextAlignmentProperty, TextAlignment.Center));
         var column = new DataGridTextColumn
@@ -258,7 +260,7 @@ public abstract class RecordManagerView : UserControl, ISetUpPage, IManagerView
         var image = new FrameworkElementFactory(typeof(Image));
         image.SetBinding(Image.SourceProperty, new Binding(path));
         image.SetValue(Image.StretchProperty, Stretch.Uniform);
-        image.SetValue(HeightProperty, Lines * LineHeight - 2);
+        image.SetValue(HeightProperty, Lines * _lineHeight - 2);
         image.SetValue(RenderOptions.BitmapScalingModeProperty, BitmapScalingMode.HighQuality);
         var column = new DataGridTemplateColumn { Header = "Image", Width = width, CellTemplate = new DataTemplate { VisualTree = image } };
         Grid.Columns.Add(column);

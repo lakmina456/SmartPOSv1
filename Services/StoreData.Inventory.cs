@@ -89,6 +89,7 @@ public sealed partial class StoreData
                 if (d.ToWarehouse == oldName) d.ToWarehouse = warehouse.Name;
             }
             if (_catalog.DefaultWarehouse == oldName) _catalog.DefaultWarehouse = warehouse.Name;
+            RenameWarehouseOnPurchases(oldName, warehouse.Name);
             PersistStockSnapshot();
         }
         PersistWarehouses();
@@ -479,6 +480,7 @@ public sealed partial class StoreData
             : Invoices.Any(i => i.BusinessLocation == name || location.Registers.Any(r => r.Name == i.CashRegister)) ||
               Returns.Any(r => r.BusinessLocation == name || location.Registers.Any(c => c.Name == r.CashRegister)) ? $"{name} has sales invoices or returns."
             : Grns.Any(g => g.BusinessLocation == name) || SupplierPayments.Any(p => p.BusinessLocation == name) ? $"{name} has GRNs or supplier payments."
+            : PurchaseReturns.Any(r => r.BusinessLocation == name) ? $"{name} has purchase returns."
             : StockDocuments.Any(d => d.BusinessLocation == name) ? $"{name} has stock transfers or corrections."
             : location.Registers.Any(r => r.Total != 0) ? $"A cash register of {name} still holds money."
             : Warehouses.Where(w => w.Location == location).Any(w => _catalog.StockMoves.Any(m => _catalog.WarehouseOf(m) == w.Name))

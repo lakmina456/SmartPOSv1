@@ -600,10 +600,11 @@ public partial class ItemManagerView : UserControl, ISetUpPage
     {
         if (Selected is not { } item) return;
         if (_context.Store.Invoices.Any(i => i.Lines.Any(l => l.Product.Code == item.Code)) ||
-            _context.Store.Grns.Any(g => g.Lines.Any(l => l.Product.Code == item.Code)))
+            _context.Store.Grns.Any(g => g.Lines.Any(l => l.Product.Code == item.Code)) ||
+            _context.Store.PurchaseReturns.Any(r => r.Lines.Any(l => l.Item.Product.Code == item.Code)))
         {
             MessageWindow.ShowWarning(Owner, "Delete Item",
-                $"{item.Name} is used on invoices or GRNs, so it cannot be deleted. Untick Is Active in Edit Item instead.");
+                $"{item.Name} is used on invoices, GRNs or purchase returns, so it cannot be deleted. Untick Is Active in Edit Item instead.");
             return;
         }
         if (!MessageWindow.Confirm(Owner, "Delete Item", $"Delete {item.Name} ({item.Barcode})?")) return;
@@ -913,10 +914,13 @@ public partial class ItemManagerView : UserControl, ISetUpPage
     {
         if (!RequireItem("Purchase Return History")) return;
         ShowReport("Purchase Return History", $"Purchase returns for {Selected!.Name}",
-            Array.Empty<object>(),
+            _context.Store.PurchaseReturns.Where(r => r.Status == PurchaseReturnStatus.Saved)
+                .SelectMany(r => r.Lines.Where(l => l.Item.Product.Code == Selected.Code)
+                    .Select(l => new { r.Date, r.Number, Supplier = r.SupplierName, Quantity = l.Item.TotalQuantity, Amount = l.Item.SubTotalAfterTax }))
+                .OrderByDescending(r => r.Date).ToList(),
             [
-                new("Date", "Date", 120), new("PR Number", "Number", 110), new("Supplier", "Supplier", 170),
-                new("Qty", "Quantity", 60, true), new("Amount", "Amount", 100, true),
+                new("Date", "Date", 120, Format: "dd/MM/yyyy HH:mm"), new("PR Number", "Number", 110), new("Supplier", "Supplier", 170),
+                new("Qty", "Quantity", 60, true, "0.###"), new("Amount", "Amount", 100, true, "N2"),
             ]);
     }
 

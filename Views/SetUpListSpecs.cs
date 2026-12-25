@@ -19,7 +19,6 @@ public static class SetUpListSpecs
         "financial_accounts" => FinancialAccounts(),
         "sortings" => Sortings(),
         "purchase_orders" => PurchaseOrders(),
-        "purchase_returns" => PurchaseReturns(),
         "offers" => Offers(),
         "banks" => Banks(),
         "bank_accounts" => BankAccounts(),
@@ -115,24 +114,6 @@ public static class SetUpListSpecs
             .Col("Supplier Name", "SupplierName", 230, required: true).Col("Created By", "CreatedBy", 110, def: "Admin", readOnly: true);
         s.CustomForm = PurchaseOrderWindow.Show;
         s.CannotDelete = r => r.Text("POStatus") == "Complete" ? "A complete purchase order cannot be deleted." : null;
-        return s;
-    }
-
-    /// <summary>Purchase Returns (0154).</summary>
-    private static TablePageSpec PurchaseReturns()
-    {
-        var s = new TablePageSpec("purchase_returns", "Purchase Returns", "Purchase Return")
-            { AutoNumber = ("PurchaseReturnNumber", st => $"{Prefix(st)}-PR"), DateRange = ("Date", "Show In Date Range") }.Std();
-        s.Gap().Tile("cm_check", "Save Draft As Final", needsRow: true, run: (v, r) =>
-        {
-            if (!r!.Flag("Draft")) { MessageWindow.ShowInfo(v.Owner, "Purchase Returns", "This purchase return is already saved."); return; }
-            r["Draft"] = false; r["Status"] = "Saved";
-        });
-        s.Check("Show Only Draft", r => r.Flag("Draft"));
-        s.Col("Business Location", "BusinessLocation", 200, def: "SmartPOS Demo Store").Col("Purchase Return Number", "PurchaseReturnNumber", 160)
-            .Col("Date", "Date", 120, format: D, edit: DetailKind.Date, def: DateTime.Today).Col("Created By", "CreatedBy", 100, def: "Admin", readOnly: true)
-            .Col("Name", "Name", 200, required: true).Col("Return Amount", "ReturnAmount", 120, CellKind.Number, "N2")
-            .Col("Status", "Status", 90, def: "Saved", readOnly: true).Field("Save As Draft", "Draft", DetailKind.Check, false);
         return s;
     }
 

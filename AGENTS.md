@@ -117,7 +117,10 @@ It was re-measured against `HDPOS_Investigation/screenshots/01_Main_Billing_Scre
   Daily Sales Drill Down (`DailySalesDrillDownWindow`, Set-Up > Daily Sales tile; tutorial D667; its item tiles open
   `ItemDocumentsWindow`, "Sales Invoices For  Item" / "Sales Returns For Item"),
   Start Cash Register (`StartCashRegisterWindow`, tool-strip button; tutorial D684),
-  Item Batch Manager (`ItemBatchManagerWindow`, Set-Up > Items > Show Batch Detail; tutorial D666).
+  Item Batch Manager (`ItemBatchManagerWindow`, Set-Up > Items > Show Batch Detail; tutorial D666),
+  Purchase Return Details / View Purchase Return Details (`PurchaseReturnWindow`, Set-Up > Purchase Returns; its Select GRN,
+  Change Item Quantity and Adjust Pending GRN are in `PurchaseReturnDialogs.cs`; blue key buttons `BlueKeyButton`; tiles
+  `pr_*` from `python -I Assets/Toolbar/make_icons.py purchase_return`).
   Import Data for Items (`ImportItemsWindow`, Set-Up > Items > Upload Items; reads .xlsx / .csv / '|' .txt through
   `Services/ItemImport.cs`; tutorial D652), Item Template for Received Item Entry (`GrnTemplateWindow`, New GRN; D651).
   Item Unique name Template (`ItemNameTemplateWindow`, Edit Item > Item Name Template; with Change Item Name With

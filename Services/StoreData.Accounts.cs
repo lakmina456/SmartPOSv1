@@ -47,8 +47,8 @@ public sealed partial class StoreData
     /// <summary>The account chosen in Settings > FA Setting.</summary>
     private FaAccount SalesAccount(string setting = "fa.sales") =>
         new(Settings.Get(setting, "Sales A/c"), "Sales Accounts", true, "Auto Generated Sales Account");
-    private FaAccount PurchaseAccount() =>
-        new(Settings.Get("fa.purchase", "Purchase A/c"), "Purchase Accounts", true, "Auto Generated Purchase Account");
+    private FaAccount PurchaseAccount(string setting = "fa.purchase") =>
+        new(Settings.Get(setting, "Purchase A/c"), "Purchase Accounts", true, "Auto Generated Purchase Account");
 
     // Invoice lines name the parts of a GST "CGST 2.5"; the Tax Manager and the accounts name them "CGST@2.5".
     private static FaAccount SalesTax(string tax) =>
@@ -103,6 +103,7 @@ public sealed partial class StoreData
         yield return SalesAccount();
         yield return SalesAccount("fa.sales_return");
         yield return PurchaseAccount();
+        yield return PurchaseAccount("fa.purchase_return");
         foreach (var shop in Locations.Select(l => l.ShopName))
         {
             yield return PettyCash(shop);
@@ -285,6 +286,27 @@ public sealed partial class StoreData
         return list;
     }
 
+    /// <summary>
+    /// Purchase return (live original, Hyp-PR00002): the supplier is debited, the account of Settings > FA Setting >
+    /// Purchase Return and the purchase taxes are credited. The goods of a cash GRN post as type Cash with the register,
+    /// but no money comes back to the drawer. A draft has no lines.
+    /// </summary>
+    private EntryList EntriesOf(PurchaseReturn entry)
+    {
+        var shop = ShopOf(entry.BusinessLocation, entry.CashRegister);
+        var list = new EntryList(entry.Number, shop, entry.Date);
+        if (entry.Status != PurchaseReturnStatus.Saved) return list;
+        var type = Grns.FirstOrDefault(g => g.Number == entry.GrnNumber)?.IsPaymentByCash == true ? "Cash" : "Purchase Return";
+        var credited = $"Credited based on purchase return '{entry.Number}'";
+        var rounded = entry.GrnRoundOff + entry.RoundOff + entry.Adjustment;
+        list.Credit(PurchaseAccount("fa.purchase_return"), entry.TotalAmount - rounded - entry.TotalTax, type, credited, entry.CashRegister);
+        foreach (var (tax, amount) in SharedTax(entry.Lines.SelectMany(l => PurchaseTaxParts(l.Item)), entry.TotalTax))
+            list.Credit(PurchaseTax(tax), amount, "Purchase Return", $"Credited based on Purchase Return No.{entry.Number}");
+        list.Credit(RoundOff(shop), rounded, type, credited, entry.CashRegister);
+        list.Debit(SupplierAccount(entry.Supplier), entry.TotalAmount, type, $"Debited based on purchase return '{entry.Number}'", entry.CashRegister);
+        return list;
+    }
+
     /// <summary>Supplier payment: the supplier is debited with the money that was paid. Advance used moves no money.</summary>
     private EntryList EntriesOf(SupplierPayment payment)
     {
@@ -401,7 +423,7 @@ public sealed partial class StoreData
             _accountEntries[document.Key] = [.. document];
 
         var missing = Invoices.Select(i => EntriesOf(i, i.IsCanceled)).Concat(Returns.Select(EntriesOf)).Concat(Grns.Select(EntriesOf))
-            .Concat(SupplierPayments.Select(EntriesOf)).Concat(Receipts.Select(EntriesOf)).Concat(CashTransfers.Select(EntriesOf))
+            .Concat(PurchaseReturns.Select(EntriesOf)).Concat(SupplierPayments.Select(EntriesOf)).Concat(Receipts.Select(EntriesOf)).Concat(CashTransfers.Select(EntriesOf))
             .Concat(Cheques.Select(EntriesOf)).Where(d => d.Lines.Count > 0 && !_accountEntries.ContainsKey(d.Document)).ToList();
         foreach (var document in missing) _accountEntries[document.Document] = [.. document.Lines];
 

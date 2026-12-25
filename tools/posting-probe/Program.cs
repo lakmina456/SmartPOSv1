@@ -40,7 +40,7 @@ string Tables()
     var parts = new List<string>();
     // Row ids and time stamps change when a row is written again with the same values, so they are left out.
     foreach (var t in new[] { "Items", "ItemBatchs", "StockTransactions", "Grns", "GrnItems", "SupplierPayments",
-                 "SupplierPaymentAllocations", "Suppliers", "CashRegisters", "CreditCardSlips", "DocumentNumberSeries",
+                 "SupplierPaymentAllocations", "SupplierReturns", "SupplierReturnItems", "SupplierReturnAllocations", "Suppliers", "CashRegisters", "CreditCardSlips", "DocumentNumberSeries",
                  "SalesInvoices", "InvoiceItems", "InvoicePayments", "Customers", "SetUpTableRows", "SalesReturns", "SalesReturnItems",
                  "ReceivedPayments", "ReceivedPaymentTenders", "ReceivedPaymentAllocations", "StockDocuments", "StockDocumentItems",
                  "CashTransfers", "CashTransferSlips", "AccountEntries", "Cheques" })
@@ -63,6 +63,10 @@ string Memory(StoreData s, bool counters = true)
     lines.AddRange(s.Grns.Select(g => $"grn {g.Number} {g.Status} {g.PaidAmount:0.##} {g.GrandTotal:0.##} {g.CashRegister} {g.SupplierName} {g.Lines.Count}").Order());
     lines.AddRange(s.SupplierPayments.Select(p => $"pay {p.Number} {p.Amount:0.##} {p.Mode} {p.CashRegister} {p.AdvanceAmount:0.##} " +
         string.Join(";", p.Allocations.Select(a => $"{a.GrnNumber}/{a.Amount:0.##}"))).Order());
+    lines.AddRange(s.PurchaseReturns.Select(r => $"purchase return {r.Number} {r.Status} {r.GrnNumber} {r.SupplierName} {r.Warehouse} {r.TotalAmount:0.##} " +
+        $"{r.InvoiceDiscountAmount:0.##} {r.GrnRoundOff:0.##} {r.AdvanceAmount:0.##} {r.OtherPendingCleared:0.##} {r.CashRegister} {r.Note} " +
+        string.Join(";", r.Lines.Select(l => $"{l.Item.Product.Code}/{l.GrnLineIndex}/{l.Item.Quantity:0.###}/{l.Item.FreeQuantity:0.###}/{l.Item.TotalTax:0.##}")) + " " +
+        string.Join(";", r.Allocations.Select(a => $"{a.GrnNumber}/{a.Amount:0.##}").Order())).Order());
     lines.AddRange(s.Suppliers.Select(x => $"supplier {x.Code} {x.AdvanceAmount:0.##} {x.OtherPendingAmount:0.##}").Order());
     lines.AddRange(s.Locations.SelectMany(l => l.Registers).Select(r => $"register {r.Name} {r.Cash:0.##} {r.CardSlips.Count}").Order());
     lines.AddRange(s.Invoices.Select(i => $"invoice {i.Number} {i.Total:0.##} {i.RoundOff:0.##} {i.Customer} {i.IsCanceled} {i.IsDelivered} " +
@@ -82,7 +86,7 @@ string Memory(StoreData s, bool counters = true)
     lines.AddRange(s.Table("financial_accounts").Select(a => $"account {a.Text("AccountName")} {a.Text("AccountGroup")} {a.Text("AccountType")}").Order());
     lines.AddRange(s.Cheques.Select(c => $"cheque {c.InvoiceNumber} {c.ChequeNumber} {c.ChequeStatus} {c.DepositedBankName}").Order());
     lines.AddRange(s.Table("event_logs").Select(x => $"event {x.Text("EventCode")} {x.Text("Narration")}").Order());
-    if (counters) lines.Add($"next {s.NextGrnNumber} {s.NextSupplierPaymentNumber} {s.NextInvoiceNumber} {s.NextEstimateNumber} " +
+    if (counters) lines.Add($"next {s.NextGrnNumber} {s.NextSupplierPaymentNumber} {s.NextPurchaseReturnNumber} {s.NextInvoiceNumber} {s.NextEstimateNumber} " +
         $"{s.NextReturnNumber} {s.NextReceiptNumber} {s.NextStockTransferNumber} {s.NextStockCorrectionNumber} {s.PeekTransferNumber(s.Locations[0])}");
     return string.Join("\n", lines);
 }
@@ -614,6 +618,129 @@ store.SaveCustomer(renamed, isNew: false);
 Check("Rename customer: the entries follow", count > 0 && store.FaPostings().Count(e => e.AccountName == renamed.LedgerAccount) == count &&
     store.FaPostings().All(e => e.AccountName != oldAccount));
 Same("Rename customer: same after a restart", Memory(store), Memory(Load()));
+
+// ================= Purchase returns =================
+
+store = Load();
+catalog = store.Catalog;
+drawer = store.FindRegister(drawer.Name)!;
+books = Books(store); // the customer renamed above has another ledger key
+void Refused(string name, string part, Action action)
+{
+    var (memory, tables) = (Memory(store), Tables());
+    var message = "";
+    try { action(); }
+    catch (InvalidOperationException ex) { message = ex.Message; }
+    Check($"{name}: refused", message.Contains(part), $"      got \"{message}\"");
+    Same($"{name}: tables unchanged", tables, Tables());
+    Same($"{name}: memory unchanged", memory, Memory(store));
+}
+PurchaseReturn Back(Grn? grn, PurchaseReturnStatus status, string number, params (string Code, decimal Paid, decimal Free)[] items)
+{
+    var from = store.Suppliers.First(x => x.IsActive);
+    var goods = grn?.Warehouse ?? main;
+    return new PurchaseReturn
+    {
+        Number = number, Date = DateTime.Now, BusinessLocation = shop.ShopName, Warehouse = goods, GrnNumber = grn?.Number ?? "", Supplier = from,
+        CashRegister = drawer.Name, Note = "probe", Status = status,
+        Lines = items.Select(i =>
+        {
+            var index = grn?.Lines.FindIndex(l => l.Product.Code == i.Code) ?? -1;
+            var line = store.NewPurchaseReturnLine(goods, grn?.Lines[index] ?? new GrnLine(catalog.FindByCode(i.Code)!, 0), grn, index);
+            (line.Item.Quantity, line.Item.FreeQuantity) = (i.Paid, i.Free);
+            return line;
+        }).ToList(),
+    };
+}
+decimal StockOf(string code) => catalog.StockIn(code, main);
+decimal BatchOf(string code, string batch) => catalog.BatchesOf(catalog.FindByCode(code)!).Where(b => b.BatchNo == batch).Sum(b => b.Stock);
+
+var from = store.Suppliers.First(x => x.IsActive);
+var received = NewGrn(store, GrnStatus.Saved, false, ("T00071", 10), ("T00077", 4), ("T00080", 6));
+received.Lines[1].FreeQuantity = 2;
+(received.InvoiceDiscountAmount, received.RoundOff) = (12, 0.40m);
+var goodsIn = store.SaveGrn(received, catalog, drawer);
+var owedGrn = store.SaveGrn(NewGrn(store, GrnStatus.Saved, false, ("T00071", 1)), catalog, drawer);
+MatchesRestart("Return start", store);
+var startState = Memory(store);
+
+Refused("Return more than was received", "Cannot Return more than \"10\" quantity.", () => store.SavePurchaseReturn(Back(goodsIn, PurchaseReturnStatus.Saved, "", ("T00071", 11, 0))));
+Refused("Return more free than was received", "Cannot Return more than \"2\" free quantity.", () => store.SavePurchaseReturn(Back(goodsIn, PurchaseReturnStatus.Saved, "", ("T00077", 0, 3))));
+Refused("Return with a quantity of 0", "Enter the return quantity", () => store.SavePurchaseReturn(Back(goodsIn, PurchaseReturnStatus.Saved, "", ("T00071", 0, 0))));
+Refused("Clear more than the return is worth", "more than the returnable", () => store.SavePurchaseReturn(Back(goodsIn, PurchaseReturnStatus.Saved, "", ("T00071", 1, 0)), [(goodsIn, goodsIn.PendingAmount)]));
+
+var goodsBefore = (StockOf("T00071"), StockOf("T00077"), StockOf("T00080"));
+var draftNumber = store.PeekPurchaseReturnNumber(shop);
+MustRollBack("Save return draft", store, "SupplierReturnItems", () => store.SavePurchaseReturn(Back(goodsIn, PurchaseReturnStatus.Draft, "", ("T00071", 3, 0))));
+var draft = store.SavePurchaseReturn(Back(goodsIn, PurchaseReturnStatus.Draft, "", ("T00071", 3, 0)));
+Check("Return draft: takes the next number, moves no stock, posts nothing", draft.Number == draftNumber && Entries(draft.Number).Length == 0 &&
+    goodsBefore == (StockOf("T00071"), StockOf("T00077"), StockOf("T00080")));
+MatchesRestart("Return draft", store);
+
+PurchaseReturn Whole(string number = "") => Back(goodsIn, PurchaseReturnStatus.Saved, number, ("T00071", 10, 0), ("T00077", 4, 2), ("T00080", 6, 0));
+foreach (var table in new[] { "SupplierReturns", "SupplierReturnAllocations", "StockTransactions", "Items", "ItemBatchs", "Grns", "Suppliers", "AccountEntries", "DocumentNumberSeries" })
+    MustRollBack("Save purchase return", store, table, () => store.SavePurchaseReturn(Whole(draft.Number), [(owedGrn, 20)]));
+var (advanceStart, otherPendingStart, drawerStart) = (from.AdvanceAmount, owedGrn.PendingAmount, drawer.Cash);
+var sentBack = store.SavePurchaseReturn(Whole(draft.Number), [(owedGrn, 20)]);
+Console.WriteLine($"--- purchase return of the whole credit GRN {goodsIn.Number} ({goodsIn.TotalAmount:0.00})\n{Entries(sentBack.Number)}");
+Check("Purchase return: a saved draft keeps its number", sentBack.Number == draft.Number && store.PurchaseReturns.Count(r => r.Number == draft.Number) == 1);
+Check("Purchase return of a whole GRN: the same total as the GRN", sentBack.TotalAmount == goodsIn.TotalAmount, $"      {sentBack.TotalAmount} and {goodsIn.TotalAmount}");
+Check("Purchase return: paid and free goods left the warehouse", (goodsBefore.Item1 - 10, goodsBefore.Item2 - 6, goodsBefore.Item3 - 6) == (StockOf("T00071"), StockOf("T00077"), StockOf("T00080")));
+Check("Purchase return: the GRN's own batch is empty", BatchOf("T00080", goodsIn.Number) == 0);
+Check("Purchase return: 20 cleared the ticked GRN, the rest is advance, the drawer is the same",
+    owedGrn.PendingAmount == otherPendingStart - 20 && from.AdvanceAmount == advanceStart + sentBack.TotalAmount - 20 && drawer.Cash == drawerStart);
+MatchesRestart("Purchase return", store);
+Refused("Return the GRN again", "Cannot Return more than \"0\" quantity.", () => store.SavePurchaseReturn(Back(goodsIn, PurchaseReturnStatus.Saved, "", ("T00071", 1, 0))));
+Refused("Delete a GRN that has a return", sentBack.Number, () => store.DeleteGrn(goodsIn, catalog));
+Refused("Delete a GRN that a return cleared", sentBack.Number, () => store.DeleteGrn(owedGrn, catalog));
+Refused("Edit a GRN that has a return", sentBack.Number, () => store.SaveGrn(NewGrn(store, GrnStatus.Saved, false, ("T00071", 1)), catalog, drawer, goodsIn));
+
+from.AdvanceAmount -= sentBack.AdvanceAmount;
+Refused("Delete a return whose advance was used", "has already been used", () => store.DeletePurchaseReturn(sentBack));
+from.AdvanceAmount += sentBack.AdvanceAmount;
+
+foreach (var table in new[] { "SupplierReturns", "Items", "Grns", "Suppliers", "StockTransactions" })
+    MustRollBack("Convert return to draft", store, table, () => store.ConvertPurchaseReturnToDraft(sentBack));
+var asDraft = store.ConvertPurchaseReturnToDraft(sentBack);
+Check("Convert to draft: goods, pending amount and advance are back", goodsBefore == (StockOf("T00071"), StockOf("T00077"), StockOf("T00080")) &&
+    BatchOf("T00080", goodsIn.Number) == 6 && owedGrn.PendingAmount == otherPendingStart && from.AdvanceAmount == advanceStart && Entries(asDraft.Number).Length == 0);
+MatchesRestart("Convert to draft", store);
+store.DeletePurchaseReturn(asDraft);
+string WithoutMoves(string memory) => string.Join("\n", memory.Split('\n').Where(l => !l.StartsWith("move ") && !l.StartsWith("next ") && !l.StartsWith("account ")));
+Same("Delete the draft: everything as before the return", WithoutMoves(startState), WithoutMoves(Memory(store)));
+MatchesRestart("Delete return draft", store);
+
+var paidGrn = store.SaveGrn(NewGrn(store, GrnStatus.Saved, true, ("T00071", 5)), catalog, drawer);
+var cashBack = store.SavePurchaseReturn(Back(paidGrn, PurchaseReturnStatus.Saved, "", ("T00071", 2, 0)));
+Console.WriteLine($"--- purchase return of a cash GRN\n{Entries(cashBack.Number)}");
+Check("Return of a cash GRN: type Cash with the register, all of it advance", cashBack.AdvanceAmount == cashBack.TotalAmount &&
+    store.FaPostings().Where(e => e.DocumentNumber == cashBack.Number && e.TransactionType == "Cash").All(e => e.CashRegister == drawer.Name));
+var noGrn = store.SavePurchaseReturn(Back(null, PurchaseReturnStatus.Saved, "", ("T00071", 1, 0), ("T00077", 1, 0)), [(owedGrn, 5)]);
+Console.WriteLine($"--- purchase return without a GRN\n{Entries(noGrn.Number)}");
+MatchesRestart("Return of a cash GRN, and one without a GRN", store);
+Refused("Return more than the stock without a GRN", "Cannot Return more than", () => store.SavePurchaseReturn(Back(null, PurchaseReturnStatus.Saved, "", ("T00071", 100000, 0))));
+store.DeletePurchaseReturn(noGrn);
+store.DeletePurchaseReturn(cashBack);
+store.DeleteGrn(paidGrn, catalog);
+MatchesRestart("Delete returns and their GRN", store);
+
+// A renamed warehouse keeps its GRNs, so goods can still be returned to the supplier.
+var warehouse = store.FindWarehouse(main)!;
+warehouse.Name = "Probe Store";
+store.SaveWarehouse(warehouse, warehouse, main);
+Check("Rename warehouse: its GRNs can still be returned", goodsIn.Warehouse == "Probe Store" && store.PurchaseReturnLimits("Probe Store", goodsIn.Lines[0].Product, goodsIn, 0).Paid == 10);
+warehouse.Name = main;
+store.SaveWarehouse(warehouse, warehouse, "Probe Store");
+Same("Rename warehouse: same after a restart", Memory(store), Memory(Load()));
+
+NumberSurvives("Purchase return", s => s.PurchaseReturns.Count, s =>
+{
+    var line = s.NewPurchaseReturnLine(main, new GrnLine(s.Catalog.FindByCode("T00071")!, 0), null);
+    line.Item.Quantity = 1;
+    return s.SavePurchaseReturn(new PurchaseReturn { Number = "", Date = DateTime.Now, BusinessLocation = shop.ShopName, Warehouse = main, Supplier = s.Suppliers[0], Lines = [line] }).Number;
+});
+store = Load();
+Check("Books after all purchase returns", books == Books(store), Diff(books, Books(store)));
 
 var (debit, credit2) = store.TrialBalance(DateTime.MinValue, DateTime.Today);
 Check("Trial Balance: debit equals credit", debit.Sum(l => l.Amount) == credit2.Sum(l => l.Amount));

@@ -121,6 +121,8 @@ public sealed partial class StoreData
 
     private void DeleteGrnCore(Grn grn, ProductCatalog catalog)
     {
+        if (PurchaseReturnUsing(grn) is { } user)
+            throw new InvalidOperationException($"{grn.Number} is used by purchase return {user.Number}, so it cannot be changed or deleted. Delete the purchase return first.");
         if (grn.Status == GrnStatus.Saved)
         {
             var warehouse = grn.Warehouse.Length > 0 ? grn.Warehouse : DefaultWarehouseOf(LocationNamed(grn.BusinessLocation)).Name;
@@ -322,11 +324,11 @@ public sealed partial class StoreData
         PersistSupplier(supplier);
     }
 
-    /// <summary>Removes a supplier that is unused by GRNs or payments.</summary>
+    /// <summary>Removes a supplier that is unused by GRNs, payments or purchase returns.</summary>
     public void DeleteSupplier(Supplier supplier)
     {
-        if (Grns.Any(g => g.Supplier == supplier) || SupplierPayments.Any(p => p.Supplier == supplier))
-            throw new InvalidOperationException($"{supplier.Name} is used on GRNs or payments, so it cannot be deleted.");
+        if (Grns.Any(g => g.Supplier == supplier) || SupplierPayments.Any(p => p.Supplier == supplier) || PurchaseReturns.Any(r => r.Supplier == supplier))
+            throw new InvalidOperationException($"{supplier.Name} is used on GRNs, payments or purchase returns, so it cannot be deleted.");
         Suppliers.Remove(supplier);
         PersistDeleteSupplier(supplier.Code);
     }

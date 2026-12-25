@@ -191,6 +191,11 @@ public static class MasterDataSync
             store.ApplySetupMiscSnapshot(snapshot);
         }
 
+        // After the Set-Up tables, which hold the number series of the plain list page of earlier versions.
+        var (purchaseReturns, nextPurchaseReturn) = await session.PurchaseReturns
+            .LoadAllAsync(store.Catalog, store.Suppliers, cancellationToken).ConfigureAwait(false);
+        store.LoadPurchaseReturns(purchaseReturns, nextPurchaseReturn);
+
         // After every document and the Set-Up tables: a document without stored account entries is posted here.
         store.LoadAccountEntries(await session.Accounts.LoadAllAsync(cancellationToken).ConfigureAwait(false));
 
