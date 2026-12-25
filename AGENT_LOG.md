@@ -32,7 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-25, E-102.
+Last updated: 2026-12-25, E-103.
+
+- **D2-021 / D2-365 login (E-103):** both stay BUILT_UNPROVEN. The original shows no login window and no password prompt while "Login Only With Password" is off; turning it on needs the HDAdmin password from the user (lock-out risk). SmartPOS windows now follow tutorial D698 p3. Next: D2-362 (spot-discount limit), D2-016, LIVE-G11. The original's trial key expires on 08 Jan 2027: finish live proofs before that.
 
 - **D2-020 Start Cash Register (E-102):** dialog, Currency Denominations, entry rules and the master register flag match the live original. The row stays BUILT_UNPROVEN: what the original's Save posts was not run (live DB write, ask first). New row LIVE-G13 (the master-only setting must lock Add New Cash Transfer). SchemaVersion 18. The original was put back as it was and left running at billing. Next: D2-021 / D2-365 (login wording), D2-362, D2-016, LIVE-G11. There is no E-101 entry: commit 6bbb85ba has that title but holds only bin/ and obj/ files.
 
@@ -202,6 +204,17 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Other-AI zip is a snapshot (E-081):** `new_finding` zips contain a full SmartPOS tree plus the finished Doc2 audit. Copy the findings and the four reports. Do not unpack the zip over this repo: app source matches after newline normalisation, and `AGENT_LOG.md` inside the zip uses E-079 / E-080 for the other AI's audit, which already mean the branch split here.
 
 ## Entries (newest first)
+
+### E-103  2026-12-25  Claude Code (Opus 5.6)  D2-021 / D2-365 tried live; Password Change laid out as in the tutorial
+- **Original (user approved):** Switch User > Yes restarts the program and returns to billing without a login window, so no
+  wrong password was entered. "Warn To Change HDAdmin Password" on, applied, restarted: no prompt. Setting off again,
+  checked by reopening the form. The modification date of the settings may have changed.
+- **Done:** `LoginService` prompt has the information icon and two separate lines; `ChangeAdminPasswordWindow` has labels
+  beside the boxes, Show Password at the bottom left, white Save / Cancel.
+- **Checked:** build 0/0. SmartPOS live: two wrong passwords, forgot question, login, prompt, Password Change, empty Save
+  refused, Cancel. Password hash unchanged; test setting removed.
+- **Not checked:** the original's login window, wrong-password box, reset dialog and prompt; a real Save in Password
+  Change; Show Password in the new layout; Switch User restart is not copied (SmartPOS opens its login window).
 
 ### E-102  2026-12-25  Claude Code (Opus 5.6)  D2-020 Start Cash Register seen live and matched; master register flag
 - **Original (user approved each step):** turned on General Settings > "Allow Cash Transfer to Only Master Cash Register",

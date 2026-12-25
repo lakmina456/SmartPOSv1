@@ -225,43 +225,40 @@ public sealed class ResetAdminPasswordWindow : DialogBase
 public sealed class ChangeAdminPasswordWindow : DialogBase
 {
     private readonly LoginService _login;
-    private readonly PasswordBox _password = new() { Height = 22, Margin = new Thickness(0, 0, 0, 6) };
-    private readonly PasswordBox _confirm = new() { Height = 22, Margin = new Thickness(0, 0, 0, 6) };
-    private readonly TextBox _passwordText = new() { Height = 22, Margin = new Thickness(0, 0, 0, 6), Visibility = Visibility.Collapsed };
-    private readonly TextBox _confirmText = new() { Height = 22, Margin = new Thickness(0, 0, 0, 6), Visibility = Visibility.Collapsed };
+    private readonly PasswordBox _password = new() { Width = 276, Height = 22 };
+    private readonly PasswordBox _confirm = new() { Width = 276, Height = 22 };
+    private readonly TextBox _passwordText = new() { Width = 276, Height = 22, Visibility = Visibility.Collapsed };
+    private readonly TextBox _confirmText = new() { Width = 276, Height = 22, Visibility = Visibility.Collapsed };
 
+    /// <summary>Layout of tutorial D698 p3: labels beside the boxes, Show Password at the left of Save and Cancel.</summary>
     public ChangeAdminPasswordWindow(LoginService login, string loginName)
     {
         _login = login;
         Title = "Password Change";
-        Width = 360;
-        SizeToContent = SizeToContent.Height;
-        var root = new StackPanel { Margin = new Thickness(14) };
-        root.Children.Add(Label("Login Id"));
-        var id = new TextBox { Text = loginName, IsReadOnly = true, Height = 22, Margin = new Thickness(0, 0, 0, 6) };
-        id.SetResourceReference(StyleProperty, "EntryTextBox");
-        root.Children.Add(id);
-        root.Children.Add(Label("Password"));
-        root.Children.Add(_password);
-        root.Children.Add(_passwordText);
-        root.Children.Add(Label("Re-Type Password"));
-        root.Children.Add(_confirm);
-        root.Children.Add(_confirmText);
+        FontSize = 11;
+        Background = System.Windows.Media.Brushes.White;
+        var canvas = new Canvas { Width = 464, Height = 140 };
+        Label(canvas, "Login Id :", 12);
+        At(canvas, new TextBlock { Text = loginName }, 176, 12);
+        Label(canvas, "Password :", 42);
+        Label(canvas, "Re-Type Password :", 70);
+        foreach (var box in new UIElement[] { _password, _passwordText }) At(canvas, box, 173, 38);
+        foreach (var box in new UIElement[] { _confirm, _confirmText }) At(canvas, box, 173, 66);
         _passwordText.SetResourceReference(StyleProperty, "EntryTextBox");
         _confirmText.SetResourceReference(StyleProperty, "EntryTextBox");
-        var show = new CheckBox { Content = "Show Password", Margin = new Thickness(0, 2, 0, 10) };
+        System.Windows.Automation.AutomationProperties.SetName(_password, "Password");
+        System.Windows.Automation.AutomationProperties.SetName(_confirm, "Re-Type Password");
+        var show = new CheckBox { Content = "Show Password" };
         show.Click += (_, _) => ShowPasswords(show.IsChecked == true);
-        root.Children.Add(show);
-        var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
-        var save = new Button { Content = "Save (F8)", MinWidth = 90, Margin = new Thickness(0, 0, 6, 0), IsDefault = true };
-        save.SetResourceReference(StyleProperty, "DialogButton");
+        At(canvas, show, 34, 110);
+        var save = new Button { Content = "Save", Width = 91, Height = 24, IsDefault = true };
+        save.SetResourceReference(StyleProperty, "WhiteButton");
         save.Click += Accept_Click;
-        var cancel = new Button { Content = "Cancel", MinWidth = 70, IsCancel = true };
-        cancel.SetResourceReference(StyleProperty, "DialogButton");
-        buttons.Children.Add(save);
-        buttons.Children.Add(cancel);
-        root.Children.Add(buttons);
-        Content = root;
+        At(canvas, save, 268, 106);
+        var cancel = new Button { Content = "Cancel", Width = 87, Height = 24, IsCancel = true };
+        cancel.SetResourceReference(StyleProperty, "WhiteButton");
+        At(canvas, cancel, 366, 106);
+        Content = canvas;
         Loaded += (_, _) => _password.Focus();
     }
 
@@ -281,11 +278,18 @@ public sealed class ChangeAdminPasswordWindow : DialogBase
             DialogResult = true;
     }
 
-    private static TextBlock Label(string text) => new()
+    private static void Label(Canvas canvas, string text, double y)
     {
-        Text = text,
-        Margin = new Thickness(0, 2, 0, 2),
-        FontFamily = new System.Windows.Media.FontFamily("Microsoft Sans Serif"),
-        FontSize = 11.5,
-    };
+        var label = new TextBlock { Text = text };
+        Canvas.SetRight(label, 464 - 158);
+        Canvas.SetTop(label, y);
+        canvas.Children.Add(label);
+    }
+
+    private static void At(Canvas canvas, UIElement element, double x, double y)
+    {
+        Canvas.SetLeft(element, x);
+        Canvas.SetTop(element, y);
+        canvas.Children.Add(element);
+    }
 }

@@ -79,7 +79,7 @@ public sealed class LoginService(StoreData store)
         if (!IsAdminLogin(loginName)) return;
         if (!Store.Settings.Flag("gen.warn_admin_password")) return;
         var question = new MessageWindow("Password change",
-            $"We suggest you to change the password for {loginName}. Do you want to change it now?", MessageKind.Question, ["Yes", "No"], 0);
+            $"We suggest you to change the password for {loginName}.\n\nDo you want to change it now?", MessageKind.Info, ["Yes", "No"], 0);
         if (owner is { IsVisible: true }) question.Owner = owner;
         question.ShowDialog();
         if (question.Choice != 0) return;
