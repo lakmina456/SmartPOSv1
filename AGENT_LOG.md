@@ -215,7 +215,8 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 ### E-105  2026-12-25  Claude Code (Opus 5.6)  Phase 3: purchase documents saved whole or not at all; document numbers not reused
 - **Found (reproduced on a copy database):** a failure half-way through a GRN save left stock, batches, cash and payments
   changed, in the tables and in memory. Held and draft GRNs were never written to the database. After a restart the next
-  sales invoice, estimate, GRN or cash transfer took a number already in use, and saving it replaced the older document.
+  sales invoice, estimate or cash transfer took a number already in use, and saving it replaced the older document. A GRN
+  also took a used number; its save failed on the batch row that number already had (the E-100 failure).
 - **Done:** `Services/StoreData.Posting.cs` `Post`: one transaction, and the store in memory is put back on failure.
   `UnitOfWork.BeginShared`: repository writes join it. GRN save, hold, draft, edit (old one out and new one in together),
   delete, Pay Supplier, Make Payment and Delete Payment use it. GRN and payment numbers are kept in the same transaction.
