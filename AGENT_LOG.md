@@ -32,7 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-25, E-106.
+Last updated: 2026-12-25, E-107.
+
+- **Phase 3 all documents (E-107):** sales returns, customer receipts, cash transfers and stock documents go through `StoreData.Post` too, so every document that moves stock, cash or balances is saved whole or not at all. The next number of every series except cash transfers is stored with the document (`PersistSeries`); cash transfers are never deleted, so theirs is worked out at load. Next in Phase 3: posting to the accounts (FA entries).
 
 - **Phase 3 sales documents (E-106):** Express Pay, Pay Now, hold / pick held, cancel, delete, estimates (save, delete, convert), receiving a pending amount, delivery status and change of customer go through `StoreData.Post`. A saved invoice that the work changes must be named in `changedInvoices`. Next: sales returns, customer receipts (Receive Payment), cash transfers, stock documents. FA entries are not posted yet.
 
@@ -101,7 +103,8 @@ Last updated: 2026-12-25, E-106.
 
 Ordered by value. Remove a line when it is done, and mention it in your entry.
 
-- **Posting core, next documents (E-105):** (sales invoices done in E-106) a sales return, customer receipt, cash transfer or stock document still writes stock, document and register in separate transactions, so a failure half-way leaves a part of it.
+- **Posting core, accounts (E-107):** no document writes FA (accounts) entries yet; the FA pages work them out from the documents.
+- **Posting core, leftovers (E-107):** item batch edit / delete, break / make stock and CR sessions do not use `StoreData.Post`.
 0. **Database Phase 3 wrap:** Optional: fix locations to 2 shops. Full WPF SyncMasters still probe-only; commit Phase 3 when user asks. Original tables are present unprefixed and empty; app persist is still the SmartPOS 0001–0013 tables unless the user asks to switch.
 1. **Post-E-039 QA (cont):** pixel compare vs HDPOS / screenshots; remaining Set-Up modules not sample-walked; SIM print tiles; Pay Now print path.
 2. **UI Wave A (cont):** visual re-QA 01–08; SIM Edit load-to-billing later. Items/GRN PO/template/batch-expiry depth still deferred.
@@ -213,6 +216,24 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-107  2026-12-25  Claude Code (Opus 5.6)  Phase 3: returns, receipts, cash transfers and stock documents saved whole or not at all
+- **Found:** on a copy database a failed sales return left stock, cash and the return changed, and could not be tried again
+  because the items already counted as returned. The working database has no stock correction warehouse, which the Stock
+  Correction form needs.
+- **Done:** the save, delete and cancel of these documents run in `StoreData.Post`. `CaptureForUndo` also covers returns,
+  receipts, cash transfers, stock documents and the event log. The five copies of the "keep the next number" SQL are now
+  `DocumentNumberAllocator.SetNextAsync`. The driver of a container transfer and a gift card taken back with a deleted
+  return are now stored. A location without a stock correction warehouse gets one at load (`MasterDataSync`); it reaches
+  the database when locations are next saved. Windows show the reason when a save, delete or cancel fails.
+- **Checked:** build 0/0; `tools/posting-probe` 308 of 308 on a copy. In the windows, on the copy: Stock Correction,
+  Composite Sales Return and Receive Payment each with a forced failure (error shown, nothing changed), then saved; the
+  next return and receipt numbers were right after a restart. Working database equal to its backup; copy dropped,
+  connection restored.
+- **Not checked:** cash transfer in its window (the database has one cash register); stock transfer, container transfer and
+  delete / cancel of returns and receipts in their windows (probe only); printing; two PCs at the same time.
+- **Commit:** the code went in with 233731f3, which was made while this work was running and not by this agent. It also
+  holds bin/ and obj/ files.
 
 ### E-106  2026-12-25  Claude Code (Opus 5.6)  Phase 3: sales documents saved whole or not at all
 - **Found (reproduced on a copy database):** a failure in any part of Express Pay or Pay Now left stock, cash or the
