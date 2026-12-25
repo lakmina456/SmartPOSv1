@@ -126,6 +126,8 @@ It was re-measured against `HDPOS_Investigation/screenshots/01_Main_Billing_Scre
   with `AutoColumn`s: it runs a hidden DataGridView (`Services/GridAutoSize`) and copies its column widths and row
   heights. Wrap such a grid in `<ContentControl Style="{StaticResource GridFrame}">` for the original's frame.
   Do not guess fixed widths for these grids.
+- The original's newer small windows use a white Windows 11 button (`WhiteButton`) or a flat green OK (`GreenOkButton`),
+  not the grey `WinButton` (Import Data for Items, Item Template for Received Item Entry).
 - A category tree like the original's (classic +/- boxes, dotted lines, blue folders) uses the Theme style `WinTree`
   with plain text node headers (Daily Sales Drill Down, Item Manager > Show Categories Tree).
 - Set-Up (`06_SetUp_Hub`) is a maximized window (`SetUpWindow`, not a `DialogBase`) that hosts pages

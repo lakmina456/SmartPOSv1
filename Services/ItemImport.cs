@@ -257,15 +257,28 @@ public sealed class ItemImport(ProductCatalog catalog, StoreData store, Business
 
     // ================= GRN: Create Excel Template for GRN / Upload Items for GRN (D651) =================
 
-    /// <summary>"Simple Item Template" of Item Template for Received Item Entry (D651 p2).</summary>
+    /// <summary>
+    /// Columns of ItemListForGRN.XLSX for "Simple Item Template", as the live original writes them (D2-007,
+    /// live_parity/D2-007/original_ItemListForGRN.xlsx). They differ from the dialog's caption, as in the original.
+    /// </summary>
     public static readonly string[] GrnSimpleColumns =
     [
-        "Category", "ItemName", "Barcode", "HSN", "Searchcode", "ReceivedPaidQtyorWeight", "ItemLevelDiscountPercent",
-        "SubTotalAfterTax", "ItemUnitPriceBeforeTax", "SalesPrice", "MRP",
+        "CATEGORY", "ITEMNAME", "HSN", "BARCODE", "SEARCHCODE", "RECEIVEDPAIDQTYORWEIGHT", "RECEIVEDFREEQTYORWEIGHT",
+        "ITEMUNITPRICEBEFORETAX", "ITEMLEVELDISCOUNTPERCENT", "SUBTOTALBEFORETAX", "ITEMUNITPRICEAFTERTAX", "SUBTOTALAFTERTAX",
+        "SALESPRICE", "MRP",
     ];
 
-    /// <summary>"ItemTemplate with Batch": the simple columns and BatchNumber, ExpiryDate.</summary>
-    public static readonly string[] GrnBatchColumns = [.. GrnSimpleColumns, "BatchNumber", "ExpiryDate"];
+    /// <summary>"ItemTemplate with Batch": the simple columns and BATCHNUMBER, EXPIRYDATE.</summary>
+    public static readonly string[] GrnBatchColumns = [.. GrnSimpleColumns, "BATCHNUMBER", "EXPIRYDATE"];
+
+    /// <summary>"Advanced Item Template" (live original).</summary>
+    public static readonly string[] GrnAdvancedColumns =
+    [
+        "CATEGORY", "ITEMNAME", "HSN", "BARCODE", "SEARCHCODE", "RECEIVEDPAIDQTYORWEIGHT", "SECONDARYRECEIVEDPAIDQTYORWEIGHT",
+        "SECONDARYMEASURINGUNIT", "ITEMUNITPRICEBEFORETAX", "PURCHASETAXNAME", "PURCHASETAXPERCENT", "PURCHASEMEASURINGUNIT",
+        "CONVERSIONFACTOR", "SALESPRICE", "SALESTAXNAME", "SALESTAXPERCENT", "SALESMEASURINGUNIT", "ITEMLEVELDISCOUNTPERCENT",
+        "SUBTOTALAFTERTAX", "MRP",
+    ];
 
     /// <summary>One GRN line read from the file. A blank (null) discount or price keeps the line's current value.</summary>
     public sealed record GrnRow(int LineNo, Product Item, decimal Quantity, decimal? DiscountPercent, decimal? UnitPriceBeforeTax,
@@ -325,16 +338,28 @@ public sealed class ItemImport(ProductCatalog catalog, StoreData store, Business
         return result;
     }
 
+    /// <summary>ItemListForGRN.XLSX in the folder (the original's file name, Documents\HDPOS there, Documents\SmartPOS here).</summary>
+    public static string GrnTemplatePath(string folder) => Path.Combine(folder, "ItemListForGRN.XLSX");
+
     /// <summary>
-    /// Writes ItemListForGRN.xlsx in the folder. When the file already exists it is kept and a timestamped copy
-    /// (ItemListForGRN_yyyy-MM-dd HH-mm-ss-fff.xlsx) is written instead, as in the original (D651).
+    /// Writes the GRN template. When <paramref name="keepOld"/> is true and the file exists, the old file is first
+    /// renamed ItemListForGRN_yyyy-MM-dd HH-mm-ss-fff.XLSX, as in the live original; its new path is returned in
+    /// <paramref name="keptAs"/>.
     /// </summary>
-    public static string WriteGrnTemplate(string folder, IReadOnlyList<string> columns)
+    public static string WriteGrnTemplate(string folder, IReadOnlyList<string> columns, out string? keptAs)
     {
         Directory.CreateDirectory(folder);
-        var path = Path.Combine(folder, "ItemListForGRN.xlsx");
-        if (File.Exists(path)) path = Path.Combine(folder, $"ItemListForGRN_{DateTime.Now:yyyy-MM-dd HH-mm-ss-fff}.xlsx");
-        WriteTemplate(path, columns);
+        var path = GrnTemplatePath(folder);
+        keptAs = null;
+        if (File.Exists(path))
+        {
+            keptAs = Path.Combine(folder, $"ItemListForGRN_{DateTime.Now:yyyy-MM-dd HH-mm-ss-fff}.XLSX");
+            File.Move(path, keptAs);
+        }
+        using var book = new XLWorkbook();
+        var sheet = book.Worksheets.Add("ItemList");
+        for (var i = 0; i < columns.Count; i++) sheet.Cell(1, i + 1).Value = columns[i];
+        book.SaveAs(path);
         return path;
     }
 

@@ -376,6 +376,63 @@
         <Setter Property="Padding" Value="4,0"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
     </Style>
+    <!-- Flat green OK of the original's small pickers (Item Template for Received Item Entry, D2-007): #80BB06 with a
+         darker bottom and right edge. -->
+    <Style x:Key="GreenOkButton" TargetType="Button">
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd" Background="#80BB06" BorderBrush="#567E04" BorderThickness="0,0,1,1">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="#9FD12A"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <!-- White Windows 11 push button (the original's newer windows, e.g. Import Data for Items, D2-005): #FDFDFD fill,
+         1 px white ring, #D0D0D0 rounded border with a darker bottom edge. -->
+    <Style x:Key="WhiteButton" TargetType="Button">
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="White" Padding="1">
+                        <Border x:Name="Bd" Background="#FDFDFD" CornerRadius="3" BorderThickness="1">
+                            <Border.BorderBrush>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Color="#D0D0D0" Offset="0"/>
+                                    <GradientStop Color="#D0D0D0" Offset="0.96"/>
+                                    <GradientStop Color="#BABABA" Offset="0.96"/>
+                                </LinearGradientBrush>
+                            </Border.BorderBrush>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="#E0EEF9"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="#0078D4"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="#A0A0A0"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
     <Style x:Key="HdDatePicker" TargetType="DatePicker">
         <Setter Property="Height" Value="20"/>
         <Setter Property="FontSize" Value="11"/>

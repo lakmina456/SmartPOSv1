@@ -32,7 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-25, E-098.
+Last updated: 2026-12-25, E-099.
+
+- **Phase 2 live proofs (E-099):** D2-005 (Import Data for Items) and D2-007 (GRN template / upload) PARITY_OK against the live original. New Theme `WhiteButton`, `GreenOkButton`. New gaps: LIVE-G10 (item export should be Item List.xlsx, 67 columns), LIVE-G11 (import run vs original, needs a DB write), LIVE-G12 (GRN free quantity). LIVE-G09 likely a non-issue (fresh original Items window has 40 px tiles too). Ledger: OPEN 560, VERIFY 191, BUILT_UNPROVEN 5, PARITY_OK 9, POST_RELEASE 38, OUT_OF_SCOPE 1, DUPLICATE 64. Next BUILT_UNPROVEN: D2-016, D2-020, D2-021, D2-362, D2-365 (settings changes in the original: ask first). The original was left running, minimized at billing.
 
 - **Phase 2 live proofs (E-098):** D2-015 Item Manager filter strip PARITY_OK (Categories List grid, by-level Category > Brand cascade, 15 px filter rows). New shared Theme `WinTree` (classic +/- tree, dotted lines, blue `tree_folder.png`, `Infrastructure/TreeLineConverter`) now draws the Item Manager and Daily Sales trees. Ledger: OPEN 558, VERIFY 190, BUILT_UNPROVEN 7, PARITY_OK 7, POST_RELEASE 38, OUT_OF_SCOPE 1, DUPLICATE 64. Next: D2-005 / D2-007, then D2-020 / 021 / 362 / 365 (settings changes in the original: ask first), LIVE-G09 (maximized original Items capture). The original is closed: ask before starting it.
 
@@ -191,6 +193,31 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Other-AI zip is a snapshot (E-081):** `new_finding` zips contain a full SmartPOS tree plus the finished Doc2 audit. Copy the findings and the four reports. Do not unpack the zip over this repo: app source matches after newline normalisation, and `AGENT_LOG.md` inside the zip uses E-079 / E-080 for the other AI's audit, which already mean the branch split here.
 
 ## Entries (newest first)
+
+### E-099  2026-12-25  Claude Code (Opus 5.5)  D2-005 and D2-007 proven live against the original
+- **Goal:** close D2-005 (Upload Items) and D2-007 (GRN Excel template / upload). User OK'd starting the original.
+- **Original observed:** started it (Continue Trial), opened Items and GRN by one real double-click each. Item tile 14
+  = Upload Items (backup Warning, then Import Data for Items), tile 15 = export Item List.xlsx (Save As to the
+  scratchpad, deleted after). New GRN: Create EXCEL Template For GRN (3 templates, ItemListForGRN.XLSX, File exists
+  Yes/No with rename of the old file, opens Excel) and Upload Item For GRN (Open dialog, Excel only; cancelled). No
+  import, no GRN saved. Test template files in Documents\HDPOS and Documents\SmartPOS deleted (copies kept in the
+  evidence folders). Evidence and NOTES: `live_parity/D2-005/`, `live_parity/D2-007/`, `live_parity/LIVE-G09/`.
+- **Done:**
+  - `Views/ImportItemsWindow.cs`: original coordinates on a Canvas, Verdana, white panes, `WhiteButton`.
+  - `Views/GrnTemplateWindow.cs` rebuilt: three options, original positions, `GreenOkButton`, `Columns` property.
+  - `Services/ItemImport.cs`: GRN column sets as the original writes them (Simple / Batch / Advanced),
+    `GrnTemplatePath`, `WriteGrnTemplate(folder, columns, out keptAs)` (sheet ItemList, renames the old file).
+  - `Views/GrnWindow.xaml(.cs)`: File exists question, the original's messages, Excel-only Open dialog, tile captions
+    "Create EXCEL Template For GRN" / "Upload Item For GRN".
+  - `Themes/Theme.xaml`: `WhiteButton`, `GreenOkButton`.
+- **Checked (run live in SmartPOS by UIA):** build 0/0. Import window: banner, link captions and Select File ink boxes
+  equal to the original to the pixel, checkboxes / Start Import within 1-2 px. Backup warning text equal. GRN
+  template dialog text equal to the pixel (title 1 px high). Template run twice: first writes ItemListForGRN.XLSX
+  with the original's Simple columns, second asks File exists, Yes renames the old file and shows both lines; a third
+  run answered No and wrote nothing.
+- **Not checked:** an import / upload run compared with the original (LIVE-G11); message box icons (original none);
+  checkbox glyph style; Batch / Advanced files from SmartPOS (only Simple was opened and read); the 1 px title offset
+  was left.
 
 ### E-098  2026-12-25  Claude Code (Opus 5.5)  D2-015 Item Manager filter strip proven live; classic tree style
 - **Goal:** close D2-015 against the live original (observed 2026-12-25, read-only, Items opened with one real

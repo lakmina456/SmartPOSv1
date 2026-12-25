@@ -1058,26 +1058,28 @@ public partial class GrnWindow : DialogBase
     }
 
     /// <summary>
-    /// Create Excel Template for GRN (D651 p2-p3): Item Template for Received Item Entry, then ItemListForGRN.xlsx in
-    /// Documents\SmartPOS (a timestamped copy when one exists), reported in an Information box and opened.
+    /// Create EXCEL Template For GRN (live original, D2-007): Item Template for Received Item Entry, then
+    /// ItemListForGRN.XLSX in Documents\SmartPOS. An existing file asks "File exists" first; Yes keeps the old file under
+    /// a timestamped name, No stops. The result is reported in an Information box and the file is opened.
     /// </summary>
     private void GrnTemplate_Click(object sender, RoutedEventArgs e)
     {
         var pick = new GrnTemplateWindow { Owner = this };
         if (pick.ShowDialog() != true) return;
+        var folder = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "SmartPOS");
+        var target = ItemImport.GrnTemplatePath(folder);
+        if (System.IO.File.Exists(target)
+            && !MessageWindow.Confirm(this, "File exists", $"You already have a data file \"{target}\".\nDo you want to overwrite it?")) return;
         string path;
-        try
-        {
-            path = ItemImport.WriteGrnTemplate(
-                System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "SmartPOS"),
-                pick.WithBatch ? ItemImport.GrnBatchColumns : ItemImport.GrnSimpleColumns);
-        }
+        string? keptAs;
+        try { path = ItemImport.WriteGrnTemplate(folder, pick.Columns, out keptAs); }
         catch (Exception ex)
         {
-            MessageWindow.ShowWarning(this, "Error", $"The template cannot be created.\n{ex.Message}");
+            MessageWindow.ShowWarning(this, "Error", $"Could not start up Import data file. Error was \"{ex.Message}\"");
             return;
         }
-        MessageWindow.ShowInfo(this, "Information", $"Your start up Import data file is created as \"{path}\".");
+        var created = $"Your start up Import data file is created as \"{path}\".";
+        MessageWindow.ShowInfo(this, "Information", keptAs is null ? created : $"Your existing Import file was saved as \"{keptAs}\"\n\n{created}");
         try { Process.Start(new ProcessStartInfo(path) { UseShellExecute = true }); }
         catch (Exception ex) { MessageWindow.ShowWarning(this, "Error", $"The file cannot be opened.\n{ex.Message}"); }
     }
@@ -1093,11 +1095,8 @@ public partial class GrnWindow : DialogBase
             MessageWindow.ShowInfo(this, "Upload Items for GRN", "Items cannot be added while viewing a GRN.");
             return;
         }
-        var dialog = new OpenFileDialog
-        {
-            Title = "Upload Items for GRN",
-            Filter = "Excel Files|*.xlsx;*.xlsm|CSV Files (*.csv)|*.csv|Text Files (*.txt)|*.txt",
-        };
+        // The original's plain Open dialog, Excel files only (live, D2-007).
+        var dialog = new OpenFileDialog { Filter = "Excel Files (*.xls;*.xlsx;*.xlsm)|*.xls;*.xlsx;*.xlsm" };
         if (dialog.ShowDialog(this) != true) return;
         UploadGrnFile(dialog.FileName);
     }

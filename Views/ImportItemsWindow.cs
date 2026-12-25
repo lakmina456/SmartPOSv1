@@ -33,81 +33,67 @@ public sealed class ImportItemsWindow : DialogBase
         MinWidth = 640;
         MinHeight = 480;
         ResizeMode = ResizeMode.CanResizeWithGrip;
-        SetResourceReference(FontFamilyProperty, "UiFont");
-        FontSize = 13;
+        SetResourceReference(FontFamilyProperty, "GridFont"); // the original draws this window in Verdana
+        FontSize = 11;
+        Background = Brushes.White;
+        TextOptions.SetTextFormattingMode(this, TextFormattingMode.Display);
 
+        // Client 761 x 629 laid out at the live original's control positions (D2-005, original_controls.txt):
+        // a 295 px top part, the two log panes, a 42 px empty status strip.
         var root = new Grid();
-        root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-        root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(295) });
         root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
-        root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(22) });
+        root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(42) });
 
-        // Banner: white, two centred lines, a line under it.
-        var banner = new StackPanel { Background = Brushes.White, Margin = new Thickness(0) };
-        banner.Children.Add(Centred("You can create many items in the system by uploading a Microsoft EXCEL file.", new Thickness(0, 8, 0, 0)));
-        banner.Children.Add(Centred("If you do not have Excel installed, you can upload a text file with values separated by '|' characters.", new Thickness(0, 10, 0, 8)));
-        var bannerBox = new Border { BorderThickness = new Thickness(0, 0, 0, 1), Child = banner };
-        bannerBox.SetResourceReference(Border.BorderBrushProperty, "PanelBorderBrush");
-        root.Children.Add(bannerBox);
+        var top = new Canvas();
+        var bannerLine = new Border { Width = 761, Height = 1, Background = new SolidColorBrush(Color.FromRgb(100, 100, 100)) };
+        At(top, bannerLine, 0, 60);
+        At(top, Centred("You can create many items in the system by uploading a Microsoft EXCEL file."), -2, 9);
+        At(top, Centred("If you do not have Excel installed, you can upload a text file with values separated by '|' characters."), -1, 37);
 
-        // Links, file box, options.
-        var top = new Grid { Margin = new Thickness(18, 10, 18, 8) };
-        top.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        top.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        for (var i = 0; i < 4; i++) top.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        At(top, new TextBlock { Text = "For Excel 2007 and later versions click on:" }, 35, 90);
+        At(top, IconLink("up_xlsx", 42, 48, () => MakeTemplate(".xlsx")), 288, 72);
+        At(top, new TextBlock { Text = "For Older versions of Excel click on :" }, 453, 91);
+        At(top, IconLink("up_xls", 27, 32, () => MakeTemplate(".csv")), 673, 82);
+        At(top, new TextBlock { Text = "For complete help on upload data columns:" }, 31, 154);
+        At(top, IconLink("help_tile", 22, 22, ShowHelp), 293, 149);
+        At(top, new TextBlock { Text = "For '|' separated  values in a text file click on :" }, 404, 154);
+        At(top, IconLink("up_txt", 19, 32, () => MakeTemplate(".txt")), 681, 142);
 
-        Place(top, 0, 0, IconLink("For Excel 2007 and later versions click on:", "up_xlsx", 46, () => MakeTemplate(".xlsx")), HorizontalAlignment.Center);
-        Place(top, 0, 1, IconLink("For Older versions of Excel click on :", "up_xls", 30, () => MakeTemplate(".csv")), HorizontalAlignment.Center);
-        Place(top, 1, 0, IconLink("For complete help on upload data columns:", "help_tile", 24, ShowHelp), HorizontalAlignment.Center);
-        Place(top, 1, 1, IconLink("For '|' separated  values in a text file click on :", "up_txt", 34, () => MakeTemplate(".txt")), HorizontalAlignment.Center);
-
-        var fileRow = new DockPanel { Margin = new Thickness(0, 8, 0, 6), LastChildFill = false };
-        fileRow.Children.Add(new TextBlock { Text = "Select File :", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6, 0, 6, 0) });
-        _file = new TextBox { Width = 430, Height = 22, VerticalContentAlignment = VerticalAlignment.Center };
+        At(top, new TextBlock { Text = "Select File :" }, 16, 200);
+        _file = new TextBox { Width = 431, Height = 21, VerticalContentAlignment = VerticalAlignment.Center };
         _file.SetResourceReference(StyleProperty, "EntryTextBox");
-        fileRow.Children.Add(_file);
-        var browse = new Button { Content = "...", Width = 40, Height = 22, Margin = new Thickness(2, 0, 0, 0) };
-        browse.SetResourceReference(StyleProperty, "LookupButton");
+        At(top, _file, 87, 196);
+        var browse = new Button { Content = "...", Width = 42, Height = 23 };
+        browse.SetResourceReference(StyleProperty, "WhiteButton");
         browse.Click += (_, _) => Browse();
-        fileRow.Children.Add(browse);
-        var start = new Button { Content = "Start Import", Width = 108, Height = 34, FontWeight = FontWeights.Bold, Margin = new Thickness(10, 0, 0, 0) };
-        start.SetResourceReference(StyleProperty, "PlainButton");
+        At(top, browse, 519, 195);
+        var start = new Button { Content = "Start Import", Width = 111, Height = 36, FontWeight = FontWeights.Bold };
+        start.SetResourceReference(StyleProperty, "WhiteButton");
         start.Click += Accept_Click;
-        fileRow.Children.Add(start);
-        Grid.SetRow(fileRow, 2);
-        Grid.SetColumnSpan(fileRow, 2);
-        top.Children.Add(fileRow);
+        At(top, start, 566, 187);
 
-        var options = new Grid { Margin = new Thickness(18, 0, 0, 0) };
-        options.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(214) });
-        options.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(300) });
-        options.RowDefinitions.Add(new RowDefinition { Height = new GridLength(26) });
-        options.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-        _noSuppliers = Check("Do not Create new Suppliers", true);
-        _noWarehouses = Check("Do not Create new Warehouses", true);
-        _specialChars = Check("Allow Special Characters in Barcode", false);
-        _ignoreErrors = Check("Ignore Errors and Import valid records (In case of errors Stock will not be created.)", false);
-        Place(options, 0, 0, _noSuppliers);
-        Place(options, 1, 0, _noWarehouses);
-        Place(options, 0, 1, _specialChars);
-        Place(options, 1, 1, _ignoreErrors);
-        Grid.SetRow(options, 3);
-        Grid.SetColumnSpan(options, 2);
-        top.Children.Add(options);
-        Grid.SetRow(top, 1);
+        _noSuppliers = Check("Do not Create new Suppliers", true, 191);
+        _noWarehouses = Check("Do not Create new Warehouses", true, 207);
+        _specialChars = Check("Allow Special Characters in Barcode", false, 233);
+        _ignoreErrors = Check("Ignore Errors and Import valid records (In case of errors Stock will not be created.)", false, 302);
+        At(top, _noSuppliers, 36, 233);
+        At(top, _noWarehouses, 36, 260);
+        At(top, _specialChars, 250, 233);
+        At(top, _ignoreErrors, 250, 249);
         root.Children.Add(top);
 
-        // Two log panes.
+        // Two log panes: progress (461 px) and errors, 3 px apart.
         var panes = new Grid();
-        panes.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        panes.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(461) });
         panes.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         _log = Pane();
         _errors = Pane();
         _errors.Foreground = Brushes.Red;
-        _errors.Margin = new Thickness(4, 0, 0, 0);
+        _errors.Margin = new Thickness(3, 0, 0, 0);
         Place(panes, 0, 0, _log);
         Place(panes, 0, 1, _errors);
-        Grid.SetRow(panes, 2);
+        Grid.SetRow(panes, 1);
         root.Children.Add(panes);
 
         Content = root;
@@ -241,27 +227,32 @@ public sealed class ImportItemsWindow : DialogBase
     private void Error(string message) =>
         new MessageWindow("Error", message, MessageKind.Error, ["OK"], 0) { Owner = this }.ShowDialog();
 
-    private static TextBlock Centred(string text, Thickness margin) =>
-        new() { Text = text, FontSize = 14.5, HorizontalAlignment = HorizontalAlignment.Center, Margin = margin };
+    private static TextBlock Centred(string text) =>
+        new() { Text = text, FontSize = 12, Width = 761, TextAlignment = TextAlignment.Center };
 
-    private static StackPanel IconLink(string caption, string icon, double size, Action click)
+    private static void At(Canvas canvas, UIElement element, double x, double y)
     {
-        var panel = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 4, 0, 4), Height = 52 };
-        panel.Children.Add(new TextBlock { Text = caption, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 10, 0) });
-        var button = new Button
-        {
-            Width = size + 4, Height = size + 4, Padding = new Thickness(0), Cursor = Cursors.Hand, ToolTip = caption.TrimEnd(':', ' '),
-            Background = Brushes.Transparent, BorderThickness = new Thickness(0), VerticalAlignment = VerticalAlignment.Center,
-            Content = new Image { Source = new BitmapImage(new Uri($"pack://application:,,,/Assets/Toolbar/{icon}.png")), Width = size, Height = size },
-        };
-        button.Click += (_, _) => click();
-        panel.Children.Add(button);
-        return panel;
+        Canvas.SetLeft(element, x);
+        Canvas.SetTop(element, y);
+        canvas.Children.Add(element);
     }
 
-    private static CheckBox Check(string text, bool on) => new()
+    private static Button IconLink(string icon, double width, double height, Action click)
     {
-        IsChecked = on, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 4, 0, 0),
+        var button = new Button
+        {
+            Width = width, Height = height, Padding = new Thickness(0), Cursor = Cursors.Hand, Focusable = false,
+            Background = Brushes.Transparent, BorderThickness = new Thickness(0),
+            Template = new ControlTemplate(typeof(Button)) { VisualTree = new FrameworkElementFactory(typeof(ContentPresenter)) },
+            Content = new Image { Source = new BitmapImage(new Uri($"pack://application:,,,/Assets/Toolbar/{icon}.png")), Stretch = Stretch.Fill },
+        };
+        button.Click += (_, _) => click();
+        return button;
+    }
+
+    private static CheckBox Check(string text, bool on, double width) => new()
+    {
+        IsChecked = on, Width = width, VerticalContentAlignment = VerticalAlignment.Top,
         Content = new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap },
     };
 
@@ -269,10 +260,9 @@ public sealed class ImportItemsWindow : DialogBase
     {
         var pane = new TextBox
         {
-            IsReadOnly = true, AcceptsReturn = true, TextWrapping = TextWrapping.NoWrap, FontSize = 12,
+            IsReadOnly = true, AcceptsReturn = true, TextWrapping = TextWrapping.NoWrap, Background = Brushes.White,
             VerticalScrollBarVisibility = ScrollBarVisibility.Visible, HorizontalScrollBarVisibility = ScrollBarVisibility.Visible,
         };
-        pane.SetResourceReference(BackgroundProperty, "ReadOnlyBackBrush");
         pane.SetResourceReference(BorderBrushProperty, "InputBorderBrush");
         return pane;
     }
