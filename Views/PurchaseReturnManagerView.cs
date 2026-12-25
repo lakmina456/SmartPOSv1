@@ -70,7 +70,7 @@ public sealed class PurchaseReturnManagerView : RecordManagerView
     {
         if (Selected is not PurchaseReturn entry) return;
         if (entry.Status == PurchaseReturnStatus.Draft) OpenForm(entry);
-        else MessageWindow.ShowInfo(Owner, "Information", "Only a purchase return in draft can be edited. Use Convert To Draft first.");
+        else MessageWindow.ShowInfo(Owner, "Information", "Only Draft status Purchase Return can be edit.");
     }
 
     private void OpenForm(PurchaseReturn? draft)

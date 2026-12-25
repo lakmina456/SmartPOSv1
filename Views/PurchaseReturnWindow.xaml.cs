@@ -70,6 +70,7 @@ public partial class PurchaseReturnWindow : DialogBase
     private ProductCatalog Catalog => Store.Catalog;
     private PurchaseReturnLine? SelectedLine => LineGrid.SelectedItem as PurchaseReturnLine;
     private bool WithoutGrn => NoGrnCheck.IsChecked == true;
+    private bool HasParties => _supplier is not null && _warehouse.Length > 0;
 
     /// <summary>The return that was saved.</summary>
     public PurchaseReturn? Saved { get; private set; }
@@ -88,14 +89,14 @@ public partial class PurchaseReturnWindow : DialogBase
         {
             Number("Available Stock", "AvailableStock", 100, "0.###");
             Number("Maximum Return Paid Qty/Weight", "MaximumPaid", 80, "0.###");
-            Number("Maximum Return Free Qty/Weight", "MaximumFree", 100, "0.###");
+            Number("Maximum Return Free Qty/Weight", "MaximumFreeText", 100, "");
         }
         Number("Total Return Qty/Weight", "Item.TotalQuantity", 100, "0.###");
         Text("Measuring Unit", "Item.MeasuringUnit", 100);
         if (!_view) Number("Unit Price After Discount", "UnitPriceAfterDiscount", 100, "N2");
         Number("Sub Total Before Tax", "Item.SubTotalBeforeTax", 100, "N2");
         Text("Tax Name", "Item.TaxName", 100);
-        Number("Tax Percent", "Item.TaxPercent", 100, "N2");
+        Number("Tax Percent", "TaxPercentText", 100, "");
         Number("Total Tax Amount", "Item.TotalTax", 100, "N2");
         Number("Unit Price After Tax", "UnitPriceAfterTax", 100, "N2");
         Number("Sub Total After Tax", "Item.SubTotalAfterTax", 120, "N2");
@@ -175,7 +176,10 @@ public partial class PurchaseReturnWindow : DialogBase
         }
         GrnBox.IsEnabled = GrnButton.IsEnabled = GrnByItemButton.IsEnabled = AddAllButton.IsEnabled = ShowGrnButton.IsEnabled = !WithoutGrn;
         WarehouseBox.IsEnabled = WarehouseButton.IsEnabled = SupplierBox.IsEnabled = SupplierButton.IsEnabled = WithoutGrn;
-        SearchCodeBox.IsEnabled = SearchCodeButton.IsEnabled = WithoutGrn || _grn is not null;
+        SearchCodeBox.IsEnabled = SearchCodeButton.IsEnabled = WithoutGrn ? HasParties : _grn is not null;
+        BarcodeBox.IsEnabled = ItemNameBox.IsEnabled = ItemNameButton.IsEnabled = !WithoutGrn || HasParties;
+        LocationBox.IsEnabled = LocationButton.IsEnabled = _original is null;
+        LocationLabel.Foreground = _original is null ? SystemColors.ControlTextBrush : SystemColors.ControlDarkBrush;
         UpdateTotals();
     }
 
@@ -190,6 +194,7 @@ public partial class PurchaseReturnWindow : DialogBase
         WarehouseBox.Text = _warehouse;
         SupplierBox.Text = _supplier?.Name ?? "";
         OutstandingText.Text = Format(_supplier is null ? 0 : Store.PendingToSupplier(_supplier) + _supplier.OtherPendingAmount);
+        UpdateState();
     }
 
     // ================= Totals =================
@@ -319,7 +324,7 @@ public partial class PurchaseReturnWindow : DialogBase
             return;
         }
         SetGrn(null);
-        (WithoutGrn ? ItemNameBox : GrnBox).Focus();
+        (WithoutGrn ? WarehouseBox : GrnBox).Focus();
     }
 
     private bool ConfirmRemoveAll() => MessageWindow.Confirm(this, Information, "Do you want to remove all added entries ?");
@@ -519,6 +524,12 @@ public partial class PurchaseReturnWindow : DialogBase
 
     private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
     {
+        if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.S && !_view)
+        {
+            e.Handled = true;
+            Save(PurchaseReturnStatus.Draft, print: false);
+            return;
+        }
         if (Keyboard.Modifiers != ModifierKeys.None) return;
         Action? run = e.Key switch
         {

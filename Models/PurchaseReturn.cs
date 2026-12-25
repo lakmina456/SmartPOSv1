@@ -1,3 +1,4 @@
+using System.Globalization;
 using SmartPOSv1.Infrastructure;
 
 namespace SmartPOSv1.Models;
@@ -84,6 +85,10 @@ public sealed class PurchaseReturnLine : ObservableObject
     public decimal AvailableStock { get; init; }
     public decimal MaximumPaid { get; init; }
     public decimal MaximumFree { get; init; }
+
+    /// <summary>Grid texts of the original: no free maximum without a GRN, and *** for a tax that is made of other taxes.</summary>
+    public string MaximumFreeText => GrnLineIndex < 0 ? "" : MaximumFree.ToString("0.###", CultureInfo.CurrentCulture);
+    public string TaxPercentText => Item.TaxPercent == 0 && Item.TaxRate != 0 ? "***" : Item.TaxPercent.ToString("N2", CultureInfo.CurrentCulture);
 
     public decimal UnitPriceAfterDiscount =>
         GrnLine.Round(Item.UnitPriceBeforeTax * (1 - Item.ItemDiscountPercent / 100m) * (1 - Item.InvoiceDiscountPercent / 100m));

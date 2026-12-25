@@ -32,7 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-25, E-110.
+Last updated: 2026-12-25, E-111.
+
+- **Purchase return upload, convert and edit proven live (E-111):** all six purchase return ledger rows are PARITY_OK.
 
 - **Purchase return proven live (E-110):** one 1-unit return was saved, read and deleted in the original with the user's approval. SmartPOS now posts the same entries.
 
@@ -106,8 +108,8 @@ Last updated: 2026-12-25, E-110.
 ## Open work (update this block)
 
 - **Purchase Returns leftovers (E-109):** not built: Supplier Credit Note, Return Discount (%), Select Item label, the Purchase
-  Return tile of Manage Stock. Not compared live: an edit of a draft, Adjust Pending GRN with a
-  pending GRN, and the upload.
+  Return tile of Manage Stock. Not compared live: Adjust Pending GRN with a
+  pending GRN, and a printed return.
 - **Merge Suppliers (seen in E-109):** `SupplierManagerView.Merge` changes memory only and is lost at the next start.
 - **Accounts (after E-108):** Not built: card and coupon commission, exchange, opening balances, the account
   group filter of Financial Accounts. D2-065 to D2-093 are not proven row by row yet.
@@ -227,6 +229,23 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-111  2026-12-25  Claude Code (Opus 5.6)  Purchase return: upload, Convert To Draft and Edit run live, compared
+- **Original, live write approved by the user:** a return without a GRN from a one-line Excel file (T00061, 1 unit, 100.00) was saved
+  as Hyp-PR00003, converted to a draft, edited (note only), saved again and deleted. Afterwards: two returns, no entries of that day,
+  stock 55, next number Hyp-PR00003. Evidence: `live_parity/purchase-return/` 24 to 35, SmartPOS `sp_27`, `sp_32`.
+- **Same as SmartPOS already:** convert question and message, the draft keeps number and date, a saved draft posts the entries again,
+  CGST and SGST each on their own purchase tax account.
+- **Copied now:** without a GRN the item boxes stay closed until warehouse and supplier are picked; the message "Only Draft status
+  Purchase Return can be edit."; a draft cannot change its business location; Ctrl+S = Save In Draft; Tax Percent shows *** for a tax
+  made of other taxes; Maximum Return Free is empty without a GRN.
+- **Known differences, kept:** the original's two GST halves were 7.63 + 7.63 (credits 100.01 against a debit of 100.00); SmartPOS splits
+  15.25 as 7.63 + 7.62 so the entries balance. The original shows a maximum of 0 for a draft without a GRN; SmartPOS shows the stock.
+  Picking the supplier also fills the default warehouse in SmartPOS.
+- **Upload file of the original:** it refused a file with the sheet named Sheet1 and inline text ("Excel file does not contain the
+  required column "Barcode""). It took one with the sheet named ItemList and shared strings. Which of the two mattered was not tested.
+- **Checked:** build 0/0, probe 552 of 552 on a copy, and the whole flow in the window on a copy with an .xlsx file. **Not run:** Ctrl+S.
+  **Not compared live:** Adjust Pending GRN with a pending GRN, a printed return, the original's template file.
 
 ### E-110  2026-12-25  Claude Code (Opus 5.6)  Purchase return: one real save and delete in the original, compared
 - **Original, live write approved by the user:** saved Hyp-PR00003 (GRN Hyp-R00002, a cash GRN; T00061, 1 unit, 100.00), read it,
