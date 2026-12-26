@@ -264,6 +264,7 @@ public sealed partial class StoreData
         if (_seeding) return;
         var warehouse = DefaultWarehouseOf(LocationNamed(invoice.BusinessLocation)).Name;
         if (sign < 0) AutoMake(invoice, warehouse, at);
+        MoveInvoiceLabels(invoice, warehouse, sold: sign < 0, at);
         for (var i = 0; i < invoice.Lines.Count; i++)
         {
             var line = invoice.Lines[i];

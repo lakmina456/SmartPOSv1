@@ -102,13 +102,18 @@ namespace SmartPOSv1
                     case Key.I: Focus(ItemNameBox); break;
                     case Key.T: Focus(SearchCodeBox); break;
                     case Key.H when _vm.ShowHoldNotePanel: Focus(HoldNoteBox); break;
-                    case Key.F11: _vm.RunShortcut(key, ModifierKeys.Alt); break;
+                    case Key.F11 or Key.L: _vm.RunShortcut(key, ModifierKeys.Alt); break;
                     default: return;
                 }
                 e.Handled = true;
                 return;
             }
 
+            if (Keyboard.Modifiers == ModifierKeys.Control && key == Key.L)
+            {
+                e.Handled = _vm.RunShortcut(key, ModifierKeys.Control);
+                return;
+            }
             if (Keyboard.Modifiers != ModifierKeys.None) return;
 
             if (_vm.RunShortcut(key, ModifierKeys.None))

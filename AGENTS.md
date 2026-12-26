@@ -124,7 +124,7 @@ It was re-measured against `HDPOS_Investigation/screenshots/01_Main_Billing_Scre
   `pr_*` from `python -I Assets/Toolbar/make_icons.py purchase_return`).
   BOM Management (`BomWindow`, Edit Item > HasBOM > BOM; tutorial D320), Break Invoice Item (`BreakItemWindow`, tool-strip
   button; D152); a bill of material, auto make on sale and auto break on GRN are in `Services/StoreData.Bom.cs` (E-168).
-  Add Invoice Item Note (`ItemNoteWindow`, D074, E-169).
+  Add Invoice Item Note (`ItemNoteWindow`, D074, E-169), Add Labels on a bill line (`LabelsWindow`, D144, E-170).
   Import Data for Items (`ImportItemsWindow`, Set-Up > Items > Upload Items; reads .xlsx / .csv / '|' .txt through
   `Services/ItemImport.cs`; tutorial D652), Item Template for Received Item Entry (`GrnTemplateWindow`, New GRN; D651).
   Item Unique name Template (`ItemNameTemplateWindow`, Edit Item > Item Name Template; with Change Item Name With

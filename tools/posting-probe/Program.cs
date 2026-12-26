@@ -1749,5 +1749,33 @@ Check("Stock value: units no GRN accounts for take the last price", Added() == (
         string.Join("; ", errors));
 }
 
+// Add Labels (tutorial D144): label numbers follow the sale (E-170).
+{
+    store = Load(); catalog = store.Catalog;
+    drawer = store.FindRegister(drawer.Name)!;
+    List<InvoiceLine> Labelled(decimal quantity, string numbers)
+    {
+        var line = new InvoiceLine(Bill()[0].Product, quantity) { Labels = numbers };
+        return [line];
+    }
+    SavedInvoice Sale(List<InvoiceLine> sold) => store.SaveInvoice(InvoiceNo(), sold, 0, "", drawer, "Cash", DateTime.Now);
+    string SaleRefusal(Action action) { try { action(); return ""; } catch (InvalidOperationException ex) { return ex.Message; } }
+
+    MustRollBack("Sale with new labels", store, "SetUpTableRows", () => Sale(Labelled(2, "IMEI-1\nIMEI-2")));
+    var labelled = Sale(Labelled(2, "IMEI-1\nIMEI-2"));
+    Check("Labels: a new number is added and marked sold",
+        store.FindLabel("IMEI-1")?.Text("LabelStatus") == "Sold" && store.FindLabel("imei-2")?.Flag("IsCreatedAtTheTimeOfInvoice") == true);
+    Check("Labels: kept with the saved line", Load().Invoices.First(i => i.Number == labelled.Number).Lines[0].LabelList.SequenceEqual(["IMEI-1", "IMEI-2"]));
+    Check("Labels: a sold number cannot be sold again", SaleRefusal(() => Sale(Labelled(1, "IMEI-1"))).Contains("already sold"));
+    Check("Labels: more numbers than pieces is refused", SaleRefusal(() => Sale(Labelled(1, "IMEI-3\nIMEI-4"))).Contains("label numbers"));
+    store.CancelInvoice(labelled);
+    Check("Labels: cancel puts them back in stock", store.FindLabel("IMEI-1")?.Text("LabelStatus") == "In Stock"
+        && store.LabelsInStock(labelled.Lines[0].Product.Name).Contains("IMEI-2"));
+    var resold = Sale(Labelled(1, "IMEI-1"));
+    store.DeleteInvoice(resold);
+    Check("Labels: delete puts them back in stock", store.FindLabel("IMEI-1")?.Text("LabelStatus") == "In Stock");
+    MatchesRestart("Labels", store);
+}
+
 Console.WriteLine(failures == 0 ? "ALL PASS" : $"{failures} FAILED");
 return failures == 0 ? 0 : 1;

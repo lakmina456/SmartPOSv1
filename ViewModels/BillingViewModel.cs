@@ -379,6 +379,11 @@ public sealed class BillingViewModel : ObservableObject
     {
         ICommand? command;
         object? parameter = null;
+        if (key == Key.L && modifiers is ModifierKeys.Control or ModifierKeys.Alt)
+        {
+            AddLabels();
+            return true;
+        }
         if (modifiers == ModifierKeys.Alt && key == Key.F11)
         {
             command = EstimateCommand;
@@ -920,6 +925,22 @@ public sealed class BillingViewModel : ObservableObject
         RequestEntryFocus();
     }
 
+    /// <summary>Add Labels (tutorial D144): label numbers for the selected line; also Ctrl+L and Alt+L.</summary>
+    private void AddLabels()
+    {
+        if (SelectedLine is not { } line)
+        {
+            Notify("There is no item to add a label to.");
+            return;
+        }
+        if (_dialogs.Labels(_store, line, Lines) is { } labels && labels != line.Labels)
+        {
+            line.Labels = labels;
+            KeepOpenBillSoon();
+        }
+        RequestEntryFocus();
+    }
+
     /// <summary>Add Invoice Item Note (tutorial D074): a note on the selected line, shown on its S No.</summary>
     private void AddItemNote()
     {
@@ -1321,7 +1342,7 @@ public sealed class BillingViewModel : ObservableObject
             "start_register" => new RelayCommand(StartCashRegister),
             "end_register" or "open_register" => Page("cr_sessions"),
             "add_notes" => Page("notes"),
-            "add_label" => Page("labels"),
+            "add_label" => new RelayCommand(AddLabels),
             _ => NotBuiltCommand,
         };
     }

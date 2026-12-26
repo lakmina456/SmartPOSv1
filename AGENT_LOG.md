@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-27, E-169.
+Last updated: 2026-12-27, E-170.
 
 - **Edit Sales Invoice (E-158):** save an edited bill only through `StoreData.ReplaceInvoice`. A new action that saves the screen bill must call `RefusedWhileEditing` or handle `Editing`.
 - **Bill of material (E-168):** stock of components moves only through `StoreData.RecordMakeBreak` and `CancelMakeBreak`.
@@ -290,6 +290,19 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-170  2026-12-27  Claude Code (Sonnet 5.6)  Label numbers on the invoice (Add Labels)
+- **Goal:** wave-1 row D2-180 (tutorial D144). Only the Set-Up Labels list existed.
+- **Done:** the tool button Add Label (and Ctrl+L / Alt+L) opens `Views/LabelsWindow` for the selected line;
+  before, it opened the Set-Up list. Labels are kept on the line (`InvoiceItems.LabelNumbers`, migration
+  `0032_line_labels.sql`, also in the unsaved bill). `Services/StoreData.Labels.cs`: a sale marks them Sold and adds
+  unknown ones; cancel and delete put them back In Stock, inside the invoice's own transaction. A sold number, or
+  more numbers than pieces, is refused.
+- **Checked (database copies, dropped afterwards):** build 0/0. Posting probe 952 ALL PASS. Screen: label typed
+  into Select Label, "does not exist" question, Express Pay, line and label row stored as Sold.
+- **Not checked:** Ctrl+L and Alt+L on screen, the "..." label picker, Remove Label, printing (labels are not on
+  the print layouts), sales return (does not change label status), comparison with the original. The other three
+  small buttons of the original's window are unknown and were not drawn.
 
 ### E-169  2026-12-27  Claude Code (Sonnet 5.6)  Tool strip: item note, invoice from Excel, licenses
 - **Goal:** wave-1 row D2-204: seven catalogue buttons of the billing tool strip did nothing.

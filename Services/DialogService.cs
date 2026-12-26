@@ -214,6 +214,13 @@ public sealed class DialogService
         if (Application.Current.MainWindow is { } owner) Views.SettingsDialogs.Open(owner, store, "licenses");
     }
 
+    /// <summary>The line's label numbers, or null when cancelled.</summary>
+    public string? Labels(StoreData store, InvoiceLine line, IReadOnlyList<InvoiceLine> bill)
+    {
+        var dialog = new LabelsWindow(store, line, bill);
+        return ShowModal(dialog) == true ? dialog.Labels : null;
+    }
+
     public void ShowInvoiceDetails(SavedInvoice invoice, StoreData store, CashRegisterInfo register)
     {
         if (store.May("Sales Invoice - View")) ShowModal(new InvoiceDetailsWindow(invoice, store, register));

@@ -75,6 +75,11 @@ public sealed class InvoiceLine : ObservableObject
     /// <summary>The note as the S No. cell's tooltip; null shows none.</summary>
     public string? NoteTip => Note.Length > 0 ? Note : null;
 
+    /// <summary>Add Labels (tutorial D144): the label numbers (serial / IMEI) of the pieces on this line, one per row.</summary>
+    public string Labels { get; set; } = "";
+
+    public IReadOnlyList<string> LabelList => Labels.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+
     /// <summary>Why the manual discount was given (tutorial D005), or empty.</summary>
     public string DiscountNote { get; set; } = "";
 
@@ -163,7 +168,7 @@ public sealed class InvoiceLine : ObservableObject
     }
 
     public InvoiceLine Clone() =>
-        new(Product, Quantity) { UnitPrice = UnitPrice, Mrp = Mrp, Discount = Discount, BatchNo = BatchNo, ExpiryDate = ExpiryDate, CatalogPrice = CatalogPrice, TaxRateOverride = TaxRateOverride, TaxNameOverride = TaxNameOverride, Denominations = Denominations, DiscountNote = DiscountNote, Note = Note };
+        new(Product, Quantity) { UnitPrice = UnitPrice, Mrp = Mrp, Discount = Discount, BatchNo = BatchNo, ExpiryDate = ExpiryDate, CatalogPrice = CatalogPrice, TaxRateOverride = TaxRateOverride, TaxNameOverride = TaxNameOverride, Denominations = Denominations, DiscountNote = DiscountNote, Note = Note, Labels = Labels };
 
     private decimal RemoveTax(decimal amountWithTax) => Math.Round(amountWithTax / (1 + TaxRate / 100m), 2);
 
