@@ -616,9 +616,9 @@ internal static partial class SettingsLayouts
             [
                 F(K.Group, "Logo Setting", 28, 65, 206, 125, fg: "#A44945", kids:
                 [
-                    F(K.Panel, "", 34, 81, 104, 107),
-                    F(K.Label, "Change Logo", 144, 96, 71, 13, fg: "#3D42FD"),
-                    F(K.Label, "Remove Logo", 144, 136, 74, 13, fg: "#4849FD"),
+                    F(K.Panel, "", 34, 81, 104, 107, key: "gen.logo"),
+                    F(K.Link, "Change Logo", 144, 96, 71, 13, fg: "#3D42FD", act: "changelogo"),
+                    F(K.Link, "Remove Logo", 144, 136, 74, 13, fg: "#4849FD", act: "removelogo"),
                 ]),
                 F(K.Group, "Application", 241, 65, 270, 155, fg: "#AA44AC", kids:
                 [

@@ -146,6 +146,17 @@
       "kind": "Link",
       "act": "scanorder"
     },
+    "general@34,81": {
+      "key": "gen.logo"
+    },
+    "general@144,96": {
+      "kind": "Link",
+      "act": "changelogo"
+    },
+    "general@144,136": {
+      "kind": "Link",
+      "act": "removelogo"
+    },
     "general@214,203": {
       "act": "updatecustomers"
     },

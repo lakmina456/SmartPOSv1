@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-146.
+Last updated: 2026-12-26, E-147.
 
 - **Six General Settings work (E-145):** phone number length, maximum back date, days for sales return, default credit limit, negative transfer warning, zero MRP. A new way to set a document date must call `Access.AllowsDate`. Settings tabs now switch with Ctrl+Tab and Left / Right.
 
@@ -273,6 +273,12 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-147  2026-12-26  Claude Code (Sonnet 5.6)  Change Logo and Remove Logo (tutorial D180, D2-186)
+- **Built:** Settings > General > Application shows the chosen picture, and Apply saves it. It replaces the cart badge on the billing header; "SmartPOS v1" stays under it. Remove Logo brings the badge back.
+- **Own decision:** the picture is kept in `ConfigSettings` (`gen.logo`) as a PNG of at most 256 pixels a side, so backups and other computers have it. It is not put on printed documents or the sign-in window.
+- **Checked (verified):** build 0 errors, 0 warnings. On screen on a copy: the logo chosen from the keyboard, shown in the form and on the billing screen, kept after a restart; with no logo the billing screen is pixel for pixel as before. Evidence: `live_parity/E147_store_logo`.
+- **Not checked on screen:** Remove Logo, a file that is not a picture, and the change when Set-Up closes without a restart was seen only in one run.
 
 ### E-146  2026-12-26  Claude Code (Sonnet 5.6)  Specify Order To Scan From Barcode (tutorial D582, D2-320)
 - **Built:** the link in Settings > General > All Documents opens the two-list window of the tutorial (Save(F8), Cancel; default Barcode, CustomFieldBarcode, AlternateBarcode). The Barcode box on the billing screen follows the order. A scanned batch number adds the item with that batch, without the batch question.

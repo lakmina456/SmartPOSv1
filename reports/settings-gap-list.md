@@ -115,6 +115,7 @@ Cancel / Esc closes without saving.
 | Show Warning for Negative Stock in Transfer | asks before a stock transfer takes a warehouse below zero (E-145) |
 | Allow Creation of Items with Zero MRP | off: Add Item and Upload Items refuse an MRP of 0 (E-145) |
 | Specify Order To Scan From Barcode | the order the Barcode box tries barcodes and batch numbers in (E-146) |
+| Change Logo / Remove Logo | the store's picture in place of the cart badge on the billing header (E-147) |
 
 ## Still different / guessed
 - Every other setting is saved and shown again but changes nothing yet: the app has no matching behaviour (printers, scales, pole display, SMS gateway, online shop, cloud sync, database tools, translation, fonts, grid colours, code formats, financial year, back date, labels).

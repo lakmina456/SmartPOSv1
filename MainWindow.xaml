@@ -40,7 +40,7 @@
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
                     <StackPanel Width="92" VerticalAlignment="Center">
-                        <Image Source="/Assets/Toolbar/logo_round.png" Width="62" Height="62" HorizontalAlignment="Center"
+                        <Image x:Name="LogoImage" Source="/Assets/Toolbar/logo_round.png" Width="62" Height="62" HorizontalAlignment="Center"
                                RenderOptions.BitmapScalingMode="HighQuality"/>
                         <TextBlock HorizontalAlignment="Center" Margin="0,3,0,0">
                             <Run Text="SmartPOS" FontFamily="Arial" FontSize="11"/>

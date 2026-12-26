@@ -16,6 +16,7 @@ namespace SmartPOSv1
     {
         private readonly BillingViewModel _vm;
         private readonly DataGridColumn[] _taxColumns;
+        private readonly System.Windows.Media.ImageSource _defaultLogo;
         private readonly DispatcherTimer _idleTimer;
         private DateTime _lastActivity = DateTime.Now;
 
@@ -25,14 +26,15 @@ namespace SmartPOSv1
         public MainWindow(ProductCatalog catalog, StoreData store, LoginService login, string loginName)
         {
             InitializeComponent();
+            _defaultLogo = LogoImage.Source;
             _taxColumns = [BasePriceColumn, BaseTotalColumn, TaxNameColumn, TaxRateColumn, TaxAmountColumn];
             _vm = new BillingViewModel(catalog, new DialogService(), store, login, loginName);
             _vm.EntryFocusRequested += (_, _) => FocusEntry();
             _vm.SelectEntryTextRequested += (_, _) => Dispatcher.BeginInvoke(() => { BarcodeBox.Focus(); BarcodeBox.SelectAll(); });
             _vm.PropertyChanged += ViewModel_PropertyChanged;
-            _vm.ScreenSettingsChanged += (_, _) => ShowSettingColumns();
+            _vm.ScreenSettingsChanged += (_, _) => ApplyScreenSettings();
             DataContext = _vm;
-            ShowSettingColumns();
+            ApplyScreenSettings();
             Loaded += (_, _) => FocusEntry();
             PreviewMouseMove += (_, _) => _lastActivity = DateTime.Now;
             PreviewKeyDown += (_, _) => _lastActivity = DateTime.Now;
@@ -65,9 +67,10 @@ namespace SmartPOSv1
             _ => BarcodeBox,
         }).Focus());
 
-        /// <summary>Invoice Settings > Invoice Screen Grid and Show HSN Code While Billing.</summary>
-        private void ShowSettingColumns()
+        /// <summary>The settings this screen shows: the store logo, the grid columns of Invoice Screen Grid and HSN Code.</summary>
+        private void ApplyScreenSettings()
         {
+            LogoImage.Source = Views.StoreLogo.Decode(_vm.Settings.Get(Views.StoreLogo.SettingKey)) ?? _defaultLogo;
             static Visibility Shown(bool on) => on ? Visibility.Visible : Visibility.Collapsed;
             UnitColumn.Visibility = Shown(_vm.Settings.ShowUnitColumn);
             DescriptionColumn.Visibility = Shown(_vm.Settings.ShowDescriptionColumn);

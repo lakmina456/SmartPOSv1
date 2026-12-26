@@ -51,7 +51,7 @@ It was re-measured against `HDPOS_Investigation/screenshots/01_Main_Billing_Scre
 (screenshots are 1920×1080 shown at 1456 wide, so 1 screenshot px ≈ 1.32 WPF units). Keep these exactly:
 
 - **Header**: both panels 100px tall. Left white panel, 1px `#6E6E6E` border. Round red cart badge
-  (`Assets/Toolbar/logo_round.png`, 62px) with "SmartPOS v1" under it. Store name Arial 19.5 bold, address and
+  (`Assets/Toolbar/logo_round.png`, 62px; the store's own logo takes its place when one is set, `Views/StoreLogo.cs`, E-147) with "SmartPOS v1" under it. Store name Arial 19.5 bold, address and
   phone Arial 14.67, then **Login :** and **Cash Register :**. Right panel rows 22/24/24/24: Invoice # link in a
   fixed 198px slot, then Date link (no Held counter). Then Barcode (Alt+B), Item Name (Alt+I, `...`), Search Code
   (Alt+T, `...`) and Search with Stock, entry boxes 20px tall (`HeaderEntryTextBox`). Grey Alt hints at the

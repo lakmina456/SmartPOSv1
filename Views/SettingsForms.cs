@@ -229,6 +229,13 @@ public sealed class SettingsFormWindow : DialogBase
                 if (n.Act.StartsWith("rows:")) { Put(parent, RowsGrid(n), n, ox, oy); return; }
                 if (n.Act.StartsWith("color:")) { Put(parent, Swatch(n, n.Act[6..]), n, ox, oy); return; }
                 if (n.Act == "ui.preview") { Put(parent, Preview(), n, ox, oy); return; }
+                if (n.Key == StoreLogo.SettingKey)
+                {
+                    var logo = new Image { Stretch = Stretch.Uniform, Source = StoreLogo.Decode(Value(n.Key)) };
+                    Setter(n.Key, v => logo.Source = StoreLogo.Decode(v));
+                    Put(parent, logo, n, ox, oy);
+                    return;
+                }
                 var c = new Canvas { Background = BrushOf(n.Bg), ClipToBounds = true };
                 Put(parent, c, n, ox, oy);
                 foreach (var k in n.Kids) Place(c, k, n.X, n.Y);
@@ -802,6 +809,20 @@ public sealed class SettingsFormWindow : DialogBase
                 MessageWindow.ShowInfo(this, "Information", Value("cd.copy_from").Length == 0
                     ? "Select the cash register to copy the setting from."
                     : $"The customer display setting of \"{Value("cd.copy_from")}\" is the setting of this computer too.");
+                break;
+            case "changelogo":
+            {
+                var file = new Microsoft.Win32.OpenFileDialog { Title = "Change Logo", Filter = "Picture files|*.png;*.jpg;*.jpeg;*.bmp;*.gif" };
+                if (file.ShowDialog(this) != true) break;
+                try { SetValue(StoreLogo.SettingKey, StoreLogo.Encode(file.FileName)); }
+                catch (Exception ex) when (ex is NotSupportedException or System.IO.IOException or UnauthorizedAccessException or ArgumentException or System.IO.FileFormatException)
+                {
+                    MessageWindow.ShowInfo(this, "Error", "The file could not be read as a picture.");
+                }
+                break;
+            }
+            case "removelogo":
+                SetValue(StoreLogo.SettingKey, "");
                 break;
             case "scanorder":
                 new ScanCodeOrderWindow(_store) { Owner = this }.ShowDialog();
