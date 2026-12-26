@@ -471,6 +471,21 @@ MustRollBack("Pay Now", store, "SetUpTableRows", () => PayNow());
     var fromOpen = SellIt();
     Check("Open bill: gone with the saved sale", store.OpenBill is null && Load().OpenBill is null);
     store.DeleteInvoice(fromOpen);
+    var day = DateTime.Today.AddDays(-2);
+    store.KeepOpenBill(open with { Number = "SP-I09000", Date = day });
+    Check("Open bill: the chosen number and date are kept", Load().OpenBill is { Number: "SP-I09000" } byHand && byHand.Date == day);
+    var next = InvoiceNo();
+    var chosen = store.SaveInvoice("SP-I09000", Bill(), 0, "", drawer, "Cash", DateTime.Now);
+    Check("Chosen invoice number: the series does not move", InvoiceNo() == next);
+    var usedRefused = false;
+    try { store.SaveInvoice("SP-I09000", Bill(), 0, "", drawer, "Cash", DateTime.Now); }
+    catch (Exception) { usedRefused = true; }
+    Check("Chosen invoice number: a used number is refused", usedRefused && store.Invoices.Count(i => i.Number == "SP-I09000") == 1);
+    var ahead = $"{store.Locations[0].DocumentPrefix}-I{store.NextInvoiceNumber + 1:00000}";
+    var early = store.SaveInvoice(ahead, Bill(), 0, "", drawer, "Cash", DateTime.Now);
+    var inTurn = SellIt();
+    Check("Chosen invoice number: the series steps over it", InvoiceNo() != ahead && store.FindInvoice(InvoiceNo()) is null);
+    foreach (var sale in new[] { inTurn, early, chosen }) store.DeleteInvoice(sale);
     store.KeepOpenBill(open);
     store.KeepOpenBill(null);
     Check("Open bill: an emptied screen keeps nothing", Load().OpenBill is null);

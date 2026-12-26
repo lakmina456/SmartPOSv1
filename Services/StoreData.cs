@@ -230,8 +230,7 @@ public sealed partial class StoreData
         invoice.ApplyCharges(charges);
         invoice.ApplyRoundOff(RoundOffFor(invoice.Total));
         invoice.SalesCommission = CommissionOn(invoice);
-        Invoices.Add(invoice);
-        NextInvoiceNumber++;
+        AddSale(invoice, register.Location);
         MoveInvoiceStock(invoice, -1, "SALES", savedAt);
         // Gift cards pay in full (no change comes off them), so their balance goes down by the tender.
         foreach (var tender in tenders.Where(t => t.Mode == "Gift Card" && t.GiftCardNumber.Length > 0))
@@ -481,8 +480,7 @@ public sealed partial class StoreData
         };
         invoice.ApplyRoundOff(RoundOffFor(invoice.Total));
         invoice.SalesCommission = CommissionOn(invoice);
-        Invoices.Add(invoice);
-        NextInvoiceNumber++;
+        AddSale(invoice, register.Location);
         MoveInvoiceStock(invoice, -1, "SALES", savedAt);
         var paid = paymentMode == "Credit" ? 0 : Math.Min(paidAmount ?? invoice.Total, invoice.Total);
         if (paid > 0)
@@ -507,6 +505,22 @@ public sealed partial class StoreData
         if (intoRegister) PersistRegisterState(register);
         PersistSalesSeries();
         return invoice;
+    }
+
+    public string PeekInvoiceNumber(BusinessLocation location) => $"{location.DocumentPrefix}-I{NextInvoiceNumber:00000}";
+
+    /// <summary>
+    /// Adds a new sale. A number is used once: a number chosen by hand (tutorial D492) leaves the series where it is,
+    /// and the series steps over the numbers already taken.
+    /// </summary>
+    private void AddSale(SavedInvoice invoice, BusinessLocation location)
+    {
+        if (FindInvoice(invoice.Number) is not null)
+            throw new InvalidOperationException($"Invoice number {invoice.Number} already exists.");
+        var fromSeries = invoice.Number == PeekInvoiceNumber(location);
+        Invoices.Add(invoice);
+        if (!fromSeries) return;
+        do NextInvoiceNumber++; while (FindInvoice(PeekInvoiceNumber(location)) is not null);
     }
 
     public SavedInvoice? FindInvoice(string number) =>

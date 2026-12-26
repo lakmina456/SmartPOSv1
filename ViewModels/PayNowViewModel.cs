@@ -88,7 +88,7 @@ public sealed class PayNowViewModel : ObservableObject
 
     // ---- Header ----
     public string InvoiceNumber => _billing.InvoiceNumber;
-    public DateTime InvoiceDate => DateTime.Today;
+    public DateTime InvoiceDate => _billing.InvoiceDate;
 
     // ---- Customer Info ----
     public string Customer => _billing.CustomerInfo?.Name ?? _billing.Customer;

@@ -84,12 +84,13 @@
                         <!-- Fixed slot so "Date :" sits where the reference has it, whatever the number's length. -->
                         <Border Width="198">
                             <TextBlock Foreground="{StaticResource LinkBrush}" TextDecorations="Underline" Text="{Binding InvoiceNumber}"
+                                       MouseLeftButtonDown="NumberOrDate_MouseDown"
                                        HorizontalAlignment="Left"
                                        ToolTip="Number of the invoice being billed. It is used when the invoice is saved."/>
                         </Border>
                         <TextBlock Text="Date :" Margin="0,0,5,0"/>
                         <TextBlock Foreground="{StaticResource LinkBrush}" TextDecorations="Underline"
-                                   Text="{Binding InvoiceDate, StringFormat='dd/MM/yyyy'}"/>
+                                   Text="{Binding InvoiceDate, StringFormat='dd/MM/yyyy'}" MouseLeftButtonDown="NumberOrDate_MouseDown"/>
                     </StackPanel>
                     <Button Grid.Column="5" Width="22" Height="18" HorizontalAlignment="Right" Focusable="False" Cursor="Hand"
                             Command="{Binding ShowShortcutsCommand}" ToolTip="Keyboard shortcuts (F1)">

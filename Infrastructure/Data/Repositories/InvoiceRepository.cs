@@ -424,18 +424,19 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
 
     /// <summary>The unsaved bill as stored: its lines have the columns of a saved line.</summary>
     private sealed record StoredBill(List<LineRow> Lines, string Customer, string CustomerCode, string SalesExecutive,
-        SpotDiscount? InvoiceDiscount, string? Coupon, string HoldNote, int RemovedItems);
+        SpotDiscount? InvoiceDiscount, string? Coupon, string HoldNote, int RemovedItems, string? Number, DateTime? Date);
 
     public static string WriteOpenBill(OpenBill bill) => JsonSerializer.Serialize(new StoredBill(
         bill.Lines.Select((l, i) => new LineRow(i, l.Product.Code, l.Product.Name, l.Product.Barcode, l.Product.Unit, l.Quantity,
             l.UnitPrice, l.Mrp, l.CatalogPrice, l.Discount, l.TaxRate, l.TaxRateOverride, l.BatchNo, l.ExpiryDate, 0, l.Denominations)).ToList(),
-        bill.Customer, bill.CustomerCode, bill.SalesExecutive, bill.InvoiceDiscount, bill.Coupon, bill.HoldNote, bill.RemovedItems));
+        bill.Customer, bill.CustomerCode, bill.SalesExecutive, bill.InvoiceDiscount, bill.Coupon, bill.HoldNote, bill.RemovedItems,
+        bill.Number, bill.Date));
 
     public static OpenBill ReadOpenBill(ProductCatalog catalog, string json)
     {
         var stored = JsonSerializer.Deserialize<StoredBill>(json)!;
         return new OpenBill(stored.Lines.Select(l => ToLine(catalog, l)).ToList(), stored.Customer, stored.CustomerCode,
-            stored.SalesExecutive, stored.InvoiceDiscount, stored.Coupon, stored.HoldNote, stored.RemovedItems);
+            stored.SalesExecutive, stored.InvoiceDiscount, stored.Coupon, stored.HoldNote, stored.RemovedItems, stored.Number, stored.Date);
     }
 
     public async Task<string?> LoadOpenBillAsync(string computer, CancellationToken cancellationToken = default)

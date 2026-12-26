@@ -59,6 +59,11 @@ namespace SmartPOSv1
         /// Puts the cursor in Invoice Settings > "First Control on Billing Window". Customer and Sales Executive are first only on
         /// an empty bill; after that the next item comes, so the cursor goes to Barcode.
         /// </summary>
+        private void NumberOrDate_MouseDown(object sender, MouseButtonEventArgs e)
+        {
+            if (e.ClickCount == 2) _vm.EditNumberAndDate();
+        }
+
         private void FocusEntry() => Dispatcher.BeginInvoke(() => (_vm.Settings.FirstControl switch
         {
             "Item Name" => ItemNameBox,

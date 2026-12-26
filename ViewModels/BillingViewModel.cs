@@ -131,8 +131,44 @@ public sealed class BillingViewModel : ObservableObject
     public int IdleLogoutMinutes => (int)_store.Settings.Number("gen.idle_minutes");
     private bool LoginTiedToRegister => LoginService.LoginTiedToRegister(_store, LoginName);
     public string CashRegister => _register.Name;
-    public string InvoiceNumber => $"{Location.DocumentPrefix}-I{_store.NextInvoiceNumber:00000}";
-    public DateTime InvoiceDate => DateTime.Today;
+    public string InvoiceNumber => _numberChosen ?? _store.PeekInvoiceNumber(Location);
+    public DateTime InvoiceDate => _dateChosen ?? DateTime.Today;
+    /// <summary>When the bill is saved: now, or the chosen day at this time.</summary>
+    public DateTime SaleTime => InvoiceDate + DateTime.Now.TimeOfDay;
+    private string? _numberChosen;
+    private DateTime? _dateChosen;
+
+    /// <summary>
+    /// Edit Document Number And Date, by double-click on the invoice number or date (tutorial D492). The choice is for
+    /// this bill only.
+    /// </summary>
+    public void EditNumberAndDate()
+    {
+        var series = _store.PeekInvoiceNumber(Location);
+        var number = InvoiceNumber;
+        var digits = number.Reverse().TakeWhile(char.IsAsciiDigit).Count();
+        if (!_dialogs.EditDocumentNumberAndDate(_store, number[..^digits], number[^digits..], InvoiceDate, out var chosen))
+        {
+            RequestEntryFocus();
+            return;
+        }
+        if (chosen.FullNumber != number && _store.FindInvoice(chosen.FullNumber) is not null)
+            _dialogs.Info("Error", $"Invoice number {chosen.FullNumber} already exists.");
+        else
+        {
+            _numberChosen = chosen.FullNumber == series ? null : chosen.FullNumber;
+            _dateChosen = chosen.Date == DateTime.Today ? null : chosen.Date;
+            KeepOpenBillSoon();
+            RaiseNumberAndDateChanged();
+        }
+        RequestEntryFocus();
+    }
+
+    private void RaiseNumberAndDateChanged()
+    {
+        OnPropertyChanged(nameof(InvoiceNumber));
+        OnPropertyChanged(nameof(InvoiceDate));
+    }
     public IReadOnlyList<Product> Products => _catalog.ForSale();
     public IReadOnlyList<string> ProductCategories => _catalog.Categories();
 
@@ -908,6 +944,7 @@ public sealed class BillingViewModel : ObservableObject
         if (register is not null && register != _register)
         {
             _register = register;
+            _numberChosen = null; // its prefix is the other location's
             OnPropertyChanged(nameof(Location));
             OnPropertyChanged(nameof(Register));
             OnPropertyChanged(nameof(StoreName));
@@ -1245,7 +1282,7 @@ public sealed class BillingViewModel : ObservableObject
             return;
         }
         if (TrySave(() => _store.EndOpenBill(() => _store.SaveInvoice(InvoiceNumber, Lines, InvoiceDiscountAmount, Customer, _register, mode,
-                DateTime.Now, SalesExecutive, coupon: AppliedCoupon(), holdNote: HoldNote))) is not { } invoice) return;
+                SaleTime, SalesExecutive, coupon: AppliedCoupon(), holdNote: HoldNote))) is not { } invoice) return;
         OnPropertyChanged(nameof(InvoiceNumber));
         ClearInvoice();
         var printed = settings.PrintInExpressPay && PrintCopies(invoice);
@@ -1275,7 +1312,7 @@ public sealed class BillingViewModel : ObservableObject
             else if (vm.Result is { } result)
             {
                 if (TrySave(() => _store.EndOpenBill(() => _store.SavePaidInvoice(InvoiceNumber, Lines, InvoiceDiscountAmount,
-                        _customerInfo?.Name ?? Customer, _register, DateTime.Now, SalesExecutive, result.Tenders, result.Returnable,
+                        _customerInfo?.Name ?? Customer, _register, SaleTime, SalesExecutive, result.Tenders, result.Returnable,
                         result.ReturnableAsAdvance, result.Note, result.Delivered, AppliedCoupon(), HoldNote, result.Charges)))
                     is not { } invoice) return;
                 OnPropertyChanged(nameof(InvoiceNumber));
@@ -1406,6 +1443,8 @@ public sealed class BillingViewModel : ObservableObject
         _removedItems = 0;
         _invoiceDiscount = null;
         _coupon = null;
+        (_numberChosen, _dateChosen) = (null, null);
+        RaiseNumberAndDateChanged();
         SelectedLine = null;
         Customer = "";
         SalesExecutive = "";
@@ -1489,6 +1528,7 @@ public sealed class BillingViewModel : ObservableObject
         if (LoginService.AssociatedRegister(_store, login) is { } tied && tied != _register)
         {
             _register = tied;
+            _numberChosen = null;
             OnPropertyChanged(nameof(Location));
             OnPropertyChanged(nameof(Register));
             OnPropertyChanged(nameof(StoreName));
@@ -1540,7 +1580,8 @@ public sealed class BillingViewModel : ObservableObject
         try
         {
             _store.KeepOpenBill(HasLines
-                ? new OpenBill(Lines, Customer, _customerInfo?.Code ?? "", SalesExecutive, _invoiceDiscount, _coupon, HoldNote, _removedItems)
+                ? new OpenBill(Lines, Customer, _customerInfo?.Code ?? "", SalesExecutive, _invoiceDiscount, _coupon, HoldNote, _removedItems,
+                    _numberChosen, _dateChosen)
                 : null);
         }
         catch (InvalidOperationException ex) { SetError(ex.Message); }
@@ -1560,6 +1601,10 @@ public sealed class BillingViewModel : ObservableObject
         _invoiceDiscount = bill.InvoiceDiscount;
         _coupon = bill.Coupon;
         _removedItems = bill.RemovedItems;
+        // A number that was used in the meantime is dropped: the series gives the next one.
+        _numberChosen = bill.Number is { } number && _store.FindInvoice(number) is null ? number : null;
+        _dateChosen = bill.Date;
+        RaiseNumberAndDateChanged();
         SalesExecutive = bill.SalesExecutive;
         HoldNote = bill.HoldNote;
         SelectedLine = Lines.LastOrDefault();
