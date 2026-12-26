@@ -27,6 +27,8 @@ public sealed record TableColumn(string Header, string Key, double Width, CellKi
     public IReadOnlyList<string> Options { get; init; } = [];
     public object? Default { get; init; }
     public double BoxWidth { get; init; } = 220;
+    /// <summary>Works the value out instead of reading the row's field (an <see cref="TablePageSpec.AutoSize"/> list only).</summary>
+    public Func<SetUpRecord, object?>? Value { get; init; }
 }
 
 /// <summary>A filter of a list page: radios of one group, or check boxes whose rows are OR-ed together.</summary>
@@ -59,10 +61,12 @@ public sealed class TablePageSpec(string table, string title, string singular)
     /// <summary>"Showing "25" Records" with a Next Page link (0144, 0150, 0166): rows per page.</summary>
     public int PageSize { get; set; }
     /// <summary>Cell font and header height of a list that sizes its columns to their content; null uses the widths of the columns.</summary>
-    public (float CellPoints, int HeaderHeight)? AutoSize { get; set; }
+    public (float CellPoints, int? HeaderHeight)? AutoSize { get; set; }
     public string Help { get; set; } = "";
     /// <summary>Add / Edit / View with a form of the page's own (Add New Offer 0161); null result = cancelled.</summary>
     public Func<TablePageView, SetUpRecord, bool, SetUpRecord?>? CustomForm { get; set; }
+    /// <summary>A line of text above the list ("Closing Balances as of date").</summary>
+    public string Note { get; set; } = "";
     /// <summary>Text under the list in place of "Total Records" (Time Token's totals, 0218).</summary>
     public Func<IReadOnlyList<SetUpRecord>, string>? Caption { get; set; }
     /// <summary>Filled into a new row before its form opens (the left pane's object type, 0215).</summary>
@@ -180,8 +184,13 @@ public class TablePageView : RecordManagerView
             _inRange = AddCheck(row, range.CheckText, left: 8);
         }
 
+        if (spec.Note.Length > 0) AddLabel(AddFilterRow(), spec.Note, left: 6);
+
         if (spec.AutoSize is { } size)
-            UseAutoColumns(size.CellPoints, size.HeaderHeight, spec.Columns.Where(c => c.InList).Select(c => new AutoColumn(c.Header, $"[{c.Key}]", c.Format)).ToArray());
+            UseAutoColumns(size.CellPoints, size.HeaderHeight, spec.Columns.Where(c => c.InList).Select(c => new AutoColumn(c.Header, $"[{c.Key}]", c.Format, c.Kind == CellKind.Number, Sortable: c.Value is null)
+            {
+                Value = c.Value is { } value ? row => value((SetUpRecord)row) : null,
+            }).ToArray());
         else foreach (var c in spec.Columns.Where(c => c.InList)) AddColumn(c.Header, $"[{c.Key}]", c.Width, c.Kind, c.Format);
 
         if (spec.PageSize > 0)

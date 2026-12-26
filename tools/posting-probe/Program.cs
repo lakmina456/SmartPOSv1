@@ -850,16 +850,28 @@ MatchesRestart("Merge into a new supplier", store);
 foreach (var start in new[] { DateTime.MinValue, new DateTime(2026, 6, 1), new DateTime(2026, 12, 1), DateTime.Today })
     foreach (var fifo in new[] { false, true })
     {
+        // Rules measured on the live original (E-129): only opening stock entered in the period has no account entry behind it.
         var name = $"from {start:dd/MM/yyyy}{(fifo ? ", FIFO" : "")}";
-        var (debit, credit2, openingCredit) = store.TrialBalance(start, DateTime.MaxValue, fifo);
-        Check($"Trial Balance {name}: debit equals credit", debit.Sum(l => l.Amount) == credit2.Sum(l => l.Amount) + openingCredit);
-        foreach (var showStock in new[] { false, true })
-        {
-            var (leftSide, rightSide, openingLeft) = store.BalanceSheet(start, DateTime.MaxValue, fifo, showStock);
-            Check($"Balance Sheet {name}{(showStock ? ", closing stock shown" : "")}: both sides equal",
-                leftSide.Sum(l => l.Amount) + openingLeft == rightSide.Sum(l => l.Amount));
-        }
+        var entered = Math.Round(catalog.StockMoves.Where(m => m.DocumentType == "OPENING STOCK" && m.Date >= start).Sum(m => m.Quantity * (catalog.FindByCode(m.ItemCode)?.Cost ?? 0)), 2);
+        var before = start == DateTime.MinValue ? 0 : store.StockValue(start.AddTicks(-1), fifo);
+        decimal Line(Statement s, string line) => s.Right.Where(l => l.Name == line).Sum(l => l.Amount) - s.Left.Where(l => l.Name == line).Sum(l => l.Amount);
+        var pl = store.ProfitAndLoss(start, DateTime.MaxValue, fifo);
+        Check($"Profit And Loss {name}: opening stock is the stock before plus what was entered", -Line(pl, "Opening Stock") == before + entered);
+        if (!fifo) Check($"Trial Balance {name}: the difference is the opening stock entered", store.TrialBalance(start, DateTime.MaxValue).RightDifference == entered);
+        var (hidden, shown) = (store.BalanceSheet(start, DateTime.MaxValue, fifo), store.BalanceSheet(start, DateTime.MaxValue, fifo, showStock: true));
+        Check($"Balance Sheet {name}: the difference is the opening stock entered", hidden.LeftDifference == entered && shown.LeftDifference == entered);
+        Check($"Balance Sheet {name}: Closing Stock is the change of the stock", Line(shown, "Closing Stock") == store.StockValue(DateTime.MaxValue, fifo) - before &&
+            Line(hidden, "Current Assets") == Line(shown, "Current Assets") + Line(shown, "Closing Stock"));
+        Check($"Balance Sheet {name}: profit left, loss right", Line(shown, "Profit & Loss A/c") == pl.RightDifference - pl.LeftDifference);
     }
+foreach (var line in store.TrialBalance(DateTime.MinValue, DateTime.MaxValue) is var all ? all.Left.Concat(all.Right) : [])
+{
+    var accounts = store.AccountsOfLine(line.Name, DateTime.MaxValue)!;
+    var balances = store.AccountBalances(DateTime.MinValue, DateTime.MaxValue);
+    var sum = Math.Abs(accounts.Sum(a => balances[a.Text("AccountName")]) + (line.Name == "Current Assets" ? all.RightDifference : 0));
+    Check($"Accounts of {line.Name} add up to the line", sum == line.Amount, $"{sum} / {line.Amount}");
+}
+Check("Accounts of a stock line: none", store.AccountsOfLine("Closing Stock", DateTime.MaxValue) is null);
 
 // Tutorial D197: 2 units bought at 100, then 1 at 110. FIFO (2 x 100) + (1 x 110), otherwise 3 at the last price, 110.
 var (plainBefore, fifoBefore) = (store.StockValue(DateTime.MaxValue), store.StockValue(DateTime.MaxValue, fifo: true));

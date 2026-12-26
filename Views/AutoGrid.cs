@@ -17,7 +17,11 @@ namespace SmartPOSv1.Views;
 /// <param name="Sortable">False for a column the original does not sort.</param>
 /// <param name="Sorted">Direction of the sort arrow the list opens with, or null.</param>
 public sealed record AutoColumn(string Header, string Path, string? Format = null, bool Number = false, bool HeaderOnly = false, int? FixedWidth = null,
-    bool Fill = false, bool Sortable = true, System.ComponentModel.ListSortDirection? Sorted = null);
+    bool Fill = false, bool Sortable = true, System.ComponentModel.ListSortDirection? Sorted = null)
+{
+    /// <summary>Works the value out from the row, for a column without a property. Such a column must not be sortable.</summary>
+    public Func<object, object?>? Value { get; init; }
+}
 
 /// <summary>
 /// Fills a WPF DataGrid with columns and rows sized as the original's auto-size WinForms grid would size them
@@ -79,7 +83,7 @@ public sealed class AutoGrid
                 Width = width,
                 SortMemberPath = column.Path,
                 CanUserSort = column.Sortable,
-                Binding = new Binding(column.Path) { Converter = CellText.Instance, ConverterParameter = column.Format },
+                Binding = new Binding(column.Value is null ? column.Path : "") { Converter = CellText.Instance, ConverterParameter = column },
                 ElementStyle = column.Number ? _numberCell : _cell,
             });
             // Set only here: a null HeaderStyle on a column would hide the grid's own header style.
@@ -116,8 +120,8 @@ public sealed class AutoGrid
         return style;
     }
 
-    private static string Text(object row, AutoColumn column) => Format(
-        row is SetUpRecord record ? record[column.Path.Trim('[', ']')] : row.GetType().GetProperty(column.Path)?.GetValue(row), column.Format);
+    private static string Text(object row, AutoColumn column) => Format(column.Value is { } value ? value(row)
+        : row is SetUpRecord record ? record[column.Path.Trim('[', ']')] : row.GetType().GetProperty(column.Path)?.GetValue(row), column.Format);
 
     private static string Format(object? value, string? format) => value switch
     {
@@ -133,7 +137,7 @@ public sealed class AutoGrid
         public static readonly CellText Instance = new();
 
         public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
-            Format(value, parameter as string).Replace("-", "-\u2060").Replace("/", "/\u2060");
+            Format(parameter is AutoColumn { Value: { } of } && value is not null ? of(value) : value, (parameter as AutoColumn)?.Format).Replace("-", "-\u2060").Replace("/", "/\u2060");
 
         public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) => Binding.DoNothing;
     }

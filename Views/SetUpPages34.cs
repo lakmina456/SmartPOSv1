@@ -390,42 +390,47 @@ public sealed class ItemProfitLossView : RecordManagerView
 
 /// <summary>
 /// Balance Sheet (0213, 0214): Profit And Loss / Balance Sheet / Trial Balance, Select Company [...], Use FIFO To Get
-/// Stock Value, Time Range, From, To and View Details. The page stays empty until View Details. Two lists (Name,
-/// Amount) side by side, each with "Total Records", and under them the balancing line (Net Profit / Net Loss) and
-/// the Total of each side.
+/// Stock Value, Time Range, From, To and View Details. The page opens empty; View Details or another statement fills it,
+/// a tick or a date alone does not. Two lists (Name, Amount) side by side, each with "Total Records", and under them the
+/// balancing line and the Total of each side. Double-click on a group opens its accounts (live original, E-129).
 /// </summary>
 public sealed class StatementView : RecordManagerView
 {
     private readonly RadioButton _pl, _bs, _tb;
     private readonly CheckBox _range, _fifo, _stock;
     private readonly DateTimeBox _from, _to;
-    private readonly TextBox _company;
     private static readonly AutoColumn[] StatementColumns = [new("Name", "Name", Fill: true), new("Amount", "AmountText", Number: true, Fill: true)];
     private readonly AutoGrid _rightAuto;
     private readonly DataGrid _right = new() { HeadersVisibility = DataGridHeadersVisibility.Column };
     private readonly TextBlock _rightCount = new() { HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 4, 0, 6) };
-    private readonly TextBlock _leftNet = new(), _leftTotal = new(), _rightNet = new(), _rightTotal = new();
-    private bool _shown;
+    private readonly TextBlock _leftName = new(), _leftNet = new(), _leftTotal = new(), _rightName = new(), _rightNet = new(), _rightTotal = new();
+    private Statement _statement = new([], []);
 
     public StatementView(StoreData store) : base(store, false, 1)
     {
-        ToolRow.Visibility = Visibility.Collapsed;
+        // The original has no tiles and no search box here.
+        ((FrameworkElement)ToolRow.Parent).Visibility = Visibility.Collapsed;
+        ((FrameworkElement)SearchBox.Parent).Visibility = Visibility.Collapsed;
+        FilterArea.Margin = new Thickness(0, 12, 0, 20);
         var row1 = AddFilterRow();
-        _pl = AddRadio(row1, "kind", "Profit And Loss", true);
-        _bs = AddRadio(row1, "kind", "Balance Sheet");
-        _tb = AddRadio(row1, "kind", "Trial Balance");
+        _pl = AddRadio(row1, "kind", "Profit And Loss", true, left: 72);
+        _bs = AddRadio(row1, "kind", "Balance Sheet", left: 12);
+        _tb = AddRadio(row1, "kind", "Trial Balance", left: 12);
         var row2 = AddFilterRow();
-        (_company, _) = PageBits.LocationPicker(row2, store, null, () => { }, company: true);
-        _company.Text = store.Locations[0].CompanyName;
+        row2.Margin = new Thickness(68, 15, 0, 11);
+        var (company, _) = PageBits.LocationPicker(row2, store, null, () => { }, company: true);
+        company.Width = 257;
+        var caption = row2.Children.OfType<TextBlock>().First();
+        (caption.Text, caption.FontWeight) = ("Select Company :", FontWeights.Bold);
         _fifo = AddCheck(row2, "Use FIFO To Get Stock Value", left: 4);
         var row3 = AddFilterRow();
-        _range = AddCheck(row3, "Time Range", left: 14);
+        _range = AddCheck(row3, "Time Range", left: 34);
         AddLabel(row3, "From :", bold: true);
         _from = AddDate(row3, DateTime.Today, 150);
-        AddLabel(row3, "To :", bold: true, left: 14);
+        AddLabel(row3, "To :", bold: true, left: 20);
         _to = AddDate(row3, DateTime.Today, 150);
         DateTimeBox.BindRange(_range, _from, _to);
-        PageBits.ViewDetails(row3, () => { _shown = true; Reload(); });
+        PageBits.ViewDetails(row3, Calculate);
         _stock = AddCheck(row3, "Show Closing Stock", left: 14);
         _stock.Visibility = Visibility.Hidden;
 
@@ -433,11 +438,21 @@ public sealed class StatementView : RecordManagerView
         _right.SetResourceReference(StyleProperty, "HdListGrid");
         _right.BorderThickness = new Thickness(0);
         _rightAuto = new AutoGrid(_right);
+        _right.MouseDoubleClick += (_, e) =>
+        {
+            if (e.OriginalSource is DependencyObject d && FindParent<DataGridRow>(d) is not null && _right.SelectedItem is { } row) Open(row);
+        };
+        _right.PreviewKeyDown += (_, e) =>
+        {
+            if (e.Key != System.Windows.Input.Key.Enter || _right.SelectedItem is not { } row) return;
+            e.Handled = true;
+            Open(row);
+        };
         var rightFrame = new ContentControl { Content = _right, Margin = new Thickness(0, 4, 4, 0) };
         rightFrame.SetResourceReference(StyleProperty, "GridFrame");
 
         var right = new DockPanel { Margin = new Thickness(6, 0, 0, 0) };
-        var rightTotals = Totals(_rightNet, _rightTotal);
+        var rightTotals = Totals(_rightName, _rightNet, _rightTotal);
         DockPanel.SetDock(rightTotals, Dock.Bottom);
         DockPanel.SetDock(_rightCount, Dock.Bottom);
         right.Children.Add(rightTotals);
@@ -446,71 +461,86 @@ public sealed class StatementView : RecordManagerView
         DockPanel.SetDock(right, Dock.Right);
         Body.Children.Insert(0, right);
         Body.SizeChanged += (_, _) => right.Width = Math.Max(100, Body.ActualWidth / 2 - 3);
-        var leftTotals = Totals(_leftNet, _leftTotal);
+        var leftTotals = Totals(_leftName, _leftNet, _leftTotal);
         DockPanel.SetDock(leftTotals, Dock.Bottom);
         Body.Children.Insert(Body.Children.IndexOf(RecordsText), leftTotals);
         foreach (var radio in new[] { _pl, _bs, _tb }) radio.Checked += (_, _) =>
         {
             _stock.Visibility = _bs.IsChecked == true ? Visibility.Visible : Visibility.Hidden;
-            _shown = false;
-            Reload();
+            Calculate();
         };
         Reload();
     }
 
-    private static StackPanel Totals(TextBlock net, TextBlock total)
+    /// <summary>The framed box under a list: the balancing line and the total, captions right-aligned, amounts at the right edge.</summary>
+    private static Border Totals(TextBlock name, TextBlock net, TextBlock total)
     {
-        var panel = new StackPanel { Margin = new Thickness(8, 0, 8, 4) };
-        net.FontWeight = total.FontWeight = FontWeights.Bold;
-        panel.Children.Add(net);
-        panel.Children.Add(total);
-        return panel;
+        var grid = new Grid { Margin = new Thickness(4, 6, 10, 4) };
+        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(92) });
+        grid.ColumnDefinitions.Add(new ColumnDefinition());
+        grid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(28) });
+        grid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(18) });
+        Put(name, 0, 0);
+        Put(net, 0, 1);
+        Put(new TextBlock { Text = "Total :" }, 1, 0);
+        Put(total, 1, 1);
+        var box = new Border { BorderThickness = new Thickness(1), Margin = new Thickness(0, 0, 4, 2), Child = grid };
+        box.SetResourceReference(Border.BorderBrushProperty, "PanelBorderBrush");
+        return box;
+
+        void Put(TextBlock text, int row, int column)
+        {
+            text.FontWeight = FontWeights.Bold;
+            text.FontSize = column == 0 ? 11 : 12;
+            text.TextWrapping = TextWrapping.Wrap;
+            text.TextAlignment = TextAlignment.Right;
+            text.VerticalAlignment = VerticalAlignment.Center;
+            System.Windows.Controls.Grid.SetRow(text, row);
+            System.Windows.Controls.Grid.SetColumn(text, column);
+            grid.Children.Add(text);
+        }
     }
 
     protected override string Title => _bs.IsChecked == true ? "Balance Sheet" : _tb.IsChecked == true ? "Trial Balance" : "Profit And Loss";
 
-    protected override IEnumerable<object> LoadRows()
+    /// <summary>Ticks and dates count from the next View Details on.</summary>
+    protected override void FilterChanged() { }
+
+    private void Calculate()
     {
-        _leftNet.Text = _leftTotal.Text = _rightNet.Text = _rightTotal.Text = "";
-        if (!_shown)
-        {
-            _rightAuto?.Show(StatementColumns, Array.Empty<StatementLine>(), null);
-            _rightCount.Text = "Total Records : 0";
-            return [];
-        }
         // The dates always count; Time Range only adds the times (0214, tutorial D197).
         var (from, to, fifo) = (_from.Value, _to.End, _fifo.IsChecked == true);
-        List<StatementLine> left, right;
-        if (_pl.IsChecked == true)
+        if (from > to)
         {
-            var (l, r, profit) = Store.ProfitAndLoss(from, to, fifo);
-            left = l; right = r;
-            _leftNet.Text = profit >= 0 ? $"Net Profit : {profit:N2}" : "Net Profit :";
-            _rightNet.Text = profit < 0 ? $"Net Loss : {-profit:N2}" : "Net Loss :";
-            _leftTotal.Text = $"Total : {left.Sum(x => x.Amount) + Math.Max(0, profit):N2}";
-            _rightTotal.Text = $"Total : {right.Sum(x => x.Amount) + Math.Max(0, -profit):N2}";
+            MessageWindow.ShowInfo(Owner, "Information", string.Create(System.Globalization.CultureInfo.InvariantCulture,
+                $"From date (\"{from:yyyy/MM/dd HH:mm:ss}\") cannot be greater than the To date (\"{to:yyyy/MM/dd HH:mm:ss}\")."));
+            return;
         }
-        else if (_bs.IsChecked == true)
-        {
-            (left, right, var opening) = Store.BalanceSheet(from, to, fifo, _stock.IsChecked == true);
-            ShowTotals(opening, 0);
-        }
-        else
-        {
-            (left, right, var opening) = Store.TrialBalance(from, to, fifo);
-            ShowTotals(0, opening);
-        }
-        _rightAuto.Show(StatementColumns, right, null);
-        _rightCount.Text = $"Total Records : {right.Count}";
-        return left;
+        _statement = _pl.IsChecked == true ? Store.ProfitAndLoss(from, to, fifo)
+            : _bs.IsChecked == true ? Store.BalanceSheet(from, to, fifo, _stock.IsChecked == true)
+            : Store.TrialBalance(from, to);
+        Reload();
+    }
 
-        void ShowTotals(decimal leftDifference, decimal rightDifference)
-        {
-            _leftNet.Text = $"Diff. in Opening Balances : {leftDifference:N2}";
-            _rightNet.Text = $"Diff. in Opening Balances : {rightDifference:N2}";
-            _leftTotal.Text = $"Total : {left.Sum(x => x.Amount) + leftDifference:N2}";
-            _rightTotal.Text = $"Total : {right.Sum(x => x.Amount) + rightDifference:N2}";
-        }
+    protected override IEnumerable<object> LoadRows()
+    {
+        (_leftName.Text, _rightName.Text) = _pl.IsChecked == true ? ("Net Profit :", "Net Loss :") : ("Diff. in Opening Balances :", "Diff. in Opening Balances :");
+        _leftNet.Text = $"{_statement.LeftDifference:N2}";
+        _rightNet.Text = $"{_statement.RightDifference:N2}";
+        _leftTotal.Text = _rightTotal.Text = $"{_statement.Total:N2}";
+        _rightAuto.Show(StatementColumns, _statement.Right.ToList(), null);
+        _right.SelectedIndex = 0;
+        _rightCount.Text = $"Total Records : {_statement.Right.Count}";
+        return _statement.Left;
+    }
+
+    /// <summary>The accounts of a group with their balances at the To date; a stock line opens nothing.</summary>
+    protected override void Open(object row)
+    {
+        var line = ((StatementLine)row).Name;
+        if (Store.AccountsOfLine(line, _to.End) is null) return;
+        new TablePageWindow(new TablePageView(Store, SetUpListSpecs.AccountsOfStatementLine(Store, line, _to.End), isPicker: true), 995, 661, isPicker: true)
+            { Owner = Owner, Title = "Manage Financial Account" }.ShowDialog();
     }
 
     protected override string SearchTextOf(object row) => ((StatementLine)row).Name;

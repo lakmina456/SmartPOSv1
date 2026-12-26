@@ -69,6 +69,23 @@ public static class SetUpListSpecs
         return s;
     }
 
+    /// <summary>The accounts of a statement line with their balances at <paramref name="to"/>; a debit balance is negative, as in the live original.</summary>
+    public static TablePageSpec AccountsOfStatementLine(StoreData store, string line, DateTime to)
+    {
+        var balances = store.AccountBalances(DateTime.MinValue, to);
+        var s = FinancialAccounts();
+        s.PageSize = 0;
+        s.AutoSize = (GridAutoSize.CellPoints, null);
+        s.Note = $"Closing Balances as of date :     {to:dd/MM/yyyy hh:mm tt}";
+        s.Source = st => st.AccountsOfLine(line, to) ?? [];
+        s.Columns.Insert(s.Columns.FindIndex(c => c.Key == "AccountType") + 1, new("Closing Balance", "ClosingBalance", 160, CellKind.Number, "N2")
+        {
+            Edit = null,
+            Value = r => -balances.GetValueOrDefault(r.Text("AccountName")),
+        });
+        return s;
+    }
+
     private static void ShowAccountLedger(TablePageView v, string account)
     {
         var rows = v.Store.FaPostings().Where(p => p.AccountName == account).ToList();

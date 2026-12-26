@@ -94,6 +94,18 @@ public sealed record StatementLine(string Name, decimal Amount)
     public string AmountText => Amount == 0 && Name.Length == 0 ? "" : Amount.ToString("N2", CultureInfo.CurrentCulture);
 }
 
+/// <summary>
+/// Both sides of a statement. The smaller side also shows the difference, so the totals agree: Net Profit / Net Loss of the
+/// Profit And Loss, "Diff. in Opening Balances" of the other two (live original, E-129).
+/// </summary>
+public sealed record Statement(IReadOnlyList<StatementLine> Left, IReadOnlyList<StatementLine> Right)
+{
+    private decimal Difference { get; } = Right.Sum(l => l.Amount) - Left.Sum(l => l.Amount);
+    public decimal LeftDifference => Math.Max(0, Difference);
+    public decimal RightDifference => Math.Max(0, -Difference);
+    public decimal Total => Math.Max(Left.Sum(l => l.Amount), Right.Sum(l => l.Amount));
+}
+
 /// <summary>A chart definition of Set-Up > Graph (20_SetUp_Page4/0221), run by the graph engine.</summary>
 public sealed class GraphDefinition
 {

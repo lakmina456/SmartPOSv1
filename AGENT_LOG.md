@@ -32,8 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-128.
+Last updated: 2026-12-26, E-129.
 
+- **Statements measured on the live original (E-129):** Profit And Loss, Balance Sheet and Trial Balance follow its rules, a group opens its accounts, Stock Transactions opens unfiltered. D2-066 stays BUILT_UNPROVEN: Select Company filters nothing yet.
 - **All trees have the original's classic look (E-119):** `WinTree` with a replaceable `TreeIcon`.
 - **The three drill downs go down to brand and type (E-120):** they share `Views/DrillTree.cs`.
 - **Date box, thin scroll bar and sort arrow are the original's everywhere but on the billing screen (E-121).**
@@ -131,7 +132,9 @@ Last updated: 2026-12-26, E-128.
 - **Accounts (after E-108):** Not built: card and coupon commission, exchange, opening balances, the account
   group filter of Financial Accounts. D2-065 to D2-093 are not proven row by row yet.
 
-- **Statements (E-128):** double-click on a group is not built. Lists with fixed column widths still cut names, barcodes and dates (LIVE-G07).
+- **Statements (E-129):** Select Company filters nothing. The places of Capital Account and Indirect Incomes are assumed.
+- **Stock Transactions (E-129):** in the original the filters run over the full width and the category pane starts below them; in SmartPOS the pane starts at the top and is too narrow for its tiles.
+- **LIVE-G07:** lists with fixed column widths still cut names, barcodes and dates; Set-Up page 4 lists and the pickers are not checked.
 - **Trees (E-119, E-120):** the type level of Stock and Sales Invoice Quantity Drill Down is not confirmed in the original. The tree
   pane of Stock Transactions is not restyled (the original's picture shows it empty). Access Rights > Functionalities is a list without
   the original's dotted lines.
@@ -253,6 +256,27 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-129  2026-12-26  Claude Code (Opus 5.6)  Statements measured on the live original, accounts behind a group, Stock Transactions dates (D2-066, part)
+- **Original:** started with the user's approval, Balance Sheet and Stock Transactions opened with one real double-click each, only viewed, nothing saved, no setting changed, closed again.
+  My quick clicks on another statement while one was loading raised its error "Busy dialog box with name "LOADLEFTPART" is already being displayed!"; Continue, no harm seen.
+  Pictures: `live_parity/D2-066/original/`.
+- **Measured rules:** Current Assets = banks, cash and debtors; Current Liabilities = creditors and duties & taxes (6,350.82 = 3,548.63 + 2,802.19 of the 92 captured entries).
+  Every line stands by the sign of its balance: debit left on Profit And Loss and Trial Balance, right on the Balance Sheet. A profit stands left, a loss right.
+  "Diff. in Opening Balances" is what balances the sides: the opening stock entered WITHIN the period (booked 01/04/2016), left on the Balance Sheet, right on the Trial Balance. From a later
+  date it is 0 (or a cent of rounding). The Balance Sheet counts the CHANGE of the stock in the period, inside Current Assets or as the line Closing Stock. FIFO changes the stock value only,
+  not the opening stock entered and not the Trial Balance. The page starts empty with today in both dates; another statement loads at once, a tick or a date waits for View Details.
+  From after To gives an Information box. Double-click on a group opens Manage Financial Account with the group's accounts that have entries, balances as of To, a debit negative;
+  Profit & Loss A/c opens the four profit and loss accounts; a stock line opens nothing.
+- **Correction of E-128:** it took the whole closing stock and the stock before From as the difference. That holds only when the period starts with the books.
+- **Stock Transactions in the original:** opens with every transaction though the dates say today; View Details applies the dates. Double-click on a sale opens Sales Invoice Details.
+  "Showing "16" Records" and Next Page only while there is more, else "Total Records". Two more columns: Document Type, Document Number Number (its caption).
+- **Built:** one `Statement` record and `ProfitAndLoss` / `BalanceSheet` / `TrialBalance` / `AccountsOfLine` in `StoreData.SetUp.cs`; the page laid out as the original (no tiles, no search,
+  framed totals); `SetUpListSpecs.AccountsOfStatementLine`; `AutoColumn.Value` and `TableColumn.Value` for a worked-out column; Stock Transactions as above, a sale or purchase row opens its document.
+- **Checked:** build 0/0; posting probe ALL PASS, 669 checks, on a copy. On a second copy: three statements from 01/01/2020 agree on both sides, ticks and dates wait, Enter on a group opens its
+  accounts and they add up to the line, Stock Transactions shows all, 0 for today, all again from 2020, a sale and a purchase open. Copies dropped, connection.json put back, SmartPOS stopped.
+- **Not checked:** a real mouse double-click in SmartPOS (Enter was used), the From after To box in SmartPOS, a loss on the SmartPOS screen, what a purchase row opens in the original.
+- **Assumed:** the places of Capital Account and Indirect Incomes (the original has no such figures).
 
 ### E-128  2026-12-26  Claude Code (Opus 5.6)  Balance Sheet and Trial Balance by account group (D2-066, part)
 - **Original:** not started. Rules worked out from the figures in the tutorials D197 and D212: closing stock 1,24,282.06 - 33,800 = Current Assets 90,482.06; opening stock

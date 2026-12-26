@@ -467,7 +467,7 @@ public abstract class RecordManagerView : UserControl, ISetUpPage, IManagerView
         return button;
     }
 
-    private static T? FindParent<T>(DependencyObject child) where T : DependencyObject
+    protected static T? FindParent<T>(DependencyObject child) where T : DependencyObject
     {
         for (var d = child; d is not null; d = d is Visual or System.Windows.Media.Media3D.Visual3D ? VisualTreeHelper.GetParent(d) : LogicalTreeHelper.GetParent(d))
             if (d is T found) return found;

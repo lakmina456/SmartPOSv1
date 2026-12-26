@@ -767,12 +767,14 @@ public sealed record StockTransactionRow(StockMove Move, Product? Item, string W
     public string BatchNumber => "";
     public DateTime? ExpiryDate => Item?.ExpiryDate;
     public string Narration => Move.Narration;
+    public string DocumentNumber => Move.DocumentNumber;
     public string Category => Item?.Category ?? "";
 }
 
 /// <summary>
 /// Stock Transactions (0150): company / warehouse / item boxes, the three "Show ... Transactions" checks, From / To,
-/// Apply Time Range, View Details; a category tree pane on the left; paged 25.
+/// Apply Time Range, View Details; a category tree pane on the left; paged 25. The page opens with every transaction;
+/// the dates count from the first View Details on (live original, E-129).
 /// </summary>
 public sealed class StockTransactionsView : RecordManagerView
 {
@@ -781,6 +783,9 @@ public sealed class StockTransactionsView : RecordManagerView
     private readonly CheckBox _corrections, _dumps, _transfers, _timeRange;
     private readonly DateTimeBox _from, _to;
     private readonly TreeView _categories;
+    private readonly TextBlock _next;
+    private (DateTime From, DateTime To)? _dates;
+    private bool _more;
     private int _pages = 1;
 
     public StockTransactionsView(StoreData store) : base(store, false, 3)
@@ -806,7 +811,11 @@ public sealed class StockTransactionsView : RecordManagerView
         DateTimeBox.BindRange(_timeRange, _from, _to);
         var details = new Button { Content = "View Details", Width = 72 };
         details.SetResourceReference(StyleProperty, "WinButton");
-        details.Click += (_, _) => FilterChanged();
+        details.Click += (_, _) =>
+        {
+            _dates = (_from.Value, _to.End);
+            FilterChanged();
+        };
         row4.Children.Add(details);
 
         // ----- category tree pane (0150 left) -----
@@ -858,13 +867,15 @@ public sealed class StockTransactionsView : RecordManagerView
             new AutoColumn("Transaction Stock Out", "StockOut", "0.###"),
             new AutoColumn("Batch Number", "BatchNumber"),
             new AutoColumn("Expiry Date", "ExpiryDate", "dd/MM/yyyy hh:mm tt", FixedWidth: 140),
-            new AutoColumn("Narration", "Narration"));
+            new AutoColumn("Narration", "Narration"),
+            new AutoColumn("Document Type", "TransactionType"),
+            new AutoColumn("Document Number Number", "DocumentNumber")); // the original's caption
 
         var link = new System.Windows.Documents.Hyperlink(new System.Windows.Documents.Run("Next Page"));
         link.Click += (_, _) => { _pages++; Reload(Selected); };
-        var next = new TextBlock(link) { HorizontalAlignment = HorizontalAlignment.Center };
-        DockPanel.SetDock(next, Dock.Bottom);
-        Body.Children.Insert(0, next);
+        _next = new TextBlock(link) { HorizontalAlignment = HorizontalAlignment.Center };
+        DockPanel.SetDock(_next, Dock.Bottom);
+        Body.Children.Insert(0, _next);
         Reload();
     }
 
@@ -898,9 +909,7 @@ public sealed class StockTransactionsView : RecordManagerView
     {
         var items = Catalog.All().ToDictionary(p => p.Code);
         IEnumerable<StockTransactionRow> rows = Catalog.StockMoves.Select(m => new StockTransactionRow(m, items.GetValueOrDefault(m.ItemCode), Catalog.WarehouseOf(m)));
-        var from = _from?.Value ?? DateTime.Today;
-        var to = _to?.End ?? DateTime.Today.AddDays(1).AddTicks(-1);
-        rows = rows.Where(r => r.Date >= from && r.Date <= to);
+        if (_dates is { } dates) rows = rows.Where(r => r.Date >= dates.From && r.Date <= dates.To);
         // 0150 lists transfers with the three checks clear, so the checks narrow the list to their kinds and none shows all.
         var kinds = new List<string>();
         if (_corrections?.IsChecked == true) kinds.Add("STOCK CORRECTION");
@@ -910,7 +919,14 @@ public sealed class StockTransactionsView : RecordManagerView
         if (_warehouse is { Text.Length: > 0 }) rows = rows.Where(r => r.WarehouseName.Contains(_warehouse.Text.Trim(), StringComparison.OrdinalIgnoreCase));
         if (_item is { Text.Length: > 0 }) rows = rows.Where(r => r.Name.Contains(_item.Text.Trim(), StringComparison.OrdinalIgnoreCase) || r.Barcode == _item.Text.Trim());
         if (_categories?.SelectedItem is TreeViewItem { Tag: string category }) rows = rows.Where(r => r.Category == category);
-        return rows.OrderByDescending(r => r.Date).Take(PageSize * _pages).Cast<object>();
+        return rows.OrderByDescending(r => r.Date);
+    }
+
+    protected override IReadOnlyList<object> PageOf(IReadOnlyList<object> rows)
+    {
+        _more = rows.Count > PageSize * _pages;
+        _next.Visibility = _more ? Visibility.Visible : Visibility.Collapsed;
+        return rows.Take(PageSize * _pages).ToList();
     }
 
     protected override void FilterChanged()
@@ -919,13 +935,27 @@ public sealed class StockTransactionsView : RecordManagerView
         base.FilterChanged();
     }
 
-    protected override string RecordsCaption(int count) => $"Showing \"{count}\" Records";
+    protected override string RecordsCaption(int count) => _more ? $"Showing \"{count}\" Records" : base.RecordsCaption(count);
 
     protected override string SearchTextOf(object row) => row is StockTransactionRow r ? $"{r.Name} {r.Barcode} {r.TransactionType} {r.Narration}" : "";
 
     protected override void Open(object row)
     {
         var r = (StockTransactionRow)row;
+        // The original opens the document itself (seen for a sale; a purchase is assumed to do the same).
+        if (SetUpContextHolder.Context is { } context)
+        {
+            if (r.TransactionType == "SALES" && Store.Invoices.FirstOrDefault(i => i.Number == r.DocumentNumber) is { } invoice)
+            {
+                new InvoiceDetailsWindow(invoice, Store, context.Register) { Owner = Owner }.ShowDialog();
+                return;
+            }
+            if (r.TransactionType == "PURCHASE" && Store.Grns.FirstOrDefault(g => g.Number == r.DocumentNumber) is { } grn)
+            {
+                new GrnWindow(context, grn, GrnWindowMode.View) { Owner = Owner }.ShowDialog();
+                return;
+            }
+        }
         new DetailFormWindow("View Stock Transaction",
         [
             new DetailSection(null, 0, new DetailField("name", "Name", r.Name), new DetailField("wh", "Warehouse Name", r.WarehouseName),
