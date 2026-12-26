@@ -479,6 +479,7 @@ public sealed partial class StoreData
             SalesExecutive = salesExecutive.Trim(),
             HoldNote = holdNote.Trim(),
         };
+        invoice.ApplyRoundOff(RoundOffFor(invoice.Total));
         invoice.SalesCommission = CommissionOn(invoice);
         Invoices.Add(invoice);
         NextInvoiceNumber++;

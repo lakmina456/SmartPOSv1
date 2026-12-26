@@ -1210,7 +1210,7 @@ public sealed class BillingViewModel : ObservableObject
         if (!Allowed("Sales Invoice - Add") || ZeroTotalRefused() || CustomerMissing() || ExecutiveMissing()) return;
         // Invoice Settings > Invoice Express Pay Settings (19_Settings/0169).
         var settings = _store.Settings;
-        if (settings.ShowExpressPayWarning && !_dialogs.Confirm("Express Pay", $"Save this invoice of {Total:N2} as paid in full by {settings.ExpressPayMode}?"))
+        if (settings.ShowExpressPayWarning && !_dialogs.Confirm("Express Pay", $"Save this invoice of {Total + _store.RoundOffFor(Total):N2} as paid in full by {settings.ExpressPayMode}?"))
         {
             RequestEntryFocus();
             return;
@@ -1225,7 +1225,7 @@ public sealed class BillingViewModel : ObservableObject
         // Returnable Amount (behaviour_map/24): cash received before the save; Cancel / Esc keeps the invoice open.
         decimal received = 0, returnable = 0;
         var asked = mode == "Cash" && settings.ExpressReturnablePopup;
-        if (asked && !_dialogs.ExpressReturnable(InvoiceNumber, Total, out received, out returnable))
+        if (asked && !_dialogs.ExpressReturnable(InvoiceNumber, Total, _store.RoundOffFor(Total), out received, out returnable))
         {
             RequestEntryFocus();
             return;

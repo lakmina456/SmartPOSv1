@@ -834,6 +834,16 @@ seller.SalesCommissionPercent = percentBefore;
 store.DeleteInvoice(onAll);
 store.DeleteInvoice(onGoods);
 
+// Express Pay rounds off like Pay Now.
+store.ChangeSettings([new("inv.round_off", "10")]);
+var roundedSale = Express();
+var unrounded = roundedSale.Lines.Sum(l => l.LineTotal);
+Check("Round off: Express Pay saves and takes the rounded total",
+    roundedSale.Total % 10 == 0 && roundedSale.Total == unrounded + roundedSale.RoundOff && roundedSale.PendingAmount == 0, $"{unrounded} {roundedSale.Total}");
+MatchesRestart("Express Pay with round off", store);
+store.DeleteInvoice(roundedSale);
+store.ChangeSettings([new("inv.round_off", "0.01")]);
+
 // Puts the stock back for the later checks.
 store.DeleteInvoice(charged);
 store.DeleteInvoice(uncharged);

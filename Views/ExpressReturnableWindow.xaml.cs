@@ -11,14 +11,14 @@ public partial class ExpressReturnableWindow : DialogBase
 {
     private readonly decimal _finalTotal;
 
-    public ExpressReturnableWindow(string invoiceNumber, decimal finalTotal)
+    public ExpressReturnableWindow(string invoiceNumber, decimal total, decimal roundOff)
     {
         InitializeComponent();
-        _finalTotal = finalTotal;
+        _finalTotal = total + roundOff;
         NumberText.Text = invoiceNumber;
-        BeforeRoundOffText.Text = Format(finalTotal);
-        RoundOffText.Text = Format(0);
-        FinalTotalText.Text = Format(finalTotal);
+        BeforeRoundOffText.Text = Format(total);
+        RoundOffText.Text = Format(roundOff);
+        FinalTotalText.Text = Format(_finalTotal);
         ReturnableText.Text = Format(0);
         PreviewKeyDown += OnPreviewKeyDown;
     }

@@ -309,9 +309,9 @@ public sealed class DialogService
     /// Express Pay (F5) Returnable Amount before save. True when OK with Received ≥ Final Total.
     /// Cancel / Esc returns false and does not save. (behaviour_map/24)
     /// </summary>
-    public bool ExpressReturnable(string invoiceNumber, decimal finalTotal, out decimal received, out decimal returnable)
+    public bool ExpressReturnable(string invoiceNumber, decimal total, decimal roundOff, out decimal received, out decimal returnable)
     {
-        var dialog = new ExpressReturnableWindow(invoiceNumber, finalTotal);
+        var dialog = new ExpressReturnableWindow(invoiceNumber, total, roundOff);
         if (ShowModal(dialog) == true)
         {
             received = dialog.Received;

@@ -32,10 +32,10 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-153.
+Last updated: 2026-12-26, E-154.
 
 - **Open, needs the user (E-153):** item level sales commission (D612) needs a salesperson panel on the locked main billing screen.
-- **Gap seen, not changed (E-153):** Express Pay saves without the round off (`SaveInvoiceCore` has no `ApplyRoundOff`, and its pop-up shows round off 0), so with Settings > Invoice "Round off" above 0.01 it differs from Pay Now.
+- **Round off (E-154):** Express Pay now rounds off like Pay Now.
 
 - **Keypad (E-151):** a click on any right aligned, editable TextBox opens `Views/KeypadWindow.cs` when the setting asks for it. So right align a box only when it takes a number.
 
@@ -283,6 +283,12 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-154  2026-12-26  Claude Code (Sonnet 5.6)  Express Pay rounds off like Pay Now
+- **Fixed:** with Settings > Invoice "Round off" above 0.01, Express Pay (and a converted estimate, which uses the same save) stored the unrounded total while Pay Now rounded it. `SaveInvoiceCore` now applies the round off, and the Express Pay pop-up and warning show the rounded total. With the default 0.01 nothing changes.
+- **Checked (verified):** build 0 errors, 0 warnings; `tools/posting-probe` on a copy ALL PASS, 856 (rounded total, fully paid, restart, balanced entries).
+- **Not checked:** the pop-up on screen with a round off set. The original was not started.
+- **Not changed:** the billing screen total stays unrounded until the save, as with Pay Now.
 
 ### E-153  2026-12-26  Claude Code (Sonnet 5.6)  Invoice sales executive commission (tutorial D442, D2-158)
 - **Built:** a saved invoice stores the sales executive's "Sales Commission Percent" of its total (migration `0027`), shown as "Invoice Sales Commission Amount" in Sales Invoice Details. "Calculate Sales Executive Commission on Grand Total with Additional Charges" (on by default) decides whether Pay Now charges count.
