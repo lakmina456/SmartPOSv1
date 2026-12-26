@@ -41,6 +41,9 @@ public partial class CashTransferWindow : DialogBase
 
     private readonly StoreData? _store;
 
+    /// <summary>The master register the transfer must go to, or null when To Cash Register is free.</summary>
+    private readonly CashRegisterInfo? _master;
+
     public CashTransferWindow(string number, CashRegisterInfo from, IReadOnlyList<BusinessLocation> locations, StoreData? store = null)
     {
         InitializeComponent();
@@ -61,6 +64,10 @@ public partial class CashTransferWindow : DialogBase
         ExpectedTotalText.Text = Format(from.Total);
         SlipGrid.ItemsSource = from.CardSlips;
         ToRegisterCombo.ItemsSource = locations.SelectMany(l => l.Registers).Where(r => r != from).ToList();
+        // Allow Cash Transfer to Only Master Cash Register: filled in and locked. Without a master the choice stays free (live
+        // original 26 Dec 2026, LIVE-G13). A transfer out of the master itself also stays free, which is our own choice.
+        if (_store?.Settings.Flag("gen.master_register_only") == true)
+            _master = from.Location.Registers.FirstOrDefault(r => r.IsMaster && r != from);
 
         UpdateMode();
         UpdateSubmitted();
@@ -146,7 +153,8 @@ public partial class CashTransferWindow : DialogBase
     private void UpdateMode()
     {
         var toRegister = ToRegisterCheck.IsChecked == true;
-        ToRegisterCombo.IsEnabled = toRegister;
+        ToRegisterCombo.IsEnabled = toRegister && _master is null;
+        if (_master is not null) ToRegisterCombo.SelectedItem = toRegister ? _master : null;
         // Bank path enabled when not transferring to a register (Empty / bank mode).
         BankBox.IsEnabled = BankLookup.IsEnabled = !toRegister;
         if (toRegister)

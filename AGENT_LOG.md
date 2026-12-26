@@ -32,7 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-114.
+Last updated: 2026-12-26, E-115.
+
+- **Master-only cash transfers (E-115):** Add New Cash Transfer locks To Cash Register to the master register; LIVE-G13 is PARITY_OK. Next: LIVE-G14 (Manage Item User Field).
 
 - **Cash transfer delete built and proven (E-114):** `StoreData.DeleteCashTransfer`; LIVE-G15 is PARITY_OK. The live original holds Hyp-TD00002 and a new Hyp-TD00003 from these tests; its balances are the starting figures. Next: LIVE-G13.
 
@@ -235,6 +237,17 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-115  2026-12-26  Claude Code (Opus 5.6)  Cash transfers only to the master register (LIVE-G13)
+- **Original, settings changes approved by the user:** with the setting on and 02 - Cashier as master, To Cash Register is filled with the
+  master and disabled with its "...". Unticking Transfer To Cash Register empties it and opens To Bank. Without a master the choice is free.
+  No transfer was saved. Both settings were put back and checked, the original is closed. Evidence: `live_parity/LIVE-G13/`.
+- **Done:** `CashTransferWindow` (used by the tool strip, Cash Registers and Transfer Cash).
+- **Our own choice:** a transfer out of the master register itself keeps a free choice; the original was not tried there.
+- **Checked:** build 0/0; on a copy the three cases above, opened from Transfer Cash, and F8 with the locked register. Not checked: the window
+  opened from the tool strip and from Cash Registers (same class).
+- **Known difference:** To Cash Register is a drop-down in SmartPOS, a box with a "..." picker in the original.
+- **Tip:** the original may show "Continue Trial" at start and closes it by itself or by a click. Its trial ends on 8 January 2027.
 
 ### E-114  2026-12-26  Claude Code (Opus 5.6)  Delete of a cash transfer: run in the original, built (LIVE-G15 done)
 - **Original, live writes approved by the user:** Hyp-TD00003 was deleted. It asks "Are you sure, you want to delete transfer document?",
