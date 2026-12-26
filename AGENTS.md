@@ -130,8 +130,10 @@ It was re-measured against `HDPOS_Investigation/screenshots/01_Main_Billing_Scre
   heights. Wrap such a grid in `<ContentControl Style="{StaticResource GridFrame}">` for the original's frame.
   Do not guess fixed widths for these grids. A `RecordManagerView` page does all of this with `UseAutoColumns` (Transfer Cash).
   A `TablePageSpec` list does it with `AutoSize` (cell size and header height; Manage Item User Field, 15.75 pt).
-- The original's newer small windows use a white Windows 11 button (`WhiteButton`) or a flat green OK (`GreenOkButton`),
-  not the grey `WinButton` (Import Data for Items, Item Template for Received Item Entry).
+- Plain buttons are the original's white Windows 11 buttons: `WinButton`, `PlainButton` and `WhiteButton` share
+  `WindowsButtonTemplate` (its `BorderThickness` is the room round the drawn button). Check boxes and radio buttons get their
+  Windows 11 look from the unkeyed styles in the theme, so give them no style of their own; a `DataGridCheckBoxColumn` needs
+  `GridCheck` / `GridEditCheck`. Newer small windows have a flat green OK (`GreenOkButton`).
 - Start Cash Register and Currency Denominations use the bevelled green `GreenBevelButton` and the `WinNumberBox` entry box,
   with `Infrastructure/AmountEntry` for digits-only entry (live original, D2-020).
 - A category tree like the original's (classic +/- boxes, dotted lines, blue folders) uses the Theme style `WinTree`

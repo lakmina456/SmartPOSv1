@@ -94,8 +94,8 @@
                 </GroupBox>
                 <TextBlock Text="Copy setup layout from &quot;login&quot; :" Margin="0,58,0,4"/>
                 <TextBox x:Name="CopyLoginBox" Width="122" Height="20" HorizontalAlignment="Left" KeyDown="CopyLogin_KeyDown"/>
-                <Button Content="Copy" Width="38" Height="20" HorizontalAlignment="Left" Margin="0,7,0,0" Click="Copy_Click"/>
-                <Button Content="Reset to Factory Defaults" Height="20" HorizontalAlignment="Left" Margin="0,18,0,0" Padding="6,0"
+                <Button Content="Copy" Style="{StaticResource WinButton}" Width="38" Height="20" HorizontalAlignment="Left" Margin="0,7,0,0" Click="Copy_Click"/>
+                <Button Content="Reset to Factory Defaults" Style="{StaticResource WinButton}" Height="20" HorizontalAlignment="Left" Margin="0,18,0,0" Padding="6,0"
                         Click="Reset_Click"/>
                 <TextBlock Margin="0,26,0,0" TextWrapping="Wrap" Foreground="{StaticResource MutedTextBrush}"
                            Text="Drag a tile onto another, or pick it (click / Space) and then the target. Delete hides or shows the picked tile."/>

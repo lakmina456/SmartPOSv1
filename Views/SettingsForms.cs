@@ -380,8 +380,7 @@ public sealed class SettingsFormWindow : DialogBase
 
     private CheckBox Check(FN n)
     {
-        var box = new CheckBox { VerticalContentAlignment = VerticalAlignment.Center, Foreground = BrushOf(n.Fg) ?? Brushes.Black };
-        box.SetResourceReference(StyleProperty, "SettingsCheck");
+        var box = new CheckBox { FontSize = 11, VerticalContentAlignment = VerticalAlignment.Center, Foreground = BrushOf(n.Fg) ?? Brushes.Black };
         if (n.Text.Length > 0) box.Content = new TextBlock { Text = Plain(n.Text), TextWrapping = n.H > 18 ? TextWrapping.Wrap : TextWrapping.NoWrap };
         if (n.Right) box.FlowDirection = FlowDirection.RightToLeft;
         if (box.Content is TextBlock tb && n.Right) tb.FlowDirection = FlowDirection.LeftToRight;
@@ -422,8 +421,7 @@ public sealed class SettingsFormWindow : DialogBase
 
     private RadioButton Radio(FN n)
     {
-        var r = new RadioButton { GroupName = _spec.Id + "." + n.Key, VerticalContentAlignment = VerticalAlignment.Center, Foreground = BrushOf(n.Fg) ?? Brushes.Black };
-        r.SetResourceReference(StyleProperty, "SettingsRadio");
+        var r = new RadioButton { FontSize = 11, GroupName = _spec.Id + "." + n.Key, VerticalContentAlignment = VerticalAlignment.Center, Foreground = BrushOf(n.Fg) ?? Brushes.Black };
         r.Content = new TextBlock { Text = Plain(n.Text) };
         r.IsChecked = Value(n.Key) == n.Val;
         Setter(n.Key, v => r.IsChecked = v == n.Val);
@@ -871,48 +869,6 @@ public sealed class SettingsFormWindow : DialogBase
   <Style x:Key="SettingsTile" TargetType="Button" BasedOn="{StaticResource SettingsButton}">
     <Setter Property="Background" Value="#F7F7F7"/>
     <Setter Property="BorderBrush" Value="#D9D9D9"/>
-  </Style>
-  <Style x:Key="SettingsCheck" TargetType="CheckBox">
-    <Setter Property="FontSize" Value="11"/>
-    <Setter Property="Template">
-      <Setter.Value>
-        <ControlTemplate TargetType="CheckBox">
-          <Grid Background="Transparent">
-            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
-            <Border x:Name="box" Width="13" Height="13" CornerRadius="3" BorderThickness="1" BorderBrush="#5F5F5F" Background="#FFFFFF" VerticalAlignment="Center" Margin="0,0,4,0">
-              <Path x:Name="tick" Data="M 2.5,6.5 L 5,9 L 10,3.5" Stroke="White" StrokeThickness="1.6" Visibility="Collapsed"/>
-            </Border>
-            <ContentPresenter Grid.Column="1" VerticalAlignment="Center"/>
-          </Grid>
-          <ControlTemplate.Triggers>
-            <Trigger Property="IsChecked" Value="True"><Setter TargetName="box" Property="Background" Value="#005FB8"/><Setter TargetName="box" Property="BorderBrush" Value="#005FB8"/><Setter TargetName="tick" Property="Visibility" Value="Visible"/></Trigger>
-            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="box" Property="BorderBrush" Value="#0078D4"/></Trigger>
-            <Trigger Property="IsEnabled" Value="False"><Setter Property="Foreground" Value="#A0A0A0"/><Setter TargetName="box" Property="BorderBrush" Value="#C5C5C5"/><Setter TargetName="box" Property="Background" Value="#F3F3F3"/></Trigger>
-          </ControlTemplate.Triggers>
-        </ControlTemplate>
-      </Setter.Value>
-    </Setter>
-  </Style>
-  <Style x:Key="SettingsRadio" TargetType="RadioButton">
-    <Setter Property="FontSize" Value="11"/>
-    <Setter Property="Template">
-      <Setter.Value>
-        <ControlTemplate TargetType="RadioButton">
-          <Grid Background="Transparent">
-            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
-            <Grid Width="13" Height="13" VerticalAlignment="Center" Margin="0,0,4,0">
-              <Ellipse x:Name="ring" Stroke="#5F5F5F" StrokeThickness="1" Fill="White"/>
-              <Ellipse x:Name="dot" Width="5" Height="5" Fill="White" Visibility="Collapsed"/>
-            </Grid>
-            <ContentPresenter Grid.Column="1" VerticalAlignment="Center"/>
-          </Grid>
-          <ControlTemplate.Triggers>
-            <Trigger Property="IsChecked" Value="True"><Setter TargetName="ring" Property="Fill" Value="#005FB8"/><Setter TargetName="ring" Property="Stroke" Value="#005FB8"/><Setter TargetName="dot" Property="Visibility" Value="Visible"/></Trigger>
-            <Trigger Property="IsEnabled" Value="False"><Setter Property="Foreground" Value="#A0A0A0"/><Setter TargetName="ring" Property="Stroke" Value="#C5C5C5"/></Trigger>
-          </ControlTemplate.Triggers>
-        </ControlTemplate>
-      </Setter.Value>
-    </Setter>
   </Style>
 </ResourceDictionary>
 """;

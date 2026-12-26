@@ -32,9 +32,11 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-117.
+Last updated: 2026-12-26, E-118.
 
-- **Merge Suppliers is saved (E-117):** `StoreData.MergeSuppliers` does the whole merge in one `Post`. `Post` now also puts back the supplier list, opening balances and the supplier of GRNs and returns. How the original merges was not looked at. Next: LIVE-G01 / G03 (button, radio and check box look).
+- **Plain buttons, check boxes and radio buttons have the original's Windows 11 look (E-118):** one template and two unkeyed styles in `Themes/Theme.xaml`; the main billing screen did not change. Next: LIVE-G02 (trees that still have triangles and yellow folders).
+
+- **Merge Suppliers is saved (E-117):** `StoreData.MergeSuppliers` does the whole merge in one `Post`. `Post` now also puts back the supplier list, opening balances and the supplier of GRNs and returns. How the original merges was not looked at.
 
 - **Manage Item User Field built (E-116):** `Services/ItemUserFields.cs`, `Views/ItemUserFieldWindows.cs`; LIVE-G14 is BUILT_UNPROVEN, because no save was run in the original. A list page can size its columns with `TablePageSpec.AutoSize`. D2-016, D2-021, D2-365, D2-362 and LIVE-G11 need the user.
 
@@ -243,6 +245,19 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-118  2026-12-26  Claude Code (Opus 5.6)  Windows 11 buttons, check boxes and radio buttons (LIVE-G01, LIVE-G03)
+- **Original:** not started. Colours and sizes were read from pictures saved earlier. Evidence and numbers: `live_parity/LIVE-G01-G03/`.
+- **Done:** `WindowsButtonTemplate` for `WinButton`, `PlainButton`, `WhiteButton` and the item form's and Bulk Edit's own button styles; unkeyed
+  `CheckBox` and `RadioButton` styles; `GridCheck` / `GridEditCheck` for the two grids with a tick column. The settings forms had private copies of the check
+  box and radio button; they use the shared ones now. Three buttons without a style (Setup Reorder, Print Preview) got `WinButton`.
+- **Checked on a database copy:** build 0/0; the main billing screen is identical pixel for pixel before and after; looked at Items, GRN, Manage Stock, Access
+  Rights, Sales Invoices, Add New Item, Edit / View Item User Field, the bulk change warning, General Settings, Make Payment, Receive Payment.
+  A check box and a radio button changed with the Space key; Select All ticked the rows of both payment grids. Copy dropped, connection.json put back.
+- **Not checked:** a mouse click on a tick inside a grid, the pointer-over and pressed looks, and every window that is not named above. Posting probe not run (no
+  posting code changed).
+- **Known differences:** our tick is slightly bolder; the focused button keeps WPF's dotted line; combo boxes, date boxes and Close buttons are as before.
+- **Left over / next:** see Current state.
 
 ### E-117  2026-12-26  Claude Code (Opus 5.6)  Merge Suppliers is saved
 - **Problem:** the merge changed memory only, so the first supplier and its documents were back at the next start.

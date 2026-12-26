@@ -18,8 +18,8 @@
         <Style x:Key="FormButton" TargetType="Button">
             <Setter Property="FontSize" Value="11"/>
             <Setter Property="Padding" Value="1,0"/>
-            <Setter Property="Background" Value="#F4F4F4"/>
-            <Setter Property="BorderBrush" Value="#ADADAD"/>
+            <Setter Property="Template" Value="{StaticResource WindowsButtonTemplate}"/>
+            <Setter Property="BorderThickness" Value="0"/>
         </Style>
         <!-- 12 px coloured picture tiles with a white glyph -->
         <Style x:Key="MiniPictureTile" TargetType="Button">

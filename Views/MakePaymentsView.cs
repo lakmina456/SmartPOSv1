@@ -391,6 +391,7 @@ public sealed class MakePaymentWindow : DialogBase
         {
             Header = "Select For Payment", Width = 62,
             Binding = new Binding(nameof(PayableGrnRow.IsSelected)) { UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged },
+            ElementStyle = (Style)FindResource("GridCheck"), EditingElementStyle = (Style)FindResource("GridEditCheck"),
         });
         void Col(string header, string path, double width, string? format = null, bool number = false) =>
             _grid.Columns.Add(new DataGridTextColumn

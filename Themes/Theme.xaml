@@ -369,8 +369,137 @@
         <Setter Property="Height" Value="20"/>
         <Setter Property="FontSize" Value="11"/>
     </Style>
-    <!-- Classic small grey Windows button (Search, Send, "...", View Details) -->
+    <!-- ===== Plain Windows 11 controls of the original, measured in live_parity/LIVE-G14/01, 03, 04 and D2-001 ===== -->
+    <LinearGradientBrush x:Key="WindowsButtonEdge" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#D0D0D0" Offset="0"/>
+        <GradientStop Color="#D0D0D0" Offset="0.9"/>
+        <GradientStop Color="#BABABA" Offset="0.96"/>
+    </LinearGradientBrush>
+    <!-- BorderThickness is the room left round the drawn button, so the styles below set it. -->
+    <ControlTemplate x:Key="WindowsButtonTemplate" TargetType="Button">
+        <Border x:Name="Bd" Background="#FDFDFD" BorderBrush="{StaticResource WindowsButtonEdge}" BorderThickness="1" CornerRadius="3"
+                Margin="{TemplateBinding BorderThickness}" SnapsToDevicePixels="True">
+            <ContentPresenter Margin="{TemplateBinding Padding}" RecognizesAccessKey="True"
+                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+        </Border>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsDefaulted" Value="True">
+                <Setter TargetName="Bd" Property="BorderBrush" Value="#0078D4"/>
+            </Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="Bd" Property="BorderBrush" Value="#0078D4"/>
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Bd" Property="BorderBrush" Value="#0078D4"/>
+                <Setter TargetName="Bd" Property="Background" Value="#E0EEF9"/>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="#CCE4F7"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="Bd" Property="Background" Value="#F9F9F9"/>
+                <Setter Property="Foreground" Value="#A0A0A0"/>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+    <!-- Every check box and radio button: 13 px, the text starts 19 px from the left. -->
+    <Style TargetType="CheckBox">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="CheckBox">
+                    <Grid Background="Transparent" SnapsToDevicePixels="True">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                        <Border x:Name="Box" Width="13" Height="13" CornerRadius="3" BorderThickness="1" BorderBrush="#626262" Background="#F3F3F3"
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                            <Path x:Name="Tick" Data="M 2,5.5 L 4.5,8 L 9,3" Stroke="White" StrokeThickness="1.2" Visibility="Collapsed"/>
+                        </Border>
+                        <ContentPresenter x:Name="Caption" Grid.Column="1" RecognizesAccessKey="True"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="HasContent" Value="True">
+                            <Setter TargetName="Caption" Property="Margin" Value="5,0,0,0"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Box" Property="BorderBrush" Value="#0078D4"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Box" Property="Background" Value="#005FB8"/>
+                            <Setter TargetName="Box" Property="BorderBrush" Value="#005FB8"/>
+                            <Setter TargetName="Tick" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Box" Property="Background" Value="#F9F9F9"/>
+                            <Setter TargetName="Box" Property="BorderBrush" Value="#C3C3C3"/>
+                            <Setter Property="Foreground" Value="#6D6D6D"/>
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsEnabled" Value="False"/>
+                                <Condition Property="IsChecked" Value="True"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="Box" Property="Background" Value="#C3C3C3"/>
+                        </MultiTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <!-- The same check box in a DataGridCheckBoxColumn, which does not take the style above by itself. -->
+    <Style x:Key="GridEditCheck" TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="VerticalAlignment" Value="Top"/>
+    </Style>
+    <Style x:Key="GridCheck" TargetType="CheckBox" BasedOn="{StaticResource GridEditCheck}">
+        <Setter Property="IsHitTestVisible" Value="False"/>
+        <Setter Property="Focusable" Value="False"/>
+    </Style>
+    <Style TargetType="RadioButton">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Grid Background="Transparent" SnapsToDevicePixels="True">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                        <Grid Width="13" Height="13" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                            <Ellipse x:Name="Ring" Stroke="#626262" Fill="#F3F3F3"/>
+                            <Ellipse x:Name="Dot" Width="5" Height="5" Fill="White" Visibility="Collapsed"/>
+                        </Grid>
+                        <ContentPresenter x:Name="Caption" Grid.Column="1" RecognizesAccessKey="True"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="HasContent" Value="True">
+                            <Setter TargetName="Caption" Property="Margin" Value="5,0,0,0"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Ring" Property="Stroke" Value="#0078D4"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Ring" Property="Fill" Value="#005FB8"/>
+                            <Setter TargetName="Ring" Property="Stroke" Value="#005FB8"/>
+                            <Setter TargetName="Dot" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Ring" Property="Fill" Value="#F9F9F9"/>
+                            <Setter TargetName="Ring" Property="Stroke" Value="#C3C3C3"/>
+                            <Setter Property="Foreground" Value="#6D6D6D"/>
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsEnabled" Value="False"/>
+                                <Condition Property="IsChecked" Value="True"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="Ring" Property="Fill" Value="#C3C3C3"/>
+                        </MultiTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <!-- Small Windows button (Search, Send, "...", View Details) -->
     <Style x:Key="WinButton" TargetType="Button">
+        <Setter Property="Template" Value="{StaticResource WindowsButtonTemplate}"/>
+        <Setter Property="BorderThickness" Value="0"/>
         <Setter Property="Height" Value="20"/>
         <Setter Property="FontSize" Value="11"/>
         <Setter Property="Padding" Value="4,0"/>
@@ -554,41 +683,13 @@
             </Trigger>
         </Style.Triggers>
     </Style>
-    <!-- White Windows 11 push button (the original's newer windows, e.g. Import Data for Items, D2-005): #FDFDFD fill,
-         1 px white ring, #D0D0D0 rounded border with a darker bottom edge. -->
+    <!-- White button of the original's newer windows (Import Data for Items, D2-005), at the captured control size: the
+         button is drawn 1 px inside it. -->
     <Style x:Key="WhiteButton" TargetType="Button">
         <Setter Property="FontSize" Value="11"/>
-        <Setter Property="Foreground" Value="Black"/>
-        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="Button">
-                    <Border Background="White" Padding="1">
-                        <Border x:Name="Bd" Background="#FDFDFD" CornerRadius="3" BorderThickness="1">
-                            <Border.BorderBrush>
-                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                    <GradientStop Color="#D0D0D0" Offset="0"/>
-                                    <GradientStop Color="#D0D0D0" Offset="0.96"/>
-                                    <GradientStop Color="#BABABA" Offset="0.96"/>
-                                </LinearGradientBrush>
-                            </Border.BorderBrush>
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                    </Border>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Bd" Property="Background" Value="#E0EEF9"/>
-                        </Trigger>
-                        <Trigger Property="IsKeyboardFocused" Value="True">
-                            <Setter TargetName="Bd" Property="BorderBrush" Value="#0078D4"/>
-                        </Trigger>
-                        <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Foreground" Value="#A0A0A0"/>
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
+        <Setter Property="Template" Value="{StaticResource WindowsButtonTemplate}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="0"/>
     </Style>
     <Style x:Key="HdDatePicker" TargetType="DatePicker">
         <Setter Property="Height" Value="20"/>
@@ -938,8 +1039,10 @@
         </Setter>
     </Style>
 
-    <!-- Plain grey button used in warning prompts ("Hold Invoice", "Do Nothing") -->
+    <!-- Plain Windows button of warning prompts ("Hold Invoice", "Do Nothing") and small forms -->
     <Style x:Key="PlainButton" TargetType="Button">
+        <Setter Property="Template" Value="{StaticResource WindowsButtonTemplate}"/>
+        <Setter Property="BorderThickness" Value="0"/>
         <Setter Property="MinWidth" Value="84"/>
         <Setter Property="Height" Value="25"/>
         <Setter Property="Margin" Value="4,0"/>

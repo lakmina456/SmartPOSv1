@@ -207,7 +207,8 @@
                           IsReadOnly="False" RowHeight="28" FontSize="13" ColumnHeaderHeight="66" BorderThickness="2"
                           HorizontalScrollBarVisibility="Visible" Margin="0,2,0,0">
                     <DataGrid.Columns>
-                        <DataGridCheckBoxColumn Header="Select For Payment" Width="62" Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}"/>
+                        <DataGridCheckBoxColumn Header="Select For Payment" Width="62" Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}"
+                                                ElementStyle="{StaticResource GridCheck}" EditingElementStyle="{StaticResource GridEditCheck}"/>
                         <DataGridTextColumn Header="Invoice Number" Width="88" Binding="{Binding InvoiceNumber}" IsReadOnly="True" ElementStyle="{StaticResource TextCell}"/>
                         <DataGridTextColumn Header="Invoice Date" Width="110" Binding="{Binding InvoiceDate, StringFormat=dd/MM/yyyy}" IsReadOnly="True" ElementStyle="{StaticResource TextCell}"/>
                         <DataGridTextColumn Header="Number Of Days Due" Width="110" Binding="{Binding DaysDue}" IsReadOnly="True" ElementStyle="{StaticResource NumberCell}"/>

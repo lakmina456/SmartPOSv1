@@ -62,6 +62,7 @@ public sealed class PrintPreviewWindow : Window
             left.Children.Add(PagesButton(count, $"{(count == 1 ? "One page" : $"{count} pages")}", () => SetPerView(count)));
         }
         var close = new Button { Content = "Close", Height = 22, Padding = new Thickness(8, 0, 8, 0), Margin = new Thickness(8, 0, 0, 0), IsCancel = true };
+        close.SetResourceReference(StyleProperty, "WinButton");
         close.Click += (_, _) => Close();
         left.Children.Add(close);
         bar.Children.Add(left);
