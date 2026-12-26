@@ -720,7 +720,8 @@ public sealed record PriceListItemRow(Product Item, decimal Basic, decimal WithT
 /// Price Lists (0217): "PriceLists" on the left (Name, Is Fixed Margin Percentage) with its own add / edit / view /
 /// delete tiles; "Items" on the right with the list's and the item's own prices, paged 25. A fixed-margin list covers
 /// every item at its price less the margin; another list holds chosen items at prices typed in. A list tied to a
-/// customer group sets that group's discount, which the bill uses for its customers.
+/// customer group gives that group's customers its prices (a fixed margin becomes the group's discount). A list of typed
+/// prices for all groups is offered in Item Additional Price Manager when its item is billed.
 /// </summary>
 public sealed class PriceListsView : RecordManagerView
 {
@@ -791,7 +792,7 @@ public sealed class PriceListsView : RecordManagerView
             {
                 var withTax = prices[p.Code];
                 var basic = p.PriceIncludesTax || p.TaxRate == 0 ? Math.Round(withTax / (1 + p.TaxRate / 100m), 2) : withTax;
-                return new PriceListItemRow(p, basic, withTax, p.Mrp);
+                return new PriceListItemRow(p, basic, withTax, StoreData.ListMrp(list, p));
             });
         }
         return rows;
@@ -815,7 +816,6 @@ public sealed class PriceListsView : RecordManagerView
         ], readOnly, f =>
             Store.Table(Table).Any(r => r != list && string.Equals(r.Text("Name"), f.Text("name"), StringComparison.OrdinalIgnoreCase)) ? "A price list with this name already exists."
             : f["margin"].Number is < 0 or > 100 ? "Margin Percentage must be between 0 and 100."
-            : f.Text("group").Length > 0 && !f.Checked("fixed") ? "Only a fixed-margin price list can be tied to a customer group."
             : f.Text("group").Length > 0 && Store.Table(Table).Any(r => r != list && r.Text("CustomerGroup") == f.Text("group")) ? "Another price list is already tied to this customer group."
             : null) { Owner = Owner };
         if (form.ShowDialog() != true || readOnly) return;
@@ -861,10 +861,14 @@ public sealed class PriceListsView : RecordManagerView
         var form = new DetailFormWindow("Price List Price",
         [
             new DetailSection(null, 0, new DetailField("item", "Item Name", item.Name) { ReadOnly = true },
-                new DetailField("price", "Sales Price With Tax", PriceListItemRow.DefaultWithTax(item).ToString("0.00"), DetailKind.Number) { Required = true }),
-        ], validate: f => f["price"].Number <= 0 ? "Sales Price With Tax must be more than 0." : null) { Owner = Owner };
+                new DetailField("price", "Sales Price With Tax", PriceListItemRow.DefaultWithTax(item).ToString("0.00"), DetailKind.Number) { Required = true },
+                new DetailField("mrp", "MRP", item.Mrp.ToString("0.00"), DetailKind.Number)),
+        ], validate: f => f["price"].Number <= 0 ? "Sales Price With Tax must be more than 0."
+            : f["mrp"].Number > 0 && f["price"].Number > f["mrp"].Number ? "Sales Price cannot be more than MRP." : null) { Owner = Owner };
         if (form.ShowDialog() != true) return;
         prices[item.Code] = form["price"].Number;
+        if (list.Raw("Mrps") is not Dictionary<string, decimal> mrps) list["Mrps"] = mrps = [];
+        mrps[item.Code] = form["mrp"].Number;
         Store.PersistTables(Table);
         Reload();
         SelectWhere(o => ((PriceListItemRow)o).Item == item);
@@ -879,6 +883,7 @@ public sealed class PriceListsView : RecordManagerView
             return;
         }
         Prices(list).Remove(((PriceListItemRow)row).Item.Code);
+        (list.Raw("Mrps") as Dictionary<string, decimal>)?.Remove(((PriceListItemRow)row).Item.Code);
         Store.PersistTables(Table);
         Reload();
     }

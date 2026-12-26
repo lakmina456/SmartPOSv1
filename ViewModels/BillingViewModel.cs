@@ -536,6 +536,21 @@ public sealed class BillingViewModel : ObservableObject
             }
         }
         var catalogPrice = batch?.SalesPrice ?? product.Price;
+        var mrp = batch?.Mrp ?? product.Mrp;
+        // An item priced in a price list for everybody asks which price (tutorial D131), unless the customer's group
+        // already has its own price for it.
+        var groupHasPrice = _store.Settings.UseCustomerGroupPrice && _store.PriceListPrice(_store.GroupOf(_customerInfo).Name, product.Code) is not null;
+        if (!groupHasPrice && _store.ListPrices(product) is { Count: > 0 } offered)
+        {
+            var picked = _dialogs.PickPrice(product, [.. offered, new ItemPrice("Default Price", catalogPrice, mrp, product.TaxRate)]);
+            if (picked is null)
+            {
+                SetStatus($"{product.Name} not added: no price picked.");
+                RequestEntryFocus();
+                return;
+            }
+            (catalogPrice, mrp) = (picked.SalesPrice, picked.Mrp);
+        }
         // Invoice Settings > Use Customer Group Price (19_Settings/0169): off, every customer pays the catalog price.
         var price = PriceFor(_customerInfo, product, catalogPrice);
         var batchNo = batch?.BatchNo ?? product.BatchNo;
@@ -563,7 +578,7 @@ public sealed class BillingViewModel : ObservableObject
                 ExpiryDate = batch?.ExpiryDate ?? product.ExpiryDate,
                 CatalogPrice = catalogPrice,
                 UnitPrice = price,
-                Mrp = batch?.Mrp ?? product.Mrp,
+                Mrp = mrp,
                 Denominations = measure?.ToText() ?? "",
             };
             Lines.Add(line);

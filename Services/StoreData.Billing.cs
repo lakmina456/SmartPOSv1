@@ -4,6 +4,12 @@ using SmartPOSv1.Models;
 
 namespace SmartPOSv1.Services;
 
+/// <summary>One price of an item: a price list's, or the item's own ("Default Price"). Prices include tax.</summary>
+public sealed record ItemPrice(string Name, decimal SalesPrice, decimal Mrp, decimal TaxRate)
+{
+    public decimal BasicPrice => Math.Round(SalesPrice / (1 + TaxRate / 100m), 2);
+}
+
 public sealed partial class StoreData
 {
     /// <summary>This computer's unsaved bill as stored, or null when there is none.</summary>
@@ -91,4 +97,24 @@ public sealed partial class StoreData
         }
         return null;
     }
+
+    /// <summary>
+    /// The prices Item Additional Price Manager offers for an item (tutorials D131, D446): one for every price list with
+    /// typed prices that is for all customer groups and holds the item. Empty when no list does.
+    /// </summary>
+    public IReadOnlyList<ItemPrice> ListPrices(Product item)
+    {
+        var offered = new List<ItemPrice>();
+        foreach (var list in Table("price_lists"))
+        {
+            if (list.Flag("IsFixedMarginPercentage") || list.Text("CustomerGroup").Length > 0) continue;
+            if (list.Raw("Items") is Dictionary<string, decimal> prices && prices.TryGetValue(item.Code, out var price))
+                offered.Add(new ItemPrice(list.Text("Name"), price, ListMrp(list, item), item.TaxRate));
+        }
+        return offered;
+    }
+
+    /// <summary>The MRP a price list gives an item; the item's own when the list has none.</summary>
+    public static decimal ListMrp(SetUpRecord list, Product item) =>
+        list.Raw("Mrps") is Dictionary<string, decimal> mrps && mrps.TryGetValue(item.Code, out var mrp) ? mrp : item.Mrp;
 }

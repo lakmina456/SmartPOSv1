@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-27, E-160.
+Last updated: 2026-12-27, E-161.
 
 - **Edit Sales Invoice (E-158):** save an edited bill only through `StoreData.ReplaceInvoice`. A new action that saves the screen bill must call `RefusedWhileEditing` or handle `Editing`.
 - **Wave-1 rows:** being checked one by one since E-157; see the entries.
@@ -289,6 +289,23 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-161  2026-12-27  Claude Code (Sonnet 5.6)  Wave-1 rows: price lists on the bill (D2-176, D2-177, D2-198)
+- **Done:** tutorials D127, D131, D446. Billing an item that a price list with typed prices and no customer group
+  holds now opens "Item Additional Price Manager" (`Views/PriceChoiceWindow`): the list prices and "Default Price";
+  OK bills the picked sales price and MRP, Cancel adds nothing. A customer whose group has its own price for the item
+  is not asked. Price Lists > Add Item now takes an MRP (kept in the list's `Mrps` field) and refuses a price above it.
+  The form no longer refuses a typed-price list for one customer group ("Only a fixed-margin price list can be tied
+  to a customer group"), which blocked D127.
+- **Gotcha:** `Views/ItemPriceWindow` already exists (Invoice Item Price). I overwrote it by mistake, restored it
+  from git before building anything on it, and named the new window `PriceChoiceWindow`. Check `ls Views` before
+  adding a window.
+- **Checked:** build 0/0. `tools/posting-probe` on a copy ALL PASS (882): list prices with tax and MRP after a
+  reload; a group's list prices only its group and is not offered. On a copy, by UI Automation: the chooser for a
+  price-listed item, OK bills 145.00, Cancel adds nothing; the window compared with D446.
+- **NOT checked:** adding an item price in Set-Up with the new MRP box on screen; a group customer's price on screen;
+  Pictorial Billing and Item Name search paths (they call the same `AddProduct`, not run). The rule "one chooser for
+  every list without a group" is our reading of the tutorials; the live original was not asked.
 
 ### E-160  2026-12-27  Claude Code (Sonnet 5.6)  Wave-1 rows: manual discount (D2-170)
 - **Goal:** the user asked to build the wave-1 gaps without stopping.

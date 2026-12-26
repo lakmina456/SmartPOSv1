@@ -302,6 +302,13 @@ public sealed class DialogService
         return ShowModal(dialog) == true ? dialog.Picked : null;
     }
 
+    /// <summary>Item Additional Price Manager: which price the item is billed at. Null when cancelled.</summary>
+    public ItemPrice? PickPrice(Product product, IReadOnlyList<ItemPrice> prices)
+    {
+        var dialog = new PriceChoiceWindow(product, prices);
+        return ShowModal(dialog) == true ? dialog.Picked : null;
+    }
+
     /// <summary>Measuring Denomination for a measured item; null when it is closed.</summary>
     public MeasuringDenomination? Measure(string itemName, MeasuringDenomination current)
     {

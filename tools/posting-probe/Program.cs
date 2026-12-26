@@ -589,6 +589,25 @@ store.RemoveHeldInvoice(bill);
         && SmartPOSv1.Infrastructure.Data.Repositories.InvoiceRepository.ReadOpenBill(store.Catalog, SmartPOSv1.Infrastructure.Data.Repositories.InvoiceRepository.WriteOpenBill(new OpenBill([notedLine], "", "", "", null, null, "", 0)).Replace("\"DiscountNote\":\"Torn packet\"", "\"Old\":0")).Lines[0].DiscountNote == "");
     store.RemoveHeldInvoice(notedHeld);
 
+    // Price lists (tutorials D127, D131): typed prices for all groups are offered on the bill; a group's list applies by itself (E-161).
+    var priced = store.Catalog.FindByCode("T00071")!;
+    var everyone = new SmartPOSv1.Models.SetUpRecord("price_lists");
+    everyone["Name"] = "Probe retail"; everyone["IsFixedMarginPercentage"] = false; everyone["CustomerGroup"] = "";
+    everyone["Items"] = new Dictionary<string, decimal> { [priced.Code] = 118m };
+    everyone["Mrps"] = new Dictionary<string, decimal> { [priced.Code] = 150m };
+    var forGroup = new SmartPOSv1.Models.SetUpRecord("price_lists");
+    forGroup["Name"] = "Probe group"; forGroup["IsFixedMarginPercentage"] = false; forGroup["CustomerGroup"] = "ProbeGroup";
+    forGroup["Items"] = new Dictionary<string, decimal> { [priced.Code] = 90m };
+    store.Table("price_lists").Add(everyone); store.Table("price_lists").Add(forGroup);
+    store.PersistTables("price_lists");
+    var reloadedLists = Load();
+    Check("Price list: typed prices for all groups are offered, with tax and MRP, after a reload",
+        reloadedLists.ListPrices(reloadedLists.Catalog.FindByCode(priced.Code)!) is [{ Name: "Probe retail", SalesPrice: 118m, Mrp: 150m } one] && one.BasicPrice == Math.Round(118m / (1 + priced.TaxRate / 100m), 2));
+    Check("Price list: a group's list is not offered but prices its group",
+        reloadedLists.PriceListPrice("ProbeGroup", priced.Code) == 90m && reloadedLists.PriceListPrice("Retail", priced.Code) is null);
+    store.Table("price_lists").Remove(everyone); store.Table("price_lists").Remove(forGroup);
+    store.PersistTables("price_lists");
+
     // Specify Order To Scan From Barcode (tutorial D582) (E-146).
     var order = new AppSettings().ScanOrder;
     Check("Scan order: barcodes by default, not batch numbers", order.SequenceEqual(["Barcode", "CustomFieldBarcode", "AlternateBarcode"]));
