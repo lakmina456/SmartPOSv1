@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-27, E-162.
+Last updated: 2026-12-27, E-164.
 
 - **Edit Sales Invoice (E-158):** save an edited bill only through `StoreData.ReplaceInvoice`. A new action that saves the screen bill must call `RefusedWhileEditing` or handle `Editing`.
 - **Wave-1 rows:** being checked one by one since E-157; see the entries.
@@ -289,6 +289,28 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-164  2026-12-27  Claude Code (Sonnet 5.6)  Wave-1 rows: delivery details, change customer (D2-183, D2-196)
+- **Done:** tutorial D410: Mark As Delivered (Sales Invoice Manager, Invoice Details, Deliveries list) opens
+  "Invoice Delivery Details" (`Views/DeliveryDetailsWindow`): employee, date and time, receiver, note with Pick
+  Message. `StoreData.DeliverInvoice` marks the invoice and writes its `deliveries` row in one transaction; Mark As
+  Not Delivered clears the row's delivery date. Tutorial D161: `ChangeInvoiceCustomer` now refuses an invoice with a
+  credit, approved-pending, advance, cheque or store-credit payment (it moved such money's customer before).
+- **Checked:** build 0/0. `tools/posting-probe` on a copy ALL PASS (890): credit invoice refused, cash invoice
+  changed, delivery details kept after a restart and rolled back on a failed save. On a copy, by UI Automation: Mark
+  As Not Delivered, then Mark As Delivered, the window, Create; row and flag in the database.
+- **NOT checked:** the employee and Pick Message pickers from the new window; the Invoice Details and Deliveries
+  paths on screen. Whether the original also refuses a bill paid later through Receive Payment is our reading of
+  "credit transactions".
+
+### E-163  2026-12-27  Claude Code (Sonnet 5.6)  Wave-1 rows: "No Time" (D2-199)
+- **Done:** tutorial D448. Date Setting > Time Format "No Time" did nothing: the text "No Time" became the culture's
+  time pattern and almost every date-and-time column had its own fixed format. `DateFormatting.Localise` / `Stamp`
+  now give the date alone under "No Time": list columns (`AutoColumn`, `ReportColumn`), report pages, printed
+  invoices and documents, invoice details, payments, cash and loyalty transaction grids. Other formats unchanged.
+- **Checked:** build 0/0; on a copy the Sales Invoice Manager shows 18/12/2026 with no time.
+- **NOT checked:** other lists, prints and report pages on screen; date-and-time entry boxes keep their time, as they
+  must take one. Texts that are saved (cheque notes) keep the time.
 
 ### E-162  2026-12-27  Claude Code (Sonnet 5.6)  Wave-1 rows: tax of a bill line; tool strip kept (D2-184/185/187/194)
 - **Done:** tutorials D406, D171, D188, D172. Two Manage Tool Strip buttons, "Edit Tax" and "Change Sales Tax" (not

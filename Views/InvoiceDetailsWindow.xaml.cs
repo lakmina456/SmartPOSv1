@@ -102,7 +102,7 @@ public partial class InvoiceDetailsWindow : DialogBase
         SpotAmountText.Text = Format(i.InvoiceDiscount);
         CreatorText.Text = i.CreatorName;
         NoteText.Text = i.IsCanceled && i.CanceledAt is { } at
-            ? $"Canceled on {at.ToString("dd/MM/yyyy hh:mm tt", culture)}"
+            ? $"Canceled on {Services.DateFormatting.Stamp(at, "dd/MM/yyyy hh:mm tt")}"
             : i.Note;
 
         PaymentGrid.ItemsSource = i.Payments.ToList();
@@ -219,7 +219,8 @@ public partial class InvoiceDetailsWindow : DialogBase
     {
         try
         {
-            _store.SetInvoiceDelivered(_invoice, delivered);
+            if (delivered) DeliveryDetailsWindow.Deliver(this, _store, _invoice);
+            else _store.SetInvoiceDelivered(_invoice, false);
         }
         catch (InvalidOperationException ex)
         {

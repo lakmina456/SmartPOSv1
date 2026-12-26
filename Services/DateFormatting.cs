@@ -10,14 +10,27 @@ namespace SmartPOSv1.Services;
 /// </summary>
 public static class DateFormatting
 {
+    private static bool _noTime;
+
+    /// <summary>
+    /// The date-and-time pattern a column or document asked for, or the date alone while Time Format is "No Time"
+    /// (tutorial D448).
+    /// </summary>
+    public static string? Localise(string? format) =>
+        _noTime && format is not null && format.StartsWith("dd/MM/yyyy ", StringComparison.Ordinal) ? "dd/MM/yyyy" : format;
+
+    /// <summary>A date with its time as documents show it; the date alone under "No Time".</summary>
+    public static string Stamp(DateTime at, string pattern = "dd/MM/yyyy HH:mm") => at.ToString(Localise(pattern)!, CultureInfo.CurrentCulture);
+
     public static void Apply(AppSettings settings)
     {
+        _noTime = settings.TimeFormat == "No Time";
         var culture = (CultureInfo)CultureInfo.CurrentCulture.Clone();
         try
         {
             culture.DateTimeFormat.DateSeparator = "/";
             culture.DateTimeFormat.ShortDatePattern = settings.DateFormat;
-            culture.DateTimeFormat.ShortTimePattern = settings.TimeFormat;
+            if (!_noTime) culture.DateTimeFormat.ShortTimePattern = settings.TimeFormat;   // "No Time" is not a pattern
         }
         catch (ArgumentException)
         {

@@ -656,11 +656,40 @@ public sealed partial class StoreData
     {
         invoice.SetDelivered(delivered);
         PersistInvoice(invoice);
+        if (!delivered && DeliveryOf(invoice) is { } row)
+        {
+            ChangeRow(row, "DeliveryDate", null);
+            PersistTables("deliveries");
+        }
+    }, invoice);
+
+    /// <summary>The invoice's line of Set-Up > Deliveries, or null.</summary>
+    public SetUpRecord? DeliveryOf(SavedInvoice invoice) => Table("deliveries").FirstOrDefault(r => r.Text("InvNumber") == invoice.Number);
+
+    /// <summary>Mark As Delivered with Invoice Delivery Details (tutorial D410).</summary>
+    public void DeliverInvoice(SavedInvoice invoice, string employee, DateTime at, string receiver, string note) => Post("Could not save the delivery.", () =>
+    {
+        invoice.SetDelivered(true);
+        PersistInvoice(invoice);
+        var row = DeliveryOf(invoice);
+        if (row is null)
+        {
+            row = AddRow("deliveries", ("InvNumber", invoice.Number), ("Date", invoice.SavedAt), ("CustomerName", invoice.Customer));
+            var added = row;
+            _undoSteps.Add(() => Table("deliveries").Remove(added));
+        }
+        foreach (var (key, value) in new (string, object?)[] { ("DeliveryDate", at), ("Employee", employee), ("ReceiverName", receiver), ("Note", note) })
+            ChangeRow(row, key, value);
+        PersistTables("deliveries");
     }, invoice);
 
     /// <summary>Change Customer (Sales Invoice Manager). The points of the invoice move to the new customer.</summary>
     public void ChangeInvoiceCustomer(SavedInvoice invoice, Customer customer) => Post("Could not change the customer.", () =>
     {
+        // Tutorial D161: not for an invoice with credit in it, whose money is already in the old customer's account.
+        if (invoice.PaymentMode == "Credit" || invoice.PendingAmount > 0
+            || invoice.Payments.Any(p => p.Mode is "Advance" or "Cheque" or "Store Credit" || p.ReceiptNumber.Length > 0))
+            throw new InvalidOperationException($"The customer of invoice {invoice.Number} cannot be changed: it has a credit, advance, cheque or store credit payment.");
         var before = invoice.CustomerInfo;
         invoice.SetCustomer(customer);
         if (before is not null) RefreshLoyaltyPoints(before);

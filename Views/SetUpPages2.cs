@@ -483,7 +483,7 @@ public sealed class TransferCashView : RecordManagerView
         var r = (CashTransferRow)row;
         new DetailFormWindow("View Cash Transfer",
         [
-            new DetailSection(null, 0, new DetailField("no", "Transfer Number", r.TransferNumber), new DetailField("date", "Date", r.Date.ToString("dd/MM/yyyy hh:mm tt")),
+            new DetailSection(null, 0, new DetailField("no", "Transfer Number", r.TransferNumber), new DetailField("date", "Date", Services.DateFormatting.Stamp(r.Date, "dd/MM/yyyy hh:mm tt")),
                 new DetailField("from", "From Cash Register", r.FromRegister), new DetailField("to", "To Cash Register", r.ToRegister),
                 new DetailField("amount", "Amount", r.Amount.ToString("N2")), new DetailField("status", "Status", r.Status)),
         ], readOnly: true) { Owner = Owner }.ShowDialog();
@@ -922,7 +922,7 @@ public sealed class StockTransactionsView : RecordManagerView
         new DetailFormWindow("View Stock Transaction",
         [
             new DetailSection(null, 0, new DetailField("name", "Name", r.Name), new DetailField("wh", "Warehouse Name", r.WarehouseName),
-                new DetailField("date", "Date", r.Date.ToString("dd/MM/yyyy hh:mm tt")), new DetailField("type", "Transaction Type", r.TransactionType),
+                new DetailField("date", "Date", Services.DateFormatting.Stamp(r.Date, "dd/MM/yyyy hh:mm tt")), new DetailField("type", "Transaction Type", r.TransactionType),
                 new DetailField("doc", "Document Number", r.Move.DocumentNumber), new DetailField("in", "Transaction Stock In", r.StockIn.ToString("0.###")),
                 new DetailField("out", "Transaction Stock Out", r.StockOut.ToString("0.###")), new DetailField("note", "Narration", r.Narration, DetailKind.Multiline) { BoxWidth = 300 }),
         ], readOnly: true) { Owner = Owner }.ShowDialog();
@@ -987,7 +987,7 @@ public sealed class CreditCardSlipsView : RecordManagerView
         new DetailFormWindow("View Card Slip",
         [
             new DetailSection(null, 0, new DetailField("holder", "Card Holder Name", r.CardHolderName), new DetailField("approval", "Approval Number", r.ApprovalNumber),
-                new DetailField("bank", "Bank Name", r.BankName), new DetailField("date", "Date", r.Date.ToString("dd/MM/yyyy hh:mm tt")),
+                new DetailField("bank", "Bank Name", r.BankName), new DetailField("date", "Date", Services.DateFormatting.Stamp(r.Date, "dd/MM/yyyy hh:mm tt")),
                 new DetailField("amount", "Amount", r.Amount.ToString("N2")), new DetailField("status", "Status", r.Status),
                 new DetailField("register", "Register Name", $"{r.RegisterNumber} - {r.RegisterName}"), new DetailField("loc", "Location Name", r.LocationName)),
         ], readOnly: true) { Owner = Owner }.ShowDialog();

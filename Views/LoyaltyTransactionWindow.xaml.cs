@@ -22,6 +22,7 @@ public partial class LoyaltyTransactionWindow : DialogBase
     public LoyaltyTransactionWindow(StoreData store, Customer customer)
     {
         InitializeComponent();
+        ((System.Windows.Data.Binding)DateColumn.Binding).StringFormat = Services.DateFormatting.Localise("dd/MM/yyyy hh:mm tt");
         _store = store;
         _customer = customer;
         FromDate.SelectedDate = ToDate.SelectedDate = DateTime.Today;

@@ -82,7 +82,7 @@
         <DataGrid x:Name="TransactionGrid" Style="{StaticResource HdListGrid}" FontSize="22" ColumnHeaderHeight="42" RowHeight="NaN"
                   MinRowHeight="61" CanUserResizeColumns="True" HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Auto">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Transaction Date" Width="141" Binding="{Binding Date, StringFormat='dd/MM/yyyy hh:mm tt'}" ElementStyle="{StaticResource TxnCell}"/>
+                <DataGridTextColumn x:Name="DateColumn" Header="Transaction Date" Width="141" Binding="{Binding Date, StringFormat='dd/MM/yyyy hh:mm tt'}" ElementStyle="{StaticResource TxnCell}"/>
                 <DataGridTextColumn Header="Transaction Type" Width="166" Binding="{Binding Type}" ElementStyle="{StaticResource TxnCell}"/>
                 <DataGridTextColumn Header="Currency Type" Width="149" Binding="{Binding CurrencyType}" ElementStyle="{StaticResource TxnCell}"/>
                 <DataGridTextColumn Header="Currency Sub Type" Width="143" Binding="{Binding CurrencySubType}" ElementStyle="{StaticResource TxnCell}"/>

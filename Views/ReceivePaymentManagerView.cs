@@ -82,7 +82,7 @@ public sealed class ReceivePaymentManagerView : RecordManagerView
         [
             new DetailSection("Receive Payment", 0,
                 new DetailField("number", "Receive Payment Number", r.Number),
-                new DetailField("date", "Date", r.Date.ToString("dd/MM/yyyy hh:mm tt")),
+                new DetailField("date", "Date", Services.DateFormatting.Stamp(r.Date, "dd/MM/yyyy hh:mm tt")),
                 new DetailField("customer", "Customer", r.CustomerName),
                 new DetailField("register", "Cash Register", r.RegisterName),
                 new DetailField("status", "Status", r.Status)),

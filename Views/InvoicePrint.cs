@@ -39,7 +39,7 @@ public static class InvoicePrint
         };
         document.Blocks.Add(new Paragraph(new Bold(new Run(documentTitle))) { FontSize = 16, Margin = new Thickness(0, 0, 0, 12) });
         document.Blocks.Add(Line("Number:", number));
-        document.Blocks.Add(Line("Date:", savedAt.ToString("dd/MM/yyyy HH:mm", CultureInfo.CurrentCulture)));
+        document.Blocks.Add(Line("Date:", Services.DateFormatting.Stamp(savedAt)));
         document.Blocks.Add(Line("Customer:", customer));
         document.Blocks.Add(Line("Cash Register:", cashRegister));
         document.Blocks.Add(Line("Status:", status));
@@ -79,7 +79,7 @@ public static class InvoicePrint
         var sb = new StringBuilder();
         sb.AppendLine("SmartPOS Invoice");
         sb.AppendLine($"Invoice Number: {invoice.Number}");
-        sb.AppendLine($"Invoice Date: {invoice.SavedAt:dd/MM/yyyy HH:mm}");
+        sb.AppendLine($"Invoice Date: {Services.DateFormatting.Stamp(invoice.SavedAt)}");
         sb.AppendLine($"Customer: {invoice.Customer}");
         sb.AppendLine($"Cash Register: {invoice.CashRegister}");
         sb.AppendLine($"Payment Status: {invoice.PaymentStatus}");

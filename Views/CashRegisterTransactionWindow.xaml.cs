@@ -26,6 +26,7 @@ public partial class CashRegisterTransactionWindow : DialogBase
     public CashRegisterTransactionWindow(StoreData store, CashRegisterInfo register)
     {
         InitializeComponent();
+        ((System.Windows.Data.Binding)DateColumn.Binding).StringFormat = Services.DateFormatting.Localise("dd/MM/yyyy hh:mm tt");
         _store = store;
         _register = register;
         LocationBox.Text = register.LocationName;

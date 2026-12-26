@@ -84,7 +84,7 @@
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Location Name" Width="115" Binding="{Binding Location}" ElementStyle="{StaticResource PointsCell}"/>
                 <DataGridTextColumn Header="Customer Name" Width="121" Binding="{Binding CustomerName}" ElementStyle="{StaticResource PointsCell}"/>
-                <DataGridTextColumn Header="Transaction Date" Width="140" Binding="{Binding Date, StringFormat='dd/MM/yyyy hh:mm tt'}" ElementStyle="{StaticResource PointsCell}"/>
+                <DataGridTextColumn x:Name="DateColumn" Header="Transaction Date" Width="140" Binding="{Binding Date, StringFormat='dd/MM/yyyy hh:mm tt'}" ElementStyle="{StaticResource PointsCell}"/>
                 <DataGridTextColumn Header="Credit Points" Width="136" Binding="{Binding CreditPoints, StringFormat=N2}" ElementStyle="{StaticResource PointsNumberCell}"/>
                 <DataGridTextColumn Header="Debit Points" Width="126" Binding="{Binding DebitPoints, StringFormat=N2}" ElementStyle="{StaticResource PointsNumberCell}"/>
                 <DataGridTextColumn Header="Used Credit Points" Width="126" Binding="{Binding UsedCreditPoints, StringFormat=N2}" ElementStyle="{StaticResource PointsNumberCell}"/>

@@ -43,7 +43,7 @@ public static class DocumentPrint
         var page = new StackPanel { Width = SlipWidth, Margin = new Thickness(10), Background = Brushes.White };
         TextElement(page, title, titleSize, FontWeights.Bold, TextAlignment.Center);
         if (number.Length > 0) TextElement(page, number, titleSize > 20 ? titleSize : 12, FontWeights.Bold, TextAlignment.Center);
-        TextElement(page, at.ToString("dd/MM/yyyy hh:mm tt", CultureInfo.CurrentCulture), 11, FontWeights.Normal, TextAlignment.Center);
+        TextElement(page, Services.DateFormatting.Stamp(at, "dd/MM/yyyy hh:mm tt"), 11, FontWeights.Normal, TextAlignment.Center);
         Rule(page);
         foreach (var (label, value) in fields.Where(f => !string.IsNullOrWhiteSpace(f.Value))) Pair(page, label, value, FontWeights.Normal);
         if (table is { Rows.Count: > 0 })

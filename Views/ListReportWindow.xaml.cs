@@ -6,7 +6,11 @@ using System.Windows.Data;
 namespace SmartPOSv1.Views;
 
 /// <summary>One column of a ListReportWindow: header, bound property, width, and whether it is a right-aligned number.</summary>
-public sealed record ReportColumn(string Header, string Path, double Width, bool IsNumber = false, string? Format = null);
+public sealed record ReportColumn(string Header, string Path, double Width, bool IsNumber = false, string? Format = null)
+{
+    private string? _format = Format;
+    public string? Format { get => Services.DateFormatting.Localise(_format); init => _format = value; }
+}
 
 /// <summary>Read-only list used by the Item Manager's history tiles. Esc or F8 closes it.</summary>
 public partial class ListReportWindow : DialogBase

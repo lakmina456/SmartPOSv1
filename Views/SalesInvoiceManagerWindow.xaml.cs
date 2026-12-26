@@ -468,7 +468,8 @@ public partial class SalesInvoiceManagerWindow : DialogBase
                 : "Please Select Record to Mark as Not Delivered."))
             return;
         if (SelectedInvoice is not { IsCanceled: false } invoice) return;
-        Try(() => Store.SetInvoiceDelivered(invoice, delivered));
+        if (delivered) DeliveryDetailsWindow.Deliver(this, Store, invoice);
+        else Try(() => Store.SetInvoiceDelivered(invoice, false));
         Reload();
     }
 

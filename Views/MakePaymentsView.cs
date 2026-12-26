@@ -84,7 +84,7 @@ public sealed class MakePaymentsView : RecordManagerView
         [
             new DetailSection("Supplier Payment Number", 0,
                 new DetailField("number", "Payment Number", p.Number),
-                new DetailField("date", "Date", p.Date.ToString("dd/MM/yyyy hh:mm tt")),
+                new DetailField("date", "Date", Services.DateFormatting.Stamp(p.Date, "dd/MM/yyyy hh:mm tt")),
                 new DetailField("location", "Business Location", p.BusinessLocation),
                 new DetailField("creator", "Creator", p.Creator)),
             new DetailSection("Supplier Info", 0,

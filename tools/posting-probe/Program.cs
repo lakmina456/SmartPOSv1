@@ -443,9 +443,20 @@ MustRollBack("Mark as not delivered", store, "SalesInvoices", () => store.SetInv
 store.SetInvoiceDelivered(onCredit, false);
 MatchesRestart("Mark as not delivered", store);
 var other = store.Customers.First(c => c != buyer && c.IsLoyaltyEnrolled);
-MustRollBack("Change customer", store, "SalesInvoices", () => store.ChangeInvoiceCustomer(onCredit, other));
-store.ChangeInvoiceCustomer(onCredit, other);
+var customerRefused = false;
+try { store.ChangeInvoiceCustomer(onCredit, other); }
+catch (InvalidOperationException) { customerRefused = true; }
+Check("Change customer: a credit invoice is refused", customerRefused && onCredit.CustomerInfo == buyer);
+var paidInCash = store.SaveInvoice(InvoiceNo(), Bill(), 0, buyer.Name, drawer, "Cash", DateTime.Now);
+MustRollBack("Change customer", store, "SalesInvoices", () => store.ChangeInvoiceCustomer(paidInCash, other));
+store.ChangeInvoiceCustomer(paidInCash, other);
 MatchesRestart("Change customer", store);
+MustRollBack("Delivery details", store, "SetUpTableRows", () => store.DeliverInvoice(onCredit, "Probe driver", DateTime.Today.AddHours(16), "Geeta", "Left next door"));
+store.DeliverInvoice(onCredit, "Probe driver", DateTime.Today.AddHours(16), "Geeta", "Left next door");
+var delivered = Load();
+var deliveredRow = delivered.DeliveryOf(delivered.FindInvoice(onCredit.Number)!);
+Check("Delivery details: kept after a restart", delivered.FindInvoice(onCredit.Number)!.IsDelivered && deliveredRow is not null
+    && (deliveredRow.Text("Employee"), deliveredRow.Text("ReceiverName"), deliveredRow.Date("DeliveryDate")) == ("Probe driver", "Geeta", DateTime.Today.AddHours(16)));
 
 var coupon = store.HiddenTable(StoreData.HiddenTables.Coupons).First(c => c.Text("CouponStatus") == "Active").Text("CouponNumber");
 SavedInvoice WithCoupon() => store.SaveInvoice(InvoiceNo(), Bill(), 0, "", drawer, "Cash", DateTime.Now, coupon: new CouponUse(coupon, 5));

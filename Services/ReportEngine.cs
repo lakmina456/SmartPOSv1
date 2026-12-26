@@ -365,8 +365,8 @@ public static class ReportExpression
                 {
                     "SYSDATE" => d.ToString("dd/MM/yyyy", Inv),
                     "SYSTIME" => d.ToString("hh:mm tt", Inv),
-                    "" => d.ToString("dd/MM/yyyy HH:mm", Inv),
-                    _ => SafeFormat(() => d.ToString(format, Inv), d.ToString(Inv)),
+                    "" => d.ToString(DateFormatting.Localise("dd/MM/yyyy HH:mm"), Inv),
+                    _ => SafeFormat(() => d.ToString(DateFormatting.Localise(format), Inv), d.ToString(Inv)),
                 };
             case decimal or double or float or int or long:
                 var n = Convert.ToDecimal(value, Inv);

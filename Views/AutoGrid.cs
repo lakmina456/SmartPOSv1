@@ -19,6 +19,8 @@ namespace SmartPOSv1.Views;
 public sealed record AutoColumn(string Header, string Path, string? Format = null, bool Number = false, bool HeaderOnly = false, int? FixedWidth = null,
     bool Fill = false, bool Sortable = true, System.ComponentModel.ListSortDirection? Sorted = null)
 {
+    private string? _format = Format;
+    public string? Format { get => Services.DateFormatting.Localise(_format); init => _format = value; }
     /// <summary>Works the value out from the row, for a column without a property. Such a column must not be sortable.</summary>
     public Func<object, object?>? Value { get; init; }
     /// <summary>Path gives a picture; it is drawn in a square cell of <see cref="FixedWidth"/>.</summary>
