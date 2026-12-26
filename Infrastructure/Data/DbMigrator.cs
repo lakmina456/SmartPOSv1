@@ -15,6 +15,9 @@ public sealed class DbMigrator(IDbConnectionFactory factory)
     private const string AppLockName = "SmartPOS_DbMigrator";
     private static readonly Regex GoSplitter = new(@"^\s*GO\s*$", RegexOptions.IgnoreCase | RegexOptions.Multiline | RegexOptions.Compiled);
 
+    /// <summary>The newest schema version this build knows.</summary>
+    public static int LatestVersion => DiscoverMigrations().Max(m => m.Version);
+
     public int CurrentVersion()
     {
         EnsureDatabaseExists();

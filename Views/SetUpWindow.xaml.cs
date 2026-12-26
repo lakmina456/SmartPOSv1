@@ -314,18 +314,9 @@ public partial class SetUpWindow : Window
 
     private void Back_Click(object sender, RoutedEventArgs e) => ShowWelcome();
 
-    private void Backup_Click(object sender, RoutedEventArgs e)
-    {
-        InitializingWindow.While(this, BusyKind.Backup, () => { }, holdMs: 450);
-        MessageWindow.ShowInfo(this, "Backup Database",
-            "SmartPOS keeps this session's data in memory, so there is no database file to write yet. Backup will save a real file once a database is connected.");
-    }
+    private void Backup_Click(object sender, RoutedEventArgs e) => DatabaseActions.Backup(this, _context.Store);
 
-    private void Restore_Click(object sender, RoutedEventArgs e)
-    {
-        InitializingWindow.While(this, BusyKind.Restore, () => { }, holdMs: 450);
-        MessageWindow.ShowInfo(this, "Restore Database", "Restoring a database backup is not built yet.");
-    }
+    private void Restore_Click(object sender, RoutedEventArgs e) => DatabaseActions.Restore(this, _context.Store);
 
     private void LoadSample_Click(object sender, RoutedEventArgs e) =>
         MessageWindow.ShowInfo(this, "Load Sample Database", "The sample data is already loaded. Restart SmartPOS to load it again.");

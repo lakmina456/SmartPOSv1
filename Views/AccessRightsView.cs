@@ -639,7 +639,7 @@ public sealed class AccessRightsView : UserControl, ISetUpPage
 
     private void Import(bool withData, bool reset) => Change(() =>
     {
-        if (!MessageWindow.ConfirmBulkChange(Owner)) return;
+        if (!MessageWindow.ConfirmBulkChange(Owner, _store)) return;
         var dialog = new OpenFileDialog { Title = $"Select Access Rights {(withData ? "Data" : "Template")} file to import", Filter = FileFilter(withData) };
         if (dialog.ShowDialog(Owner) != true) return;
         var left = _store.ImportAccessRights(AccessRightsFile.Load(dialog.FileName, withData), reset);

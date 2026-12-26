@@ -13,13 +13,14 @@ public enum BusyKind
 }
 
 /// <summary>
-/// HDPOS-style busy loader only: caption stays "Initializing", one status line, no progress bar / multi-step chatter.
+/// HDPOS-style busy loader only: one caption ("Initializing", a backup has its own), one status line, no progress bar / multi-step chatter.
 /// </summary>
 public partial class InitializingWindow : Window
 {
-    private InitializingWindow(string status)
+    private InitializingWindow(string status, string caption)
     {
         InitializeComponent();
+        Title = CaptionText.Text = caption;
         StatusText.Text = status;
     }
 
@@ -29,7 +30,7 @@ public partial class InitializingWindow : Window
         BusyKind.AccessCheck when !string.IsNullOrWhiteSpace(area) =>
             $"Checking for Access to \"{area}\"",
         BusyKind.AccessCheck => "Checking for Access...",
-        BusyKind.Backup => "Please wait...",
+        BusyKind.Backup => "Trying to backup the database, please wait...",
         BusyKind.Restore => "Please wait...",
         _ => "Please wait...",
     };
@@ -41,7 +42,7 @@ public partial class InitializingWindow : Window
     /// <summary>Show loader with one fixed line, wait, close.</summary>
     public static void Flash(Window? owner, BusyKind kind, string? area = null, int milliseconds = 350)
     {
-        var window = Create(owner, StatusFor(kind, area));
+        var window = Create(owner, kind, area);
         window.Show();
         Wait(milliseconds);
         window.Close();
@@ -50,7 +51,7 @@ public partial class InitializingWindow : Window
     /// <summary>Show loader, run work once (status stays put), then close. For startup / backup / restore.</summary>
     public static void While(Window? owner, BusyKind kind, Action work, string? area = null, int? holdMs = null)
     {
-        var window = Create(owner, StatusFor(kind, area));
+        var window = Create(owner, kind, area);
         window.Show();
         Pump();
         try
@@ -64,9 +65,9 @@ public partial class InitializingWindow : Window
         }
     }
 
-    private static InitializingWindow Create(Window? owner, string status)
+    private static InitializingWindow Create(Window? owner, BusyKind kind, string? area)
     {
-        var window = new InitializingWindow(status);
+        var window = new InitializingWindow(StatusFor(kind, area), kind == BusyKind.Backup ? "Database backup in progress" : "Initializing");
         if (owner is { IsVisible: true })
         {
             window.Owner = owner;

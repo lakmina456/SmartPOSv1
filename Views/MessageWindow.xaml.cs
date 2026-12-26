@@ -141,17 +141,15 @@ public partial class MessageWindow : Window
 
     /// <summary>
     /// The original's question before an import (Upload Items, Import Custom Field Definitions): back up first? True when the
-    /// user goes on with Yes or No.
+    /// user answers No, or Yes and the backup is made.
     /// </summary>
-    public static bool ConfirmBulkChange(Window owner)
+    public static bool ConfirmBulkChange(Window owner, Services.StoreData store)
     {
         var warn = new MessageWindow("Warning",
             "This functionality makes bulk changes to your data.\n\nWe suggest that you backup your database before making bulk changes to your data. Do you want to backup your database now?",
             MessageKind.Plain, ["Yes", "No", "Cancel"], 0) { Owner = owner };
         warn.ShowDialog();
-        if (warn.Choice is not (0 or 1)) return false;
-        if (warn.Choice == 0) ShowInfo(owner, "Backup Database", "Backing up the database is not built yet.");
-        return true;
+        return warn.Choice == 1 || (warn.Choice == 0 && DatabaseActions.Backup(owner, store));
     }
 
     // ---- The classic Windows icons (not Segoe MDL2, which older Windows lacks; ui-review 5.7) ----

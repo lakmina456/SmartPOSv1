@@ -263,8 +263,8 @@ public static class SetUpListSpecs
     {
         var s = new TablePageSpec("databases", "Databases", "Database");
         s.Tile("im_add", "Create New Database").Tile("cm_check", "Open Database", needsRow: true, run: (v, r) =>
-                MessageWindow.ShowInfo(v.Owner, "Databases", $"{r!.Text("DatabaseName")} is the database in use. SmartPOS keeps this session's data in memory."))
-            .Tile("ar_db_export", "Backup Database").Tile("sim_delete", "Delete Database", needsRow: true, run: (v, r) =>
+                MessageWindow.ShowInfo(v.Owner, "Databases", $"{r!.Text("DatabaseName")} is the database in use."))
+            .Tile("ar_db_export", "Backup Database", run: (v, _) => DatabaseActions.Backup(v.Owner, v.Store)).Tile("sim_delete", "Delete Database", needsRow: true, run: (v, r) =>
                 MessageWindow.ShowWarning(v.Owner, "Databases", $"{r!.Text("DatabaseName")} is the database in use, so it cannot be deleted."));
         s.Col("Database Name", "DatabaseName").Col("Creation Date", "CreationDate", format: D, edit: DetailKind.Date).Col("Description", "Description");
         return s;
@@ -527,7 +527,7 @@ public static class SetUpListSpecs
 
     private static void ImportItemFields(TablePageView v)
     {
-        if (!MessageWindow.ConfirmBulkChange(v.Owner)) return;
+        if (!MessageWindow.ConfirmBulkChange(v.Owner, v.Store)) return;
         var dialog = new Microsoft.Win32.OpenFileDialog { Title = "Select UserFields file to import", Filter = ItemUserFields.FileFilter };
         if (dialog.ShowDialog(v.Owner) != true) return;
         int added;

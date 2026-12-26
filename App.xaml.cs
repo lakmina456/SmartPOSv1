@@ -107,6 +107,7 @@ public partial class App : Application
             Dispatcher.PushFrame(frame);
             if (!idleLogout)
             {
+                DatabaseActions.BackupOnClose(store);
                 Shutdown();
                 return;
             }

@@ -32,8 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-137.
+Last updated: 2026-12-26, E-138.
 
+- **Backup and Restore Database are real (E-138):** `Infrastructure/Data/DatabaseBackup.cs` (SQL Server work) and `Views/DatabaseActions.cs` (boxes). "Backup on Application is Close" is on by default, so closing SmartPOS now writes a dated file to Settings > Backup > Backup Folder (`C:\SmartPOS\Backup`) and keeps the newest 10. A test that closes the app normally does this too: set `bak.folder` on the copy first.
 - **Access rights are enforced (E-137):** the store refuses the save itself (`StoreData.Require`, or `Post("<functionality>", ...)`) and the pages hide the tile (`AddTile(..., right:)`, `v:Access.Right` with `Access.HideDenied`) and stop the key (`UseRights`, `Access.Allows`). `StoreData.CurrentLogin` is the signed-in login; empty means no checks (start-up, onboarding, probe). A new save or delete must ask its functionality in the store.
 - **Access Rights is saved and can be exported and imported (E-136):** change rules, groups and computers only through `Services/StoreData.AccessRights.cs`. D2-038 is BUILT_UNPROVEN. Only four functions ask `LoginService.CanUse`; see Open work.
 - **Item picker, Access Rights, Category Manager and Tax Manager size their columns (E-135):** the item picker's filter panel holds a real category tree now. Left of LIVE-G07: see Open work.
@@ -264,6 +265,18 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-138  2026-12-26  Claude Code (Opus 5.6)  Backup Database, Restore Database and the backup on close (D2-315, CODE-9ad8bce6, CODE-cd955091)
+- **Goal:** the second part of the user's request: a real Backup Database.
+- **Original:** tutorials D629, D571, D148 and D019, and the screenshots `footer_Backup_Database`, `footer_Restore_Database` and `s06_Backup` in `behaviour_map/25_Set_Up`. Titles, file type and texts are copied from them (with SmartPOS as the name).
+- **Done, backup:** Set-Up > Backup Database, Databases > Backup Database and "Yes" in the bulk-change warning ask for a file and write a checked .bak. A bulk change now stops when that backup is cancelled or fails; before, "Yes" only said it was not built and went on. SQL Server's service cannot write to the user's folders, so the file goes through `%LOCALAPPDATA%\SmartPOSv1\Backup`, where only the user and that service have access, and is then copied. An older file at the chosen place stays until the new one is complete.
+- **Done, restore:** two warnings and a file, as in the tutorial. The file is restored beside the current database and checked (a SmartPOS database, not from a newer version), the current database is backed up as `<name>_before_restore_<time>.bak` in the backup folder, and then the two change places. Until then a failure changes nothing. SmartPOS then starts again. It is refused while SmartPOS is open on another till, or when the database is on another computer.
+- **Done, close:** Settings > Backup is used: on close, folder, number to keep. Only files named `<database>_<date>_<time>.bak` are ever deleted.
+- **Rights:** Database - Backup and Database - Restore are asked. The backup on close asks no right.
+- **Checked (verified):** build 0 errors, 0 warnings. `tools/posting-probe` on a copy: ALL PASS with 16 new checks (damaged, missing, foreign and newer files refused, other till refused, tables equal after the restore, the safety backup brings the data back, no database or file left over). On screen on a copy: backup, a changed row, restore, the row is back, SmartPOS starts again at the login window, and on close a dated backup is written and only 10 are kept. Evidence: `live_parity/E138_backup_restore`.
+- **Not checked:** the original's restore (it would replace the live database) and its box while it restores; the look of the wait box "Database backup in progress" (a see-through window cannot be captured; its title was seen); the default folder `C:\SmartPOS\Backup`; the Databases tile and the bulk-change "Yes" on screen; a SQL Server on another computer; a user who may not back up in SQL Server.
+- **Known limits:** SQL Server lists another till only while it holds a connection, so close the other tills before a restore. "Remind Database Backup" (Settings > General) still does nothing.
+- **Left over / next:** Remind Database Backup, D2-037, the rest of LIVE-G07.
 
 ### E-137  2026-12-26  Claude Code (Opus 5.6)  Access rights are enforced in every document, master and stock function
 - **Goal:** the user asked to enforce the access rules of E-136 first, then to build Backup Database.

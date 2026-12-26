@@ -1128,5 +1128,77 @@ Check("Stock value: units no GRN accounts for take the last price", Added() == (
     Directory.Delete(folder, recursive: true);
 }
 
+// ---- Backup and restore (E-138) ----
+{
+    var folder = Directory.CreateTempSubdirectory("smartpos-backup-").FullName;
+    string Try(Action action) { try { action(); return ""; } catch (Exception ex) when (ex is InvalidOperationException or IOException or UnauthorizedAccessException or SqlException) { return ex.Message; } }
+    string Databases()
+    {
+        using var c = session.Factory.CreateOpenMasterConnection();
+        using var cmd = new SqlCommand("SELECT name FROM sys.databases WHERE LEFT(name, LEN(@n)) = @n ORDER BY name", c);
+        cmd.Parameters.AddWithValue("@n", saved.Database);
+        var names = new List<string>();
+        using var reader = cmd.ExecuteReader();
+        while (reader.Read()) names.Add(reader.GetString(0));
+        return string.Join(",", names);
+    }
+    void Master(string sql, string file)
+    {
+        using var c = session.Factory.CreateOpenMasterConnection();
+        using var cmd = new SqlCommand(sql, c);
+        cmd.Parameters.AddWithValue("@f", file);
+        cmd.ExecuteNonQuery();
+    }
+
+    var good = Path.Combine(folder, "good.bak");
+    var before = Tables();
+    DatabaseBackup.Save(session, good);
+    Check("Backup: the file is written", new FileInfo(good).Length > 100_000 && Directory.GetFiles(folder).Length == 1);
+    File.WriteAllText(Path.Combine(folder, "old.txt"), "keep");
+    Check("Backup: a folder that cannot be written is refused", Try(() => DatabaseBackup.Save(session, Path.Combine(folder, "old.txt", "x.bak"))).Length > 0);
+    foreach (var day in new[] { "20260101_000000", "20260102_000000", "20260103_000000" }) File.WriteAllText(Path.Combine(folder, $"{saved.Database}_{day}.bak"), "old");
+    File.WriteAllText(Path.Combine(folder, $"{saved.Database}_mine.bak"), "mine");
+    var dated = DatabaseBackup.SaveDated(session, folder, 2);
+    Check("Backup on close: keeps the newest two and other files", File.Exists(dated) && File.Exists(good) && File.Exists(Path.Combine(folder, $"{saved.Database}_mine.bak"))
+        && Directory.GetFiles(folder, $"{saved.Database}_2026*.bak").Length == 2 && !File.Exists(Path.Combine(folder, $"{saved.Database}_20260102_000000.bak")));
+
+    Sql("UPDATE dbo.Customers SET Name = Name + N' changed'");
+    var edited = Tables();
+    var safetyFolder = Path.Combine(folder, "safety");
+    File.WriteAllText(Path.Combine(folder, "text.bak"), "this is not a backup");
+    Check("Restore: a file that is no backup is refused", Try(() => DatabaseBackup.Restore(session, Path.Combine(folder, "text.bak"), safetyFolder)).Length > 0);
+    Check("Restore: a missing file is refused", Try(() => DatabaseBackup.Restore(session, Path.Combine(folder, "none.bak"), safetyFolder)).Length > 0);
+    var exchange = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SmartPOSv1", "Backup");
+    var foreign = Path.Combine(exchange, "probe-model.bak");
+    Master("BACKUP DATABASE model TO DISK = @f WITH COPY_ONLY, INIT", foreign);
+    var refusal = Try(() => DatabaseBackup.Restore(session, foreign, safetyFolder));
+    File.Delete(foreign);
+    Check("Restore: another program's database is refused", refusal == "The file is not a SmartPOS database backup.", refusal);
+    Sql("INSERT dbo.SchemaVersion (Version, Name) VALUES (9999, N'probe')");
+    var newer = Path.Combine(folder, "newer.bak");
+    DatabaseBackup.Save(session, newer);
+    Sql("DELETE dbo.SchemaVersion WHERE Version = 9999");
+    refusal = Try(() => DatabaseBackup.Restore(session, newer, safetyFolder));
+    Check("Restore: a newer SmartPOS is refused", refusal.StartsWith("The backup was made by a newer version"), refusal);
+    Check("Restore: a folder for the safety backup that cannot be used is refused", Try(() => DatabaseBackup.Restore(session, good, Path.Combine(folder, "old.txt"))).Length > 0);
+    using (var till = new SqlConnection(new SqlConnectionStringBuilder(session.Factory.CreateOpenConnection().ConnectionString) { WorkstationID = "OTHER-TILL", Pooling = false }.ConnectionString))
+    {
+        till.Open();
+        refusal = Try(() => DatabaseBackup.Restore(session, good, safetyFolder));
+        Check("Restore: refused while another till is open", refusal == "SmartPOS is also open on OTHER-TILL. Close it there first.", refusal);
+    }
+    Same("Restore: refused files change nothing", edited, Tables());
+    Check("Restore: no database is left over", Databases() == saved.Database, Databases());
+
+    var safety = DatabaseBackup.Restore(session, good, safetyFolder);
+    Same("Restore: the tables are those of the backup", before, Tables());
+    Check("Restore: one database, open to everyone", Databases() == saved.Database, Databases());
+    DatabaseBackup.Restore(session, safety, safetyFolder);
+    Same("Restore: the safety backup brings the replaced data back", edited, Tables());
+    Check("Restore: nothing left in the exchange folder", Directory.GetFiles(exchange).Length == 0);
+    Check("Restore: the store loads", Load().Customers.All(c => c.Name.EndsWith(" changed")));
+    Directory.Delete(folder, recursive: true);
+}
+
 Console.WriteLine(failures == 0 ? "ALL PASS" : $"{failures} FAILED");
 return failures == 0 ? 0 : 1;

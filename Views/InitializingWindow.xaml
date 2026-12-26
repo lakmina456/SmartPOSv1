@@ -33,7 +33,7 @@
                     Background="{StaticResource InitializingTitleBrush}"
                     CornerRadius="3,3,0,0"
                     Padding="10,6,10,6">
-                <TextBlock Text="Initializing"
+                <TextBlock x:Name="CaptionText" Text="Initializing"
                            Foreground="{StaticResource InitializingTitleTextBrush}"
                            FontSize="12"
                            VerticalAlignment="Center"/>

@@ -886,7 +886,7 @@ public partial class ItemManagerView : UserControl, ISetUpPage
     /// </summary>
     private void UploadItems_Click(object sender, RoutedEventArgs e)
     {
-        if (!MessageWindow.ConfirmBulkChange(Owner)) { FocusList(); return; }
+        if (!MessageWindow.ConfirmBulkChange(Owner, _context.Store)) { FocusList(); return; }
         var import = new ImportItemsWindow(Catalog, _context.Store, _context.Register.Location) { Owner = Owner };
         import.ShowDialog();
         if (import.Imported) Refresh();
