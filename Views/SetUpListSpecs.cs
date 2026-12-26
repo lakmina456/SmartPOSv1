@@ -1,3 +1,4 @@
+using System.IO;
 using SmartPOSv1.Models;
 using SmartPOSv1.Services;
 
@@ -459,22 +460,75 @@ public static class SetUpListSpecs
 
     // ================= Settings list managers =================
 
-    /// <summary>Manage X User Field (0190-0194, 0204): Item has Display Text and two more tiles.</summary>
-    public static TablePageSpec UserFields(string table, string title, bool item = false)
+    /// <summary>Manage Item User Field (live original 26 Dec 2026, live_parity/LIVE-G14).</summary>
+    public static TablePageSpec ItemFields()
+    {
+        const string stamp = "dd/MM/yyyy hh:mm tt";
+        var s = new TablePageSpec(ItemUserFields.TableName, "Manage Item User Field", "Item User Field") { AutoSize = (15.75f, 59) }.Std();
+        s.Gap().Tile("uf_export", "Export Custom Field Definitions", run: (v, _) => ExportItemFields(v))
+            .Tile("uf_import", "Import Custom Field Definitions", run: (v, _) => ImportItemFields(v))
+            .Gap().Tile("uf_template", "Item Unique name Template", run: (v, _) => new ItemNameTemplateWindow(v.Store, v.Store.Catalog) { Owner = v.Owner }.ShowDialog())
+            .Tile("uf_suggested", "Add Suggested Item User Fields", run: (v, _) =>
+            {
+                var window = new SuggestedItemFieldsWindow { Owner = v.Owner };
+                if (window.ShowDialog() != true) return;
+                if (ItemUserFields.AddSuggested(v.Store, window.Chosen) == 0)
+                    MessageWindow.ShowInfo(v.Owner, "Information", "The selected fields exist already.");
+                v.Reload(v.SelectedRecord);
+            });
+        s.Col("Field Name", "FieldName", 0).Col("Field Type", "FieldType", 0).Col("Display Text", "DisplayText", 0).Col("Display Index", "DisplayIndex", 0)
+            .Col("Is New Field", "IsNewField", 0).Col("Rename Field Name", "RenameFieldName", 0).Col("Current Version", "CurrentVersion", 0)
+            .Col("Current Definition Date", "CurrentDefinitionDate", 0, format: stamp).Col("Display On Web Page", "DisplayOnPage", 0)
+            .Col("Use As Filter On Web", "UseAsFilter", 0).Col("Select For One Up", "SelectForOneUp", 0).Col("In Hierarchy", "InHierarchy", 0)
+            .Col("New Definition Date", "NewDefinitionDate", 0, format: stamp);
+        s.OnNew = (v, row) =>
+        {
+            ItemUserFields.FillDefaults(row);
+            row["DisplayIndex"] = ItemUserFields.NextIndex(v.Store);
+        };
+        s.CustomForm = (v, row, readOnly) =>
+            new ItemUserFieldWindow(v.Store, row, isNew: row.Text("FieldName").Length == 0, readOnly) { Owner = v.Owner }.ShowDialog() == true ? row : null;
+        s.CannotDelete = row => ItemUserFields.IsBuiltIn(row.Text("FieldName")) ? $"{row.Text("FieldName")} is used by every item and cannot be deleted." : null;
+        return s;
+    }
+
+    private static void ExportItemFields(TablePageView v)
+    {
+        var dialog = new Microsoft.Win32.SaveFileDialog { FileName = "MyUserFields.UserFields", Filter = ItemUserFields.FileFilter };
+        if (dialog.ShowDialog(v.Owner) != true) return;
+        try { ItemUserFields.Export(v.Store, dialog.FileName); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            MessageWindow.ShowWarning(v.Owner, "Error", "The file could not be saved.\n" + ex.Message);
+            return;
+        }
+        MessageWindow.ShowInfo(v.Owner, "Success", $"The field definitions were saved as \"{dialog.FileName}\".");
+    }
+
+    private static void ImportItemFields(TablePageView v)
+    {
+        if (!MessageWindow.ConfirmBulkChange(v.Owner)) return;
+        var dialog = new Microsoft.Win32.OpenFileDialog { Title = "Select UserFields file to import", Filter = ItemUserFields.FileFilter };
+        if (dialog.ShowDialog(v.Owner) != true) return;
+        int added;
+        try { added = ItemUserFields.Import(v.Store, dialog.FileName); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
+        {
+            MessageWindow.ShowWarning(v.Owner, "Error", "The file could not be imported.\n" + ex.Message);
+            return;
+        }
+        MessageWindow.ShowInfo(v.Owner, "Information", added == 0 ? "The file has no new fields." : $"{added} field(s) added.");
+        v.Reload(v.SelectedRecord);
+    }
+
+    /// <summary>Manage X User Field (0190-0194, 0204) of the other lists.</summary>
+    public static TablePageSpec UserFields(string table, string title)
     {
         var s = new TablePageSpec(table, title, "User Field").Std();
-        if (item)
-        {
-            // Tiles of the live original (live_parity/D2-016/original_item_fields.png).
-            s.Gap().Tile("uf_export", "Export Custom Field Definitions").Tile("uf_import", "Import Custom Field Definitions")
-                .Gap().Tile("uf_template", "Item Unique name Template", run: (v, _) => new ItemNameTemplateWindow(v.Store, v.Store.Catalog) { Owner = v.Owner }.ShowDialog())
-                .Tile("uf_suggested", "Add Suggested Item User Fields");
-        }
-        else s.Gap().Tile("st_columns", "Rearrange User Fields").Tile("rp_reload", "Refresh User Field Definition");
+        s.Gap().Tile("st_columns", "Rearrange User Fields").Tile("rp_reload", "Refresh User Field Definition");
         // Column widths: 19_Settings_Deep/11_FA_Fields grid header (Field Name 120 ... Current Definition Date about 100).
         s.Col("Field Name", "FieldName", 120, required: true);
         s.Col("Field Type", "FieldType", 122, options: ["Text", "Number", "Date", "Yes / No", "Lookup Value"], def: "Text");
-        if (item) s.Col("Display Text", "DisplayText", 140);
         s.Col("Display Index", "DisplayIndex", 139, CellKind.Number).Col("Is New Field", "IsNewField", 128, CellKind.Center, edit: null, def: true)
             .Col("Rename Field Name", "RenameFieldName", 120).Col("Current Version", "CurrentVersion", 158, CellKind.Number, edit: null, def: 1m)
             .Col("Current Definition Date", "CurrentDefinitionDate", 100, format: D, edit: null, def: DateTime.Today);

@@ -31,7 +31,7 @@ public static partial class ItemNameTemplate
     public static IReadOnlyList<string> Fields(StoreData store)
     {
         var fields = new List<string> { "[Name]", "[Category]", "[Barcode]", "[SearchCode]" };
-        var userFields = store.Table("item_user_fields")
+        var userFields = store.Table(ItemUserFields.TableName)
             .OrderBy(r => r.Number("DisplayIndex"))
             .Select(r => r.Text("FieldName").Trim())
             .Where(f => f.Length > 0)

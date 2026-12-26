@@ -32,7 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-115.
+Last updated: 2026-12-26, E-116.
+
+- **Manage Item User Field built (E-116):** `Services/ItemUserFields.cs`, `Views/ItemUserFieldWindows.cs`; LIVE-G14 is BUILT_UNPROVEN, because no save was run in the original. A list page can size its columns with `TablePageSpec.AutoSize`. Next: Merge Suppliers (lost at restart), then LIVE-G01 / G03 (button, radio and check box look). D2-016, D2-021, D2-365, D2-362 and LIVE-G11 need the user.
 
 - **Master-only cash transfers (E-115):** Add New Cash Transfer locks To Cash Register to the master register; LIVE-G13 is PARITY_OK. Next: LIVE-G14 (Manage Item User Field).
 
@@ -121,6 +123,9 @@ Last updated: 2026-12-26, E-115.
 - **Merge Suppliers (seen in E-109):** `SupplierManagerView.Merge` changes memory only and is lost at the next start.
 - **Accounts (after E-108):** Not built: card and coupon commission, exchange, opening balances, the account
   group filter of Financial Accounts. D2-065 to D2-093 are not proven row by row yet.
+
+- **Item user fields (E-116):** the item form has no value boxes for added fields, so [uf...] of an added field stays empty; Rename
+  Field Name is kept but renames nothing yet. The original's own .UserFields file cannot be read.
 
 Ordered by value. Remove a line when it is done, and mention it in your entry.
 
@@ -237,6 +242,23 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-116  2026-12-26  Claude Code (Opus 5.6)  Manage Item User Field (LIVE-G14)
+- **Original, looked at only, start approved by the user:** list, Add, Edit, View, Export, Import and Add Suggested. Nothing was saved, and Brand and
+  Type were unchanged at the end. My helper pressed No instead of Cancel on the import warning once; that only opened the file picker, which was
+  cancelled. Closed. Evidence and numbers: `live_parity/LIVE-G14/`.
+- **Done:** 13 auto-sized columns, the seven field types, the Add / Edit / View window, Export and Import, Add Suggested with the original's seven
+  business types. Brand and Type are now real rows, put in at start when missing. `AutoGrid` takes a cell size and `SetUpRecord` rows. The
+  backup question is shared with Upload Items (`MessageWindow.ConfirmBulkChange`). Disabled `WinEntryBox` boxes are grey now, which also changes the
+  disabled amount box in Adjust Pending GRN (not looked at).
+- **Our own choices, not seen in the original:** the export file format (XML), every message after Create, Update, Import, OK and Delete, suggested
+  fields as Lookup Value, version 1 for a new field, import adds missing fields only, Brand and Type cannot be deleted.
+- **Checked:** build 0/0; posting probe 584 of 584 on a copy. On a second copy through the windows: create, edit, view, delete, refusals (no name, used
+  name, no type, index 0), export, import (good file, Cancel, bad name, unknown type, DTD, nothing new), suggested fields, rows
+  still there after a restart, sorting, search. Transfer Cash, Customer Fields and Upload Items still open. Pictures compared side by side.
+- **Not checked:** a failed database write while importing, Is New Field after a save in the original.
+- **Known differences:** combo and check boxes have the classic WPF look, Close is green, Field Name columns are 2 px narrower.
+- **Left over / next:** see Open work.
 
 ### E-115  2026-12-26  Claude Code (Opus 5.6)  Cash transfers only to the master register (LIVE-G13)
 - **Original, settings changes approved by the user:** with the setting on and 02 - Cashier as master, To Cash Register is filled with the

@@ -34,6 +34,7 @@ public abstract class RecordManagerView : UserControl, ISetUpPage, IManagerView
     private readonly List<(Button Tile, Func<object?, bool> Enabled)> _rowTiles = [];
     private List<object> _rows = [];
     private AutoGrid? _auto;
+    private int? _headerHeight;
     private IReadOnlyList<AutoColumn> _autoColumns = [];
     private string _searchText = "";
 
@@ -258,10 +259,14 @@ public abstract class RecordManagerView : UserControl, ISetUpPage, IManagerView
 
     /// <summary>Columns sized to their content like the original's auto-size grid (<see cref="AutoGrid"/>), in its frame.
     /// Use it in place of <see cref="AddColumn"/>.</summary>
-    protected void UseAutoColumns(params AutoColumn[] columns)
+    protected void UseAutoColumns(params AutoColumn[] columns) => UseAutoColumns(GridAutoSize.CellPoints, null, columns);
+
+    /// <param name="headerHeight">Header height, or null to size it to the wrapped header text.</param>
+    protected void UseAutoColumns(float cellPoints, int? headerHeight, params AutoColumn[] columns)
     {
+        _headerHeight = headerHeight;
         _autoColumns = columns;
-        _auto = new AutoGrid(Grid);
+        _auto = new AutoGrid(Grid, cellPoints);
         var frame = new ContentControl { Margin = Grid.Margin };
         frame.SetResourceReference(StyleProperty, "GridFrame");
         Body.Children.Remove(Grid);
@@ -321,7 +326,7 @@ public abstract class RecordManagerView : UserControl, ISetUpPage, IManagerView
         var rows = LoadRows();
         if (_searchText.Length > 0) rows = rows.Where(r => SearchTextOf(r).Contains(_searchText, StringComparison.OrdinalIgnoreCase));
         _rows = [.. PageOf(rows.ToList())];
-        if (_auto is not null) _auto.Show(_autoColumns, _rows, fixedHeaderHeight: null);
+        if (_auto is not null) _auto.Show(_autoColumns, _rows, _headerHeight);
         else Grid.ItemsSource = _rows;
         Grid.SelectedItem = keep is not null && _rows.Contains(keep) ? keep : _rows.FirstOrDefault();
         RecordsText.Text = RecordsCaption(CountOf(_rows));

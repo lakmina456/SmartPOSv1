@@ -344,7 +344,7 @@ public static class SettingsDialogs
             // Sizes of the manager windows are the captured ones (19_Settings_Deep/*/NOTES.md), frame included.
             case "email": new TablePageWindow(store, SetUpListSpecs.EmailSettings(), 713, 573) { Owner = owner }.ShowDialog(); return;
             case "fa_fields": Fields(owner, store, "fa_user_fields", "Manage FA User Field", width: 904, height: 448); return;
-            case "item_fields": Fields(owner, store, "item_user_fields", "Manage Item User Field", item: true, width: 898, height: 442); return;
+            case "item_fields": new TablePageWindow(store, SetUpListSpecs.ItemFields(), 904, 448) { Owner = owner }.ShowDialog(); return;
             case "customer_fields": Fields(owner, store, "customer_user_fields", "Manage Customer User Field"); return;
             case "supplier_fields": Fields(owner, store, "supplier_user_fields", "Manage Supplier User Field"); return;
             case "customer_item_fields": Fields(owner, store, "customer_item_user_fields", "Manage Customer Item User Field"); return;
@@ -363,8 +363,8 @@ public static class SettingsDialogs
         else MessageWindow.ShowInfo(owner, "Information", "This setting is not built yet.");
     }
 
-    private static void Fields(Window owner, StoreData store, string table, string title, bool item = false, double width = 768, double height = 411) =>
-        new TablePageWindow(store, SetUpListSpecs.UserFields(table, title, item), width, height) { Owner = owner }.ShowDialog();
+    private static void Fields(Window owner, StoreData store, string table, string title, double width = 768, double height = 411) =>
+        new TablePageWindow(store, SetUpListSpecs.UserFields(table, title), width, height) { Owner = owner }.ShowDialog();
 
     /// <summary>12,34,56,789.00 with the dialog's current choices (0174).</summary>
     private static string Amount(Func<string, string> v, string decimalsKey, string symbolKey = "", string positionKey = "")

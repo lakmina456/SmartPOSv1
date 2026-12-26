@@ -107,6 +107,7 @@ public sealed partial class StoreData
         CardSlipStatus.Clear();
         foreach (var (k, v) in snapshot.CardSlipStatus) CardSlipStatus[k] = v;
         _hiddenSeeded = true;
+        ItemUserFields.EnsureBuiltIn(this);
     }
 
     /// <summary>Rewrites cheques, graphs, generic Set-Up lists and extras to the database.</summary>
@@ -350,6 +351,7 @@ public sealed partial class StoreData
     {
         var today = DateTime.Today;
         var main = Locations[0].ShopName;
+        ItemUserFields.EnsureBuiltIn(this);
 
         // The drawer's cheque (1,175.00) came with Kumari Silva's credit bill.
         var chequeInvoice = Invoices.LastOrDefault(i => i.Customer == "Kumari Silva");

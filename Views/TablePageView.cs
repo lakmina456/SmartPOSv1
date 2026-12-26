@@ -58,6 +58,8 @@ public sealed class TablePageSpec(string table, string title, string singular)
     public Func<SetUpRecord, string?>? CannotDelete { get; set; }
     /// <summary>"Showing "25" Records" with a Next Page link (0144, 0150, 0166): rows per page.</summary>
     public int PageSize { get; set; }
+    /// <summary>Cell font and header height of a list that sizes its columns to their content; null uses the widths of the columns.</summary>
+    public (float CellPoints, int HeaderHeight)? AutoSize { get; set; }
     public string Help { get; set; } = "";
     /// <summary>Add / Edit / View with a form of the page's own (Add New Offer 0161); null result = cancelled.</summary>
     public Func<TablePageView, SetUpRecord, bool, SetUpRecord?>? CustomForm { get; set; }
@@ -178,7 +180,9 @@ public class TablePageView : RecordManagerView
             _inRange = AddCheck(row, range.CheckText, left: 8);
         }
 
-        foreach (var c in spec.Columns.Where(c => c.InList)) AddColumn(c.Header, $"[{c.Key}]", c.Width, c.Kind, c.Format);
+        if (spec.AutoSize is { } size)
+            UseAutoColumns(size.CellPoints, size.HeaderHeight, spec.Columns.Where(c => c.InList).Select(c => new AutoColumn(c.Header, $"[{c.Key}]", c.Format)).ToArray());
+        else foreach (var c in spec.Columns.Where(c => c.InList)) AddColumn(c.Header, $"[{c.Key}]", c.Width, c.Kind, c.Format);
 
         if (spec.PageSize > 0)
         {

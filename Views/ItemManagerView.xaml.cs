@@ -878,12 +878,7 @@ public partial class ItemManagerView : UserControl, ISetUpPage
     /// </summary>
     private void UploadItems_Click(object sender, RoutedEventArgs e)
     {
-        var warn = new MessageWindow("Warning",
-            "This functionality makes bulk changes to your data.\n\nWe suggest that you backup your database before making bulk changes to your data. Do you want to backup your database now?",
-            MessageKind.Plain, ["Yes", "No", "Cancel"], 0) { Owner = Owner };
-        warn.ShowDialog();
-        if (warn.Choice is not (0 or 1)) { FocusList(); return; }
-        if (warn.Choice == 0) MessageWindow.ShowInfo(Owner, "Backup Database", "Backing up the database is not built yet.");
+        if (!MessageWindow.ConfirmBulkChange(Owner)) { FocusList(); return; }
         var import = new ImportItemsWindow(Catalog, _context.Store, _context.Register.Location) { Owner = Owner };
         import.ShowDialog();
         if (import.Imported) Refresh();

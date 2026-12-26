@@ -506,6 +506,12 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Background" Value="#F0F0F0"/>
+                <Setter Property="Foreground" Value="#6D6D6D"/>
+            </Trigger>
+        </Style.Triggers>
     </Style>
     <!-- Classic list box row (Item Unique name Template): 13 px rows, text 3 px from the frame. The list keeps it with
          ListFrameBrush. -->
@@ -528,6 +534,16 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+    </Style>
+    <!-- Row of a classic check list (Add Suggested Item User Fields): 15 px, the check box takes the row's text colour. -->
+    <Style x:Key="ClassicCheckItem" TargetType="ListBoxItem" BasedOn="{StaticResource ClassicListItem}">
+        <Setter Property="Height" Value="15"/>
+        <Style.Resources>
+            <Style TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+                <Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ListBoxItem}}"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+            </Style>
+        </Style.Resources>
     </Style>
     <!-- Number box: right-aligned, lilac while it has the focus. -->
     <Style x:Key="WinNumberBox" TargetType="TextBox" BasedOn="{StaticResource WinEntryBox}">

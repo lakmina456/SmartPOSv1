@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
+using SmartPOSv1.Models;
 using SmartPOSv1.Services;
 
 namespace SmartPOSv1.Views;
@@ -28,11 +29,18 @@ public sealed class AutoGrid
     private readonly Dictionary<object, double> _heights = new(ReferenceEqualityComparer.Instance);
     private Action? _sizeAgain;
 
-    public AutoGrid(DataGrid grid)
+    private readonly float _cellPoints;
+    private readonly Style _cell, _numberCell;
+
+    /// <param name="cellPoints">Cell font; the original uses 15.75 pt instead of 18 pt in its small list windows.</param>
+    public AutoGrid(DataGrid grid, float cellPoints = GridAutoSize.CellPoints)
     {
         _grid = grid;
+        _cellPoints = cellPoints;
+        _cell = CellStyle("AutoGridCell");
+        _numberCell = CellStyle("AutoGridNumberCell");
         grid.ColumnHeaderStyle = (Style)grid.FindResource("AutoGridHeader");
-        grid.FontSize = GridAutoSize.CellFontPixels; // the size GridAutoSize measures with
+        grid.FontSize = cellPoints * 96 / 72; // the size GridAutoSize measures with
         // GDI-compatible glyph widths, so text fits the widths the WinForms grid measured (ideal widths run wider).
         System.Windows.Media.TextOptions.SetTextFormattingMode(grid, System.Windows.Media.TextFormattingMode.Display);
         grid.RowHeight = double.NaN;
@@ -52,7 +60,7 @@ public sealed class AutoGrid
         var texts = rows.Cast<object>().Select(row => columns.Select(c => Text(row, c)).ToArray()).ToList();
         var sizing = columns.Select(c => new GridAutoSize.Column(c.Header, c.HeaderOnly, c.FixedWidth, c.Fill, c.Sortable)).ToList();
         var fills = columns.Any(c => c.Fill);
-        GridAutoSize.Result Measure() => GridAutoSize.Measure(sizing, texts, fixedHeaderHeight: fixedHeaderHeight,
+        GridAutoSize.Result Measure() => GridAutoSize.Measure(sizing, texts, _cellPoints, fixedHeaderHeight: fixedHeaderHeight,
             area: fills && _grid.ActualWidth > 0 ? _grid.RenderSize : null);
         var size = Measure();
         _grid.Columns.Clear();
@@ -72,7 +80,7 @@ public sealed class AutoGrid
                 SortMemberPath = column.Path,
                 CanUserSort = column.Sortable,
                 Binding = new Binding(column.Path) { Converter = CellText.Instance, ConverterParameter = column.Format },
-                ElementStyle = (Style)_grid.FindResource(column.Number ? "AutoGridNumberCell" : "AutoGridCell"),
+                ElementStyle = column.Number ? _numberCell : _cell,
             });
             // Set only here: a null HeaderStyle on a column would hide the grid's own header style.
             if (!column.Sortable) _grid.Columns[i].HeaderStyle = (Style)_grid.FindResource("AutoGridUnsortedHeader");
@@ -100,7 +108,16 @@ public sealed class AutoGrid
         foreach (var row in rows) _heights[row] = size.RowHeights[index++];
     }
 
-    private static string Text(object row, AutoColumn column) => Format(row.GetType().GetProperty(column.Path)?.GetValue(row), column.Format);
+    /// <summary>The theme's cell style with the line height of the cell font: 29 px at 18 pt, 25 px at 15.75 pt.</summary>
+    private Style CellStyle(string key)
+    {
+        var style = new Style(typeof(TextBlock), (Style)_grid.FindResource(key));
+        style.Setters.Add(new Setter(TextBlock.LineHeightProperty, Math.Floor(_cellPoints * 29 / 18.0)));
+        return style;
+    }
+
+    private static string Text(object row, AutoColumn column) => Format(
+        row is SetUpRecord record ? record[column.Path.Trim('[', ']')] : row.GetType().GetProperty(column.Path)?.GetValue(row), column.Format);
 
     private static string Format(object? value, string? format) => value switch
     {

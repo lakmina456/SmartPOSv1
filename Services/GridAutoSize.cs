@@ -20,7 +20,6 @@ public static class GridAutoSize
 
     /// <summary>Cell font: Verdana 18 pt bold (24 px), as in the original's list grids.</summary>
     public const float CellPoints = 18;
-    public const double CellFontPixels = CellPoints * 96 / 72;
 
     /// <param name="HeaderHeight">Header height; equal to the fixed height when one was given.</param>
     public sealed record Result(double[] Widths, double[] RowHeights, double HeaderHeight);
