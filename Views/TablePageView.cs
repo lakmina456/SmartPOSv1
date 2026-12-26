@@ -17,7 +17,7 @@ public sealed record TableTile(string Icon, string ToolTip, TileAction Action, b
 }
 
 /// <summary>A list column and the form field behind it.</summary>
-public sealed record TableColumn(string Header, string Key, double Width, CellKind Kind = CellKind.Text, string? Format = null)
+public sealed record TableColumn(string Header, string Key, CellKind Kind = CellKind.Text, string? Format = null)
 {
     /// <summary>How the form edits the value; null keeps it out of the form.</summary>
     public DetailKind? Edit { get; init; } = DetailKind.Text;
@@ -27,7 +27,7 @@ public sealed record TableColumn(string Header, string Key, double Width, CellKi
     public IReadOnlyList<string> Options { get; init; } = [];
     public object? Default { get; init; }
     public double BoxWidth { get; init; } = 220;
-    /// <summary>Works the value out instead of reading the row's field (an <see cref="TablePageSpec.AutoSize"/> list only).</summary>
+    /// <summary>Works the value out instead of reading the row's field; such a column is not sortable.</summary>
     public Func<SetUpRecord, object?>? Value { get; init; }
 }
 
@@ -45,7 +45,6 @@ public sealed class TablePageSpec(string table, string title, string singular)
     public string Title { get; } = title;
     /// <summary>"Bank" of "Add Bank" / "Edit Bank".</summary>
     public string Singular { get; } = singular;
-    public int Lines { get; set; } = 2;
     public List<TableColumn> Columns { get; } = [];
     public List<TableTile> Tiles { get; } = [];
     public List<TableFilter> Filters { get; } = [];
@@ -60,8 +59,9 @@ public sealed class TablePageSpec(string table, string title, string singular)
     public Func<SetUpRecord, string?>? CannotDelete { get; set; }
     /// <summary>"Showing "25" Records" with a Next Page link (0144, 0150, 0166): rows per page.</summary>
     public int PageSize { get; set; }
-    /// <summary>Cell font and header height of a list that sizes its columns to their content; null uses the widths of the columns.</summary>
-    public (float CellPoints, int? HeaderHeight)? AutoSize { get; set; }
+    /// <summary>Cell font and header height (null: as high as its captions need). Columns are sized to their content, the last
+    /// one takes the free width, as on every list page of the original (0140 to 0157, 0216 to 0222).</summary>
+    public (float CellPoints, int? HeaderHeight) AutoSize { get; set; } = (GridAutoSize.CellPoints, null);
     public string Help { get; set; } = "";
     /// <summary>Add / Edit / View with a form of the page's own (Add New Offer 0161); null result = cancelled.</summary>
     public Func<TablePageView, SetUpRecord, bool, SetUpRecord?>? CustomForm { get; set; }
@@ -72,19 +72,19 @@ public sealed class TablePageSpec(string table, string title, string singular)
     /// <summary>Filled into a new row before its form opens (the left pane's object type, 0215).</summary>
     public Action<TablePageView, SetUpRecord>? OnNew { get; set; }
 
-    public TablePageSpec Col(string header, string key, double width, CellKind kind = CellKind.Text, string? format = null,
+    public TablePageSpec Col(string header, string key, CellKind kind = CellKind.Text, string? format = null,
         DetailKind? edit = DetailKind.Text, bool required = false, IReadOnlyList<string>? options = null, object? def = null, bool readOnly = false)
     {
         if (kind == CellKind.Number && edit == DetailKind.Text) edit = DetailKind.Number;
         if (options is { Count: > 0 } && edit == DetailKind.Text) edit = DetailKind.Combo;
-        Columns.Add(new(header, key, width, kind, format) { Edit = edit, Required = required, Options = options ?? [], Default = def, ReadOnly = readOnly });
+        Columns.Add(new(header, key, kind, format) { Edit = edit, Required = required, Options = options ?? [], Default = def, ReadOnly = readOnly });
         return this;
     }
 
     /// <summary>A form field that is not a list column.</summary>
     public TablePageSpec Field(string label, string key, DetailKind edit = DetailKind.Text, object? def = null, IReadOnlyList<string>? options = null)
     {
-        Columns.Add(new(label, key, 0) { Edit = edit, InList = false, Default = def, Options = options ?? [] });
+        Columns.Add(new(label, key) { Edit = edit, InList = false, Default = def, Options = options ?? [] });
         return this;
     }
 
@@ -134,7 +134,7 @@ public class TablePageView : RecordManagerView
     private CheckBox? _inRange;
     private int _pages = 1;
 
-    public TablePageView(StoreData store, TablePageSpec spec, bool isPicker = false) : base(store, isPicker, spec.Lines)
+    public TablePageView(StoreData store, TablePageSpec spec, bool isPicker = false) : base(store, isPicker)
     {
         Spec = spec;
         foreach (var tile in spec.Tiles)
@@ -186,12 +186,12 @@ public class TablePageView : RecordManagerView
 
         if (spec.Note.Length > 0) AddLabel(AddFilterRow(), spec.Note, left: 6);
 
-        if (spec.AutoSize is { } size)
-            UseAutoColumns(size.CellPoints, size.HeaderHeight, spec.Columns.Where(c => c.InList).Select(c => new AutoColumn(c.Header, $"[{c.Key}]", c.Format, c.Kind == CellKind.Number, Sortable: c.Value is null)
+        var listed = spec.Columns.Where(c => c.InList).ToList();
+        UseAutoColumns(spec.AutoSize.CellPoints, spec.AutoSize.HeaderHeight, listed.Select(c =>
+            new AutoColumn(c.Header, $"[{c.Key}]", c.Format, c.Kind == CellKind.Number, Fill: c == listed[^1], Sortable: c.Value is null)
             {
                 Value = c.Value is { } value ? row => value((SetUpRecord)row) : null,
             }).ToArray());
-        else foreach (var c in spec.Columns.Where(c => c.InList)) AddColumn(c.Header, $"[{c.Key}]", c.Width, c.Kind, c.Format);
 
         if (spec.PageSize > 0)
         {

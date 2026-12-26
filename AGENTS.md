@@ -129,7 +129,8 @@ It was re-measured against `HDPOS_Investigation/screenshots/01_Main_Billing_Scre
   with `AutoColumn`s: it runs a hidden DataGridView (`Services/GridAutoSize`) and copies its column widths and row
   heights. Wrap such a grid in `<ContentControl Style="{StaticResource GridFrame}">` for the original's frame.
   Do not guess fixed widths for these grids. A `RecordManagerView` page does all of this with `UseAutoColumns` (Transfer Cash).
-  A `TablePageSpec` list does it with `AutoSize` (cell size and header height; Manage Item User Field, 15.75 pt).
+  Every `TablePageSpec` list does it by itself (last column fills), so its columns take no width; `AutoSize` changes the cell size
+  and header height (Manage Item User Field, 15.75 pt).
 - Plain buttons are the original's white Windows 11 buttons: `WinButton`, `PlainButton` and `WhiteButton` share
   `WindowsButtonTemplate` (its `BorderThickness` is the room round the drawn button). Check boxes and radio buttons get their
   Windows 11 look from the unkeyed styles in the theme, so give them no style of their own; a `DataGridCheckBoxColumn` needs

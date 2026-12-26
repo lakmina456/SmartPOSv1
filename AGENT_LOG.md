@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-129.
+Last updated: 2026-12-26, E-130.
 
 - **Statements measured on the live original (E-129):** Profit And Loss, Balance Sheet and Trial Balance follow its rules, a group opens its accounts, Stock Transactions opens unfiltered. D2-066 stays BUILT_UNPROVEN: Select Company filters nothing yet.
 - **All trees have the original's classic look (E-119):** `WinTree` with a replaceable `TreeIcon`.
@@ -134,7 +134,7 @@ Last updated: 2026-12-26, E-129.
 
 - **Statements (E-129):** Select Company filters nothing. The places of Capital Account and Indirect Incomes are assumed.
 - **Stock Transactions (E-129):** in the original the filters run over the full width and the category pane starts below them; in SmartPOS the pane starts at the top and is too narrow for its tiles.
-- **LIVE-G07:** lists with fixed column widths still cut names, barcodes and dates; Set-Up page 4 lists and the pickers are not checked.
+- **LIVE-G07 (after E-130):** pages that call `AddColumn` (Customers, Suppliers, Employees, Price Lists, Collections ...) and Estimates (`EstimateManagerView`) keep fixed widths and still cut text. The pickers and the hidden modules' lists were not looked at.
 - **Trees (E-119, E-120):** the type level of Stock and Sales Invoice Quantity Drill Down is not confirmed in the original. The tree
   pane of Stock Transactions is not restyled (the original's picture shows it empty). Access Rights > Functionalities is a list without
   the original's dotted lines.
@@ -256,6 +256,15 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-130  2026-12-26  Claude Code (Opus 5.6)  Every TablePageSpec list sizes its columns to their content (LIVE-G07, part)
+- **Original:** not started. Read from the full-screen pictures 0140, 0144, 0156, 0157, 0216, 0218, 0219 and 0220: columns fit their content, "Yes" stands left, the last column takes the free width.
+- **Done:** `TablePageSpec.AutoSize` is the default (18 pt, header as high as its captions); the fixed widths are gone from `Col(...)`. A fill column in `GridAutoSize` is never
+  narrower than its content needs, which also counts for Transfer Cash and the statements.
+- **Checked on a database copy:** build 0/0; 15 pages opened on Set-Up pages 2 to 4, 14 of them spec lists without cut text (`live_parity/LIVE-G07/E130/`). The From after To box of the
+  statements (open in E-129) shows the original's words. Copy dropped, connection.json put back, SmartPOS stopped.
+- **Not checked:** the lists of `HiddenModuleSpecs.cs`, picker windows, sorting by a click on a header, Transfer Cash after the fill change, lists with many hundred rows (speed).
+  The posting probe was not run again: no posting code changed after E-129.
 
 ### E-129  2026-12-26  Claude Code (Opus 5.6)  Statements measured on the live original, accounts behind a group, Stock Transactions dates (D2-066, part)
 - **Original:** started with the user's approval, Balance Sheet and Stock Transactions opened with one real double-click each, only viewed, nothing saved, no setting changed, closed again.

@@ -65,7 +65,6 @@ public static class GridAutoSize
         for (var i = 0; i < columns.Count; i++)
         {
             if (columns[i].HeaderOnly) grid.Columns[i].AutoSizeMode = WinForms.DataGridViewAutoSizeColumnMode.ColumnHeader;
-            if (columns[i].Fill) grid.Columns[i].AutoSizeMode = WinForms.DataGridViewAutoSizeColumnMode.Fill;
             if (!columns[i].Sortable) grid.Columns[i].SortMode = WinForms.DataGridViewColumnSortMode.NotSortable;
             if (columns[i].FixedWidth is { } fixedWidth)
             {
@@ -74,6 +73,14 @@ public static class GridAutoSize
             }
         }
         foreach (var row in rows) grid.Rows.Add(row.Cast<object>().ToArray());
+        // Only now, with its content known: a fill column takes the free width, but never less than its content needs.
+        var needed = grid.Columns.Cast<WinForms.DataGridViewColumn>().Select(c => c.Width).ToArray();
+        for (var i = 0; i < columns.Count; i++)
+        {
+            if (!columns[i].Fill) continue;
+            grid.Columns[i].MinimumWidth = needed[i];
+            grid.Columns[i].AutoSizeMode = WinForms.DataGridViewAutoSizeColumnMode.Fill;
+        }
 
         var scale = grid.DeviceDpi / 96.0;
         return new Result(

@@ -97,11 +97,11 @@ public static class HiddenModuleSpecs
             })
             .Tile("cu_ledger", "Gift Card Transactions", needsRow: true, run: (v, r) => HiddenModuleForms.GiftCardTransactions(v, r!))
             .Tile("sim_print", "Print Gift Card", needsRow: true);
-        s.Col("Gift Card Number", "GiftCardNumber", 130).Col("Item Name", "ItemName", 150)
-            .Col("Gift Card Amount", "GiftCardAmount", 110, CellKind.Number, "N2").Col("Gift Card Balance", "GiftCardBalance", 110, CellKind.Number, "N2")
-            .Col("Issue Date", "GiftCardIssueDate", 130, format: DT).Col("Expiry Date", "GiftCardExpiryDate", 90, format: D)
-            .Col("Status", "StatusText", 80).Col("Is Locked", "IsLocked", 70, CellKind.Center)
-            .Col("Business Location", "BusinessLocation", 150).Col("Invoice Number", "InvoiceIdNumber", 110);
+        s.Col("Gift Card Number", "GiftCardNumber").Col("Item Name", "ItemName")
+            .Col("Gift Card Amount", "GiftCardAmount", CellKind.Number, "N2").Col("Gift Card Balance", "GiftCardBalance", CellKind.Number, "N2")
+            .Col("Issue Date", "GiftCardIssueDate", format: DT).Col("Expiry Date", "GiftCardExpiryDate", format: D)
+            .Col("Status", "StatusText").Col("Is Locked", "IsLocked", CellKind.Center)
+            .Col("Business Location", "BusinessLocation").Col("Invoice Number", "InvoiceIdNumber");
         s.Radio("All", null, on: true).Radio("Active", r => r.Text("StatusText") == "Active").Radio("Expired", r => r.Text("StatusText") == "Expired")
             .Radio("Locked", r => r.Flag("IsLocked")).Radio("Used Up", r => r.Text("StatusText") == "Used Up");
         s.DateRange = ("GiftCardIssueDate", "Show In Date Range");
@@ -125,13 +125,13 @@ public static class HiddenModuleSpecs
             .Tile("rp_deactivate", "Deactivate Coupon", needsRow: true, run: (v, r) => SetStatus(v, r!, "CouponStatus", "Inactive", "Deactivated"))
             .Tile("sim_print", "Print Coupon", needsRow: true);
         var offers = store.Table("offers").Select(o => o.Text("OfferName")).ToList();
-        s.Col("Coupon Number", "CouponNumber", 110).Col("Coupon Name", "CouponName", 160, required: true).Col("Description", "Description", 200)
-            .Col("Created On", "CouponCreationDate", 90, format: D, edit: DetailKind.Date)
-            .Col("Status", "CouponStatus", 80, options: ["Active", "Inactive", "Used"], def: "Active")
-            .Col("Allowed Use Count", "AllowedUseCount", 100, CellKind.Number, def: 1m)
-            .Col("Used Count", "ActualUsedCount", 80, CellKind.Number, edit: null, def: 0m)
-            .Col("Offer", "OfferName", 170, options: offers)
-            .Col("For Customer", "CustomerName", 150, options: CustomerNames(store));
+        s.Col("Coupon Number", "CouponNumber").Col("Coupon Name", "CouponName", required: true).Col("Description", "Description")
+            .Col("Created On", "CouponCreationDate", format: D, edit: DetailKind.Date)
+            .Col("Status", "CouponStatus", options: ["Active", "Inactive", "Used"], def: "Active")
+            .Col("Allowed Use Count", "AllowedUseCount", CellKind.Number, def: 1m)
+            .Col("Used Count", "ActualUsedCount", CellKind.Number, edit: null, def: 0m)
+            .Col("Offer", "OfferName", options: offers)
+            .Col("For Customer", "CustomerName", options: CustomerNames(store));
         s.AutoNumber = ("CouponNumber", _ => "CPN");
         s.OnNew = (_, r) => r["CouponCreationDate"] = DateTime.Today;
         s.Radio("All", null, on: true).Radio("Active", r => r.Text("CouponStatus") == "Active").Radio("Inactive", r => r.Text("CouponStatus") == "Inactive")
@@ -166,10 +166,10 @@ public static class HiddenModuleSpecs
             .Tile("cu_loyalty_check", "Check Loyalty Points", run: (v, _) => HiddenModuleForms.CheckLoyaltyPoints(v))
             .Tile("rp_activate", "Activate Loyalty Setting", needsRow: true, run: (v, r) => { r!["IsActive"] = true; })
             .Tile("rp_deactivate", "Deactivate Loyalty Setting", needsRow: true, run: (v, r) => { r!["IsActive"] = false; });
-        s.Col("Loyalty Setting Name", "Name", 170).Col("Is Default", "IsDefault", 70, CellKind.Center).Col("Is Active", "IsActive", 70, CellKind.Center)
-            .Col("Start Date", "StartDate", 90, format: D).Col("End Date", "EndDate", 90, format: D)
-            .Col("Referral Points", "ReferalPoints", 90, CellKind.Number).Col("Preference Weightage", "PreferenceWeightage", 110, CellKind.Number)
-            .Col("Customer Groups", "CustomerGroups", 130).Col("Ranges", "RangeText", 260);
+        s.Col("Loyalty Setting Name", "Name").Col("Is Default", "IsDefault", CellKind.Center).Col("Is Active", "IsActive", CellKind.Center)
+            .Col("Start Date", "StartDate", format: D).Col("End Date", "EndDate", format: D)
+            .Col("Referral Points", "ReferalPoints", CellKind.Number).Col("Preference Weightage", "PreferenceWeightage", CellKind.Number)
+            .Col("Customer Groups", "CustomerGroups").Col("Ranges", "RangeText");
         s.Radio("All", null, on: true).Radio("Active", r => r.Flag("IsActive")).Radio("Inactive", r => !r.Flag("IsActive"));
         s.CustomForm = HiddenModuleForms.LoyaltySetting;
         s.CannotDelete = r => r.Flag("IsDefault") ? $"{r.Text("Name")} is the default loyalty setting. Make another one the default first." : null;
@@ -189,13 +189,13 @@ public static class HiddenModuleSpecs
             MessageWindow.ShowInfo(v.Owner, "Round Offs", $"Invoice round off is {v.Store.Settings.Get("inv.round_off", "0.01")} and document round off is "
                 + $"{v.Store.Settings.Get("gen.doc_round_off", "0.01")}. Change them in Settings > Invoice and Settings > General."));
         var parties = CustomerNames(store).Concat(store.Suppliers.Select(x => x.Name)).Concat(store.EmployeeNames).Distinct().ToList();
-        s.Col("Date", "Date", 130, format: DT, edit: DetailKind.Date, required: true)
-            .Col("Amount", "Amount", 90, CellKind.Number, "N2", required: true)
-            .Col("Narration", "NarrationText", 260, edit: DetailKind.Multiline)
-            .Col("Party Type", "PartyType", 90, options: ["Customer", "Supplier", "Employee"])
-            .Col("Party Name", "PartyName", 170, options: parties)
-            .Col("Document Number", "DocumentNumber", 120)
-            .Col("Source", "Source", 100, edit: null, def: "Manual");
+        s.Col("Date", "Date", format: DT, edit: DetailKind.Date, required: true)
+            .Col("Amount", "Amount", CellKind.Number, "N2", required: true)
+            .Col("Narration", "NarrationText", edit: DetailKind.Multiline)
+            .Col("Party Type", "PartyType", options: ["Customer", "Supplier", "Employee"])
+            .Col("Party Name", "PartyName", options: parties)
+            .Col("Document Number", "DocumentNumber")
+            .Col("Source", "Source", edit: null, def: "Manual");
         s.OnNew = (_, r) => r["Date"] = DateTime.Now;
         s.Radio("All", null, on: true).Radio("Manual", r => r.Text("Source") == "Manual").Radio("GRN", r => r.Text("Source") == "GRN")
             .Radio("Sales Return", r => r.Text("Source") == "Sales Return");
@@ -221,8 +221,8 @@ public static class HiddenModuleSpecs
                  new ReportColumn("Issued On", "[IssuedOn]", 120, Format: DT), new ReportColumn("Expiry Date", "[ExpiryDate]", 90, Format: D),
                  new ReportColumn("Grand Total", "[GrandTotal]", 90, true, "N2"), new ReportColumn("Status", "[Status]", 80)],
                 v.Store.HiddenTable(T.SoldPackages).ToList()));
-        s.Col("Package Search Code", "PackageSearchCode", 120).Col("Package Name", "Name", 200).Col("Sales Price", "SalesPrice", 100, CellKind.Number, "N2")
-            .Col("Expire In Days", "ExpireInDays", 90, CellKind.Number).Col("Is Active", "IsActive", 70, CellKind.Center).Col("Items", "ItemCount", 60, CellKind.Number);
+        s.Col("Package Search Code", "PackageSearchCode").Col("Package Name", "Name").Col("Sales Price", "SalesPrice", CellKind.Number, "N2")
+            .Col("Expire In Days", "ExpireInDays", CellKind.Number).Col("Is Active", "IsActive", CellKind.Center).Col("Items", "ItemCount", CellKind.Number);
         s.Radio("All", null, on: true).Radio("Active", r => r.Flag("IsActive")).Radio("Inactive", r => !r.Flag("IsActive"));
         var doc = new DocSpec
         {
@@ -250,9 +250,9 @@ public static class HiddenModuleSpecs
         var s = Sourced(T.ExchangeItems, "Exchange Items", "Exchange Item");
         s.Tile("im_add", "Add Exchange Item (Insert)", TileAction.Add).Tile("sim_view", "View Exchange Item (Enter)", TileAction.View, true)
             .Tile("sim_delete", "Delete Exchange Item (Delete)", TileAction.Delete, true).Gap().Tile("sim_print", "Print Exchange Item", needsRow: true);
-        s.Col("Exchange Number", "ExchangePurchaseNumber", 120).Col("Date", "Date", 130, format: DT).Col("Customer", "CustomerName", 160)
-            .Col("Total Amount", "TotalAmount", 100, CellKind.Number, "N2").Col("Pending Amount", "PendingAmount", 100, CellKind.Number, "N2")
-            .Col("Payment Status", "PaymentStatus", 100).Col("Warehouse", "Warehouse", 130).Col("Business Location", "BusinessLocation", 150);
+        s.Col("Exchange Number", "ExchangePurchaseNumber").Col("Date", "Date", format: DT).Col("Customer", "CustomerName")
+            .Col("Total Amount", "TotalAmount", CellKind.Number, "N2").Col("Pending Amount", "PendingAmount", CellKind.Number, "N2")
+            .Col("Payment Status", "PaymentStatus").Col("Warehouse", "Warehouse").Col("Business Location", "BusinessLocation");
         s.AutoNumber = ("ExchangePurchaseNumber", st => $"{st.Locations[0].DocumentPrefix}-EX");
         s.OnNew = (v, r) => { r["Date"] = DateTime.Now; r["Warehouse"] = v.Store.Catalog.DefaultWarehouse; r["BusinessLocation"] = v.Location.ShopName; };
         s.Radio("All", null, on: true).Radio("Pending", r => r.Number("PendingAmount") > 0).Radio("Used", r => r.Number("PendingAmount") == 0);
@@ -290,11 +290,11 @@ public static class HiddenModuleSpecs
     {
         var s = Sourced(T.FinanceAgencies, "Finance Agencies", "Finance Agency");
         s.Std();
-        s.Col("Name", "Name", 180, required: true).Col("Created On", "AgencyCreationDate", 90, format: D, edit: DetailKind.Date)
-            .Col("Credit Limit", "CreditLimit", 100, CellKind.Number, "N2").Col("Processing Fee %", "ProcessingFeePercent", 100, CellKind.Number)
-            .Col("Consider Credit Limit", "IsConsiderCreditLimit", 110, CellKind.Center, edit: DetailKind.Check)
-            .Col("Tax Number", "GSTNumber", 110).Col("E-Commerce Vendor", "IsECommereceVendor", 100, CellKind.Center, edit: DetailKind.Check)
-            .Col("Address", "Address", 200, edit: DetailKind.Multiline).Col("Description", "Description", 200, edit: DetailKind.Multiline);
+        s.Col("Name", "Name", required: true).Col("Created On", "AgencyCreationDate", format: D, edit: DetailKind.Date)
+            .Col("Credit Limit", "CreditLimit", CellKind.Number, "N2").Col("Processing Fee %", "ProcessingFeePercent", CellKind.Number)
+            .Col("Consider Credit Limit", "IsConsiderCreditLimit", CellKind.Center, edit: DetailKind.Check)
+            .Col("Tax Number", "GSTNumber").Col("E-Commerce Vendor", "IsECommereceVendor", CellKind.Center, edit: DetailKind.Check)
+            .Col("Address", "Address", edit: DetailKind.Multiline).Col("Description", "Description", edit: DetailKind.Multiline);
         s.OnNew = (_, r) => r["AgencyCreationDate"] = DateTime.Today;
         s.Validate = r =>
         {
@@ -321,11 +321,11 @@ public static class HiddenModuleSpecs
                         decimal.TryParse(f.Current("Pending"), out var p) ? p : 0).ToString("N2")) })], acceptText: "Close") { Owner = v.Owner };
             form.ShowDialog();
         });
-        s.Col("Penalty Name", "PenaltyName", 180, required: true).Col("Payment Term Days", "PaymentTermDays", 110, CellKind.Number)
-            .Col("Penalty Interest %", "PenaltyInterest", 110, CellKind.Number).Col("Interest Period", "InterestPeriod", 90, CellKind.Number, def: 1m)
-            .Col("Period Segment", "InterestPeriodSegment", 100, options: ["Days", "Months", "Years"], def: "Months")
-            .Col("Compound Interest", "IsCompoundInterest", 100, CellKind.Center, edit: DetailKind.Check)
-            .Col("Customer Groups", "CustomerGroups", 160, options: store.CustomerGroups.Select(g => g.Name).ToList());
+        s.Col("Penalty Name", "PenaltyName", required: true).Col("Payment Term Days", "PaymentTermDays", CellKind.Number)
+            .Col("Penalty Interest %", "PenaltyInterest", CellKind.Number).Col("Interest Period", "InterestPeriod", CellKind.Number, def: 1m)
+            .Col("Period Segment", "InterestPeriodSegment", options: ["Days", "Months", "Years"], def: "Months")
+            .Col("Compound Interest", "IsCompoundInterest", CellKind.Center, edit: DetailKind.Check)
+            .Col("Customer Groups", "CustomerGroups", options: store.CustomerGroups.Select(g => g.Name).ToList());
         s.Validate = r =>
         {
             if (r.Number("PenaltyInterest") is < 0 or > 100) return "Penalty Interest % must be from 0 to 100.";
@@ -361,9 +361,9 @@ public static class HiddenModuleSpecs
                 r["CancellationReason"] = reason;
                 SetStatus(v, r, "Status", "Cancelled", "Cancelled");
             });
-        s.Col("Appointment Number", "AppointmentNumber", 120).Col("Title", "AppointmentTitle", 170).Col("Customer", "CustomerName", 150)
-            .Col("Employee", "Employee", 130).Col("Start", "StartDateTime", 130, format: DT).Col("End", "EndDateTime", 130, format: DT)
-            .Col("Duration", "Duration", 60, CellKind.Center).Col("Status", "Status", 80).Col("Note", "Note", 160);
+        s.Col("Appointment Number", "AppointmentNumber").Col("Title", "AppointmentTitle").Col("Customer", "CustomerName")
+            .Col("Employee", "Employee").Col("Start", "StartDateTime", format: DT).Col("End", "EndDateTime", format: DT)
+            .Col("Duration", "Duration", CellKind.Center).Col("Status", "Status").Col("Note", "Note");
         s.AutoNumber = ("AppointmentNumber", _ => "AP");
         s.Radio("All", null).Radio("Scheduled", r => r.Text("Status") == "Scheduled", on: true).Radio("Completed", r => r.Text("Status") == "Completed")
             .Radio("Cancelled", r => r.Text("Status") == "Cancelled").Radio("No Show", r => r.Text("Status") == "No Show");
@@ -387,10 +387,10 @@ public static class HiddenModuleSpecs
             {
                 r!["IsReserved"] = false; r["IsOccupied"] = false; r["CustomerName"] = ""; r["ReservationDate"] = null;
             });
-        s.Col("Table Number", "TableNumber", 100, required: true).Col("No Of Chairs", "NoOfChairs", 90, CellKind.Number, def: 4m)
-            .Col("Is Occupied", "IsOccupied", 80, CellKind.Center, edit: null).Col("Is Reserved", "IsReserved", 80, CellKind.Center, edit: null)
-            .Col("Customer", "CustomerName", 150, edit: null).Col("Reservation Date", "ReservationDate", 130, format: DT, edit: null)
-            .Col("Business Location", "BusinessLocation", 160, options: LocationNames(store)).Col("Note", "Note", 160);
+        s.Col("Table Number", "TableNumber", required: true).Col("No Of Chairs", "NoOfChairs", CellKind.Number, def: 4m)
+            .Col("Is Occupied", "IsOccupied", CellKind.Center, edit: null).Col("Is Reserved", "IsReserved", CellKind.Center, edit: null)
+            .Col("Customer", "CustomerName", edit: null).Col("Reservation Date", "ReservationDate", format: DT, edit: null)
+            .Col("Business Location", "BusinessLocation", options: LocationNames(store)).Col("Note", "Note");
         s.OnNew = (v, r) => { r["BusinessLocation"] = v.Location.ShopName; r["IsOccupied"] = false; r["IsReserved"] = false; };
         s.Radio("All", null, on: true).Radio("Free", r => !r.Flag("IsOccupied") && !r.Flag("IsReserved")).Radio("Occupied", r => r.Flag("IsOccupied"))
             .Radio("Reserved", r => r.Flag("IsReserved"));
@@ -411,8 +411,8 @@ public static class HiddenModuleSpecs
     {
         var s = Sourced(T.CustomerReceipts, "Customer Receipts", "Customer Receipt");
         s.Std().Gap().Tile("sim_print", "Print Customer Receipt", needsRow: true);
-        s.Col("Document Number", "DocumentNumber", 120).Col("Date", "Date", 130, format: DT).Col("Customer", "CustomerName", 170)
-            .Col("Items", "ItemCount", 60, CellKind.Number).Col("Business Location", "BusinessLocation", 160).Col("Creator", "Creator", 90).Col("Note", "Note", 200);
+        s.Col("Document Number", "DocumentNumber").Col("Date", "Date", format: DT).Col("Customer", "CustomerName")
+            .Col("Items", "ItemCount", CellKind.Number).Col("Business Location", "BusinessLocation").Col("Creator", "Creator").Col("Note", "Note");
         s.AutoNumber = ("DocumentNumber", st => $"{st.Locations[0].DocumentPrefix}-CR");
         s.OnNew = (v, r) => { r["Date"] = DateTime.Now; r["BusinessLocation"] = v.Location.ShopName; r["Creator"] = "Admin"; };
         s.DateRange = ("Date", "Show In Date Range");
@@ -441,9 +441,9 @@ public static class HiddenModuleSpecs
         s.Std().Gap()
             .Tile("sim_delivered", "Mark Make Plan Done", needsRow: true, run: (v, r) => SetStatus(v, r!, "Status", "Done", "Marked Done"))
             .Tile("sim_print", "Print Make Plan", needsRow: true);
-        s.Col("Make Plan Number", "MakePlanNumber", 120).Col("Date", "Date", 130, format: DT).Col("Customer", "CustomerName", 150)
-            .Col("Warehouse", "Warehouse", 130).Col("Made By", "MadeBy", 120).Col("Status", "Status", 80)
-            .Col("Total Item Qty", "TotalItemQty", 90, CellKind.Number).Col("Note", "Note", 160);
+        s.Col("Make Plan Number", "MakePlanNumber").Col("Date", "Date", format: DT).Col("Customer", "CustomerName")
+            .Col("Warehouse", "Warehouse").Col("Made By", "MadeBy").Col("Status", "Status")
+            .Col("Total Item Qty", "TotalItemQty", CellKind.Number).Col("Note", "Note");
         s.AutoNumber = ("MakePlanNumber", st => $"{st.Locations[0].DocumentPrefix}-MP");
         s.OnNew = (v, r) => { r["Date"] = DateTime.Now; r["Warehouse"] = v.Store.Catalog.DefaultWarehouse; r["Status"] = "Planned"; };
         s.Radio("All", null, on: true).Radio("Planned", r => r.Text("Status") == "Planned").Radio("In Progress", r => r.Text("Status") == "In Progress")
@@ -470,9 +470,9 @@ public static class HiddenModuleSpecs
     {
         var s = Sourced(T.CustomerItems, "Customer Items", "Customer Item");
         s.Std();
-        s.Col("Item Code", "ItemCode", 100).Col("Name", "Name", 180, required: true).Col("Customer", "CustomerName", 160, required: true, options: CustomerNames(store))
-            .Col("Description", "Description", 200, edit: DetailKind.Multiline).Col("Instruction", "Instruction", 200, edit: DetailKind.Multiline)
-            .Col("Applied Item", "AppliedItem", 160, options: store.Catalog.All().Select(p => p.Name).ToList());
+        s.Col("Item Code", "ItemCode").Col("Name", "Name", required: true).Col("Customer", "CustomerName", required: true, options: CustomerNames(store))
+            .Col("Description", "Description", edit: DetailKind.Multiline).Col("Instruction", "Instruction", edit: DetailKind.Multiline)
+            .Col("Applied Item", "AppliedItem", options: store.Catalog.All().Select(p => p.Name).ToList());
         s.AutoNumber = ("ItemCode", _ => "CI");
         s.Validate = r => IsCustomer(Store, r.Text("CustomerName")) ? null : $"{r.Text("CustomerName")} is not a customer.";
         s.CannotDelete = r => Store.HiddenTable(T.CustomerReceipts).Any(c => (c.Raw("Lines") as List<DocLine> ?? []).Any(l => l.ItemCode == r.Text("ItemCode")))
@@ -484,7 +484,7 @@ public static class HiddenModuleSpecs
     {
         var s = Sourced(T.WishLists, "Wish Lists", "Wish List");
         s.Std();
-        s.Col("Name", "Name", 200).Col("Customer", "CustomerName", 180).Col("Items", "ItemCount", 60, CellKind.Number).Col("Total Value", "TotalValue", 100, CellKind.Number, "N2");
+        s.Col("Name", "Name").Col("Customer", "CustomerName").Col("Items", "ItemCount", CellKind.Number).Col("Total Value", "TotalValue", CellKind.Number, "N2");
         s.Source = st =>
         {
             foreach (var r in st.HiddenTable(T.WishLists))
@@ -521,10 +521,10 @@ public static class HiddenModuleSpecs
                 if (!MessageWindow.Confirm(v.Owner, "Make & Break", $"Cancel {r.Text("DocID")}? The stock it moved is put back.")) return;
                 v.Store.CancelMakeBreak(r, DateTime.Now);
             });
-        s.Col("Doc ID", "DocID", 110, readOnly: true).Col("Type", "Type", 60, readOnly: true).Col("Date", "Date", 130, format: DT, readOnly: true)
-            .Col("Item Name", "ItemName", 200, readOnly: true).Col("Quantity", "Quantity", 70, CellKind.Number, readOnly: true)
-            .Col("Warehouse", "Warehouse", 130, readOnly: true).Col("Made By", "MadeBy", 120, readOnly: true).Col("Invoice Number", "InvoiceIdNumber", 110, readOnly: true)
-            .Col("Is Cancelled", "IsCancelled", 80, CellKind.Center, edit: DetailKind.Check, readOnly: true).Col("Note", "Note", 160, readOnly: true);
+        s.Col("Doc ID", "DocID", readOnly: true).Col("Type", "Type", readOnly: true).Col("Date", "Date", format: DT, readOnly: true)
+            .Col("Item Name", "ItemName", readOnly: true).Col("Quantity", "Quantity", CellKind.Number, readOnly: true)
+            .Col("Warehouse", "Warehouse", readOnly: true).Col("Made By", "MadeBy", readOnly: true).Col("Invoice Number", "InvoiceIdNumber", readOnly: true)
+            .Col("Is Cancelled", "IsCancelled", CellKind.Center, edit: DetailKind.Check, readOnly: true).Col("Note", "Note", readOnly: true);
         s.Radio("All", null, on: true).Radio("Make", r => r.Text("Type") == "Make").Radio("Break", r => r.Text("Type") == "Break").Radio("Cancelled", r => r.Flag("IsCancelled"));
         s.DateRange = ("Date", "Show In Date Range");
         return s;
@@ -534,10 +534,9 @@ public static class HiddenModuleSpecs
     {
         var s = Sourced(T.Notes, "Notes", "Note");
         s.Std();
-        s.Col("Date", "NoteCreationDate", 140, format: DT, edit: null).Col("Note", "NoteText", 480, edit: DetailKind.Multiline, required: true).Col("Login", "Login", 90, edit: null);
+        s.Col("Date", "NoteCreationDate", format: DT, edit: null).Col("Note", "NoteText", edit: DetailKind.Multiline, required: true).Col("Login", "Login", edit: null);
         s.OnNew = (_, r) => { r["NoteCreationDate"] = DateTime.Now; r["Login"] = "Admin"; };
         s.DateRange = ("NoteCreationDate", "Show In Date Range");
-        s.Lines = 3;
         return s;
     }
 
@@ -549,10 +548,10 @@ public static class HiddenModuleSpecs
             .Tile("sim_delete", "Delete Label (Delete)", TileAction.Delete, true).Gap()
             .Tile("sim_missing", "Find Missing Label Numbers", run: (v, _) => HiddenModuleForms.MissingLabels(v))
             .Tile("im_label", "Print Label", needsRow: true);
-        s.Col("Label Number", "LabelNumber", 120, readOnly: true).Col("Item Name", "ItemName", 220, readOnly: true)
-            .Col("Warehouse", "Warehouse", 130, options: WarehouseNames(store)).Col("Status", "LabelStatus", 90, options: ["In Stock", "Sold", "Returned", "Damaged"])
-            .Col("Created On", "LabelCreationDate", 130, format: DT, edit: null).Col("Created Manually", "IsCreatedManually", 100, CellKind.Center, edit: null)
-            .Col("Created At Invoice", "IsCreatedAtTheTimeOfInvoice", 110, CellKind.Center, edit: null);
+        s.Col("Label Number", "LabelNumber", readOnly: true).Col("Item Name", "ItemName", readOnly: true)
+            .Col("Warehouse", "Warehouse", options: WarehouseNames(store)).Col("Status", "LabelStatus", options: ["In Stock", "Sold", "Returned", "Damaged"])
+            .Col("Created On", "LabelCreationDate", format: DT, edit: null).Col("Created Manually", "IsCreatedManually", CellKind.Center, edit: null)
+            .Col("Created At Invoice", "IsCreatedAtTheTimeOfInvoice", CellKind.Center, edit: null);
         s.Radio("All", null, on: true).Radio("In Stock", r => r.Text("LabelStatus") == "In Stock").Radio("Sold", r => r.Text("LabelStatus") == "Sold");
         s.CannotDelete = r => r.Text("LabelStatus") == "Sold" ? $"Label {r.Text("LabelNumber")} is sold, so it cannot be deleted." : null;
         s.Help = "Enter : View\nDelete : Delete\nCtrl+F : Search\nF3 : Next match";
@@ -573,11 +572,11 @@ public static class HiddenModuleSpecs
                 v.Store.EndCrSession(r, register, "", DateTime.Now);
             })
             .Tile("sim_view", "View Session (Enter)", TileAction.View, true);
-        s.Col("Session Number", "SessionNumber", 110, readOnly: true).Col("Cash Register", "CashRegister", 160, readOnly: true)
-            .Col("Employee", "Employee", 130, readOnly: true).Col("Opening Amount", "SessionOpeningAmount", 100, CellKind.Number, "N2", readOnly: true)
-            .Col("Start", "SessionStartDate", 130, format: DT, readOnly: true).Col("End", "SessionEndDate", 130, format: DT, readOnly: true)
-            .Col("Closing Amount", "ClosingAmount", 100, CellKind.Number, "N2", readOnly: true).Col("Status", "Status", 70, readOnly: true)
-            .Col("Business Location", "BusinessLocation", 150, readOnly: true).Col("Note", "Note", 160, readOnly: true);
+        s.Col("Session Number", "SessionNumber", readOnly: true).Col("Cash Register", "CashRegister", readOnly: true)
+            .Col("Employee", "Employee", readOnly: true).Col("Opening Amount", "SessionOpeningAmount", CellKind.Number, "N2", readOnly: true)
+            .Col("Start", "SessionStartDate", format: DT, readOnly: true).Col("End", "SessionEndDate", format: DT, readOnly: true)
+            .Col("Closing Amount", "ClosingAmount", CellKind.Number, "N2", readOnly: true).Col("Status", "Status", readOnly: true)
+            .Col("Business Location", "BusinessLocation", readOnly: true).Col("Note", "Note", readOnly: true);
         s.Radio("All", null, on: true).Radio("Open", r => r.Text("Status") == "Open").Radio("Closed", r => r.Text("Status") == "Closed");
         s.DateRange = ("SessionStartDate", "Show In Date Range");
         return s;
@@ -588,10 +587,10 @@ public static class HiddenModuleSpecs
         var s = Sourced(T.DataMovement, "Data Movement", "Data Movement");
         s.Tile("st_export", "Export Data To Another Computer").Tile("st_import", "Import Data From Another Computer")
             .Tile("sim_view", "View Data Movement (Enter)", TileAction.View, true);
-        s.Col("Movement Date", "MovementDate", 130, format: DT, readOnly: true).Col("Export / Import", "Direction", 90, readOnly: true)
-            .Col("From Computer", "FromComputer", 130, readOnly: true).Col("To Computer", "ToComputer", 130, readOnly: true)
-            .Col("From Date", "FromDate", 90, format: D, readOnly: true).Col("To Date", "ToDate", 90, format: D, readOnly: true)
-            .Col("File Name", "FileName", 180, readOnly: true).Col("Login", "ActingLogin", 80, readOnly: true).Col("Note", "Note", 160, readOnly: true);
+        s.Col("Movement Date", "MovementDate", format: DT, readOnly: true).Col("Export / Import", "Direction", readOnly: true)
+            .Col("From Computer", "FromComputer", readOnly: true).Col("To Computer", "ToComputer", readOnly: true)
+            .Col("From Date", "FromDate", format: D, readOnly: true).Col("To Date", "ToDate", format: D, readOnly: true)
+            .Col("File Name", "FileName", readOnly: true).Col("Login", "ActingLogin", readOnly: true).Col("Note", "Note", readOnly: true);
         s.Radio("All", null, on: true).Radio("Export", r => r.Text("Direction") == "Export").Radio("Import", r => r.Text("Direction") == "Import");
         s.DateRange = ("MovementDate", "Show In Date Range");
         return s;
@@ -602,10 +601,10 @@ public static class HiddenModuleSpecs
         var s = Sourced(T.TransferData, "Transfer Data", "Transfer");
         s.Tile("bp_transfer_import", "Send Data To Another Business Location").Tile("ts_receive", "Receive Data From Another Business Location")
             .Tile("sim_view", "View Transfer (Enter)", TileAction.View, true);
-        s.Col("Transfer Number", "TransferNumber", 110, readOnly: true).Col("Date", "Date", 130, format: DT, readOnly: true)
-            .Col("From Location", "FromLocation", 150, readOnly: true).Col("To Location", "ToLocation", 150, readOnly: true)
-            .Col("Data", "DataType", 120, readOnly: true).Col("Records", "RecordCount", 70, CellKind.Number, readOnly: true)
-            .Col("Status", "Status", 80, readOnly: true).Col("Note", "Note", 160, readOnly: true);
+        s.Col("Transfer Number", "TransferNumber", readOnly: true).Col("Date", "Date", format: DT, readOnly: true)
+            .Col("From Location", "FromLocation", readOnly: true).Col("To Location", "ToLocation", readOnly: true)
+            .Col("Data", "DataType", readOnly: true).Col("Records", "RecordCount", CellKind.Number, readOnly: true)
+            .Col("Status", "Status", readOnly: true).Col("Note", "Note", readOnly: true);
         s.Radio("All", null, on: true).Radio("Sent", r => r.Text("Status") == "Sent").Radio("Received", r => r.Text("Status") == "Received");
         s.DateRange = ("Date", "Show In Date Range");
         return s;
