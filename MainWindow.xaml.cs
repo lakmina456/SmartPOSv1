@@ -112,6 +112,7 @@ namespace SmartPOSv1
 
             var handled = key switch
             {
+                Key.Enter when _vm.Settings.ChangePriceOnEnter && IsIdleOnBill() => _vm.RunShortcut(Key.F3, ModifierKeys.None),
                 Key.Up when !IsSuggestionNavigation() => MoveSelection(-1),
                 Key.Down when !IsSuggestionNavigation() => MoveSelection(1),
                 _ => false,
@@ -124,6 +125,13 @@ namespace SmartPOSv1
             box.Focus();
             box.SelectAll();
         }
+
+        /// <summary>Invoice Settings > Change Price On Enter Key: Enter on the bill or on an empty entry box.</summary>
+        private bool IsIdleOnBill() =>
+            _vm.SelectedLine is not null && !_vm.IsSuggestionOpen
+            && (InvoiceGrid.IsKeyboardFocusWithin
+                || Keyboard.FocusedElement is TextBox box && box.Text.Length == 0
+                    && (box == BarcodeBox || box == ItemNameBox || box == SearchCodeBox || box == StockSearchBox));
 
         private bool IsSuggestionNavigation() =>
             _vm.IsSuggestionOpen && (ItemNameBox.IsKeyboardFocused || StockSearchBox.IsKeyboardFocused);

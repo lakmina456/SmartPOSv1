@@ -74,6 +74,12 @@ public sealed class AppSettings
     public bool ShowHsnColumn => Flag("inv.show_hsn");
     public string FirstControl => Get("inv.first_control", "Barcode");
     public string DefaultPaymentMode => Get("inv.default_payment_mode", "Cash");
+    public bool ChangePriceOnEnter => Flag("inv.price_on_enter");
+    public bool GrnDuplicateSupplierInvoiceAllowed => Get("gen.grn_duplicate_supplier_no", "True") == "True";
+    public string DefaultSalesTax => Get("gen.default_sales_tax");
+    public string DefaultPurchaseTax => Get("gen.default_purchase_tax");
+    public string DefaultSalesUnit => Get("gen.default_sales_unit") is { Length: > 0 } unit ? unit : "Qty";
+    public string DefaultPurchaseUnit => Get("gen.default_purchase_unit") is { Length: > 0 } unit ? unit : "Qty";
     public string NumpadShow => Get("gen.numpad", "none");
     public bool NumpadSevenOnTop => Get("gen.numpad_layout") == "789";
     public bool GrnChargesToSupplier => Flag("gen.grn_charges_supplier");

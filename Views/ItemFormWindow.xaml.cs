@@ -122,11 +122,11 @@ public partial class ItemFormWindow : DialogBase
         var flags = p?.Flags ?? ItemFlags.Default;
         foreach (var (flag, box) in _flagBoxes) box.IsChecked = flags.HasFlag(flag);
 
-        PurchaseTaxBox.Text = p?.PurchaseTaxName ?? "";
-        SalesTaxBox.Text = p?.SalesTaxName ?? "";
+        PurchaseTaxBox.Text = p?.PurchaseTaxName ?? _context.Store.Settings.DefaultPurchaseTax;
+        SalesTaxBox.Text = p?.SalesTaxName ?? _context.Store.Settings.DefaultSalesTax;
         IncludesTaxCheck.IsChecked = p?.PriceIncludesTax ?? true;
-        PurchaseUnitBox.Text = p?.PurchaseUnit ?? "Qty";
-        SalesUnitBox.Text = p?.Unit ?? "Qty";
+        PurchaseUnitBox.Text = p?.PurchaseUnit ?? _context.Store.Settings.DefaultPurchaseUnit;
+        SalesUnitBox.Text = p?.Unit ?? _context.Store.Settings.DefaultSalesUnit;
         UnitsPerBox.Text = (p?.SalesUnitsPerPurchaseUnit ?? 1).ToString("0.###", CultureInfo.CurrentCulture);
         PurchasePriceBox.Text = Format(p?.LastPurchasePrice ?? 0);
         SalesPriceBox.Text = Format(p?.Price ?? 0);

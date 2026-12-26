@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-151.
+Last updated: 2026-12-26, E-152.
 
 - **Keypad (E-151):** a click on any right aligned, editable TextBox opens `Views/KeypadWindow.cs` when the setting asks for it. So right align a box only when it takes a number.
 
@@ -280,6 +280,12 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-152  2026-12-26  Claude Code (Sonnet 5.6)  Four more settings act
+- **Built:** "Change Price On Enter Key" (Invoice): Enter with the bill grid or an empty Barcode, Item Name, Search Code or Stock box focused opens Change Price. "Allow Duplicate Supplier Invoice Number in GRN" (General): when off, the store refuses a saved GRN that repeats the same supplier's invoice number. Default Sales Tax, Default Purchase Tax, Default Sales Unit and Default Purchase Unit fill a new item.
+- **Own decisions:** which boxes Enter acts in; the duplicate check covers saved GRNs only, not held or draft ones.
+- **Checked (verified):** build 0 errors, 0 warnings; `tools/posting-probe` on a copy ALL PASS, 845; on screen on a copy: Enter on the empty Barcode box opened Change Price, and a new item showed the default taxes and sales unit.
+- **Not checked:** Enter from the grid or the other boxes, the duplicate message on the GRN screen, the default purchase unit. The original was not started.
 
 ### E-151  2026-12-26  Claude Code (Sonnet 5.6)  On Screen Numpad Keyboard (tutorial D664, D2-013)
 - **Built:** General Settings > Application > On Screen Numpad Keyboard now acts. A click or touch on a number box opens "Keypad" (digits, decimal point, Backspace, Del, Clear, arrows, Settings, Done); "Keypad Settings" changes the layout (1-2-3 or 7-8-9 on top, `gen.numpad_layout`) and when it shows. The default, "Show When Keyboard is Not Connected", asks Windows for its keyboards.

@@ -47,6 +47,11 @@ public sealed partial class StoreData
     {
         if (grn.PaymentDiscount < 0 || grn.PaymentDiscount > 0 && grn.GrandTotal < 0)
             throw new InvalidOperationException("The discount amount cannot be below zero or more than the amount to pay.");
+        if (grn.Status == GrnStatus.Saved && !Settings.GrnDuplicateSupplierInvoiceAllowed && grn.SupplierInvoiceNumber.Length > 0
+            && Grns.FirstOrDefault(g => g.Status == GrnStatus.Saved && g.Number != grn.Number
+                && g.SupplierName.Equals(grn.SupplierName, StringComparison.OrdinalIgnoreCase)
+                && g.SupplierInvoiceNumber.Equals(grn.SupplierInvoiceNumber, StringComparison.OrdinalIgnoreCase)) is { } same)
+            throw new InvalidOperationException($"Supplier invoice number {grn.SupplierInvoiceNumber} is already on {same.Number}.");
         var location = LocationNamed(grn.BusinessLocation);
         var existing = Grns.FirstOrDefault(g => g.Number == grn.Number);
         if (existing is { Status: GrnStatus.Saved })

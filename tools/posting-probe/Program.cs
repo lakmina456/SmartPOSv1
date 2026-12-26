@@ -279,6 +279,31 @@ MatchesRestart("GRNs with charges", store);
 foreach (var carried in new[] { paidCash, applied, notPaid, inTotal }) store.DeleteGrn(carried, catalog);
 MatchesRestart("Delete the GRNs with charges", store);
 
+// General Settings "Allow Duplicate Supplier Invoice Number in GRN" off: the same supplier's number is taken once.
+store.ChangeSettings([new("gen.grn_duplicate_supplier_no", "False")]);
+Grn Numbered(string invoiceNumber)
+{
+    var basis = NewGrn(store, GrnStatus.Saved, false, ("T00071", 1));
+    var grn = new Grn
+    {
+        Number = basis.Number, Date = basis.Date, ReceivedOn = basis.ReceivedOn, BusinessLocation = basis.BusinessLocation,
+        Warehouse = basis.Warehouse, Supplier = basis.Supplier, Status = basis.Status,
+        Lines = basis.Lines, SupplierInvoiceNumber = invoiceNumber,
+    };
+    return store.SaveGrn(grn, catalog, null);
+}
+var firstNumbered = Numbered("PROBE-77");
+var sameNumber = "";
+try { Numbered("probe-77"); }
+catch (InvalidOperationException ex) { sameNumber = ex.Message; }
+Check("GRN: a supplier's invoice number is refused the second time", sameNumber.Contains(firstNumbered.Number) && Load().Grns.Count == store.Grns.Count);
+store.ChangeSettings([new("gen.grn_duplicate_supplier_no", "True")]);
+var secondNumbered = Numbered("PROBE-77");
+Check("GRN: allowed again when the setting is on", store.Grns.Contains(secondNumbered));
+store.DeleteGrn(secondNumbered, catalog);
+store.DeleteGrn(firstNumbered, catalog);
+MatchesRestart("Delete the numbered GRNs", store);
+
 // A GRN on credit, paid later from the second register: deleting it gives the cash back to that register.
 var credit = store.SaveGrn(NewGrn(store, GrnStatus.Saved, false, ("T00076", 2)), catalog, null);
 var secondCash = second.Cash;
