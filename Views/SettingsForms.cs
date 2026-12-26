@@ -692,7 +692,25 @@ public sealed class SettingsFormWindow : DialogBase
             foreach (var (k, v) in _values) _parent.SetValue(k, v);
         else if (_values.Count > 0)
         {
-            try { _store.ChangeSettings(_values); }
+            // Code Format > Invoice with another Document Prefix restarts the invoice numbers (tutorial D570).
+            string? letters = null;
+            if (_values.ContainsKey("code.prefix") && Value("code.type") is "Invoice" or "Sales Invoice")
+            {
+                letters = Value("code.prefix").Trim().Trim('-');
+                if (letters.Length is 0 or > 6 || !letters.All(char.IsAsciiLetter))
+                {
+                    MessageWindow.ShowInfo(this, "Error", "The Document Prefix of an invoice is 1 to 6 letters.");
+                    return;
+                }
+                if (letters.Equals(_store.Settings.InvoiceLetters, StringComparison.OrdinalIgnoreCase)) letters = null;
+                else if (!MessageWindow.Confirm(this, "Code Format",
+                    $"Invoice numbers will start again under the new prefix, as {_store.Locations[0].DocumentPrefix}-{letters}00001. Do you want to continue?")) return;
+            }
+            try
+            {
+                _store.ChangeSettings(_values);
+                if (letters is not null) _store.RestartInvoiceNumbers(letters);
+            }
             catch (InvalidOperationException ex)
             {
                 MessageWindow.ShowInfo(this, "Error", ex.Message);

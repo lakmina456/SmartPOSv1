@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-27, E-166.
+Last updated: 2026-12-27, E-167.
 
 - **Edit Sales Invoice (E-158):** save an edited bill only through `StoreData.ReplaceInvoice`. A new action that saves the screen bill must call `RefusedWhileEditing` or handle `Editing`.
 - **Wave-1 rows:** being checked one by one since E-157; see the entries.
@@ -289,6 +289,18 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-167  2026-12-27  Claude Code (Sonnet 5.6)  Wave-1 rows: restart invoice numbers by prefix (D2-206)
+- **Done:** tutorial D570. Code Format > Invoice stored "Document Prefix" and nothing used it. A new prefix (1 to 6
+  letters; a leading "-" is dropped) now asks "Invoice numbers will start again under the new prefix..." and restarts
+  the series: `SP-I00012` becomes `SP-INV00001`. Back to an old prefix goes on after its last number. Setting
+  `code.prefix.invoice`; `StoreData.InvoiceStem` / `RestartInvoiceNumbers`; `ResetInvoiceSeriesAsync`; the "never
+  below a used number" rule at load now counts only the current prefix. Missing Numbers and Print Token no longer
+  assume "-I".
+- **Checked:** build 0/0. `tools/posting-probe` on a copy ALL PASS (897). On a copy, by UI Automation: Code Format,
+  Invoice, "-INV", Apply, Yes; billing shows SP-INV00001.
+- **NOT checked:** the other Code Format fields (template, length, start number, other document types) still do
+  nothing. Which confirmation the original shows is not known.
 
 ### E-166  2026-12-27  Claude Code (Sonnet 5.6)  Wave-1 rows: stock search settings, Set-Up layout (D2-192, D2-039)
 - **Done:** tutorial D380: billing's "Search with Stock" ignored Search with Stock Settings. `ProductCatalog

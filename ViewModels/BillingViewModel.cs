@@ -1592,7 +1592,7 @@ public sealed class BillingViewModel : ObservableObject
         if (HasLines) { lines = Lines.ToList(); number = InvoiceNumber; customer = Customer; }
         else if (_store.Invoices.LastOrDefault() is { } last) { lines = last.Lines; number = last.Number; customer = last.Customer; }
         else { Notify("There is no invoice to print as token."); return; }
-        var token = number.Contains("-I") ? number[(number.LastIndexOf("-I", StringComparison.Ordinal) + 2)..].TrimStart('0') : number;
+        var token = number[number.TrimEnd("0123456789".ToCharArray()).Length..].TrimStart('0');
         if (PrintToken("TOKEN", token.Length == 0 ? number : token, lines, customer, number)) SetStatus($"Token printed for {number}.");
         RequestEntryFocus();
     }

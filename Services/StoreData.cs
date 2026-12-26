@@ -507,7 +507,26 @@ public sealed partial class StoreData
         return invoice;
     }
 
-    public string PeekInvoiceNumber(BusinessLocation location) => $"{location.DocumentPrefix}-I{NextInvoiceNumber:00000}";
+    public string PeekInvoiceNumber(BusinessLocation location) => $"{InvoiceStem(location)}{NextInvoiceNumber:00000}";
+
+    /// <summary>Everything of an invoice number before its digits.</summary>
+    public string InvoiceStem(BusinessLocation location) => $"{location.DocumentPrefix}-{Settings.InvoiceLetters}";
+
+    /// <summary>
+    /// Code Format with another Document Prefix for invoices (tutorial D570): the series starts again at 1, or after the
+    /// last number already saved under that prefix.
+    /// </summary>
+    public void RestartInvoiceNumbers(string letters)
+    {
+        Require("Settings - Change");
+        var stems = Locations.Select(l => $"{l.DocumentPrefix}-{letters}").ToList();
+        var next = Invoices.Select(i => stems.Where(s => i.Number.StartsWith(s, StringComparison.OrdinalIgnoreCase))
+                .Select(s => int.TryParse(i.Number[s.Length..], out var n) ? n : 0).FirstOrDefault())
+            .DefaultIfEmpty(0).Max() + 1;
+        ChangeSettings([new(AppSettings.InvoiceLettersKey, letters)]);
+        NextInvoiceNumber = next;
+        PersistSeries((db, _) => db.Invoices.ResetInvoiceSeriesAsync(next));
+    }
 
     /// <summary>
     /// Adds a new sale. A number is used once: a number chosen by hand (tutorial D492) leaves the series where it is,
@@ -566,7 +585,7 @@ public sealed partial class StoreData
     public SavedInvoice ConvertEstimate(SavedEstimate estimate, CashRegisterInfo register, DateTime at) =>
         Post("Could not convert the estimate.", () =>
         {
-            var invoice = SaveInvoice($"{register.Location.DocumentPrefix}-I{NextInvoiceNumber:00000}", estimate.Lines,
+            var invoice = SaveInvoice(PeekInvoiceNumber(register.Location), estimate.Lines,
                 estimate.InvoiceDiscount, estimate.Customer, register, "Credit", at, estimate.SalesExecutive, paidAmount: 0, intoRegister: false,
                 holdNote: estimate.HoldNote);
             DeleteEstimateCore(estimate); // the bill replaces it, so this needs no right to delete estimates
@@ -755,9 +774,9 @@ public sealed partial class StoreData
     /// With a date range (tutorial D045): the gaps after the last number dated before <paramref name="from"/>, up to the
     /// last number dated inside the range.
     /// </remarks>
-    public IReadOnlyList<string> MissingInvoiceNumbers(string prefix, DateTime? from = null, DateTime? to = null)
+    public IReadOnlyList<string> MissingInvoiceNumbers(string stem, DateTime? from = null, DateTime? to = null)
     {
-        var lead = $"{prefix}-I";
+        var lead = stem;
         var saved = Invoices.Where(i => i.Number.StartsWith(lead, StringComparison.OrdinalIgnoreCase))
             .Select(i => (Number: int.TryParse(i.Number[lead.Length..], out var n) ? n : 0, i.SavedAt.Date))
             .Where(i => i.Number > 0)
@@ -881,7 +900,7 @@ public sealed partial class StoreData
         // paidAmount: null = paid in full today (counted in the drawer); 0 = paid in full on an earlier day; above 0 = part paid.
         var intoRegister = paidAmount is null;
         var paid = paidAmount is > 0 ? paidAmount : null;
-        SaveInvoice($"{register.Location.DocumentPrefix}-I{NextInvoiceNumber:00000}", lines, 0, customer, register, paymentMode, at,
+        SaveInvoice(PeekInvoiceNumber(register.Location), lines, 0, customer, register, paymentMode, at,
             paidAmount: paid, intoRegister: intoRegister);
     }
 }

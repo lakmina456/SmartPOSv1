@@ -21,6 +21,7 @@ public interface IInvoiceRepository
     Task SaveOpenBillAsync(string computer, string? json, CancellationToken cancellationToken = default);
     Task DeleteDocumentAsync(string invoiceNumber, CancellationToken cancellationToken = default);
     Task SyncDocumentSeriesAsync(string prefix, int nextInvoice, int nextEstimate, CancellationToken cancellationToken = default);
+    Task ResetInvoiceSeriesAsync(int next, CancellationToken cancellationToken = default);
 }
 
 public sealed record SalesDocumentSnapshot(
@@ -191,8 +192,15 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
 
         var nextInvoice = await ReadSeriesAsync(connection, "SalesInvoice", cancellationToken).ConfigureAwait(false);
         var nextEstimate = await ReadSeriesAsync(connection, "Estimate", cancellationToken).ConfigureAwait(false);
-        // Never at or below a number in use: a save under a used number would replace that document.
-        nextInvoice = Math.Max(nextInvoice, invoices.Select(ParseTrailingNumber).DefaultIfEmpty(0).Max() + 1);
+        // Never at or below a number in use under the invoice prefix (Code Format; numbers of an earlier prefix do not count).
+        string letters;
+        await using (var cmd = connection.CreateCommand())
+        {
+            cmd.CommandText = "SELECT SettingValue FROM dbo.ConfigSettings WHERE SettingName = N'code.prefix.invoice'";
+            letters = await cmd.ExecuteScalarAsync(cancellationToken).ConfigureAwait(false) as string ?? "I";
+        }
+        var ours = invoices.Where(i => i.Number.TrimEnd("0123456789".ToCharArray()).EndsWith("-" + letters, StringComparison.OrdinalIgnoreCase));
+        nextInvoice = Math.Max(nextInvoice, ours.Select(ParseTrailingNumber).DefaultIfEmpty(0).Max() + 1);
         nextEstimate = Math.Max(nextEstimate, estimates.Select(e => ParseTrailingNumber(e.Number)).DefaultIfEmpty(0).Max() + 1);
 
         return new SalesDocumentSnapshot(invoices, estimates, held, (int)Math.Min(int.MaxValue, nextInvoice),
@@ -259,6 +267,17 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
         await DocumentNumberAllocator.SetNextAsync(uow, "Estimate", prefix, nextEstimate, factory.Options.CommandTimeoutSeconds, cancellationToken)
             .ConfigureAwait(false);
         await uow.CommitAsync(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>Starts the invoice series again (a new Document Prefix), in every location's row.</summary>
+    public async Task ResetInvoiceSeriesAsync(int next, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await factory.CreateOpenConnectionAsync(cancellationToken).ConfigureAwait(false);
+        await using var cmd = connection.CreateCommand();
+        cmd.CommandText = "UPDATE dbo.DocumentNumberSeries SET NextValue = @n, ModificationDate = SYSUTCDATETIME() WHERE Series = N'SalesInvoice'";
+        SqlUtil.Add(cmd, "@n", next);
+        cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
+        await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
     }
 
     private async Task InsertSalesAsync(UnitOfWork uow, SavedInvoice invoice, CancellationToken cancellationToken)

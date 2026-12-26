@@ -454,9 +454,25 @@ var gapFirst = store.SaveInvoice(store.PeekInvoiceNumber(store.Locations[0]), Bi
 var gapSecond = store.SaveInvoice(store.PeekInvoiceNumber(store.Locations[0]), Bill(), 0, "", drawer, "Cash", DateTime.Now);
 store.DeleteInvoice(gapFirst);
 Check("Missing numbers: the deleted one, in a range that holds its neighbours and not in a range before them",
-    store.MissingInvoiceNumbers(seriesPrefix).Contains(gapFirst.Number)
-    && store.MissingInvoiceNumbers(seriesPrefix, DateTime.Today, DateTime.Today).Contains(gapFirst.Number)
-    && !store.MissingInvoiceNumbers(seriesPrefix, null, DateTime.Today.AddDays(-400)).Any());
+    store.MissingInvoiceNumbers(seriesPrefix + "-I").Contains(gapFirst.Number)
+    && store.MissingInvoiceNumbers(seriesPrefix + "-I", DateTime.Today, DateTime.Today).Contains(gapFirst.Number)
+    && !store.MissingInvoiceNumbers(seriesPrefix + "-I", null, DateTime.Today.AddDays(-400)).Any());
+// Code Format: another invoice prefix starts again at 1, and stays so after a restart (tutorial D570).
+var numberBefore = store.PeekInvoiceNumber(store.Locations[0]);
+store.RestartInvoiceNumbers("INV");
+var newSeries = store.SaveInvoice(store.PeekInvoiceNumber(store.Locations[0]), Bill(), 0, "", drawer, "Cash", DateTime.Now);
+Check("Invoice prefix: a new prefix starts at 1", newSeries.Number == $"{seriesPrefix}-INV00001", newSeries.Number);
+// The program loads the settings with the store; the probe's Load() does not.
+string NextAfterRestart()
+{
+    var again = Load();
+    again.Settings.Apply(session.Settings.LoadAllAsync().GetAwaiter().GetResult());
+    return again.PeekInvoiceNumber(again.Locations[0]);
+}
+Check("Invoice prefix: the next number after a restart of the program", NextAfterRestart() == $"{seriesPrefix}-INV00002", NextAfterRestart());
+store.RestartInvoiceNumbers("I");
+Check("Invoice prefix: back to the old prefix goes on after its last number", store.PeekInvoiceNumber(store.Locations[0]) == numberBefore
+    && NextAfterRestart() == numberBefore, NextAfterRestart());
 MustRollBack("Change customer", store, "SalesInvoices", () => store.ChangeInvoiceCustomer(paidInCash, other));
 store.ChangeInvoiceCustomer(paidInCash, other);
 MatchesRestart("Change customer", store);
