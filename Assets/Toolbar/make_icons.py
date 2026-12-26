@@ -1808,6 +1808,7 @@ def manager_tiles():
     sticker(d, rgb("#E2231A"), rgb("#E2231A"), 14, 0.15, 0.11); t["gr_markup"] = im
     im, d = _tt("#F8B6D2"); text_mark(d, (0.36, 0.34), "%", 0.36, "#111111"); arrow_arc(d, S * 0.54, S * 0.56, S * 0.22, 300, 120, S * 0.06, rgb("#111111")); t["gr_discount_all"] = im
     im, d = _tt("#EEF07A"); text_mark(d, (0.28, 0.50), "$", 0.40, "#111111"); text_mark(d, (0.72, 0.50), "$", 0.40, "#111111"); _R(d, 0.47, 0.18, 0.53, 0.82, "#E2231A"); t["gr_sales_price_all"] = im
+    t["gr_change_tax"] = percent_tile("#F2A3C9", "return")
     # Pickers (Tax Manager, Supplier Management, Manage Cash Register)
     t["pk_add_more"] = t["gr_add_advanced"]
     im, d = _tt("#F5B21E"); text_mark(d, (0.40, 0.56), "%", 0.44, "#111111"); _A(d, 0.76, 0.18, 0.76, 0.60, "#2D7FD8", 0.06); t["pk_tax_down"] = im

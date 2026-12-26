@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-27, E-171.
+Last updated: 2026-12-27, E-172.
 
 - **Edit Sales Invoice (E-158):** save an edited bill only through `StoreData.ReplaceInvoice`. A new action that saves the screen bill must call `RefusedWhileEditing` or handle `Editing`.
 - **Bill of material (E-168):** stock of components moves only through `StoreData.RecordMakeBreak` and `CancelMakeBreak`.
@@ -290,6 +290,17 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-172  2026-12-27  Claude Code (Sonnet 5.6)  Change Purchase Tax on the GRN
+- **Goal:** the GRN half of wave-1 row D2-178 (tutorial D134 step 2): no tool button to change the tax of GRN lines.
+- **Done:** GRN tool bar button Change Purchase Tax (`gr_change_tax.png`) opens the Purchase Tax Manager with Apply
+  To Selected Items / Apply To Complete GRN and Remove Tax; the line grid now selects more than one row.
+- **Checked (database copy, dropped afterwards):** build 0/0; new GRN with two items, Apply To Complete GRN put
+  the selected tax on both and the tax total changed (7.43 to 20.80).
+- **Not checked:** Apply To Selected Items with Ctrl+click, Remove Tax, saving such a GRN.
+- **Left open, needs the user's decision:** TCS itself. D134 charges TCS on the price including GST
+  (0.075% of 23,000.01 = 17.25). A tax structure here adds its parts on the same basic price, so TCS needs a
+  "charged on the amount with tax" part, which changes tax figures, reports and account entries.
 
 ### E-171  2026-12-27  Claude Code (Sonnet 5.6)  Warehouse per customer
 - **Goal:** wave-1 row D2-179 (tutorial D139).

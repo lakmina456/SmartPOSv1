@@ -49,7 +49,7 @@
             </StackPanel>
             <StackPanel x:Name="InvoiceButtons" Orientation="Horizontal" Visibility="Collapsed">
                 <Button Content="Apply To Selected Items" Style="{StaticResource DialogButton}" Click="ApplySelected_Click"/>
-                <Button Content="Apply To Complete Sales Invoice" Style="{StaticResource DialogButton}" Click="ApplyAll_Click"/>
+                <Button x:Name="ApplyAllButton" Style="{StaticResource DialogButton}" Click="ApplyAll_Click"/>
             </StackPanel>
             <!-- The reference shows no record count in this window. -->
             <TextBlock/>

@@ -122,6 +122,7 @@
             <Rectangle Width="25"/>
             <Button x:Name="DiscountAllTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/gr_discount_all.png" Tag="/Assets/Toolbar/gr_discount_all_off.png" ToolTip="Apply Item Discount To All Items" Click="DiscountAll_Click"/>
             <Button x:Name="SalesPriceAllTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/gr_sales_price_all.png" Tag="/Assets/Toolbar/gr_sales_price_all_off.png" ToolTip="Set Sales Price Equal To MRP For All Items" Click="SalesPriceAll_Click"/>
+            <Button x:Name="ChangeTaxTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/gr_change_tax.png" Tag="/Assets/Toolbar/gr_change_tax_off.png" ToolTip="Change Purchase Tax" Click="ChangeTax_Click"/>
         </StackPanel>
 
         <!-- ===== Header: left column labels end at x168 (boxes from x175), right column labels end at x586 (boxes from x594) ===== -->
@@ -196,7 +197,7 @@
         </Canvas>
 
         <!-- ===== Items ===== -->
-        <DataGrid x:Name="LineGrid" Grid.Row="2" Style="{StaticResource HdGrid}" IsReadOnly="False" FontSize="24"
+        <DataGrid x:Name="LineGrid" Grid.Row="2" Style="{StaticResource HdGrid}" IsReadOnly="False" SelectionMode="Extended" FontSize="24"
                   ColumnHeaderHeight="94" RowHeight="34" ColumnHeaderStyle="{StaticResource GrnHeader}" CellStyle="{StaticResource GrnCell}"
                   HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Auto" Margin="0,0,0,0"
                   PreviewKeyDown="LineGrid_PreviewKeyDown" CellEditEnding="LineGrid_CellEditEnding"

@@ -182,7 +182,7 @@ public partial class GrnWindow : DialogBase
 
         LineGrid.IsReadOnly = view;
         RemoveTile.IsEnabled = CreateItemTile.IsEnabled = RenumberTile.IsEnabled = !view;
-        MarkupTile.IsEnabled = DiscountAllTile.IsEnabled = SalesPriceAllTile.IsEnabled = !view;
+        MarkupTile.IsEnabled = DiscountAllTile.IsEnabled = SalesPriceAllTile.IsEnabled = ChangeTaxTile.IsEnabled = !view;
         PickHeldTile.IsEnabled = _mode == GrnWindowMode.New && Store.Grns.Any(g => g.Status is GrnStatus.Held or GrnStatus.Draft);
 
         EmployeeBox.IsEnabled = EmployeeLookup.IsEnabled = NoteBox.IsEnabled = PickMessageButton.IsEnabled = !view;
@@ -563,8 +563,29 @@ public partial class GrnWindow : DialogBase
         if (_mode == GrnWindowMode.View || SelectedLine is not { } line || LineGrid.CurrentColumn != TaxColumn) return;
         var picker = new TaxManagerWindow(Store, true, line.TaxName) { Owner = this };
         if (picker.ShowDialog() != true || picker.SelectedTax is not { } tax) return;
+        SetTax(line, tax);
+        ShareCharges();
+    }
+
+    private static void SetTax(GrnLine line, TaxDefinition tax)
+    {
         line.TaxRate = tax.Percent;
         line.TaxLabel = TaxCatalog.NameOf(tax.Percent) == tax.Name ? null : tax.Name;
+    }
+
+    /// <summary>Change Purchase Tax (tutorial D134 step 2.3): a tax for the selected items or the complete GRN.</summary>
+    private void ChangeTax_Click(object sender, RoutedEventArgs e)
+    {
+        if (_lines.Count == 0)
+        {
+            MessageWindow.ShowInfo(this, "Change Purchase Tax", "Add an item first.");
+            return;
+        }
+        LineGrid.CommitEdit(DataGridEditingUnit.Row, true);
+        var selected = LineGrid.SelectedItems.OfType<GrnLine>().ToList();
+        var picker = new TaxManagerWindow(Store, true, applyTo: "GRN") { Owner = this };
+        if (picker.ShowDialog() != true || picker.InvoiceChoice is not { } choice) return;
+        foreach (var line in choice.WholeInvoice ? _lines.ToList() : selected) SetTax(line, choice.Tax);
         ShareCharges();
     }
 

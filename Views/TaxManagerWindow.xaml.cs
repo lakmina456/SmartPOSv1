@@ -24,7 +24,7 @@ public partial class TaxManagerWindow : DialogBase
     private static readonly AutoColumn[] Columns =
         [new("Tax Name", "Name", Fill: true), new("Tax Percent", "PercentText"), new("Is Tax Structure", "IsStructureText"), new("In State", "InState", Fill: true)];
 
-    public TaxManagerWindow(StoreData store, bool isPicker, string? current = null, bool forInvoice = false)
+    public TaxManagerWindow(StoreData store, bool isPicker, string? current = null, string? applyTo = null)
     {
         InitializeComponent();
         _auto = new AutoGrid(TaxGrid);
@@ -32,10 +32,11 @@ public partial class TaxManagerWindow : DialogBase
         _catalog = store.Catalog;
         Access.HideDenied(this, store);
         _isPicker = isPicker;
-        _forInvoice = forInvoice;
-        if (forInvoice)
+        _forInvoice = applyTo is not null;
+        if (applyTo is not null)
         {
-            Title = "Invoice Tax Manager";
+            Title = applyTo == "GRN" ? "Purchase Tax Manager" : "Invoice Tax Manager";
+            ApplyAllButton.Content = $"Apply To Complete {applyTo}";
             RemoveTaxBox.Visibility = InvoiceButtons.Visibility = Visibility.Visible;
             OkButton.Visibility = Visibility.Collapsed;
         }
@@ -50,7 +51,7 @@ public partial class TaxManagerWindow : DialogBase
 
     public TaxDefinition? SelectedTax => TaxGrid.SelectedItem as TaxDefinition;
 
-    /// <summary>Invoice Tax Manager: the tax to put on the bill (Exempt with Remove Tax) and whether on every line.</summary>
+    /// <summary>Invoice / Purchase Tax Manager: the tax to put on the bill or GRN (Exempt with Remove Tax) and whether on every line.</summary>
     public (TaxDefinition Tax, bool WholeInvoice)? InvoiceChoice { get; private set; }
 
     private void ApplySelected_Click(object sender, RoutedEventArgs e) => Apply(wholeInvoice: false);

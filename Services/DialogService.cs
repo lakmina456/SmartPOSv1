@@ -339,7 +339,7 @@ public sealed class DialogService
     /// <summary>Invoice Tax Manager (tutorial D171). Null when cancelled.</summary>
     public (TaxDefinition Tax, bool WholeInvoice)? PickInvoiceTax(StoreData store)
     {
-        var dialog = new TaxManagerWindow(store, isPicker: true, forInvoice: true);
+        var dialog = new TaxManagerWindow(store, isPicker: true, applyTo: "Sales Invoice");
         return ShowModal(dialog) == true ? dialog.InvoiceChoice : null;
     }
 
