@@ -33,6 +33,8 @@ public abstract class RecordManagerView : UserControl, ISetUpPage, IManagerView
     private readonly double _lineHeight;
     private readonly List<(Button Tile, Func<object?, bool> Enabled)> _rowTiles = [];
     private List<object> _rows = [];
+    private AutoGrid? _auto;
+    private IReadOnlyList<AutoColumn> _autoColumns = [];
     private string _searchText = "";
 
     /// <param name="lineHeight">Height of one text line in a row, as measured on the page's screenshot.</param>
@@ -254,6 +256,21 @@ public abstract class RecordManagerView : UserControl, ISetUpPage, IManagerView
         return column;
     }
 
+    /// <summary>Columns sized to their content like the original's auto-size grid (<see cref="AutoGrid"/>), in its frame.
+    /// Use it in place of <see cref="AddColumn"/>.</summary>
+    protected void UseAutoColumns(params AutoColumn[] columns)
+    {
+        _autoColumns = columns;
+        _auto = new AutoGrid(Grid);
+        var frame = new ContentControl { Margin = Grid.Margin };
+        frame.SetResourceReference(StyleProperty, "GridFrame");
+        Body.Children.Remove(Grid);
+        Grid.Margin = new Thickness(0);
+        Grid.BorderThickness = new Thickness(0);
+        frame.Content = Grid;
+        Body.Children.Add(frame);
+    }
+
     /// <summary>The Image column of Customers (0084), Suppliers (0087) and Employees (0094).</summary>
     protected DataGridTemplateColumn AddImageColumn(string path, double width = 66)
     {
@@ -304,7 +321,8 @@ public abstract class RecordManagerView : UserControl, ISetUpPage, IManagerView
         var rows = LoadRows();
         if (_searchText.Length > 0) rows = rows.Where(r => SearchTextOf(r).Contains(_searchText, StringComparison.OrdinalIgnoreCase));
         _rows = [.. PageOf(rows.ToList())];
-        Grid.ItemsSource = _rows;
+        if (_auto is not null) _auto.Show(_autoColumns, _rows, fixedHeaderHeight: null);
+        else Grid.ItemsSource = _rows;
         Grid.SelectedItem = keep is not null && _rows.Contains(keep) ? keep : _rows.FirstOrDefault();
         RecordsText.Text = RecordsCaption(CountOf(_rows));
         UpdateTiles();

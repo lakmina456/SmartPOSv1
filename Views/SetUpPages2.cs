@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -454,21 +455,25 @@ public sealed class TransferCashView : RecordManagerView
         AddTile("im_add", "Transfer Cash (Insert)", (_, _) => Add());
         AddTile("sim_view", "View Transfer (Enter)", (_, _) => { if (Selected is { } r) Open(r); }, needsRow: true);
         AddTile("sim_delete", "Delete Transfer (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true);
+        // Live original (26 Dec 2026, LIVE-G15): filters and search on one line, 21 px under the tiles; the list 41 px under them.
+        FilterPanel.Margin = new Thickness(4, 11, 0, 0);
+        FilterArea.MinHeight = 33;
+        Grid.Margin = new Thickness(0, 8, 3, 0);
         var row = AddFilterRow();
-        _pending = AddCheck(row, "Show Pending", true, left: 4, width: 110);
-        _approved = AddCheck(row, "Show Approved", true, width: 110);
-        _rejected = AddCheck(row, "Show Rejected", true, width: 110);
-        AddColumn("Transfer Number", "TransferNumber", 160);
-        AddColumn("Status", "Status", 110);
-        AddColumn("Date", "Date", 110, format: "dd/MM/yyyy hh:mm tt");
-        AddColumn("Creator", "Creator", 115);
-        AddColumn("From Cash Register", "FromRegister", 160);
-        AddColumn("To Cash Register", "ToRegister", 135);
-        AddColumn("Amount", "Amount", 110, CellKind.Number, "N2");
-        AddColumn("Reason To Reject", "ReasonToReject", 110);
-        AddColumn("Note", "Note", 45);
-        AddColumn("Is Deletable", "IsDeletable", 100);
-        AddColumn("Start /End Cash Register", "StartEndRegister", 200);
+        _pending = AddCheck(row, "Show Pending", true, left: 15, width: 115);
+        _approved = AddCheck(row, "Show Approved", true, width: 124);
+        _rejected = AddCheck(row, "Show Rejected", true, width: 124);
+        UseAutoColumns(
+            new AutoColumn("Transfer Number", "TransferNumber"),
+            new AutoColumn("Status", "Status"),
+            new AutoColumn("Date", "Date", "dd/MM/yyyy hh:mm tt", FixedWidth: 140, Sorted: ListSortDirection.Descending),
+            new AutoColumn("Creator", "Creator"),
+            new AutoColumn("From Cash Register", "FromRegister"),
+            new AutoColumn("To Cash Register", "ToRegister"),
+            new AutoColumn("Reason To Reject", "ReasonToReject"),
+            new AutoColumn("Note", "Note", Sortable: false),
+            new AutoColumn("Is Deletable", "IsDeletable"),
+            new AutoColumn("Start /End Cash Register", "StartEndRegister", Fill: true));
         Reload();
     }
 

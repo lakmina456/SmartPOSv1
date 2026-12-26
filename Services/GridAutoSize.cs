@@ -14,7 +14,9 @@ public static class GridAutoSize
     /// <param name="Header">Column header text.</param>
     /// <param name="HeaderOnly">Size by the header only (the original's Item Name column; long names wrap down).</param>
     /// <param name="FixedWidth">A column the original does not auto-size (Date in Sales Invoices For Item is 140).</param>
-    public sealed record Column(string Header, bool HeaderOnly = false, int? FixedWidth = null);
+    /// <param name="Fill">Takes the width the other columns leave (the last column of Transfer Cash).</param>
+    /// <param name="Sortable">False for a column without sorting: its header keeps no room for the arrow.</param>
+    public sealed record Column(string Header, bool HeaderOnly = false, int? FixedWidth = null, bool Fill = false, bool Sortable = true);
 
     /// <summary>Cell font: Verdana 18 pt bold (24 px), as in the original's list grids.</summary>
     public const float CellPoints = 18;
@@ -24,8 +26,10 @@ public static class GridAutoSize
     public sealed record Result(double[] Widths, double[] RowHeights, double HeaderHeight);
 
     /// <param name="fixedHeaderHeight">Header height in pixels, or null to let the header grow to its wrapped text.</param>
+    /// <param name="area">Room for the columns and rows in WPF units; it matters only with a <see cref="Column.Fill"/> column.</param>
     public static Result Measure(IReadOnlyList<Column> columns, IReadOnlyList<string[]> rows,
-        float cellPoints = CellPoints, float headerPoints = 12, int? fixedHeaderHeight = 42)
+        float cellPoints = CellPoints, float headerPoints = 12, int? fixedHeaderHeight = 42,
+        System.Windows.Size? area = null)
     {
         using var form = new WinForms.Form();
         using var cellFont = new Gdi.Font("Verdana", cellPoints, Gdi.FontStyle.Bold);
@@ -37,6 +41,12 @@ public static class GridAutoSize
             Width = 760,
             Height = 400,
         };
+        if (area is { } room)
+        {
+            // The WinForms grid's own border and first line take 3 px of its width.
+            grid.Width = (int)(room.Width * grid.DeviceDpi / 96) + 3;
+            grid.Height = (int)(room.Height * grid.DeviceDpi / 96);
+        }
         form.Controls.Add(grid);
         grid.DefaultCellStyle.Font = cellFont;
         grid.DefaultCellStyle.WrapMode = WinForms.DataGridViewTriState.True;
@@ -56,6 +66,8 @@ public static class GridAutoSize
         for (var i = 0; i < columns.Count; i++)
         {
             if (columns[i].HeaderOnly) grid.Columns[i].AutoSizeMode = WinForms.DataGridViewAutoSizeColumnMode.ColumnHeader;
+            if (columns[i].Fill) grid.Columns[i].AutoSizeMode = WinForms.DataGridViewAutoSizeColumnMode.Fill;
+            if (!columns[i].Sortable) grid.Columns[i].SortMode = WinForms.DataGridViewColumnSortMode.NotSortable;
             if (columns[i].FixedWidth is { } fixedWidth)
             {
                 grid.Columns[i].AutoSizeMode = WinForms.DataGridViewAutoSizeColumnMode.None;

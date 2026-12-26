@@ -166,7 +166,8 @@ public partial class DailySalesDrillDownWindow : DialogBase
         else
         {
             leaf = node.Depth >= LevelHeaders.Length;
-            columns = [new(LevelHeaders[Math.Min(node.Depth, LevelHeaders.Length - 1)], "Name"), .. Numbers];
+            columns = [new(LevelHeaders[Math.Min(node.Depth, LevelHeaders.Length - 1)], "Name",
+                Sorted: System.ComponentModel.ListSortDirection.Ascending), .. Numbers];
             _rows = node.Depth switch
             {
                 0 => under.GroupBy(s => s.Category).Select(g => Sum(g.Key, node, "", "", g)).ToList(),

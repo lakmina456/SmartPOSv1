@@ -32,7 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-112.
+Last updated: 2026-12-26, E-113.
+
+- **Transfer Cash page laid out like the original (E-113):** columns sized to their content through `RecordManagerView.UseAutoColumns`, no Amount column, sort arrow. LIVE-G15 stays OPEN for Is Deletable and the delete of an ordinary transfer.
 
 - **D2-020 Start Cash Register proven live (E-112):** its Save was run in the original and compared; the row is PARITY_OK. A cash transfer inside one shop posts no account entries any more, and a started register's transfer is marked "Started CashRegister" (migration 0021). The live original has two more transfers now, Hyp-TD00002 and Hyp-TD00003 (1.00 there and back). New row LIVE-G15 (Transfer Cash page). Next: LIVE-G15 or LIVE-G13.
 
@@ -109,7 +111,7 @@ Last updated: 2026-12-26, E-112.
 
 ## Open work (update this block)
 
-- **Transfer Cash page (E-112, LIVE-G15):** clipped columns, an Amount column the original does not have, Is Deletable always No.
+- **Transfer Cash page (E-113, LIVE-G15):** Is Deletable always says No and an ordinary transfer cannot be deleted; the original says Yes. Its delete was never run (live DB write: ask first).
 - **Purchase Returns leftovers (E-109):** not built: Supplier Credit Note, Return Discount (%), Select Item label, the Purchase
   Return tile of Manage Stock. Not compared live: Adjust Pending GRN with a
   pending GRN, and a printed return.
@@ -232,6 +234,20 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-113  2026-12-26  Claude Code (Opus 5.6)  Transfer Cash page: layout as the original (LIVE-G15, first part)
+- **Done:** `TransferCashView` uses `AutoGrid` through the new `RecordManagerView.UseAutoColumns`; the Amount column is gone; filters and
+  search are on one line. `AutoColumn` got `Fill` (last column takes the rest, sized again when the window changes), `Sortable` and `Sorted`.
+- **Shared with Daily Sales Drill Down and the For Item windows:** the header style `AutoGridHeader` now draws the original's sort arrow and
+  wraps where the original does (23 px at the right). The drill-down's first column opens with the ascending arrow, as in the original.
+- **Checked on a copy:** column widths equal the original's maximized picture (200,144,140,200,167,121,56,126 and the rest), row 90;
+  sorting, search, Show Approved by the Space key, a smaller window and back; the drill-down's header with no sales. Build 0/0.
+  Evidence: `live_parity/LIVE-G15/`.
+- **Not checked:** the two For Item windows after the header change; dragging a column edge with the mouse; the drill-down with rows.
+- **Known differences:** the original uses a smaller cell font in its small window (15.75 pt, measured), SmartPOS keeps 18 pt. Long dates are
+  cut 8 px before the column line, in the original at the line.
+- **Gotcha:** setting `HeaderStyle = null` on a WPF column hides the grid's header style. UI Automation's Toggle does not raise Click, so test
+  the filter boxes with a posted Space key.
 
 ### E-112  2026-12-26  Claude Code (Opus 5.6)  D2-020 Start Cash Register: the original's Save run live and compared
 - **Original, live writes approved by the user:** master-only setting on, 02 - Cashier made master, tool strip button added, then register 01

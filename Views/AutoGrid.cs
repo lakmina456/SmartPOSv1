@@ -12,7 +12,11 @@ namespace SmartPOSv1.Views;
 /// <param name="Number">Right-aligned amount.</param>
 /// <param name="HeaderOnly">Width from the header only; the cell text wraps down (the original's Item Name).</param>
 /// <param name="FixedWidth">Width the original gives the column instead of auto-sizing it.</param>
-public sealed record AutoColumn(string Header, string Path, string? Format = null, bool Number = false, bool HeaderOnly = false, int? FixedWidth = null);
+/// <param name="Fill">Takes the width the other columns leave; the list is sized again when its room changes.</param>
+/// <param name="Sortable">False for a column the original does not sort.</param>
+/// <param name="Sorted">Direction of the sort arrow the list opens with, or null.</param>
+public sealed record AutoColumn(string Header, string Path, string? Format = null, bool Number = false, bool HeaderOnly = false, int? FixedWidth = null,
+    bool Fill = false, bool Sortable = true, System.ComponentModel.ListSortDirection? Sorted = null);
 
 /// <summary>
 /// Fills a WPF DataGrid with columns and rows sized as the original's auto-size WinForms grid would size them
@@ -22,6 +26,7 @@ public sealed class AutoGrid
 {
     private readonly DataGrid _grid;
     private readonly Dictionary<object, double> _heights = new(ReferenceEqualityComparer.Instance);
+    private Action? _sizeAgain;
 
     public AutoGrid(DataGrid grid)
     {
@@ -36,6 +41,7 @@ public sealed class AutoGrid
         {
             if (_heights.TryGetValue(e.Row.Item, out var height)) e.Row.Height = height;
         };
+        grid.SizeChanged += (_, _) => _sizeAgain?.Invoke();
     }
 
     /// <param name="fixedHeaderHeight">Header height, or null to size it to the wrapped header text.</param>
@@ -44,8 +50,11 @@ public sealed class AutoGrid
     public void Show(IReadOnlyList<AutoColumn> columns, IList rows, int? fixedHeaderHeight = 42, IDictionary<string, double>? keepWidths = null)
     {
         var texts = rows.Cast<object>().Select(row => columns.Select(c => Text(row, c)).ToArray()).ToList();
-        var size = GridAutoSize.Measure(columns.Select(c => new GridAutoSize.Column(c.Header, c.HeaderOnly, c.FixedWidth)).ToList(), texts,
-            fixedHeaderHeight: fixedHeaderHeight);
+        var sizing = columns.Select(c => new GridAutoSize.Column(c.Header, c.HeaderOnly, c.FixedWidth, c.Fill, c.Sortable)).ToList();
+        var fills = columns.Any(c => c.Fill);
+        GridAutoSize.Result Measure() => GridAutoSize.Measure(sizing, texts, fixedHeaderHeight: fixedHeaderHeight,
+            area: fills && _grid.ActualWidth > 0 ? _grid.RenderSize : null);
+        var size = Measure();
         _grid.Columns.Clear();
         for (var i = 0; i < columns.Count; i++)
         {
@@ -61,16 +70,34 @@ public sealed class AutoGrid
                 Header = column.Header,
                 Width = width,
                 SortMemberPath = column.Path,
+                CanUserSort = column.Sortable,
                 Binding = new Binding(column.Path) { Converter = CellText.Instance, ConverterParameter = column.Format },
                 ElementStyle = (Style)_grid.FindResource(column.Number ? "AutoGridNumberCell" : "AutoGridCell"),
             });
+            // Set only here: a null HeaderStyle on a column would hide the grid's own header style.
+            if (!column.Sortable) _grid.Columns[i].HeaderStyle = (Style)_grid.FindResource("AutoGridUnsortedHeader");
         }
+        SetHeights(rows, size);
+        _grid.ItemsSource = rows;
+        // After the rows: WPF clears the arrows when the list changes.
+        for (var i = 0; i < columns.Count; i++) _grid.Columns[i].SortDirection = columns[i].Sorted;
+        _sizeAgain = !fills ? null : () =>
+        {
+            var again = Measure();
+            for (var i = 0; i < columns.Count; i++) _grid.Columns[i].Width = again.Widths[i];
+            SetHeights(rows, again);
+            foreach (var row in rows)
+                if (_grid.ItemContainerGenerator.ContainerFromItem(row) is DataGridRow shown) shown.Height = _heights[row];
+        };
+    }
+
+    private void SetHeights(IList rows, GridAutoSize.Result size)
+    {
         // The WinForms header height counts the 2 px top border and the grey and white lines under it (GridFrame).
         _grid.ColumnHeaderHeight = size.HeaderHeight - 3;
         _heights.Clear();
         var index = 0;
         foreach (var row in rows) _heights[row] = size.RowHeights[index++];
-        _grid.ItemsSource = rows;
     }
 
     private static string Text(object row, AutoColumn column) => Format(row.GetType().GetProperty(column.Path)?.GetValue(row), column.Format);

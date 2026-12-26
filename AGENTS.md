@@ -128,7 +128,7 @@ It was re-measured against `HDPOS_Investigation/screenshots/01_Main_Billing_Scre
 - A list grid that the original auto-sizes (WinForms AllCells: wrapping Verdana 18 pt bold cells) uses `Views/AutoGrid`
   with `AutoColumn`s: it runs a hidden DataGridView (`Services/GridAutoSize`) and copies its column widths and row
   heights. Wrap such a grid in `<ContentControl Style="{StaticResource GridFrame}">` for the original's frame.
-  Do not guess fixed widths for these grids.
+  Do not guess fixed widths for these grids. A `RecordManagerView` page does all of this with `UseAutoColumns` (Transfer Cash).
 - The original's newer small windows use a white Windows 11 button (`WhiteButton`) or a flat green OK (`GreenOkButton`),
   not the grey `WinButton` (Import Data for Items, Item Template for Received Item Entry).
 - Start Cash Register and Currency Denominations use the bevelled green `GreenBevelButton` and the `WinNumberBox` entry box,
