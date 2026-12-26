@@ -345,11 +345,15 @@ public sealed partial class StoreData
         return list;
     }
 
-    /// <summary>Cash transfer: Petty Cash of the one shop to that of the other, with the registers named on the lines.</summary>
+    /// <summary>
+    /// Cash transfer: nothing between two registers of one shop, as in the original (live 26 Dec 2026, log E-112), because
+    /// the money stays in the shop's Petty Cash. Between two shops it goes from the one Petty Cash to the other.
+    /// </summary>
     private EntryList EntriesOf(CashTransferRecord transfer)
     {
         var (from, to) = (LocationOfRegister(transfer.FromRegister), LocationOfRegister(transfer.ToRegister));
         var list = new EntryList(transfer.Number, from, transfer.Date);
+        if (from.Equals(to, StringComparison.OrdinalIgnoreCase)) return list;
         list.Credit(PettyCash(from), transfer.Amount, "Cash", $"Credited on cash transfer {transfer.Number}", transfer.FromRegister);
         list.Debit(PettyCash(to), transfer.Amount, "Cash", $"Debited on cash transfer {transfer.Number}", transfer.ToRegister);
         return list;

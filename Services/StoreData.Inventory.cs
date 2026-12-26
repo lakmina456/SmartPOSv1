@@ -357,9 +357,17 @@ public sealed partial class StoreData
     /// Returns the transfer document number.
     /// </summary>
     public string SaveCashTransfer(CashRegisterInfo from, CashRegisterInfo to, decimal cash, IReadOnlyList<CardSlip> slips) =>
-        Post("Could not save the cash transfer.", () => SaveCashTransferCore(from, to, cash, slips));
+        Post("Could not save the cash transfer.", () => SaveCashTransferCore(from, to, cash, slips, ""));
 
-    private string SaveCashTransferCore(CashRegisterInfo from, CashRegisterInfo to, decimal cash, IReadOnlyList<CardSlip> slips)
+    /// <summary>
+    /// Save of Start Cash Register: the opening balance moves from the master register as a cash transfer that Transfer Cash
+    /// marks "Started CashRegister" (live original 26 Dec 2026, ledger D2-020).
+    /// </summary>
+    public string StartCashRegister(CashRegisterInfo master, CashRegisterInfo register, decimal openingBalance) =>
+        Post("Could not start the cash register.", () => SaveCashTransferCore(master, register, openingBalance, [], CashTransferRecord.Started));
+
+    private string SaveCashTransferCore(CashRegisterInfo from, CashRegisterInfo to, decimal cash, IReadOnlyList<CardSlip> slips,
+        string startEndRegister)
     {
         if (ReferenceEquals(from, to)) throw new InvalidOperationException("Cash cannot be transferred to the same cash register.");
         if (cash < 0) throw new InvalidOperationException("The cash amount cannot be negative.");
@@ -374,7 +382,7 @@ public sealed partial class StoreData
             to.CardSlips.Add(slip);
         }
         var documentNo = TakeTransferNumber(from.Location);
-        var record = new CashTransferRecord(documentNo, DateTime.Now, from.Name, to.Name, cash);
+        var record = new CashTransferRecord(documentNo, DateTime.Now, from.Name, to.Name, cash, startEndRegister);
         CashTransfers.Add(record);
         PersistCashTransfer(record, slips);
         PostAccounts(EntriesOf(record));

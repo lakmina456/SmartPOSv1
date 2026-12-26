@@ -120,7 +120,12 @@ public sealed record CashRegisterTransaction(DateTime Date, string Type, string 
     decimal Credit, decimal Debit, string Narration, string DocumentNumber);
 
 /// <summary>Cash moved between registers from the billing screen's Cash Transfer (credited to one, debited from the other).</summary>
-public sealed record CashTransferRecord(string Number, DateTime Date, string FromRegister, string ToRegister, decimal Amount);
+public sealed record CashTransferRecord(string Number, DateTime Date, string FromRegister, string ToRegister, decimal Amount,
+    string StartEndRegister = "")
+{
+    /// <summary>What Transfer Cash shows under Start /End Cash Register for a transfer made by Start Cash Register.</summary>
+    public const string Started = "Started CashRegister";
+}
 
 /// <summary>An employee (Employees, 13_Business_Location_Employees/0094, 0095).</summary>
 public sealed class Employee

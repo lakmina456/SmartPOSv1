@@ -32,7 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-25, E-111.
+Last updated: 2026-12-26, E-112.
+
+- **D2-020 Start Cash Register proven live (E-112):** its Save was run in the original and compared; the row is PARITY_OK. A cash transfer inside one shop posts no account entries any more, and a started register's transfer is marked "Started CashRegister" (migration 0021). The live original has two more transfers now, Hyp-TD00002 and Hyp-TD00003 (1.00 there and back). New row LIVE-G15 (Transfer Cash page). Next: LIVE-G15 or LIVE-G13.
 
 - **Purchase return upload, convert and edit proven live (E-111):** all six purchase return ledger rows are PARITY_OK.
 
@@ -107,6 +109,7 @@ Last updated: 2026-12-25, E-111.
 
 ## Open work (update this block)
 
+- **Transfer Cash page (E-112, LIVE-G15):** clipped columns, an Amount column the original does not have, Is Deletable always No.
 - **Purchase Returns leftovers (E-109):** not built: Supplier Credit Note, Return Discount (%), Select Item label, the Purchase
   Return tile of Manage Stock. Not compared live: Adjust Pending GRN with a
   pending GRN, and a printed return.
@@ -229,6 +232,25 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-112  2026-12-26  Claude Code (Opus 5.6)  D2-020 Start Cash Register: the original's Save run live and compared
+- **Original, live writes approved by the user:** master-only setting on, 02 - Cashier made master, tool strip button added, then register 01
+  started with 1.00. The transfer Hyp-TD00002 (02 to 01, Approved) has Is Deletable "No" and Start /End Cash Register "Started CashRegister".
+  Both balances moved by 1.00. Save shows no message. Evidence: `live_parity/D2-020/` save_01 to save_36 and NOTES.md.
+- **No account entries:** Financial Transactions showed nothing for it, nor for an ordinary transfer of the same day.
+- **Delete was refused:** after "Are you sure, you want to delete transfer document?" an Error box says "You can not delete this document.This
+  Document was created in older version." So the 1.00 was sent back with an ordinary transfer, Hyp-TD00003 (approved by the user).
+- **State of the original afterwards:** both balances as before (87,17,044.68 and 12,56,101.96), but both new transfers stay in the list.
+  The three settings were put back: the General Settings picture is identical, 02 is not master, the tool strip list is the same. Closed.
+- **Corrects E-108:** SmartPOS posted a Petty Cash credit and debit for every cash transfer. Now none inside one shop.
+- **Done:** migration 0021 (`CashTransfers.StartEndRegister`), `StoreData.StartCashRegister`, the column on Transfer Cash, the original's
+  delete question and refusal for such a transfer, `EntriesOf(CashTransferRecord)`.
+- **Checked:** build 0/0; posting probe 568 of 568 on a copy, with new checks for the start and for a transfer to another shop; on a second copy
+  1.00 started through the tool strip button, then Transfer Cash and the refused delete in the window (sp_40 to sp_44).
+- **Not checked:** a transfer between two shops in the original (it has one shop). SmartPOS keeps posting Petty Cash of the one to the other
+  there, which is our own choice. Also not run: Start with 0.00 in the original, and deleting an ordinary transfer there.
+- **Working database:** not opened by the new build yet, so it gets the waiting migrations, 0021 included, at the next normal start.
+- **Tip:** General on the original's Settings page is a label (click it with the mouse message), and Settings is on Set-Up page 3.
 
 ### E-111  2026-12-25  Claude Code (Opus 5.6)  Purchase return: upload, Convert To Draft and Edit run live, compared
 - **Original, live write approved by the user:** a return without a GRN from a one-line Excel file (T00061, 1 unit, 100.00) was saved

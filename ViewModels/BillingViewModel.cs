@@ -782,7 +782,7 @@ public sealed class BillingViewModel : ObservableObject
         }
         try
         {
-            var documentNo = _store.SaveCashTransfer(master, _register, amount, []);
+            var documentNo = _store.StartCashRegister(master, _register, amount);
             SetStatus($"{_register.Name} started with {amount:N2} from {master.Name} (cash transfer {documentNo}).");
         }
         catch (InvalidOperationException ex)

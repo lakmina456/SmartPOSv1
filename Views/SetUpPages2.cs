@@ -440,7 +440,7 @@ public sealed record CashTransferRow(CashTransferRecord Record)
     public string ReasonToReject => "";
     public string Note => "";
     public string IsDeletable => "No";
-    public string StartEndRegister => "";
+    public string StartEndRegister => Record.StartEndRegister;
 }
 
 /// <summary>Transfer Cash (0143): the cash transfers between registers; Add opens Cash Transfer (the billing screen's one).</summary>
@@ -507,8 +507,17 @@ public sealed class TransferCashView : RecordManagerView
         ], readOnly: true) { Owner = Owner }.ShowDialog();
     }
 
-    protected override void Delete(object row) =>
-        MessageWindow.ShowWarning(Owner, "Error", "An approved cash transfer cannot be deleted. Transfer the cash back instead.");
+    // The original asks first, then refuses the transfer of a started cash register with this text (live 26 Dec 2026, D2-020).
+    protected override void Delete(object row)
+    {
+        if (((CashTransferRow)row).Record.StartEndRegister != CashTransferRecord.Started)
+        {
+            MessageWindow.ShowWarning(Owner, "Error", "An approved cash transfer cannot be deleted. Transfer the cash back instead.");
+            return;
+        }
+        if (MessageWindow.Confirm(Owner, "Information", "Are you sure, you want to delete transfer document?"))
+            MessageWindow.ShowWarning(Owner, "Error", "You can not delete this document.This Document was created in older version.");
+    }
 }
 
 /// <summary>

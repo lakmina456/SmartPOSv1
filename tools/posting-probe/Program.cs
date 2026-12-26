@@ -79,7 +79,7 @@ string Memory(StoreData s, bool counters = true)
         lines.AddRange(s.HiddenTable(t).Select(x => $"{t} " + string.Join(";", x.Keys.Order().Select(k => $"{k}={x.Text(k)}"))).Order());
     lines.AddRange(s.Returns.Select(x => $"return {x.Number} {x.ReturnAmount:0.##} {x.RefundMode} {x.InvoiceNumber} {x.Customer} {x.GiftCardNumber}").Order());
     lines.AddRange(s.Receipts.Select(x => $"receipt {x.Number} {x.CustomerName} {x.Amount:0.##} {x.PaymentMode} {x.InvoiceNumbers} {x.Returnable:0.##} {x.CanceledAt is null}").Order());
-    lines.AddRange(s.CashTransfers.Select(x => $"cash transfer {x.Number} {x.FromRegister} {x.ToRegister} {x.Amount:0.##}").Order());
+    lines.AddRange(s.CashTransfers.Select(x => $"cash transfer {x.Number} {x.FromRegister} {x.ToRegister} {x.Amount:0.##} {x.StartEndRegister}").Order());
     lines.AddRange(s.StockDocuments.Select(x => $"stock document {x.Number} {x.Type} {x.Status} {x.FromWarehouse} {x.ToWarehouse} {x.DriverName} {x.TotalQuantity:0.###}").Order());
     // Rounded as SQL Server stores it: 21:45:48.999 comes back as 21:45:49.000.
     lines.AddRange(s.FaPostings().Select(e => $"entry {e.DocumentNumber} {e.TransactionType} {e.AccountName} Cr {e.CreditAmount:0.00} Dr {e.DebitAmount:0.00} " +
@@ -171,7 +171,7 @@ Check("Every document already there has equal debits and credits", Unbalanced(st
 books = Books(store);
 var catalog = store.Catalog;
 var drawer = store.Locations[0].Registers[0];
-var second = store.Locations.SelectMany(l => l.Registers).FirstOrDefault(r => r != drawer);
+var second = store.Locations[0].Registers.FirstOrDefault(r => r != drawer);
 if (second is null)
 {
     second = store.AddCashRegister(store.Locations[0], "98", "Probe Drawer", "PB", "", false);
@@ -181,6 +181,16 @@ if (drawer.Cash < 50000) drawer.Cash = 50000;
 if (second.Cash < 50000) second.Cash = 50000;
 store.PersistRegisterState(drawer);
 store.PersistRegisterState(second);
+if (store.Locations.Count == 1)
+{
+    store.AddBusinessLocation(new BusinessLocation
+    {
+        ShopName = "Probe Shop", DocumentPrefix = "PS", CompanyName = store.Locations[0].CompanyName, Address1 = "", City = "", Phone = "",
+    });
+    store.PersistLocations();
+}
+store = Load(); catalog = store.Catalog; // the accounts of a new shop are made when the store is loaded
+drawer = store.FindRegister(drawer.Name)!; second = store.FindRegister(second.Name)!;
 var batchItem = catalog.AllForManager().FirstOrDefault(catalog.IsBatchItem)?.Code ?? "T00081";
 (string, decimal)[] lines = [("T00071", 5), ("T00076", 3), (batchItem, 4)];
 
@@ -474,6 +484,15 @@ var (fromCash, toCash) = (drawer.Cash, second.Cash);
 store.SaveCashTransfer(drawer, second, 12, [Slip()]);
 Check("Cash transfer: 12 and the slip moved", drawer.Cash == fromCash - 12 && second.Cash == toCash + 12 && second.CardSlips.Any(x => x.ApprovalNumber == "TRANSFER"));
 MatchesRestart("Cash transfer", store);
+foreach (var table in new[] { "CashTransfers", "CashRegisters" })
+    MustRollBack("Start cash register", store, table, () => store.StartCashRegister(second, drawer, 1));
+(fromCash, toCash) = (second.Cash, drawer.Cash);
+var started = store.StartCashRegister(second, drawer, 1);
+Check("Start cash register: 1 moved from the master to the started register", second.Cash == fromCash - 1 && drawer.Cash == toCash + 1);
+Check("Start cash register: the transfer is marked, an ordinary one is not",
+    store.CashTransfers.Single(t => t.Number == started).StartEndRegister == "Started CashRegister" && store.CashTransfers.Count(t => t.StartEndRegister.Length > 0) == 1);
+Check("Cash transfers inside one shop post no account entries, as in the original", store.CashTransfers.All(t => store.FaPostings().All(e => e.DocumentNumber != t.Number)));
+MatchesRestart("Start cash register", store);
 
 // ================= Stock documents =================
 
@@ -528,7 +547,12 @@ MustRollBack("Express Pay", store, "AccountEntries", () => Express());
 MustRollBack("Pay Now", store, "AccountEntries", () => PayNow());
 MustRollBack("Save cash GRN", store, "AccountEntries", () => store.SaveGrn(NewGrn(store, GrnStatus.Saved, true, ("T00071", 3)), catalog, drawer));
 MustRollBack("Sales return", store, "AccountEntries", () => Return("Return Cash", 1));
-MustRollBack("Cash transfer", store, "AccountEntries", () => store.SaveCashTransfer(drawer, second, 5, []));
+var otherShop = store.Locations[1].Registers[0];
+MustRollBack("Cash transfer to another shop", store, "AccountEntries", () => store.SaveCashTransfer(drawer, otherShop, 5, []));
+var toShop = store.SaveCashTransfer(drawer, otherShop, 5, []);
+Console.WriteLine($"--- cash transfer to another shop {toShop}\n{Entries(toShop)}");
+Check("Cash transfer to another shop: one credit and one debit of Petty Cash", store.FaPostings().Count(e => e.DocumentNumber == toShop) == 2);
+MatchesRestart("Cash transfer to another shop", store);
 var unpaid = Owing();
 MustRollBack("Receive payment", store, "AccountEntries", () => store.ReceiveCustomerPayment(buyer, [(unpaid, 5)], [new InvoicePayment(DateTime.Now, 5, "Cash")], drawer, DateTime.Now, 0, false));
 
