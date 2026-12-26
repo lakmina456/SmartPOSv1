@@ -28,6 +28,16 @@ public sealed class AccessRightsView : UserControl, ISetUpPage
     private readonly TreeView _logins;
     private readonly StackPanel _passwordPane;
     private readonly DataGrid _grid;
+    private readonly AutoGrid _auto;
+
+    /// <summary>Sized to their content; the wide ones share the free room (0096, an empty list).</summary>
+    private static readonly AutoColumn[] Columns =
+    [
+        new("Login", "Login", Sorted: System.ComponentModel.ListSortDirection.Ascending), new("Login Group", "LoginGroup"),
+        new("Computer Name", "ComputerName", Fill: true), new("Computer Group Name", "ComputerGroupName", Fill: true),
+        new("Functionality Name", "FunctionalityName", Fill: true), new("Functionality Group Name", "FunctionalityGroupName", Fill: true),
+        new("Access", "Access", Fill: true),
+    ];
     private readonly TextBox _search;
     private readonly TextBlock _records;
     private List<AccessRight> _rows = [];
@@ -133,19 +143,14 @@ public sealed class AccessRightsView : UserControl, ISetUpPage
 
         _grid = new DataGrid
         {
-            FontSize = 22, ColumnHeaderHeight = 30, RowHeight = 32, IsReadOnly = true, AutoGenerateColumns = false,
+            IsReadOnly = true, AutoGenerateColumns = false,
             HorizontalScrollBarVisibility = ScrollBarVisibility.Auto, VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
-            SelectionMode = DataGridSelectionMode.Single, Margin = new Thickness(0, 0, 4, 0),
+            SelectionMode = DataGridSelectionMode.Single, BorderThickness = new Thickness(0), CanUserSortColumns = true,
         };
         _grid.SetResourceReference(StyleProperty, "HdListGrid");
-        // 0096 widths.
-        AddColumn("Login", "Login", 81, sorted: true);
-        AddColumn("Login Group", "LoginGroup", 126);
-        AddColumn("Computer Name", "ComputerName", 304);
-        AddColumn("Computer Group Name", "ComputerGroupName", 300);
-        AddColumn("Functionality Name", "FunctionalityName", 304);
-        AddColumn("Functionality Group Name", "FunctionalityGroupName", 300);
-        AddColumn("Access", "Access", 302);
+        _auto = new AutoGrid(_grid);
+        var gridFrame = new ContentControl { Content = _grid, Margin = new Thickness(0, 0, 4, 0) };
+        gridFrame.SetResourceReference(StyleProperty, "GridFrame");
         _grid.PreviewKeyDown += (_, e) =>
         {
             if (e.Key == Key.Delete && _grid.SelectedItem is AccessRight rule) { RemoveRule(rule); e.Handled = true; }
@@ -158,7 +163,7 @@ public sealed class AccessRightsView : UserControl, ISetUpPage
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(110, GridUnitType.Star), MinHeight = 90 });
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-        foreach (var (element, row) in new (UIElement, int)[] { (strip, 0), (panes, 1), (search, 2), (_grid, 3), (_records, 4) })
+        foreach (var (element, row) in new (UIElement, int)[] { (strip, 0), (panes, 1), (search, 2), (gridFrame, 3), (_records, 4) })
         {
             Grid.SetRow(element, row);
             root.Children.Add(element);
@@ -214,13 +219,6 @@ public sealed class AccessRightsView : UserControl, ISetUpPage
         Grid.SetColumn(element, column);
         Grid.SetRowSpan(element, rowSpan);
         grid.Children.Add(element);
-    }
-
-    private void AddColumn(string header, string path, double width, bool sorted = false)
-    {
-        var column = new DataGridTextColumn { Header = header, Binding = new Binding(path), Width = width, SortMemberPath = path };
-        if (sorted) column.SortDirection = System.ComponentModel.ListSortDirection.Ascending;
-        _grid.Columns.Add(column);
     }
 
     // ================= Filling =================
@@ -383,7 +381,7 @@ public sealed class AccessRightsView : UserControl, ISetUpPage
         var term = _search.Text.Trim();
         if (term.Length > 0) rows = rows.Where(a => Matches(a, term));
         _rows = rows.OrderBy(a => a.Login).ThenBy(a => a.LoginGroup).ThenBy(a => a.FunctionalityName).ToList();
-        _grid.ItemsSource = _rows;
+        _auto.Show(Columns, _rows, null);
         _records.Text = $"Total Records : {_rows.Count}";
     }
 

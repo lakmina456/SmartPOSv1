@@ -34,9 +34,9 @@
 
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Right" Margin="2,6,2,6">
             <TextBox x:Name="SearchBox" Width="119" Height="20" VerticalContentAlignment="Center" KeyDown="SearchBox_KeyDown"/>
-            <Button Content="Search" Style="{StaticResource PlainButton}" Width="62" Height="20" Margin="6,0,0,0" Click="Search_Click"/>
-            <Button Content="!" Style="{StaticResource PlainButton}" Width="19" Height="20" Margin="6,0,0,0" IsEnabled="False" ToolTip="Previous page"/>
-            <Button Content="&#x2192;" Style="{StaticResource PlainButton}" Width="21" Height="20" Margin="2,0,0,0" IsEnabled="False" ToolTip="Next page"/>
+            <Button Content="Search" Style="{StaticResource WinButton}" Width="63" Height="20" Margin="4,0,0,0" Click="Search_Click"/>
+            <Button Content="!" Style="{StaticResource WinButton}" Width="17" Height="20" Margin="4,0,0,0" Click="ClearSearch_Click" ToolTip="Show all (clear the search)"/>
+            <Button Content="->" Style="{StaticResource WinButton}" Width="21" Height="20" Margin="4,0,0,0" Click="Next_Click" ToolTip="Next match"/>
         </StackPanel>
 
         <DockPanel DockPanel.Dock="Bottom" Margin="0,6,0,0">
@@ -48,14 +48,9 @@
             <TextBlock/>
         </DockPanel>
 
-        <DataGrid x:Name="TaxGrid" Style="{StaticResource HdListGrid}" FontSize="20" RowHeight="32" ColumnHeaderHeight="36"
-                  MouseDoubleClick="TaxGrid_MouseDoubleClick" PreviewKeyDown="TaxGrid_KeyDown">
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="Tax Name" Width="250" Binding="{Binding Name}" ElementStyle="{StaticResource TextCell}"/>
-                <DataGridTextColumn Header="Tax Percent" Width="132" Binding="{Binding PercentText}" ElementStyle="{StaticResource TextCell}"/>
-                <DataGridTextColumn Header="Is Tax Structure" Width="156" Binding="{Binding IsStructureText}" ElementStyle="{StaticResource TextCell}"/>
-                <DataGridTextColumn Header="In State" Width="254" Binding="{Binding InState}" ElementStyle="{StaticResource TextCell}"/>
-            </DataGrid.Columns>
-        </DataGrid>
+        <ContentControl Style="{StaticResource GridFrame}">
+            <DataGrid x:Name="TaxGrid" Style="{StaticResource HdListGrid}" BorderThickness="0" CanUserSortColumns="True"
+                      MouseDoubleClick="TaxGrid_MouseDoubleClick" PreviewKeyDown="TaxGrid_KeyDown"/>
+        </ContentControl>
     </DockPanel>
 </v:DialogBase>

@@ -25,17 +25,26 @@ public sealed class ItemPickerWindow : DialogBase
     private readonly StoreData _store;
     private readonly DataGrid _grid;
     private readonly ListBox _tiles;
-    private readonly ListBox _categoryList;
+    private readonly TreeView _categories;
     private readonly Border _filterPanel;
     private readonly TextBox _search;
     private readonly TextBox _treeBox;
     private readonly TextBlock _records;
     private readonly Button _nextPage;
     private readonly CheckBox _images;
-    private readonly DataGridColumn _imageColumn;
+    private readonly AutoGrid _auto;
+    private readonly ContentControl _gridFrame;
+
+    /// <summary>Sized to their content, as in Item Manager.</summary>
+    private static readonly AutoColumn[] Columns =
+    [
+        new("Image", "PicturePath", FixedWidth: 100, Sortable: false) { IsImage = true },
+        new("Item Name", "Name", Sorted: System.ComponentModel.ListSortDirection.Ascending), new("Barcode", "Barcode"), new("Search Code", "SearchCode"),
+        new("MRP", "Mrp", "N2", Number: true), new("Sales Price", "Price", "N2", Number: true), new("Sales Measuring Unit", "Unit"),
+        new("Is Measured In Weight", "WeightText"), new("Is Measured The Time Of Sale", "MeasuredText"),
+    ];
     private List<Product> _matches = [];
     private int _shown;
-    private string? _category;
 
     public ItemPickerWindow(StoreData store, ProductCatalog catalog, string search = "")
     {
@@ -54,7 +63,7 @@ public sealed class ItemPickerWindow : DialogBase
         tiles.Children.Add(Tile("ip_panel", "Show / Hide Filter Panel", (_, _) => ToggleFilterPanel()));
 
         _images = new CheckBox { Content = "Show Images", Margin = new Thickness(8, 6, 0, 4), FontSize = 11 };
-        _images.Click += (_, _) => ShowImages(_images.IsChecked == true);
+        _images.Click += (_, _) => ShowRows();
 
         _search = new TextBox { Width = 121, Height = 20, VerticalContentAlignment = VerticalAlignment.Center, Text = search };
         _search.SetResourceReference(StyleProperty, "FormBox");
@@ -62,7 +71,7 @@ public sealed class ItemPickerWindow : DialogBase
         var searchRow = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(0, 0, 8, 6), Height = 20 };
         searchRow.Children.Add(_search);
         searchRow.Children.Add(SmallButton("Search", 63, "Search item name, barcode or search code", (_, _) => Reload()));
-        searchRow.Children.Add(SmallButton("!", 20, "Show all items", (_, _) => { _search.Text = ""; _category = null; _categoryList!.SelectedItem = null; Reload(); }));
+        searchRow.Children.Add(SmallButton("!", 20, "Show all items", (_, _) => { _search.Text = ""; FillTree(_treeBox!.Text); Reload(); }));
         searchRow.Children.Add(SmallButton("->", 21, "Next item (F3)", (_, _) => NextMatch()));
 
         var header = new Grid { Background = Brushes.White };
@@ -78,25 +87,14 @@ public sealed class ItemPickerWindow : DialogBase
         // The list: big bold rows, as in the reference.
         _grid = new DataGrid
         {
-            FontSize = 20, FontWeight = FontWeights.Bold, ColumnHeaderHeight = 37, RowHeight = 90,
+            BorderThickness = new Thickness(0),
             HorizontalScrollBarVisibility = ScrollBarVisibility.Visible, VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
             CanUserSortColumns = true, CanUserResizeColumns = true,
         };
         _grid.SetResourceReference(StyleProperty, "HdListGrid");
-        _imageColumn = new DataGridTemplateColumn
-        {
-            Header = "Image", Width = 100, Visibility = Visibility.Collapsed,
-            CellTemplate = ImageTemplate(),
-        };
-        _grid.Columns.Add(_imageColumn);
-        AddColumn("Item Name", "Name", 119);
-        AddColumn("Barcode", "Barcode", 115);
-        AddColumn("Search Code", "SearchCode", 132);
-        AddColumn("MRP", "Mrp", 107, "N2");
-        AddColumn("Sales Price", "Price", 117, "N2");
-        AddColumn("Sales Measuring Unit", "Unit", 164);
-        AddColumn("Is Measured In Weight", "WeightText", 156);
-        AddColumn("Is Measured The Time Of Sale", "MeasuredText", 156);
+        _auto = new AutoGrid(_grid);
+        _gridFrame = new ContentControl { Content = _grid };
+        _gridFrame.SetResourceReference(StyleProperty, "GridFrame");
         _grid.MouseDoubleClick += (_, e) => { if (_grid.SelectedItem is not null && e.OriginalSource is FrameworkElement { DataContext: Row }) Accept(); };
         _grid.PreviewKeyDown += (_, e) =>
         {
@@ -113,9 +111,10 @@ public sealed class ItemPickerWindow : DialogBase
         _tiles.MouseDoubleClick += (_, _) => Accept();
         _tiles.KeyDown += (_, e) => { if (e.Key == Key.Enter) { e.Handled = true; Accept(); } };
 
-        // Filter panel (third tile): the categories, one click filters the list.
-        _categoryList = new ListBox { Width = 200, BorderThickness = new Thickness(0) };
-        _categoryList.SelectionChanged += (_, _) => { _category = _categoryList.SelectedItem as string; Reload(); };
+        // Filter panel (third tile): the category tree, one click filters the list.
+        _categories = new TreeView { Width = 200, BorderThickness = new Thickness(0) };
+        _categories.SetResourceReference(StyleProperty, "WinTree");
+        _categories.SelectedItemChanged += (_, _) => { if (IsLoaded) Reload(); };
         var panelStack = new DockPanel();
         // behaviour_map/21: the filter panel has "Select Category Tree :" with "..." to the Category Tree Manager.
         var treeRow = new DockPanel { Margin = new Thickness(4, 4, 4, 0) };
@@ -135,7 +134,7 @@ public sealed class ItemPickerWindow : DialogBase
         var panelTitle = new TextBlock { Text = "Category", FontWeight = FontWeights.Bold, Margin = new Thickness(4, 6, 0, 4) };
         DockPanel.SetDock(panelTitle, Dock.Top);
         panelStack.Children.Add(panelTitle);
-        panelStack.Children.Add(_categoryList);
+        panelStack.Children.Add(_categories);
         _filterPanel = new Border { Child = panelStack, Visibility = Visibility.Collapsed, BorderThickness = new Thickness(0, 0, 1, 0), Margin = new Thickness(0, 0, 4, 0) };
         _filterPanel.SetResourceReference(Border.BorderBrushProperty, "GridLineBrush");
 
@@ -162,7 +161,7 @@ public sealed class ItemPickerWindow : DialogBase
         DockPanel.SetDock(_filterPanel, Dock.Left);
         body.Children.Add(_filterPanel);
         var lists = new Grid();
-        lists.Children.Add(_grid);
+        lists.Children.Add(_gridFrame);
         lists.Children.Add(_tiles);
         body.Children.Add(lists);
 
@@ -174,7 +173,7 @@ public sealed class ItemPickerWindow : DialogBase
         root.Children.Add(new Border { Background = Brushes.White, Margin = new Thickness(0, 2, 0, 2), Child = body });
         Content = root;
 
-        _categoryList.ItemsSource = _catalog.Categories();
+        FillTree("Default");
         PreviewKeyDown += (_, e) =>
         {
             if (e.Key == Key.F3) { NextMatch(); e.Handled = true; }
@@ -218,7 +217,7 @@ public sealed class ItemPickerWindow : DialogBase
     {
         var query = _search.Text.Trim();
         IEnumerable<Product> items = query.Length == 0 ? _catalog.ForSale() : _catalog.Search(query, max: int.MaxValue);
-        if (_category is not null) items = items.Where(p => string.Equals(p.Category, _category, StringComparison.OrdinalIgnoreCase));
+        if (DrillTree.Picked(_categories) is { } node) items = items.Where(node.Holds);
         _matches = items.Where(p => p.IsActive).OrderBy(p => p.Name, StringComparer.OrdinalIgnoreCase).ToList();
         _shown = 0;
         ShowMore();
@@ -227,14 +226,20 @@ public sealed class ItemPickerWindow : DialogBase
     private void ShowMore()
     {
         _shown = Math.Min(_matches.Count, _shown + PageSize);
+        ShowRows();
+    }
+
+    private void ShowRows()
+    {
         var rows = _matches.Take(_shown).Select(p => new Row(p)).ToList();
         var selected = (_grid.SelectedItem as Row)?.Product;
-        _grid.ItemsSource = rows;
+        _auto.Show(Columns.Where(c => !c.IsImage || _images.IsChecked == true).ToList(), rows, null);
         _tiles.ItemsSource = rows;
         _grid.SelectedItem = rows.FirstOrDefault(r => r.Product == selected) ?? rows.FirstOrDefault();
         _tiles.SelectedItem = _grid.SelectedItem;
-        _records.Text = $"Showing \"{rows.Count}\" Records";
-        _nextPage.IsEnabled = _shown < _matches.Count;
+        var more = _shown < _matches.Count;
+        _records.Text = more ? $"Showing \"{rows.Count}\" Records" : $"Total Records : {rows.Count}";
+        _nextPage.Visibility = more ? Visibility.Visible : Visibility.Hidden;
     }
 
     private void NextMatch()
@@ -263,7 +268,7 @@ public sealed class ItemPickerWindow : DialogBase
         var showTiles = _tiles.Visibility != Visibility.Visible;
         _tiles.SelectedItem = _grid.SelectedItem;
         _tiles.Visibility = showTiles ? Visibility.Visible : Visibility.Collapsed;
-        _grid.Visibility = showTiles ? Visibility.Collapsed : Visibility.Visible;
+        _gridFrame.Visibility = showTiles ? Visibility.Collapsed : Visibility.Visible;
         if (!showTiles) _grid.SelectedItem = _tiles.SelectedItem;
         FocusList();
     }
@@ -272,35 +277,25 @@ public sealed class ItemPickerWindow : DialogBase
     private void ShowCategories()
     {
         _filterPanel.Visibility = Visibility.Visible;
-        _categoryList.Focus();
+        _categories.Focus();
     }
 
     /// <summary>"..." beside Select Category Tree: the Category Tree Manager as a picker.</summary>
     private void PickCategoryTree()
     {
-        if (CategoryTreeWindow.Pick(this, _store) is { } tree) _treeBox.Text = tree;
+        if (CategoryTreeWindow.Pick(this, _store) is { } tree) FillTree(tree);
+    }
+
+    private void FillTree(string tree)
+    {
+        _treeBox.Text = tree;
+        DrillTree.Fill(_categories, _catalog.ForSale(), _store.CategoryTreeOrder(tree));
     }
 
     private void ToggleFilterPanel() =>
         _filterPanel.Visibility = _filterPanel.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
 
-    private void ShowImages(bool show)
-    {
-        _imageColumn.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
-        _grid.RowHeight = show ? 100 : 90;
-    }
-
     // ================= Building blocks =================
-
-    private void AddColumn(string header, string path, double width, string? format = null) =>
-        _grid.Columns.Add(new DataGridTextColumn
-        {
-            Header = header,
-            Width = width,
-            Binding = new Binding(path) { StringFormat = format },
-            SortMemberPath = path,
-            ElementStyle = (Style)FindResource(format is null ? "WrapCell" : "WrapNumberCell"),
-        });
 
     private static Button Tile(string icon, string tip, RoutedEventHandler click)
     {
@@ -317,15 +312,6 @@ public sealed class ItemPickerWindow : DialogBase
         b.SetResourceReference(StyleProperty, "WinButton");
         b.Click += click;
         return b;
-    }
-
-    private static DataTemplate ImageTemplate()
-    {
-        var image = new FrameworkElementFactory(typeof(Image));
-        image.SetBinding(Image.SourceProperty, new Binding(nameof(Row.PicturePath)));
-        image.SetValue(Image.HeightProperty, 84.0);
-        image.SetValue(Image.StretchProperty, Stretch.Uniform);
-        return new DataTemplate { VisualTree = image };
     }
 
     private static DataTemplate TileTemplate()

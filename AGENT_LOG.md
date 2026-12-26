@@ -32,8 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-134.
+Last updated: 2026-12-26, E-135.
 
+- **Item picker, Access Rights, Category Manager and Tax Manager size their columns (E-135):** the item picker's filter panel holds a real category tree now. Left of LIVE-G07: see Open work.
 - **Select Company filters the statements (E-134):** postings by their business location, stock by the location of its warehouse; an empty box is every company. D2-066 stays BUILT_UNPROVEN, because the original's company filter was not run. The working database has sample stock in two warehouses that are not in the warehouse list (Nugegoda, Maharagama, 70 units); it counts for the first location's company.
 - **Items, GRN, Manage Stock, Sales Invoice Manager and Sales Return Manager size their columns (E-133):** `AutoGrid`, with `AutoGrid.PickColumns` for Show / Hide Columns. `GridAutoSize` has a short way for lists over 60 rows (5,000 rows in 0.3 s instead of 13 s); keep it when you change the sizer. LIVE-G07 still lacks: Batch Manager, item picker, Access Rights, report results, hidden modules' lists and small windows.
 - **Set-Up lists are stored now (E-132):** a list in a `SetUpRecord` (tree order, collection members, price list prices, document and purchase order lines, loyalty ranges, offer groups and locations) used to be written as its .NET type name and was lost at the next start. It is JSON now; a new list type must be added to `ListKinds` in `SetupMiscRepository.cs`, or saving is refused. Read names with `SetUpRecord.List(key)`. A Set-Up page that writes no event log must call `Store.PersistTables(...)` itself. Category trees work in Stock Transactions, the three drill downs and Pictorial Billing (`StoreData.CategoryTreeOrder`, `DrillTree`).
@@ -136,9 +137,9 @@ Last updated: 2026-12-26, E-134.
   group filter of Financial Accounts. D2-065 to D2-093 are not proven row by row yet.
 
 - **Statements (E-129):** Select Company filters nothing. The places of Capital Account and Indirect Incomes are assumed.
-- **Category trees (E-132):** Available Fields is a fixed list (Category, Brand, Type, Unit, Supplier); the original lists the item user fields. The item picker's Category Tree box still filters by a flat category list. In Stock and Sales Invoice Quantity Drill Down the first column header stays "Category" at every level.
+- **Category trees (E-132):** Available Fields is a fixed list (Category, Brand, Type, Unit, Supplier); the original lists the item user fields. In Stock and Sales Invoice Quantity Drill Down the first column header stays "Category" at every level.
 - **Lost Set-Up lists (E-132):** lines, members and prices saved before E-132 cannot be recovered. In the working database this is the sample data of customer receipts, exchanges, loyalty, make plans, packages and wish lists; they open with no lines.
-- **LIVE-G07 (after E-131):** still fixed widths: Items, GRN and Manage Stock pages, Sales Invoice Manager, Batch Manager, item picker, Access Rights, report results. The hidden modules' lists were not looked at.
+- **LIVE-G07 (after E-135):** not auto-sized on purpose or not looked at: Batch Manager and Select Item With Batch (own fonts, measured before), report results, Invoice Details, stock ledger, drill downs and the small picker windows (`PickerWindow`, `SelectItemByNameWindow`, `ListReportWindow`). The hidden modules' lists are `TablePageSpec` pages and size themselves.
 - **Trees (E-119, E-120):** the type level of Stock and Sales Invoice Quantity Drill Down is not confirmed in the original. Access Rights > Functionalities is a list without
   the original's dotted lines.
 - **Item user fields (E-116):** the item form has no value boxes for added fields, so [uf...] of an added field stays empty; Rename
@@ -259,6 +260,15 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-135  2026-12-26  Claude Code (Opus 5.6)  Item picker, Access Rights, Category and Tax Manager size their columns (LIVE-G07, part)
+- **Original:** not started. Read from `07_Items/0055`, `07_Items/0056` and `13_Business_Location_Employees/0096`.
+- **Done:** the four lists use `AutoGrid`. The item picker (billing, Item Name "...") filters by the picked category tree on every level; "!" goes back to all items.
+  Category and Tax Manager: "!" and "->" were dead buttons called Previous / Next page; they clear the search and go to the next match, as everywhere else.
+- **Checked on a database copy:** build 0/0. Item picker: 14 items, tree node Dairy 2, Show Images, F8 passes the item on. Category Manager: search, clear, next, Show Images, OK fills the item form. Tax Manager and Access Rights opened
+  and compared with their pictures. No new line in error.log. Pictures in `live_parity/LIVE-G07/E135/`. Copy dropped, connection.json put back, SmartPOS stopped.
+- **Not checked:** real mouse use; "..." in the item picker with another tree; "!" and "->" in Tax Manager (the same code as Category Manager); Access Rights with many rules; Remove Rule by Delete key. The posting probe was
+  not run after E-134: no posting code changed.
 
 ### E-134  2026-12-26  Claude Code (Opus 5.6)  Select Company filters Profit And Loss, Balance Sheet and Trial Balance (D2-066)
 - **Original:** not started. `live_parity/D2-066/original/bs1.png` shows an empty Select Company box; the live figures of E-129 were read with it empty, so empty means every company.

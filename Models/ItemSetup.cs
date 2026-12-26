@@ -87,6 +87,9 @@ public sealed class ItemCategory
     public bool NotForPortal { get; set; }
     public int DisplayIndex { get; set; }
     public string NotForPortalText => NotForPortal ? "Yes" : "No";
+
+    /// <summary>Categories have no picture of their own yet.</summary>
+    public string PicturePath => "/Assets/Products/no_image.png";
     public override string ToString() => Name;
 }
 

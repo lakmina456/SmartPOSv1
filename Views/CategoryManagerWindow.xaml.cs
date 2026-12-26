@@ -16,10 +16,20 @@ public partial class CategoryManagerWindow : DialogBase
 {
     private readonly ProductCatalog _catalog;
     private readonly bool _isPicker;
+    private readonly AutoGrid _auto;
+
+    /// <summary>Sized to their content (0055).</summary>
+    private static readonly AutoColumn[] Columns =
+    [
+        new("Image", "PicturePath", FixedWidth: 100, Sortable: false) { IsImage = true },
+        new("Name", "Name", Sorted: System.ComponentModel.ListSortDirection.Ascending), new("Description", "Description"),
+        new("Barcode Prefix", "BarcodePrefix"), new("Not For Portal", "NotForPortalText"), new("Display Index", "DisplayIndex"),
+    ];
 
     public CategoryManagerWindow(ProductCatalog catalog, bool isPicker, string? current = null)
     {
         InitializeComponent();
+        _auto = new AutoGrid(CategoryGrid);
         _catalog = catalog;
         _isPicker = isPicker;
         if (!isPicker)
@@ -48,7 +58,7 @@ public partial class CategoryManagerWindow : DialogBase
                         c.BarcodePrefix.Contains(q, StringComparison.OrdinalIgnoreCase))
             .OrderBy(c => c.DisplayIndex).ThenBy(c => c.Name, StringComparer.OrdinalIgnoreCase)
             .ToList();
-        CategoryGrid.ItemsSource = rows;
+        _auto.Show(Columns.Where(c => !c.IsImage || ImagesCheck.IsChecked == true).ToList(), rows, null);
         CategoryGrid.SelectedItem = rows.FirstOrDefault(c => select is not null && c.Name.Equals(select.Trim(), StringComparison.OrdinalIgnoreCase))
                                     ?? rows.FirstOrDefault();
         RecordsText.Text = $"Total Records : {rows.Count}";
@@ -120,9 +130,23 @@ public partial class CategoryManagerWindow : DialogBase
     }
 
     private void ImagesCheck_Click(object sender, RoutedEventArgs e) =>
-        ImageColumn.Visibility = ImagesCheck.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        Reload(SelectedCategory?.Name);
 
     private void Search_Click(object sender, RoutedEventArgs e) => Reload();
+
+    private void ClearSearch_Click(object sender, RoutedEventArgs e)
+    {
+        SearchBox.Text = "";
+        Reload();
+    }
+
+    /// <summary>The list holds only matches, so the next match is the next row.</summary>
+    private void Next_Click(object sender, RoutedEventArgs e)
+    {
+        if (CategoryGrid.Items.Count == 0) return;
+        CategoryGrid.SelectedIndex = (CategoryGrid.SelectedIndex + 1) % CategoryGrid.Items.Count;
+        CategoryGrid.ScrollIntoView(CategoryGrid.SelectedItem);
+    }
 
     private void SearchBox_KeyDown(object sender, KeyEventArgs e)
     {

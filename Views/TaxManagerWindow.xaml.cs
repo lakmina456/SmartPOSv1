@@ -16,10 +16,16 @@ public partial class TaxManagerWindow : DialogBase
 {
     private readonly ProductCatalog _catalog;
     private readonly bool _isPicker;
+    private readonly AutoGrid _auto;
+
+    /// <summary>Sized to their content; the first and last share the free room (0056).</summary>
+    private static readonly AutoColumn[] Columns =
+        [new("Tax Name", "Name", Fill: true), new("Tax Percent", "PercentText"), new("Is Tax Structure", "IsStructureText"), new("In State", "InState", Fill: true)];
 
     public TaxManagerWindow(ProductCatalog catalog, bool isPicker, string? current = null)
     {
         InitializeComponent();
+        _auto = new AutoGrid(TaxGrid);
         _catalog = catalog;
         _isPicker = isPicker;
         if (!isPicker)
@@ -46,7 +52,7 @@ public partial class TaxManagerWindow : DialogBase
         var rows = TaxCatalog.All
             .Where(t => (!_isPicker || t.Name != "Exempt") && (q.Length == 0 || t.Name.Contains(q, StringComparison.OrdinalIgnoreCase)))
             .ToList();
-        TaxGrid.ItemsSource = rows;
+        _auto.Show(Columns, rows, null);
         TaxGrid.SelectedItem = rows.FirstOrDefault(t => select is not null && t.Name.Equals(select.Trim(), StringComparison.OrdinalIgnoreCase))
                                ?? rows.FirstOrDefault();
         EditTile.IsEnabled = ViewTile.IsEnabled = DeleteTile.IsEnabled = OkButton.IsEnabled = rows.Count > 0;
@@ -161,6 +167,20 @@ public partial class TaxManagerWindow : DialogBase
     }
 
     private void Search_Click(object sender, RoutedEventArgs e) => Reload();
+
+    private void ClearSearch_Click(object sender, RoutedEventArgs e)
+    {
+        SearchBox.Text = "";
+        Reload();
+    }
+
+    /// <summary>The list holds only matches, so the next match is the next row.</summary>
+    private void Next_Click(object sender, RoutedEventArgs e)
+    {
+        if (TaxGrid.Items.Count == 0) return;
+        TaxGrid.SelectedIndex = (TaxGrid.SelectedIndex + 1) % TaxGrid.Items.Count;
+        TaxGrid.ScrollIntoView(TaxGrid.SelectedItem);
+    }
 
     private void SearchBox_KeyDown(object sender, KeyEventArgs e)
     {
