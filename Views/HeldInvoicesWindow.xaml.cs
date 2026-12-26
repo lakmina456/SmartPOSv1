@@ -13,16 +13,16 @@ public partial class HeldInvoicesWindow : DialogBase
         public string CashRegister => Invoice.CashRegister;
         public DateTime HeldAt => Invoice.HeldAt;
         public string SalesExecutive => Invoice.SalesExecutive;
-        public int ItemCount => Invoice.ItemCount;
+        public decimal Quantity => Invoice.QuantityTotal;
         public decimal Total => Invoice.Total;
     }
 
-    /// <summary>The first five are the original's (0024); its others are out of sight there, so the rest are our own.</summary>
+    /// <summary>In the original's order (0024, D661); what follows its Grand Total is not known, so the last two are our own.</summary>
     private static readonly AutoColumn[] Columns =
     [
         new("Hold Note", "Note"), new("Customer Name", "Customer", FixedWidth: 120), new("Mobile Number", "Mobile"), new("Billing Mobile Number", "BillingMobile"),
-        new("Cash Register", "CashRegister"), new("Held At", "HeldAt", "dd/MM/yyyy HH:mm"), new("Sales Executive", "SalesExecutive"),
-        new("Items", "ItemCount", "0", Number: true), new("Total", "Total", "N2", Number: true),
+        new("Cash Register", "CashRegister"), new("Total Item Qty", "Quantity", "N2", Number: true),
+        new("Grand Total", "Total", "N2", Number: true), new("Held At", "HeldAt", "dd/MM/yyyy HH:mm"), new("Sales Executive", "SalesExecutive"),
     ];
 
     private readonly IReadOnlyList<Row> _all;
@@ -36,7 +36,7 @@ public partial class HeldInvoicesWindow : DialogBase
         _all = store.HeldInvoices.Select(h =>
         {
             var customer = store.Customers.FirstOrDefault(c => c.Name == h.Customer);
-            return new Row(h, "", h.Customer, customer?.Mobile ?? "", customer?.BillingMobile ?? "");
+            return new Row(h, h.HoldNote, h.Customer, customer?.Mobile ?? "", customer?.BillingMobile ?? "");
         }).ToList();
         FromDate.SelectedDate = DateTime.Today;
         ToDate.SelectedDate = DateTime.Today;
@@ -66,7 +66,7 @@ public partial class HeldInvoicesWindow : DialogBase
         }
         var text = SearchBox.Text.Trim();
         if (text.Length > 0)
-            rows = rows.Where(h => new[] { h.Customer, h.Mobile, h.BillingMobile, h.CashRegister, h.SalesExecutive }
+            rows = rows.Where(h => new[] { h.Note, h.Customer, h.Mobile, h.BillingMobile, h.CashRegister, h.SalesExecutive }
                 .Any(v => v.Contains(text, StringComparison.OrdinalIgnoreCase)));
         var list = rows.ToList();
         _auto.Show(Columns, list, null);

@@ -72,6 +72,8 @@ public sealed class BillingViewModel : ObservableObject
 
         HoldInvoiceCommand = new RelayCommand(HoldInvoice);
         PickHeldInvoiceCommand = new RelayCommand(PickHeldInvoice);
+        PickHoldNoteCommand = new RelayCommand(PickHoldNote);
+        ChooseBottomPanelCommand = new RelayCommand(() => SetStatus("Choose: the other bottom panels are not built yet."));
         CancelInvoiceCommand = new RelayCommand(CancelInvoice);
         ExpressPayCommand = new RelayCommand(ExpressPay);
         ToggleTaxDetailsCommand = new RelayCommand(() => ShowTaxDetails = !ShowTaxDetails);
@@ -210,6 +212,20 @@ public sealed class BillingViewModel : ObservableObject
         ? "There are no offers applied to this invoice."
         : "There are no offers applied to the selected item.";
 
+    // ---- Hold note (D661) ----
+    private string _holdNote = "";
+
+    /// <summary>The note the bill is held with, such as a table number; it stays with the bill until it is saved.</summary>
+    public string HoldNote { get => _holdNote; set => SetProperty(ref _holdNote, value); }
+
+    /// <summary>Invoice Settings > "Show Hold Note Panel" (off by default): the strip under the grid, once the bill has an item.</summary>
+    public bool ShowHoldNotePanel => HasLines && _store.Settings.ShowHoldNotePanel;
+
+    private void PickHoldNote()
+    {
+        if (_dialogs.PickDocumentNote(_store, Views.DocumentNoteManagerWindow.HoldNote) is { } note) HoldNote = note;
+    }
+
     // ---- Item entry ----
     public string BarcodeText { get => _barcodeText; set => SetProperty(ref _barcodeText, value); }
     public string SearchCodeText { get => _searchCodeText; set => SetProperty(ref _searchCodeText, value); }
@@ -266,6 +282,8 @@ public sealed class BillingViewModel : ObservableObject
     public ICommand ShowCashRegisterAmountCommand { get; }
     public ICommand HoldInvoiceCommand { get; }
     public ICommand PickHeldInvoiceCommand { get; }
+    public ICommand PickHoldNoteCommand { get; }
+    public ICommand ChooseBottomPanelCommand { get; }
     public ICommand CancelInvoiceCommand { get; }
     public ICommand ExpressPayCommand { get; }
     public ICommand ToggleTaxDetailsCommand { get; }
@@ -828,7 +846,7 @@ public sealed class BillingViewModel : ObservableObject
     {
         var context = new SalesInvoiceManagerContext(_store, _store.HeldInvoices, _register)
         {
-            InProgress = () => HasLines ? new HeldInvoice(Lines, Customer, SalesExecutive, CashRegister, _invoiceDiscount) : null,
+            InProgress = () => HasLines ? new HeldInvoice(Lines, Customer, SalesExecutive, CashRegister, _invoiceDiscount, note: HoldNote) : null,
             HoldInProgress = () =>
             {
                 HoldInvoice();
@@ -943,6 +961,7 @@ public sealed class BillingViewModel : ObservableObject
         OnPropertyChanged(nameof(Products));
         OnPropertyChanged(nameof(ProductCategories));
         OnPropertyChanged(nameof(InvoiceNumber));
+        OnPropertyChanged(nameof(ShowHoldNotePanel));
         if (context.Messages.Count > 0) SetStatus(context.Messages[^1]);
         RequestEntryFocus();
     }
@@ -1050,7 +1069,12 @@ public sealed class BillingViewModel : ObservableObject
             Notify("There is no invoice in progress.");
             return;
         }
-        if (TrySave(() => _store.HoldInvoice(Lines, Customer, SalesExecutive, CashRegister, _invoiceDiscount)) is null) return;
+        if (HoldNote.Trim().Length == 0 && _store.Settings.AskForHoldNote)
+        {
+            if (_dialogs.AskHoldNote() is not { } note) return;
+            HoldNote = note;
+        }
+        if (TrySave(() => _store.HoldInvoice(Lines, Customer, SalesExecutive, CashRegister, _invoiceDiscount, HoldNote)) is null) return;
         ClearInvoice();
         OnPropertyChanged(nameof(HeldInvoiceCount));
         SetStatus("Invoice held. Press F7 to pick it up again.");
@@ -1079,6 +1103,7 @@ public sealed class BillingViewModel : ObservableObject
             _invoiceDiscount = held.InvoiceDiscount;
             Customer = held.Customer;
             SalesExecutive = held.SalesExecutive;
+            HoldNote = held.HoldNote;
             SelectedLine = Lines.LastOrDefault();
             RaiseTotalsChanged();
             OnPropertyChanged(nameof(HeldInvoiceCount));
@@ -1133,7 +1158,7 @@ public sealed class BillingViewModel : ObservableObject
             return;
         }
         if (TrySave(() => _store.SaveInvoice(InvoiceNumber, Lines, InvoiceDiscountAmount, Customer, _register, mode, DateTime.Now,
-                SalesExecutive, coupon: AppliedCoupon())) is not { } invoice) return;
+                SalesExecutive, coupon: AppliedCoupon(), holdNote: HoldNote)) is not { } invoice) return;
         OnPropertyChanged(nameof(InvoiceNumber));
         ClearInvoice();
         var printed = settings.PrintInExpressPay && PrintCopies(invoice);
@@ -1164,7 +1189,7 @@ public sealed class BillingViewModel : ObservableObject
             {
                 if (TrySave(() => _store.SavePaidInvoice(InvoiceNumber, Lines, InvoiceDiscountAmount, _customerInfo?.Name ?? Customer,
                         _register, DateTime.Now, SalesExecutive, result.Tenders, result.Returnable, result.ReturnableAsAdvance, result.Note,
-                        result.Delivered, AppliedCoupon())) is not { } invoice) return;
+                        result.Delivered, AppliedCoupon(), HoldNote)) is not { } invoice) return;
                 OnPropertyChanged(nameof(InvoiceNumber));
                 ClearInvoice();
                 var received = result.Tenders.Where(t => t.Mode != "Discount").Sum(t => t.Amount);
@@ -1230,6 +1255,7 @@ public sealed class BillingViewModel : ObservableObject
         OnPropertyChanged(nameof(Products));
         OnPropertyChanged(nameof(ProductCategories));
         OnPropertyChanged(nameof(InvoiceNumber));
+        OnPropertyChanged(nameof(ShowHoldNotePanel));
         if (context.Messages.Count > 0) SetStatus(context.Messages[^1]);
         RequestEntryFocus();
     }
@@ -1289,7 +1315,7 @@ public sealed class BillingViewModel : ObservableObject
         {
             case 0:
                 HoldInvoice();
-                return true;
+                return !HasLines; // still there when the hold note was cancelled or the save failed
             case 1:
                 ClearInvoice();
                 SetStatus("Invoice cancelled.");
@@ -1320,7 +1346,8 @@ public sealed class BillingViewModel : ObservableObject
     public SavedEstimate CommitEstimate(bool print)
     {
         var number = _store.PeekEstimateNumber(Location);
-        var estimate = _store.SaveEstimate(number, Lines, InvoiceDiscountAmount, Customer, _register, DateTime.Now, SalesExecutive);
+        var estimate = _store.SaveEstimate(number, Lines, InvoiceDiscountAmount, Customer, _register, DateTime.Now, SalesExecutive,
+            holdNote: HoldNote);
         if (print) _dialogs.PrintEstimate(estimate);
         ClearInvoice();
         return estimate;
@@ -1399,6 +1426,8 @@ public sealed class BillingViewModel : ObservableObject
 
         for (var i = 0; i < Lines.Count; i++) Lines[i].SerialNo = i + 1;
         OnPropertyChanged(nameof(HasLines));
+        OnPropertyChanged(nameof(ShowHoldNotePanel));
+        if (!HasLines) HoldNote = ""; // the panel is gone, so the next bill must not get this note unseen
         RaiseTotalsChanged();
     }
 

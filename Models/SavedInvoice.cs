@@ -80,7 +80,8 @@ public sealed class SavedInvoice
     public decimal PaidAmount => _payments.Sum(p => p.Amount);
     public decimal PendingAmount => IsCanceled ? 0 : Math.Max(0, Total - PaidAmount);
 
-    public string HoldNote => "";
+    /// <summary>The note the bill was held with.</summary>
+    public string HoldNote { get; init; } = "";
     public string PaymentStatus => IsCanceled ? "Canceled" : PendingAmount > 0 ? "Pending" : "Cleared";
     public string InvoiceStatus => IsCanceled ? "Canceled" : "Saved";
 

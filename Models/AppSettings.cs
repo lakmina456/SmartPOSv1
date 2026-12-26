@@ -43,6 +43,8 @@ public sealed class AppSettings
     public bool UseCustomerGroupPrice => Flag("inv.use_group_price");
     public bool IsCustomerMandatory => Flag("inv.customer_mandatory");
     public int InvoicesToPrint => Math.Max(1, (int)Number("inv.invoices_to_print"));
+    public bool ShowHoldNotePanel => Flag("inv.hold_note_panel");
+    public bool AskForHoldNote => Flag("inv.ask_hold_note");
     public bool ShowReturnablePopup => Flag("inv.show_returnable_popup");
     public bool ShowExpressPayWarning => Flag("inv.express_warning");
     public bool PrintInExpressPay => Flag("inv.express_print");

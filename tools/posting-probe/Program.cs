@@ -70,11 +70,11 @@ string Memory(StoreData s, bool counters = true)
         string.Join(";", r.Allocations.Select(a => $"{a.GrnNumber}/{a.Amount:0.##}").Order())).Order());
     lines.AddRange(s.Suppliers.Select(x => $"supplier {x.Code} {x.Name} {x.AdvanceAmount:0.##} {x.OtherPendingAmount:0.##} {x.OpeningBalance:0.##}").Order());
     lines.AddRange(s.Locations.SelectMany(l => l.Registers).Select(r => $"register {r.Name} {r.Cash:0.##} {r.CardSlips.Count}").Order());
-    lines.AddRange(s.Invoices.Select(i => $"invoice {i.Number} {i.Total:0.##} {i.RoundOff:0.##} {i.Customer} {i.IsCanceled} {i.IsDelivered} " +
+    lines.AddRange(s.Invoices.Select(i => $"invoice {i.Number} {i.HoldNote} {i.Total:0.##} {i.RoundOff:0.##} {i.Customer} {i.IsCanceled} {i.IsDelivered} " +
         string.Join(";", i.Lines.Select((l, n) => $"{l.Product.Code}/{l.Quantity:0.###}/{i.ReturnedQuantity(n):0.###}")) + " " +
         string.Join(";", i.Payments.Select(p => $"{p.Mode}/{p.Amount:0.##}/{p.InRegister}"))).Order());
-    lines.AddRange(s.Estimates.Select(e => $"estimate {e.Number} {e.Total:0.##}").Order());
-    lines.AddRange(s.HeldInvoices.Select(h => $"held {h.HoldKey} {h.ItemCount}").Order());
+    lines.AddRange(s.Estimates.Select(e => $"estimate {e.Number} {e.Total:0.##} {e.HoldNote}").Order());
+    lines.AddRange(s.HeldInvoices.Select(h => $"held {h.HoldKey} {h.ItemCount} {h.HoldNote}").Order());
     lines.AddRange(s.Customers.Select(c => $"customer {c.Code} {c.StoreCredit:0.##} {c.AdvanceAmount:0.##} {c.LoyaltyPoints:0.##}").Order());
     foreach (var t in new[] { StoreData.HiddenTables.GiftCards, StoreData.HiddenTables.GiftCardHistory, StoreData.HiddenTables.Coupons, StoreData.HiddenTables.CouponUsage,
                  "purchase_orders", "supplier_cheques", "credit_notes", "fa_manual" })
@@ -380,11 +380,20 @@ Check("Sale with a coupon: one use counted", store.CouponUsage(store.FindCoupon(
 MatchesRestart("Sale with a coupon", store);
 MustRollBack("Pay Now", store, "SetUpTableRows", () => PayNow());
 
-var bill = store.HoldInvoice(Bill(), buyer.Name, "", drawer.Name, null);
+var bill = store.HoldInvoice(Bill(), buyer.Name, "", drawer.Name, null, " Table No. 18 ");
+Check("Hold note: kept after a restart", Load().HeldInvoices.Single(h => h.HoldKey == bill.HoldKey).HoldNote == "Table No. 18");
 MatchesRestart("Hold invoice", store);
 MustRollBack("Hold invoice", store, "InvoiceItems", () => store.HoldInvoice(Bill(), "", "", drawer.Name, null));
 store.RemoveHeldInvoice(bill);
 MatchesRestart("Pick held invoice", store);
+var noted = store.SaveInvoice(InvoiceNo(), Bill(), 0, "", drawer, "Cash", DateTime.Now, holdNote: bill.HoldNote);
+var notedPaid = store.SavePaidInvoice(InvoiceNo(), Bill(), 0, buyer.Name, drawer, DateTime.Now, "", [], 0, false, "", true, holdNote: "Table 7");
+var notedQuote = store.SaveEstimate(store.PeekEstimateNumber(store.Locations[0]), Bill(), 0, buyer.Name, drawer, DateTime.Now, holdNote: "Table 11");
+store.CancelInvoice(noted);
+MatchesRestart("Hold note on invoices and an estimate", store);
+var notedSale = store.ConvertEstimate(notedQuote, drawer, DateTime.Now);
+Check("Hold note: goes with the bill", noted.HoldNote == "Table No. 18" && notedPaid.HoldNote == "Table 7" && notedSale.HoldNote == "Table 11"
+    && Load().Invoices.Single(i => i.Number == notedSale.Number).HoldNote == "Table 11");
 
 SavedEstimate Quote() => store.SaveEstimate(store.PeekEstimateNumber(store.Locations[0]), Bill(), 0, buyer.Name, drawer, DateTime.Now);
 MustRollBack("Save estimate", store, "InvoiceItems", () => Quote());

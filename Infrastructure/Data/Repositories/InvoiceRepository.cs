@@ -49,7 +49,7 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
             cmd.CommandText = """
                 SELECT InvoiceNumber, DocumentType, SavedAt, CustomerCode, CustomerName, CashRegisterName, BusinessLocationName,
                        SalesExecutive, CreatorName, PaymentMode, InvoiceDiscount, SpotDiscountPercent, SpotDiscountAmount, SpotDiscountReason,
-                       Total, TaxTotal, QuantityTotal, RoundOff, TenderedAmount, ChangeDue, Note, IsCanceled, CanceledAt, IsDelivered
+                       Total, TaxTotal, QuantityTotal, RoundOff, TenderedAmount, ChangeDue, Note, IsCanceled, CanceledAt, IsDelivered, HoldNote
                 FROM dbo.SalesInvoices ORDER BY SavedAt, InvoiceNumber
                 """;
             cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
@@ -67,7 +67,7 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
                     SqlUtil.Dec(reader, 14), SqlUtil.Dec(reader, 15), SqlUtil.Dec(reader, 16), SqlUtil.Dec(reader, 17),
                     SqlUtil.Dec(reader, 18), SqlUtil.Dec(reader, 19),
                     reader.IsDBNull(20) ? "" : reader.GetString(20),
-                    SqlUtil.Bit(reader, 21), SqlUtil.Date(reader, 22), SqlUtil.Bit(reader, 23)));
+                    SqlUtil.Bit(reader, 21), SqlUtil.Date(reader, 22), SqlUtil.Bit(reader, 23), SqlUtil.Str(reader, 24)));
             }
         }
 
@@ -131,14 +131,17 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
                 if (header.SpotPercent is not null || header.SpotAmount is not null)
                     spot = new SpotDiscount(header.SpotPercent, header.SpotAmount ?? 0, header.SpotReason);
                 held.Add(new HeldInvoice(lines, header.CustomerName, header.SalesExecutive, header.CashRegister, spot,
-                    header.Number, header.SavedAt));
+                    header.Number, header.SavedAt, header.HoldNote));
                 continue;
             }
 
             if (header.DocumentType.Equals("Estimate", StringComparison.OrdinalIgnoreCase))
             {
                 estimates.Add(new SavedEstimate(header.Number, header.SavedAt, lines, header.InvoiceDiscount,
-                    header.CustomerName, header.CashRegister, header.BusinessLocation, header.SalesExecutive, header.Note));
+                    header.CustomerName, header.CashRegister, header.BusinessLocation, header.SalesExecutive, header.Note)
+                {
+                    HoldNote = header.HoldNote,
+                });
                 continue;
             }
 
@@ -149,6 +152,7 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
                 SalesExecutive = header.SalesExecutive,
                 CreatorName = header.CreatorName,
                 Note = header.Note,
+                HoldNote = header.HoldNote,
             };
             if (header.RoundOff != 0) invoice.ApplyRoundOff(header.RoundOff);
             invoice.TenderedAmount = header.TenderedAmount;
@@ -255,7 +259,7 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
             invoice.CashRegister, invoice.BusinessLocation, invoice.SalesExecutive, invoice.CreatorName, invoice.PaymentMode,
             invoice.InvoiceDiscount, null, null, "", invoice.Total, invoice.TaxTotal, invoice.QuantityTotal, invoice.RoundOff,
             invoice.TenderedAmount, invoice.ChangeDue, invoice.Note, invoice.IsCanceled, invoice.CanceledAt, invoice.IsDelivered,
-            cancellationToken).ConfigureAwait(false);
+            invoice.HoldNote, cancellationToken).ConfigureAwait(false);
 
         for (var i = 0; i < invoice.Lines.Count; i++)
             await InsertLineAsync(uow, invoice.Number, i, invoice.Lines[i], invoice.ReturnedQuantity(i), cancellationToken)
@@ -270,7 +274,7 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
         await InsertHeaderAsync(uow, estimate.Number, "Estimate", estimate.SavedAt, estimate.CustomerInfo?.Code, estimate.Customer,
             estimate.CashRegister, estimate.BusinessLocation, estimate.SalesExecutive, "Admin", "",
             estimate.InvoiceDiscount, null, null, "", estimate.Total, estimate.TaxTotal, estimate.QuantityTotal, 0,
-            0, 0, estimate.Note, false, null, true, cancellationToken).ConfigureAwait(false);
+            0, 0, estimate.Note, false, null, true, estimate.HoldNote, cancellationToken).ConfigureAwait(false);
         for (var i = 0; i < estimate.Lines.Count; i++)
             await InsertLineAsync(uow, estimate.Number, i, estimate.Lines[i], 0, cancellationToken).ConfigureAwait(false);
     }
@@ -282,7 +286,7 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
         await InsertHeaderAsync(uow, held.HoldKey, "Held", held.HeldAt, null, held.Customer,
             held.CashRegister, "", held.SalesExecutive, "Admin", "",
             discount, held.InvoiceDiscount?.Percent, held.InvoiceDiscount?.Amount, held.InvoiceDiscount?.Reason ?? "",
-            held.Total, 0, held.QuantityTotal, 0, 0, 0, "", false, null, true, cancellationToken).ConfigureAwait(false);
+            held.Total, 0, held.QuantityTotal, 0, 0, 0, "", false, null, true, held.HoldNote, cancellationToken).ConfigureAwait(false);
         for (var i = 0; i < held.Lines.Count; i++)
             await InsertLineAsync(uow, held.HoldKey, i, held.Lines[i], 0, cancellationToken).ConfigureAwait(false);
     }
@@ -292,7 +296,7 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
         string cashRegister, string businessLocation, string salesExecutive, string creator, string paymentMode,
         decimal invoiceDiscount, decimal? spotPercent, decimal? spotAmount, string spotReason,
         decimal total, decimal taxTotal, decimal quantityTotal, decimal roundOff, decimal tendered, decimal changeDue,
-        string note, bool isCanceled, DateTime? canceledAt, bool isDelivered, CancellationToken cancellationToken)
+        string note, bool isCanceled, DateTime? canceledAt, bool isDelivered, string holdNote, CancellationToken cancellationToken)
     {
         await using var cmd = uow.Connection.CreateCommand();
         cmd.Transaction = uow.Transaction;
@@ -300,9 +304,9 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
             INSERT INTO dbo.SalesInvoices
             (InvoiceNumber, DocumentType, SavedAt, CustomerCode, CustomerName, CashRegisterName, BusinessLocationName,
              SalesExecutive, CreatorName, PaymentMode, InvoiceDiscount, SpotDiscountPercent, SpotDiscountAmount, SpotDiscountReason,
-             Total, TaxTotal, QuantityTotal, RoundOff, TenderedAmount, ChangeDue, Note, IsCanceled, CanceledAt, IsDelivered)
+             Total, TaxTotal, QuantityTotal, RoundOff, TenderedAmount, ChangeDue, Note, IsCanceled, CanceledAt, IsDelivered, HoldNote)
             VALUES
-            (@n,@t,@at,@cc,@cn,@cr,@bl,@se,@crtr,@pm,@id,@sp,@sa,@sr,@tot,@tax,@qty,@ro,@tend,@chg,@note,@can,@cat,@del)
+            (@n,@t,@at,@cc,@cn,@cr,@bl,@se,@crtr,@pm,@id,@sp,@sa,@sr,@tot,@tax,@qty,@ro,@tend,@chg,@note,@can,@cat,@del,@hold)
             """;
         SqlUtil.Add(cmd, "@n", number);
         SqlUtil.Add(cmd, "@t", documentType);
@@ -328,6 +332,7 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
         SqlUtil.Add(cmd, "@can", isCanceled);
         SqlUtil.Add(cmd, "@cat", canceledAt);
         SqlUtil.Add(cmd, "@del", isDelivered);
+        SqlUtil.Add(cmd, "@hold", holdNote);
         cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
         await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
     }
@@ -460,7 +465,7 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
         string CashRegister, string BusinessLocation, string SalesExecutive, string CreatorName, string PaymentMode,
         decimal InvoiceDiscount, decimal? SpotPercent, decimal? SpotAmount, string SpotReason,
         decimal Total, decimal TaxTotal, decimal QuantityTotal, decimal RoundOff, decimal TenderedAmount, decimal ChangeDue,
-        string Note, bool IsCanceled, DateTime? CanceledAt, bool IsDelivered);
+        string Note, bool IsCanceled, DateTime? CanceledAt, bool IsDelivered, string HoldNote);
 
     private sealed record LineRow(
         int LineIndex, string ItemCode, string ItemName, string Barcode, string Unit, decimal Quantity, decimal UnitPrice,

@@ -123,6 +123,13 @@ public sealed class DialogService
         return ShowModal(dialog) == true ? dialog.PickedNote : null;
     }
 
+    /// <summary>Invoice Settings > "Ask For Hold Note": the note for the bill that is held; null on Cancel.</summary>
+    public string? AskHoldNote()
+    {
+        var prompt = new TextPromptWindow("Hold Invoice", "Hold Note :", "");
+        return ShowModal(prompt) == true ? prompt.Value : null;
+    }
+
     /// <summary>Currency Denominations as Pay Now's Denomination Calculator; the counted total, or null on Cancel.</summary>
     public decimal? CountDenominations()
     {

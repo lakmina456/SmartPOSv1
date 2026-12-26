@@ -18,6 +18,9 @@ public sealed class DocumentNoteManagerWindow : DialogBase
 {
     private const string Table = "document_notes";
 
+    /// <summary>The Note Type of the table numbers and other notes a bill is held with; their list shows no other notes.</summary>
+    public const string HoldNote = "Hold Note";
+
     private readonly StoreData _store;
     private readonly string _noteType;
     private readonly DataGrid _grid;
@@ -115,7 +118,8 @@ public sealed class DocumentNoteManagerWindow : DialogBase
     private void Filter()
     {
         var q = _search.Text.Trim();
-        _shown = _store.Table(Table).Where(r => q.Length == 0 || r.Text("NoteText").Contains(q, StringComparison.OrdinalIgnoreCase)).ToList();
+        _shown = _store.Table(Table).Where(r => _noteType != HoldNote || r.Text("NoteType") == HoldNote)
+            .Where(r => q.Length == 0 || r.Text("NoteText").Contains(q, StringComparison.OrdinalIgnoreCase)).ToList();
         _grid.ItemsSource = _shown;
         _grid.SelectedIndex = _shown.Count > 0 ? 0 : -1;
         _records.Text = $"Total Records : {_shown.Count}";

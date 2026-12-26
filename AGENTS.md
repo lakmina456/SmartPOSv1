@@ -89,6 +89,7 @@ It was re-measured against `HDPOS_Investigation/screenshots/01_Main_Billing_Scre
 - **Pay buttons**, lime `#C5DF00`, 88px block, Arial bold 11: Express Pay (F5) and Pay Now (F8) are tall.
   Estimate (F11) sits above Save & Print / Estimate (Alt F11, 8.5pt).
 - Entry boxes stay white when focused (blue border only, no yellow fill).
+- Optional hold note strip (28px, under the grid): only with Settings > Invoice > "Show Hold Note Panel" and an item on the bill (E-142).
 
 ## 4. Theme and controls
 

@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-141.
+Last updated: 2026-12-26, E-142.
 
 - **Remind Database Backup works (E-139):** at the first sign-in of a start, `DatabaseActions.RemindBackup` offers a backup when the last one (`bak.last` in the settings) was made before yesterday. The interval and the text are our own choice. A UI test on a copy meets this box first: set `bak.last` to today, or answer No.
 - **Backup and Restore Database are real (E-138):** `Infrastructure/Data/DatabaseBackup.cs` (SQL Server work) and `Views/DatabaseActions.cs` (boxes). "Backup on Application is Close" is on by default, so closing SmartPOS now writes a dated file to Settings > Backup > Backup Folder (`C:\SmartPOS\Backup`) and keeps the newest 10. A test that closes the app normally does this too: set `bak.folder` on the copy first.
@@ -266,6 +266,17 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-142  2026-12-26  Claude Code (Opus 5.6)  Hold note on a held invoice (tutorial D661)
+- **Reference:** tutorial D661 only. The original was not started for this.
+- **Panel:** Settings > Invoice > "Show Hold Note Panel" (off by default) shows a strip under the billing grid as soon as the bill has an item: Choose, Hold Note with "..." (Manage Document Note, type Hold Note) and Alt+H, and Hold. With the setting off the billing screen looks as before.
+- **"Ask For Hold Note":** F6 asks for the note when it is empty; Cancel stops the hold. The tutorial does not show this window, so its look is our own.
+- **Where the note goes:** `SalesInvoices.HoldNote` (migration `0022_hold_note.sql`). It stays with the held invoice, comes back on pick and is saved with the sale or estimate. Held Invoice (F7) shows and searches it first; Sales Invoice Manager shows it in "Hold Invoice Note".
+- **Fixed on the way:** an action that needs an empty bill went on after "Hold Invoice" even when the bill was not held.
+- **Own decisions:** the panel follows the setting at once, so there is no "Restart?" box. The "..." list shows only hold notes. "Choose" says that the other bottom panels are not built yet.
+- **Checked (verified):** build 0 errors, 0 warnings; `tools/posting-probe` on a copy ALL PASS, 776. On screen on copies: panel off, on with an empty bill, on with an item; add and pick a note; Hold; F6 with Cancel and with a note; search with and without a match; pick; Express Pay (the note is on the sale). Evidence: `live_parity/E142_hold_note`.
+- **Not checked:** Alt+H, the Choose message, and Pay Now or an estimate with a note on screen (the probe covers their save). "Number of days to hold invoice" and "Print Token on Hold Invoice" were not looked at.
+- **Test trap:** closing Returnable Amount cancels an Express Pay by design; a test must press OK. With OK the sale prints, which opens the PDF printer's "Save Print Output As" window on this PC.
 
 ### E-141  2026-12-26  Claude Code (Opus 5.6)  View Ledger, Stock Ledger, Held Invoice and Item Stock Details follow the original (LIVE-G07, part)
 - **References:** `02_Sales_Invoice_Manager/0010`, `live_parity/purchase-return/18`, `Manage_Stock_tile_Stock_Ledger.png`, `17_SetUp_Page2/0151`, `01_Main_Billing_Screen/0024`, `05_Test_Sale_Workflow/0029`, `behaviour_map/23` probe 03.

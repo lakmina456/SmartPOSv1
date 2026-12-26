@@ -48,7 +48,8 @@ public sealed class SavedEstimate
     public string MobileNumber => CustomerInfo?.Mobile ?? "";
     public string BillingMobileNumber => CustomerInfo?.Mobile ?? "";
     public string InvoiceNote => Note;
-    public string HoldNote => "";
+    /// <summary>The note the bill was held with.</summary>
+    public string HoldNote { get; init; } = "";
     public string InvoiceStatus => "Estimate";
     public DateTime EstimateDate => SavedAt;
     public string EstimateNumber => Number;

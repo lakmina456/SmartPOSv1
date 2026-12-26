@@ -192,7 +192,7 @@ public static class SetUpListSpecs
     private static TablePageSpec DocumentNotes()
     {
         var s = new TablePageSpec("document_notes", "Document Notes", "Document Note").Std();
-        s.Col("Note Type", "NoteType", options: ["Sales Invoice", "Sales Return", "Estimate", "Purchase Order", "GRN", "Delivery Challan"], required: true)
+        s.Col("Note Type", "NoteType", options: ["Sales Invoice", "Sales Return", "Estimate", "Purchase Order", "GRN", "Delivery Challan", DocumentNoteManagerWindow.HoldNote], required: true)
             .Col("Note Text", "NoteText", edit: DetailKind.Multiline, required: true);
         return s;
     }

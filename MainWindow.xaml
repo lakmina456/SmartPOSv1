@@ -245,6 +245,7 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <DataGrid x:Name="InvoiceGrid" Style="{StaticResource BillingGrid}" ItemsSource="{Binding Lines}"
                       SelectedItem="{Binding SelectedLine}" FontSize="22" RowHeight="32"
@@ -270,8 +271,22 @@
                                         Binding="{Binding TaxAmount, StringFormat=N2}" ElementStyle="{StaticResource NumberCell}"/>
                 </DataGrid.Columns>
             </DataGrid>
+            <!-- Show Hold Note Panel (Invoice Settings, off by default; D661): only while the bill has an item. -->
+            <Border Grid.Row="1" Height="28" Background="White" BorderBrush="{StaticResource OfferPanelBorderBrush}" BorderThickness="1"
+                    Visibility="{Binding ShowHoldNotePanel, Converter={StaticResource BoolToVisibility}}">
+                <StackPanel Orientation="Horizontal" Margin="6,0,0,0">
+                    <Button Content="Choose" Style="{StaticResource WinButton}" Width="62" VerticalAlignment="Center" Command="{Binding ChooseBottomPanelCommand}"/>
+                    <TextBlock Text="Hold Note :" Margin="20,0,4,0" VerticalAlignment="Center"/>
+                    <TextBox x:Name="HoldNoteBox" Style="{StaticResource FormBox}" Width="190" Height="20" MaxLength="3000" VerticalAlignment="Center"
+                             Text="{Binding HoldNote, UpdateSourceTrigger=PropertyChanged}"/>
+                    <Button Content="..." Style="{StaticResource WinButton}" Width="24" Margin="2,0,0,0" VerticalAlignment="Center"
+                            Command="{Binding PickHoldNoteCommand}" ToolTip="Pick a hold note"/>
+                    <TextBlock Text="Alt+H" Style="{StaticResource KeyHintText}" Margin="6,0,8,0" VerticalAlignment="Center"/>
+                    <Button Content="Hold" Style="{StaticResource WinButton}" Width="56" VerticalAlignment="Center" Command="{Binding HoldInvoiceCommand}"/>
+                </StackPanel>
+            </Border>
             <!-- Show Offer Details (F12): offer line and three empty offer boxes under the grid, as in the reference. -->
-            <Grid Grid.Row="1" Visibility="{Binding ShowOfferDetails, Converter={StaticResource BoolToVisibility}}">
+            <Grid Grid.Row="2" Visibility="{Binding ShowOfferDetails, Converter={StaticResource BoolToVisibility}}">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition/>
                     <ColumnDefinition/>

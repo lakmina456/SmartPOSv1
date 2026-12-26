@@ -3,7 +3,8 @@ namespace SmartPOSv1.Models;
 public sealed class HeldInvoice
 {
     public HeldInvoice(IEnumerable<InvoiceLine> lines, string customer, string salesExecutive,
-        string cashRegister, SpotDiscount? invoiceDiscount, string? holdKey = null, DateTime? heldAt = null)
+        string cashRegister, SpotDiscount? invoiceDiscount, string? holdKey = null, DateTime? heldAt = null,
+        string note = "")
     {
         HoldKey = holdKey ?? $"HOLD-{Guid.NewGuid():N}";
         HeldAt = heldAt ?? DateTime.Now;
@@ -12,6 +13,7 @@ public sealed class HeldInvoice
         SalesExecutive = salesExecutive;
         CashRegister = cashRegister;
         InvoiceDiscount = invoiceDiscount;
+        HoldNote = note.Trim();
     }
 
     /// <summary>Stable key used as SalesInvoices.InvoiceNumber while the bill is held.</summary>
@@ -23,6 +25,9 @@ public sealed class HeldInvoice
     public string SalesExecutive { get; }
     public string CashRegister { get; }
     public SpotDiscount? InvoiceDiscount { get; }
+
+    /// <summary>What the bill is for, such as a table number (D661).</summary>
+    public string HoldNote { get; }
 
     public int ItemCount => Lines.Count;
     public decimal QuantityTotal => Lines.Sum(l => l.Quantity);

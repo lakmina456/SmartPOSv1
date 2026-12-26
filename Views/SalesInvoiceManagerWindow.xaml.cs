@@ -72,6 +72,7 @@ public sealed class ManagerRow
             Kind = kind,
             HeldBill = bill,
             Date = date,
+            HoldNote = bill.HoldNote,
             Total = bill.Total,
             TaxTotal = Math.Round(bill.Lines.Sum(l => l.TaxAmount) * ratio, 2),
             QuantityTotal = bill.QuantityTotal,

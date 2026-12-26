@@ -66,6 +66,7 @@ namespace SmartPOSv1
                     case Key.B: Focus(BarcodeBox); break;
                     case Key.I: Focus(ItemNameBox); break;
                     case Key.T: Focus(SearchCodeBox); break;
+                    case Key.H when _vm.ShowHoldNotePanel: Focus(HoldNoteBox); break;
                     case Key.F11: _vm.RunShortcut(key, ModifierKeys.Alt); break;
                     default: return;
                 }

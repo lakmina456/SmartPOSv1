@@ -195,13 +195,14 @@ public sealed partial class StoreData
     public SavedInvoice SavePaidInvoice(string number, IEnumerable<InvoiceLine> lines, decimal invoiceDiscount,
         string customer, CashRegisterInfo register, DateTime savedAt, string salesExecutive,
         IReadOnlyList<InvoicePayment> tenders, decimal returnable, bool returnableAsAdvance, string note, bool delivered,
-        CouponUse? coupon = null) =>
+        CouponUse? coupon = null, string holdNote = "") =>
         Post("Sales Invoice - Add", "Could not save the invoice.", () => SavePaidInvoiceCore(number, lines, invoiceDiscount, customer, register, savedAt,
-            salesExecutive, tenders, returnable, returnableAsAdvance, note, delivered, coupon));
+            salesExecutive, tenders, returnable, returnableAsAdvance, note, delivered, coupon, holdNote));
 
     private SavedInvoice SavePaidInvoiceCore(string number, IEnumerable<InvoiceLine> lines, decimal invoiceDiscount,
         string customer, CashRegisterInfo register, DateTime savedAt, string salesExecutive,
-        IReadOnlyList<InvoicePayment> tenders, decimal returnable, bool returnableAsAdvance, string note, bool delivered, CouponUse? coupon)
+        IReadOnlyList<InvoicePayment> tenders, decimal returnable, bool returnableAsAdvance, string note, bool delivered, CouponUse? coupon,
+        string holdNote)
     {
         var known = FindCustomer(customer);
         var modes = tenders.Select(t => t.Mode).Distinct().ToList();
@@ -212,6 +213,7 @@ public sealed partial class StoreData
             BusinessLocation = register.Location.ShopName,
             SalesExecutive = salesExecutive.Trim(),
             Note = note.Trim(),
+            HoldNote = holdNote.Trim(),
         };
         invoice.ApplyRoundOff(RoundOffFor(invoice.Total));
         Invoices.Add(invoice);
@@ -446,13 +448,14 @@ public sealed partial class StoreData
     /// </summary>
     public SavedInvoice SaveInvoice(string number, IEnumerable<InvoiceLine> lines, decimal invoiceDiscount,
         string customer, CashRegisterInfo register, string paymentMode, DateTime savedAt,
-        string salesExecutive = "", decimal? paidAmount = null, bool intoRegister = true, CouponUse? coupon = null) =>
+        string salesExecutive = "", decimal? paidAmount = null, bool intoRegister = true, CouponUse? coupon = null,
+        string holdNote = "") =>
         Post("Sales Invoice - Add", "Could not save the invoice.", () => SaveInvoiceCore(number, lines, invoiceDiscount, customer, register, paymentMode,
-            savedAt, salesExecutive, paidAmount, intoRegister, coupon));
+            savedAt, salesExecutive, paidAmount, intoRegister, coupon, holdNote));
 
     private SavedInvoice SaveInvoiceCore(string number, IEnumerable<InvoiceLine> lines, decimal invoiceDiscount,
         string customer, CashRegisterInfo register, string paymentMode, DateTime savedAt,
-        string salesExecutive, decimal? paidAmount, bool intoRegister, CouponUse? coupon)
+        string salesExecutive, decimal? paidAmount, bool intoRegister, CouponUse? coupon, string holdNote)
     {
         var known = FindCustomer(customer);
         var invoice = new SavedInvoice(number, savedAt, lines, invoiceDiscount, known?.Name ?? customer.Trim(), register.Name, paymentMode)
@@ -460,6 +463,7 @@ public sealed partial class StoreData
             CustomerInfo = known,
             BusinessLocation = register.Location.ShopName,
             SalesExecutive = salesExecutive.Trim(),
+            HoldNote = holdNote.Trim(),
         };
         Invoices.Add(invoice);
         NextInvoiceNumber++;
@@ -497,18 +501,20 @@ public sealed partial class StoreData
 
     /// <summary>Saves a quotation from the billing screen. Does not move stock or cash.</summary>
     public SavedEstimate SaveEstimate(string number, IEnumerable<InvoiceLine> lines, decimal invoiceDiscount,
-        string customer, CashRegisterInfo register, DateTime savedAt, string salesExecutive = "", string note = "") =>
+        string customer, CashRegisterInfo register, DateTime savedAt, string salesExecutive = "", string note = "",
+        string holdNote = "") =>
         Post("Could not save the estimate.", () => SaveEstimateCore(number, lines, invoiceDiscount, customer, register, savedAt,
-            salesExecutive, note));
+            salesExecutive, note, holdNote));
 
     private SavedEstimate SaveEstimateCore(string number, IEnumerable<InvoiceLine> lines, decimal invoiceDiscount,
-        string customer, CashRegisterInfo register, DateTime savedAt, string salesExecutive, string note)
+        string customer, CashRegisterInfo register, DateTime savedAt, string salesExecutive, string note, string holdNote)
     {
         var known = FindCustomer(customer);
         var estimate = new SavedEstimate(number, savedAt, lines, invoiceDiscount, known?.Name ?? customer.Trim(),
             register.Name, register.Location.ShopName, salesExecutive.Trim(), note)
         {
             CustomerInfo = known,
+            HoldNote = holdNote.Trim(),
         };
         Estimates.Add(estimate);
         NextEstimateNumber++;
@@ -529,16 +535,17 @@ public sealed partial class StoreData
         Post("Could not convert the estimate.", () =>
         {
             var invoice = SaveInvoice($"{register.Location.DocumentPrefix}-I{NextInvoiceNumber:00000}", estimate.Lines,
-                estimate.InvoiceDiscount, estimate.Customer, register, "Credit", at, estimate.SalesExecutive, paidAmount: 0, intoRegister: false);
+                estimate.InvoiceDiscount, estimate.Customer, register, "Credit", at, estimate.SalesExecutive, paidAmount: 0, intoRegister: false,
+                holdNote: estimate.HoldNote);
             DeleteEstimate(estimate);
             return invoice;
         });
 
     /// <summary>Holds the current bill for later (F6). Persists when the database session is attached.</summary>
     public HeldInvoice HoldInvoice(IEnumerable<InvoiceLine> lines, string customer, string salesExecutive,
-        string cashRegister, SpotDiscount? invoiceDiscount) => Post("Could not hold the invoice.", () =>
+        string cashRegister, SpotDiscount? invoiceDiscount, string note = "") => Post("Could not hold the invoice.", () =>
     {
-        var held = new HeldInvoice(lines, customer, salesExecutive, cashRegister, invoiceDiscount);
+        var held = new HeldInvoice(lines, customer, salesExecutive, cashRegister, invoiceDiscount, note: note);
         HeldInvoices.Add(held);
         PersistHeld(held);
         return held;
