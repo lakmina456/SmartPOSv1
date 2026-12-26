@@ -835,7 +835,7 @@ internal static partial class SettingsLayouts
                     F(K.Label, "Round off amount to nearest :", 34, 450, 148, 13, fg: "#FDAF55"),
                     F(K.Check, "In case of Round off difference, give preference to Item Price Before Tax", 37, 473, 370, 17, key: "gen.round_off_item_price", def: "False", fg: "#FDAC4B"),
                 ]),
-                F(K.Label, "Specify Order To Scan From Barcode", 434, 470, 184, 13, fg: "#5151FD"),
+                F(K.Link, "Specify Order To Scan From Barcode", 434, 470, 184, 13, fg: "#5151FD", act: "scanorder"),
                 F(K.Group, "Peripheral", 427, 486, 383, 66, fg: "#6B808B", kids:
                 [
                     F(K.Check, "Using Fiscal Printer", 434, 505, 116, 17, key: "gen.fiscal_printer", def: "False", fg: "#71818D", pop: "Confirm: This setting is used for specialized printer issued by government in Kenya, Serbia and Bulgaria.  Are you sure, you want to turn the fiscal printer setting on?"),

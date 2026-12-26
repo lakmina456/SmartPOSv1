@@ -365,7 +365,12 @@ public sealed class BillingViewModel : ObservableObject
     {
         var text = BarcodeText.Trim();
         if (text.Length == 0) return;
-        var product = _catalog.FindByBarcode(text);
+        var (product, batch, sharedBy) = _catalog.Scan(text, _store.Settings.ScanOrder);
+        if (sharedBy > 0)
+        {
+            Notify($"Batch number {text} belongs to {sharedBy} items. Scan the barcode of the item.", "Error");
+            return;
+        }
         if (product is null)
         {
             // Invoice Settings > "Warn when item not found on POS Main" (inv.warn_not_found, on by default): the original asks
@@ -375,7 +380,7 @@ public sealed class BillingViewModel : ObservableObject
             return;
         }
         BarcodeText = "";
-        AddProduct(product);
+        AddProduct(product, batch);
     }
 
     private void AddByCode()
@@ -456,7 +461,8 @@ public sealed class BillingViewModel : ObservableObject
         Suggestions.Clear();
     }
 
-    private void AddProduct(Product product)
+    /// <param name="batch">The batch that was scanned; null asks for one when the item needs it.</param>
+    private void AddProduct(Product product, ProductBatch? batch = null)
     {
         // Set-Up > Items: an inactive item, or one marked Not For Sale, cannot be billed (07_Items/0054 Item Attributes).
         if (!product.IsSellable)
@@ -467,8 +473,7 @@ public sealed class BillingViewModel : ObservableObject
             return;
         }
         // Batch-tracked items ask which batch first (Select Item With Batch, 05_Test_Sale_Workflow/0026).
-        ProductBatch? batch = null;
-        if (_catalog.IsBatchItem(product))
+        if (batch is null && _catalog.IsBatchItem(product))
         {
             batch = _dialogs.PickBatch(product, _catalog.BatchesOf(product));
             if (batch is null)

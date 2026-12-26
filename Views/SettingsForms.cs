@@ -264,6 +264,13 @@ public sealed class SettingsFormWindow : DialogBase
                     t.TextDecorations = TextDecorations.Underline;
                     t.Cursor = Cursors.Hand;
                     t.MouseLeftButtonUp += (_, _) => Run(n);
+                    t.Focusable = true;
+                    t.KeyDown += (_, e) =>
+                    {
+                        if (e.Key is not (Key.Enter or Key.Space)) return;
+                        e.Handled = true;
+                        Run(n);
+                    };
                 }
                 if (n.Sample.Length > 0) _samples.Add((n, t));
                 Put(parent, t, n, ox, oy);
@@ -795,6 +802,9 @@ public sealed class SettingsFormWindow : DialogBase
                 MessageWindow.ShowInfo(this, "Information", Value("cd.copy_from").Length == 0
                     ? "Select the cash register to copy the setting from."
                     : $"The customer display setting of \"{Value("cd.copy_from")}\" is the setting of this computer too.");
+                break;
+            case "scanorder":
+                new ScanCodeOrderWindow(_store) { Owner = this }.ShowDialog();
                 break;
             case "updatecustomers":
             {

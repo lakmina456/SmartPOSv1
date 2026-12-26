@@ -217,6 +217,25 @@ public sealed class ProductCatalog
             p.Code.Equals(key, StringComparison.OrdinalIgnoreCase));
     }
 
+    /// <summary>
+    /// What a text in the Barcode box stands for, tried in the chosen order (tutorial D582). SmartPOS stores barcodes and batch
+    /// numbers, so the other code types never match. A batch number that several items share picks none of them.
+    /// </summary>
+    public (Product? Product, ProductBatch? Batch, int SharedBy) Scan(string text, IReadOnlyList<string> order)
+    {
+        var key = text.Trim();
+        foreach (var type in order)
+        {
+            if (type == "Barcode" && FindByBarcode(key) is { } item) return (item, null, 0);
+            if (type != "BatchNumber" || key.Length == 0) continue;
+            var found = _products.Select(p => (Item: p, Batch: BatchesOf(p).FirstOrDefault(b => b.BatchNo.Equals(key, StringComparison.OrdinalIgnoreCase))))
+                .Where(x => x.Batch is not null).Take(100).ToList();
+            if (found.Count == 1) return (found[0].Item, found[0].Batch, 0);
+            if (found.Count > 1) return (null, null, found.Count);
+        }
+        return (null, null, 0);
+    }
+
     public Product? FindByCode(string code) =>
         _products.FirstOrDefault(p => p.Code.Equals(code.Trim(), StringComparison.OrdinalIgnoreCase));
 

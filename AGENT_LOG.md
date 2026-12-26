@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-145.
+Last updated: 2026-12-26, E-146.
 
 - **Six General Settings work (E-145):** phone number length, maximum back date, days for sales return, default credit limit, negative transfer warning, zero MRP. A new way to set a document date must call `Access.AllowsDate`. Settings tabs now switch with Ctrl+Tab and Left / Right.
 
@@ -273,6 +273,14 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-146  2026-12-26  Claude Code (Sonnet 5.6)  Specify Order To Scan From Barcode (tutorial D582, D2-320)
+- **Built:** the link in Settings > General > All Documents opens the two-list window of the tutorial (Save(F8), Cancel; default Barcode, CustomFieldBarcode, AlternateBarcode). The Barcode box on the billing screen follows the order. A scanned batch number adds the item with that batch, without the batch question.
+- **Partial:** SmartPOS stores barcodes and batch numbers only, so CustomFieldBarcode, AlternateBarcode and LabelNumber can be chosen but never match. The tutorial says every screen that scans an item follows the order; here only the billing screen does.
+- **Own decision:** a batch number that several items share (a GRN number is used as batch number) adds nothing and says so.
+- The blue links of the Settings forms now also work with Enter and Space.
+- **Checked (verified):** build 0 errors, 0 warnings; `tools/posting-probe` on a copy ALL PASS, 799; on screen on a copy: the window opened from the keyboard, the order saved, a batch number scanned. Evidence: `live_parity/E146_scan_order`.
+- **Not checked on screen:** the shared batch number message, Remove and Down in the window.
 
 ### E-145  2026-12-26  Claude Code (Opus 5.6)  General Settings that did nothing: phone length, back date, return days and three more
 - **References:** tutorials D692 (phone number length, with its two exact messages and the Updating Customer window) and D474 (back date, with its dates and message). The other four follow their labels. The original was not started.

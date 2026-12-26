@@ -142,6 +142,10 @@
     }
   },
   "general": {
+    "general@434,470": {
+      "kind": "Link",
+      "act": "scanorder"
+    },
     "general@214,203": {
       "act": "updatecustomers"
     },

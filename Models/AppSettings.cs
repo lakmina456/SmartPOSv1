@@ -100,6 +100,13 @@ public sealed class AppSettings
     }
 
     /// <summary>Copies of a Receive Payment receipt (Settings > General > All Documents).</summary>
+    /// <summary>The code types of "Specify Order To Scan From Barcode" (tutorial D582), and the ones chosen at first.</summary>
+    public static readonly string[] ScanTypes = ["Barcode", "CustomFieldBarcode", "AlternateBarcode", "LabelNumber", "BatchNumber"];
+    public const string ScanOrderKey = "gen.scan_order", DefaultScanOrder = "Barcode,CustomFieldBarcode,AlternateBarcode";
+
+    /// <summary>What the Barcode box is matched against, in order.</summary>
+    public IReadOnlyList<string> ScanOrder => Get(ScanOrderKey, DefaultScanOrder).Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
     public int ReceiptsToPrint => Math.Max(1, (int)Number("gen.receipts"));
     public bool ShowReturnablePopup => Flag("inv.show_returnable_popup");
     public bool ShowExpressPayWarning => Flag("inv.express_warning");

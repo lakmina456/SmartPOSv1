@@ -114,6 +114,7 @@ Cancel / Esc closes without saving.
 | Default Credit Limit for Customers | the limit of a customer with "Use System Default Credit Limit", once it is above 0 (E-145) |
 | Show Warning for Negative Stock in Transfer | asks before a stock transfer takes a warehouse below zero (E-145) |
 | Allow Creation of Items with Zero MRP | off: Add Item and Upload Items refuse an MRP of 0 (E-145) |
+| Specify Order To Scan From Barcode | the order the Barcode box tries barcodes and batch numbers in (E-146) |
 
 ## Still different / guessed
 - Every other setting is saved and shown again but changes nothing yet: the app has no matching behaviour (printers, scales, pole display, SMS gateway, online shop, cloud sync, database tools, translation, fonts, grid colours, code formats, financial year, back date, labels).

@@ -431,6 +431,17 @@ store.RemoveHeldInvoice(bill);
     Check("Credit limit: system default only when set", ownOnly == 500 && store.CreditLimitOf(limited) == 900);
     store.Settings.Set("gen.credit_limit", "0");
 
+    // Specify Order To Scan From Barcode (tutorial D582) (E-146).
+    var order = new AppSettings().ScanOrder;
+    Check("Scan order: barcodes by default, not batch numbers", order.SequenceEqual(["Barcode", "CustomFieldBarcode", "AlternateBarcode"]));
+    var batches = store.Catalog.ForSale().SelectMany(p => store.Catalog.BatchesOf(p).Select(b => (p.Code, b.BatchNo)))
+        .Where(x => x.BatchNo.Length > 0 && store.Catalog.FindByBarcode(x.BatchNo) is null).GroupBy(x => x.BatchNo, StringComparer.OrdinalIgnoreCase).ToList();
+    var own = batches.FirstOrDefault(g => g.Select(x => x.Code).Distinct().Count() == 1);
+    Check("Scan order: a batch number of one item", own is not null && store.Catalog.Scan(own.Key, order).Product is null
+        && store.Catalog.Scan(own.Key, ["BatchNumber", "Barcode"]) is { Product.Code: var code, Batch.BatchNo: var number } && code == own.First().Code && number.Equals(own.Key, StringComparison.OrdinalIgnoreCase));
+    var shared = batches.FirstOrDefault(g => g.Select(x => x.Code).Distinct().Count() > 1);
+    if (shared is not null) Check("Scan order: a shared batch number picks no item", store.Catalog.Scan(shared.Key, ["BatchNumber"]) is { Product: null, SharedBy: > 1 });
+
     // Accept Barcode / Search Code in Item Name.
     var byCode = store.Catalog.Search("T00071");
     Check("Item name search: barcode only when accepted", byCode.Any(p => p.Code == "T00071") && store.Catalog.Search("T00071", byBarcode: false, bySearchCode: false).Count == 0
