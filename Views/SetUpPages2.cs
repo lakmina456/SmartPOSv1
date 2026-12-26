@@ -60,7 +60,7 @@ public abstract class WarehouseItemPage : RecordManagerView
             b.Click += (_, _) => action();
             searchRow.Children.Add(b);
         }
-        _warehouses = new DataGrid { FontSize = 20, RowHeight = 90, ColumnHeaderHeight = 30, HeadersVisibility = DataGridHeadersVisibility.Column };
+        _warehouses = new DataGrid { FontSize = 20, RowHeight = 90, ColumnHeaderHeight = double.NaN, HeadersVisibility = DataGridHeadersVisibility.Column };
         _warehouses.SetResourceReference(StyleProperty, "HdListGrid");
         _warehouses.Columns.Add(new DataGridTextColumn { Header = "Business Location Name", Binding = new Binding("Location.ShopName"), Width = 120, ElementStyle = Wrap() });
         _warehouses.Columns.Add(new DataGridTextColumn { Header = "Warehouse Name", Binding = new Binding("Name"), Width = 120, ElementStyle = Wrap() });

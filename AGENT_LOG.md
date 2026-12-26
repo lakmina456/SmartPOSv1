@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-126.
+Last updated: 2026-12-26, E-127.
 
 - **All trees have the original's classic look (E-119):** `WinTree` with a replaceable `TreeIcon`.
 - **The three drill downs go down to brand and type (E-120):** they share `Views/DrillTree.cs`.
@@ -252,6 +252,13 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-127  2026-12-26  Claude Code (Opus 5.6)  No cut amounts or captions on the Set-Up lists (LIVE-G07, part)
+- **Original:** not started, no new measurement. This is a repair of SmartPOS, not the original's exact sizes.
+- **Done, in `RecordManagerView`:** the header is as high as its wrapped captions need (at least 30), and a number column added with `AddColumn` grows to its widest amount.
+  The Warehouses list on Item Locations and Reorder Manager has the same header rule.
+- **Checked on a database copy:** build 0/0; 23 lists on Set-Up pages 1 to 3 opened and looked at (`live_parity/LIVE-G07/smartpos_lists_*.png`). Copies dropped, connection.json put back.
+- **Not checked:** the lists on page 4 and the pickers. Long names, barcodes and dates are still cut where a page has fixed widths; only `UseAutoColumns` pages size those.
 
 ### E-126  2026-12-26  Claude Code (Opus 5.6)  Daily Sales, Profit & Loss, statements and Stock Transactions sized as the original (LIVE-G07, part)
 - **Original:** not started. Read from `0165`, `0166`, `0150` and `0214`; both sets side by side in `live_parity/LIVE-G07/`.

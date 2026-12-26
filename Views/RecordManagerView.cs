@@ -84,7 +84,7 @@ public abstract class RecordManagerView : UserControl, ISetUpPage, IManagerView
         Grid = new DataGrid
         {
             FontSize = 22,
-            ColumnHeaderHeight = 30,
+            ColumnHeaderHeight = double.NaN, // as high as the wrapped captions need
             RowHeight = lines * _lineHeight + 3,
             CanUserResizeColumns = true,
             CanUserSortColumns = true,
@@ -93,6 +93,10 @@ public abstract class RecordManagerView : UserControl, ISetUpPage, IManagerView
             Margin = new Thickness(0, 4, 4, 0),
         };
         Grid.SetResourceReference(StyleProperty, "HdListGrid");
+        Grid.ColumnHeaderStyle = new Style(typeof(System.Windows.Controls.Primitives.DataGridColumnHeader), (Style)FindResource("HdGridHeader"))
+        {
+            Setters = { new Setter(MinHeightProperty, 30d) },
+        };
         Grid.MouseDoubleClick += (_, e) =>
         {
             if (e.OriginalSource is DependencyObject d && FindParent<DataGridRow>(d) is null) return;
@@ -252,6 +256,8 @@ public abstract class RecordManagerView : UserControl, ISetUpPage, IManagerView
             SortMemberPath = path,
             ElementStyle = style,
         };
+        // An amount cut at the front reads as another amount, so its column grows to the widest one.
+        if (kind == CellKind.Number) (column.MinWidth, column.Width) = (width, DataGridLength.SizeToCells);
         if (sortAscending) column.SortDirection = System.ComponentModel.ListSortDirection.Ascending;
         Grid.Columns.Add(column);
         return column;
