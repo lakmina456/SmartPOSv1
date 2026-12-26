@@ -117,6 +117,7 @@ Cancel / Esc closes without saving.
 | Specify Order To Scan From Barcode | the order the Barcode box tries barcodes and batch numbers in (E-146) |
 | Change Logo / Remove Logo | the store's picture in place of the cart badge on the billing header (E-147) |
 | Apply Additional Charges, Apply Additional Tax, Default Additional Tax | Freight, Packing and Additional Tax on Pay Now (E-149) |
+| On Screen Numpad Keyboard | the Keypad opens on a click on a number box (E-151) |
 | Allow to Add Discount in GRN with No Effect on Purchase Price | "Discount Amount" under the GRN totals, posted to Purchase Discount A/c (E-150) |
 | Allow to Pay Additional Charges in GRN to Supplier | charges kept out of the GRN totals, "Apply To Supplier Payment", Purchase Freight A/c (E-150) |
 

@@ -32,7 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-150.
+Last updated: 2026-12-26, E-151.
+
+- **Keypad (E-151):** a click on any right aligned, editable TextBox opens `Views/KeypadWindow.cs` when the setting asks for it. So right align a box only when it takes a number.
 
 - **GRN discount and charges (E-150):** what a GRN owes the supplier is `Grn.Payable` (grand total and supplier charges), not `GrandTotal`. A GRN keeps the way it was saved (`ChargesSeparate`), whatever the setting is now.
 - **Open question for the live original:** does a GRN without "Allow to Pay Additional Charges in GRN to Supplier" add the charges to the total? SmartPOS still does (E-150).
@@ -278,6 +280,12 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-151  2026-12-26  Claude Code (Sonnet 5.6)  On Screen Numpad Keyboard (tutorial D664, D2-013)
+- **Built:** General Settings > Application > On Screen Numpad Keyboard now acts. A click or touch on a number box opens "Keypad" (digits, decimal point, Backspace, Del, Clear, arrows, Settings, Done); "Keypad Settings" changes the layout (1-2-3 or 7-8-9 on top, `gen.numpad_layout`) and when it shows. The default, "Show When Keyboard is Not Connected", asks Windows for its keyboards.
+- **Own decisions:** a "number box" is a right aligned, editable TextBox. The keypad opens with the value selected, so the first key replaces it. Enter is Done, Esc closes without change.
+- **Checked (verified):** build 0 errors, 0 warnings. With a temporary harness inside the posting probe (removed again), on a database copy: the box's mouse event opened the keypad with its value, the keys, one decimal point only, arrows, Backspace, Del, the layout saved, Done put the number back, Never Show and the default with a keyboard kept it closed (all 7 checks passed). Screenshots match D664 p3: `live_parity/E151_numpad`.
+- **Not checked:** a real click or touch in the running app (UI Automation cannot click a text box), a PC without a keyboard, a number cell inside a grid, a box that saves only when it loses the focus.
 
 ### E-150  2026-12-26  Claude Code (Sonnet 5.6)  GRN Discount Amount and charges paid to the supplier (tutorials D130, D068; D2-078, D2-072)
 - **Built (General Settings, All Documents, GRN):** with "Allow to Add Discount in GRN with No Effect on Purchase Price" the GRN has Discount Amount under the totals (typed, or a percent of the sub total before tax by the link or a double click). It lowers what is paid and posts to Purchase Discount A/c; the items' purchase price does not change. With "Allow to Pay Additional Charges in GRN to Supplier" the charges stay out of Total Amount and Grand Total, "Apply To Supplier Payment" and "Total Credit Amount To Supplier" appear, and the applied charges post to Purchase Freight A/c. Migrations `0025`, `0026`.

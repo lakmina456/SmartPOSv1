@@ -71,6 +71,7 @@ public partial class App : Application
             return;
         }
         DateFormatting.Track(store.Settings);
+        Numpad.Attach(store);
 
         if (!OnboardService.IsOnboarded(store))
         {
