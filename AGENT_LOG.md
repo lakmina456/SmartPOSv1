@@ -32,7 +32,10 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-154.
+Last updated: 2026-12-26, E-155.
+
+- **GRN charges (E-155):** they stay out of the GRN total, as in the original. `ChargesSeparate` is false only on GRNs saved before E-155 without the setting.
+- **In the original:** one test item was left on its unsaved bill; Cancel Invoice there needs the user's approval.
 
 - **Open, needs the user (E-153):** item level sales commission (D612) needs a salesperson panel on the locked main billing screen.
 - **Round off (E-154):** Express Pay now rounds off like Pay Now.
@@ -40,7 +43,6 @@ Last updated: 2026-12-26, E-154.
 - **Keypad (E-151):** a click on any right aligned, editable TextBox opens `Views/KeypadWindow.cs` when the setting asks for it. So right align a box only when it takes a number.
 
 - **GRN discount and charges (E-150):** what a GRN owes the supplier is `Grn.Payable` (grand total and supplier charges), not `GrandTotal`. A GRN keeps the way it was saved (`ChargesSeparate`), whatever the setting is now.
-- **Open question for the live original:** does a GRN without "Allow to Pay Additional Charges in GRN to Supplier" add the charges to the total? SmartPOS still does (E-150).
 
 - **Pay Now charges (E-149):** `SavedInvoice.Charges` (freight, packing, additional tax) is part of `Total` and not of any line. Code that shares `Total` over the lines must take `Charges.Total` out first, as `NetUnitPrice` does. Apply them before the round off and the payments.
 
@@ -151,6 +153,7 @@ Last updated: 2026-12-26, E-154.
 
 ## Open work (update this block)
 
+- **Unsaved bill (E-155):** the original brings the bill back after it is killed. No code for this was found in SmartPOS. Recommended next.
 - **Access Rights (E-137):** not covered by any functionality: held invoices, estimates, Start Cash Register, categories, taxes, settings, purchase orders and the other Set-Up lists. Item saves and deletes are refused by the forms and pages, not by `ProductCatalog`. Copy, Paste and the default rules are built (E-140).
   Then D2-037 (copy a functionality name with Alt + right-click, Paste), Allow / Block Access By Default, and a real Backup Database.
 - **Purchase Returns leftovers (E-109):** not built: Supplier Credit Note, Return Discount (%), Select Item label, the Purchase
@@ -283,6 +286,17 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-155  2026-12-26  Claude Code (Sonnet 5.6)  Look at the original's New GRN and Pay Now; GRN charges stay out of the total
+- **Original, approved read-only visit (verified):** no Save, Delete, Post or settings change was clicked. Evidence in `live_parity/E155_grn_paynow`.
+  - New GRN with the current settings has Additional Charges and Apply For Effective Price, and no Apply To Supplier Payment and no Discount Amount. With one item (135.00) and 100 in Additional Charges, ticked for effective price or not, Total Amount and Grand Total stay 135.00.
+  - Pay Now with the current settings has no Additional Charges and no Additional Tax block. It has "Total Commision Expense", 0.00 with either Sales Executive; both employees have Sales Commission Percent 0.
+  - After the process was killed, the original opened again with the unsaved bill still on the billing screen (invoice number still Hyp-I00013).
+- **Fixed:** SmartPOS added GRN additional charges to the total when "Allow to Pay Additional Charges in GRN to Supplier" was off. Charges now stay out of the total and the account entries; the setting only shows "Apply To Supplier Payment". A GRN saved before keeps its total. A held or draft GRN takes the new rule when it is continued. This answers the open question of E-150.
+- **Checked (verified):** build 0 errors, 0 warnings (app and probe); `tools/posting-probe` on a copy ALL PASS, 857. On screen on a database copy: setting off, charge 100 leaves Total Amount and Grand Total at 46.00 and hides the box; setting on shows the box and the totals stay 46.00. Copy dropped, `connection.json` back to `SmartPOS`, no SmartPOS running.
+- **Left behind in the original:** one test item (T00071) is on its unsaved bill, because Cancel Invoice was not approved. The original is closed. A GRN form with one item and a typed charge was open when I ended the process; it was not saved by me. The GRN list was not opened again to confirm that it still has four rows.
+- **Not checked:** where the original posts GRN discount, supplier charges and Pay Now charges (needs a save); commission with a percent above 0 (needs an employee save); the Pay Now and GRN blocks that only show with their settings on; whether a normal close (not a kill) also keeps the bill.
+- **Gotchas:** `git checkout -- obj` puts old generated `.g.cs` files back and breaks the build; delete `obj/Debug`, build, then restore only the deleted tracked files. A Windows Search panel can cover the original; move the original's window instead of sending keys.
 
 ### E-154  2026-12-26  Claude Code (Sonnet 5.6)  Express Pay rounds off like Pay Now
 - **Fixed:** with Settings > Invoice "Round off" above 0.01, Express Pay (and a converted estimate, which uses the same save) stored the unrounded total while Pay Now rounded it. `SaveInvoiceCore` now applies the round off, and the Express Pay pop-up and warning show the rounded total. With the default 0.01 nothing changes.

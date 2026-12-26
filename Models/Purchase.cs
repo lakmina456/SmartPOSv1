@@ -74,10 +74,11 @@ public sealed class Grn
     public decimal PaymentDiscount { get; set; }
 
     /// <summary>
-    /// Saved with General Settings > "Allow to Pay Additional Charges in GRN to Supplier": the charges stay out of the totals
-    /// and are owed to the supplier only when <see cref="ChargesToSupplier"/> is ticked (tutorial D068).
+    /// The charges stay out of the totals, as in the original (seen live, E-155). They are owed to the supplier only when
+    /// <see cref="ChargesToSupplier"/> is ticked (tutorial D068). False only on a GRN saved before E-155 without the setting
+    /// "Allow to Pay Additional Charges in GRN to Supplier": its total and account entries include them.
     /// </summary>
-    public bool ChargesSeparate { get; set; }
+    public bool ChargesSeparate { get; set; } = true;
     public bool ChargesToSupplier { get; set; }
     public decimal SupplierCharges => ChargesSeparate && ChargesToSupplier ? AdditionalCharges : 0;
     public decimal SupplierAdvanceUsed { get; set; }

@@ -265,7 +265,8 @@ Grn Carried(bool separate, bool toSupplier, bool cash = false)
 }
 var cashBeforeCharges = drawer.Cash;
 var (inTotal, notPaid, applied, paidCash) = (Carried(false, false), Carried(true, false), Carried(true, true), Carried(true, true, true));
-Check("GRN charges: in the total without the setting", inTotal.Payable == inTotal.TotalAmount && inTotal.TotalAmount == inTotal.SubTotal + 20);
+Check("GRN charges: a new GRN keeps them out of the total", new Grn { Number = "x", BusinessLocation = "x" }.ChargesSeparate);
+Check("GRN charges: an old GRN saved with them in the total keeps them there", inTotal.Payable == inTotal.TotalAmount && inTotal.TotalAmount == inTotal.SubTotal + 20);
 Check("GRN charges: out of the total and not owed when not applied", notPaid.Payable == notPaid.SubTotal && notPaid.PendingAmount == notPaid.SubTotal);
 Check("GRN charges: owed when applied, on top of the grand total", applied.GrandTotal == applied.SubTotal && applied.PendingAmount == applied.GrandTotal + 20);
 Check("GRN charges: debited to Purchase Freight A/c",

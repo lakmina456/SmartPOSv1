@@ -144,9 +144,11 @@ public partial class GrnWindow : DialogBase
         WarehouseBox.Text = _warehouse;
         SupplierBox.Text = _supplier?.Name ?? "";
         ChargesBox.Text = _charges.ToString("0.00", CultureInfo.CurrentCulture);
-        // A GRN keeps the way it was saved; a new one follows the setting.
-        _chargesSeparate = _original?.ChargesSeparate ?? Store.Settings.GrnChargesToSupplier;
-        ChargesSupplierCheck.Visibility = CreditText.Visibility = _chargesSeparate ? Visibility.Visible : Visibility.Collapsed;
+        // A saved GRN keeps the way it was saved.
+        _chargesSeparate = _original is not { Status: GrnStatus.Saved } || _original.ChargesSeparate;
+        var canApply = _chargesSeparate && (Store.Settings.GrnChargesToSupplier || _original?.ChargesToSupplier == true);
+        ChargesSupplierCheck.Visibility = CreditText.Visibility = canApply ? Visibility.Visible : Visibility.Collapsed;
+        if (!canApply) ChargesSupplierCheck.IsChecked = false;
         // A GRN that already has the discount keeps showing it after the setting is turned off.
         PaymentDiscountLink.Visibility = PaymentDiscountBox.Visibility =
             Store.Settings.GrnDiscountNoEffect || _paymentDiscount != 0 ? Visibility.Visible : Visibility.Collapsed;
