@@ -32,7 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-148.
+Last updated: 2026-12-26, E-149.
+
+- **Pay Now charges (E-149):** `SavedInvoice.Charges` (freight, packing, additional tax) is part of `Total` and not of any line. Code that shares `Total` over the lines must take `Charges.Total` out first, as `NetUnitPrice` does. Apply them before the round off and the payments.
 
 - **Six General Settings work (E-145):** phone number length, maximum back date, days for sales return, default credit limit, negative transfer warning, zero MRP. A new way to set a document date must call `Access.AllowsDate`. Settings tabs now switch with Ctrl+Tab and Left / Right.
 
@@ -273,6 +275,13 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-149  2026-12-26  Claude Code (Sonnet 5.6)  Additional Charges and Additional Tax on Pay Now (tutorials D090, D004, D2-364)
+- **Built:** with Settings > Invoice > "Apply Additional Charges", Pay Now has Freight and Packing. With "Apply Additional Tax" it has Additional Tax (picker, Default Additional Tax filled in), "Apply on basic" and Additional Tax Amount. The amounts are added to the total before the round off, saved on the invoice (migration `0024`), shown in the fields Sales Invoice Details already had, and printed on the sample bills (A4 and both 3 inch layouts show one "Charges" figure; the plain print lists each part). `AdditionalCharges` is a new report field. Both settings are off by default, so Pay Now is unchanged without them.
+- **Own decisions:** the charges are credited to the Sales account (the difference of total and tax, as sales returns already do); the original's accounts for them were not seen. A sales return does not give the charges back. An estimate cannot be saved while charges are entered, because estimates do not keep them. The window is 180 wider when a block shows, and the tax block sits left of Tax Details instead of the original's place. Enter opens the tax picker, Delete clears the tax.
+- **Checked (verified):** build 0 errors, 0 warnings; `tools/posting-probe` on a copy ALL PASS, 818 (total, account entries, return price, restart, rollback, negative amount refused, delete, the three printed layouts). On screen on a copy: default tax filled, Freight 100, Packing 50, Apply on basic, F12 refused, saved with F8 at 312.41 with the database row and account entries, and the three fields of Sales Invoice Details. Rendered bills looked at. Evidence: `live_parity/E149_additional_charges`.
+- **Not checked:** the tax picker from Pay Now, Delete on the tax box, one block without the other, "Print as Original Invoice" (no print dialog appeared for automation and no error box). The original was not started, so its rounding and its printed bill are unknown.
+- **Not built:** the charges on estimates, held bills and sales returns, and the commission on charges (D2-158).
 
 ### E-148  2026-12-26  Claude Code (Sonnet 5.6)  Measuring Denomination (tutorial D659, D2-003)
 - **Built:** adding an item with "Use Measuring denomination" opens the Measuring Denomination window (Consider Only Number of Pieces, S No. / Qty / No of Pieces). The line quantity is the sum of the sizes times their pieces. Change Quantity (F2) reopens it. Ticking the item attribute ticks "Is Measured at the time of sale". The pieces are stored per invoice line (`InvoiceItems.Denominations`, migration `0023`) and the Sales Invoice Details tile shows them, read only.

@@ -16,14 +16,14 @@ public static class InvoicePrint
 {
     public static void ShowDialog(Window owner, string documentTitle, SavedInvoice invoice) =>
         Print(owner, documentTitle, invoice.Number, invoice.SavedAt, invoice.Customer, invoice.CashRegister,
-            invoice.PaymentStatus, invoice.Total, invoice.Lines);
+            invoice.PaymentStatus, invoice.Total, invoice.Lines, invoice.Charges);
 
     public static void ShowEstimateDialog(Window owner, string documentTitle, SavedEstimate estimate) =>
         Print(owner, documentTitle, estimate.Number, estimate.SavedAt, estimate.Customer, estimate.CashRegister,
-            "Estimate", estimate.Total, estimate.Lines);
+            "Estimate", estimate.Total, estimate.Lines, SalesCharges.None);
 
     private static void Print(Window owner, string documentTitle, string number, DateTime savedAt, string customer,
-        string cashRegister, string status, decimal total, IReadOnlyList<InvoiceLine> lines)
+        string cashRegister, string status, decimal total, IReadOnlyList<InvoiceLine> lines, SalesCharges charges)
     {
         var printDialog = new PrintDialog();
         if (printDialog.ShowDialog() != true) return;
@@ -43,6 +43,8 @@ public static class InvoicePrint
         document.Blocks.Add(Line("Customer:", customer));
         document.Blocks.Add(Line("Cash Register:", cashRegister));
         document.Blocks.Add(Line("Status:", status));
+        foreach (var (name, amount) in charges.Parts)
+            document.Blocks.Add(Line($"{name}:", amount.ToString("N2", CultureInfo.CurrentCulture)));
         document.Blocks.Add(Line("Total:", total.ToString("N2", CultureInfo.CurrentCulture)));
         document.Blocks.Add(new Paragraph(new Bold(new Run("Items"))) { Margin = new Thickness(0, 12, 0, 6) });
 
@@ -81,6 +83,7 @@ public static class InvoicePrint
         sb.AppendLine($"Customer: {invoice.Customer}");
         sb.AppendLine($"Cash Register: {invoice.CashRegister}");
         sb.AppendLine($"Payment Status: {invoice.PaymentStatus}");
+        foreach (var (name, amount) in invoice.Charges.Parts) sb.AppendLine($"{name}: {amount:N2}");
         sb.AppendLine($"Total: {invoice.Total:N2}");
         sb.AppendLine();
         sb.AppendLine("S No.\tBarcode\tItem Name\tQty\tPrice\tTotal");

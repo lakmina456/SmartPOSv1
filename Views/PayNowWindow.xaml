@@ -63,8 +63,28 @@
         </DockPanel>
         <TextBlock DockPanel.Dock="Bottom" Text="{Binding Error}" Foreground="{StaticResource ErrorBrush}" Margin="8,4,0,0" TextWrapping="Wrap"/>
 
-        <!-- ===== Customer Info ===== -->
-        <GroupBox DockPanel.Dock="Top" Header="Customer Info" Style="{StaticResource SectionBox}" Margin="0,2,0,2" Padding="6,2">
+        <!-- ===== Customer Info, with Additional Charges at its right when the setting is on (tutorial D090) ===== -->
+        <DockPanel DockPanel.Dock="Top">
+        <GroupBox DockPanel.Dock="Right" Header="Additional Charges" Style="{StaticResource SectionBox}" Width="174" Margin="6,2,0,2"
+                  Padding="6,2" Visibility="{Binding ShowCharges, Converter={StaticResource BoolToVisibility}}">
+            <Grid VerticalAlignment="Top">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="62"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="24"/>
+                    <RowDefinition Height="24"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="Freight :" Style="{StaticResource BoxLabel}"/>
+                <TextBox x:Name="FreightBox" Grid.Column="1" Style="{StaticResource FormBox}" TextAlignment="Right"
+                         Text="{Binding FreightText, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Grid.Row="1" Text="Packing :" Style="{StaticResource BoxLabel}"/>
+                <TextBox x:Name="PackingBox" Grid.Row="1" Grid.Column="1" Style="{StaticResource FormBox}" TextAlignment="Right"
+                         Text="{Binding PackingText, UpdateSourceTrigger=PropertyChanged}"/>
+            </Grid>
+        </GroupBox>
+        <GroupBox Header="Customer Info" Style="{StaticResource SectionBox}" Margin="0,2,0,2" Padding="6,2">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="130"/>
@@ -104,6 +124,7 @@
                           Margin="6,0,0,0" IsEnabled="False"/>
             </Grid>
         </GroupBox>
+        </DockPanel>
 
         <!-- ===== Invoice Info ===== -->
         <GroupBox DockPanel.Dock="Top" Header="Invoice Info" Style="{StaticResource SectionBox}" Margin="0,0,0,2" Padding="4,2">
@@ -153,6 +174,21 @@
                 </Border>
 
                 <DockPanel Grid.Column="4" Grid.RowSpan="4" Margin="24,0,4,0">
+                    <StackPanel DockPanel.Dock="Left" Width="190" Margin="0,0,14,0"
+                                Visibility="{Binding ShowAdditionalTax, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Text="Additional Tax :" Margin="0,0,0,2"/>
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Style="{StaticResource LookupButton}" Height="20" Focusable="True"
+                                    Command="{Binding PickAdditionalTaxCommand}"/>
+                            <TextBox x:Name="AdditionalTaxBox" Style="{StaticResource FormBox}" IsReadOnly="True"
+                                     Text="{Binding AdditionalTaxName, Mode=OneWay}" ToolTip="Enter picks a tax, Delete clears it"/>
+                        </DockPanel>
+                        <CheckBox Content="Apply on basic" Margin="0,6,0,8" IsChecked="{Binding ApplyOnBasic}"/>
+                        <TextBlock Text="Additional Tax Amount :" Margin="0,0,0,2"/>
+                        <Border Style="{StaticResource PayAmountBox}" Background="{StaticResource TaxIncludedBrush}">
+                            <TextBlock Style="{StaticResource AmountText}" Text="{Binding AdditionalTaxAmount, StringFormat=N2}"/>
+                        </Border>
+                    </StackPanel>
                     <TextBlock DockPanel.Dock="Top" Text="Tax Details :" Margin="0,0,0,2"/>
                     <ListBox ItemsSource="{Binding TaxDetails}" FontFamily="Courier New" FontSize="12" Focusable="False"
                              ScrollViewer.VerticalScrollBarVisibility="Visible">

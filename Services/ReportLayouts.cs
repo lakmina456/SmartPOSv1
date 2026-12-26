@@ -67,6 +67,8 @@ public static class ReportLayouts
                 <TextElement  Value="[ReceivedAmount:FormatString=syscurrency;]" PositionRect="200,76,70,15" Align="Right"  />
                 <TextElement  Value="[GrandTotal:FormatString=syscurrency;]" PositionRect="105,30,103,15" Font="Arial Narrow, 8.25pt, style=Bold" Align="Right"  />
                 <TextElement  Value="Change Due :" PositionRect="121,91,80,15" Align="Right"  />
+                <TextElement  Value="[ifnot([AdditionalCharges])(0)Charges :]" PositionRect="5,91,55,15" Align="Right"  />
+                <TextElement  Value="[ifnot([AdditionalCharges])(0)[AdditionalCharges:FormatString=SYSCURRENCY;]]" PositionRect="62,91,55,15" Align="Right"  />
                 <TextElement  Value="Tendered-AMT :" PositionRect="126,76,75,15" Align="Right"  />
                 <TextElement  Value="MRP Total :" PositionRect="19,3,80,15" Font="Arial Narrow, 8.25pt" Align="Right"  />
                 <LineElement  PositionRect="0,2,285,6"  />
@@ -143,6 +145,8 @@ public static class ReportLayouts
                 <TextElement  Value="[ReceivedAmount:FormatString=SYSCURRENCY;]" PositionRect="200,70,84,15" Align="Right"  />
                 <TextElement  Value="Balance :" PositionRect="100,85,100,15" Align="Right"  />
                 <TextElement  Value="[ChangeDue:FormatString=SYSCURRENCY;]" PositionRect="200,85,84,15" Align="Right"  />
+                <TextElement  Value="[ifnot([AdditionalCharges])(0)Charges :]" PositionRect="2,55,45,15" Align="Left"  />
+                <TextElement  Value="[ifnot([AdditionalCharges])(0)[AdditionalCharges:FormatString=SYSCURRENCY;]]" PositionRect="47,55,52,15" Align="Left"  />
                 <LineElement  PositionRect="1,101,284,6"  />
                 <TextElement  Value="THANK YOU, COME AGAIN" PositionRect="0,108,285,15"  />
                 <TextElement  Value="*****" PositionRect="0,123,285,9"  />
@@ -210,6 +214,8 @@ public static class ReportLayouts
                 <TextElement  Value="[TaxGrandTotal:FormatString=SYSCURRENCY;]" PositionRect="642,26,108,18" Align="Right"  />
                 <TextElement  Value="Grand Total :" PositionRect="540,44,100,20" Align="Right" Font="Arial, 11.25pt, style=Bold"  />
                 <TextElement  Value="[GrandTotal:FormatString=SYSCURRENCY;]" PositionRect="642,44,108,20" Align="Right" Font="Arial, 11.25pt, style=Bold"  />
+                <TextElement  Value="[ifnot([AdditionalCharges])(0)Charges :]" PositionRect="240,8,100,15" Align="Right"  />
+                <TextElement  Value="[ifnot([AdditionalCharges])(0)[AdditionalCharges:FormatString=SYSCURRENCY;]]" PositionRect="342,8,108,15" Align="Right"  />
                 <TextElement  Value="Amount In Words : [AmountInWords([GrandTotal])]" PositionRect="40,70,714,18"  />
                 <TextElement  Value="Customer Signature" PositionRect="40,130,200,18"  />
                 <TextElement  Value="For [LocationName]" PositionRect="504,130,250,18" Align="Right"  />

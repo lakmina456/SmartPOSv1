@@ -74,6 +74,9 @@ public sealed class AppSettings
     public bool ShowHsnColumn => Flag("inv.show_hsn");
     public string FirstControl => Get("inv.first_control", "Barcode");
     public string DefaultPaymentMode => Get("inv.default_payment_mode", "Cash");
+    public bool ApplyAdditionalCharges => Flag("inv.additional_charges");
+    public bool ApplyAdditionalTax => Flag("inv.additional_tax");
+    public string DefaultAdditionalTax => Get("inv.default_additional_tax");
     /// <summary>Added to every purchase price in Show Purchase Price.</summary>
     public decimal PurchasePriceAddPercent => Number("inv.purchase_price_add_percent");
     /// <summary>Digits that make a mobile number unique (tutorial D692); 0 compares the whole number.</summary>

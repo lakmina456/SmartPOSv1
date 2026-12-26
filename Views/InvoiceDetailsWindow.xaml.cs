@@ -109,6 +109,9 @@ public partial class InvoiceDetailsWindow : DialogBase
         PendingText.Text = Format(i.PendingAmount);
         ReturnedText.Text = Format(i.ReturnedAmount);
 
+        AdditionalTaxText.Text = Format(i.Charges.AdditionalTax);
+        FreightText.Text = Format(i.Charges.Freight);
+        PackingText.Text = Format(i.Charges.Packing);
         TaxIncludedText.Text = Format(i.TaxTotal);
         DiscountText.Text = Format(i.DiscountTotal);
         RoundOffText.Text = Format(i.RoundOff);

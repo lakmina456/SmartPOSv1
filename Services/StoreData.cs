@@ -195,14 +195,14 @@ public sealed partial class StoreData
     public SavedInvoice SavePaidInvoice(string number, IEnumerable<InvoiceLine> lines, decimal invoiceDiscount,
         string customer, CashRegisterInfo register, DateTime savedAt, string salesExecutive,
         IReadOnlyList<InvoicePayment> tenders, decimal returnable, bool returnableAsAdvance, string note, bool delivered,
-        CouponUse? coupon = null, string holdNote = "") =>
+        CouponUse? coupon = null, string holdNote = "", SalesCharges? charges = null) =>
         Post("Sales Invoice - Add", "Could not save the invoice.", () => SavePaidInvoiceCore(number, lines, invoiceDiscount, customer, register, savedAt,
-            salesExecutive, tenders, returnable, returnableAsAdvance, note, delivered, coupon, holdNote));
+            salesExecutive, tenders, returnable, returnableAsAdvance, note, delivered, coupon, holdNote, charges ?? SalesCharges.None));
 
     private SavedInvoice SavePaidInvoiceCore(string number, IEnumerable<InvoiceLine> lines, decimal invoiceDiscount,
         string customer, CashRegisterInfo register, DateTime savedAt, string salesExecutive,
         IReadOnlyList<InvoicePayment> tenders, decimal returnable, bool returnableAsAdvance, string note, bool delivered, CouponUse? coupon,
-        string holdNote)
+        string holdNote, SalesCharges charges)
     {
         var known = FindCustomer(customer);
         var modes = tenders.Select(t => t.Mode).Distinct().ToList();
@@ -215,6 +215,7 @@ public sealed partial class StoreData
             Note = note.Trim(),
             HoldNote = holdNote.Trim(),
         };
+        invoice.ApplyCharges(charges);
         invoice.ApplyRoundOff(RoundOffFor(invoice.Total));
         Invoices.Add(invoice);
         NextInvoiceNumber++;

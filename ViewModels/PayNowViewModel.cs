@@ -13,7 +13,8 @@ public sealed record TaxDetailLine(string Name, decimal Amount)
 
 /// <summary>What the cashier chose in Pay Now; the billing screen saves the invoice from it.</summary>
 public sealed record PayNowResult(
-    IReadOnlyList<InvoicePayment> Tenders, decimal Returnable, bool ReturnableAsAdvance, string Note, bool Delivered, bool Print);
+    IReadOnlyList<InvoicePayment> Tenders, decimal Returnable, bool ReturnableAsAdvance, string Note, bool Delivered, bool Print,
+    SalesCharges Charges);
 
 /// <summary>
 /// Pay Now (F8) from the billing screen: 05_Test_Sale_Workflow/0034 (open), 0035-0043 (tabs), 0044 (cash 500 entered).
@@ -32,6 +33,10 @@ public sealed class PayNowViewModel : ObservableObject
     private bool _saveReturnableAsAdvance;
     private bool _sendEmail;
     private string _error = "";
+    private string _freightText = "0.00";
+    private string _packingText = "0.00";
+    private TaxDefinition? _additionalTax;
+    private bool _applyOnBasic;
 
     public PayNowViewModel(BillingViewModel billing, StoreData store, DialogService dialogs)
     {
@@ -68,6 +73,12 @@ public sealed class PayNowViewModel : ObservableObject
             if (_dialogs.CountDenominations() is { } counted)
                 Payment.CashText = counted.ToString("0.00", System.Globalization.CultureInfo.CurrentCulture);
         });
+        PickAdditionalTaxCommand = new RelayCommand(() =>
+        {
+            if (_dialogs.ShowTaxManager(_store, isPicker: true, _additionalTax?.Name) is { } tax) SetAdditionalTax(tax);
+        });
+        if (ShowAdditionalTax) _additionalTax = TaxCatalog.Find(store.Settings.DefaultAdditionalTax);
+        Payment.Payable = Total;
     }
 
     public PaymentDetailViewModel Payment { get; } = new();
@@ -91,14 +102,54 @@ public sealed class PayNowViewModel : ObservableObject
         ? Math.Max(0, _store.CreditLimitOf(c) - _store.PendingInvoicesOf(c).Sum(i => i.PendingAmount))
         : 0;
 
+    // ---- Additional Charges and Additional Tax (Invoice Settings > Payment Settings; tutorials D090, D004) ----
+    public bool ShowCharges => _store.Settings.ApplyAdditionalCharges;
+    public bool ShowAdditionalTax => _store.Settings.ApplyAdditionalTax;
+    public string FreightText { get => _freightText; set { if (SetProperty(ref _freightText, value)) RefreshTotals(); } }
+    public string PackingText { get => _packingText; set { if (SetProperty(ref _packingText, value)) RefreshTotals(); } }
+    public string AdditionalTaxName => _additionalTax?.Name ?? "";
+
+    /// <summary>On: the tax is worked out on the total without the tax already in it.</summary>
+    public bool ApplyOnBasic { get => _applyOnBasic; set { if (SetProperty(ref _applyOnBasic, value)) RefreshTotals(); } }
+
+    public decimal AdditionalTaxAmount
+    {
+        get
+        {
+            if (_additionalTax is null) return 0;
+            var amount = _billing.Total;
+            if (ApplyOnBasic)
+            {
+                var linesTotal = _billing.Lines.Sum(l => l.LineTotal);
+                amount -= linesTotal == 0 ? 0 : Math.Round(TaxIncluded * _billing.Total / linesTotal, 2);
+            }
+            return Money(amount * _additionalTax.Percent / 100m);
+        }
+    }
+
+    public SalesCharges Charges => new(
+        ShowCharges ? Amount(FreightText) : 0, ShowCharges ? Amount(PackingText) : 0,
+        AdditionalTaxAmount == 0 ? "" : AdditionalTaxName, AdditionalTaxAmount);
+
+    public void SetAdditionalTax(TaxDefinition? tax)
+    {
+        _additionalTax = tax;
+        RefreshTotals();
+    }
+
+    private static decimal Money(decimal value) => Math.Round(value, 2, MidpointRounding.AwayFromZero);
+
+    private static decimal Amount(string text) =>
+        decimal.TryParse(text, out var value) && value > 0 ? Money(value) : 0;
+
     // ---- Invoice Info ----
-    public decimal TotalBeforeRoundOff => _billing.Total;
+    public decimal TotalBeforeRoundOff => _billing.Total + Charges.Total;
 
     /// <summary>
     /// Settings > Invoice "Round Off" (inv.round_off): the total rounded to the nearest multiple, minus the total. The
     /// sample value 0.01 leaves totals as they are, which matches the reference's 0.00 on a 209.54 bill.
     /// </summary>
-    public decimal RoundOffAmount => _store.RoundOffFor(_billing.Total);
+    public decimal RoundOffAmount => _store.RoundOffFor(TotalBeforeRoundOff);
 
     public decimal Total => TotalBeforeRoundOff + RoundOffAmount;
     public decimal QuantityTotal => _billing.QuantityTotal;
@@ -139,6 +190,7 @@ public sealed class PayNowViewModel : ObservableObject
     public ICommand PickMessageCommand { get; }
     public ICommand DenominationCalculatorCommand { get; }
     public ICommand SpotDiscountCommand { get; }
+    public ICommand PickAdditionalTaxCommand { get; }
     public ICommand CancelSpotCommand { get; }
 
     /// <summary>Save Estimate (F12) / Save &amp; Print Estimate (F11): quotation only, no payment.</summary>
@@ -148,6 +200,11 @@ public sealed class PayNowViewModel : ObservableObject
         if (!_billing.HasLines)
         {
             Error = "Invoice Quantity is zero.";
+            return false;
+        }
+        if (Charges != SalesCharges.None)
+        {
+            Error = "An estimate does not keep additional charges or additional tax. Clear them first.";
             return false;
         }
         try { EstimateResult = _billing.CommitEstimate(print); }
@@ -173,6 +230,7 @@ public sealed class PayNowViewModel : ObservableObject
                  {
                      nameof(Customer), nameof(AvailableCreditLimit), nameof(TotalBeforeRoundOff), nameof(Total),
                      nameof(DiscountIncluded), nameof(TaxIncluded), nameof(TaxDetails), nameof(CanKeepAsAdvance),
+                     nameof(RoundOffAmount), nameof(AdditionalTaxName), nameof(AdditionalTaxAmount),
                  })
             OnPropertyChanged(name);
     }
@@ -198,7 +256,7 @@ public sealed class PayNowViewModel : ObservableObject
             return false;
         }
         Result = new PayNowResult(Payment.BuildTenders(DateTime.Now), Payment.ReturnableBalance,
-            SaveReturnableAsAdvance && Payment.ReturnableBalance > 0, Note, GoodsDelivered, print);
+            SaveReturnableAsAdvance && Payment.ReturnableBalance > 0, Note, GoodsDelivered, print, Charges);
         return true;
     }
 

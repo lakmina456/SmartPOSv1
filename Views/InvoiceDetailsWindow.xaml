@@ -170,11 +170,11 @@
                 <TextBlock x:Name="NoteText" Canvas.Left="218" Canvas.Top="149" Width="260" Style="{StaticResource V}"/>
 
                 <TextBlock Canvas.Left="300" Canvas.Top="4" Width="188" Style="{StaticResource L}" Text="Additional Tax Amount :"/>
-                <TextBlock Canvas.Left="501" Canvas.Top="4" Style="{StaticResource V}" Text="0.00"/>
+                <TextBlock x:Name="AdditionalTaxText" Canvas.Left="501" Canvas.Top="4" Style="{StaticResource V}"/>
                 <TextBlock Canvas.Left="300" Canvas.Top="24" Width="188" Style="{StaticResource L}" Text="Freight Charge Amount :"/>
-                <TextBlock Canvas.Left="501" Canvas.Top="24" Style="{StaticResource V}" Text="0.00"/>
+                <TextBlock x:Name="FreightText" Canvas.Left="501" Canvas.Top="24" Style="{StaticResource V}"/>
                 <TextBlock Canvas.Left="300" Canvas.Top="44" Width="188" Style="{StaticResource L}" Text="Packing Charge Amount :"/>
-                <TextBlock Canvas.Left="501" Canvas.Top="44" Style="{StaticResource V}" Text="0.00"/>
+                <TextBlock x:Name="PackingText" Canvas.Left="501" Canvas.Top="44" Style="{StaticResource V}"/>
                 <TextBlock Canvas.Left="300" Canvas.Top="64" Width="188" Style="{StaticResource L}" Text="Delivery Date :"/>
                 <TextBlock Canvas.Left="501" Canvas.Top="64" Style="{StaticResource V}" Text="-----"/>
                 <TextBlock Canvas.Left="300" Canvas.Top="86" Width="188" Style="{StaticResource L}" Text="Delivery Time Slot :"/>

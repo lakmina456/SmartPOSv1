@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Input;
+using SmartPOSv1.Infrastructure;
 using SmartPOSv1.ViewModels;
 
 namespace SmartPOSv1.Views;
@@ -18,6 +19,17 @@ public partial class PayNowWindow : DialogBase
         _vm = vm;
         DataContext = vm;
         PreviewKeyDown += Window_PreviewKeyDown;
+        // The two optional blocks need room of their own.
+        if (vm.ShowCharges || vm.ShowAdditionalTax) Width += 180;
+        AmountEntry.Attach(FreightBox, decimals: true);
+        AmountEntry.Attach(PackingBox, decimals: true);
+        AdditionalTaxBox.PreviewKeyDown += (_, e) =>
+        {
+            if (e.Key == Key.Enter) vm.PickAdditionalTaxCommand.Execute(null);
+            else if (e.Key is Key.Delete or Key.Back) vm.SetAdditionalTax(null);
+            else return;
+            e.Handled = true;
+        };
         Loaded += (_, _) => Tabs.ShowFirstTab(vm.DefaultPaymentMode);
     }
 

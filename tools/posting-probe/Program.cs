@@ -688,6 +688,60 @@ MatchesRestart("Cancel an invoice that a receipt paid", store);
 MustRollBack("Delete invoice", store, "Customers", () => store.DeleteInvoice(PaidByCredit()));
 SavedInvoice PaidByCredit() => store.Invoices.Last(i => !i.IsCanceled && !i.HasReturns && i.Payments.Any(p => p.Mode == "Store Credit") && i.CustomerInfo == buyer);
 
+// Pay Now's Freight, Packing and Additional Tax: on the bill and in the books, but not given back by a return.
+var charges = new SalesCharges(100, 50, "Probe@10", 20);
+SavedInvoice Charged(SalesCharges c)
+{
+    var total = Bill().Sum(l => l.LineTotal) + c.Total;
+    return store.SavePaidInvoice(InvoiceNo(), Bill(), 0, "", drawer, DateTime.Now, "",
+        [new InvoicePayment(DateTime.Now, total + store.RoundOffFor(total), "Cash")], 0, false, "", true, charges: c);
+}
+decimal SalesCredit(SavedInvoice i) => store.FaPostings().Where(e => e.DocumentNumber == i.Number && e.AccountName.StartsWith("Sales")).Sum(e => e.CreditAmount);
+var (uncharged, charged) = (Charged(SalesCharges.None), Charged(charges));
+var goods = Bill().Sum(l => l.LineTotal);
+Check("Charges: added to the total before round off", charged.Total == goods + 170 + store.RoundOffFor(goods + 170) && charged.PendingAmount == 0, $"{charged.Total}");
+Check("Charges: credited to the sales account", SalesCredit(charged) - SalesCredit(uncharged) == 170, Entries(charged.Number));
+Check("Charges: a return does not give them back", charged.NetUnitPrice(0) == Math.Round(charged.Lines[0].LineTotal * (charged.Total - 170) / goods / charged.Lines[0].Quantity, 2), $"{charged.NetUnitPrice(0)}");
+var reread = Load().Invoices.Single(i => i.Number == charged.Number);
+Check("Charges: kept after a restart", reread.Charges == charges && reread.Total == charged.Total && reread.NetUnitPrice(0) == charged.NetUnitPrice(0));
+MatchesRestart("Sale with charges", store);
+MustRollBack("Sale with charges", store, "AccountEntries", () => Charged(charges));
+var bills = store.Invoices.Count;
+var chargeError = "";
+try { Charged(new SalesCharges(-1, 0, "", 0)); }
+catch (InvalidOperationException ex) { chargeError = ex.Message; }
+Check("Charges: below zero is refused and nothing is saved", chargeError.Length > 0 && store.Invoices.Count == bills && Load().Invoices.Count == bills);
+// The three printed bills show the charges, and only on a bill that has them.
+string Printed(string layout, SavedInvoice i)
+{
+    var words = new System.Text.StringBuilder();
+    var thread = new Thread(() =>
+    {
+        void Walk(object node)
+        {
+            if (node is System.Windows.Controls.TextBlock t) words.AppendLine(t.Text);
+            if (node is System.Windows.DependencyObject d)
+                foreach (var child in System.Windows.LogicalTreeHelper.GetChildren(d)) Walk(child);
+        }
+        foreach (var page in SmartPOSv1.Services.ReportRenderer.Render(SmartPOSv1.Services.LayoutDocument.Parse(layout),
+                     SmartPOSv1.Services.ReportQueries.InvoiceRecords(store, i), "Probe")) Walk(page);
+    });
+    thread.SetApartmentState(ApartmentState.STA);
+    thread.Start();
+    thread.Join();
+    return words.ToString();
+}
+foreach (var (layoutName, layout) in new[] { ("3 inch", SmartPOSv1.Services.ReportLayouts.Grocery3Inch), ("Loyalty 3 inch", SmartPOSv1.Services.ReportLayouts.LoyaltyMrp3Inch), ("A4", SmartPOSv1.Services.ReportLayouts.A4Invoice), ("Text", SmartPOSv1.Services.ReportLayouts.TextInvoice) })
+{
+    var (with, without) = (Printed(layout, charged), Printed(layout, uncharged));
+    if (layoutName != "Text")
+        Check($"Charges: {layoutName} bill prints them", with.Contains("Charges :") && with.Contains("170.00") && !without.Contains("Charges :"), with);
+}
+// Puts the stock back for the later checks.
+store.DeleteInvoice(charged);
+store.DeleteInvoice(uncharged);
+MatchesRestart("Delete a sale with charges", store);
+
 // Clearing a cheque pays the customer's account from the bank.
 var cheque = store.SavePaidInvoice(InvoiceNo(), Bill(), 0, buyer.Name, drawer, DateTime.Now, "",
     [new InvoicePayment(DateTime.Now, BillTotal(), "Cheque") { ChequeNumber = "PROBE-1", BankName = "Probe Bank" }], 0, false, "", true);

@@ -17,7 +17,7 @@ public static class ReportQueries
         "Address1", "Address2", "City", "State", "Pin", "CashRegisterNo", "Phone", "CityStatePin", "Price",
         "ItemCreationDate", "IsOfferItem", "Id", "CustomerName", "TotalItemQty", "QTYn", "PaymentType", "ItemTotal",
         "VatAmount", "TaxName", "TaxDetailString", "TINNo", "MRP", "SpotDiscountAmount", "DiscountTotal", "SalesPrice",
-        "LandLineNumber", "TotalMRP", "TaxGrandTotal", "GrandTotal", "ReceivedAmount", "ChangeDue", "CreditPoints",
+        "LandLineNumber", "TotalMRP", "TaxGrandTotal", "GrandTotal", "AdditionalCharges", "ReceivedAmount", "ChangeDue", "CreditPoints",
         "ClosingBalance", "LoyaltyPoints", "MRPT", "MobileNumber", "Mobile", "SalesDifference", "ItemLevelDiscAmount",
         "OriginalPrice",
     ];
@@ -59,6 +59,7 @@ public static class ReportQueries
             ["ClosingBalance"] = customer is null ? 0m : store.PendingInvoicesOf(customer).Sum(i => i.PendingAmount),
             ["PaymentType"] = invoice.PaymentMode,
             ["GrandTotal"] = invoice.Total,
+            ["AdditionalCharges"] = invoice.Charges.Total,
             ["TaxGrandTotal"] = invoice.TaxTotal,
             ["DiscountTotal"] = invoice.DiscountTotal,
             ["SpotDiscountAmount"] = invoice.Lines.Sum(l => l.Discount),

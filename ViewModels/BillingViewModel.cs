@@ -1262,7 +1262,7 @@ public sealed class BillingViewModel : ObservableObject
             {
                 if (TrySave(() => _store.SavePaidInvoice(InvoiceNumber, Lines, InvoiceDiscountAmount, _customerInfo?.Name ?? Customer,
                         _register, DateTime.Now, SalesExecutive, result.Tenders, result.Returnable, result.ReturnableAsAdvance, result.Note,
-                        result.Delivered, AppliedCoupon(), HoldNote)) is not { } invoice) return;
+                        result.Delivered, AppliedCoupon(), HoldNote, result.Charges)) is not { } invoice) return;
                 OnPropertyChanged(nameof(InvoiceNumber));
                 ClearInvoice();
                 var received = result.Tenders.Where(t => t.Mode != "Discount").Sum(t => t.Amount);

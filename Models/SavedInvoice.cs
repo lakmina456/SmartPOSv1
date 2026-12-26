@@ -1,5 +1,16 @@
 namespace SmartPOSv1.Models;
 
+/// <summary>Pay Now's "Additional Charges" and "Additional Tax" (Invoice Settings, Payment Settings).</summary>
+public sealed record SalesCharges(decimal Freight, decimal Packing, string AdditionalTaxName, decimal AdditionalTax)
+{
+    public static SalesCharges None { get; } = new(0, 0, "", 0);
+    public decimal Total => Freight + Packing + AdditionalTax;
+
+    /// <summary>The charges that are not zero, with their names, for screens and printing.</summary>
+    public IEnumerable<(string Name, decimal Amount)> Parts =>
+        new[] { ("Freight", Freight), ("Packing", Packing), (AdditionalTaxName, AdditionalTax) }.Where(p => p.Item2 != 0);
+}
+
 /// <summary>A completed sales invoice, as listed in the Sales Invoice Manager.</summary>
 public sealed class SavedInvoice
 {
@@ -62,6 +73,20 @@ public sealed class SavedInvoice
 
     /// <summary>Round off added to the total when it was saved (Settings > Invoice "Round Off"); 0 when the setting is 0.01.</summary>
     public decimal RoundOff { get; private set; }
+
+    /// <summary>Freight, packing and additional tax typed in Pay Now. They are part of <see cref="Total"/>, not of any line.</summary>
+    public SalesCharges Charges { get; private set; } = SalesCharges.None;
+
+    /// <summary>Adds the charges to the total. Once, before the round off and before anything is paid.</summary>
+    public void ApplyCharges(SalesCharges charges)
+    {
+        if (charges.Freight < 0 || charges.Packing < 0 || charges.AdditionalTax < 0)
+            throw new InvalidOperationException("Additional charges cannot be below zero.");
+        if (Charges != SalesCharges.None || RoundOff != 0 || _payments.Count > 0)
+            throw new InvalidOperationException($"Invoice {Number} already has its total.");
+        Charges = charges;
+        Total += charges.Total;
+    }
 
     /// <summary>Adds the round off to the total. Only while nothing is paid yet (right after saving).</summary>
     public void ApplyRoundOff(decimal amount)
@@ -156,7 +181,8 @@ public sealed class SavedInvoice
     {
         var line = Lines[lineIndex];
         var linesTotal = Lines.Sum(l => l.LineTotal);
-        var ratio = linesTotal == 0 ? 0 : Total / linesTotal;
+        // Charges are not part of any item, so a return does not give them back.
+        var ratio = linesTotal == 0 ? 0 : (Total - Charges.Total) / linesTotal;
         return line.Quantity == 0 ? 0 : Math.Round(line.LineTotal * ratio / line.Quantity, 2);
     }
 
