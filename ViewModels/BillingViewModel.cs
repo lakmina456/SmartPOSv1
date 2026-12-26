@@ -601,6 +601,23 @@ public sealed class BillingViewModel : ObservableObject
         RequestEntryFocus();
     }
 
+    /// <summary>
+    /// A mobile number typed in Customer that no customer has: offers to add the customer (tutorial D063).
+    /// False when nothing was asked, so the key does what it always does.
+    /// </summary>
+    public bool OfferNewCustomer()
+    {
+        var mobile = Customer.Trim();
+        if (_customerInfo is not null || !mobile.Any(char.IsAsciiDigit) || !mobile.All(c => char.IsAsciiDigit(c) || c is '+' or ' ' or '-')
+            || _store.FindCustomer(mobile) is not null || !_store.May("Customer - Add")) return false;
+        if (_dialogs.Confirm("Create Customer",
+                $"Customer is not existing with Mobile Number : \"{mobile}\"\n\nDo you want to Create Customer with this Mobile Number ?")
+            && _dialogs.AddCustomer(_store, mobile) is { } customer)
+            ApplyCustomer(customer);
+        RequestEntryFocus();
+        return true;
+    }
+
     /// <summary>Customer link / "..." (05_Test_Sale_Workflow/0032): pick a customer in Customer Manager.</summary>
     private void PickCustomer()
     {

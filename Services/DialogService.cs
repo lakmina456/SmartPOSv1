@@ -256,6 +256,10 @@ public sealed class DialogService
         return ShowModal(dialog) == true ? dialog.Picked : null;
     }
 
+    /// <summary>Add New Customer with the mobile number filled in. Null when cancelled.</summary>
+    public Customer? AddCustomer(StoreData store, string mobile) =>
+        Owner is { } owner ? CustomerManagerView.AddWithMobile(store, mobile, owner) : null;
+
     public void ShowTaxDefinition(InvoiceLine line) => ShowModal(new TaxDefinitionWindow(line));
 
     /// <summary>Tax Manager (CSR Change Sales Return Tax / Set-Up). Null when cancelled in picker mode.</summary>

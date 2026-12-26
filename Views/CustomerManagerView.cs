@@ -246,7 +246,17 @@ public sealed class CustomerManagerView : RecordManagerView
     /// Loyalty; the Shipping / Billing Address tabs and Credit Limit / FA; the picture, Business Location, Created By,
     /// Customer Since Date, Customer Group and Financial Account. Customer Display Name sits under the first column.
     /// </summary>
-    private void ShowForm(Customer? customer, bool readOnly)
+    private void ShowForm(Customer? customer, bool readOnly) => ShowForm(customer, readOnly, Owner);
+
+    /// <summary>
+    /// Add New Customer from the billing screen's Customer box (tutorial D063), the mobile number filled in. The saved
+    /// customer, or null when the window was cancelled or the save refused.
+    /// </summary>
+    public static Customer? AddWithMobile(StoreData store, string mobile, Window owner) =>
+        new CustomerManagerView(store, isPicker: true).ShowForm(null, readOnly: false, owner, mobile,
+            store.Settings.Flag("gen.focus_mobile") ? "mobile" : null);
+
+    private Customer? ShowForm(Customer? customer, bool readOnly, Window owner, string mobile = "", string? focus = null)
     {
         var c = customer;
         var title = c is null ? "Add New Customer" : readOnly ? "View Customer" : "Edit Customer";
@@ -256,7 +266,7 @@ public sealed class CustomerManagerView : RecordManagerView
         Func<string, string?> PickFrom(string pickerTitle, IEnumerable<string> names, string header) => current =>
         {
             var picker = new PickerWindow(pickerTitle, [new ReportColumn(header, "Name", 260)], names.Select(n => new NameRow(n)).ToList(),
-                o => ((NameRow)o).Name, current) { Owner = Owner };
+                o => ((NameRow)o).Name, current) { Owner = owner };
             return picker.ShowDialog() == true ? picker.SelectedName : null;
         };
         Action<DetailFormWindow> ClearDate(string key) => f => f.SetValue(key, "");
@@ -270,7 +280,7 @@ public sealed class CustomerManagerView : RecordManagerView
                     ToolTip = "Codes are given in order. Define my own Code lets you type one for a new customer.",
                 }),
             new("Customer Details", 0,
-                new DetailField("first", "First Name", c?.FirstName ?? "") { Required = true },
+                new DetailField("first", "First Name", c?.FirstName ?? ""),
                 new DetailField("last", "Last Name", c?.LastName ?? ""),
                 new DetailField("active", "Is Active", (c?.IsActive ?? true).ToString(), DetailKind.Check),
                 new DetailField("search", "Search Code", c?.SearchCode ?? "") { BoxWidth = 86 },
@@ -315,7 +325,7 @@ public sealed class CustomerManagerView : RecordManagerView
                 new DetailField(P("zip"), "Zip Code", (billing ? c?.BillingZip : c?.Zip) ?? "") { BoxWidth = 72 },
                 new DetailField(P("country"), "Country", (billing ? c?.BillingCountry : c?.Country) ?? "Sri Lanka") { BoxWidth = 144 },
                 new DetailField(P("phone"), "Telephone Number", (billing ? c?.BillingTelephone : c?.Telephone) ?? "") { BoxWidth = 100 },
-                new DetailField(P("mobile"), "Mobile Number", (billing ? c?.BillingMobile : c?.Mobile) ?? "") { BoxWidth = 100 },
+                new DetailField(P("mobile"), "Mobile Number", (billing ? c?.BillingMobile : c?.Mobile ?? mobile) ?? "") { BoxWidth = 100 },
                 new DetailField(P("email"), "E Mail", (billing ? c?.BillingEmail : c?.Email) ?? "") { BoxWidth = 158 },
                 new DetailField(P("gstAddr"), "GST No", (billing ? c?.BillingGstNo : c?.GstNo) ?? "") { BoxWidth = 155 }) { Tab = tab });
         }
@@ -331,7 +341,7 @@ public sealed class CustomerManagerView : RecordManagerView
                 BoxWidth = 140,
                 Pick = current =>
                 {
-                    var picker = new BusinessLocationManagerWindow(Store, isPicker: true, current) { Owner = Owner };
+                    var picker = new BusinessLocationManagerWindow(Store, isPicker: true, current) { Owner = owner };
                     return picker.ShowDialog() == true ? picker.SelectedLocation?.ShopName : null;
                 },
             },
@@ -354,6 +364,10 @@ public sealed class CustomerManagerView : RecordManagerView
 
         var form = new DetailFormWindow(title, sections, readOnly, validate: f =>
         {
+            // As the original: a new customer saved with a mobile number only takes it as the first name.
+            if (c is null && f.Text("first").Length == 0 && f.Text("mobile").Length > 0 &&
+                MessageWindow.Confirm(f, "Information", "Do you want to keep first name as 'Mobile number' ?"))
+                f.SetValue("first", f.Text("mobile"));
             if (f.Text("first").Length == 0) return "First Name cannot be empty.";
             if (f.Checked("enrolled") && f.Text("loyaltyNo").Length > 0 &&
                 Store.Customers.Any(x => x != c && x.LoyaltyNumber.Equals(f.Text("loyaltyNo"), StringComparison.OrdinalIgnoreCase)))
@@ -374,8 +388,8 @@ public sealed class CustomerManagerView : RecordManagerView
             }),
             ("Attachments", f => NotBuilt(f, "Attachments")),
             ("Customer Fields", f => NotBuilt(f, "Customer Fields")),
-        ]) { Owner = Owner };
-        if (form.ShowDialog() != true || readOnly) return;
+        ]) { Owner = owner, FocusKey = focus };
+        if (form.ShowDialog() != true || readOnly) return null;
 
         var target = c ?? new Customer { Code = form.Text("code"), Name = "" };
         var backup = Snapshot(target);
@@ -429,11 +443,12 @@ public sealed class CustomerManagerView : RecordManagerView
         catch (InvalidOperationException ex)
         {
             if (c is not null) Restore(c, backup);
-            MessageWindow.ShowWarning(Owner, title, ex.Message);
-            return;
+            MessageWindow.ShowWarning(owner, title, ex.Message);
+            return null;
         }
         if (!LoadRows().Contains(target)) { _showAll.IsChecked = true; _alsoInactive.IsChecked = true; _pendingOnly.IsChecked = false; }
         Reload(target);
+        return target;
     }
 
     /// <summary>The values an edit can change, so a refused save puts the customer back as it was.</summary>

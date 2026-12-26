@@ -73,6 +73,9 @@ public sealed class DetailFormWindow : DialogBase
     /// <summary>When set, a validation error opens an Information box with this title instead of a Warning titled like the form.</summary>
     public string? InfoTitle { get; init; }
 
+    /// <summary>The text field that has the cursor when the window opens, instead of the first one.</summary>
+    public string? FocusKey { get; init; }
+
     public DetailFormWindow(string title, IReadOnlyList<DetailSection> sections, bool readOnly = false,
         Func<DetailFormWindow, string?>? validate = null, string acceptText = "Save (F8)", double width = 0, double height = 0,
         IReadOnlyList<(string Text, Action<DetailFormWindow> Click)>? extraButtons = null)
@@ -135,7 +138,8 @@ public sealed class DetailFormWindow : DialogBase
         Content = root;
         Loaded += (_, _) =>
         {
-            var first = _editors.Values.OfType<TextBox>().FirstOrDefault(t => !t.IsReadOnly && t.IsEnabled);
+            var first = FocusKey is { } key && _editors.FirstOrDefault(e => e.Key.Key == key).Value is TextBox wanted ? wanted
+                : _editors.Values.OfType<TextBox>().FirstOrDefault(t => !t.IsReadOnly && t.IsEnabled);
             first?.Focus();
             first?.SelectAll();
         };

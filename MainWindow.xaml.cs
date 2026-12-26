@@ -118,6 +118,7 @@ namespace SmartPOSv1
 
             var handled = key switch
             {
+                Key.Enter or Key.Tab when CustomerBox.IsKeyboardFocused => _vm.OfferNewCustomer(),
                 Key.Enter when _vm.Settings.ChangePriceOnEnter && IsIdleOnBill() => _vm.RunShortcut(Key.F3, ModifierKeys.None),
                 Key.Up when !IsSuggestionNavigation() => MoveSelection(-1),
                 Key.Down when !IsSuggestionNavigation() => MoveSelection(1),
