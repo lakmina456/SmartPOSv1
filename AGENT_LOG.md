@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-122.
+Last updated: 2026-12-26, E-123.
 
 - **All trees have the original's classic look (E-119):** `WinTree` with a replaceable `TreeIcon`.
 - **The three drill downs go down to brand and type (E-120):** they share `Views/DrillTree.cs`.
@@ -252,6 +252,15 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-123  2026-12-26  Claude Code (Opus 5.6)  Grid headers never break a word; New GRN header and buttons
+- **Original:** not started. Read from `08_GRN_Purchase/0065`, `live_parity/D2-007/original_new_grn.png` and `02_Sales_Invoice_Manager/0008`.
+- **Done:** `HdGridHeader` cuts a word that is too long instead of breaking it (theme, every grid without its own header). New GRN: header 16 px and centred (was 20 px,
+  top), "Qty/Weight" kept together, Save In Draft (Ctrl+S), Save & Print (F5) and Pick Message show their whole caption.
+- **Checked on a database copy:** build 0/0; New GRN with one item compared with 0065 (`live_parity/GRN-header/`); the billing screen is unchanged (empty, three lines,
+  tax details; the only differing pixels are the caret and a mouse-over frame). Nothing saved. Copy dropped, connection.json put back.
+- **As the original, left alone:** Sales Invoice Details cuts long amounts to "25..."; the original does too (0008).
+- **Not checked:** the other grids' headers were not opened one by one.
 
 ### E-122  2026-12-26  Claude Code (Opus 5.6)  Maximized dialogs fill the screen again
 - **Original:** not started. Compared with the saved `live_parity/D2-007/original_new_grn.png`.

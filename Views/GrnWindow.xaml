@@ -37,15 +37,7 @@
              typed in dark blue; S No, Barcode, Item Name, Invoice Level Discount, Tax Name and Effective Rate stay
              white as in 0065. -->
         <Style x:Key="GrnHeader" TargetType="DataGridColumnHeader" BasedOn="{StaticResource HdGridHeader}">
-            <Setter Property="FontSize" Value="20"/>
-            <Setter Property="VerticalContentAlignment" Value="Top"/>
-            <Setter Property="ContentTemplate">
-                <Setter.Value>
-                    <DataTemplate>
-                        <TextBlock Text="{Binding}" TextWrapping="Wrap" LineHeight="23" LineStackingStrategy="BlockLineHeight"/>
-                    </DataTemplate>
-                </Setter.Value>
-            </Setter>
+            <Setter Property="FontSize" Value="16"/>
         </Style>
         <Style x:Key="GrnCell" TargetType="DataGridCell" BasedOn="{StaticResource HdGridCell}">
             <Style.Triggers>
@@ -220,9 +212,9 @@
                 <DataGridTextColumn Header="S No." Width="49" Binding="{Binding SerialNo}" IsReadOnly="True" CellStyle="{StaticResource WhiteCell}" ElementStyle="{StaticResource CellNumber}"/>
                 <DataGridTextColumn Header="Barcode" Width="74" Binding="{Binding Barcode}" IsReadOnly="True" CellStyle="{StaticResource WhiteCell}" ElementStyle="{StaticResource CellText}"/>
                 <DataGridTextColumn Header="Item Name" Width="352" Binding="{Binding ItemName}" IsReadOnly="True" CellStyle="{StaticResource WhiteCell}" ElementStyle="{StaticResource CellText}"/>
-                <DataGridTextColumn x:Name="QtyColumn" Header="Received Paid Qty/Weight" Width="102" Binding="{Binding Quantity, StringFormat=0.###}" ElementStyle="{StaticResource CellNumber}" EditingElementStyle="{StaticResource CellEdit}"/>
-                <DataGridTextColumn Header="Received Free Qty/Weight" Width="102" Binding="{Binding FreeQuantity, StringFormat=0.###}" ElementStyle="{StaticResource CellNumber}" EditingElementStyle="{StaticResource CellEdit}"/>
-                <DataGridTextColumn Header="Total Qty/Weight" Width="102" Binding="{Binding TotalQuantity, StringFormat=0.###, Mode=OneWay}" IsReadOnly="True" ElementStyle="{StaticResource CellNumber}"/>
+                <DataGridTextColumn x:Name="QtyColumn" Header="Received Paid Qty/&#x2060;Weight" Width="102" Binding="{Binding Quantity, StringFormat=0.###}" ElementStyle="{StaticResource CellNumber}" EditingElementStyle="{StaticResource CellEdit}"/>
+                <DataGridTextColumn Header="Received Free Qty/&#x2060;Weight" Width="102" Binding="{Binding FreeQuantity, StringFormat=0.###}" ElementStyle="{StaticResource CellNumber}" EditingElementStyle="{StaticResource CellEdit}"/>
+                <DataGridTextColumn Header="Total Qty/&#x2060;Weight" Width="102" Binding="{Binding TotalQuantity, StringFormat=0.###, Mode=OneWay}" IsReadOnly="True" ElementStyle="{StaticResource CellNumber}"/>
                 <DataGridTextColumn Header="Measuring Unit" Width="74" Binding="{Binding MeasuringUnit}" IsReadOnly="True" ElementStyle="{StaticResource CellText}"/>
                 <DataGridTextColumn Header="Item Unit Price Before Tax" Width="73" Binding="{Binding UnitPriceBeforeTax, StringFormat=0.00}" ElementStyle="{StaticResource CellNumber}" EditingElementStyle="{StaticResource CellEdit}"/>
                 <DataGridTextColumn Header="Item Level Discount Percent" Width="100" Binding="{Binding ItemDiscountPercent, StringFormat=0.##}" ElementStyle="{StaticResource CellNumber}" EditingElementStyle="{StaticResource CellEdit}"/>
@@ -252,7 +244,7 @@
             <TextBox x:Name="NoteBox" Canvas.Left="45" Canvas.Top="57" Width="140" Height="53" TextWrapping="Wrap" AcceptsReturn="True"
                      VerticalScrollBarVisibility="Visible" FontSize="11"/>
             <Button x:Name="PickMessageButton" Canvas.Left="189" Canvas.Top="57" Width="70" Height="52" Style="{StaticResource WinButton}" Click="PickMessage_Click">
-                <TextBlock Text="Pick Message" TextWrapping="Wrap" TextAlignment="Center" Width="40"/>
+                <TextBlock Text="Pick Message" TextWrapping="Wrap" TextAlignment="Center" Width="56"/>
             </Button>
         </Canvas>
 
@@ -301,8 +293,8 @@
             <!-- Buttons along the bottom edge -->
             <Button x:Name="CloneButton" Canvas.Left="40" Canvas.Top="196" Width="79" Height="23" Margin="0" Style="{StaticResource DialogButton}" MinWidth="0" Content="Clone" IsEnabled="False" Click="Clone_Click"/>
             <Button x:Name="HoldButton" Canvas.Left="127" Canvas.Top="196" Width="74" Height="23" Margin="0" MinWidth="0" Style="{StaticResource DialogButton}" Content="Hold" Click="Hold_Click"/>
-            <Button x:Name="DraftButton" Canvas.Left="207" Canvas.Top="196" Width="125" Height="23" Margin="0" Style="{StaticResource DialogButton}" Content="Save In Draft (Ctrl+S)" Click="Draft_Click"/>
-            <Button x:Name="SavePrintButton" Canvas.Left="342" Canvas.Top="196" Width="111" Height="23" Margin="0" Style="{StaticResource DialogButton}" Content="Save &amp; Print (F5)" Click="SavePrint_Click"/>
+            <Button x:Name="DraftButton" Canvas.Left="207" Canvas.Top="196" Width="125" Height="23" Margin="0" Padding="0" Style="{StaticResource DialogButton}" Content="Save In Draft (Ctrl+S)" Click="Draft_Click"/>
+            <Button x:Name="SavePrintButton" Canvas.Left="342" Canvas.Top="196" Width="111" Height="23" Margin="0" Padding="0" Style="{StaticResource DialogButton}" Content="Save &amp; Print (F5)" Click="SavePrint_Click"/>
             <Button x:Name="SaveButton" Canvas.Left="461" Canvas.Top="196" Width="82" Height="23" Margin="0" MinWidth="0" Style="{StaticResource DialogButton}" Content="Save (F8)" Click="Accept_Click"/>
             <Button x:Name="CancelButton" Canvas.Left="549" Canvas.Top="196" Width="78" Height="23" Margin="0" MinWidth="0" Style="{StaticResource DialogButton}" Content="Cancel" IsCancel="True"/>
         </Canvas>

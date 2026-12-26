@@ -1006,10 +1006,11 @@
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="BorderBrush" Value="{StaticResource GridLineBrush}"/>
         <Setter Property="BorderThickness" Value="0,0,1,1"/>
+        <!-- A word that is too long is cut off at the line, never broken: as in the original. -->
         <Setter Property="ContentTemplate">
             <Setter.Value>
                 <DataTemplate>
-                    <TextBlock Text="{Binding}" TextWrapping="Wrap" LineHeight="18"/>
+                    <TextBlock Text="{Binding}" TextWrapping="WrapWithOverflow" LineHeight="18"/>
                 </DataTemplate>
             </Setter.Value>
         </Setter>
