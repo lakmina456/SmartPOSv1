@@ -32,11 +32,12 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-27, E-173.
+Last updated: 2026-12-27, E-174.
 
 - **Edit Sales Invoice (E-158):** save an edited bill only through `StoreData.ReplaceInvoice`. A new action that saves the screen bill must call `RefusedWhileEditing` or handle `Editing`.
 - **Bill of material (E-168):** stock of components moves only through `StoreData.RecordMakeBreak` and `CancelMakeBreak`.
 - **Wave-1 rows:** being checked one by one since E-157; see the entries.
+- **Advance Booking (E-174):** change bookings only through `Services/StoreData.Bookings.cs`; a bill with a booking is finished by Pay Now only.
 
 - **Unsaved bill (E-156):** stored per computer and restored at start. Save a screen bill only through `StoreData.EndOpenBill`.
 
@@ -290,6 +291,29 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-174  2026-12-27  Claude Code (Sonnet 5.6)  Advance Booking
+- **Goal:** wave-1 rows D2-193 and D2-200 (tutorials D265, D230, D397, D490).
+- **Done:** Pay Now has "Save & Print Booking (F6)" and "Save Booking (F7)" when Settings > General > Enable
+  Advance booking Management is on, then Advance Booking Delivery Details. A booking moves no stock; the money goes
+  into the register and is owed on "Advance Booking A/c". Set-Up > Advance Booking lists bookings (view, convert to
+  invoice, edit, cancel with refund, delete, show in date range, open only). Converting loads the bill; Pay Now asks
+  only the balance and closes the booking; cancelling or deleting that invoice reopens it. Store work is in
+  `Services/StoreData.Bookings.cs` (one transaction each). The unsaved bill keeps the booking (`OpenBill.Booking`).
+  Pay Now's buttons now use their declared widths (the style's minimum of 120 made the row overlap with the pair).
+- **Choices that may differ from the original:** an edit updates the same booking (no linked edit documents, no
+  linked documents window); Delivery Mode is typed or picked from earlier ones (no mode manager); only the
+  booking-date range filter (no delivery-date filters); Hold, Pick Held and Express Pay stay on the locked billing
+  screen and refuse; advance by Cash, Card, Bank Transfer or Food Coupon only; no additional charges or additional
+  tax on a booking; rights are the Sales Invoice Add, Delete and Cancel rights; the slip is the token print.
+- **Checked:** build 0/0; posting probe 1008 ALL PASS (save, edit, convert, reopen, cancel, delete, rollback,
+  restart, drawers and accounts). Database copy, dropped afterwards, through the screen: F7, delivery details,
+  manager row, edit (F8 refused, then F7), convert, F8, change box, booking closed with the invoice number.
+- **Not checked:** how any of it looks (window captures came out blank; only button positions were read), the
+  printed slip, F6, Cancel and Delete tiles through the screen, zero-total booking, a restart with a booking on the
+  screen, two computers using one booking. Nothing was compared with the original.
+- **Probe note:** an earlier probe block renames customers in memory only, so a new block that saves a sale to one
+  of them sees the customer balance check fail. Give the block its own customer.
 
 ### E-173  2026-12-27  Claude Code (Sonnet 5.6)  Pictorial Billing filters by category and user fields
 - **Goal:** wave-1 row D2-191 (tutorial D373). The ledger note said items have no user fields; that was wrong:

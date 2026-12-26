@@ -1803,5 +1803,92 @@ Check("Stock value: units no GRN accounts for take the last price", Added() == (
     MatchesRestart("Customer warehouse", store);
 }
 
+// Advance Booking (tutorials D265, D230, D397, E-174).
+{
+    store = Load(); catalog = store.Catalog;
+    drawer = store.FindRegister(drawer.Name)!;
+    // Its own customer: those of the earlier blocks were renamed in memory only, so their old invoices do not follow them.
+    var abClient = new Customer { Code = "PROBEAB", Name = "Probe Booker" };
+    store.SaveCustomer(abClient, isNew: true, checkMobile: false);
+    var abItem = Bill()[0].Product.Code;
+    var abDelivery = new BookingDelivery(DateTime.Today.AddDays(3).AddHours(14), true, "Courier");
+    OpenBill Order(decimal qty) => new([new InvoiceLine(catalog.FindByCode(abItem)!, qty)], abClient.Name, abClient.Code, "", null, null, "", 0);
+    decimal Value(OpenBill o) => o.Lines.Sum(l => l.LineTotal);
+    InvoicePayment Money(decimal amount, string mode = "Cash") => new(DateTime.Now, amount, mode);
+    decimal Liability() => store.FaPostings().Where(p => p.AccountName.StartsWith("Advance Booking A/c")).Sum(p => p.CreditAmount - p.DebitAmount);
+    SetUpRecord Book(SetUpRecord? existing, OpenBill o, params InvoicePayment[] paid) =>
+        store.SaveBooking(existing, o, Value(o), paid, abDelivery, drawer, DateTime.Now);
+    string Declined(Action action) { try { action(); return ""; } catch (InvalidOperationException ex) { return ex.Message; } }
+    var abStore = store.DefaultWarehouseOf(drawer.Location).Name;
+    catalog.MoveStock(abItem, 20, abStore, DateTime.Now, "probe", "probe", "probe");
+    books = Books(store);
+    var (abCash, abStock, abOwed, abAhead) = (drawer.Cash, catalog.StockIn(abItem, abStore), Liability(), 10m);
+
+    var abOrder = Order(4);
+    MustRollBack("Save booking", store, "AccountEntries", () => Book(null, abOrder, Money(abAhead)));
+    Check("Booking: more than the total is refused", Declined(() => Book(null, abOrder, Money(Value(abOrder) + 1))).Length > 0);
+    var booking = Book(null, abOrder, Money(abAhead));
+    var abNumber = booking.Text("Number");
+    Check("Booking: the money is in the drawer, the stock untouched", drawer.Cash == abCash + abAhead && catalog.StockIn(abItem, abStore) == abStock);
+    Check("Booking: owed on Advance Booking A/c", Liability() - abOwed == abAhead, $"{Liability() - abOwed}");
+    MatchesRestart("Booking", store);
+    var abReload = Load();
+    var abStored = abReload.FindBooking(abNumber);
+    Check("Booking: the order and delivery are kept", abStored is not null && abReload.BookingBill(abStored).Lines.Single().Quantity == 4
+        && abReload.BookingBill(abStored).CustomerCode == abClient.Code && abStored.Text("DeliveryMode") == "Courier"
+        && abStored.Date("DeliverByDate") == abDelivery.By && abReload.BookingTenders(abStored).Sum(t => t.Amount) == abAhead);
+
+    var abLarger = Order(5);
+    Book(booking, abLarger, Money(5, "Card"));
+    booking = store.FindBooking(abNumber)!;
+    Check("Booking edit: same number, money added", store.AdvanceBookings.Count(b => b.Text("Number") == abNumber) == 1
+        && booking.Number("Amount") == abAhead + 5 && store.BookingBill(booking).Lines.Single().Quantity == 5);
+    Check("Booking edit: a total below the advance is refused",
+        Declined(() => store.SaveBooking(booking, Order(1), 1, [], abDelivery, drawer, DateTime.Now)).Length > 0);
+    Check("Booking edit: liability follows", Liability() - abOwed == abAhead + 5, $"{Liability() - abOwed}");
+    MatchesRestart("Booking edit", store);
+
+    var abTotal = Value(abLarger);
+    var abAdvance = booking.Number("Amount");
+    SavedInvoice Invoiced() => store.InvoiceBooking(abNumber, () => store.SavePaidInvoice(InvoiceNo(), store.BookingBill(store.FindBooking(abNumber)!).Lines, 0,
+        abClient.Name, drawer, DateTime.Now, "", [Money(abTotal - abAdvance), Money(abAdvance, StoreData.AdvanceBookingMode)], 0, false, "", true));
+    MustRollBack("Invoice booking", store, "SetUpTableRows", () => Invoiced());
+    var abTill = drawer.Cash;
+    var abInvoice = Invoiced();
+    booking = store.FindBooking(abNumber)!;
+    Check("Booking to invoice: closed, with the invoice number", booking.Flag("IsClosed") && booking.Text("InvoiceNumber") == abInvoice.Number);
+    Check("Booking to invoice: only the balance comes in, the stock goes out", drawer.Cash == abTill + abTotal - abAdvance
+        && catalog.StockIn(abItem, abStore) == abStock - 5);
+    Check("Booking to invoice: nothing left on Advance Booking A/c", Liability() == abOwed, $"{Liability() - abOwed}");
+    Check("Booking to invoice: cannot be invoiced twice", Declined(() => Invoiced()).Length > 0);
+    Check("Booking to invoice: the invoice cannot be edited", store.EditRefusal(abInvoice, drawer.Location) is not null);
+    MatchesRestart("Booking to invoice", store);
+
+    store.CancelInvoice(abInvoice);
+    booking = store.FindBooking(abNumber)!;
+    Check("Booking: cancelling its invoice reopens it", store.IsOpenBooking(booking) && booking.Text("InvoiceNumber") == ""
+        && Liability() - abOwed == abAdvance);
+    MatchesRestart("Booking reopened", store);
+
+    var abDeleted = Invoiced();
+    store.DeleteInvoice(abDeleted);
+    booking = store.FindBooking(abNumber)!;
+    Check("Booking: deleting its invoice reopens it", store.IsOpenBooking(booking) && Liability() - abOwed == abAdvance);
+    MatchesRestart("Booking reopened by delete", store);
+
+    MustRollBack("Cancel booking", store, "AccountEntries", () => store.CancelBooking(store.FindBooking(abNumber)!));
+    var abRefundFrom = drawer.Cash;
+    var abInCash = store.BookingTenders(booking).Where(t => t.Mode == "Cash").Sum(t => t.Amount);
+    store.CancelBooking(store.FindBooking(abNumber)!);
+    Check("Booking cancel: the advance goes back", drawer.Cash == abRefundFrom - abInCash && Liability() == abOwed);
+    Check("Booking cancel: twice is refused", Declined(() => store.CancelBooking(store.FindBooking(abNumber)!)).Length > 0);
+    MatchesRestart("Booking cancel", store);
+
+    var abSecond = Book(null, Order(2), Money(1)).Text("Number");
+    store.DeleteBooking(store.FindBooking(abSecond)!);
+    Check("Booking delete: gone, money back", store.FindBooking(abSecond) is null && Liability() == abOwed);
+    MatchesRestart("Booking delete", store);
+}
+
 Console.WriteLine(failures == 0 ? "ALL PASS" : $"{failures} FAILED");
 return failures == 0 ? 0 : 1;

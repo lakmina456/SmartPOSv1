@@ -659,6 +659,7 @@ public sealed partial class StoreData
         invoice.Cancel(DateTime.Now);
         ReverseRegisterMoney(invoice);
         RefundBalances(invoice);
+        ReopenBookingOf(invoice);
         if (invoice.CustomerInfo is { } customer) RefreshLoyaltyPoints(customer);
         MoveInvoiceStock(invoice, +1, "SALES CANCEL", invoice.CanceledAt ?? DateTime.Now);
         PersistInvoice(invoice);
@@ -726,6 +727,7 @@ public sealed partial class StoreData
             ReverseRegisterMoney(invoice);
             RefundBalances(invoice);
             MoveInvoiceStock(invoice, +1, "SALES DELETE", DateTime.Now);
+            ReopenBookingOf(invoice);
         }
         Invoices.Remove(invoice);
         if (invoice.CustomerInfo is { } customer) RefreshLoyaltyPoints(customer);
@@ -840,9 +842,12 @@ public sealed partial class StoreData
 
     private void ReverseRegisterMoney(SavedInvoice invoice)
     {
-        var register = FindRegister(invoice.CashRegister);
-        if (register is null) return;
-        foreach (var payment in invoice.Payments.Where(p => p.InRegister))
+        if (FindRegister(invoice.CashRegister) is { } register) ReverseRegisterMoney(register, invoice.Payments);
+    }
+
+    private static void ReverseRegisterMoney(CashRegisterInfo register, IEnumerable<InvoicePayment> payments)
+    {
+        foreach (var payment in payments.Where(p => p.InRegister))
         {
             switch (payment.Mode)
             {

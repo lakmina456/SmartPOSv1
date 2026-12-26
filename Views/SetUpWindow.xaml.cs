@@ -298,6 +298,7 @@ public partial class SetUpWindow : Window
         "price_lists" => new PriceListsView(context.Store),
         "graph" => new GraphManagerView(context.Store),
         "settings" => new SettingsHubView(context.Store, reorder ?? (() => { })),
+        "advance_bookings" => new TablePageView(context.Store, BookingSpecs.Manager(context)),
         _ when SetUpListSpecs.Get(module.Id) is { } spec => new TablePageView(context.Store, spec),
         // The 20 functions hidden by default (Gift Cards, Coupons, Loyalty Points, Round Offs...): Views/HiddenModuleSpecs.cs.
         _ when HiddenModuleSpecs.Get(module.Id, context.Store) is { } hidden => new TablePageView(context.Store, hidden),

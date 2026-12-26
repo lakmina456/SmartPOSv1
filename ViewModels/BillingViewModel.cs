@@ -1255,9 +1255,82 @@ public sealed class BillingViewModel : ObservableObject
         return true;
     }
 
-    /// <summary>An invoice being edited is saved only by Pay Now: says so and returns true.</summary>
+    // ================= Advance Booking (tutorials D265, D230, D397) =================
+
+    private SetUpRecord? _booking;
+    private bool _bookingEdit;
+
+    /// <summary>The advance booking the bill on screen belongs to, or null.</summary>
+    public SetUpRecord? Booking => _booking;
+
+    /// <summary>True while the booking itself is changed; false while it is made into an invoice.</summary>
+    public bool IsEditingBooking => _bookingEdit;
+
+    /// <summary>Puts an open booking's items on the billing screen, to change it (<paramref name="edit"/>) or to invoice it.</summary>
+    public bool LoadBooking(SetUpRecord booking, bool edit)
+    {
+        if (!Allowed(edit ? "Sales Invoice - Delete" : "Sales Invoice - Add")) return false;
+        var number = booking.Text("Number");
+        if (!_store.IsOpenBooking(booking))
+        {
+            _dialogs.Info("Error", $"Advance booking {number} is closed or canceled.");
+            return false;
+        }
+        if (!EnsureNoInvoiceInProgress("Advance Booking")) return false;
+        OpenBill bill;
+        try { bill = _store.BookingBill(booking); }
+        catch (JsonException) { _dialogs.Info("Error", $"Advance booking {number} could not be read."); return false; }
+        (_booking, _bookingEdit) = (booking, edit);
+        PutOnScreen(bill);
+        SetStatus(edit
+            ? $"Editing advance booking {number}. Save it with Pay Now (F8) > Save Booking."
+            : $"Advance booking {number}: {booking.Number("Amount"):N2} paid in advance. Save the invoice with Pay Now (F8).");
+        return true;
+    }
+
+    /// <summary>The bill's items and details, onto an empty screen.</summary>
+    private void PutOnScreen(OpenBill bill)
+    {
+        // The customer first: with no lines on the screen yet, picking them re-prices nothing.
+        if (_store.Customers.FirstOrDefault(c => c.Code == bill.CustomerCode) is { } customer) ApplyCustomer(customer);
+        else Customer = bill.Customer;
+        foreach (var line in bill.Lines) Lines.Add(line);
+        _invoiceDiscount = bill.InvoiceDiscount;
+        _coupon = bill.Coupon;
+        _removedItems = bill.RemovedItems;
+        SalesExecutive = bill.SalesExecutive;
+        HoldNote = bill.HoldNote;
+        SelectedLine = Lines.LastOrDefault();
+        RaiseTotalsChanged();
+    }
+
+    private OpenBill ScreenBill() => new(Lines, Customer, _customerInfo?.Code ?? "", SalesExecutive, _invoiceDiscount, _coupon, HoldNote,
+        _removedItems, _numberChosen, _dateChosen, _editing?.Number, _booking?.Text("Number"), _bookingEdit);
+
+    /// <summary>Saves the bill as an advance booking with the money paid now and clears the screen.</summary>
+    public SetUpRecord CommitBooking(IReadOnlyList<InvoicePayment> paid, BookingDelivery delivery, bool print)
+    {
+        var existing = _booking;
+        var lines = Lines.ToList();
+        var customer = Customer;
+        var booking = _store.EndOpenBill(() => _store.SaveBooking(existing, ScreenBill(), Total + _store.RoundOffFor(Total), paid, delivery, _register, DateTime.Now));
+        ClearInvoice();
+        // The booking slip is the token print with the booking number.
+        if (print && !PrintToken("ADVANCE BOOKING", booking.Text("Number"), lines, customer))
+            SetError("Advance booking saved. It was not printed.");
+        return booking;
+    }
+
+    /// <summary>A booking on screen is finished with Pay Now only: says so and returns true.</summary>
     private bool RefusedWhileEditing()
     {
+        if (_booking is not null)
+        {
+            _dialogs.Info("Information",
+                $"Advance booking {_booking.Text("Number")} is on the screen. Finish it with Pay Now, or cancel to leave it unchanged.");
+            RequestEntryFocus();
+            return true;
+        }
         if (_editing is null) return false;
         _dialogs.Info("Information",
             $"Invoice {_editing.Number} is being edited. Save it with Pay Now, or cancel to leave it unchanged.");
@@ -1367,7 +1440,7 @@ public sealed class BillingViewModel : ObservableObject
             return;
         }
         if (moduleId == "manage_stock" && !Allowed("Manage Stock - View")) return;
-        var context = new SetUpContext(_catalog, _store, _dialogs, _register, _setUpLayout);
+        var context = NewSetUpContext();
         context.OpenExisting["sales_invoices"] = OpenSalesInvoiceManager;
         context.OpenExisting["sales_returns"] = OpenSalesReturnManager;
         _dialogs.ShowPage(Views.SetUpWindow.BuildPage(SetUpModules.Get(moduleId), context), title);
@@ -1624,16 +1697,27 @@ public sealed class BillingViewModel : ObservableObject
                 SetStatus($"Estimate {estimate.Number} saved: {estimate.Total:N2}.");
                 InvoiceSaved?.Invoke(this, EventArgs.Empty);
             }
+            else if (vm.BookingResult is { } booked)
+            {
+                if (booked.Change > 0 && _store.Settings.ShowReturnablePopup)
+                    _dialogs.ShowReturnableAmount(booked.Booking.Text("Number"), booked.Total, booked.Received, booked.Change);
+                var change = booked.Change > 0 ? $" Change {booked.Change:N2}." : "";
+                SetStatus($"Advance booking {booked.Booking.Text("Number")} saved: {booked.Booking.Number("Amount"):N2} paid of {booked.Total:N2}.{change}");
+                InvoiceSaved?.Invoke(this, EventArgs.Empty);
+            }
             else if (vm.Result is { } result)
             {
                 SavedInvoice Save() => _store.SavePaidInvoice(InvoiceNumber, Lines, InvoiceDiscountAmount,
                     _customerInfo?.Name ?? Customer, _register, SaleTime, SalesExecutive, result.Tenders, result.Returnable,
                     result.ReturnableAsAdvance, result.Note, result.Delivered, AppliedCoupon(), HoldNote, result.Charges);
-                if (TrySave(() => _store.EndOpenBill(() => _editing is { } original ? _store.ReplaceInvoice(original, Location, Save) : Save()))
+                var booking = _booking?.Text("Number");
+                if (TrySave(() => _store.EndOpenBill(() => _editing is { } original ? _store.ReplaceInvoice(original, Location, Save)
+                        : booking is not null ? _store.InvoiceBooking(booking, Save)
+                        : Save()))
                     is not { } invoice) return;
                 OnPropertyChanged(nameof(InvoiceNumber));
                 ClearInvoice();
-                var received = result.Tenders.Where(t => t.Mode != "Discount").Sum(t => t.Amount);
+                var received = result.Tenders.Where(t => t.Mode is not ("Discount" or StoreData.AdvanceBookingMode)).Sum(t => t.Amount);
                 if (result.Returnable > 0 && !result.ReturnableAsAdvance && _store.Settings.ShowReturnablePopup)
                     _dialogs.ShowReturnableAmount(invoice.Number, invoice.Total, received, result.Returnable);
                 var change = result.Returnable <= 0 ? ""
@@ -1701,7 +1785,7 @@ public sealed class BillingViewModel : ObservableObject
             return;
         }
         // The original opens Set-Up while a bill is open (AGENT_LOG E-004), so there is no in-progress check here.
-        var context = new SetUpContext(_catalog, _store, _dialogs, _register, _setUpLayout);
+        var context = NewSetUpContext();
         context.OpenExisting["sales_invoices"] = OpenSalesInvoiceManager;
         context.OpenExisting["sales_returns"] = OpenSalesReturnManager;
         var offersBefore = _store.Settings.ShowOfferDetails;
@@ -1718,10 +1802,13 @@ public sealed class BillingViewModel : ObservableObject
         RequestEntryFocus();
     }
 
+    private SetUpContext NewSetUpContext() =>
+        new(_catalog, _store, _dialogs, _register, _setUpLayout) { BookingToBilling = LoadBooking };
+
     /// <summary>Pictorial Billing's Invoice Estimate tile (behaviour_map/21): Invoice Estimate Manager, the Set-Up Estimates list.</summary>
     private void OpenInvoiceEstimates()
     {
-        var context = new SetUpContext(_catalog, _store, _dialogs, _register, _setUpLayout);
+        var context = NewSetUpContext();
         _dialogs.ShowPage(new EstimateManagerView(context), "Invoice Estimate Manager");
         RequestEntryFocus();
     }
@@ -1761,6 +1848,7 @@ public sealed class BillingViewModel : ObservableObject
         _invoiceDiscount = null;
         _coupon = null;
         _editing = null;
+        (_booking, _bookingEdit) = (null, false);
         (_numberChosen, _dateChosen) = (null, null);
         RaiseNumberAndDateChanged();
         SelectedLine = null;
@@ -1901,8 +1989,7 @@ public sealed class BillingViewModel : ObservableObject
         try
         {
             _store.KeepOpenBill(HasLines
-                ? new OpenBill(Lines, Customer, _customerInfo?.Code ?? "", SalesExecutive, _invoiceDiscount, _coupon, HoldNote, _removedItems,
-                    _numberChosen, _dateChosen, _editing?.Number)
+                ? ScreenBill()
                 : null);
         }
         catch (InvalidOperationException ex) { SetError(ex.Message); }
@@ -1915,23 +2002,16 @@ public sealed class BillingViewModel : ObservableObject
         try { bill = _store.OpenBill; }
         catch (JsonException) { SetError("The unsaved bill could not be read, so it was not brought back."); return; }
         if (bill is null) return;
-        // The customer first: with no lines on the screen yet, picking them re-prices nothing.
-        if (_store.Customers.FirstOrDefault(c => c.Code == bill.CustomerCode) is { } customer) ApplyCustomer(customer);
-        else Customer = bill.Customer;
-        foreach (var line in bill.Lines) Lines.Add(line);
-        _invoiceDiscount = bill.InvoiceDiscount;
-        _coupon = bill.Coupon;
-        _removedItems = bill.RemovedItems;
+        // A booking canceled or invoiced in the meantime is no longer on the screen: its items stay as a new bill.
+        _booking = bill.Booking is { } booked && _store.FindBooking(booked) is { } open && _store.IsOpenBooking(open) ? open : null;
+        _bookingEdit = _booking is not null && bill.BookingEdit;
+        PutOnScreen(bill);
         // An invoice deleted in the meantime is no longer edited: its items stay as a new bill.
         _editing = bill.Editing is { } edited ? _store.FindInvoice(edited) : null;
         // A number that was used in the meantime is dropped: the series gives the next one.
         _numberChosen = bill.Number is { } number && _store.FindInvoice(number) is null ? number : null;
         _dateChosen = bill.Date;
         RaiseNumberAndDateChanged();
-        SalesExecutive = bill.SalesExecutive;
-        HoldNote = bill.HoldNote;
-        SelectedLine = Lines.LastOrDefault();
-        RaiseTotalsChanged();
     }
 
     // ================= Change tracking =================
@@ -2002,7 +2082,7 @@ public sealed class BillingViewModel : ObservableObject
                 _dialogs.Info("Error", "You do not have access to Set-Up.");
             else if (Allowed("Item - Add"))
             {
-                var context = new SetUpContext(_catalog, _store, _dialogs, _register, _setUpLayout);
+                var context = NewSetUpContext();
                 if (_dialogs.AddItemForBarcode(context, barcode) is { } item)
                 {
                     OnPropertyChanged(nameof(Products));

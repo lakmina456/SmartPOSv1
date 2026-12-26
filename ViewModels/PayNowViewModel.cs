@@ -56,7 +56,7 @@ public sealed class PayNowViewModel : ObservableObject
             _packingText = original.Charges.Packing.ToString("0.00");
             _additionalTax = TaxCatalog.All.FirstOrDefault(t => t.Name == original.Charges.AdditionalTaxName);
         }
-        Payment.Payable = Total;
+        Payment.Payable = Due;
         Payment.TotalsChanged += (_, _) =>
         {
             Error = "";
@@ -87,7 +87,7 @@ public sealed class PayNowViewModel : ObservableObject
         });
         // An edited invoice keeps its own additional tax, or none.
         if (ShowAdditionalTax && billing.Editing is null) _additionalTax = TaxCatalog.Find(store.Settings.DefaultAdditionalTax);
-        Payment.Payable = Total;
+        Payment.Payable = Due;
     }
 
     public PaymentDetailViewModel Payment { get; } = new();
@@ -98,6 +98,66 @@ public sealed class PayNowViewModel : ObservableObject
     // ---- Header ----
     public string InvoiceNumber => _billing.InvoiceNumber;
     public DateTime InvoiceDate => _billing.InvoiceDate;
+
+    // ---- Advance Booking (tutorials D265, D230, D397) ----
+    private decimal BookingPaid => _billing.Booking?.Number("Amount") ?? 0;
+
+    /// <summary>What is still to be received: the total less what a booking already took.</summary>
+    private decimal Due => Math.Max(0, Total - BookingPaid);
+
+    public bool HasBooking => _billing.Booking is not null;
+
+    public string BookingText => _billing.Booking is { } booking ? $"Advance Booking {booking.Text("Number")} paid : {BookingPaid:N2}" : "";
+
+    /// <summary>Save Booking: a new one, or the booking being edited (not one being invoiced, nor an edited invoice).</summary>
+    public bool CanSaveBooking => _store.Settings.Flag("gen.advance_booking") && _billing.Editing is null
+        && (_billing.Booking is null || _billing.IsEditingBooking);
+
+    /// <summary>Set when Save Booking / Save &amp; Print Booking succeeds, with the change to hand back.</summary>
+    public (SetUpRecord Booking, decimal Total, decimal Received, decimal Change)? BookingResult { get; private set; }
+
+    /// <summary>Save Booking (F7) / Save &amp; Print Booking (F6): the bill and the money paid now, no stock.</summary>
+    public bool TrySaveBooking(bool print)
+    {
+        Error = "";
+        if (!CanSaveBooking) return false;
+        if (!_billing.HasLines) Error = "Invoice Quantity is zero.";
+        else if (Payment.Validate() is { } problem) Error = problem;
+        else if (Charges != SalesCharges.None) Error = "An advance booking does not keep additional charges or additional tax. Clear them first.";
+        else if (SaveReturnableAsAdvance) Error = "An advance booking cannot keep the change as a customer advance.";
+        if (Error.Length > 0) return false;
+
+        var paid = Payment.BuildTenders(DateTime.Now).ToList();
+        var (received, change) = (paid.Where(t => t.Mode != "Discount").Sum(t => t.Amount), Payment.ReturnableBalance);
+        // Change comes out of the cash; the booking keeps the rest.
+        var back = change;
+        for (var i = 0; i < paid.Count && back > 0; i++)
+        {
+            if (paid[i].Mode != "Cash") continue;
+            var taken = Math.Min(back, paid[i].Amount);
+            paid[i] = paid[i] with { Amount = paid[i].Amount - taken };
+            back -= taken;
+        }
+        if (back > 0)
+        {
+            Error = "Only cash can be handed back as change. Lower the amount received.";
+            return false;
+        }
+        paid.RemoveAll(t => t.Amount == 0);
+
+        var current = _billing.Booking is { } old
+            ? new BookingDelivery(old.Date("DeliverByDate") ?? DateTime.Now, old.Flag("OnExactDate"), old.Text("DeliveryMode"))
+            : null;
+        if (_dialogs.BookingDelivery(_store, current) is not { } delivery) return false;
+        var total = Total;
+        try { BookingResult = (_billing.CommitBooking(paid, delivery, print), total, received, change); }
+        catch (InvalidOperationException ex)
+        {
+            Error = ex.Message;
+            return false;
+        }
+        return true;
+    }
 
     // ---- Customer Info ----
     public string Customer => _billing.CustomerInfo?.Name ?? _billing.Customer;
@@ -216,6 +276,11 @@ public sealed class PayNowViewModel : ObservableObject
             Error = $"Invoice {edited.Number} is being edited. Save it as an invoice.";
             return false;
         }
+        if (_billing.Booking is { } booked)
+        {
+            Error = $"Advance booking {booked.Text("Number")} is on the screen. It cannot be saved as an estimate.";
+            return false;
+        }
         if (Charges != SalesCharges.None)
         {
             Error = "An estimate does not keep additional charges or additional tax. Clear them first.";
@@ -239,7 +304,7 @@ public sealed class PayNowViewModel : ObservableObject
 
     private void RefreshTotals()
     {
-        Payment.Payable = Total;
+        Payment.Payable = Due;
         foreach (var name in new[]
                  {
                      nameof(Customer), nameof(AvailableCreditLimit), nameof(TotalBeforeRoundOff), nameof(Total),
@@ -252,6 +317,13 @@ public sealed class PayNowViewModel : ObservableObject
     /// <summary>Checks the payment and fills <see cref="Result"/>. Returns false (with <see cref="Error"/> set) when it cannot be saved.</summary>
     public bool TrySave(bool print)
     {
+        if (_billing.Booking is { } booking && (_billing.IsEditingBooking || Total < BookingPaid))
+        {
+            Error = _billing.IsEditingBooking
+                ? $"Advance booking {booking.Text("Number")} is being changed. Use Save Booking."
+                : $"The total {Total:N2} cannot be less than the advance already paid {BookingPaid:N2}.";
+            return false;
+        }
         if (Payment.Validate() is { } problem)
         {
             Error = problem;
@@ -269,7 +341,9 @@ public sealed class PayNowViewModel : ObservableObject
             Error = "Pick a customer to save the returnable amount as an advance.";
             return false;
         }
-        Result = new PayNowResult(Payment.BuildTenders(DateTime.Now), Payment.ReturnableBalance,
+        var tenders = Payment.BuildTenders(DateTime.Now);
+        if (BookingPaid > 0) tenders = [.. tenders, new InvoicePayment(DateTime.Now, BookingPaid, StoreData.AdvanceBookingMode)];
+        Result = new PayNowResult(tenders, Payment.ReturnableBalance,
             SaveReturnableAsAdvance && Payment.ReturnableBalance > 0, Note, GoodsDelivered, print, Charges);
         return true;
     }

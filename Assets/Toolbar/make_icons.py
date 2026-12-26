@@ -1609,6 +1609,9 @@ def su_icon(mid):
     elif mid == "transfer_data":
         _A(d, 0.80, 0.36, 0.20, 0.36, "#222222", 0.08)
         _A(d, 0.20, 0.64, 0.80, 0.64, "#222222", 0.08)
+    elif mid == "advance_bookings":
+        _doc(d, 0.22, 0.14, 0.68, 0.80, 4, colours=("#2D7FD8", "#555555"))
+        coin_pile(d, [(0.68, 0.86, 3, 0.17)])
     elif mid == "round_offs":
         for r, c in ((0.32, "#111111"), (0.24, SU_COLOURS["round_offs"]), (0.18, "#111111"), (0.11, SU_COLOURS["round_offs"]), (0.06, "#111111")):
             _E(d, 0.5 - r, 0.5 - r, 0.5 + r, 0.5 + r, c)
@@ -1650,6 +1653,7 @@ SU_COLOURS = {
     "make_plans": "#A8F0E8", "customer_items": "#94F0FC", "data_movement": "#C6EC48", "gift_cards": "#A2F6E4",
     "make_break": "#64A806", "loyalty_points": "#D8D4D0", "notes": "#FCC40C", "labels": "#CB0D0F",
     "cr_sessions": "#3C403E", "wish_lists": "#A6F2E0", "transfer_data": "#B0EEE8", "round_offs": "#B0E0FA",
+    "advance_bookings": "#A6F6ED",
 }
 
 

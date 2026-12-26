@@ -39,29 +39,44 @@
         </Grid>
 
         <!-- ===== Buttons ===== -->
+        <!-- The reference widths; the style's minimum of 120 would push the row past the window with the booking pair. -->
         <DockPanel DockPanel.Dock="Bottom" Margin="4,8,4,0">
             <StackPanel Orientation="Horizontal">
-                <Button Style="{StaticResource TintButton}" Background="{StaticResource EstimateButtonBrush}" Width="152" Margin="0"
+                <Button Style="{StaticResource TintButton}" Background="{StaticResource EstimateButtonBrush}" MinWidth="0" Width="152" Margin="0"
                         Click="SavePrintEstimate_Click">
                     <TextBlock Text="Save &amp; Print Estimate&#x0a;(F11)"/>
                 </Button>
-                <Button Style="{StaticResource TintButton}" Background="{StaticResource EstimateButtonBrush}" Width="100" Margin="14,0,0,0"
+                <Button Style="{StaticResource TintButton}" Background="{StaticResource EstimateButtonBrush}" MinWidth="0" Width="100" Margin="14,0,0,0"
                         Click="SaveEstimate_Click">
                     <TextBlock Text="Save Estimate&#x0a;(F12)"/>
                 </Button>
             </StackPanel>
+            <!-- Advance Booking (D265 p04): the two yellow buttons, with Settings > General > Advance booking on. -->
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" Margin="18,0,0,0"
+                        Visibility="{Binding CanSaveBooking, Converter={StaticResource BoolToVisibility}}">
+                <Button Style="{StaticResource TintButton}" Background="{StaticResource BookingButtonBrush}" MinWidth="0" Width="152" Margin="0"
+                        Click="SavePrintBooking_Click">
+                    <TextBlock Text="Save &amp; Print Booking&#x0a;(F6)"/>
+                </Button>
+                <Button Style="{StaticResource TintButton}" Background="{StaticResource BookingButtonBrush}" MinWidth="0" Width="100" Margin="14,0,0,0"
+                        Click="SaveBooking_Click">
+                    <TextBlock Text="Save Booking&#x0a;(F7)"/>
+                </Button>
+            </StackPanel>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button Style="{StaticResource TintButton}" Width="152" Click="SavePrint_Click">
+                <Button Style="{StaticResource TintButton}" MinWidth="0" Width="152" Click="SavePrint_Click">
                     <TextBlock Text="Save &amp; Print Invoice&#x0a;(F5)"/>
                 </Button>
-                <Button x:Name="SaveButton" Style="{StaticResource TintButton}" Width="100" Margin="14,0,0,0" Click="Accept_Click">
+                <Button x:Name="SaveButton" Style="{StaticResource TintButton}" MinWidth="0" Width="100" Margin="14,0,0,0" Click="Accept_Click">
                     <TextBlock Text="Save Invoice&#x0a;(F8)"/>
                 </Button>
-                <Button Style="{StaticResource TintButton}" Background="{StaticResource CancelButtonBrush}" Width="76" Margin="28,0,0,0"
+                <Button Style="{StaticResource TintButton}" Background="{StaticResource CancelButtonBrush}" MinWidth="0" Width="76" Margin="28,0,0,0"
                         IsCancel="True" Content="Cancel"/>
             </StackPanel>
         </DockPanel>
         <TextBlock DockPanel.Dock="Bottom" Text="{Binding Error}" Foreground="{StaticResource ErrorBrush}" Margin="8,4,0,0" TextWrapping="Wrap"/>
+        <TextBlock DockPanel.Dock="Bottom" Text="{Binding BookingText}" FontWeight="Bold" Margin="8,4,0,0"
+                   Visibility="{Binding HasBooking, Converter={StaticResource BoolToVisibility}}"/>
 
         <!-- ===== Customer Info, with Additional Charges at its right when the setting is on (tutorial D090) ===== -->
         <DockPanel DockPanel.Dock="Top">

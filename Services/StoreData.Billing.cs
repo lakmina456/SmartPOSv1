@@ -43,6 +43,8 @@ public sealed partial class StoreData
         if (!Invoices.Contains(invoice)) return $"Invoice {invoice.Number} no longer exists.";
         if (invoice.IsCanceled) return "A canceled invoice cannot be edited.";
         if (invoice.HasReturns) return $"Invoice {invoice.Number} has sales returns, so it cannot be edited.";
+        if (invoice.Payments.Any(p => p.Mode == AdvanceBookingMode))
+            return $"Invoice {invoice.Number} was made from an advance booking, so it cannot be edited.";
         if (invoice.Payments.Any(p => p.ReceiptNumber.Length > 0))
             return $"Payments were received against invoice {invoice.Number}, so it cannot be edited.";
         if (HiddenTable(HiddenTables.CouponUsage).Any(r => r.Text("InvoiceNumber").Equals(invoice.Number, StringComparison.OrdinalIgnoreCase)))

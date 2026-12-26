@@ -10,7 +10,7 @@ public sealed record SetUpModule(string Id, string Caption)
 }
 
 /// <summary>
-/// All Set-Up functions in factory order: four pages of 16 (2 columns x 8 rows; page 4 has 10), then the ones
+/// All Set-Up functions in factory order: four pages of 16 (2 columns x 8 rows; page 4 has 11), then the ones
 /// hidden by default. Captions as in 06_SetUp_Hub/0047-0050 and 0052.
 /// </summary>
 public static class SetUpModules
@@ -51,7 +51,7 @@ public static class SetUpModules
         new("event_logs", "Event Logs"), new("price_lists", "Price Lists"),
         new("time_token", "Time Token"), new("credit_note", "Credit Note"),
         new("supplier_cheque", "Supplier Cheque"), new("graph", "Graph"),
-        new("time_in_out", "Time In Time Out"), new("drill_downs", "Drill Downs"),
+        new("time_in_out", "Time In Time Out"), new("drill_downs", "Drill Downs"), new("advance_bookings", "Advance Booking"),
         // Hidden by default (0052)
         new("packages", "Packages"), new("exchange_items", "Exchange Items"),
         new("finance_agencies", "Finance Agencies"), new("penalties", "Penalties"),
@@ -66,7 +66,7 @@ public static class SetUpModules
     ];
 
     /// <summary>Number of functions shown on the four pages before anything is hidden or moved.</summary>
-    public const int DefaultVisibleCount = 58;
+    public const int DefaultVisibleCount = 59;
 
     public static SetUpModule Get(string id) => All.First(m => m.Id == id);
 }

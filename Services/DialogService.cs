@@ -221,6 +221,13 @@ public sealed class DialogService
         return ShowModal(dialog) == true ? dialog.Labels : null;
     }
 
+    /// <summary>Deliver By Date and Delivery Mode of an advance booking, or null when cancelled.</summary>
+    public BookingDelivery? BookingDelivery(StoreData store, BookingDelivery? current)
+    {
+        var dialog = new BookingDeliveryWindow(store, current);
+        return ShowModal(dialog) == true ? dialog.Result : null;
+    }
+
     public void ShowInvoiceDetails(SavedInvoice invoice, StoreData store, CashRegisterInfo register)
     {
         if (store.May("Sales Invoice - View")) ShowModal(new InvoiceDetailsWindow(invoice, store, register));

@@ -1400,6 +1400,7 @@
     <SolidColorBrush x:Key="TenderLineBrush" Color="#8B0000"/>
     <SolidColorBrush x:Key="EstimateButtonBrush" Color="#00C0BF"/>
     <SolidColorBrush x:Key="SaveButtonBrush" Color="#7BC015"/>
+    <SolidColorBrush x:Key="BookingButtonBrush" Color="#D4CE38"/>
     <SolidColorBrush x:Key="CancelButtonBrush" Color="#EC6768"/>
     <SolidColorBrush x:Key="FillArrowBrush" Color="#6B1F7B"/>
 

@@ -89,6 +89,7 @@ public sealed partial class StoreData
     private FaAccount TenderAccount(InvoicePayment tender, FaAccount customer, string shop) => tender.Mode switch
     {
         "Cash" => PettyCash(shop),
+        AdvanceBookingMode => ShopAccount("Advance Booking A/c", "Current Liabilities", shop),
         "Cheque" or "Advance Amount" => customer,
         "Card" => ShopAccount("Credit Card A/c", "Bank Accounts", shop),
         "Food Coupon" => ShopAccount("Food Coupon A/c", "Current Liabilities", shop),

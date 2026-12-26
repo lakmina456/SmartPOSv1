@@ -19,6 +19,9 @@ public sealed class SetUpContext(ProductCatalog catalog, StoreData store, Dialog
     /// <summary>Functions that open a screen built earlier, by module id. Anything else not built shows a placeholder.</summary>
     public Dictionary<string, Action> OpenExisting { get; } = [];
 
+    /// <summary>Puts an advance booking on the billing screen, to change it (true) or to invoice it; false when refused.</summary>
+    public Func<SetUpRecord, bool, bool>? BookingToBilling { get; set; }
+
     /// <summary>Messages for the billing screen's status line (an item added, a GRN saved...).</summary>
     public List<string> Messages { get; } = [];
 }
