@@ -591,6 +591,7 @@ public partial class PurchaseReturnWindow : DialogBase
             MessageWindow.ShowWarning(this, "Purchase Return Date", "Type a date as dd/MM/yyyy that is not in the future.");
             return;
         }
+        if (!Access.AllowsDate(this, Store, date)) return;
         _date = date + DateTime.Now.TimeOfDay;
         ShowNumberAndDate();
     }

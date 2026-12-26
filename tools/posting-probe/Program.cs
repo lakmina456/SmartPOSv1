@@ -398,6 +398,39 @@ store.RemoveHeldInvoice(bill);
     store.Settings.Set("inv.hold_days", keepDays);
     store.HeldInvoices.RemoveAll(h => h == today || h == yesterday || h == older);
 
+    // Back date limit (tutorial D474, with its own dates) and unique mobile numbers (D692) (E-145).
+    DateTime? First(string mode, string value, DateTime on)
+    {
+        var s = new AppSettings();
+        s.Set("gen.max_back_date", "True"); s.Set("gen.back_mode", mode); s.Set("gen.back_days", value); s.Set("gen.back_day_of_month", value);
+        return s.EarliestDocumentDate(on);
+    }
+    var march = new DateTime(2020, 3, 31);
+    Check("Back date: days and day of the month", First("days", "5", march) == new DateTime(2020, 3, 26) && First("month", "14", march) == new DateTime(2020, 3, 14)
+        && First("month", "14", new DateTime(2020, 4, 5)) == new DateTime(2020, 3, 14) && First("month", "31", new DateTime(2020, 4, 30)) == new DateTime(2020, 4, 30)
+        && First("days", "", march) is null && new AppSettings().EarliestDocumentDate(march) is null);
+    var keepLength = store.Settings.Get("gen.phone_length");
+    store.Settings.Set("gen.phone_length", "9");
+    Customer Phone(string code, string mobile) => new() { Code = code, Name = code, Mobile = mobile };
+    var firstPhone = Phone("PROBEP1", "0719998877");
+    store.SaveCustomer(firstPhone, isNew: true);
+    var duplicate = "";
+    try { store.SaveCustomer(Phone("PROBEP2", "+94 71 999 8877"), isNew: true); } catch (InvalidOperationException ex) { duplicate = ex.Message; }
+    Check("Mobile number: same last digits refused", duplicate == "Mobile Number already exists with another customer. Customer might be inactive." && store.Customers.All(c => c.Code != "PROBEP2"));
+    var secondPhone = Phone("PROBEP2", "+94 71 999 8878");
+    store.SaveCustomer(secondPhone, isNew: true);
+    var (doneLines, failedLines) = (new List<string>(), new List<string>());
+    store.ShortenMobileNumbers(9, doneLines.Add, failedLines.Add);
+    Check("Mobile number: update of all", secondPhone.Mobile == "719998878" && failedLines.Count == 0 && Load().Customers.Single(c => c.Code == "PROBEP2").Mobile == "719998878");
+    store.DeleteCustomer(firstPhone);
+    store.DeleteCustomer(secondPhone);
+    store.Settings.Set("gen.phone_length", keepLength);
+    var limited = new Customer { Code = "", Name = "", CreditLimit = 500, UseSystemDefaultCreditLimit = true };
+    var ownOnly = store.CreditLimitOf(limited);
+    store.Settings.Set("gen.credit_limit", "900");
+    Check("Credit limit: system default only when set", ownOnly == 500 && store.CreditLimitOf(limited) == 900);
+    store.Settings.Set("gen.credit_limit", "0");
+
     // Accept Barcode / Search Code in Item Name.
     var byCode = store.Catalog.Search("T00071");
     Check("Item name search: barcode only when accepted", byCode.Any(p => p.Code == "T00071") && store.Catalog.Search("T00071", byBarcode: false, bySearchCode: false).Count == 0

@@ -191,10 +191,10 @@ public sealed class DialogService
         ShowModal(new CompositeSalesReturnWindow(vm)) == true;
 
     /// <summary>Edit Document Number And Date (CSR / cash transfer number+date links).</summary>
-    public bool EditDocumentNumberAndDate(string prefix, string number, DateTime date,
+    public bool EditDocumentNumberAndDate(StoreData store, string prefix, string number, DateTime date,
         out (string FullNumber, DateTime Date) result)
     {
-        var dialog = new EditDocumentNumberDateWindow(prefix, number, date);
+        var dialog = new EditDocumentNumberDateWindow(store, prefix, number, date);
         if (ShowModal(dialog) == true)
         {
             result = (dialog.FullNumber, dialog.Date);

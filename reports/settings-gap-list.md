@@ -108,6 +108,12 @@ Cancel / Esc closes without saving.
 | Add Every Invoice Item as a New Line Item | no merging with an equal line (E-144) |
 | While Showing purchase price add % Amount | added to the costs in Show Purchase Price (E-144) |
 | Number of Receipts Payment to Print (General) | copies of a Receive Payment receipt (E-144) |
+| Phone Number Length, Update Existing Customer Database | mobile numbers are unique by their last digits; the button cuts the stored numbers (E-145) |
+| Use Max Back Date Period (days or day of month) | GRN, purchase return, stock documents and the date of a sales return or cash transfer (E-145) |
+| Number of days for Sales Return | an older invoice cannot be returned against (0 = no limit) (E-145) |
+| Default Credit Limit for Customers | the limit of a customer with "Use System Default Credit Limit", once it is above 0 (E-145) |
+| Show Warning for Negative Stock in Transfer | asks before a stock transfer takes a warehouse below zero (E-145) |
+| Allow Creation of Items with Zero MRP | off: Add Item and Upload Items refuse an MRP of 0 (E-145) |
 
 ## Still different / guessed
 - Every other setting is saved and shown again but changes nothing yet: the app has no matching behaviour (printers, scales, pole display, SMS gateway, online shop, cloud sync, database tools, translation, fonts, grid colours, code formats, financial year, back date, labels).

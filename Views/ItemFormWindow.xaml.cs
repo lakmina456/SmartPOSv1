@@ -481,6 +481,7 @@ public partial class ItemFormWindow : DialogBase
         if (!TryParseAmount(PurchasePriceBox.Text, out var purchasePrice)) return (null, "Enter the Last Purchase Unit Price.", PurchasePriceBox);
         if (!TryParseAmount(SalesPriceBox.Text, out var salesPrice)) return (null, "Enter the Sales Price.", SalesPriceBox);
         if (!TryParseAmount(MrpBox.Text, out var mrp)) return (null, "Enter the MRP.", MrpBox);
+        if (mrp == 0 && !_context.Store.Settings.AllowZeroMrp) return (null, "MRP cannot be zero.", MrpBox);
 
         var displayIndex = 0;
         if (DisplayIndexBox.Text.Trim().Length > 0 && !int.TryParse(DisplayIndexBox.Text.Trim(), out displayIndex))

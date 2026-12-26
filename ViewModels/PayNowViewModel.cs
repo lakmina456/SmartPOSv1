@@ -88,7 +88,7 @@ public sealed class PayNowViewModel : ObservableObject
 
     /// <summary>Credit limit less what the customer already owes. 0 for a walk-in customer (0034 shows 0.00).</summary>
     public decimal AvailableCreditLimit => _billing.CustomerInfo is { } c
-        ? Math.Max(0, c.CreditLimit - _store.PendingInvoicesOf(c).Sum(i => i.PendingAmount))
+        ? Math.Max(0, _store.CreditLimitOf(c) - _store.PendingInvoicesOf(c).Sum(i => i.PendingAmount))
         : 0;
 
     // ---- Invoice Info ----

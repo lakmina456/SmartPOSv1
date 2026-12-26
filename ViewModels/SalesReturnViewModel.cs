@@ -424,6 +424,11 @@ public sealed class SalesReturnViewModel : ObservableObject
             Error($"Invoice {invoice.Number} is canceled, so nothing can be returned against it.");
             return;
         }
+        if (_store.Settings.ReturnDays is > 0 and var days && invoice.SavedAt.Date < DateTime.Today.AddDays(-days))
+        {
+            Error($"Invoice {invoice.Number} of {invoice.SavedAt:dd/MM/yyyy} is older than {days} day(s), so nothing can be returned against it.");
+            return;
+        }
         Lines.Clear();
         _invoice = invoice;
         AllowWithoutInvoice = false;
@@ -617,7 +622,7 @@ public sealed class SalesReturnViewModel : ObservableObject
     private void EditDocument()
     {
         var (prefix, number) = SplitDocumentNumber(ReturnNumber);
-        if (!_dialogs.EditDocumentNumberAndDate(prefix, number, ReturnDate, out var result)) return;
+        if (!_dialogs.EditDocumentNumberAndDate(_store, prefix, number, ReturnDate, out var result)) return;
         ReturnNumber = result.FullNumber;
         ReturnDate = result.Date;
         Info($"Document set to {ReturnNumber} dated {ReturnDate:dd/MM/yyyy}.");

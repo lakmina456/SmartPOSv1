@@ -22,14 +22,17 @@ public sealed partial class StoreData
         $"LY{Customers.Select(c => int.TryParse(c.LoyaltyNumber.Replace("LY", ""), out var n) ? n : 0).DefaultIfEmpty(0).Max() + 1:000000}";
 
     /// <summary>Checks and adds or updates a customer. Invoices keep the old name text, so a rename only changes the master.</summary>
-    public void SaveCustomer(Customer customer, bool isNew)
+    /// <param name="checkMobile">False when the mobile number cannot have changed, so an old duplicate does not stop the save.</param>
+    public void SaveCustomer(Customer customer, bool isNew, bool checkMobile = true)
     {
         Require(isNew ? "Customer - Add" : "Customer - Edit");
         if (customer.Name.Trim().Length == 0) throw new InvalidOperationException("Customer Name cannot be empty.");
         if (Customers.Any(c => c != customer && c.Name.Equals(customer.Name.Trim(), StringComparison.OrdinalIgnoreCase)))
             throw new InvalidOperationException($"A customer named {customer.Name.Trim()} already exists.");
-        if (customer.Mobile.Length > 0 && Customers.Any(c => c != customer && c.Mobile == customer.Mobile))
-            throw new InvalidOperationException($"The mobile number {customer.Mobile} is already used by another customer.");
+        if (checkMobile && HasMobileOfAnother(customer, customer.Mobile))
+            throw new InvalidOperationException(isNew
+                ? "Mobile Number already exists with another customer. Customer might be inactive."
+                : "Failed to Update the Customer. Mobile Number already exists with another customer.");
         if (customer.IsLoyaltyEnrolled)
         {
             if (customer.LoyaltyNumber.Length == 0) customer.LoyaltyNumber = NextLoyaltyNumber();
@@ -42,6 +45,57 @@ public sealed partial class StoreData
         RefreshLoyaltyPoints(customer);
         PersistCustomer(customer);
     }
+
+    /// <summary>What two mobile numbers are compared by: the last digits, "Phone Number Length" of them, without spaces and signs.</summary>
+    private static string MobileKey(string mobile, int length)
+    {
+        var digits = string.Concat(mobile.Where(char.IsDigit));
+        return length > 0 && digits.Length > length ? digits[^length..] : digits;
+    }
+
+    private bool HasMobileOfAnother(Customer customer, string mobile)
+    {
+        var key = MobileKey(mobile, Settings.PhoneLength);
+        return key.Length > 0 && Customers.Any(c => c != customer && MobileKey(c.Mobile, Settings.PhoneLength) == key);
+    }
+
+    /// <summary>
+    /// "Update Existing Customer Database" (tutorial D692): cuts every stored mobile number to its last <paramref name="length"/>
+    /// digits. A number that another customer has already is left as it is and reported.
+    /// </summary>
+    public void ShortenMobileNumbers(int length, Action<string> updated, Action<string> failed)
+    {
+        Require("Customer - Edit");
+        if (length <= 0) throw new InvalidOperationException("Enter a Phone Number Length of more than 0.");
+        foreach (var customer in Customers.ToList())
+        {
+            var (old, key) = (customer.Mobile, MobileKey(customer.Mobile, length));
+            if (key.Length == 0 || key == old) continue;
+            if (Customers.Any(c => c != customer && MobileKey(c.Mobile, length) == key))
+            {
+                failed($"Customer \"{customer.Name}\" with Mobile Number \"{old}\" : Mobile Number already exists with another customer.");
+                continue;
+            }
+            customer.Mobile = key;
+            try
+            {
+                PersistCustomer(customer);
+                updated($"Customer \"{customer.Name}\"  with Mobile Number \"{key}\" Updated successfully.");
+            }
+            catch (InvalidOperationException ex)
+            {
+                customer.Mobile = old;
+                failed($"Customer \"{customer.Name}\" with Mobile Number \"{old}\" : {ex.Message}");
+            }
+        }
+    }
+
+    /// <summary>
+    /// The credit limit in force: the customer's own, or the one in Settings > General for a customer with "Use System Default
+    /// Credit Limit". While that setting is 0 (not set) the customer's own limit stays in force.
+    /// </summary>
+    public decimal CreditLimitOf(Customer customer) =>
+        customer.UseSystemDefaultCreditLimit && Settings.DefaultCreditLimit > 0 ? Settings.DefaultCreditLimit : customer.CreditLimit;
 
     /// <summary>Deletes a customer that has no invoices, returns or pending money.</summary>
     public void DeleteCustomer(Customer customer)

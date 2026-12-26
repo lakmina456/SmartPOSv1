@@ -794,7 +794,7 @@ internal static partial class SettingsLayouts
                 ]),
                 F(K.Group, "Customer Definition", 28, 184, 393, 176, fg: "#63AC63", kids:
                 [
-                    F(K.Button, "Update Existing Customer Database", 214, 203, 191, 23),
+                    F(K.Button, "Update Existing Customer Database", 214, 203, 191, 23, act: "updatecustomers"),
                     F(K.Text, "10", 158, 204, 50, 20, key: "gen.phone_length", def: "10", num: true),
                     F(K.Label, "Phone Number Length :", 34, 208, 120, 13, fg: "#61AC64"),
                     F(K.Check, "Keep Focus on Mobile Textbox for Customer", 34, 233, 235, 17, key: "gen.focus_mobile", def: "False", fg: "#65AC65"),

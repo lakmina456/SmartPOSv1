@@ -452,6 +452,7 @@ public partial class StockDocumentWindow : DialogBase
             MessageWindow.ShowWarning(this, "Date", "The date cannot be in the future.");
             return;
         }
+        if (!Access.AllowsDate(this, Store, date)) return;
         _date = date.Date == DateTime.Today ? DateTime.Now : date.Date.Add(DateTime.Now.TimeOfDay);
         ShowHeader();
     }
@@ -578,6 +579,14 @@ public partial class StockDocumentWindow : DialogBase
         if (status == StockDocumentStatus.Saved && IsCorrection && _lines.All(l => l.MissingStock == 0) &&
             !MessageWindow.Confirm(this, Title, "The actual stock of every item equals its system stock, so nothing is corrected. Save anyway?"))
             return;
+        if (status == StockDocumentStatus.Saved && !IsCorrection && Store.Settings.WarnNegativeTransfer)
+        {
+            var from = _from.Name;
+            var lacking = _lines.GroupBy(l => l.Product.Code).Where(g => g.Sum(l => l.Quantity) > Store.Catalog.StockIn(g.Key, from)).Select(g => g.First().Product.Name).ToList();
+            if (lacking.Count > 0 && !MessageWindow.Confirm(this, Title,
+                    $"The stock in {from} becomes negative for :\n{string.Join("\n", lacking.Take(10))}{(lacking.Count > 10 ? "\n..." : "")}\nSave anyway?"))
+                return;
+        }
         var draft = new StockDocument
         {
             Number = _number,

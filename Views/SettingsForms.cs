@@ -341,10 +341,13 @@ public sealed class SettingsFormWindow : DialogBase
         host.Children.Add(headers);
         var canvases = new List<Canvas>();
         var buttons = new List<Border>();
+        var selected = 0;
         void Select(int index)
         {
+            selected = index;
             for (var i = 0; i < canvases.Count; i++)
             {
+                KeyboardNavigation.SetIsTabStop(buttons[i], i == index);
                 canvases[i].Visibility = i == index ? Visibility.Visible : Visibility.Collapsed;
                 buttons[i].Background = i == index ? Brushes.White : new SolidColorBrush(Color.FromRgb(0xF0, 0xF0, 0xF0));
                 buttons[i].Margin = i == index ? new Thickness(0, -2, 0, -1) : new Thickness(0, 0, 0, 0);
@@ -368,10 +371,22 @@ public sealed class SettingsFormWindow : DialogBase
                 Padding = new Thickness(5, 2, 5, 2), Height = headerHeight - 2, Cursor = Cursors.Hand,
                 Child = new TextBlock { Text = Plain(page.Text), VerticalAlignment = VerticalAlignment.Center },
             };
+            header.Focusable = true;
             header.MouseLeftButtonDown += (_, _) => Select(index);
             headers.Children.Add(header);
             buttons.Add(header);
         }
+        // As in the original's tab control: Ctrl+Tab anywhere on the page, Left / Right on the tab itself.
+        host.KeyDown += (_, e) =>
+        {
+            var onHeader = e.OriginalSource is Border b && buttons.Contains(b);
+            var step = e.Key == Key.Tab && Keyboard.Modifiers.HasFlag(ModifierKeys.Control) ? (Keyboard.Modifiers.HasFlag(ModifierKeys.Shift) ? -1 : 1)
+                : onHeader && e.Key == Key.Right ? 1 : onHeader && e.Key == Key.Left ? -1 : 0;
+            if (step == 0 || pages.Count < 2) return;
+            Select((selected + step + pages.Count) % pages.Count);
+            buttons[selected].Focus();
+            e.Handled = true;
+        };
         if (pages.Count > 0) Select(0);
         return host;
     }
@@ -781,6 +796,18 @@ public sealed class SettingsFormWindow : DialogBase
                     ? "Select the cash register to copy the setting from."
                     : $"The customer display setting of \"{Value("cd.copy_from")}\" is the setting of this computer too.");
                 break;
+            case "updatecustomers":
+            {
+                if (!Access.Allows(this, _store, "Customer - Edit")) break;
+                if (!int.TryParse(Value("gen.phone_length"), out var length) || length <= 0)
+                {
+                    MessageWindow.ShowInfo(this, "Information", "Enter a Phone Number Length of more than 0.");
+                    break;
+                }
+                if (MessageWindow.Confirm(this, "Confirm", $"This cuts the mobile number of every customer to its last {length} digits. The old numbers are not kept.\nDo you want to continue?"))
+                    new UpdateCustomersWindow(_store, length) { Owner = this }.ShowDialog();
+                break;
+            }
             case "msg":
                 MessageWindow.ShowInfo(this, "Information", arg);
                 break;

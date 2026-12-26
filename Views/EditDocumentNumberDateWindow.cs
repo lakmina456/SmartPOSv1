@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using SmartPOSv1.Services;
 
 namespace SmartPOSv1.Views;
 
@@ -11,6 +12,7 @@ namespace SmartPOSv1.Views;
 /// </summary>
 public sealed class EditDocumentNumberDateWindow : DialogBase
 {
+    private readonly StoreData _store;
     private readonly TextBox _prefixBox;
     private readonly TextBox _numberBox;
     private readonly DatePicker _datePicker;
@@ -19,8 +21,9 @@ public sealed class EditDocumentNumberDateWindow : DialogBase
     private bool _numberUnlocked;
     private bool _dateUnlocked;
 
-    public EditDocumentNumberDateWindow(string prefix, string number, DateTime date)
+    public EditDocumentNumberDateWindow(StoreData store, string prefix, string number, DateTime date)
     {
+        _store = store;
         Title = "Edit Document Number And Date";
         Width = 360;
         SizeToContent = SizeToContent.Height;
@@ -151,6 +154,7 @@ public sealed class EditDocumentNumberDateWindow : DialogBase
                 return;
             }
         }
+        if (_dateUnlocked && !Access.AllowsDate(this, _store, _datePicker.SelectedDate ?? Date)) return;
         Prefix = prefix;
         Number = number;
         Date = (_datePicker.SelectedDate ?? Date).Date;

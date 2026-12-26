@@ -76,6 +76,29 @@ public sealed class AppSettings
     public string DefaultPaymentMode => Get("inv.default_payment_mode", "Cash");
     /// <summary>Added to every purchase price in Show Purchase Price.</summary>
     public decimal PurchasePriceAddPercent => Number("inv.purchase_price_add_percent");
+    /// <summary>Digits that make a mobile number unique (tutorial D692); 0 compares the whole number.</summary>
+    public int PhoneLength => Math.Max(0, (int)Number("gen.phone_length"));
+    /// <summary>Sales returns are taken against invoices of the last days; 0 is no limit.</summary>
+    public int ReturnDays => Math.Max(0, (int)Number("gen.return_days"));
+    public decimal DefaultCreditLimit => Number("gen.credit_limit");
+    public bool WarnNegativeTransfer => Flag("gen.warn_transfer_negative");
+    public bool AllowZeroMrp => Flag("gen.zero_mrp");
+
+    /// <summary>
+    /// The earliest date a document may be given (Settings > General > Back Date, tutorial D474), or null without a limit:
+    /// a number of days before today, or the last time the chosen day of the month came round.
+    /// </summary>
+    public DateTime? EarliestDocumentDate(DateTime today)
+    {
+        if (!Flag("gen.max_back_date")) return null;
+        if (Get("gen.back_mode") == "days")
+            return Get("gen.back_days").Trim().Length == 0 ? null : today.Date.AddDays(-Math.Max(0, (int)Number("gen.back_days")));
+        var day = (int)Number("gen.back_day_of_month");
+        if (Get("gen.back_mode") != "month" || day is < 1 or > 31) return null;
+        DateTime In(DateTime month) => new(month.Year, month.Month, Math.Min(day, DateTime.DaysInMonth(month.Year, month.Month)));
+        return In(today) <= today.Date ? In(today) : In(today.AddMonths(-1));
+    }
+
     /// <summary>Copies of a Receive Payment receipt (Settings > General > All Documents).</summary>
     public int ReceiptsToPrint => Math.Max(1, (int)Number("gen.receipts"));
     public bool ShowReturnablePopup => Flag("inv.show_returnable_popup");

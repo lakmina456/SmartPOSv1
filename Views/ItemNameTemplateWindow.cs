@@ -248,7 +248,7 @@ public sealed class ChangeItemNameWindow : DialogBase
         else MessageWindow.ShowWarning(this, "Error", $"{failed} item name(s) could not be updated. The reasons are on the right.");
     }
 
-    private static TextBox Pane(string? brush)
+    internal static TextBox Pane(string? brush)
     {
         var box = new TextBox
         {

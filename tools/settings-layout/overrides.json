@@ -142,6 +142,9 @@
     }
   },
   "general": {
+    "general@214,203": {
+      "act": "updatecustomers"
+    },
     "general@251,141": {
       "key": "gen.warn_admin_password"
     },

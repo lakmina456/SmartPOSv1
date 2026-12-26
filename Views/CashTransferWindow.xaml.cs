@@ -200,7 +200,7 @@ public partial class CashTransferWindow : DialogBase
     private void EditDocument_Click(object sender, MouseEventArgs e)
     {
         var (prefix, number) = SplitDocumentNumber(_number);
-        var dialog = new EditDocumentNumberDateWindow(prefix, number, _date) { Owner = this };
+        var dialog = new EditDocumentNumberDateWindow(_store!, prefix, number, _date) { Owner = this };
         if (dialog.ShowDialog() != true) return;
         _number = dialog.FullNumber;
         _date = dialog.Date;

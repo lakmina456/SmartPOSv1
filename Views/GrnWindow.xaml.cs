@@ -417,6 +417,7 @@ public partial class GrnWindow : DialogBase
             MessageWindow.ShowWarning(this, "GRN Date", "The GRN date cannot be in the future.");
             return;
         }
+        if (!Access.AllowsDate(this, Store, date)) return;
         _date = date.Date + _date.TimeOfDay;
         _dateChanged = true;
         _dirty = true;

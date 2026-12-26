@@ -482,7 +482,7 @@ public sealed class CustomerManagerView : RecordManagerView
         c.IsLoyaltyEnrolled = true;
         c.LoyaltyNumber = "";
         c.EnrollmentDate = DateTime.Today;
-        Store.SaveCustomer(c, isNew: false);
+        Store.SaveCustomer(c, isNew: false, checkMobile: false);
         Reload(c);
         MessageWindow.ShowInfo(Owner, "Enroll For Loyalty Points", $"{c.Name} is enrolled with loyalty number {c.LoyaltyNumber}.");
     }
@@ -717,7 +717,7 @@ public sealed class CustomerGroupManagerView : RecordManagerView
             foreach (var c in Store.Customers.Where(c => c.Group == group.Name))
             {
                 c.Group = saved.Name;
-                Store.SaveCustomer(c, isNew: false);
+                Store.SaveCustomer(c, isNew: false, checkMobile: false);
             }
         }
         Store.PersistCustomerGroups();

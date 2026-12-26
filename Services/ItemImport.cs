@@ -193,6 +193,8 @@ public sealed class ItemImport(ProductCatalog catalog, StoreData store, Business
                 && !store.Suppliers.Any(s => s.Name.Equals(supplier, StringComparison.OrdinalIgnoreCase)))
                 errors.Add($"Supplier \"{supplier}\" does not exist.");
 
+            if (mrp == 0 && !store.Settings.AllowZeroMrp) errors.Add("MRP cannot be zero.");
+
             Product? item = null;
             if (errors.Count == 0)
             {

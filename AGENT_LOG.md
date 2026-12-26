@@ -32,7 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-144.
+Last updated: 2026-12-26, E-145.
+
+- **Six General Settings work (E-145):** phone number length, maximum back date, days for sales return, default credit limit, negative transfer warning, zero MRP. A new way to set a document date must call `Access.AllowsDate`. Settings tabs now switch with Ctrl+Tab and Left / Right.
 
 - **Nineteen more Invoice Settings work (E-144):** see "Settings the app now acts on" in `reports/settings-gap-list.md`. Read a setting through its property in `AppSettings`. The billing screen reads its columns and buttons again when Set-Up closes (`BillingViewModel.ScreenSettingsChanged`).
 
@@ -271,6 +273,16 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-145  2026-12-26  Claude Code (Opus 5.6)  General Settings that did nothing: phone length, back date, return days and three more
+- **References:** tutorials D692 (phone number length, with its two exact messages and the Updating Customer window) and D474 (back date, with its dates and message). The other four follow their labels. The original was not started.
+- **Phone Number Length (D2-012):** mobile numbers are compared by their last N digits, without spaces and signs; 0 compares the whole number. "Update Existing Customer Database" asks first, because the cut digits are not kept, then cuts each number and lists the ones it left alone. It needs Customer - Edit.
+- **Back date (D2-312):** a number of days, or the last time the chosen day of the month came round. Checked where a document date is chosen: GRN, purchase return, stock documents, Edit Document Number And Date. Nothing else in SmartPOS lets a user pick an earlier document date.
+- **Default Credit Limit:** 0 means not set, so the customer's own limit stays. Without that rule the default of 0 would have removed every limit of a customer marked "use system default".
+- **Zero MRP:** off by default, as in the original, so Add Item and Upload Items now refuse an MRP of 0.
+- **Settings tabs** could only be switched with the mouse; Ctrl+Tab and Left / Right now work.
+- **Checked (verified):** build 0 errors, 0 warnings; `tools/posting-probe` on a copy ALL PASS, 796. On screen on copies: an invoice older than the return days is refused; back date of 6 days refused with the tutorial's message and 5 days accepted on a stock transfer; the tabs from the keyboard; the update of all customers. Evidence: `live_parity/E145_general_settings`.
+- **Not checked on screen:** Ctrl+Tab (posted keys cannot hold Ctrl), the back date in the other three places, the transfer warning, the credit limit on Pay Now, zero MRP in the item form and import.
 
 ### E-144  2026-12-26  Claude Code (Opus 5.6)  Hold invoice settings and other Invoice Settings that did nothing
 - **References:** the settings page (`19_Settings_Deep/01_Invoice`) and the setting names in `reports/original-system-map/08_SETTINGS_GATES.csv`. They give names and defaults, not behaviour. The original was not started, so what follows is what the labels say, not proven behaviour.

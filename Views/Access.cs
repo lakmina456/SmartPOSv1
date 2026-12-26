@@ -49,6 +49,14 @@ public static class Access
         }
     }
 
+    /// <summary>Whether a document may be given this date (Settings > General > Back Date); when not, a box says so (tutorial D474).</summary>
+    public static bool AllowsDate(Window? owner, StoreData store, DateTime date)
+    {
+        if (store.Settings.EarliestDocumentDate(DateTime.Today) is not { } first || date.Date >= first) return true;
+        MessageWindow.ShowInfo(owner!, "Information", $"Max back date is \"{first:dd/MM/yyyy}\",you can not back date lesser than \"{first:dd/MM/yyyy}\".");
+        return false;
+    }
+
     /// <summary>Whether the signed-in login may use a functionality; when not, a box says so.</summary>
     public static bool Allows(Window owner, StoreData store, string functionality)
     {
