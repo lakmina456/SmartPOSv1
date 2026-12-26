@@ -32,10 +32,11 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-155.
+Last updated: 2026-12-26, E-156.
+
+- **Unsaved bill (E-156):** stored per computer and restored at start. Save a screen bill only through `StoreData.EndOpenBill`.
 
 - **GRN charges (E-155):** they stay out of the GRN total, as in the original. `ChargesSeparate` is false only on GRNs saved before E-155 without the setting.
-- **In the original:** one test item was left on its unsaved bill; Cancel Invoice there needs the user's approval.
 
 - **Open, needs the user (E-153):** item level sales commission (D612) needs a salesperson panel on the locked main billing screen.
 - **Round off (E-154):** Express Pay now rounds off like Pay Now.
@@ -153,7 +154,6 @@ Last updated: 2026-12-26, E-155.
 
 ## Open work (update this block)
 
-- **Unsaved bill (E-155):** the original brings the bill back after it is killed. No code for this was found in SmartPOS. Recommended next.
 - **Access Rights (E-137):** not covered by any functionality: held invoices, estimates, Start Cash Register, categories, taxes, settings, purchase orders and the other Set-Up lists. Item saves and deletes are refused by the forms and pages, not by `ProductCatalog`. Copy, Paste and the default rules are built (E-140).
   Then D2-037 (copy a functionality name with Alt + right-click, Paste), Allow / Block Access By Default, and a real Backup Database.
 - **Purchase Returns leftovers (E-109):** not built: Supplier Credit Note, Return Discount (%), Select Item label, the Purchase
@@ -286,6 +286,14 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-156  2026-12-26  Claude Code (Sonnet 5.6)  Remove the test item from the original; keep the unsaved bill
+- **Original, approved (verified):** Cancel Invoice, then Yes, removed the test item of E-155. A normal close asks "Do you want to close the application ?"; after Yes and a restart the bill is empty, invoice number still Hyp-I00013. It is closed. No Save, Delete or Post.
+- **Built:** the bill on the billing screen is stored in `dbo.OpenBills` (migration 0028, one row per computer) as it changes and comes back at the next start: lines, customer, sales executive, invoice discount, coupon, hold note, removed item count. Saving, holding and estimating drop the stored copy in the same transaction (`StoreData.EndOpenBill`). Cancelling removes it. A second SmartPOS window on the same PC neither restores nor overwrites it. A stored bill that cannot be read is skipped with an error text. The estimate preview now opens after the bill is cleared. AGENTS.md section 6 has the rule.
+- **Checked (verified):** build 0 errors, 0 warnings; `tools/posting-probe` on a copy ALL PASS, 864 (restart keeps the bill; a failed sale keeps it; a saved sale and an emptied screen drop it). On screen on a database copy: killed and restarted, the bill, customer and executive come back; a normal close keeps it; a second window starts empty and does not change it; Express Pay, Pay Now, Hold, Estimate and Cancel leave nothing stored. Copy dropped, `connection.json` back to `SmartPOS`, no SmartPOS running.
+- **One unexplained action during the test:** in one run the screen was empty after a normal close. The bill had been saved as estimate SP-E00003 (110.00) on the test copy, so nothing was lost. Only the Estimate button and F11 save an estimate, and the test sent neither, so it is probably a real click on the window. Three later runs of the same sequence kept the bill.
+- **Not checked:** idle logout with a bill on screen; a bill with a registered customer, a spot discount, a coupon, a batch item or a measuring denomination on screen (the probe covers discounts, coupon and note in the stored form); two different Windows users on one PC (the single window rule is per Windows session).
+- **Known limit:** a database restore brings back the bill that was open when the backup was taken; the cashier can cancel it.
 
 ### E-155  2026-12-26  Claude Code (Sonnet 5.6)  Look at the original's New GRN and Pay Now; GRN charges stay out of the total
 - **Original, approved read-only visit (verified):** no Save, Delete, Post or settings change was clicked. Evidence in `live_parity/E155_grn_paynow`.

@@ -2,7 +2,9 @@ using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Media;
+using System.Text.Json;
 using System.Windows.Input;
+using System.Windows.Threading;
 using SmartPOSv1.Infrastructure;
 using SmartPOSv1.Models;
 using SmartPOSv1.Services;
@@ -104,6 +106,7 @@ public sealed class BillingViewModel : ObservableObject
 
         _toolButtons = CreateToolButtons().ToDictionary(b => b.Id);
         ApplyToolStrip(DefaultToolStrip);
+        RestoreOpenBill();
     }
 
     /// <summary>Raised when keyboard focus should go back to the barcode box.</summary>
@@ -182,7 +185,9 @@ public sealed class BillingViewModel : ObservableObject
         get => _customer;
         set
         {
-            if (!SetProperty(ref _customer, value) || _settingCustomer) return;
+            if (!SetProperty(ref _customer, value)) return;
+            KeepOpenBillSoon();
+            if (_settingCustomer) return;
             var match = _store.FindCustomer(value);
             if (match != _customerInfo) ApplyCustomer(match, keepText: true);
         }
@@ -190,7 +195,11 @@ public sealed class BillingViewModel : ObservableObject
 
     /// <summary>The registered customer on the bill, or null for a walk-in sale.</summary>
     public Customer? CustomerInfo => _customerInfo;
-    public string SalesExecutive { get => _salesExecutive; set => SetProperty(ref _salesExecutive, value); }
+    public string SalesExecutive
+    {
+        get => _salesExecutive;
+        set { if (SetProperty(ref _salesExecutive, value)) KeepOpenBillSoon(); }
+    }
 
     public bool ShowTaxDetails
     {
@@ -224,7 +233,11 @@ public sealed class BillingViewModel : ObservableObject
     private string _holdNote = "";
 
     /// <summary>The note the bill is held with, such as a table number; it stays with the bill until it is saved.</summary>
-    public string HoldNote { get => _holdNote; set => SetProperty(ref _holdNote, value); }
+    public string HoldNote
+    {
+        get => _holdNote;
+        set { if (SetProperty(ref _holdNote, value)) KeepOpenBillSoon(); }
+    }
 
     /// <summary>Invoice Settings > "Show Hold Note Panel" (off by default): the strip under the grid, once the bill has an item.</summary>
     public bool ShowHoldNotePanel => HasLines && _store.Settings.ShowHoldNotePanel;
@@ -1140,7 +1153,8 @@ public sealed class BillingViewModel : ObservableObject
             if (_dialogs.AskHoldNote() is not { } note) return;
             HoldNote = note;
         }
-        if (TrySave(() => _store.HoldInvoice(Lines, Customer, SalesExecutive, CashRegister, _invoiceDiscount, HoldNote)) is not { } held) return;
+        if (TrySave(() => _store.EndOpenBill(() => _store.HoldInvoice(Lines, Customer, SalesExecutive, CashRegister, _invoiceDiscount, HoldNote)))
+            is not { } held) return;
         ClearInvoice();
         OnPropertyChanged(nameof(HeldInvoiceCount));
         SetStatus("Invoice held. Press F7 to pick it up again.");
@@ -1230,8 +1244,8 @@ public sealed class BillingViewModel : ObservableObject
             RequestEntryFocus();
             return;
         }
-        if (TrySave(() => _store.SaveInvoice(InvoiceNumber, Lines, InvoiceDiscountAmount, Customer, _register, mode, DateTime.Now,
-                SalesExecutive, coupon: AppliedCoupon(), holdNote: HoldNote)) is not { } invoice) return;
+        if (TrySave(() => _store.EndOpenBill(() => _store.SaveInvoice(InvoiceNumber, Lines, InvoiceDiscountAmount, Customer, _register, mode,
+                DateTime.Now, SalesExecutive, coupon: AppliedCoupon(), holdNote: HoldNote))) is not { } invoice) return;
         OnPropertyChanged(nameof(InvoiceNumber));
         ClearInvoice();
         var printed = settings.PrintInExpressPay && PrintCopies(invoice);
@@ -1260,9 +1274,10 @@ public sealed class BillingViewModel : ObservableObject
             }
             else if (vm.Result is { } result)
             {
-                if (TrySave(() => _store.SavePaidInvoice(InvoiceNumber, Lines, InvoiceDiscountAmount, _customerInfo?.Name ?? Customer,
-                        _register, DateTime.Now, SalesExecutive, result.Tenders, result.Returnable, result.ReturnableAsAdvance, result.Note,
-                        result.Delivered, AppliedCoupon(), HoldNote, result.Charges)) is not { } invoice) return;
+                if (TrySave(() => _store.EndOpenBill(() => _store.SavePaidInvoice(InvoiceNumber, Lines, InvoiceDiscountAmount,
+                        _customerInfo?.Name ?? Customer, _register, DateTime.Now, SalesExecutive, result.Tenders, result.Returnable,
+                        result.ReturnableAsAdvance, result.Note, result.Delivered, AppliedCoupon(), HoldNote, result.Charges)))
+                    is not { } invoice) return;
                 OnPropertyChanged(nameof(InvoiceNumber));
                 ClearInvoice();
                 var received = result.Tenders.Where(t => t.Mode != "Discount").Sum(t => t.Amount);
@@ -1442,10 +1457,10 @@ public sealed class BillingViewModel : ObservableObject
     public SavedEstimate CommitEstimate(bool print)
     {
         var number = _store.PeekEstimateNumber(Location);
-        var estimate = _store.SaveEstimate(number, Lines, InvoiceDiscountAmount, Customer, _register, DateTime.Now, SalesExecutive,
-            holdNote: HoldNote);
-        if (print) _dialogs.PrintEstimate(estimate);
+        var estimate = _store.EndOpenBill(() => _store.SaveEstimate(number, Lines, InvoiceDiscountAmount, Customer, _register, DateTime.Now,
+            SalesExecutive, holdNote: HoldNote));
         ClearInvoice();
+        if (print) _dialogs.PrintEstimate(estimate);
         return estimate;
     }
 
@@ -1504,6 +1519,53 @@ public sealed class BillingViewModel : ObservableObject
         RequestEntryFocus();
     }
 
+    // ================= Unsaved bill =================
+
+    private bool _keepPending;
+
+    /// <summary>
+    /// Stores the bill once the current action has finished changing it (a removed line and its counter, a price and its
+    /// MRP), so one action is one write.
+    /// </summary>
+    private void KeepOpenBillSoon()
+    {
+        if (_keepPending) return;
+        _keepPending = true;
+        Dispatcher.CurrentDispatcher.BeginInvoke(DispatcherPriority.Background, KeepOpenBillNow);
+    }
+
+    public void KeepOpenBillNow()
+    {
+        _keepPending = false;
+        try
+        {
+            _store.KeepOpenBill(HasLines
+                ? new OpenBill(Lines, Customer, _customerInfo?.Code ?? "", SalesExecutive, _invoiceDiscount, _coupon, HoldNote, _removedItems)
+                : null);
+        }
+        catch (InvalidOperationException ex) { SetError(ex.Message); }
+    }
+
+    /// <summary>Puts back the bill that was on the screen when SmartPOS was last closed or stopped.</summary>
+    private void RestoreOpenBill()
+    {
+        OpenBill? bill;
+        try { bill = _store.OpenBill; }
+        catch (JsonException) { SetError("The unsaved bill could not be read, so it was not brought back."); return; }
+        if (bill is null) return;
+        // The customer first: with no lines on the screen yet, picking them re-prices nothing.
+        if (_store.Customers.FirstOrDefault(c => c.Code == bill.CustomerCode) is { } customer) ApplyCustomer(customer);
+        else Customer = bill.Customer;
+        foreach (var line in bill.Lines) Lines.Add(line);
+        _invoiceDiscount = bill.InvoiceDiscount;
+        _coupon = bill.Coupon;
+        _removedItems = bill.RemovedItems;
+        SalesExecutive = bill.SalesExecutive;
+        HoldNote = bill.HoldNote;
+        SelectedLine = Lines.LastOrDefault();
+        RaiseTotalsChanged();
+    }
+
     // ================= Change tracking =================
 
     private void Lines_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
@@ -1529,6 +1591,7 @@ public sealed class BillingViewModel : ObservableObject
 
     private void Line_PropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
+        KeepOpenBillSoon();
         if (e.PropertyName is nameof(InvoiceLine.LineTotal) or nameof(InvoiceLine.Quantity) or nameof(InvoiceLine.Discount))
             RaiseTotalsChanged();
     }
@@ -1542,6 +1605,7 @@ public sealed class BillingViewModel : ObservableObject
         OnPropertyChanged(nameof(DiscountTotal));
         OnPropertyChanged(nameof(QuantityTotal));
         OnPropertyChanged(nameof(HasSpotDiscount));
+        KeepOpenBillSoon();
     }
 
     private void SetStatus(string message)

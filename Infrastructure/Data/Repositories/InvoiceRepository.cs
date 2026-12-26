@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Microsoft.Data.SqlClient;
 using SmartPOSv1.Models;
 using SmartPOSv1.Services;
@@ -16,6 +17,8 @@ public interface IInvoiceRepository
     Task UpsertSalesInvoiceAsync(SavedInvoice invoice, CancellationToken cancellationToken = default);
     Task UpsertEstimateAsync(SavedEstimate estimate, CancellationToken cancellationToken = default);
     Task UpsertHeldAsync(HeldInvoice held, CancellationToken cancellationToken = default);
+    Task<string?> LoadOpenBillAsync(string computer, CancellationToken cancellationToken = default);
+    Task SaveOpenBillAsync(string computer, string? json, CancellationToken cancellationToken = default);
     Task DeleteDocumentAsync(string invoiceNumber, CancellationToken cancellationToken = default);
     Task SyncDocumentSeriesAsync(string prefix, int nextInvoice, int nextEstimate, CancellationToken cancellationToken = default);
 }
@@ -417,6 +420,49 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
         SqlUtil.Add(cmd, "@n", invoiceNumber);
         cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
         await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>The unsaved bill as stored: its lines have the columns of a saved line.</summary>
+    private sealed record StoredBill(List<LineRow> Lines, string Customer, string CustomerCode, string SalesExecutive,
+        SpotDiscount? InvoiceDiscount, string? Coupon, string HoldNote, int RemovedItems);
+
+    public static string WriteOpenBill(OpenBill bill) => JsonSerializer.Serialize(new StoredBill(
+        bill.Lines.Select((l, i) => new LineRow(i, l.Product.Code, l.Product.Name, l.Product.Barcode, l.Product.Unit, l.Quantity,
+            l.UnitPrice, l.Mrp, l.CatalogPrice, l.Discount, l.TaxRate, l.TaxRateOverride, l.BatchNo, l.ExpiryDate, 0, l.Denominations)).ToList(),
+        bill.Customer, bill.CustomerCode, bill.SalesExecutive, bill.InvoiceDiscount, bill.Coupon, bill.HoldNote, bill.RemovedItems));
+
+    public static OpenBill ReadOpenBill(ProductCatalog catalog, string json)
+    {
+        var stored = JsonSerializer.Deserialize<StoredBill>(json)!;
+        return new OpenBill(stored.Lines.Select(l => ToLine(catalog, l)).ToList(), stored.Customer, stored.CustomerCode,
+            stored.SalesExecutive, stored.InvoiceDiscount, stored.Coupon, stored.HoldNote, stored.RemovedItems);
+    }
+
+    public async Task<string?> LoadOpenBillAsync(string computer, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await factory.CreateOpenConnectionAsync(cancellationToken).ConfigureAwait(false);
+        await using var cmd = connection.CreateCommand();
+        cmd.CommandText = "SELECT Bill FROM dbo.OpenBills WHERE ComputerName = @c";
+        SqlUtil.Add(cmd, "@c", computer);
+        return await cmd.ExecuteScalarAsync(cancellationToken).ConfigureAwait(false) as string;
+    }
+
+    /// <summary>Writes this computer's unsaved bill, or removes it (null). Joins the shared transaction of a posting.</summary>
+    public async Task SaveOpenBillAsync(string computer, string? json, CancellationToken cancellationToken = default)
+    {
+        await using var uow = await UnitOfWork.BeginAsync(factory, cancellationToken).ConfigureAwait(false);
+        await using var cmd = uow.Connection.CreateCommand();
+        cmd.Transaction = uow.Transaction;
+        cmd.CommandText = json is null
+            ? "DELETE FROM dbo.OpenBills WHERE ComputerName = @c"
+            : """
+              UPDATE dbo.OpenBills SET Bill = @b, SavedAt = SYSUTCDATETIME() WHERE ComputerName = @c;
+              IF @@ROWCOUNT = 0 INSERT dbo.OpenBills (ComputerName, Bill) VALUES (@c, @b);
+              """;
+        SqlUtil.Add(cmd, "@c", computer);
+        if (json is not null) SqlUtil.Add(cmd, "@b", json);
+        await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+        await uow.CommitAsync(cancellationToken).ConfigureAwait(false);
     }
 
     private static InvoiceLine ToLine(ProductCatalog catalog, LineRow row)

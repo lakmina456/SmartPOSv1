@@ -42,6 +42,7 @@ namespace SmartPOSv1
             _idleTimer.Tick += IdleTimer_Tick;
             _idleTimer.Start();
             Closed += (_, _) => _idleTimer.Stop();
+            Closed += (_, _) => _vm.KeepOpenBillNow();
         }
 
         public void OpenStartupWindow() => _vm.OpenStartupWindow();

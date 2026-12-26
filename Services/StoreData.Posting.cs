@@ -75,8 +75,10 @@ public sealed partial class StoreData
         var payments = SupplierPayments.ToList();
         var purchaseReturns = PurchaseReturns.Select(r => (Return: r, r.Supplier)).ToList();
         var (nextGrn, nextPayment, nextPurchaseReturn) = (_nextGrnNo, _nextSupplierPaymentNo, _nextPurchaseReturnNo);
+        var openBill = _openBill;
         return () =>
         {
+            _openBill = openBill;
             undoSales();
             undoOthers();
             undoCatalog();

@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using System.Threading;
+using System.Windows;
 using System.Windows.Threading;
 using SmartPOSv1.Infrastructure.Data;
 using SmartPOSv1.Services;
@@ -11,10 +12,14 @@ namespace SmartPOSv1;
 /// </summary>
 public partial class App : Application
 {
+    /// <summary>Held while SmartPOS runs: it marks the one that keeps this computer's unsaved bill.</summary>
+    private Mutex? _billScreen;
+
     private void Application_Startup(object sender, StartupEventArgs e)
     {
         ShutdownMode = ShutdownMode.OnExplicitShutdown;
         Access.WatchCopy();
+        _billScreen = new Mutex(false, "SmartPOSv1.BillingScreen", out var firstOnThisComputer);
 
         DispatcherUnhandledException += (_, args) =>
         {
@@ -53,6 +58,7 @@ public partial class App : Application
                 catalog = new ProductCatalog();
                 store = new StoreData(catalog);
                 DatabaseBootstrap.ApplySettings(session, store.Settings);
+                store.KeepsOpenBill = firstOnThisComputer;
                 DatabaseBootstrap.SyncMasters(session, store);
             });
         }

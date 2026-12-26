@@ -80,6 +80,8 @@ public static class MasterDataSync
             ApplyCustomers(store, groups, loaded);
         }
 
+        store.LoadOpenBill(await invoices.LoadOpenBillAsync(Environment.MachineName, cancellationToken).ConfigureAwait(false));
+
         if (!await invoices.HasAnyDocumentsAsync(cancellationToken).ConfigureAwait(false))
         {
             await invoices.ReplaceAllAsync(store.Invoices, store.Estimates, store.HeldInvoices, cancellationToken)

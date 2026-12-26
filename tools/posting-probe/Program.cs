@@ -456,6 +456,26 @@ Check("Sale with a coupon: one use counted", store.CouponUsage(store.FindCoupon(
 MatchesRestart("Sale with a coupon", store);
 MustRollBack("Pay Now", store, "SetUpTableRows", () => PayNow());
 
+{
+    // The unsaved bill (E-156): kept for this computer, brought back after a restart, and gone with the document that saves it.
+    var onScreen = Bill();
+    onScreen[0].Discount = 1;
+    var open = new OpenBill(onScreen, buyer.Name, buyer.Code, "", new SpotDiscount(5, 0, "probe"), "C1", "Table 4", 2);
+    string Shown(OpenBill? b) => b is null ? "none" : $"{b.Customer}/{b.CustomerCode}/{b.InvoiceDiscount?.Percent:0.##}/{b.Coupon}/{b.HoldNote}/{b.RemovedItems} " +
+        string.Join(";", b.Lines.Select(l => $"{l.Product.Code}/{l.Quantity:0.###}/{l.UnitPrice:0.##}/{l.Discount:0.##}/{l.TaxRate:0.##}/{l.BatchNo}"));
+    store.KeepOpenBill(open);
+    Same("Open bill: the same after a restart", Shown(open), Shown(Load().OpenBill));
+    SavedInvoice SellIt() => store.EndOpenBill(() => store.SaveInvoice(InvoiceNo(), Bill(), 0, "", drawer, "Cash", DateTime.Now));
+    MustRollBack("Sale from an open bill", store, "InvoiceItems", () => SellIt());
+    Check("Open bill: a failed save keeps it", store.OpenBill is not null && Load().OpenBill is not null);
+    var fromOpen = SellIt();
+    Check("Open bill: gone with the saved sale", store.OpenBill is null && Load().OpenBill is null);
+    store.DeleteInvoice(fromOpen);
+    store.KeepOpenBill(open);
+    store.KeepOpenBill(null);
+    Check("Open bill: an emptied screen keeps nothing", Load().OpenBill is null);
+}
+
 var bill = store.HoldInvoice(Bill(), buyer.Name, "", drawer.Name, null, " Table No. 18 ");
 Check("Hold note: kept after a restart", Load().HeldInvoices.Single(h => h.HoldKey == bill.HoldKey).HoldNote == "Table No. 18");
 MatchesRestart("Hold invoice", store);
