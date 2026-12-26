@@ -32,6 +32,7 @@ public partial class SalesReturnManagerWindow : DialogBase
     public SalesReturnManagerWindow(ProductCatalog catalog, DialogService dialogs, StoreData store, CashRegisterInfo register)
     {
         InitializeComponent();
+        Access.HideDenied(this, store);
         _auto = new AutoGrid(ReturnGrid);
         _catalog = catalog;
         _dialogs = dialogs;
@@ -139,6 +140,7 @@ public partial class SalesReturnManagerWindow : DialogBase
 
     private void Add()
     {
+        if (!Access.Allows(this, _store, "Sales Return - Add")) return;
         var vm = new SalesReturnViewModel(_catalog, _dialogs, _store, _register, SalesReturnMode.New);
         if (!_dialogs.ShowCompositeSalesReturn(vm) || vm.SavedRecord is not { } saved) return;
         LastMessage = vm.SavedMessage;
@@ -154,6 +156,7 @@ public partial class SalesReturnManagerWindow : DialogBase
 
     private void View()
     {
+        if (!Access.Allows(this, _store, "Sales Return - View")) return;
         if (!RequireReturn("Please Select Record to View")) return;
         if (Selected is not { } record) return;
         _dialogs.ShowCompositeSalesReturn(new SalesReturnViewModel(_catalog, _dialogs, _store, _register, record));
@@ -162,6 +165,7 @@ public partial class SalesReturnManagerWindow : DialogBase
 
     private void Delete()
     {
+        if (!Access.Allows(this, _store, "Sales Return - Delete")) return;
         if (!RequireReturn("Please Select Record to Delete")) return;
         if (Selected is not { } record) return;
         var refund = record.IsCashRefund

@@ -1,6 +1,7 @@
 <UserControl x:Class="SmartPOSv1.Views.ManageStockView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:SmartPOSv1.Views"
              FontFamily="{StaticResource UiFont}" FontSize="11" Background="White" Focusable="True">
     <!-- Reference: 09_Stock/0068 (opened after the test GRN), 0069 (Stock Drill Down), 0070 (ledger), 0071-0073
          (Stock Correction). Two panes: List of Warehouses (417 of 1302 reference px) and Warehouse Wise Item Stock.
@@ -20,14 +21,14 @@
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/st_export.png" Tag="/Assets/Toolbar/st_export_off.png" ToolTip="Export Stock To Excel" Click="Export_Click"/>
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/st_import.png" Tag="/Assets/Toolbar/st_import_off.png" ToolTip="Import Stock From Excel" Click="NotBuilt_Click"/>
                 <Rectangle Width="23"/>
-                <Button x:Name="CorrectionTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/st_correction.png" Tag="/Assets/Toolbar/st_correction_off.png" ToolTip="Stock Correction (F5)" Click="Correction_Click"/>
+                <Button x:Name="CorrectionTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/st_correction.png" Tag="/Assets/Toolbar/st_correction_off.png" ToolTip="Stock Correction (F5)" Click="Correction_Click" v:Access.Right="Manage Stock - Stock Correction"/>
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/st_drill_down.png" Tag="/Assets/Toolbar/st_drill_down_off.png" ToolTip="Stock Drill Down (F6)" Click="DrillDown_Click"/>
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/st_dump.png" Tag="/Assets/Toolbar/st_dump_off.png" ToolTip="Dump Stock" Click="NotBuilt_Click"/>
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/st_undo.png" Tag="/Assets/Toolbar/st_undo_off.png" ToolTip="Undo Stock Correction" IsEnabled="False"/>
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/st_redo.png" Tag="/Assets/Toolbar/st_redo_off.png" ToolTip="Redo Stock Correction" IsEnabled="False"/>
                 <Rectangle Width="23"/>
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/gr_barcode.png" Tag="/Assets/Toolbar/gr_barcode_off.png" ToolTip="Print Barcode Labels" Click="PrintBarcodes_Click"/>
-                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/st_transfer.png" Tag="/Assets/Toolbar/st_transfer_off.png" ToolTip="Warehouse To Warehouse Stock Transfer (F7)" Click="Transfer_Click"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/st_transfer.png" Tag="/Assets/Toolbar/st_transfer_off.png" ToolTip="Warehouse To Warehouse Stock Transfer (F7)" Click="Transfer_Click" v:Access.Right="Stock Transfer - Add"/>
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/st_stock_in.png" Tag="/Assets/Toolbar/st_stock_in_off.png" ToolTip="Stock Transfer Request" Click="NotBuilt_Click"/>
                 <Rectangle Width="23"/>
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/st_purchase_return.png" Tag="/Assets/Toolbar/st_purchase_return_off.png" ToolTip="Purchase Return" Click="NotBuilt_Click"/>

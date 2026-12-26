@@ -57,7 +57,7 @@ public sealed partial class StoreData
     /// Draft: only the entry is kept. A draft that is saved again keeps its number. The save is whole or nothing (Post).
     /// </summary>
     public PurchaseReturn SavePurchaseReturn(PurchaseReturn entry, IReadOnlyList<(Grn Grn, decimal Amount)>? adjust = null, decimal otherPending = 0) =>
-        Post("Could not save the purchase return.", () => SavePurchaseReturnCore(entry, (adjust ?? []).Where(a => a.Amount > 0).ToList(), otherPending));
+        Post("Purchase Return - Add", "Could not save the purchase return.", () => SavePurchaseReturnCore(entry, (adjust ?? []).Where(a => a.Amount > 0).ToList(), otherPending));
 
     private PurchaseReturn SavePurchaseReturnCore(PurchaseReturn entry, List<(Grn Grn, decimal Amount)> adjust, decimal otherPending)
     {
@@ -146,11 +146,11 @@ public sealed partial class StoreData
 
     /// <summary>Deletes a purchase return. A saved one puts its goods back and makes the amounts it cleared pending again.</summary>
     public void DeletePurchaseReturn(PurchaseReturn entry) =>
-        Post("Could not delete the purchase return.", () => DeletePurchaseReturnCore(entry));
+        Post("Purchase Return - Delete", "Could not delete the purchase return.", () => DeletePurchaseReturnCore(entry));
 
     /// <summary>Convert To Draft: takes the saved return back and keeps its entry, under the same number, as a draft.</summary>
     public PurchaseReturn ConvertPurchaseReturnToDraft(PurchaseReturn entry) =>
-        Post("Could not convert the purchase return to a draft.", () =>
+        Post("Purchase Return - Delete", "Could not convert the purchase return to a draft.", () =>
         {
             if (entry.Status == PurchaseReturnStatus.Draft) throw new InvalidOperationException($"{entry.Number} is already a draft.");
             DeletePurchaseReturnCore(entry);

@@ -15,8 +15,6 @@ public sealed class SetUpContext(ProductCatalog catalog, StoreData store, Dialog
     /// <summary>The billing screen's cash register (changes when Business Location switches it).</summary>
     public CashRegisterInfo Register { get; set; } = register;
     public SetUpLayout Layout { get; } = layout;
-    /// <summary>The login that opened Set-Up.</summary>
-    public string LoginName { get; init; } = "";
 
     /// <summary>Functions that open a screen built earlier, by module id. Anything else not built shows a placeholder.</summary>
     public Dictionary<string, Action> OpenExisting { get; } = [];

@@ -106,7 +106,7 @@ public sealed partial class StoreData
     /// the To warehouse (the item's total stock stays the same). Held: kept for later, no stock moves.
     /// </summary>
     public StockDocument SaveStockTransfer(StockDocument draft) =>
-        Post("Could not save the stock transfer.", () => SaveStockTransferCore(draft));
+        Post("Stock Transfer - Add", "Could not save the stock transfer.", () => SaveStockTransferCore(draft));
 
     private StockDocument SaveStockTransferCore(StockDocument draft)
     {
@@ -137,7 +137,7 @@ public sealed partial class StoreData
     /// becomes the actual stock counted.
     /// </summary>
     public StockDocument SaveStockCorrection(StockDocument draft) =>
-        Post("Could not save the stock correction.", () => SaveStockCorrectionCore(draft));
+        Post("Manage Stock - Stock Correction", "Could not save the stock correction.", () => SaveStockCorrectionCore(draft));
 
     private StockDocument SaveStockCorrectionCore(StockDocument draft)
     {
@@ -198,6 +198,7 @@ public sealed partial class StoreData
     /// <summary>Deletes a held stock document. Saved ones have moved stock and stay.</summary>
     public void DeleteStockDocument(StockDocument document)
     {
+        Require(document.Type == StockDocumentType.StockCorrection ? "Manage Stock - Stock Correction" : "Stock Transfer - Delete");
         if (document.Status == StockDocumentStatus.Saved)
             throw new InvalidOperationException($"{document.Number} is saved and has moved stock, so it cannot be deleted.");
         Post("Could not delete the stock document.", () =>
@@ -347,7 +348,7 @@ public sealed partial class StoreData
     /// Returns the transfer document number.
     /// </summary>
     public string SaveCashTransfer(CashRegisterInfo from, CashRegisterInfo to, decimal cash, IReadOnlyList<CardSlip> slips) =>
-        Post("Could not save the cash transfer.", () => SaveCashTransferCore(from, to, cash, slips, ""));
+        Post("Cash Register - Cash Transfer", "Could not save the cash transfer.", () => SaveCashTransferCore(from, to, cash, slips, ""));
 
     /// <summary>
     /// Save of Start Cash Register: the opening balance moves from the master register as a cash transfer that Transfer Cash
@@ -386,7 +387,7 @@ public sealed partial class StoreData
     /// E-114). The number of a deleted last transfer is given out again, as in the original.
     /// </summary>
     public void DeleteCashTransfer(CashTransferRecord transfer) =>
-        Post("Could not delete the cash transfer.", () => DeleteCashTransferCore(transfer));
+        Post("Cash Register - Cash Transfer", "Could not delete the cash transfer.", () => DeleteCashTransferCore(transfer));
 
     private void DeleteCashTransferCore(CashTransferRecord transfer)
     {
@@ -435,6 +436,13 @@ public sealed partial class StoreData
     public CashRegisterInfo AddCashRegister(BusinessLocation location, string number, string name, string prefix, string login,
         bool isAdjustment)
     {
+        Require("Cash Register - Add");
+        return AddCashRegisterCore(location, number, name, prefix, login, isAdjustment);
+    }
+
+    private CashRegisterInfo AddCashRegisterCore(BusinessLocation location, string number, string name, string prefix, string login,
+        bool isAdjustment)
+    {
         number = number.Trim();
         name = name.Trim();
         if (number.Length == 0) throw new InvalidOperationException("Cash Register Number cannot be empty.");
@@ -460,6 +468,7 @@ public sealed partial class StoreData
     /// </summary>
     public void AddBusinessLocation(BusinessLocation location)
     {
+        Require("Business Location - Add");
         location.ShopName = location.ShopName.Trim();
         location.DocumentPrefix = location.DocumentPrefix.Trim();
         if (LocationProblem(null, location.ShopName, location.DocumentPrefix, location.DocumentStartNumber) is { } why)
@@ -468,7 +477,7 @@ public sealed partial class StoreData
         Warehouses.Add(new Warehouse { Name = location.ShopName, Location = location, IsDefault = true });
         Warehouses.Add(new Warehouse { Name = location.ShopName + "-Stock Correction", Location = location, IsUsedForStockCorrection = true });
         if (location.DefaultWarehouse.Length == 0) location.DefaultWarehouse = location.ShopName;
-        AddCashRegister(location, "01", $"{location.DocumentPrefix} Main Drawer", location.DocumentPrefix, "", isAdjustment: false);
+        AddCashRegisterCore(location, "01", $"{location.DocumentPrefix} Main Drawer", location.DocumentPrefix, "", isAdjustment: false);
     }
 
     /// <summary>Checks a location before it is added or saved: shop name, prefix and start number.</summary>
@@ -503,6 +512,7 @@ public sealed partial class StoreData
     /// </summary>
     public void DeleteBusinessLocation(BusinessLocation location, CashRegisterInfo? inUse)
     {
+        Require("Business Location - Delete");
         var name = location.ShopName;
         string? why = Locations.Count == 1 ? "The last business location cannot be deleted."
             : inUse?.Location == location ? $"Billing is using {inUse.Name} of {name}. Change the business location on the billing screen first."
@@ -530,6 +540,8 @@ public sealed partial class StoreData
     /// </summary>
     public void SaveEmployee(Employee employee, bool isNew, string oldName, string? oldDesignation = null)
     {
+        Require(isNew ? "Employee - Add" : "Employee - Edit");
+        if (AdministratorProblem(isNew ? null : employee, employee.UserName, employee.Designation, oldDesignation) is { } why) throw new InvalidOperationException(why);
         if (employee.FirstName.Trim().Length == 0) throw new InvalidOperationException("First Name cannot be empty.");
         if (Employees.Any(e => e != employee && e.Code.Equals(employee.Code, StringComparison.OrdinalIgnoreCase)))
             throw new InvalidOperationException($"Employee code {employee.Code} is already used.");
@@ -541,11 +553,8 @@ public sealed partial class StoreData
         Logins.RemoveAll(l => l.EmployeeCode == employee.Code);
         if (employee.UserName.Length > 0)
         {
-            var isAdmin = SameName(employee.UserName, "Admin");
-            var group = employee.Designation == "Manager" || isAdmin ? Administrators
-                : employee.Designation == "Store Keeper" ? "Store Keepers" : "Cashiers";
-            if (before is not null && oldDesignation == employee.Designation) group = before.Group;
-            Logins.Add(new LoginAccount(employee.UserName, LoginGroups.Contains(group) ? group : "", employee.Code, employee.IsActive, isAdmin));
+            var group = LoginGroupOf(before, employee.UserName, employee.Designation, oldDesignation);
+            Logins.Add(new LoginAccount(employee.UserName, LoginGroups.Contains(group) ? group : "", employee.Code, employee.IsActive, SameName(employee.UserName, "Admin")));
         }
         if (!isNew && oldName != employee.Name)
             foreach (var d in StockDocuments.Where(d => d.Employee == oldName)) d.Employee = employee.Name;
@@ -559,8 +568,29 @@ public sealed partial class StoreData
             });
     }
 
+    /// <summary>The designation picks the group of a new login; an old one keeps its group until the designation changes.</summary>
+    private static string LoginGroupOf(LoginAccount? before, string userName, string designation, string? oldDesignation) =>
+        before is not null && oldDesignation == designation ? before.Group
+        : designation == "Manager" || SameName(userName, "Admin") ? Administrators
+        : designation == "Store Keeper" ? "Store Keepers" : "Cashiers";
+
+    /// <summary>
+    /// Why the signed-in login may not save this employee, or null: only an administrator may make, change (password
+    /// included) or delete the employee of an administrator.
+    /// </summary>
+    public string? AdministratorProblem(Employee? employee, string userName, string designation, string? oldDesignation)
+    {
+        if (ActsAsAdministrator) return null;
+        var before = employee is null ? null : Logins.FirstOrDefault(l => l.EmployeeCode == employee.Code);
+        return (before is not null && LoginService.IsSuperUser(this, before.Name))
+            || (userName.Length > 0 && LoginGroupOf(before, userName, designation, oldDesignation) == Administrators)
+            ? "Only an administrator can add, change or delete the login of an administrator." : null;
+    }
+
     public void DeleteEmployee(Employee employee)
     {
+        Require("Employee - Delete");
+        if (AdministratorProblem(employee, "", "", null) is { } why) throw new InvalidOperationException(why);
         if (Grns.Any(g => g.ReceivingEmployee == employee.Name) || StockDocuments.Any(d => d.Employee == employee.Name))
             throw new InvalidOperationException($"{employee.Name} is on GRNs or stock documents, so the employee cannot be deleted. Mark the employee inactive instead.");
         ChangeAccess(() =>

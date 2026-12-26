@@ -34,6 +34,7 @@ public partial class ItemBatchManagerWindow : DialogBase
     public ItemBatchManagerWindow(SetUpContext context, Product item)
     {
         InitializeComponent();
+        Access.HideDenied(this, context.Store);
         _context = context;
         _item = item;
         FromDate.SelectedDate = ToDate.SelectedDate = DateTime.Today;
@@ -123,7 +124,7 @@ public partial class ItemBatchManagerWindow : DialogBase
 
     private void Update_Click(object sender, RoutedEventArgs e)
     {
-        if (Selected is not { } row) return;
+        if (Selected is not { } row || !Access.Allows(this, _context.Store, "Item - Edit")) return;
         var fields = new List<FormField>
         {
             new("Batch Number", row.BatchNo, required: true),
@@ -165,7 +166,7 @@ public partial class ItemBatchManagerWindow : DialogBase
     /// <summary>Tutorial: "Once a transaction is made with any batch, you won't be able to delete that batch."</summary>
     private void Delete_Click(object sender, RoutedEventArgs e)
     {
-        if (Selected is not { } row) return;
+        if (Selected is not { } row || !Access.Allows(this, _context.Store, "Item - Edit")) return;
         if (row.Supplier.Length > 0 || SalesOf(row).Any() || ReturnsOf(row).Any())
         {
             MessageWindow.ShowInfo(this, "Information", $"A transaction is made with batch {row.BatchNo}, so it cannot be deleted.");

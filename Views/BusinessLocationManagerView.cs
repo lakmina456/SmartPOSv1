@@ -14,10 +14,11 @@ public sealed class BusinessLocationManagerView : RecordManagerView
 {
     public BusinessLocationManagerView(StoreData store, bool isPicker = false, string? current = null) : base(store, isPicker)
     {
-        AddTile("im_add", "Add Business Location (Insert)", (_, _) => Add());
-        AddTile("sim_edit", "Edit Business Location", (_, _) => { if (SelectedLocation is { } l) ShowForm(l, readOnly: false); }, needsRow: true);
+        UseRights(add: "Business Location - Add", delete: "Business Location - Delete");
+        AddTile("im_add", "Add Business Location (Insert)", (_, _) => Add(), right: "Business Location - Add");
+        AddTile("sim_edit", "Edit Business Location", (_, _) => { if (SelectedLocation is { } l) ShowForm(l, readOnly: false); }, needsRow: true, right: "Business Location - Edit");
         AddTile("sim_view", "View Business Location (Enter)", (_, _) => { if (Selected is { } r) Open(r); }, needsRow: true);
-        AddTile("sim_delete", "Delete Business Location (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true);
+        AddTile("sim_delete", "Delete Business Location (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true, right: "Business Location - Delete");
 
         // 0091 widths; City is past the right edge of the screenshot (a guess).
         AddColumn("Shop Name", "ShopName", sorted: System.ComponentModel.ListSortDirection.Ascending);

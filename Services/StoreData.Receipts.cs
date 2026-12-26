@@ -41,7 +41,7 @@ public sealed partial class StoreData
     /// from the returnable balance is taken back. The receipt stays in the list as Canceled.
     /// </summary>
     public void CancelReceipt(CustomerReceipt receipt) =>
-        Post("Could not cancel the receive payment.", () => CancelReceiptCore(receipt), InvoicesOf(receipt));
+        Post("Receive Payment - Delete", "Could not cancel the receive payment.", () => CancelReceiptCore(receipt), InvoicesOf(receipt));
 
     private static SavedInvoice[] InvoicesOf(CustomerReceipt receipt) => receipt.Allocations.Select(a => a.Invoice).Distinct().ToArray();
 
@@ -56,7 +56,7 @@ public sealed partial class StoreData
     }
 
     /// <summary>Delete Receive Payment: as Cancel, then the receipt leaves the list.</summary>
-    public void DeleteReceipt(CustomerReceipt receipt) => Post("Could not delete the receive payment.", () =>
+    public void DeleteReceipt(CustomerReceipt receipt) => Post("Receive Payment - Delete", "Could not delete the receive payment.", () =>
     {
         if (receipt.CanceledAt is null) Reverse(receipt);
         Receipts.Remove(receipt);

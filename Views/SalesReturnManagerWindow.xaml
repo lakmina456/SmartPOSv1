@@ -11,11 +11,11 @@
             <Button DockPanel.Dock="Right" Style="{StaticResource HelpTile}" ToolTip="Shortcut keys" Click="Help_Click"/>
             <StackPanel Orientation="Horizontal">
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/srm_add.png" Tag="/Assets/Toolbar/srm_add_off.png"
-                        ToolTip="Add Sales Return (Insert)" Click="Add_Click"/>
+                        ToolTip="Add Sales Return (Insert)" Click="Add_Click" v:Access.Right="Sales Return - Add"/>
                 <Button x:Name="ViewTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_view.png"
-                        Tag="/Assets/Toolbar/sim_view_off.png" ToolTip="View Sales Return (Enter)" Click="View_Click"/>
+                        Tag="/Assets/Toolbar/sim_view_off.png" ToolTip="View Sales Return (Enter)" Click="View_Click" v:Access.Right="Sales Return - View"/>
                 <Button x:Name="DeleteTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_delete.png"
-                        Tag="/Assets/Toolbar/sim_delete_off.png" ToolTip="Delete Sales Return (Delete)" Click="Delete_Click"/>
+                        Tag="/Assets/Toolbar/sim_delete_off.png" ToolTip="Delete Sales Return (Delete)" Click="Delete_Click" v:Access.Right="Sales Return - Delete"/>
             </StackPanel>
         </DockPanel>
 

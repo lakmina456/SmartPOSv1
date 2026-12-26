@@ -196,7 +196,7 @@ public sealed partial class StoreData
         string customer, CashRegisterInfo register, DateTime savedAt, string salesExecutive,
         IReadOnlyList<InvoicePayment> tenders, decimal returnable, bool returnableAsAdvance, string note, bool delivered,
         CouponUse? coupon = null) =>
-        Post("Could not save the invoice.", () => SavePaidInvoiceCore(number, lines, invoiceDiscount, customer, register, savedAt,
+        Post("Sales Invoice - Add", "Could not save the invoice.", () => SavePaidInvoiceCore(number, lines, invoiceDiscount, customer, register, savedAt,
             salesExecutive, tenders, returnable, returnableAsAdvance, note, delivered, coupon));
 
     private SavedInvoice SavePaidInvoiceCore(string number, IEnumerable<InvoiceLine> lines, decimal invoiceDiscount,
@@ -295,7 +295,7 @@ public sealed partial class StoreData
     public string ReceiveCustomerPayment(Customer customer, IReadOnlyList<(SavedInvoice Invoice, decimal Amount)> allocations,
         IReadOnlyList<InvoicePayment> tenders, CashRegisterInfo register, DateTime at, decimal returnable, bool returnableAsAdvance,
         string note = "") =>
-        Post("Could not save the payment.", () => ReceiveCustomerPaymentCore(customer, allocations, tenders, register, at, returnable,
+        Post("Receive Payment - Add", "Could not save the payment.", () => ReceiveCustomerPaymentCore(customer, allocations, tenders, register, at, returnable,
             returnableAsAdvance, note), [.. allocations.Select(a => a.Invoice)]);
 
     private string ReceiveCustomerPaymentCore(Customer customer, IReadOnlyList<(SavedInvoice Invoice, decimal Amount)> allocations,
@@ -339,7 +339,7 @@ public sealed partial class StoreData
 
     /// <summary>Saves a sales return: marks the items returned on the invoice and pays the refund out.</summary>
     public SalesReturnRecord SaveReturn(SalesReturnRecord draft, CashRegisterInfo register) =>
-        Post("Could not save the sales return.", () => SaveReturnCore(draft, register), InvoiceOf(draft));
+        Post("Sales Return - Add", "Could not save the sales return.", () => SaveReturnCore(draft, register), InvoiceOf(draft));
 
     private static SavedInvoice[] InvoiceOf(SalesReturnRecord record) => record.Invoice is { } invoice ? [invoice] : [];
 
@@ -362,7 +362,7 @@ public sealed partial class StoreData
 
     /// <summary>Deletes a saved sales return: the items go back on the invoice and the refund is taken back.</summary>
     public void DeleteReturn(SalesReturnRecord record) =>
-        Post("Could not delete the sales return.", () => DeleteReturnCore(record), InvoiceOf(record));
+        Post("Sales Return - Delete", "Could not delete the sales return.", () => DeleteReturnCore(record), InvoiceOf(record));
 
     private void DeleteReturnCore(SalesReturnRecord record)
     {
@@ -447,7 +447,7 @@ public sealed partial class StoreData
     public SavedInvoice SaveInvoice(string number, IEnumerable<InvoiceLine> lines, decimal invoiceDiscount,
         string customer, CashRegisterInfo register, string paymentMode, DateTime savedAt,
         string salesExecutive = "", decimal? paidAmount = null, bool intoRegister = true, CouponUse? coupon = null) =>
-        Post("Could not save the invoice.", () => SaveInvoiceCore(number, lines, invoiceDiscount, customer, register, paymentMode,
+        Post("Sales Invoice - Add", "Could not save the invoice.", () => SaveInvoiceCore(number, lines, invoiceDiscount, customer, register, paymentMode,
             savedAt, salesExecutive, paidAmount, intoRegister, coupon));
 
     private SavedInvoice SaveInvoiceCore(string number, IEnumerable<InvoiceLine> lines, decimal invoiceDiscount,
@@ -566,11 +566,11 @@ public sealed partial class StoreData
 
     /// <summary>Receives money against an invoice that still has an amount pending. Cash goes into the given register.</summary>
     public void ReceivePayment(SavedInvoice invoice, decimal amount, CashRegisterInfo register, DateTime at) =>
-        Post("Could not save the payment.", () => ReceivePaymentCore(invoice, amount, register, at), invoice);
+        Post("Receive Payment - Add", "Could not save the payment.", () => ReceivePaymentCore(invoice, amount, register, at), invoice);
 
     /// <summary>Receives everything still pending on these invoices, all of it or nothing.</summary>
     public void ReceivePendingPayments(IReadOnlyList<SavedInvoice> invoices, CashRegisterInfo register, DateTime at) =>
-        Post("Could not save the payments.", () =>
+        Post("Receive Payment - Add", "Could not save the payments.", () =>
         {
             foreach (var invoice in invoices) ReceivePaymentCore(invoice, invoice.PendingAmount, register, at);
         }, [.. invoices]);
@@ -588,7 +588,7 @@ public sealed partial class StoreData
 
     /// <summary>Cancels an invoice and takes this session's payments for it back out of the register.</summary>
     public void CancelInvoice(SavedInvoice invoice) =>
-        Post("Could not cancel the invoice.", () => CancelInvoiceCore(invoice), invoice);
+        Post("Sales Invoice - Cancel", "Could not cancel the invoice.", () => CancelInvoiceCore(invoice), invoice);
 
     private void CancelInvoiceCore(SavedInvoice invoice)
     {
@@ -604,7 +604,7 @@ public sealed partial class StoreData
 
     /// <summary>Deletes an invoice completely. Its number then shows under Missing Sales Invoice Numbers.</summary>
     public void DeleteInvoice(SavedInvoice invoice) =>
-        Post("Could not delete the invoice.", () => DeleteInvoiceCore(invoice), invoice);
+        Post("Sales Invoice - Delete", "Could not delete the invoice.", () => DeleteInvoiceCore(invoice), invoice);
 
     /// <summary>Mark as Delivered / Not Delivered.</summary>
     public void SetInvoiceDelivered(SavedInvoice invoice, bool delivered) => Post("Could not save the delivery.", () =>

@@ -36,7 +36,7 @@
         <DockPanel VerticalAlignment="Top" Height="40" Margin="2,6,6,0">
             <Button DockPanel.Dock="Right" Style="{StaticResource HelpTile}" ToolTip="Shortcut keys" Click="Help_Click"/>
             <StackPanel Orientation="Horizontal">
-                <Button x:Name="ReceiveTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sid_receive.png" Tag="/Assets/Toolbar/sid_receive_off.png" ToolTip="Receive Payment" Click="ReceivePayment_Click"/>
+                <Button x:Name="ReceiveTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sid_receive.png" Tag="/Assets/Toolbar/sid_receive_off.png" ToolTip="Receive Payment" Click="ReceivePayment_Click" v:Access.Right="Receive Payment - Add"/>
                 <Button x:Name="LedgerTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sid_ledger.png" Tag="/Assets/Toolbar/sid_ledger_off.png" ToolTip="Customer Ledger" Click="Ledger_Click"/>
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sid_return_details.png" Tag="/Assets/Toolbar/sid_return_details_off.png" ToolTip="Sales Return Details" Click="ReturnDetails_Click"/>
                 <Rectangle Width="20"/>

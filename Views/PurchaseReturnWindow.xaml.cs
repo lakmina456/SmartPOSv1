@@ -620,7 +620,7 @@ public partial class PurchaseReturnWindow : DialogBase
     private void ShowGrn_Click(object sender, RoutedEventArgs e)
     {
         if (_grn is null) MessageWindow.ShowInfo(this, Information, "Select the GRN.");
-        else new GrnWindow(_context, _grn, GrnWindowMode.View) { Owner = this }.ShowDialog();
+        else if (Access.Allows(this, _context.Store, "GRN - View")) new GrnWindow(_context, _grn, GrnWindowMode.View) { Owner = this }.ShowDialog();
     }
 
     private void History_Click(object sender, RoutedEventArgs e)

@@ -27,9 +27,10 @@ public sealed class MakePaymentsView : RecordManagerView
     {
         _context = context;
         Register = context.Register;
-        AddTile("im_add", "Make Payment To Supplier (Insert)", (_, _) => Add());
-        AddTile("sim_view", "View Supplier Payment (Enter)", (_, _) => { if (Selected is { } r) Open(r); }, needsRow: true);
-        AddTile("sim_delete", "Delete Supplier Payment (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true);
+        UseRights(add: "Make Payment - Add", open: "Make Payment - View", delete: "Make Payment - Delete");
+        AddTile("im_add", "Make Payment To Supplier (Insert)", (_, _) => Add(), right: "Make Payment - Add");
+        AddTile("sim_view", "View Supplier Payment (Enter)", (_, _) => { if (Selected is { } r) Open(r); }, needsRow: true, right: "Make Payment - View");
+        AddTile("sim_delete", "Delete Supplier Payment (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true, right: "Make Payment - Delete");
 
         var row = AddFilterRow();
         AddLabel(row, "From Date :", bold: true, left: 4);

@@ -144,7 +144,8 @@ It was re-measured against `HDPOS_Investigation/screenshots/01_Main_Billing_Scre
 - The category tree of Stock Transactions and the three drill downs (Daily Sales, Stock, Sales Invoice Quantity) is `Views/DrillTree.cs`; change it there only.
   Its levels are the picked tree's order (`StoreData.CategoryTreeOrder`).
 - Access Rights rules, groups and computers change only through `Services/StoreData.AccessRights.cs` (one transaction); a function asks
-  `LoginService.CanUse(store, login, "<Functionality>")`. The export files hold no passwords.
+  `StoreData.May` / `Require("<Functionality>")` (every save and delete in the store must), a page hides its tile with `right:` or `v:Access.Right` and
+  stops its keys with `UseRights` / `Access.Allows` (E-137). The export files hold no passwords.
 - A `SetUpRecord` may hold only the list types in `ListKinds` (`SetupMiscRepository.cs`). A Set-Up page that writes no event log saves with `Store.PersistTables(...)`.
 - Every tree uses the Theme style `WinTree` (classic +/- boxes, dotted lines, blue folders) with plain text node headers. A tree
   with another picture puts it in its own `Resources` as `TreeIcon` (Modify Report, Access Rights > Logins); the font is the tree's.

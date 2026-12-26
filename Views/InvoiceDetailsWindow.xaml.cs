@@ -50,6 +50,7 @@ public partial class InvoiceDetailsWindow : DialogBase
     public InvoiceDetailsWindow(SavedInvoice invoice, StoreData store, CashRegisterInfo register)
     {
         InitializeComponent();
+        Access.HideDenied(this, store);
         _invoice = invoice;
         _store = store;
         _register = register;

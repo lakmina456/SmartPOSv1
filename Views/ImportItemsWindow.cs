@@ -162,7 +162,9 @@ public sealed class ImportItemsWindow : DialogBase
         }
         if (bad.Count > 0) Log($"{bad.Count} row(s) have errors and are skipped. Stock is not created.");
 
-        var added = _import.Apply(checkedRows, Log);
+        List<Product> added;
+        try { added = _import.Apply(checkedRows, Log); }
+        catch (InvalidOperationException ex) { Error(ex.Message); return; }
         Imported |= added.Count > 0;
         Log($"{added.Count} item(s) created.");
         MessageWindow.ShowInfo(this, "Import", $"Import of \"{path}\" is completed successfully.");

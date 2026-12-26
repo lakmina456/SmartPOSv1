@@ -16,12 +16,13 @@ public sealed class PurchaseReturnManagerView : RecordManagerView
     {
         _context = context;
         Register = context.Register;
-        AddTile("im_add", "Create Purchase Returns Details (Insert)", (_, _) => Add());
-        AddTile("sim_edit", "Edit Purchase Return", (_, _) => Edit(), needsRow: true);
-        AddTile("sim_view", "View (Enter)", (_, _) => { if (Selected is { } r) Open(r); }, needsRow: true);
-        AddTile("sim_delete", "Delete Purchase Return (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true);
+        UseRights(add: "Purchase Return - Add", open: "Purchase Return - View", delete: "Purchase Return - Delete");
+        AddTile("im_add", "Create Purchase Returns Details (Insert)", (_, _) => Add(), right: "Purchase Return - Add");
+        AddTile("sim_edit", "Edit Purchase Return", (_, _) => Edit(), needsRow: true, right: "Purchase Return - Add");
+        AddTile("sim_view", "View (Enter)", (_, _) => { if (Selected is { } r) Open(r); }, needsRow: true, right: "Purchase Return - View");
+        AddTile("sim_delete", "Delete Purchase Return (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true, right: "Purchase Return - Delete");
         AddGap();
-        AddTile("pr_to_draft", "Convert To Draft", (_, _) => ConvertToDraft(), needsRow: true);
+        AddTile("pr_to_draft", "Convert To Draft", (_, _) => ConvertToDraft(), needsRow: true, right: "Purchase Return - Delete");
 
         var draftRow = AddFilterRow();
         draftRow.Margin = new System.Windows.Thickness(0, 5, 0, 0);

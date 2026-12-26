@@ -46,25 +46,26 @@ public sealed class CustomerManagerView : RecordManagerView
         static bool Enrolled(object? row) => row is Customer { IsLoyaltyEnrolled: true };
 
         // ----- main tool strip -----
-        AddTile("im_add", "Add Customer (Insert)", (_, _) => Add());
-        AddTile("sim_edit", "Edit Customer", (_, _) => { if (SelectedCustomer is { } c) ShowForm(c, readOnly: false); }, needsRow: true);
+        UseRights(add: "Customer - Add", delete: "Customer - Delete");
+        AddTile("im_add", "Add Customer (Insert)", (_, _) => Add(), right: "Customer - Add");
+        AddTile("sim_edit", "Edit Customer", (_, _) => { if (SelectedCustomer is { } c) ShowForm(c, readOnly: false); }, needsRow: true, right: "Customer - Edit");
         AddTile("sim_view", "View Customer (Enter)", (_, _) => { if (Selected is { } r) Open(r); }, needsRow: true);
-        AddTile("sim_delete", "Delete Customer (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true);
-        AddTile("cm_person_edit", "Change Customer Group", (_, _) => ChangeGroup(), needsRow: true);
+        AddTile("sim_delete", "Delete Customer (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true, right: "Customer - Delete");
+        AddTile("cm_person_edit", "Change Customer Group", (_, _) => ChangeGroup(), needsRow: true, right: "Customer - Edit");
         AddGap();
-        AddTile("cm_card_add", "Enroll For Loyalty Points", (_, _) => Enroll(), enabled: row => row is Customer { IsLoyaltyEnrolled: false });
+        AddTile("cm_card_add", "Enroll For Loyalty Points", (_, _) => Enroll(), enabled: row => row is Customer { IsLoyaltyEnrolled: false }, right: "Customer - Edit");
         AddTile("cm_card_view", "View Loyalty Card", (_, _) => ViewLoyaltyCard(), enabled: Enrolled);
         AddGap();
         AddTile("cm_doc", "Customer Documents", null, enabled: _ => false);
-        AddTile("sim_receive", "Receive Payment", (_, _) => ReceivePayment(), needsRow: true);
+        AddTile("sim_receive", "Receive Payment", (_, _) => ReceivePayment(), needsRow: true, right: "Receive Payment - Add");
         AddTile("cm_people_s", "Sales Executive", null);
         AddGap();
         AddTile("cu_loyalty", "Loyalty Transaction Details", (_, _) => LoyaltyDetails(), enabled: Enrolled);
-        AddTile("cu_redeem", "Redeem Loyalty Points", (_, _) => RedeemPoints(), enabled: Enrolled);
-        AddTile("cu_loyalty_check", "Adjust Loyalty Points", (_, _) => AdjustPoints(), enabled: Enrolled);
+        AddTile("cu_redeem", "Redeem Loyalty Points", (_, _) => RedeemPoints(), enabled: Enrolled, right: "Customer - Edit");
+        AddTile("cu_loyalty_check", "Adjust Loyalty Points", (_, _) => AdjustPoints(), enabled: Enrolled, right: "Customer - Edit");
         AddGap();
         AddTile("sim_export_grn", "Export Customers", (_, _) => Export());
-        AddTile("cu_import", "Import Customers", null);
+        AddTile("cu_import", "Import Customers", null, right: "Customer - Add");
         AddTile("sid_add_label", "Print Customer Labels", null);
         AddTile("cm_card_rs", "Customer Price List", (_, _) => PriceList(), needsRow: true);
         AddTile("cu_mail_check", "Send Email To Selected Customer", null);
@@ -671,10 +672,11 @@ public sealed class CustomerGroupManagerView : RecordManagerView
 {
     public CustomerGroupManagerView(StoreData store) : base(store, isPicker: false)
     {
-        AddTile("im_add", "Add Customer Group (Insert)", (_, _) => Add());
-        AddTile("sim_edit", "Edit Customer Group", (_, _) => { if (Selected is CustomerGroup g) ShowForm(g, false); }, needsRow: true);
+        UseRights(add: "Customer - Edit", delete: "Customer - Edit");
+        AddTile("im_add", "Add Customer Group (Insert)", (_, _) => Add(), right: "Customer - Edit");
+        AddTile("sim_edit", "Edit Customer Group", (_, _) => { if (Selected is CustomerGroup g) ShowForm(g, false); }, needsRow: true, right: "Customer - Edit");
         AddTile("sim_view", "View Customer Group (Enter)", (_, _) => { if (Selected is { } r) Open(r); }, needsRow: true);
-        AddTile("sim_delete", "Delete Customer Group (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true);
+        AddTile("sim_delete", "Delete Customer Group (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true, right: "Customer - Edit");
         AddColumn("Name", "Name");
         AddColumn("Description", "Description");
         AddColumn("Price Discount %", "PriceDiscountPercent", CellKind.Number, "0.##");

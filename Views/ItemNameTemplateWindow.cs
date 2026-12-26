@@ -98,7 +98,7 @@ public sealed class ItemNameTemplateWindow : DialogBase
 
     private void ApplyToAll()
     {
-        if (!HasTemplate()) return;
+        if (!HasTemplate() || !Access.Allows(this, _store, "Item - Edit")) return;
         if (!MessageWindow.Confirm(this, "Confirm", "This will change all the existing item's unique name. Are you sure, you want to continue ?"))
             return;
         Save();

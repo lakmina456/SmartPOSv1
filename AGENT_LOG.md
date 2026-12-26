@@ -32,8 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-136.
+Last updated: 2026-12-26, E-137.
 
+- **Access rights are enforced (E-137):** the store refuses the save itself (`StoreData.Require`, or `Post("<functionality>", ...)`) and the pages hide the tile (`AddTile(..., right:)`, `v:Access.Right` with `Access.HideDenied`) and stop the key (`UseRights`, `Access.Allows`). `StoreData.CurrentLogin` is the signed-in login; empty means no checks (start-up, onboarding, probe). A new save or delete must ask its functionality in the store.
 - **Access Rights is saved and can be exported and imported (E-136):** change rules, groups and computers only through `Services/StoreData.AccessRights.cs`. D2-038 is BUILT_UNPROVEN. Only four functions ask `LoginService.CanUse`; see Open work.
 - **Item picker, Access Rights, Category Manager and Tax Manager size their columns (E-135):** the item picker's filter panel holds a real category tree now. Left of LIVE-G07: see Open work.
 - **Select Company filters the statements (E-134):** postings by their business location, stock by the location of its warehouse; an empty box is every company. D2-066 stays BUILT_UNPROVEN, because the original's company filter was not run. The working database has sample stock in two warehouses that are not in the warehouse list (Nugegoda, Maharagama, 70 units); it counts for the first location's company.
@@ -131,7 +132,7 @@ Last updated: 2026-12-26, E-136.
 
 ## Open work (update this block)
 
-- **Access Rights (E-136):** most functionalities are not enforced: `LoginService.CanUse` is asked for Change Price, Spot Discount, Set-Up and Access Rights only. Next: ask it in Items, GRN, Sales Invoice, Sales Return, Stock and Cash.
+- **Access Rights (E-137):** not covered by any functionality: held invoices, estimates, Start Cash Register, categories, taxes, settings, purchase orders and the other Set-Up lists. Item saves and deletes are refused by the forms and pages, not by `ProductCatalog`. D2-037 (copy and paste a functionality name) is open.
   Then D2-037 (copy a functionality name with Alt + right-click, Paste), Allow / Block Access By Default, and a real Backup Database.
 - **Purchase Returns leftovers (E-109):** not built: Supplier Credit Note, Return Discount (%), Select Item label, the Purchase
   Return tile of Manage Stock. Not compared live: Adjust Pending GRN with a
@@ -263,6 +264,16 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-137  2026-12-26  Claude Code (Opus 5.6)  Access rights are enforced in every document, master and stock function
+- **Goal:** the user asked to enforce the access rules of E-136 first, then to build Backup Database.
+- **Done:** `StoreData.CurrentLogin`, `May`, `Require`, `NoAccess` and `ActsAsAdministrator` (`Services/StoreData.AccessRights.cs`). Every public save and delete of the store asks its functionality, most of them through a new `Post(functionality, failure, work)` overload, so no screen can get round a rule. `Views/Access.cs` (new) hides denied tiles and shows "You do not have access to <functionality>." in an `Error` box. `RecordManagerView` has `right:` on `AddTile` and `UseRights` for Insert, Enter and Delete. The billing screen asks before Express Pay, Pay Now, Receive Payment, Sales Return, Cash Transfer, adding an unknown barcode and a permanent price change; its look did not change. An import asks "Supplier - Add" before it creates anything.
+- **Security fix:** before this, a login that could edit employees could set the administrator's password, or give someone the Manager designation and so the Administrators group. Now only an administrator can add, change or delete an administrator's login (`AdministratorProblem`).
+- **New functionalities:** Receive Payment - Delete, Purchase Return - Add / View / Delete, Business Location - Delete. As before, no rule means allowed, so nothing changes for existing logins.
+- **Choices to know:** cancelling a received payment and converting a purchase return to draft need the Delete right. Merge Suppliers needs Supplier - Delete. Customer groups and loyalty points need Customer - Edit. "View" rights stop the details, not the list; only Manage Stock - View stops the whole page. Start Cash Register has no right, because every cashier needs it.
+- **Checked (verified):** build 0 errors, 0 warnings. `tools/posting-probe` on a copy: ALL PASS, 752 checks; the new ones try 38 denied saves and deletes and find tables and memory unchanged, then the same login without rules. On screen on a copy, signed in as a cashier with ten deny rules: tiles hidden in Items, GRN, Customers, Receive Payments, Cash Registers, Employees and Sales Invoice Manager; Insert, Enter and Delete refused; Manage Stock refused; Express Pay and Pay Now refused with no new invoice; saving the administrator's employee refused. Evidence: `live_parity/E137_access_enforced`.
+- **Not checked:** the original's own message for a refused function (tutorial D439 only says the user cannot see the function), Suppliers, Make Payments, Purchase Returns, Transfer Stock, Business Location and Sales Return pages on screen with deny rules, Item Batch Manager, the import refusal on screen.
+- **Left over / next:** Backup Database.
 
 ### E-136  2026-12-26  Claude Code (Opus 5.6)  Access Rights: groups, rules, export and import are real and saved (D2-038)
 - **Original:** not started. Read from `13_Business_Location_Employees/0096` and the tutorials D082, D285, D296, D393, D422, D439 (pictures of the pages, not only their text).

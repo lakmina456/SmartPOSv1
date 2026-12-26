@@ -24,6 +24,7 @@ public sealed partial class StoreData
     /// <summary>Checks and adds or updates a customer. Invoices keep the old name text, so a rename only changes the master.</summary>
     public void SaveCustomer(Customer customer, bool isNew)
     {
+        Require(isNew ? "Customer - Add" : "Customer - Edit");
         if (customer.Name.Trim().Length == 0) throw new InvalidOperationException("Customer Name cannot be empty.");
         if (Customers.Any(c => c != customer && c.Name.Equals(customer.Name.Trim(), StringComparison.OrdinalIgnoreCase)))
             throw new InvalidOperationException($"A customer named {customer.Name.Trim()} already exists.");
@@ -45,6 +46,7 @@ public sealed partial class StoreData
     /// <summary>Deletes a customer that has no invoices, returns or pending money.</summary>
     public void DeleteCustomer(Customer customer)
     {
+        Require("Customer - Delete");
         if (Invoices.Any(i => i.CustomerInfo == customer || i.Customer == customer.Name))
             throw new InvalidOperationException($"{customer.Name} has sales invoices, so the customer cannot be deleted. Mark the customer inactive instead.");
         if (customer.StoreCredit != 0 || customer.AdvanceAmount != 0)

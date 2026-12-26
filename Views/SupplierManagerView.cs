@@ -25,10 +25,11 @@ public sealed class SupplierManagerView : RecordManagerView
 
     public SupplierManagerView(StoreData store, bool isPicker = false, string? current = null) : base(store, isPicker)
     {
-        AddTile("im_add", "Add Supplier (Insert)", (_, _) => Add());
-        AddTile("sim_edit", "Edit Supplier", (_, _) => { if (SelectedSupplier is { } s) ShowForm(s, readOnly: false); }, needsRow: true);
+        UseRights(add: "Supplier - Add", delete: "Supplier - Delete");
+        AddTile("im_add", "Add Supplier (Insert)", (_, _) => Add(), right: "Supplier - Add");
+        AddTile("sim_edit", "Edit Supplier", (_, _) => { if (SelectedSupplier is { } s) ShowForm(s, readOnly: false); }, needsRow: true, right: "Supplier - Edit");
         AddTile("sim_view", "View Supplier (Enter)", (_, _) => { if (Selected is { } r) Open(r); }, needsRow: true);
-        AddTile("sim_delete", "Delete Supplier (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true);
+        AddTile("sim_delete", "Delete Supplier (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true, right: "Supplier - Delete");
         AddGap();
         AddTile("pk_doc", "Supplier Ledger", (_, _) => Ledger(), needsRow: true);
         // The picker of the GRN (08_GRN_Purchase/0064) has no Upload tile; the Set-Up page (0087) has.
@@ -41,7 +42,7 @@ public sealed class SupplierManagerView : RecordManagerView
         AddTile("pk_supplier_grn", "GRN History", (_, _) => GrnHistory(), needsRow: true);
         AddTile("pk_supplier_po", "Purchase Order History", null);
         AddTile("pk_supplier_pay", "Supplier Payment History", (_, _) => PaymentHistory(), needsRow: true);
-        AddTile("pk_supplier_merge", "Merge Suppliers", (_, _) => Merge(), needsRow: true, strip: 2);
+        AddTile("pk_supplier_merge", "Merge Suppliers", (_, _) => Merge(), needsRow: true, strip: 2, right: "Supplier - Delete");
 
         var row1 = AddFilterRow();
         var images = AddCheck(row1, "Show Images", isChecked: true, left: 4);

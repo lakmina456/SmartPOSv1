@@ -128,6 +128,7 @@ public partial class SalesInvoiceManagerWindow : DialogBase
     public SalesInvoiceManagerWindow(SalesInvoiceManagerContext context, bool isPicker)
     {
         InitializeComponent();
+        Access.HideDenied(this, context.Store);
         _context = context;
         _isPicker = isPicker;
         _auto = new AutoGrid(InvoiceGrid);
@@ -428,6 +429,7 @@ public partial class SalesInvoiceManagerWindow : DialogBase
         switch (SelectedRow)
         {
             case { Invoice: { } invoice }:
+                if (!Access.Allows(this, Store, "Sales Invoice - View")) return;
                 new InvoiceDetailsWindow(invoice, Store, _context.Register) { Owner = this }.ShowDialog();
                 Reload();   // payments, delivery or a cancel may have changed on the details screen
                 break;
@@ -482,6 +484,7 @@ public partial class SalesInvoiceManagerWindow : DialogBase
 
     private void DeleteSelected()
     {
+        if (!Access.Allows(this, Store, "Sales Invoice - Delete")) return;
         if (!RequireInvoice("Please Select Invoice to Delete")) return;
         if (SelectedInvoice is not { } invoice) return;
         var money = invoice is { IsCanceled: false, PaidAmount: > 0 }

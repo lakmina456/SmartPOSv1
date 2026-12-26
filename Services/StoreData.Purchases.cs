@@ -37,7 +37,7 @@ public sealed partial class StoreData
     /// <paramref name="replaces"/>. The save is whole or nothing (Post).
     /// </summary>
     public Grn SaveGrn(Grn grn, ProductCatalog catalog, CashRegisterInfo? cashRegister, Grn? replaces = null) =>
-        Post("Could not save the GRN.", () =>
+        Post(replaces is null ? "GRN - Add" : "GRN - Edit", "Could not save the GRN.", () =>
         {
             if (replaces is not null) DeleteGrnCore(replaces, catalog);
             return SaveGrnCore(grn, catalog, cashRegister);
@@ -117,7 +117,7 @@ public sealed partial class StoreData
 
     /// <summary>Deletes a GRN. A saved one takes its stock back out and puts its cash payments back in their registers.</summary>
     public void DeleteGrn(Grn grn, ProductCatalog catalog) =>
-        Post("Could not delete the GRN.", () => DeleteGrnCore(grn, catalog));
+        Post("GRN - Delete", "Could not delete the GRN.", () => DeleteGrnCore(grn, catalog));
 
     private void DeleteGrnCore(Grn grn, ProductCatalog catalog)
     {
@@ -185,7 +185,7 @@ public sealed partial class StoreData
     /// supplier payment is recorded. Returns the payment.
     /// </summary>
     public SupplierPayment PaySupplier(Grn grn, decimal amount, CashRegisterInfo register, DateTime at) =>
-        Post("Could not save the supplier payment.", () => PaySupplierCore(grn, amount, register, at));
+        Post("Make Payment - Add", "Could not save the supplier payment.", () => PaySupplierCore(grn, amount, register, at));
 
     private SupplierPayment PaySupplierCore(Grn grn, decimal amount, CashRegisterInfo register, DateTime at)
     {
@@ -232,7 +232,7 @@ public sealed partial class StoreData
     public SupplierPayment MakeSupplierPayment(Supplier supplier, BusinessLocation location, DateTime at, decimal amount,
         string mode, CashRegisterInfo? register, IReadOnlyList<(Grn Grn, decimal Amount)> allocations, bool clearOtherPending,
         string note, string chequeNumber = "", string bankName = "", decimal useAdvance = 0) =>
-        Post("Could not save the supplier payment.", () => MakeSupplierPaymentCore(supplier, location, at, amount, mode, register,
+        Post("Make Payment - Add", "Could not save the supplier payment.", () => MakeSupplierPaymentCore(supplier, location, at, amount, mode, register,
             allocations, clearOtherPending, note, chequeNumber, bankName, useAdvance));
 
     private SupplierPayment MakeSupplierPaymentCore(Supplier supplier, BusinessLocation location, DateTime at, decimal amount,
@@ -288,7 +288,7 @@ public sealed partial class StoreData
 
     /// <summary>Deletes a supplier payment: its GRNs are pending again, its advance is taken back and cash returns to the register.</summary>
     public void DeleteSupplierPayment(SupplierPayment payment) =>
-        Post("Could not delete the supplier payment.", () => DeleteSupplierPaymentCore(payment));
+        Post("Make Payment - Delete", "Could not delete the supplier payment.", () => DeleteSupplierPaymentCore(payment));
 
     private void DeleteSupplierPaymentCore(SupplierPayment payment)
     {
@@ -320,6 +320,7 @@ public sealed partial class StoreData
     /// <summary>Persists a supplier add/edit (Supplier Manager).</summary>
     public void SaveSupplier(Supplier supplier)
     {
+        Require(Suppliers.Contains(supplier) ? "Supplier - Edit" : "Supplier - Add");
         if (!Suppliers.Contains(supplier)) Suppliers.Add(supplier);
         PersistSupplier(supplier);
     }
@@ -327,6 +328,7 @@ public sealed partial class StoreData
     /// <summary>Removes a supplier that is unused by GRNs, payments or purchase returns.</summary>
     public void DeleteSupplier(Supplier supplier)
     {
+        Require("Supplier - Delete");
         if (Grns.Any(g => g.Supplier == supplier) || SupplierPayments.Any(p => p.Supplier == supplier) || PurchaseReturns.Any(r => r.Supplier == supplier))
             throw new InvalidOperationException($"{supplier.Name} is used on GRNs, payments or purchase returns, so it cannot be deleted.");
         Suppliers.Remove(supplier);
@@ -337,7 +339,7 @@ public sealed partial class StoreData
     /// Merge Suppliers: everything of the first supplier goes to the second (GRNs, payments, purchase returns, balances, account
     /// lines, preferred supplier of items, Set-Up lists), and the first one is deleted. One save, whole or not at all.
     /// </summary>
-    public void MergeSuppliers(Supplier from, Supplier into) => Post("Could not merge the suppliers.", () =>
+    public void MergeSuppliers(Supplier from, Supplier into) => Post("Supplier - Delete", "Could not merge the suppliers.", () =>
     {
         if (from == into || !Suppliers.Contains(from) || !Suppliers.Contains(into)) throw new InvalidOperationException("Select two different suppliers.");
         foreach (var grn in Grns.Where(g => g.Supplier == from)) grn.Supplier = into;

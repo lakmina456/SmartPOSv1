@@ -15,16 +15,17 @@ namespace SmartPOSv1.Views;
 public sealed class EmployeeManagerView : RecordManagerView
 {
     /// <summary>The login the app runs as (the billing screen shows it); that employee cannot be deleted or made inactive.</summary>
-    private const string SignedInLogin = "Admin";
+    private string SignedInLogin => Store.CurrentLogin;
 
     private readonly RadioButton _active, _inactive;
 
     public EmployeeManagerView(StoreData store, bool isPicker = false) : base(store, isPicker)
     {
-        AddTile("im_add", "Add Employee (Insert)", (_, _) => Add());
-        AddTile("sim_edit", "Edit Employee", (_, _) => { if (SelectedEmployee is { } e) ShowForm(e, readOnly: false); }, needsRow: true);
+        UseRights(add: "Employee - Add", delete: "Employee - Delete");
+        AddTile("im_add", "Add Employee (Insert)", (_, _) => Add(), right: "Employee - Add");
+        AddTile("sim_edit", "Edit Employee", (_, _) => { if (SelectedEmployee is { } e) ShowForm(e, readOnly: false); }, needsRow: true, right: "Employee - Edit");
         AddTile("sim_view", "View Employee (Enter)", (_, _) => { if (Selected is { } r) Open(r); }, needsRow: true);
-        AddTile("sim_delete", "Delete Employee (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true);
+        AddTile("sim_delete", "Delete Employee (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true, right: "Employee - Delete");
         AddGap();
         AddTile("pk_doc", "Employee List", (_, _) => EmployeeList());
         AddTile("im_upload", "Upload Employees", null);
@@ -220,9 +221,10 @@ public sealed class EmployeeManagerView : RecordManagerView
             if (f.Text("location").Length > 0 && !Store.Locations.Any(l => l.ShopName.Equals(f.Text("location"), StringComparison.OrdinalIgnoreCase)))
                 return $"There is no business location named {f.Text("location")}.";
             var user = f.Text("user");
+            if (Store.AdministratorProblem(e, user, f.Text("designation"), e?.Designation) is { } why) return why;
             if (user.Length > 0 && Store.Logins.Any(l => l.Name.Equals(user, StringComparison.OrdinalIgnoreCase) && l.EmployeeCode != e?.Code))
                 return $"User name {user} is already used.";
-            if (e?.UserName == SignedInLogin && (user != SignedInLogin || !f.Checked("active")))
+            if (e is not null && SignedInLogin.Length > 0 && e.UserName == SignedInLogin && (user != SignedInLogin || !f.Checked("active")))
                 return $"{e.Name} is the signed-in login {SignedInLogin}, so the user name must stay and the employee must stay active.";
             if (f["password"].Value.Length > 0 && user.Length == 0) return "Type a User Name for the password.";
             if (f["password"].Value.Length is > 0 and < 4) return "The password must have at least 4 characters.";
@@ -307,7 +309,7 @@ public sealed class EmployeeManagerView : RecordManagerView
     protected override void Delete(object row)
     {
         var e = (Employee)row;
-        if (e.UserName == SignedInLogin)
+        if (SignedInLogin.Length > 0 && e.UserName == SignedInLogin)
         {
             MessageWindow.ShowWarning(Owner, "Delete Employee", $"{e.Name} is the signed-in login {SignedInLogin}, so the employee cannot be deleted.");
             return;

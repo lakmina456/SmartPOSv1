@@ -428,6 +428,7 @@ public partial class ItemFormWindow : DialogBase
     /// <summary>Checks the form and saves the item. Returns the saved item, or null after showing what is wrong.</summary>
     private Product? Save()
     {
+        if (!Access.Allows(this, _context.Store, _original is null ? "Item - Add" : "Item - Edit")) return null;
         DescriptionBox_LostFocus(this, new RoutedEventArgs());
         var (item, error, focus) = Build();
         if (error is null && item is not null) error = Catalog.Validate(item, _original);

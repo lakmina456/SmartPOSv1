@@ -75,6 +75,7 @@ public partial class ManageStockView : UserControl, ISetUpPage
     public ManageStockView(SetUpContext context)
     {
         InitializeComponent();
+        Access.HideDenied(this, context.Store);
         _warehouseList = new AutoGrid(WarehouseGrid);
         _stock = new AutoGrid(StockGrid);
         _context = context;
@@ -290,6 +291,7 @@ public partial class ManageStockView : UserControl, ISetUpPage
     /// </summary>
     private void Correction_Click(object sender, RoutedEventArgs e)
     {
+        if (!Access.Allows(Owner, Store, "Manage Stock - Stock Correction")) return;
         var items = StockGrid.SelectedItems.OfType<ItemStockRow>().Select(r => r.Product).ToList();
         if (!MessageWindow.Confirm(Owner, "Confirmation", "Do you want to specify correct stock for selected item(s)?")) return;
         var warehouse = SelectedWarehouse;
@@ -308,6 +310,7 @@ public partial class ManageStockView : UserControl, ISetUpPage
 
     private void Transfer_Click(object sender, RoutedEventArgs e)
     {
+        if (!Access.Allows(Owner, Store, "Stock Transfer - Add")) return;
         var from = SelectedWarehouse is { IsUsedForStockCorrection: false } w ? w : null;
         var location = from?.Location ?? _context.Register.Location;
         var window = new StockDocumentWindow(_context, StockDocumentType.StockTransfer, location, from ?? Store.DefaultWarehouseOf(location), []) { Owner = Owner };

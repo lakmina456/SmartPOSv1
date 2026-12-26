@@ -50,6 +50,7 @@ public partial class ItemManagerView : UserControl, ISetUpPage
     public ItemManagerView(SetUpContext context, Action<string> openById)
     {
         InitializeComponent();
+        Access.HideDenied(this, context.Store);
         _auto = new AutoGrid(ItemGrid);
         _context = context;
         _openById = openById;
@@ -546,6 +547,7 @@ public partial class ItemManagerView : UserControl, ISetUpPage
 
     private void AddItem()
     {
+        if (!Access.Allows(Owner, _context.Store, "Item - Add")) return;
         var form = new ItemFormWindow(_context, null, ItemFormMode.Add) { Owner = Owner };
         form.ShowDialog();
         if (form.Saved.Count == 0)
@@ -567,6 +569,7 @@ public partial class ItemManagerView : UserControl, ISetUpPage
 
     private void EditItem()
     {
+        if (!Access.Allows(Owner, _context.Store, "Item - Edit")) return;
         if (Selected is not { } item) return;
         var form = new ItemFormWindow(_context, item, ItemFormMode.Edit) { Owner = Owner };
         form.ShowDialog();
@@ -600,6 +603,7 @@ public partial class ItemManagerView : UserControl, ISetUpPage
 
     private void DeleteItem()
     {
+        if (!Access.Allows(Owner, _context.Store, "Item - Delete")) return;
         if (Selected is not { } item) return;
         if (_context.Store.Invoices.Any(i => i.Lines.Any(l => l.Product.Code == item.Code)) ||
             _context.Store.Grns.Any(g => g.Lines.Any(l => l.Product.Code == item.Code)) ||
@@ -633,6 +637,7 @@ public partial class ItemManagerView : UserControl, ISetUpPage
 
     private void OpenBulkEdit(bool pricingOnly)
     {
+        if (!Access.Allows(Owner, _context.Store, "Item - Edit")) return;
         if (_matches.Count == 0) return;
         var dialog = new BulkEditWindow(_context, Selected, _matches, pricingOnly) { Owner = Owner };
         if (dialog.ShowDialog() != true) return;
@@ -644,6 +649,7 @@ public partial class ItemManagerView : UserControl, ISetUpPage
 
     private void ChangePrice_Click(object sender, RoutedEventArgs e)
     {
+        if (!Access.Allows(Owner, _context.Store, "Item - Edit")) return;
         if (Selected is not { } item) return;
         var window = new ChangePriceWindow(new InvoiceLine(item)) { Owner = Owner };
         if (window.ShowDialog() != true || window.Result is not { } change) return;

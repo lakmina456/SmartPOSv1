@@ -21,16 +21,17 @@ public sealed class TransferStockView : RecordManagerView
     {
         _context = context;
         Register = context.Register;
-        AddTile("im_add", "Add Stock Transfer (Insert)", (_, _) => Add());
-        AddTile("sim_view", "View Stock Transfer (Enter)", (_, _) => { if (Selected is { } r) Open(r); }, needsRow: true);
+        UseRights(add: "Stock Transfer - Add", open: "Stock Transfer - View", delete: "Stock Transfer - Delete");
+        AddTile("im_add", "Add Stock Transfer (Insert)", (_, _) => Add(), right: "Stock Transfer - Add");
+        AddTile("sim_view", "View Stock Transfer (Enter)", (_, _) => { if (Selected is { } r) Open(r); }, needsRow: true, right: "Stock Transfer - View");
         AddTile("ts_export_list", "Export Stock Transfers To Excel", Export_Click);
-        AddTile("sim_delete", "Delete Stock Transfer (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true);
+        AddTile("sim_delete", "Delete Stock Transfer (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true, right: "Stock Transfer - Delete");
         AddGap();
         AddTile("ts_request", "Add Stock Transfer Request", null);
         AddTile("ts_receive", "Receive Stock Transfer Request", null, enabled: r => r is StockDocument { Type: StockDocumentType.TransferRequest });
         AddTile("ts_dump", "Add Dump Stock", null);
         AddGap();
-        AddTile("ts_held", "Continue Held Stock Transfer", (_, _) => ContinueHeld(), enabled: r => r is StockDocument { Status: StockDocumentStatus.Held });
+        AddTile("ts_held", "Continue Held Stock Transfer", (_, _) => ContinueHeld(), enabled: r => r is StockDocument { Status: StockDocumentStatus.Held }, right: "Stock Transfer - Add");
         AddTile("ts_import", "Import Stock Transfer From Excel", null);
         AddTile("ts_export_items", "Export Stock Transfer Items To Excel", ExportItems_Click);
         AddGap();
@@ -90,7 +91,7 @@ public sealed class TransferStockView : RecordManagerView
         var doc = (StockDocument)row;
         if (doc.Status == StockDocumentStatus.Held)
         {
-            ContinueHeld();
+            if (Access.Allows(Owner, Store, "Stock Transfer - Add")) ContinueHeld();
             return;
         }
         ShowList(doc.Type == StockDocumentType.StockCorrection ? "View Stock Correction" : "View Stock Transfer",

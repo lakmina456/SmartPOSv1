@@ -212,9 +212,10 @@ public sealed class ReorderManagementView : WarehouseItemPage
 {
     public ReorderManagementView(StoreData store) : base(store, "Show items with Reorder Quantity", "Show items without Reorder Quantity")
     {
-        AddTile("im_add", "Set Reorder Quantity (Insert)", (_, _) => Add(), needsRow: true);
-        AddTile("sim_delete", "Clear Reorder Quantity (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true);
-        AddTile("st_columns", "Set Reorder Quantity For Many Items", (_, _) => SetForMany());
+        UseRights(add: "Item - Edit", delete: "Item - Edit");
+        AddTile("im_add", "Set Reorder Quantity (Insert)", (_, _) => Add(), needsRow: true, right: "Item - Edit");
+        AddTile("sim_delete", "Clear Reorder Quantity (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true, right: "Item - Edit");
+        AddTile("st_columns", "Set Reorder Quantity For Many Items", (_, _) => SetForMany(), right: "Item - Edit");
         AddTile("st_label_edit", "Items Below Reorder Level", (_, _) => ShowBelow());
         AddColumn("Name", "Name");
         AddColumn("Barcode", "Barcode");
@@ -427,9 +428,10 @@ public sealed class TransferCashView : RecordManagerView
     public TransferCashView(StoreData store, CashRegisterInfo? register) : base(store, false)
     {
         Register = register;
-        AddTile("im_add", "Transfer Cash (Insert)", (_, _) => Add());
+        UseRights(add: "Cash Register - Cash Transfer", delete: "Cash Register - Cash Transfer");
+        AddTile("im_add", "Transfer Cash (Insert)", (_, _) => Add(), right: "Cash Register - Cash Transfer");
         AddTile("sim_view", "View Transfer (Enter)", (_, _) => { if (Selected is { } r) Open(r); }, needsRow: true);
-        AddTile("sim_delete", "Delete Transfer (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true);
+        AddTile("sim_delete", "Delete Transfer (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true, right: "Cash Register - Cash Transfer");
         // Live original (26 Dec 2026, LIVE-G15): filters and search on one line, 21 px under the tiles; the list 41 px under them.
         FilterPanel.Margin = new Thickness(4, 11, 0, 0);
         FilterArea.MinHeight = 33;
@@ -908,12 +910,12 @@ public sealed class StockTransactionsView : RecordManagerView
         {
             if (r.TransactionType == "SALES" && Store.Invoices.FirstOrDefault(i => i.Number == r.DocumentNumber) is { } invoice)
             {
-                new InvoiceDetailsWindow(invoice, Store, context.Register) { Owner = Owner }.ShowDialog();
+                if (Access.Allows(Owner, Store, "Sales Invoice - View")) new InvoiceDetailsWindow(invoice, Store, context.Register) { Owner = Owner }.ShowDialog();
                 return;
             }
             if (r.TransactionType == "PURCHASE" && Store.Grns.FirstOrDefault(g => g.Number == r.DocumentNumber) is { } grn)
             {
-                new GrnWindow(context, grn, GrnWindowMode.View) { Owner = Owner }.ShowDialog();
+                if (Access.Allows(Owner, Store, "GRN - View")) new GrnWindow(context, grn, GrnWindowMode.View) { Owner = Owner }.ShowDialog();
                 return;
             }
         }

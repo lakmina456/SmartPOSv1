@@ -1,6 +1,7 @@
 <UserControl x:Class="SmartPOSv1.Views.GrnManagerView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:SmartPOSv1.Views"
              FontFamily="{StaticResource UiFont}" FontSize="11" Background="White" Focusable="True">
     <!-- Reference: 08_GRN_Purchase/0061 (opened) and 0067 (after the test GRN is saved). Measured on 0061 (1456 wide,
          1 px ≈ 1.32 WPF) from the Set-Up content edge. Tooltips other than "Add GRN" are not shown in the reference:
@@ -11,15 +12,15 @@
         <DockPanel DockPanel.Dock="Top" Height="40" Margin="2,6,6,0">
             <Button DockPanel.Dock="Right" Style="{StaticResource HelpTile}" ToolTip="Shortcut keys" Click="Help_Click"/>
             <StackPanel Orientation="Horizontal">
-                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_add.png" Tag="/Assets/Toolbar/im_add_off.png" ToolTip="Add GRN (Insert)" Click="Add_Click"/>
-                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/gr_add_advanced.png" Tag="/Assets/Toolbar/gr_add_advanced_off.png" ToolTip="Add GRN From Purchase Order" Click="AddFromPo_Click"/>
-                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/gr_template.png" Tag="/Assets/Toolbar/gr_template_off.png" ToolTip="Add GRN By Template" Click="AddByTemplate_Click"/>
-                <Button x:Name="ViewTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_view.png" Tag="/Assets/Toolbar/sim_view_off.png" ToolTip="View GRN (Enter)" Click="View_Click"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_add.png" Tag="/Assets/Toolbar/im_add_off.png" ToolTip="Add GRN (Insert)" Click="Add_Click" v:Access.Right="GRN - Add"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/gr_add_advanced.png" Tag="/Assets/Toolbar/gr_add_advanced_off.png" ToolTip="Add GRN From Purchase Order" Click="AddFromPo_Click" v:Access.Right="GRN - Add"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/gr_template.png" Tag="/Assets/Toolbar/gr_template_off.png" ToolTip="Add GRN By Template" Click="AddByTemplate_Click" v:Access.Right="GRN - Add"/>
+                <Button x:Name="ViewTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_view.png" Tag="/Assets/Toolbar/sim_view_off.png" ToolTip="View GRN (Enter)" Click="View_Click" v:Access.Right="GRN - View"/>
                 <Rectangle Width="23"/>
-                <Button x:Name="HeldTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/gr_held.png" Tag="/Assets/Toolbar/gr_held_off.png" ToolTip="Continue Held / Draft GRN" Click="ContinueHeld_Click"/>
-                <Button x:Name="DeleteTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_delete.png" Tag="/Assets/Toolbar/sim_delete_off.png" ToolTip="Delete GRN (Delete)" Click="Delete_Click"/>
-                <Button x:Name="EditTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_edit.png" Tag="/Assets/Toolbar/sim_edit_off.png" ToolTip="Edit GRN" Click="Edit_Click"/>
-                <Button x:Name="PayTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/gr_pay_supplier.png" Tag="/Assets/Toolbar/gr_pay_supplier_off.png" ToolTip="Pay Supplier" Click="PaySupplier_Click"/>
+                <Button x:Name="HeldTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/gr_held.png" Tag="/Assets/Toolbar/gr_held_off.png" ToolTip="Continue Held / Draft GRN" Click="ContinueHeld_Click" v:Access.Right="GRN - Add"/>
+                <Button x:Name="DeleteTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_delete.png" Tag="/Assets/Toolbar/sim_delete_off.png" ToolTip="Delete GRN (Delete)" Click="Delete_Click" v:Access.Right="GRN - Delete"/>
+                <Button x:Name="EditTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_edit.png" Tag="/Assets/Toolbar/sim_edit_off.png" ToolTip="Edit GRN" Click="Edit_Click" v:Access.Right="GRN - Edit"/>
+                <Button x:Name="PayTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/gr_pay_supplier.png" Tag="/Assets/Toolbar/gr_pay_supplier_off.png" ToolTip="Pay Supplier" Click="PaySupplier_Click" v:Access.Right="Make Payment - Add"/>
                 <Rectangle Width="23"/>
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/gr_columns.png" Tag="/Assets/Toolbar/gr_columns_off.png" ToolTip="Show / Hide Columns" Click="Columns_Click"/>
                 <Button x:Name="NoteTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/gr_note.png" Tag="/Assets/Toolbar/gr_note_off.png" ToolTip="GRN Note" Click="Note_Click"/>

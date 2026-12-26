@@ -22,9 +22,10 @@ public sealed class ReceivePaymentManagerView : RecordManagerView
     {
         _context = context;
         Register = context.Register;
-        AddTile("im_add", "Receive Payment (Insert)", (_, _) => Add());
-        AddTile("sim_delete", "Delete Receive Payment (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true);
-        AddTile("sim_cancel", "Cancel Receive Payment", (_, _) => { if (Selected is { } r) Cancel((CustomerReceipt)r); }, needsRow: true);
+        UseRights(add: "Receive Payment - Add", open: "Receive Payment - View", delete: "Receive Payment - Delete");
+        AddTile("im_add", "Receive Payment (Insert)", (_, _) => Add(), right: "Receive Payment - Add");
+        AddTile("sim_delete", "Delete Receive Payment (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true, right: "Receive Payment - Delete");
+        AddTile("sim_cancel", "Cancel Receive Payment", (_, _) => { if (Selected is { } r) Cancel((CustomerReceipt)r); }, needsRow: true, right: "Receive Payment - Delete");
 
         var row = AddFilterRow();
         AddLabel(row, "From Date :", bold: true, left: 4);

@@ -24,7 +24,6 @@ namespace SmartPOSv1.Views;
 public sealed class AccessRightsView : UserControl, ISetUpPage
 {
     private readonly StoreData _store;
-    private readonly string _user;
     private readonly TreeView _loginGroups, _logins, _computerGroups, _computers, _functionalityGroups;
     private readonly ListBox _functionalities;
     private readonly StackPanel _passwordPane;
@@ -50,7 +49,6 @@ public sealed class AccessRightsView : UserControl, ISetUpPage
     public AccessRightsView(SetUpContext context)
     {
         _store = context.Store;
-        _user = context.LoginName;
         FontFamily = (FontFamily)FindResource("UiFont");
         FontSize = 11;
         Background = Brushes.White;
@@ -183,7 +181,6 @@ public sealed class AccessRightsView : UserControl, ISetUpPage
     }
 
     private Window Owner => Window.GetWindow(this)!;
-    private bool IsSuperUser => LoginService.IsSuperUser(_store, _user);
 
     // ================= Building =================
 
@@ -305,7 +302,7 @@ public sealed class AccessRightsView : UserControl, ISetUpPage
 
     private void AddToGroup(AccessGroupKind kind, string group, IReadOnlyList<string> names)
     {
-        if (kind == AccessGroupKind.Login) _store.SetLoginGroup(names[0], group, IsSuperUser);
+        if (kind == AccessGroupKind.Login) _store.SetLoginGroup(names[0], group);
         else if (kind == AccessGroupKind.Computer) _store.SetComputerGroup(names[0], group);
         else _store.AddToFunctionalityGroup(group, names);
     }
@@ -320,11 +317,7 @@ public sealed class AccessRightsView : UserControl, ISetUpPage
     /// <summary>Runs a change, says why when it is refused, and shows the page again.</summary>
     private void Change(Action action)
     {
-        if (!LoginService.CanUse(_store, _user, "Access Rights - Change"))
-        {
-            MessageWindow.ShowWarning(Owner, "Access Rights", "You do not have access to change access rights.");
-            return;
-        }
+        if (!Access.Allows(Owner, _store, "Access Rights - Change")) return;
         try { action(); }
         catch (InvalidOperationException ex) { MessageWindow.ShowWarning(Owner, "Access Rights", ex.Message); }
         Refresh();
@@ -611,8 +604,9 @@ public sealed class AccessRightsView : UserControl, ISetUpPage
         set.SetResourceReference(StyleProperty, "WinButton");
         set.Click += (_, _) =>
         {
+            if (!Access.Allows(Owner, _store, "Access Rights - Change")) return;
             if (first.Password.Length < 4) { MessageWindow.ShowWarning(Owner, "Set Password", "The password must have at least 4 characters."); return; }
-            if (LoginService.IsSuperUser(_store, login.Name) && !IsSuperUser) { MessageWindow.ShowWarning(Owner, "Set Password", "Only an administrator can change the password of an administrator."); return; }
+            if (LoginService.IsSuperUser(_store, login.Name) && !_store.ActsAsAdministrator) { MessageWindow.ShowWarning(Owner, "Set Password", "Only an administrator can change the password of an administrator."); return; }
             if (first.Password != second.Password) { MessageWindow.ShowWarning(Owner, "Set Password", "The two passwords are not the same."); return; }
             employee.SetPassword(first.Password);
             _store.PersistEmployee(employee);
@@ -648,7 +642,7 @@ public sealed class AccessRightsView : UserControl, ISetUpPage
         if (!MessageWindow.ConfirmBulkChange(Owner)) return;
         var dialog = new OpenFileDialog { Title = $"Select Access Rights {(withData ? "Data" : "Template")} file to import", Filter = FileFilter(withData) };
         if (dialog.ShowDialog(Owner) != true) return;
-        var left = _store.ImportAccessRights(AccessRightsFile.Load(dialog.FileName, withData), reset, IsSuperUser);
+        var left = _store.ImportAccessRights(AccessRightsFile.Load(dialog.FileName, withData), reset);
         MessageWindow.ShowInfo(Owner, "Information", "Access rights import successfully."
             + (left.Count == 0 ? "" : $"\n\nLeft out, because SmartPOS does not have them here or they are not allowed ({left.Count}):\n"
                 + string.Join("\n", left.Take(10)) + (left.Count > 10 ? "\n..." : "")));

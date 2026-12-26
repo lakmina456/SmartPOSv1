@@ -51,7 +51,7 @@ public sealed class BillingViewModel : ObservableObject
         _store = store;
         _login = login;
         _register = LoginService.AssociatedRegister(store, loginName) ?? store.Locations[0].Registers[0];
-        _loginName = loginName;
+        _loginName = store.CurrentLogin = loginName;
         Lines.CollectionChanged += Lines_CollectionChanged;
 
         AddByBarcodeCommand = new RelayCommand(AddByBarcode);
@@ -114,7 +114,7 @@ public sealed class BillingViewModel : ObservableObject
     public string StoreName => Location.ShopName;
     public string StoreAddress => string.Join(", ", new[] { Location.Address1, Location.Address2, Location.City }.Where(a => a.Length > 0));
     public string StorePhone => Location.Phone;
-    public string LoginName { get => _loginName; private set => SetProperty(ref _loginName, value); }
+    public string LoginName { get => _loginName; private set { SetProperty(ref _loginName, value); _store.CurrentLogin = value; } }
     public int IdleLogoutMinutes => (int)_store.Settings.Number("gen.idle_minutes");
     private bool LoginTiedToRegister => LoginService.LoginTiedToRegister(_store, LoginName);
     public string CashRegister => _register.Name;
@@ -587,14 +587,18 @@ public sealed class BillingViewModel : ObservableObject
         RequestEntryFocus();
     }
 
+    /// <summary>Whether the login may use a functionality; when not, a box says so.</summary>
+    private bool Allowed(string functionality)
+    {
+        if (_store.May(functionality)) return true;
+        _dialogs.Info("Error", StoreData.NoAccess(functionality));
+        RequestEntryFocus();
+        return false;
+    }
+
     private void ChangePrice()
     {
-        if (!LoginService.CanUse(_store, LoginName, "Sales Invoice - Change Price"))
-        {
-            _dialogs.Info("Error", "You do not have access to Change Price.");
-            RequestEntryFocus();
-            return;
-        }
+        if (!Allowed("Sales Invoice - Change Price")) return;
         if (RequireSelection("Change Price", "There is no item to Change the Price.") is not { } line) return;
         var change = _dialogs.ChangePrice(line);
         if (change is not null)
@@ -602,7 +606,7 @@ public sealed class BillingViewModel : ObservableObject
             line.UnitPrice = change.Price;
             line.Mrp = change.Mrp;
             if (line.Discount > line.GrossAmount) line.Discount = line.GrossAmount;
-            if (change.Permanent)
+            if (change.Permanent && Allowed("Item - Edit"))
             {
                 _catalog.UpdatePrice(line.Product, change.Price, change.Mrp);
                 SetStatus($"Price of {line.Product.Name} changed to {change.Price:N2} and saved to the item.");
@@ -649,12 +653,7 @@ public sealed class BillingViewModel : ObservableObject
 
     private void AddSpotDiscount()
     {
-        if (!LoginService.CanUse(_store, LoginName, "Sales Invoice - Spot Discount"))
-        {
-            _dialogs.Info("Error", "You do not have access to Spot Discount.");
-            RequestEntryFocus();
-            return;
-        }
+        if (!Allowed("Sales Invoice - Spot Discount")) return;
         if (!HasLines)
         {
             // HDPOS greys the tile on empty invoice; if invoked, refuse with Information (E-004).
@@ -725,6 +724,7 @@ public sealed class BillingViewModel : ObservableObject
 
     private void OpenCashTransfer()
     {
+        if (!Allowed("Cash Register - Cash Transfer")) return;
         var number = _store.PeekTransferNumber(Location);
         var transfer = _dialogs.CashTransfer(number, _register, _store.Locations, _store);
         if (transfer is not null)
@@ -860,6 +860,7 @@ public sealed class BillingViewModel : ObservableObject
 
     private void OpenCompositeSalesReturn()
     {
+        if (!Allowed("Sales Return - Add")) return;
         var returnVm = new SalesReturnViewModel(_catalog, _dialogs, _store, _register);
         if (_dialogs.ShowCompositeSalesReturn(returnVm) && returnVm.SavedMessage is { } message) SetStatus(message);
         RequestEntryFocus();
@@ -939,7 +940,8 @@ public sealed class BillingViewModel : ObservableObject
             RequestEntryFocus();
             return;
         }
-        var context = new SetUpContext(_catalog, _store, _dialogs, _register, _setUpLayout) { LoginName = LoginName };
+        if (moduleId == "manage_stock" && !Allowed("Manage Stock - View")) return;
+        var context = new SetUpContext(_catalog, _store, _dialogs, _register, _setUpLayout);
         context.OpenExisting["sales_invoices"] = OpenSalesInvoiceManager;
         context.OpenExisting["sales_returns"] = OpenSalesReturnManager;
         _dialogs.ShowPage(Views.SetUpWindow.BuildPage(SetUpModules.Get(moduleId), context), title);
@@ -1112,7 +1114,7 @@ public sealed class BillingViewModel : ObservableObject
             Notify("Invoice amount is zero.");
             return;
         }
-        if (CustomerMissing()) return;
+        if (!Allowed("Sales Invoice - Add") || CustomerMissing()) return;
         // Invoice Settings > Invoice Express Pay Settings (19_Settings/0169).
         var settings = _store.Settings;
         if (settings.ShowExpressPayWarning && !_dialogs.Confirm("Express Pay", $"Save this invoice of {Total:N2} as paid in full by {settings.ExpressPayMode}?"))
@@ -1154,7 +1156,7 @@ public sealed class BillingViewModel : ObservableObject
             Notify("Invoice Quantity is zero.");
             return;
         }
-        if (CustomerMissing()) return;
+        if (!Allowed("Sales Invoice - Add") || CustomerMissing()) return;
         var vm = new PayNowViewModel(this, _store, _dialogs);
         if (_dialogs.PayNow(vm))
         {
@@ -1206,6 +1208,7 @@ public sealed class BillingViewModel : ObservableObject
     /// <summary>Tool strip "Receive Payments" (04_Receive_Payment/0014).</summary>
     private void OpenReceivePayment()
     {
+        if (!Allowed("Receive Payment - Add")) return;
         var vm = new ReceivePaymentViewModel(_store, _dialogs, _register);
         if (_dialogs.ReceivePayment(vm) && vm.SavedMessage is { } message) SetStatus(message);
         RequestEntryFocus();
@@ -1225,7 +1228,7 @@ public sealed class BillingViewModel : ObservableObject
             return;
         }
         // The original opens Set-Up while a bill is open (AGENT_LOG E-004), so there is no in-progress check here.
-        var context = new SetUpContext(_catalog, _store, _dialogs, _register, _setUpLayout) { LoginName = LoginName };
+        var context = new SetUpContext(_catalog, _store, _dialogs, _register, _setUpLayout);
         context.OpenExisting["sales_invoices"] = OpenSalesInvoiceManager;
         context.OpenExisting["sales_returns"] = OpenSalesReturnManager;
         _dialogs.ShowSetUp(context);
@@ -1239,7 +1242,7 @@ public sealed class BillingViewModel : ObservableObject
     /// <summary>Pictorial Billing's Invoice Estimate tile (behaviour_map/21): Invoice Estimate Manager, the Set-Up Estimates list.</summary>
     private void OpenInvoiceEstimates()
     {
-        var context = new SetUpContext(_catalog, _store, _dialogs, _register, _setUpLayout) { LoginName = LoginName };
+        var context = new SetUpContext(_catalog, _store, _dialogs, _register, _setUpLayout);
         _dialogs.ShowPage(new EstimateManagerView(context), "Invoice Estimate Manager");
         RequestEntryFocus();
     }
@@ -1445,9 +1448,9 @@ public sealed class BillingViewModel : ObservableObject
         {
             if (!LoginService.CanOpenSetUp(_store, LoginName))
                 _dialogs.Info("Error", "You do not have access to Set-Up.");
-            else
+            else if (Allowed("Item - Add"))
             {
-                var context = new SetUpContext(_catalog, _store, _dialogs, _register, _setUpLayout) { LoginName = LoginName };
+                var context = new SetUpContext(_catalog, _store, _dialogs, _register, _setUpLayout);
                 if (_dialogs.AddItemForBarcode(context, barcode) is { } item)
                 {
                     OnPropertyChanged(nameof(Products));

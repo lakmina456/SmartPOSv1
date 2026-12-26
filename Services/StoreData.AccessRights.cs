@@ -93,6 +93,20 @@ public sealed partial class StoreData
             .Select(r => new FunctionalityGroup(r.Text("Name"), r.List("Members"))));
     }
 
+    // ================= The signed-in login =================
+
+    /// <summary>The login that uses the program now (set by the billing screen). Empty while there is none: start-up, onboarding, tests.</summary>
+    public string CurrentLogin { get; set; } = "";
+    public bool ActsAsAdministrator => CurrentLogin.Length == 0 || LoginService.IsSuperUser(this, CurrentLogin);
+    public bool May(string functionality) => CurrentLogin.Length == 0 || LoginService.CanUse(this, CurrentLogin, functionality);
+    public static string NoAccess(string functionality) => $"You do not have access to {functionality}.";
+
+    /// <summary>Every public method that saves or deletes a document or a master asks this first, so no screen can get round a rule.</summary>
+    public void Require(string functionality)
+    {
+        if (!May(functionality)) throw new InvalidOperationException(NoAccess(functionality));
+    }
+
     // ================= Rules =================
 
     /// <summary>
@@ -235,14 +249,14 @@ public sealed partial class StoreData
     }
 
     /// <summary>Puts a login into a group ("" takes it out). Only a super user may change who the Administrators are.</summary>
-    public void SetLoginGroup(string login, string group, bool bySuperUser) => ChangeAccess(() => { MoveLogin(login, group, bySuperUser); });
+    public void SetLoginGroup(string login, string group) => ChangeAccess(() => { MoveLogin(login, group); });
 
-    private void MoveLogin(string login, string group, bool bySuperUser)
+    private void MoveLogin(string login, string group)
     {
         var i = Logins.FindIndex(l => SameName(l.Name, login));
         if (i < 0 || Logins[i].Group == group) return;
         if (SameName(Logins[i].Name, "Admin")) throw new InvalidOperationException($"The Admin login always belongs to {Administrators}.");
-        if (!bySuperUser && (SameName(group, Administrators) || SameName(Logins[i].Group, Administrators)))
+        if (!ActsAsAdministrator && (SameName(group, Administrators) || SameName(Logins[i].Group, Administrators)))
             throw new InvalidOperationException($"Only an administrator can change who belongs to {Administrators}.");
         Logins[i] = Logins[i] with { Group = group };
     }
@@ -288,7 +302,7 @@ public sealed partial class StoreData
     /// that does not, and a rule that names something unknown, is left out. Administrators and its logins survive a reset,
     /// and only a super user can bring in new ones. Returns what was left out.
     /// </summary>
-    public IReadOnlyList<string> ImportAccessRights(AccessRightsFile file, bool reset, bool bySuperUser) => ChangeAccess(() =>
+    public IReadOnlyList<string> ImportAccessRights(AccessRightsFile file, bool reset) => ChangeAccess(() =>
     {
         var left = new List<string>();
         if (reset)
@@ -321,7 +335,7 @@ public sealed partial class StoreData
                 left.Add($"login {entry.Name}");
                 continue;
             }
-            try { MoveLogin(login, group, bySuperUser); }
+            try { MoveLogin(login, group); }
             catch (InvalidOperationException) { left.Add($"login {entry.Name}"); }
         }
         foreach (var entry in file.Computers)
@@ -364,8 +378,9 @@ public sealed partial class StoreData
         }
         Area("Sales", "Sales Invoice", "Add", "View", "Cancel", "Delete", "Change Price", "Spot Discount");
         Area("Sales", "Sales Return", "Add", "View", "Delete");
-        Area("Sales", "Receive Payment", "Add", "View");
+        Area("Sales", "Receive Payment", "Add", "View", "Delete");
         Area("Purchases", "GRN", "Add", "View", "Edit", "Delete");
+        Area("Purchases", "Purchase Return", "Add", "View", "Delete");
         Area("Purchases", "Make Payment", "Add", "View", "Delete");
         Area("Stock", "Manage Stock", "View", "Stock Correction");
         Area("Stock", "Stock Transfer", "Add", "View", "Delete");
@@ -374,7 +389,7 @@ public sealed partial class StoreData
         Area("Masters", "Customer", "Add", "Edit", "Delete");
         Area("Masters", "Supplier", "Add", "Edit", "Delete");
         Area("Masters", "Employee", "Add", "Edit", "Delete");
-        Area("Set-Up", "Business Location", "Add", "Edit");
+        Area("Set-Up", "Business Location", "Add", "Edit", "Delete");
         Area("Set-Up", "Access Rights", "Change");
         Area("Set-Up", "Database", "Backup", "Restore");
         return list;

@@ -230,6 +230,9 @@ public sealed class ItemImport(ProductCatalog catalog, StoreData store, Business
     {
         var withStock = rows.All(r => r.Errors.Count == 0);
         var added = new List<Product>();
+        store.Require("Item - Add");
+        if (rows.Any(r => r.Item is not null && r.Supplier.Length > 0 && !store.Suppliers.Any(s => s.Name.Equals(r.Supplier, StringComparison.OrdinalIgnoreCase))))
+            store.Require("Supplier - Add");
         foreach (var row in rows.Where(r => r.Item is not null))
         {
             if (!catalog.ItemCategories.Any(c => c.Name.Equals(row.Category, StringComparison.OrdinalIgnoreCase))

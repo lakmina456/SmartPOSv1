@@ -47,6 +47,16 @@ public sealed partial class StoreData
         }
     }
 
+    /// <summary>As Post, for a login that may use the functionality.</summary>
+    private T Post<T>(string functionality, string failure, Func<T> work, params SavedInvoice[] changedInvoices)
+    {
+        Require(functionality);
+        return Post(failure, work, changedInvoices);
+    }
+
+    private void Post(string functionality, string failure, Action work, params SavedInvoice[] changedInvoices) =>
+        Post(functionality, failure, () => { work(); return true; }, changedInvoices);
+
     private void Post(string failure, Action work, params SavedInvoice[] changedInvoices) =>
         Post(failure, () => { work(); return true; }, changedInvoices);
 

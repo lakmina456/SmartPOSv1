@@ -173,8 +173,11 @@ public sealed class DialogService
         return ShowModal(picker) == true && picker.SelectedName is { } code ? items.FirstOrDefault(p => p.Code == code) : null;
     }
 
-    public void ShowInvoiceDetails(SavedInvoice invoice, StoreData store, CashRegisterInfo register) =>
-        ShowModal(new InvoiceDetailsWindow(invoice, store, register));
+    public void ShowInvoiceDetails(SavedInvoice invoice, StoreData store, CashRegisterInfo register)
+    {
+        if (store.May("Sales Invoice - View")) ShowModal(new InvoiceDetailsWindow(invoice, store, register));
+        else Info("Error", StoreData.NoAccess("Sales Invoice - View"));
+    }
 
     /// <summary>Returns true when the return was accepted.</summary>
     public bool ShowCompositeSalesReturn(SalesReturnViewModel vm) =>

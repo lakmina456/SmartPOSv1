@@ -21,15 +21,16 @@ public sealed class CashRegisterManagerView : RecordManagerView
     public CashRegisterManagerView(StoreData store, bool isPicker = false, CashRegisterInfo? current = null)
         : base(store, isPicker)
     {
-        AddTile("im_add", "Add Cash Register", (_, _) => Add());
-        AddTile("sim_edit", "Edit Cash Register", (_, _) => { if (SelectedRegister is { } r) ShowForm(r, readOnly: false); }, needsRow: true);
+        UseRights(add: "Cash Register - Add", delete: "Cash Register - Edit");
+        AddTile("im_add", "Add Cash Register", (_, _) => Add(), right: "Cash Register - Add");
+        AddTile("sim_edit", "Edit Cash Register", (_, _) => { if (SelectedRegister is { } r) ShowForm(r, readOnly: false); }, needsRow: true, right: "Cash Register - Edit");
         AddTile("sim_view", "View Cash Register", (_, _) => { if (Selected is { } r) Open(r); }, needsRow: true);
-        AddTile("sim_delete", "Delete Cash Register", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true);
+        AddTile("sim_delete", "Delete Cash Register", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true, right: "Cash Register - Edit");
         AddGap();
         AddTile("pk_register", "Cash Register Amount Details", (_, _) => AmountDetails(), needsRow: true);
-        AddTile("pk_transfer", "View Cash Register Transaction", (_, _) => Transactions(), needsRow: true);
-        AddTile("pk_shift", "Transfer Cash", (_, _) => TransferCash(), needsRow: true);
-        AddTile("pk_disable", "Disable / Enable Cash Register", (_, _) => ToggleInUse(), needsRow: true);
+        AddTile("pk_transfer", "View Cash Register Transaction", (_, _) => Transactions(), needsRow: true, right: "Cash Register - View Transactions");
+        AddTile("pk_shift", "Transfer Cash", (_, _) => TransferCash(), needsRow: true, right: "Cash Register - Cash Transfer");
+        AddTile("pk_disable", "Disable / Enable Cash Register", (_, _) => ToggleInUse(), needsRow: true, right: "Cash Register - Edit");
         AddGap();
         AddTile("pk_register_txn", "Cash Registers Sales invoices", (_, _) => SalesInvoices(), needsRow: true);
         AddTile("pk_cart", "Cash Registers Sales Returns", (_, _) => SalesReturns(), needsRow: true);

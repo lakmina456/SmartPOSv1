@@ -957,6 +957,12 @@ Check("Stock value: units no GRN accounts for take the last price", Added() == (
         .Concat(s.AccessRights.Select(r => $"{r.Login}|{r.LoginGroup}|{r.ComputerName}|{r.ComputerGroupName}|{r.FunctionalityName}|{r.FunctionalityGroupName}|{r.Access}").Order()));
     bool Kept(StoreData s) => Rights(s) == Rights(Load());
     bool Denied(Action action) { try { action(); return false; } catch (InvalidOperationException) { return true; } }
+    bool DeniedTo(string login, Action action)
+    {
+        store.CurrentLogin = login;
+        try { return Denied(action); }
+        finally { store.CurrentLogin = ""; }
+    }
     var folder = Directory.CreateTempSubdirectory("smartpos-probe-").FullName;
     var (template, data, atStart) = (Path.Combine(folder, "a.SPART"), Path.Combine(folder, "a.SPARD"), Path.Combine(folder, "start.SPARD"));
     AccessRightsFile.Save(store, atStart, withData: true);
@@ -964,7 +970,7 @@ Check("Stock value: units no GRN accounts for take the last price", Added() == (
 
     store.SaveEmployee(new Employee { Code = "PROBE1", FirstName = "Probe", UserName = "probe1", Designation = "Cashier" }, isNew: true, "");
     store.AddAccessGroup(AccessGroupKind.Login, "PROBE staff");
-    store.SetLoginGroup("probe1", "PROBE staff", bySuperUser: false);
+    store.SetLoginGroup("probe1", "PROBE staff");
     store.AddAccessGroup(AccessGroupKind.Computer, "PROBE tills");
     store.AddComputer(new AccessComputer("PROBE-PC", "", "Till", "10.0.0.5"));
     store.SetComputerGroup("PROBE-PC", "PROBE tills");
@@ -982,7 +988,7 @@ Check("Stock value: units no GRN accounts for take the last price", Added() == (
     Check("Access: a removed rule stays away after a restart", Load().AccessRights.All(r => r.FunctionalityName != "GRN - Add") && Kept(store));
     Check("Access: Admin cannot be restricted, Administrators cannot go",
         Denied(() => store.SetAccessRight("Admin", "", "", "", price, "", false)) && Denied(() => store.DeleteAccessGroup(AccessGroupKind.Login, "Administrators"))
-        && Denied(() => store.SetLoginGroup("probe1", "Administrators", bySuperUser: false)) && Denied(() => store.SetLoginGroup("Admin", "PROBE staff", bySuperUser: true))
+        && DeniedTo("nadeesha", () => store.SetLoginGroup("probe1", "Administrators")) && Denied(() => store.SetLoginGroup("Admin", "PROBE staff"))
         && Denied(() => store.AddAccessGroup(AccessGroupKind.Login, "probe STAFF")) && Kept(store));
     var probeEmployee = store.Employees.Single(e => e.Code == "PROBE1");
     store.SaveEmployee(probeEmployee, isNew: false, probeEmployee.Name, "Cashier");
@@ -994,12 +1000,12 @@ Check("Stock value: units no GRN accounts for take the last price", Added() == (
         && !File.ReadAllText(template).Contains("probe1") && !File.ReadAllText(template).Contains("PROBE-PC"));
     var withProbe = Rights(store);
     var admins = store.Logins.Count(l => l.Group == "Administrators");
-    store.ImportAccessRights(AccessRightsFile.Load(template, withData: false), reset: true, bySuperUser: true);
+    store.ImportAccessRights(AccessRightsFile.Load(template, withData: false), reset: true);
     Check("Reset and import template: groups only", store.AccessRights.Count == 0 && store.LoginGroups.Contains("PROBE staff") && store.Logins.Single(l => l.Name == "probe1").Group == ""
         && store.FunctionalityGroups.Single(g => g.Name == "PROBE prices").Members.Count == 2 && store.Logins.Count(l => l.Group == "Administrators") == admins && Kept(store));
-    var leftOut = store.ImportAccessRights(AccessRightsFile.Load(data, withData: true), reset: false, bySuperUser: true);
+    var leftOut = store.ImportAccessRights(AccessRightsFile.Load(data, withData: true), reset: false);
     Check("Import data: all back", leftOut.Count == 0 && Rights(store) == withProbe && Kept(store));
-    store.ImportAccessRights(AccessRightsFile.Load(data, withData: true), reset: false, bySuperUser: true);
+    store.ImportAccessRights(AccessRightsFile.Load(data, withData: true), reset: false);
     Check("Import data twice: nothing doubled", Rights(store) == withProbe && Kept(store));
 
     // Bad files change nothing.
@@ -1009,17 +1015,19 @@ Check("Stock value: units no GRN accounts for take the last price", Added() == (
     Check("Import: damaged, newer and wrong files are refused", badFiles.All(t => { File.WriteAllText(bad, t); return Denied(() => AccessRightsFile.Load(bad, withData: true)); }) && Rights(store) == withProbe);
     File.WriteAllText(bad, text.Replace("\"Name\": \"probe1\",\r\n      \"Group\": \"PROBE staff\"", "\"Name\": \"probe1\",\r\n      \"Group\": \"Administrators\"")
         .Replace("\"Login\": \"probe1\"", "\"Login\": \"nobody\"").Replace("\"Name\": \"Admin\"", "\"Name\": \"ADMIN\""));
-    var leftOut2 = store.ImportAccessRights(AccessRightsFile.Load(bad, withData: true), reset: false, bySuperUser: false);
+    store.CurrentLogin = "nadeesha";
+    var leftOut2 = store.ImportAccessRights(AccessRightsFile.Load(bad, withData: true), reset: false);
+    store.CurrentLogin = "";
     Check("Import: no new administrator, a rule of an unknown login is left out", leftOut2.Contains("login probe1") && leftOut2.Contains($"rule {spot}") && Rights(store) == withProbe && Kept(store));
 
     // A failure in the middle of the save.
     Sql("CREATE TRIGGER dbo.trg_probe ON dbo.AccessRights AFTER INSERT AS THROW 50000, 'probe', 1");
-    var blocked = Denied(() => store.ImportAccessRights(AccessRightsFile.Load(data, withData: true), reset: true, bySuperUser: true));
+    var blocked = Denied(() => store.ImportAccessRights(AccessRightsFile.Load(data, withData: true), reset: true));
     var blockedRule = Denied(() => store.SetAccessRight("probe1", "", "", "", "GRN - Edit", "", false));
     var blockedDelete = Denied(() => store.DeleteAccessGroup(AccessGroupKind.Functionality, "Sales"));
     Sql("DROP TRIGGER dbo.trg_probe");
     Check("Access: a failed save changes nothing", blocked && blockedRule && blockedDelete && Rights(store) == withProbe && Kept(store));
-    store.ImportAccessRights(AccessRightsFile.Load(data, withData: true), reset: true, bySuperUser: true);
+    store.ImportAccessRights(AccessRightsFile.Load(data, withData: true), reset: true);
     Check("Reset and import data: all back", Rights(store) == withProbe && Kept(store));
 
     store.RenameAccessGroup(AccessGroupKind.Login, "PROBE staff", "PROBE team");
@@ -1033,8 +1041,90 @@ Check("Stock value: units no GRN accounts for take the last price", Added() == (
     Check("Access: deleting an employee takes only that login's rules", store.AccessRights.Count(r => r.Login.Length == 0) == groupRules && store.AccessRights.All(r => r.Login != "probe2")
         && Load().Employees.All(e => e.Code != "PROBE1") && Kept(store));
     store.DeleteComputer("PROBE-PC");
-    store.ImportAccessRights(AccessRightsFile.Load(atStart, withData: true), reset: true, bySuperUser: true);
+    store.ImportAccessRights(AccessRightsFile.Load(atStart, withData: true), reset: true);
     Check("Access: back as at the start", Rights(store) == startRights && Kept(store));
+
+    // The rules are enforced by the store itself (E-137): a denied login saves and deletes nothing.
+    store.SaveEmployee(new Employee { Code = "PROBE3", FirstName = "Denied", UserName = "probe3", Designation = "Cashier" }, isNew: true, "");
+    store = Load(); catalog = store.Catalog; shop = store.Locations[0];
+    drawer = store.FindRegister(drawer.Name)!; second = store.FindRegister(second.Name)!;
+    books = Books(store);
+    buyer = store.Customers.First(c => c.Code == buyer.Code);
+    source = Express(buyer.Name);
+    var owing = Owing();
+    var toReturn = Return("Return Cash", 1);
+    var grnIn = store.SaveGrn(NewGrn(store, GrnStatus.Saved, false, ("T00071", 2)), catalog, drawer);
+    var grnPaid = store.SaveGrn(NewGrn(store, GrnStatus.Saved, true, ("T00071", 2)), catalog, drawer);
+    var paidOut = store.SupplierPayments[^1];
+    store.ReceiveCustomerPayment(buyer, [(owing, 5)], [new(DateTime.Now, 5, "Cash")], drawer, DateTime.Now, 0, false);
+    var taken = store.Receipts[^1];
+    var moved = Transfer(StockDocumentStatus.Saved);
+    var corrected = store.SaveStockCorrection(Draft(StockDocumentType.StockCorrection, StockDocumentStatus.Saved, 1));
+    store.SaveCashTransfer(drawer, second, 1, []);
+    var cashMoved = store.CashTransfers[^1];
+    var goneBack = store.SavePurchaseReturn(Back(grnIn, PurchaseReturnStatus.Saved, store.PeekPurchaseReturnNumber(shop), ("T00071", 1, 0)));
+    var adminEmployee = store.Employees.Single(e => e.Code == store.Logins.Single(l => l.Name == "Admin").EmployeeCode);
+    var plain = store.Employees.Single(e => e.Code == "PROBE3");
+    (string Right, Action Try)[] guarded =
+    [
+        ("Sales Invoice - Add", () => Express()), ("Sales Invoice - Add", () => PayNow()),
+        ("Sales Invoice - Cancel", () => store.CancelInvoice(owing)), ("Sales Invoice - Delete", () => store.DeleteInvoice(owing)),
+        ("Sales Return - Add", () => Return("Return Cash", 1)), ("Sales Return - Delete", () => store.DeleteReturn(toReturn)),
+        ("Receive Payment - Add", () => store.ReceivePayment(owing, 1, drawer, DateTime.Now)),
+        ("Receive Payment - Add", () => store.ReceiveCustomerPayment(buyer, [(owing, 1)], [new(DateTime.Now, 1, "Cash")], drawer, DateTime.Now, 0, false)),
+        ("Receive Payment - Delete", () => store.DeleteReceipt(taken)), ("Receive Payment - Delete", () => store.CancelReceipt(taken)),
+        ("GRN - Add", () => store.SaveGrn(NewGrn(store, GrnStatus.Saved, true, ("T00071", 1)), catalog, drawer)),
+        ("GRN - Edit", () => store.SaveGrn(NewGrn(store, GrnStatus.Saved, true, ("T00071", 1)), catalog, drawer, grnPaid)), ("GRN - Delete", () => store.DeleteGrn(grnPaid, catalog)),
+        ("Make Payment - Add", () => store.PaySupplier(grnIn, 1, drawer, DateTime.Now)),
+        ("Make Payment - Add", () => store.MakeSupplierPayment(store.Suppliers[0], shop, DateTime.Now, 1, "Cash", drawer, [], false, "")),
+        ("Make Payment - Delete", () => store.DeleteSupplierPayment(paidOut)),
+        ("Purchase Return - Add", () => store.SavePurchaseReturn(Back(grnIn, PurchaseReturnStatus.Saved, store.PeekPurchaseReturnNumber(shop), ("T00071", 1, 0)))),
+        ("Purchase Return - Delete", () => store.DeletePurchaseReturn(goneBack)), ("Purchase Return - Delete", () => store.ConvertPurchaseReturnToDraft(goneBack)),
+        ("Stock Transfer - Add", () => Transfer(StockDocumentStatus.Saved)), ("Stock Transfer - Delete", () => store.DeleteStockDocument(moved)),
+        ("Manage Stock - Stock Correction", () => store.SaveStockCorrection(Draft(StockDocumentType.StockCorrection, StockDocumentStatus.Saved, 1))),
+        ("Manage Stock - Stock Correction", () => store.DeleteStockDocument(corrected)),
+        ("Cash Register - Cash Transfer", () => store.SaveCashTransfer(drawer, second, 1, [])), ("Cash Register - Cash Transfer", () => store.DeleteCashTransfer(cashMoved)),
+        ("Cash Register - Add", () => store.AddCashRegister(shop, "97", "Denied Drawer", "DD", "", false)),
+        ("Business Location - Add", () => store.AddBusinessLocation(new BusinessLocation { ShopName = "Denied Shop", DocumentPrefix = "DS", CompanyName = "", Address1 = "", City = "", Phone = "" })),
+        ("Business Location - Delete", () => store.DeleteBusinessLocation(store.Locations[^1], null)),
+        ("Customer - Add", () => store.SaveCustomer(new Customer { Code = "PROBEC", Name = "Denied" }, isNew: true)), ("Customer - Edit", () => store.SaveCustomer(buyer, isNew: false)),
+        ("Customer - Delete", () => store.DeleteCustomer(buyer)),
+        ("Supplier - Add", () => store.SaveSupplier(new Supplier { Code = "PROBES", Name = "Denied" })), ("Supplier - Edit", () => store.SaveSupplier(store.Suppliers[0])),
+        ("Supplier - Delete", () => store.DeleteSupplier(store.Suppliers[0])), ("Supplier - Delete", () => store.MergeSuppliers(store.Suppliers[0], store.Suppliers[1])),
+        ("Employee - Add", () => store.SaveEmployee(new Employee { Code = "PROBE4", FirstName = "Denied" }, isNew: true, "")),
+        ("Employee - Edit", () => store.SaveEmployee(plain, isNew: false, plain.Name, plain.Designation)), ("Employee - Delete", () => store.DeleteEmployee(plain)),
+    ];
+    foreach (var right in guarded.Select(g => g.Right).Distinct()) store.SetAccessRight("probe3", "", "", "", right, "", false);
+    var (memoryThen, tablesThen, rightsThen) = (Memory(store), Tables(), Rights(store));
+    foreach (var (right, attempt) in guarded)
+    {
+        var message = "";
+        store.CurrentLogin = "probe3";
+        try { attempt(); }
+        catch (InvalidOperationException ex) { message = ex.Message; }
+        finally { store.CurrentLogin = ""; }
+        Check($"Enforced: {right}", message == StoreData.NoAccess(right), $"      got \"{message}\"");
+    }
+    Same("Enforced: tables unchanged", tablesThen, Tables());
+    Same("Enforced: memory unchanged", memoryThen, Memory(store));
+    Check("Enforced: employees, logins and rules unchanged", rightsThen == Rights(store) && Kept(store) && Load().Employees.Count == store.Employees.Count);
+
+    foreach (var rule in store.AccessRights.Where(r => r.Login == "probe3").ToList()) store.RemoveAccessRight(rule);
+    store.CurrentLogin = "probe3";
+    var allowedSale = Express();
+    store.DeleteInvoice(allowedSale);
+    store.DeletePurchaseReturn(goneBack);
+    store.DeleteReturn(toReturn);
+    Check("Enforced: without a rule the login works", store.Invoices.All(i => i != allowedSale));
+    Check("Enforced: only an administrator touches an administrator's employee",
+        Denied(() => store.SaveEmployee(adminEmployee, isNew: false, adminEmployee.Name, adminEmployee.Designation)) && Denied(() => store.DeleteEmployee(adminEmployee))
+        && Denied(() => store.SaveEmployee(new Employee { Code = "PROBE5", FirstName = "Boss", UserName = "probe5", Designation = "Manager" }, isNew: true, "")));
+    store.CurrentLogin = "Admin";
+    store.SaveEmployee(adminEmployee, isNew: false, adminEmployee.Name, adminEmployee.Designation);
+    store.DeleteEmployee(plain);
+    store.CurrentLogin = "";
+    MatchesRestart("Enforced", store);
+    Check("Enforced: rights as at the start", Rights(store) == startRights && Kept(store));
     Directory.Delete(folder, recursive: true);
 }
 

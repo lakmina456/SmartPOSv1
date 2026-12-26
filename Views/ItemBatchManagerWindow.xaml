@@ -23,9 +23,9 @@
     <Grid>
         <Canvas>
             <StackPanel Canvas.Left="0" Canvas.Top="3" Orientation="Horizontal">
-                <Button x:Name="UpdateTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/bm_update.png" Tag="/Assets/Toolbar/bm_update_off.png" ToolTip="Update Batch details" Click="Update_Click"/>
+                <Button x:Name="UpdateTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/bm_update.png" Tag="/Assets/Toolbar/bm_update_off.png" ToolTip="Update Batch details" Click="Update_Click" v:Access.Right="Item - Edit"/>
                 <Button x:Name="ViewTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_view.png" Tag="/Assets/Toolbar/sim_view_off.png" ToolTip="View Item Batch Detail" Click="View_Click"/>
-                <Button x:Name="DeleteTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_delete.png" Tag="/Assets/Toolbar/sim_delete_off.png" ToolTip="Delete Item Batch Detail" Click="Delete_Click"/>
+                <Button x:Name="DeleteTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_delete.png" Tag="/Assets/Toolbar/sim_delete_off.png" ToolTip="Delete Item Batch Detail" Click="Delete_Click" v:Access.Right="Item - Edit"/>
                 <Rectangle Width="23"/>
                 <Button x:Name="SalesTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_sales_history.png" Tag="/Assets/Toolbar/im_sales_history_off.png" ToolTip="Item Batch Sales History" Click="Sales_Click"/>
                 <Button x:Name="ReturnsTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_sales_return_history.png" Tag="/Assets/Toolbar/im_sales_return_history_off.png" ToolTip="Item Batch Sales Return History" Click="Returns_Click"/>

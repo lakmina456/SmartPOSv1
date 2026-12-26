@@ -24,6 +24,7 @@ public partial class GrnManagerView : UserControl, ISetUpPage
     public GrnManagerView(SetUpContext context)
     {
         InitializeComponent();
+        Access.HideDenied(this, context.Store);
         _auto = new AutoGrid(GrnGrid);
         _context = context;
         FromDate.SelectedDate = DateTime.Today;
@@ -207,6 +208,7 @@ public partial class GrnManagerView : UserControl, ISetUpPage
 
     private void Open(Grn? grn, GrnWindowMode mode)
     {
+        if (!Access.Allows(Owner, Store, mode switch { GrnWindowMode.View => "GRN - View", GrnWindowMode.Edit => "GRN - Edit", _ => "GRN - Add" })) return;
         var window = new GrnWindow(_context, grn, mode) { Owner = Owner };
         window.ShowDialog();
         Reload(window.SavedGrn ?? grn);
@@ -215,7 +217,7 @@ public partial class GrnManagerView : UserControl, ISetUpPage
 
     private void Delete_Click(object sender, RoutedEventArgs e)
     {
-        if (Selected is not { } grn) return;
+        if (Selected is not { } grn || !Access.Allows(Owner, Store, "GRN - Delete")) return;
         var what = grn.Status == GrnStatus.Saved
             ? $"Delete {grn.Number}? Its stock is taken back out of the items and its cash payments go back to their cash registers."
             : $"Delete the {grn.StatusText.ToLowerInvariant()} GRN {grn.Number}?";

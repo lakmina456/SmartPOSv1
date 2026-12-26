@@ -180,9 +180,12 @@ public abstract class RecordManagerView : UserControl, ISetUpPage, IManagerView
 
     // ================= Building =================
 
-    /// <summary>A 40 px tile. needsRow: disabled while nothing is selected (or while enabled says so).</summary>
+    /// <summary>
+    /// A 40 px tile. needsRow: disabled while nothing is selected (or while enabled says so). right: the functionality it needs;
+    /// a login that may not use it does not see the tile.
+    /// </summary>
     protected Button AddTile(string icon, string toolTip, RoutedEventHandler? click = null, bool needsRow = false,
-        Func<object?, bool>? enabled = null, int strip = 1)
+        Func<object?, bool>? enabled = null, int strip = 1, string right = "")
     {
         var tile = new Button
         {
@@ -193,11 +196,19 @@ public abstract class RecordManagerView : UserControl, ISetUpPage, IManagerView
         tile.SetResourceReference(StyleProperty, "WindowToolTile");
         System.Windows.Automation.AutomationProperties.SetName(tile, toolTip);
         tile.Click += click ?? NotBuilt_Click;
+        if (right.Length > 0 && !Store.May(right)) tile.Visibility = Visibility.Collapsed;
         if (strip == 2) ToolRow2.Visibility = Visibility.Visible;
         (strip == 2 ? ToolRow2 : ToolRow).Children.Add(tile);
         if (needsRow || enabled is not null) _rowTiles.Add((tile, enabled ?? (row => row is not null)));
         return tile;
     }
+
+    private string _addRight = "", _openRight = "", _deleteRight = "";
+
+    /// <summary>The functionalities behind Insert, Enter / double-click and Delete (Add, Open and Delete).</summary>
+    protected void UseRights(string add = "", string open = "", string delete = "") => (_addRight, _openRight, _deleteRight) = (add, open, delete);
+
+    private bool Allowed(string right) => right.Length == 0 || Access.Allows(Owner, Store, right);
 
     protected void AddGap(int strip = 1) => (strip == 2 ? ToolRow2 : ToolRow).Children.Add(new Rectangle { Width = 23 });
 
@@ -383,7 +394,7 @@ public abstract class RecordManagerView : UserControl, ISetUpPage, IManagerView
     {
         if (Selected is not { } row) return;
         if (IsPicker) PickRequested?.Invoke(this, EventArgs.Empty);
-        else Open(row);
+        else if (Allowed(_openRight)) Open(row);
     }
 
     // ================= Search =================
@@ -430,7 +441,7 @@ public abstract class RecordManagerView : UserControl, ISetUpPage, IManagerView
         }
         else if (e.Key == Key.Delete && Selected is { } row)
         {
-            Delete(row);
+            if (Allowed(_deleteRight)) Delete(row);
             e.Handled = true;
         }
     }
@@ -450,7 +461,7 @@ public abstract class RecordManagerView : UserControl, ISetUpPage, IManagerView
         }
         else if (e.Key == Key.Insert && Keyboard.Modifiers == ModifierKeys.None && e.OriginalSource is not TextBox)
         {
-            Add();
+            if (Allowed(_addRight)) Add();
             e.Handled = true;
         }
     }
