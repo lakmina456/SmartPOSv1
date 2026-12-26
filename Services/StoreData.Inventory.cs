@@ -391,6 +391,37 @@ public sealed partial class StoreData
         return documentNo;
     }
 
+    /// <summary>
+    /// Delete Transfer Document: the cash and card slips go back and the transfer is gone (live original 26 Dec 2026, log
+    /// E-114). The number of a deleted last transfer is given out again, as in the original.
+    /// </summary>
+    public void DeleteCashTransfer(CashTransferRecord transfer) =>
+        Post("Could not delete the cash transfer.", () => DeleteCashTransferCore(transfer));
+
+    private void DeleteCashTransferCore(CashTransferRecord transfer)
+    {
+        if (transfer.StartEndRegister.Length > 0)
+            throw new InvalidOperationException("You can not delete this document.This Document was created in older version.");
+        if (FindRegister(transfer.FromRegister) is not { } from || FindRegister(transfer.ToRegister) is not { } to)
+            throw new InvalidOperationException($"A cash register of {transfer.Number} does not exist any more.");
+        if (transfer.Amount > to.Cash) throw new InvalidOperationException($"{to.Name} holds only {to.Cash:N2} in cash.");
+        if (!CashTransfers.Remove(transfer)) throw new InvalidOperationException($"{transfer.Number} is deleted already.");
+        var slips = DatabaseSession.Current is { } session ? session.Cash.DeleteTransferAsync(transfer.Number).GetAwaiter().GetResult() : [];
+        foreach (var (approval, amount) in slips)
+        {
+            var slip = to.CardSlips.FirstOrDefault(s => s.ApprovalNumber == approval && s.Amount == amount)
+                ?? throw new InvalidOperationException($"Card slip {approval} is not in {to.Name} any more.");
+            to.CardSlips.Remove(slip);
+            from.CardSlips.Add(slip);
+        }
+        to.Cash -= transfer.Amount;
+        from.Cash += transfer.Amount;
+        RemoveAccounts(transfer.Number);
+        PersistRegisterState(from);
+        PersistRegisterState(to);
+        ContinueTransferNumbers();
+    }
+
     /// <summary>Writes one register's money and card slips to the database when a session is attached.</summary>
     public void PersistRegisterState(CashRegisterInfo register)
     {

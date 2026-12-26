@@ -493,6 +493,20 @@ Check("Start cash register: the transfer is marked, an ordinary one is not",
     store.CashTransfers.Single(t => t.Number == started).StartEndRegister == "Started CashRegister" && store.CashTransfers.Count(t => t.StartEndRegister.Length > 0) == 1);
 Check("Cash transfers inside one shop post no account entries, as in the original", store.CashTransfers.All(t => store.FaPostings().All(e => e.DocumentNumber != t.Number)));
 MatchesRestart("Start cash register", store);
+var withSlip = store.CashTransfers.Single(t => t.Amount == 12);
+foreach (var table in new[] { "CashRegisters", "CreditCardSlips" })
+    MustRollBack("Delete cash transfer", store, table, () => store.DeleteCashTransfer(withSlip));
+(fromCash, toCash) = (drawer.Cash, second.Cash);
+store.DeleteCashTransfer(withSlip);
+Check("Delete cash transfer: 12 and the slip are back, the row is gone", drawer.Cash == fromCash + 12 && second.Cash == toCash - 12
+    && drawer.CardSlips.Any(x => x.ApprovalNumber == "TRANSFER") && !second.CardSlips.Any(x => x.ApprovalNumber == "TRANSFER") && !store.CashTransfers.Contains(withSlip));
+MatchesRestart("Delete cash transfer", store);
+var lastTransfer = store.SaveCashTransfer(drawer, second, 1, []);
+store.DeleteCashTransfer(store.CashTransfers.Single(t => t.Number == lastTransfer));
+Check("Delete cash transfer: the number of the last one is given out again, as in the original", store.PeekTransferNumber(drawer.Location) == lastTransfer);
+var refused = false;
+try { store.DeleteCashTransfer(store.CashTransfers.Single(t => t.Number == started)); } catch (InvalidOperationException) { refused = true; }
+Check("Delete cash transfer: a started register's transfer is refused and stays", refused && store.CashTransfers.Any(t => t.Number == started));
 
 // ================= Stock documents =================
 
@@ -553,6 +567,9 @@ var toShop = store.SaveCashTransfer(drawer, otherShop, 5, []);
 Console.WriteLine($"--- cash transfer to another shop {toShop}\n{Entries(toShop)}");
 Check("Cash transfer to another shop: one credit and one debit of Petty Cash", store.FaPostings().Count(e => e.DocumentNumber == toShop) == 2);
 MatchesRestart("Cash transfer to another shop", store);
+store.DeleteCashTransfer(store.CashTransfers.Single(t => t.Number == toShop));
+Check("Delete cash transfer to another shop: its account entries are gone", store.FaPostings().All(e => e.DocumentNumber != toShop));
+MatchesRestart("Delete cash transfer to another shop", store);
 var unpaid = Owing();
 MustRollBack("Receive payment", store, "AccountEntries", () => store.ReceiveCustomerPayment(buyer, [(unpaid, 5)], [new InvoicePayment(DateTime.Now, 5, "Cash")], drawer, DateTime.Now, 0, false));
 

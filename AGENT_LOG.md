@@ -32,7 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-113.
+Last updated: 2026-12-26, E-114.
+
+- **Cash transfer delete built and proven (E-114):** `StoreData.DeleteCashTransfer`; LIVE-G15 is PARITY_OK. The live original holds Hyp-TD00002 and a new Hyp-TD00003 from these tests; its balances are the starting figures. Next: LIVE-G13.
 
 - **Transfer Cash page laid out like the original (E-113):** columns sized to their content through `RecordManagerView.UseAutoColumns`, no Amount column, sort arrow. LIVE-G15 stays OPEN for Is Deletable and the delete of an ordinary transfer.
 
@@ -111,7 +113,6 @@ Last updated: 2026-12-26, E-113.
 
 ## Open work (update this block)
 
-- **Transfer Cash page (E-113, LIVE-G15):** Is Deletable always says No and an ordinary transfer cannot be deleted; the original says Yes. Its delete was never run (live DB write: ask first).
 - **Purchase Returns leftovers (E-109):** not built: Supplier Credit Note, Return Discount (%), Select Item label, the Purchase
   Return tile of Manage Stock. Not compared live: Adjust Pending GRN with a
   pending GRN, and a printed return.
@@ -234,6 +235,17 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-114  2026-12-26  Claude Code (Opus 5.6)  Delete of a cash transfer: run in the original, built (LIVE-G15 done)
+- **Original, live writes approved by the user:** Hyp-TD00003 was deleted. It asks "Are you sure, you want to delete transfer document?",
+  shows no message afterwards, puts the cash back and gives the number out again. A new 1.00 transfer from 01 to 02 (again Hyp-TD00003)
+  set the balances right: 87,17,044.68 and 12,56,101.96, checked. Closed. Evidence: `live_parity/LIVE-G15/` del_01 to del_08.
+- **Done:** `StoreData.DeleteCashTransfer` (one save: cash, card slips, account entries, row), `ICashRepository.DeleteTransferAsync`,
+  Is Deletable Yes for an ordinary transfer, delete on the page with a line in the event log.
+- **Our own choice:** the delete is refused when the receiving register holds less cash than the transfer, or a moved card slip has left it.
+  The original was not tried in those cases, nor with card slips.
+- **Checked:** build 0/0; posting probe 584 of 584 on a copy (failed delete changes nothing, slips go back, restart, number, started
+  register refused, other shop); on a second copy the delete through the window.
 
 ### E-113  2026-12-26  Claude Code (Opus 5.6)  Transfer Cash page: layout as the original (LIVE-G15, first part)
 - **Done:** `TransferCashView` uses `AutoGrid` through the new `RecordManagerView.UseAutoColumns`; the Amount column is gone; filters and

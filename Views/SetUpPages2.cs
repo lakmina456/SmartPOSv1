@@ -440,7 +440,7 @@ public sealed record CashTransferRow(CashTransferRecord Record)
     public decimal Amount => Record.Amount;
     public string ReasonToReject => "";
     public string Note => "";
-    public string IsDeletable => "No";
+    public string IsDeletable => Record.StartEndRegister.Length > 0 ? "No" : "Yes";
     public string StartEndRegister => Record.StartEndRegister;
 }
 
@@ -512,16 +512,19 @@ public sealed class TransferCashView : RecordManagerView
         ], readOnly: true) { Owner = Owner }.ShowDialog();
     }
 
-    // The original asks first, then refuses the transfer of a started cash register with this text (live 26 Dec 2026, D2-020).
+    // The original asks first, then refuses the transfer of a started cash register; no message after a delete (live 26 Dec 2026).
     protected override void Delete(object row)
     {
-        if (((CashTransferRow)row).Record.StartEndRegister != CashTransferRecord.Started)
+        var transfer = ((CashTransferRow)row).Record;
+        if (!MessageWindow.Confirm(Owner, "Information", "Are you sure, you want to delete transfer document?")) return;
+        try { Store.DeleteCashTransfer(transfer); }
+        catch (InvalidOperationException ex)
         {
-            MessageWindow.ShowWarning(Owner, "Error", "An approved cash transfer cannot be deleted. Transfer the cash back instead.");
+            MessageWindow.ShowWarning(Owner, "Error", ex.Message);
             return;
         }
-        if (MessageWindow.Confirm(Owner, "Information", "Are you sure, you want to delete transfer document?"))
-            MessageWindow.ShowWarning(Owner, "Error", "You can not delete this document.This Document was created in older version.");
+        Store.LogEvent("CASH_TRANSFER_DELETE", "Transfer Cash", $"{transfer.Number}: {transfer.Amount:N2} from {transfer.FromRegister} to {transfer.ToRegister} deleted.");
+        Reload();
     }
 }
 

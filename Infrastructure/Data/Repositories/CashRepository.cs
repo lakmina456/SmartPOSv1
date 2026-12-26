@@ -20,6 +20,8 @@ public interface ICashRepository
         CancellationToken cancellationToken = default);
     Task SaveRegisterStateAsync(CashRegisterInfo register, CancellationToken cancellationToken = default);
     Task ReplaceSlipsForRegisterAsync(string registerName, IEnumerable<CardSlip> slips, CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<(string Approval, decimal Amount)>> DeleteTransferAsync(string number, CancellationToken cancellationToken = default);
 }
 
 public sealed class CashRepository(IDbConnectionFactory factory) : ICashRepository
@@ -187,6 +189,31 @@ public sealed class CashRepository(IDbConnectionFactory factory) : ICashReposito
         SqlUtil.Add(cmd, "@s", t.StartEndRegister);
         cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
         await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>Deletes a cash transfer and returns the card slips it had moved.</summary>
+    public async Task<IReadOnlyList<(string Approval, decimal Amount)>> DeleteTransferAsync(string number, CancellationToken cancellationToken = default)
+    {
+        await using var uow = await UnitOfWork.BeginAsync(factory, cancellationToken).ConfigureAwait(false);
+        var slips = new List<(string, decimal)>();
+        await using (var cmd = uow.Connection.CreateCommand())
+        {
+            cmd.Transaction = uow.Transaction;
+            cmd.CommandText = """
+                SELECT ApprovalNumber, Amount FROM dbo.CashTransferSlips WHERE TransferNumber = @n;
+                DELETE FROM dbo.CashTransferSlips WHERE TransferNumber = @n;
+                DELETE FROM dbo.CashTransfers WHERE TransferNumber = @n;
+                """;
+            SqlUtil.Add(cmd, "@n", number);
+            cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
+            await using var reader = await cmd.ExecuteReaderAsync(cancellationToken).ConfigureAwait(false);
+            while (await reader.ReadAsync(cancellationToken).ConfigureAwait(false))
+                slips.Add((reader.GetString(0), SqlUtil.Dec(reader, 1)));
+            // The errors of the DELETE statements arrive only when the reader goes on to them.
+            while (await reader.NextResultAsync(cancellationToken).ConfigureAwait(false)) { }
+        }
+        await uow.CommitAsync(cancellationToken).ConfigureAwait(false);
+        return slips;
     }
 
     private async Task InsertTransferSlipAsync(UnitOfWork uow, string transferNumber, string approval, decimal amount,
