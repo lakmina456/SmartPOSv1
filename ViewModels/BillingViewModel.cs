@@ -939,7 +939,7 @@ public sealed class BillingViewModel : ObservableObject
             RequestEntryFocus();
             return;
         }
-        var context = new SetUpContext(_catalog, _store, _dialogs, _register, _setUpLayout);
+        var context = new SetUpContext(_catalog, _store, _dialogs, _register, _setUpLayout) { LoginName = LoginName };
         context.OpenExisting["sales_invoices"] = OpenSalesInvoiceManager;
         context.OpenExisting["sales_returns"] = OpenSalesReturnManager;
         _dialogs.ShowPage(Views.SetUpWindow.BuildPage(SetUpModules.Get(moduleId), context), title);
@@ -1225,7 +1225,7 @@ public sealed class BillingViewModel : ObservableObject
             return;
         }
         // The original opens Set-Up while a bill is open (AGENT_LOG E-004), so there is no in-progress check here.
-        var context = new SetUpContext(_catalog, _store, _dialogs, _register, _setUpLayout);
+        var context = new SetUpContext(_catalog, _store, _dialogs, _register, _setUpLayout) { LoginName = LoginName };
         context.OpenExisting["sales_invoices"] = OpenSalesInvoiceManager;
         context.OpenExisting["sales_returns"] = OpenSalesReturnManager;
         _dialogs.ShowSetUp(context);
@@ -1239,7 +1239,7 @@ public sealed class BillingViewModel : ObservableObject
     /// <summary>Pictorial Billing's Invoice Estimate tile (behaviour_map/21): Invoice Estimate Manager, the Set-Up Estimates list.</summary>
     private void OpenInvoiceEstimates()
     {
-        var context = new SetUpContext(_catalog, _store, _dialogs, _register, _setUpLayout);
+        var context = new SetUpContext(_catalog, _store, _dialogs, _register, _setUpLayout) { LoginName = LoginName };
         _dialogs.ShowPage(new EstimateManagerView(context), "Invoice Estimate Manager");
         RequestEntryFocus();
     }
@@ -1447,7 +1447,7 @@ public sealed class BillingViewModel : ObservableObject
                 _dialogs.Info("Error", "You do not have access to Set-Up.");
             else
             {
-                var context = new SetUpContext(_catalog, _store, _dialogs, _register, _setUpLayout);
+                var context = new SetUpContext(_catalog, _store, _dialogs, _register, _setUpLayout) { LoginName = LoginName };
                 if (_dialogs.AddItemForBarcode(context, barcode) is { } item)
                 {
                     OnPropertyChanged(nameof(Products));

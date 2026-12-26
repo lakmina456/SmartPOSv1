@@ -187,22 +187,6 @@ public sealed class Employee
     public override string ToString() => Name;
 }
 
-/// <summary>One access right (Access Rights, 13_Business_Location_Employees/0096).</summary>
-public sealed class AccessRight
-{
-    public string Login { get; set; } = "";
-    public string LoginGroup { get; set; } = "";
-    public string ComputerName { get; set; } = "";
-    public string ComputerGroupName { get; set; } = "";
-    public string FunctionalityName { get; set; } = "";
-    public string FunctionalityGroupName { get; set; } = "";
-    public bool Allowed { get; set; } = true;
-    public string Access => Allowed ? "Allow" : "Deny";
-}
-
-/// <summary>A login of the app (Access Rights > Logins). An employee with a user name has one.</summary>
-public sealed record LoginAccount(string Name, string Group, string EmployeeCode, bool IsActive = true, bool IsSuperUser = false);
-
 /// <summary>Customer loyalty points earned or spent (Loyalty Transaction Details, 11_Customers/0086).</summary>
 public sealed record LoyaltyTransaction(string Location, string CustomerName, DateTime Date, decimal CreditPoints,
     decimal DebitPoints, decimal UsedCreditPoints, string Narration);

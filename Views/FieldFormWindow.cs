@@ -34,7 +34,7 @@ public sealed class FieldFormWindow : DialogBase
     private readonly Func<IReadOnlyList<FormField>, string?>? _validate;
 
     public FieldFormWindow(string title, IReadOnlyList<FormField> fields, bool readOnly = false,
-        Func<IReadOnlyList<FormField>, string?>? validate = null)
+        Func<IReadOnlyList<FormField>, string?>? validate = null, string acceptText = "OK (F8)")
     {
         Title = title;
         _fields = fields;
@@ -80,7 +80,7 @@ public sealed class FieldFormWindow : DialogBase
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(12, 6, 12, 12) };
         if (!readOnly)
         {
-            var ok = new Button { Content = "OK (F8)", MinWidth = 64 };
+            var ok = new Button { Content = acceptText, MinWidth = 64 };
             ok.SetResourceReference(StyleProperty, "DialogButton");
             ok.Click += Accept_Click;
             buttons.Children.Add(ok);

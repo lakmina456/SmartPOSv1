@@ -1,31 +1,32 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
-using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Shapes;
+using Microsoft.Win32;
 using SmartPOSv1.Models;
 using SmartPOSv1.Services;
 
 namespace SmartPOSv1.Views;
 
 /// <summary>
-/// Access Rights (13_Business_Location_Employees/0096). Six tiles (three key tiles, three database tiles), then the
-/// panes Login Groups | Logins over Computer Groups | Computers, Functionality Groups, Functionalities and Password,
-/// then the search box and the rules list (Login, Login Group, Computer Name, Computer Group Name, Functionality
-/// Name, Functionality Group Name, Access) with Total Records under it.
-/// How a rule is made is not shown in the reference (a guess): pick a login or a login group, optionally a computer
-/// or a computer group, then right-click functionalities and choose Allow or Deny (double-click or Space switches
-/// one). A functionality denied for the login or group picked is shown in red, as one is in 0096. The tile names are
-/// guesses taken from the "Access Rights - ..." functionalities listed in 0096.
+/// Access Rights (13_Business_Location_Employees/0096; tutorials D082, D285, D296, D422, D439). Six tiles (export, reset and
+/// import, import: the template with key pictures, the data with database pictures), then the panes Login Groups | Logins over
+/// Computer Groups | Computers, Functionality Groups, Functionalities and Password, then the search box and the list of every
+/// rule with Total Records under it.
+/// As in the original a login, a computer or a functionality is dragged onto a group to put it in, and a functionality (or a
+/// group of them) onto a login, a computer or one of their groups to make a rule, which starts as allowed (Access 1). The menus
+/// do the same from the keyboard: pick the login and / or computer, then right-click (or Shift+F10) functionalities.
+/// A functionality denied for the login or group picked is shown in red.
 /// Built in code, so it has no XAML file.
 /// </summary>
 public sealed class AccessRightsView : UserControl, ISetUpPage
 {
     private readonly StoreData _store;
-    private readonly ListBox _loginGroups, _computerGroups, _computers, _functionalityGroups, _functionalities;
-    private readonly TreeView _logins;
+    private readonly string _user;
+    private readonly TreeView _loginGroups, _logins, _computerGroups, _computers, _functionalityGroups;
+    private readonly ListBox _functionalities;
     private readonly StackPanel _passwordPane;
     private readonly DataGrid _grid;
     private readonly AutoGrid _auto;
@@ -43,9 +44,13 @@ public sealed class AccessRightsView : UserControl, ISetUpPage
     private List<AccessRight> _rows = [];
     private bool _filling;
 
+    /// <summary>What a line of a pane stands for: a login, computer or functionality, or a group of them.</summary>
+    private sealed record Node(AccessGroupKind Kind, string Name, bool IsGroup, string InGroup = "");
+
     public AccessRightsView(SetUpContext context)
     {
         _store = context.Store;
+        _user = context.LoginName;
         FontFamily = (FontFamily)FindResource("UiFont");
         FontSize = 11;
         Background = Brushes.White;
@@ -55,51 +60,43 @@ public sealed class AccessRightsView : UserControl, ISetUpPage
         var help = new Button { ToolTip = "Shortcut keys" };
         help.SetResourceReference(StyleProperty, "HelpTile");
         help.Click += (_, _) => MessageWindow.ShowInfo(Owner, "Access Rights",
-            "Pick a login or a login group, and a computer or computer group if the rule is for one computer.\n" +
-            "Right-click functionalities and choose Allow or Deny. Double-click or Space switches one.\n" +
-            "Delete removes the rule picked in the list. Ctrl+F searches the list, F3 finds the next match.");
+            "Right-click a pane to create a group or a computer. Drag a login, a computer or a functionality onto a group to add it.\n" +
+            "Drag a functionality or a functionality group onto a login, a computer or a group of them to make a rule.\n" +
+            "Or pick the login and / or computer, then right-click functionalities (Shift+F10). Double-click or Space switches one.\n" +
+            "Right-click a rule in the list to change it. Delete removes it. Ctrl+F searches the list, F3 finds the next match.");
         var tiles = new StackPanel { Orientation = Orientation.Horizontal };
-        tiles.Children.Add(Tile("ar_key_export", "Export Access Rights Data", (_, _) => ExportData()));
-        tiles.Children.Add(Tile("ar_key_template", "Export Access Rights Template", (_, _) => ExportTemplate()));
-        tiles.Children.Add(Tile("ar_key_import", "Import Access Rights Data", null));
+        tiles.Children.Add(Tile("ar_key_export", "Export Access Rights Template", () => Export(withData: false)));
+        tiles.Children.Add(Tile("ar_key_template", "Reset and Import Access Rights", () => Import(withData: false, reset: true)));
+        tiles.Children.Add(Tile("ar_key_import", "Import Access Rights Template", () => Import(withData: false, reset: false)));
         tiles.Children.Add(new Rectangle { Width = 23 });
-        tiles.Children.Add(Tile("ar_db_import", "Import Access Rights Template", null));
-        tiles.Children.Add(Tile("ar_db_template", "Reset and Import Access Rights", null));
-        tiles.Children.Add(Tile("ar_db_export", "Reset and Import Access Rights Data", null));
+        tiles.Children.Add(Tile("ar_db_import", "Export Access Rights Data", () => Export(withData: true)));
+        tiles.Children.Add(Tile("ar_db_template", "Reset and Import Access Rights Data", () => Import(withData: true, reset: true)));
+        tiles.Children.Add(Tile("ar_db_export", "Import Access Rights Data", () => Import(withData: true, reset: false)));
         var strip = new DockPanel { Height = 40, Margin = new Thickness(2, 6, 6, 0) };
         DockPanel.SetDock(help, Dock.Right);
         strip.Children.Add(help);
         strip.Children.Add(tiles);
 
         // ----- panes -----
-        _loginGroups = PaneList();
-        _logins = new TreeView { BorderThickness = new Thickness(0) };
-        _logins.SetResourceReference(StyleProperty, "WinTree");
-        _logins.SetResourceReference(FontFamilyProperty, "GridFont");
-        _logins.Resources["TreeIcon"] = Icon("ar_login");
-        _computerGroups = PaneList();
-        _computers = PaneList();
-        _functionalityGroups = PaneList();
-        _functionalities = PaneList();
-        _functionalities.SelectionMode = SelectionMode.Extended;
+        _loginGroups = PaneTree(AccessGroupKind.Login, isGroups: true);
+        _logins = PaneTree(AccessGroupKind.Login, isGroups: false);
+        _computerGroups = PaneTree(AccessGroupKind.Computer, isGroups: true);
+        _computers = PaneTree(AccessGroupKind.Computer, isGroups: false);
+        _functionalityGroups = PaneTree(AccessGroupKind.Functionality, isGroups: true);
+        // A login is picked in one of its two panes, a computer too.
+        foreach (var (tree, other) in new[] { (_loginGroups, _logins), (_logins, _loginGroups), (_computerGroups, _computers), (_computers, _computerGroups) })
+            tree.SelectedItemChanged += (_, _) =>
+            {
+                if (_filling) return;
+                _filling = true;
+                if (tree.SelectedItem is not null) Unselect(other);
+                _filling = false;
+                FillFunctionalities();
+                FillPassword();
+            };
+        _functionalities = new ListBox { BorderThickness = new Thickness(0), SelectionMode = SelectionMode.Extended };
+        _functionalities.SetResourceReference(FontFamilyProperty, "GridFont");
         _passwordPane = new StackPanel { Margin = new Thickness(6) };
-
-        _loginGroups.SelectionChanged += (_, _) =>
-        {
-            if (_filling) return;
-            FillLogins(keep: null);
-            SelectionMoved();
-        };
-        _logins.SelectedItemChanged += (_, _) => { if (!_filling) SelectionMoved(); };
-        _computerGroups.SelectionChanged += (_, _) =>
-        {
-            if (_filling) return;
-            FillComputers(keep: null);
-            SelectionMoved();
-        };
-        _computers.SelectionChanged += (_, _) => { if (!_filling) SelectionMoved(); };
-        _functionalityGroups.SelectionChanged += (_, _) => { if (!_filling) { FillFunctionalities(); ReloadRows(); } };
-        _functionalities.SelectionChanged += (_, _) => { if (!_filling) ReloadRows(); };
         _functionalities.MouseDoubleClick += (_, e) =>
         {
             if (e.OriginalSource is DependencyObject d && ItemsControl.ContainerFromElement(_functionalities, d) is ListBoxItem) Toggle();
@@ -108,14 +105,9 @@ public sealed class AccessRightsView : UserControl, ISetUpPage
         {
             if (e.Key == Key.Space) { Toggle(); e.Handled = true; }
         };
-        var menu = new ContextMenu();
-        foreach (var (text, allowed) in new[] { ("Allow", (bool?)true), ("Deny", false), ("Remove Rule", null) })
-        {
-            var item = new MenuItem { Header = text };
-            item.Click += (_, _) => Apply(allowed);
-            menu.Items.Add(item);
-        }
-        _functionalities.ContextMenu = menu;
+        _functionalities.ContextMenu = new ContextMenu();
+        _functionalities.ContextMenuOpening += (_, _) => FunctionalityMenu(_functionalities.ContextMenu.Items);
+        StartsDrag(_functionalities, () => _functionalities.SelectedItem is ListBoxItem { Tag: string name } ? new Node(AccessGroupKind.Functionality, name, IsGroup: false) : null);
 
         // 0096 proportions: the five pane columns are 122 / 124 / 220 / 215 / 222 px wide; the left block is split
         // 121 / 239 px high.
@@ -153,7 +145,19 @@ public sealed class AccessRightsView : UserControl, ISetUpPage
         gridFrame.SetResourceReference(StyleProperty, "GridFrame");
         _grid.PreviewKeyDown += (_, e) =>
         {
-            if (e.Key == Key.Delete && _grid.SelectedItem is AccessRight rule) { RemoveRule(rule); e.Handled = true; }
+            if (e.Key == Key.Delete && _grid.SelectedItem is AccessRight rule) { Change(() => _store.RemoveAccessRight(rule)); e.Handled = true; }
+        };
+        _grid.PreviewMouseRightButtonDown += (_, e) =>
+        {
+            if (e.OriginalSource is DependencyObject d && ItemsControl.ContainerFromElement(_grid, d) is DataGridRow row) row.IsSelected = true;
+        };
+        _grid.ContextMenu = new ContextMenu();
+        _grid.ContextMenuOpening += (_, e) =>
+        {
+            _grid.ContextMenu.Items.Clear();
+            if (_grid.SelectedItem is not AccessRight rule) { e.Handled = true; return; }
+            Item(_grid.ContextMenu.Items, rule.Allowed ? "Do Not Allow Access" : "Allow Access", () => _store.AllowAccessRight(rule, !rule.Allowed));
+            Item(_grid.ContextMenu.Items, "Remove This Access Rule", () => _store.RemoveAccessRight(rule));
         };
         _records = new TextBlock { HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 4, 0, 6) };
 
@@ -179,14 +183,15 @@ public sealed class AccessRightsView : UserControl, ISetUpPage
     }
 
     private Window Owner => Window.GetWindow(this)!;
+    private bool IsSuperUser => LoginService.IsSuperUser(_store, _user);
 
     // ================= Building =================
 
-    private static Button Tile(string icon, string toolTip, RoutedEventHandler? click)
+    private static Button Tile(string icon, string toolTip, Action click)
     {
         var tile = new Button { Content = $"/Assets/Toolbar/{icon}.png", Tag = $"/Assets/Toolbar/{icon}_off.png", ToolTip = toolTip };
         tile.SetResourceReference(StyleProperty, "WindowToolTile");
-        tile.Click += click ?? ((s, _) => MessageWindow.ShowInfo(Window.GetWindow((DependencyObject)s)!, "Access Rights", $"{toolTip} is not built yet."));
+        tile.Click += (_, _) => click();
         return tile;
     }
 
@@ -198,7 +203,55 @@ public sealed class AccessRightsView : UserControl, ISetUpPage
         return button;
     }
 
-    private static ListBox PaneList() => new() { BorderThickness = new Thickness(0) };
+    private TreeView PaneTree(AccessGroupKind kind, bool isGroups)
+    {
+        var tree = new TreeView { BorderThickness = new Thickness(0), AllowDrop = true, Background = Brushes.White, ContextMenu = new ContextMenu() };
+        tree.SetResourceReference(StyleProperty, "WinTree");
+        tree.SetResourceReference(FontFamilyProperty, "GridFont");
+        // A right-click picks the line under it, or no line on the free room, before the menu is made.
+        tree.PreviewMouseRightButtonDown += (_, e) =>
+        {
+            if (LineAt(e.OriginalSource) is { } line) line.IsSelected = true;
+            else Unselect(tree);
+        };
+        tree.ContextMenuOpening += (_, e) =>
+        {
+            var items = tree.ContextMenu.Items;
+            items.Clear();
+            if (isGroups) GroupMenu(items, kind, Picked(tree));
+            else MemberMenu(items, kind, Picked(tree));
+            if (items.Count == 0) e.Handled = true;
+        };
+        StartsDrag(tree, () => Picked(tree));
+        tree.DragOver += (_, e) =>
+        {
+            e.Effects = e.Data.GetData(typeof(Node)) is Node dragged && LineAt(e.OriginalSource)?.Tag is Node target && DropAction(dragged, target) is not null
+                ? DragDropEffects.Copy : DragDropEffects.None;
+            e.Handled = true;
+        };
+        tree.Drop += (_, e) =>
+        {
+            e.Handled = true;
+            if (e.Data.GetData(typeof(Node)) is Node dragged && LineAt(e.OriginalSource)?.Tag is Node target && DropAction(dragged, target) is { } action)
+                Dispatcher.BeginInvoke(() => Change(action));
+        };
+        return tree;
+    }
+
+    private static TreeViewItem? LineAt(object source)
+    {
+        var at = source as DependencyObject;
+        while (at is not null and not TreeViewItem and not TreeView)
+            at = at is Visual ? VisualTreeHelper.GetParent(at) : LogicalTreeHelper.GetParent(at);
+        return at as TreeViewItem;
+    }
+
+    private static Node? Picked(TreeView tree) => (tree.SelectedItem as TreeViewItem)?.Tag as Node;
+
+    private static void Unselect(TreeView tree)
+    {
+        if (tree.SelectedItem is TreeViewItem item) item.IsSelected = false;
+    }
 
     /// <summary>A pane: its caption over a bordered box, as in 0096.</summary>
     private static FrameworkElement Pane(string caption, UIElement body)
@@ -221,166 +274,287 @@ public sealed class AccessRightsView : UserControl, ISetUpPage
         grid.Children.Add(element);
     }
 
+    // ================= Drag and drop =================
+
+    private void StartsDrag(ItemsControl pane, Func<Node?> picked)
+    {
+        Point? start = null;
+        pane.PreviewMouseLeftButtonDown += (_, e) =>
+            start = ItemsControl.ContainerFromElement(pane, e.OriginalSource as DependencyObject ?? pane) is not null ? e.GetPosition(pane) : null;
+        pane.PreviewMouseMove += (_, e) =>
+        {
+            if (start is not { } from || e.LeftButton != MouseButtonState.Pressed) return;
+            var by = e.GetPosition(pane) - from;
+            if (Math.Abs(by.X) < SystemParameters.MinimumHorizontalDragDistance && Math.Abs(by.Y) < SystemParameters.MinimumVerticalDragDistance) return;
+            start = null;
+            if (picked() is { } node) DragDrop.DoDragDrop(pane, new DataObject(typeof(Node), node), DragDropEffects.Copy);
+        };
+    }
+
+    /// <summary>What dropping one line on another does: into a group of its own kind, or a rule. Null when it does nothing.</summary>
+    private Action? DropAction(Node dragged, Node target)
+    {
+        if (dragged.Kind == target.Kind)
+        {
+            var group = target.IsGroup ? target.Name : target.InGroup;
+            return dragged.IsGroup || group.Length == 0 ? null : () => AddToGroup(dragged.Kind, group, [dragged.Name]);
+        }
+        if (dragged.Kind != AccessGroupKind.Functionality || target.Kind == AccessGroupKind.Functionality) return null;
+        return () => SetRule(target.Kind == AccessGroupKind.Login ? target : null, target.Kind == AccessGroupKind.Computer ? target : null, dragged, true);
+    }
+
+    private void AddToGroup(AccessGroupKind kind, string group, IReadOnlyList<string> names)
+    {
+        if (kind == AccessGroupKind.Login) _store.SetLoginGroup(names[0], group, IsSuperUser);
+        else if (kind == AccessGroupKind.Computer) _store.SetComputerGroup(names[0], group);
+        else _store.AddToFunctionalityGroup(group, names);
+    }
+
+    private void SetRule(Node? who, Node? where, Node what, bool allowed) =>
+        _store.SetAccessRight(who is { IsGroup: false } ? who.Name : "", who is { IsGroup: true } ? who.Name : "",
+            where is { IsGroup: false } ? where.Name : "", where is { IsGroup: true } ? where.Name : "",
+            what.IsGroup ? "" : what.Name, what.IsGroup ? what.Name : "", allowed);
+
+    // ================= Menus =================
+
+    /// <summary>Runs a change, says why when it is refused, and shows the page again.</summary>
+    private void Change(Action action)
+    {
+        if (!LoginService.CanUse(_store, _user, "Access Rights - Change"))
+        {
+            MessageWindow.ShowWarning(Owner, "Access Rights", "You do not have access to change access rights.");
+            return;
+        }
+        try { action(); }
+        catch (InvalidOperationException ex) { MessageWindow.ShowWarning(Owner, "Access Rights", ex.Message); }
+        Refresh();
+    }
+
+    private MenuItem Item(ItemCollection items, string text, Action action)
+    {
+        var item = new MenuItem { Header = new TextBlock { Text = text } };
+        System.Windows.Automation.AutomationProperties.SetName(item, text);
+        item.Click += (_, e) => { e.Handled = true; Change(action); };
+        items.Add(item);
+        return item;
+    }
+
+    private void NotBuilt(string text) => MessageWindow.ShowInfo(Owner, "Access Rights", $"{text} is not built yet.");
+
+    /// <summary>Create New Group on the free room; on a group also its other actions (D285, D393).</summary>
+    private void GroupMenu(ItemCollection items, AccessGroupKind kind, Node? node)
+    {
+        if (node is { IsGroup: false })
+        {
+            Item(items, "Remove From Group", () =>
+            {
+                if (kind == AccessGroupKind.Functionality) _store.RemoveFromFunctionalityGroup(node.InGroup, node.Name);
+                else AddToGroup(kind, "", [node.Name]);
+            });
+            return;
+        }
+        Item(items, "Create New Group", () => CreateGroup(kind));
+        if (node is null) return;
+        if (kind == AccessGroupKind.Functionality)
+        {
+            items.Add(new Separator());
+            Item(items, "Allow Access By Default", () => NotBuilt("Allow Access By Default"));
+            Item(items, "Block Access By Default", () => NotBuilt("Block Access By Default"));
+        }
+        Item(items, "Rename", () =>
+        {
+            if (AskName(kind, "Rename", node.Name) is { } name) _store.RenameAccessGroup(kind, node.Name, name);
+        });
+        Item(items, "Delete", () =>
+        {
+            if (MessageWindow.Confirm(Owner, "Confirm", $"Do you want to delete the group {node.Name} and the access rules made for it?"))
+                _store.DeleteAccessGroup(kind, node.Name);
+        });
+        if (kind != AccessGroupKind.Functionality) return;
+        items.Add(new Separator());
+        Item(items, "Paste", () => NotBuilt("Paste"));
+        items.Add(new Separator());
+        RuleItems(items, [node]);
+    }
+
+    private void MemberMenu(ItemCollection items, AccessGroupKind kind, Node? node)
+    {
+        if (kind == AccessGroupKind.Computer) Item(items, "Create New Computer", CreateComputer);
+        if (node is null) return;
+        AddToGroupItem(items, kind, [node.Name]);
+        if (kind == AccessGroupKind.Computer)
+            Item(items, "Delete", () =>
+            {
+                if (MessageWindow.Confirm(Owner, "Confirm", $"Do you want to delete the computer {node.Name} and the access rules made for it?"))
+                    _store.DeleteComputer(node.Name);
+            });
+    }
+
+    private void FunctionalityMenu(ItemCollection items)
+    {
+        items.Clear();
+        var names = SelectedFunctionalities.ToList();
+        RuleItems(items, names.Select(n => new Node(AccessGroupKind.Functionality, n, IsGroup: false)).ToList());
+        items.Add(new Separator());
+        AddToGroupItem(items, AccessGroupKind.Functionality, names);
+    }
+
+    /// <summary>The keyboard's way to do what dragging onto a login or computer does, for the ones picked.</summary>
+    private void RuleItems(ItemCollection items, IReadOnlyList<Node> what)
+    {
+        Item(items, "Allow Access", () => Apply(what, true));
+        Item(items, "Do Not Allow Access", () => Apply(what, false));
+        Item(items, "Remove This Access Rule", () => Apply(what, null));
+    }
+
+    private void AddToGroupItem(ItemCollection items, AccessGroupKind kind, IReadOnlyList<string> names)
+    {
+        var add = new MenuItem { Header = "Add To Group", IsEnabled = names.Count > 0 && _store.AccessGroupNames(kind).Any() };
+        foreach (var group in _store.AccessGroupNames(kind).ToList()) Item(add.Items, group, () => AddToGroup(kind, group, names));
+        items.Add(add);
+    }
+
+    private void CreateGroup(AccessGroupKind kind)
+    {
+        if (AskName(kind, "Create", "") is { } name) _store.AddAccessGroup(kind, name);
+    }
+
+    private string? AskName(AccessGroupKind kind, string action, string name)
+    {
+        var label = kind == AccessGroupKind.Computer ? "Group Name" : $"{kind} Group";
+        var form = new FieldFormWindow($"{action} {kind} Group", [new FormField(label, name, required: true)], acceptText: "Save (F8)") { Owner = Owner };
+        return form.ShowDialog() == true ? form.Fields[0].Value : null;
+    }
+
+    private void CreateComputer()
+    {
+        var form = new FieldFormWindow("Create Computer", [new FormField("Name", required: true), new FormField("Description"), new FormField("IP Address")],
+            validate: f => f[2].Value.Length > 0 && !System.Net.IPAddress.TryParse(f[2].Value, out _) ? "IP Address is not valid." : null,
+            acceptText: "Save (F8)") { Owner = Owner };
+        if (form.ShowDialog() == true) _store.AddComputer(new AccessComputer(form.Fields[0].Value, "", form.Fields[1].Value, form.Fields[2].Value));
+    }
+
     // ================= Filling =================
 
     public void Refresh()
     {
-        var group = _loginGroups.SelectedItem as string;
-        var computerGroup = _computerGroups.SelectedItem as string;
-        var functionalityGroup = _functionalityGroups.SelectedItem as string;
-        var login = SelectedLogin?.Name;
-        var computer = _computers.SelectedItem as string;
         _filling = true;
-        _loginGroups.ItemsSource = _store.LoginGroups.ToList();
-        _loginGroups.SelectedItem = group;
-        _computerGroups.ItemsSource = _store.ComputerGroups.ToList();
-        _computerGroups.SelectedItem = computerGroup;
-        _functionalityGroups.ItemsSource = _store.FunctionalityGroups.ToList();
-        _functionalityGroups.SelectedItem = functionalityGroup;
+        FillGroups(_loginGroups, AccessGroupKind.Login, "ar_login_group", "ar_login", g => _store.Logins.Where(l => l.Group == g).Select(l => l.Name).Order());
+        FillMembers(_logins, AccessGroupKind.Login, "ar_login", _store.Logins.Select(l => l.Name));
+        FillGroups(_computerGroups, AccessGroupKind.Computer, "ar_computer_group", "ar_computer", g => _store.Computers.Where(c => c.Group == g).Select(c => c.Name).Order());
+        FillMembers(_computers, AccessGroupKind.Computer, "ar_computer", _store.Computers.Select(c => c.Name));
+        FillGroups(_functionalityGroups, AccessGroupKind.Functionality, "ar_functionality", "ar_functionality",
+            g => _store.FunctionalityGroups.First(x => x.Name == g).Members.Order());
         _filling = false;
-        FillLogins(login);
-        FillComputers(computer);
-        SelectionMoved();
-    }
-
-    private void FillLogins(string? keep)
-    {
-        _filling = true;
-        _logins.Items.Clear();
-        var group = _loginGroups.SelectedItem as string;
-        foreach (var login in _store.Logins.Where(l => group is null || l.Group == group).OrderBy(l => l.Name))
-        {
-            _logins.Items.Add(new TreeViewItem { Header = login.Name, Tag = login, IsSelected = login.Name == keep });
-        }
-        _filling = false;
-    }
-
-    private void FillComputers(string? keep)
-    {
-        _filling = true;
-        var group = _computerGroups.SelectedItem as string;
-        _computers.ItemsSource = _store.Computers.Where(c => group is null || c.Group == group).Select(c => c.Name).OrderBy(n => n).ToList();
-        _computers.SelectedItem = keep;
-        _filling = false;
-    }
-
-    /// <summary>The functionalities of the group picked (all when none is), A to Z; those denied for the login or group picked are red.</summary>
-    private void FillFunctionalities()
-    {
-        var selected = SelectedFunctionalities.ToHashSet();
-        _filling = true;
-        _functionalities.Items.Clear();
-        var group = _functionalityGroups.SelectedItem as string;
-        var (login, loginGroup, computer, computerGroup) = Who();
-        foreach (var f in _store.Functionalities.Where(f => group is null || f.Group == group).OrderBy(f => f.Name))
-        {
-            var rule = _store.AccessRights.FirstOrDefault(a => a.FunctionalityName == f.Name && a.Login == login
-                && a.LoginGroup == (login.Length > 0 ? "" : loginGroup) && a.ComputerName == computer
-                && a.ComputerGroupName == (computer.Length > 0 ? "" : computerGroup));
-            var denied = login.Length > 0 ? !_store.IsAllowed(login, computer, f.Name) : rule is { Allowed: false };
-            var square = new Border { Width = 13, Height = 13, CornerRadius = new CornerRadius(1), Margin = new Thickness(0, 0, 4, 0),
-                Child = new TextBlock { Text = "R", FontSize = 9, FontWeight = FontWeights.Bold, Foreground = Brushes.White,
-                    HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center } };
-            square.SetResourceReference(Border.BackgroundProperty, "FunctionalityIconBrush");
-            var text = new TextBlock { Text = f.Name, VerticalAlignment = VerticalAlignment.Center };
-            if (denied) text.SetResourceReference(TextBlock.ForegroundProperty, "DeniedTextBrush");
-            var line = new StackPanel { Orientation = Orientation.Horizontal };
-            line.Children.Add(square);
-            line.Children.Add(text);
-            var item = new ListBoxItem
-            {
-                Content = line, Tag = f.Name, IsSelected = selected.Contains(f.Name),
-                ToolTip = rule is null ? (denied ? "Denied by a group or wider rule" : "No rule: allowed") : $"{rule.Access} ({f.Group})",
-            };
-            _functionalities.Items.Add(item);
-        }
-        _filling = false;
-    }
-
-    private LoginAccount? SelectedLogin => (_logins.SelectedItem as TreeViewItem)?.Tag as LoginAccount;
-    private IEnumerable<string> SelectedFunctionalities => _functionalities.SelectedItems.OfType<ListBoxItem>().Select(i => (string)i.Tag);
-
-    /// <summary>Who and where a rule is for: the login (or else the login group) and the computer (or else the computer group).</summary>
-    private (string Login, string LoginGroup, string Computer, string ComputerGroup) Who() =>
-        (SelectedLogin?.Name ?? "", SelectedLogin?.Group ?? _loginGroups.SelectedItem as string ?? "",
-         _computers.SelectedItem as string ?? "",
-         _computers.SelectedItem is string c ? _store.Computers.FirstOrDefault(x => x.Name == c).Group ?? "" : _computerGroups.SelectedItem as string ?? "");
-
-    private void SelectionMoved()
-    {
         FillFunctionalities();
         FillPassword();
         ReloadRows();
     }
 
-    // ================= Rules =================
-
-    private void Apply(bool? allowed)
+    private static TreeViewItem Line(Node node, string icon, Node? picked)
     {
-        var (login, loginGroup, computer, computerGroup) = Who();
-        if (login.Length == 0 && loginGroup.Length == 0)
-        {
-            MessageWindow.ShowInfo(Owner, "Access Rights", "Pick a login or a login group first.");
-            return;
-        }
-        var names = SelectedFunctionalities.ToList();
-        if (names.Count == 0)
-        {
-            MessageWindow.ShowInfo(Owner, "Access Rights", "Pick one or more functionalities first.");
-            return;
-        }
-        if (allowed == false && login == "Admin" && names.Contains("Access Rights - Change"))
-        {
-            MessageWindow.ShowWarning(Owner, "Access Rights", "Admin cannot be denied Access Rights - Change, or nobody could change access rights again.");
-            return;
-        }
-        foreach (var name in names)
-        {
-            if (allowed is { } value) _store.SetAccessRight(login, loginGroup, computer, computerGroup, name, value);
-            else _store.AccessRights.RemoveAll(a => a.FunctionalityName == name && a.Login == login
-                && a.LoginGroup == (login.Length > 0 ? "" : loginGroup) && a.ComputerName == computer
-                && a.ComputerGroupName == (computer.Length > 0 ? "" : computerGroup));
-        }
-        FillFunctionalities();
-        ReloadRows();
+        var line = new TreeViewItem { Header = node.Name, Tag = node, IsSelected = node == picked };
+        line.Resources["TreeIcon"] = Icon(icon);
+        return line;
     }
 
-    /// <summary>Double-click or Space: a functionality that is allowed now gets a Deny rule, a denied one an Allow rule.</summary>
+    private void FillGroups(TreeView tree, AccessGroupKind kind, string groupIcon, string memberIcon, Func<string, IEnumerable<string>> members)
+    {
+        var picked = Picked(tree);
+        var open = tree.Items.OfType<TreeViewItem>().Where(i => i.IsExpanded).Select(i => (string)i.Header).ToHashSet();
+        var counts = tree.Items.OfType<TreeViewItem>().ToDictionary(i => (string)i.Header, i => i.Items.Count);
+        tree.Items.Clear();
+        foreach (var group in _store.AccessGroupNames(kind))
+        {
+            var line = Line(new Node(kind, group, IsGroup: true), groupIcon, picked);
+            foreach (var member in members(group)) line.Items.Add(Line(new Node(kind, member, IsGroup: false, group), memberIcon, picked));
+            // A group opens when something is put into it.
+            line.IsExpanded = open.Contains(group) || (counts.TryGetValue(group, out var before) && line.Items.Count > before);
+            tree.Items.Add(line);
+        }
+    }
+
+    private static void FillMembers(TreeView tree, AccessGroupKind kind, string icon, IEnumerable<string> names)
+    {
+        var picked = Picked(tree);
+        tree.Items.Clear();
+        foreach (var name in names.Order()) tree.Items.Add(Line(new Node(kind, name, IsGroup: false), icon, picked));
+    }
+
+    /// <summary>Every functionality, A to Z; those denied for the login, group or computer picked are red.</summary>
+    private void FillFunctionalities()
+    {
+        var selected = SelectedFunctionalities.ToHashSet();
+        var (who, where) = (Who, Where);
+        _functionalities.Items.Clear();
+        foreach (var name in _store.Functionalities.Select(f => f.Name).Order())
+        {
+            var rule = RuleOf(who, where, new Node(AccessGroupKind.Functionality, name, IsGroup: false));
+            var denied = !AllowedNow(who, where, name);
+            var text = new TextBlock { Text = name, VerticalAlignment = VerticalAlignment.Center };
+            if (denied) text.SetResourceReference(TextBlock.ForegroundProperty, "DeniedTextBrush");
+            var line = new StackPanel { Orientation = Orientation.Horizontal };
+            line.Children.Add(new Image { Source = Icon("ar_functionality"), Width = 13, Height = 13, Margin = new Thickness(0, 0, 4, 0) });
+            line.Children.Add(text);
+            var item = new ListBoxItem
+            {
+                Content = line, Tag = name, IsSelected = selected.Contains(name),
+                ToolTip = rule is null ? denied ? "Denied by a group or wider rule" : "Allowed" : rule.Allowed ? "Allowed by a rule" : "Denied by a rule",
+            };
+            System.Windows.Automation.AutomationProperties.SetName(item, name);
+            _functionalities.Items.Add(item);
+        }
+    }
+
+    private Node? Who => Picked(_logins) ?? Picked(_loginGroups);
+    private Node? Where => Picked(_computers) ?? Picked(_computerGroups);
+    private LoginAccount? SelectedLogin => Who is { IsGroup: false } who ? _store.Logins.FirstOrDefault(l => l.Name == who.Name) : null;
+    private IEnumerable<string> SelectedFunctionalities => _functionalities.SelectedItems.OfType<ListBoxItem>().Select(i => (string)i.Tag);
+
+    // ================= Rules =================
+
+    private AccessRight? RuleOf(Node? who, Node? where, Node what)
+    {
+        var key = new AccessRight
+        {
+            Login = who is { IsGroup: false } ? who.Name : "", LoginGroup = who is { IsGroup: true } ? who.Name : "",
+            ComputerName = where is { IsGroup: false } ? where.Name : "", ComputerGroupName = where is { IsGroup: true } ? where.Name : "",
+            FunctionalityName = what.IsGroup ? "" : what.Name, FunctionalityGroupName = what.IsGroup ? what.Name : "",
+        };
+        return _store.AccessRights.FirstOrDefault(key.IsSameRule);
+    }
+
+    /// <summary>What the rules say for a login; for a group only its own rule counts.</summary>
+    private bool AllowedNow(Node? who, Node? where, string functionality) =>
+        who is { IsGroup: false } ? _store.IsAllowed(who.Name, where is { IsGroup: false } ? where.Name : "", functionality)
+        : RuleOf(who, where, new Node(AccessGroupKind.Functionality, functionality, IsGroup: false))?.Allowed ?? true;
+
+    /// <summary>Sets (or, with null, removes) the rule of the login and / or computer picked for some functionalities.</summary>
+    private void Apply(IReadOnlyList<Node> what, bool? allowed)
+    {
+        if (what.Count == 0) throw new InvalidOperationException("Pick one or more functionalities first.");
+        if (Who is null && Where is null) throw new InvalidOperationException("Pick a login, a login group, a computer or a computer group first.");
+        var (who, where) = (Who, Where);
+        foreach (var node in what)
+        {
+            if (allowed is { } value) SetRule(who, where, node, value);
+            else if (RuleOf(who, where, node) is { } rule) _store.RemoveAccessRight(rule);
+        }
+    }
+
+    /// <summary>Double-click or Space: a functionality that is allowed now gets a rule that denies it, a denied one a rule that allows it.</summary>
     private void Toggle()
     {
         if (_functionalities.SelectedItem is not ListBoxItem { Tag: string name }) return;
-        var (login, loginGroup, computer, computerGroup) = Who();
-        var rule = _store.AccessRights.FirstOrDefault(a => a.FunctionalityName == name && a.Login == login
-            && a.LoginGroup == (login.Length > 0 ? "" : loginGroup) && a.ComputerName == computer
-            && a.ComputerGroupName == (computer.Length > 0 ? "" : computerGroup));
-        var allowedNow = login.Length > 0 ? _store.IsAllowed(login, computer, name) : rule?.Allowed ?? true;
-        Apply(!allowedNow);
+        Change(() => Apply([new Node(AccessGroupKind.Functionality, name, IsGroup: false)], !AllowedNow(Who, Where, name)));
     }
 
-    private void RemoveRule(AccessRight rule)
-    {
-        if (!MessageWindow.Confirm(Owner, "Access Rights", $"Remove the rule {rule.Access} {rule.FunctionalityName} for {(rule.Login.Length > 0 ? rule.Login : rule.LoginGroup)}?")) return;
-        _store.AccessRights.Remove(rule);
-        FillFunctionalities();
-        ReloadRows();
-    }
-
-    /// <summary>The rules for what is picked: the login (with its group's rules) or group, the computer or group, and the functionalities.</summary>
+    /// <summary>Every rule, whatever is picked above (D422), or those that match the search.</summary>
     private void ReloadRows()
     {
-        var (login, loginGroup, computer, computerGroup) = Who();
-        var functionalityGroup = _functionalityGroups.SelectedItem as string;
-        var names = SelectedFunctionalities.ToHashSet();
-        IEnumerable<AccessRight> rows = _store.AccessRights;
-        if (login.Length > 0) rows = rows.Where(a => a.Login == login || (a.Login.Length == 0 && a.LoginGroup == loginGroup));
-        else if (loginGroup.Length > 0) rows = rows.Where(a => a.LoginGroup == loginGroup || _store.Logins.Any(l => l.Name == a.Login && l.Group == loginGroup));
-        if (computer.Length > 0) rows = rows.Where(a => a.ComputerName == computer || (a.ComputerName.Length == 0 && (a.ComputerGroupName == computerGroup || a.ComputerGroupName.Length == 0)));
-        else if (computerGroup.Length > 0) rows = rows.Where(a => a.ComputerGroupName == computerGroup || _store.Computers.Any(c => c.Name == a.ComputerName && c.Group == computerGroup));
-        if (functionalityGroup is not null) rows = rows.Where(a => a.FunctionalityGroupName == functionalityGroup);
-        if (names.Count > 0) rows = rows.Where(a => names.Contains(a.FunctionalityName));
         var term = _search.Text.Trim();
-        if (term.Length > 0) rows = rows.Where(a => Matches(a, term));
-        _rows = rows.OrderBy(a => a.Login).ThenBy(a => a.LoginGroup).ThenBy(a => a.FunctionalityName).ToList();
+        _rows = _store.AccessRights.Where(a => term.Length == 0 || Matches(a, term))
+            .OrderBy(a => a.Login).ThenBy(a => a.LoginGroup).ThenBy(a => a.FunctionalityName).ToList();
         _auto.Show(Columns, _rows, null);
         _records.Text = $"Total Records : {_rows.Count}";
     }
@@ -438,6 +612,7 @@ public sealed class AccessRightsView : UserControl, ISetUpPage
         set.Click += (_, _) =>
         {
             if (first.Password.Length < 4) { MessageWindow.ShowWarning(Owner, "Set Password", "The password must have at least 4 characters."); return; }
+            if (LoginService.IsSuperUser(_store, login.Name) && !IsSuperUser) { MessageWindow.ShowWarning(Owner, "Set Password", "Only an administrator can change the password of an administrator."); return; }
             if (first.Password != second.Password) { MessageWindow.ShowWarning(Owner, "Set Password", "The two passwords are not the same."); return; }
             employee.SetPassword(first.Password);
             _store.PersistEmployee(employee);
@@ -449,21 +624,35 @@ public sealed class AccessRightsView : UserControl, ISetUpPage
 
     // ================= Tiles =================
 
-    private static readonly IReadOnlyList<ReportColumn> RuleColumns =
-    [
-        new("Login", "Login", 0), new("Login Group", "LoginGroup", 0), new("Computer Name", "ComputerName", 0),
-        new("Computer Group Name", "ComputerGroupName", 0), new("Functionality Name", "FunctionalityName", 0),
-        new("Functionality Group Name", "FunctionalityGroupName", 0), new("Access", "Access", 0),
-    ];
+    /// <summary>Export Access Rights Template / Data (D422): the groups, or the groups with their logins, computers and rules.</summary>
+    private void Export(bool withData)
+    {
+        var what = withData ? "Access Rights Data" : "Access Rights Template";
+        var dialog = new SaveFileDialog { FileName = withData ? "ACCESSRIGHTS.SPARD" : "ACCESSRIGHTS.SPART", Filter = FileFilter(withData) };
+        if (dialog.ShowDialog(Owner) != true) return;
+        try
+        {
+            AccessRightsFile.Save(_store, dialog.FileName, withData);
+            MessageWindow.ShowInfo(Owner, "Success", $"{what} are saved in \"{dialog.FileName}\" file.");
+        }
+        catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException)
+        {
+            MessageWindow.ShowWarning(Owner, "Error", $"The file could not be written: {ex.Message}");
+        }
+    }
 
-    private void ExportData() => CsvExport.Save(Owner, "Export Access Rights Data", "AccessRights.csv", RuleColumns, _store.AccessRights);
+    private static string FileFilter(bool withData) => withData ? "Access Rights Data(*.SPARD)|*.SPARD" : "Access Rights Template(*.SPART)|*.SPART";
 
-    /// <summary>Every functionality on its own line with Login, groups and Access left empty, to fill in a spreadsheet.</summary>
-    private void ExportTemplate() =>
-        CsvExport.Save(Owner, "Export Access Rights Template", "AccessRightsTemplate.csv", RuleColumns,
-            _store.Functionalities.Select(f => new AccessRight { FunctionalityName = f.Name, FunctionalityGroupName = f.Group })
-                .Select(r => new { r.Login, r.LoginGroup, r.ComputerName, r.ComputerGroupName, r.FunctionalityName, r.FunctionalityGroupName, Access = "" })
-                .ToList());
+    private void Import(bool withData, bool reset) => Change(() =>
+    {
+        if (!MessageWindow.ConfirmBulkChange(Owner)) return;
+        var dialog = new OpenFileDialog { Title = $"Select Access Rights {(withData ? "Data" : "Template")} file to import", Filter = FileFilter(withData) };
+        if (dialog.ShowDialog(Owner) != true) return;
+        var left = _store.ImportAccessRights(AccessRightsFile.Load(dialog.FileName, withData), reset, IsSuperUser);
+        MessageWindow.ShowInfo(Owner, "Information", "Access rights import successfully."
+            + (left.Count == 0 ? "" : $"\n\nLeft out, because SmartPOS does not have them here or they are not allowed ({left.Count}):\n"
+                + string.Join("\n", left.Take(10)) + (left.Count > 10 ? "\n..." : "")));
+    });
 
     private static ImageSource Icon(string name) =>
         new System.Windows.Media.Imaging.BitmapImage(new Uri($"pack://application:,,,/Assets/Toolbar/{name}.png"));

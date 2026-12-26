@@ -1979,6 +1979,23 @@ def stock_customer_tiles():
     im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     _E(d, 0.32, 0.08, 0.68, 0.44, "#F1C9A5", "#8A5A3A", 4); _G(d, [(0.14, 0.92), (0.20, 0.56), (0.80, 0.56), (0.86, 0.92)], "#2D7FD8", "#1A3A8A")
     finish(im, "ar_login.png", 32)
+    # The pictures in front of the other names there: login group, computer, computer group, functionality.
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    for dx, coat, edge in ((-0.18, "#D83A3A", "#7A1A1A"), (0.18, "#2D7FD8", "#1A3A8A")):
+        _E(d, 0.34 + dx, 0.14, 0.66 + dx, 0.46, "#F1C9A5", "#8A5A3A", 4)
+        _G(d, [(0.20 + dx, 0.92), (0.26 + dx, 0.56), (0.74 + dx, 0.56), (0.80 + dx, 0.92)], coat, edge)
+    finish(im, "ar_login_group.png", 32)
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    _R(d, 0.10, 0.14, 0.90, 0.68, "#4AA3E8", "#33506E", 6, 0.04); _R(d, 0.42, 0.68, 0.58, 0.80, "#8C9AA8"); _R(d, 0.26, 0.80, 0.74, 0.90, "#8C9AA8")
+    finish(im, "ar_computer.png", 32)
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    _R(d, 0.47, 0.34, 0.53, 0.60, "#55708C"); _R(d, 0.18, 0.54, 0.82, 0.60, "#55708C")
+    for x, y in ((0.34, 0.08), (0.04, 0.62), (0.64, 0.62)): _R(d, x, y, x + 0.32, y + 0.28, "#4AA3E8", "#33506E", 5, 0.03)
+    finish(im, "ar_computer_group.png", 32)
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    _R(d, 0.10, 0.08, 0.92, 0.92, "#2F62B4", "#1A3A8A", 5, 0.04)
+    _R(d, 0.36, 0.26, 0.46, 0.78, "#FFFFFF"); _R(d, 0.36, 0.26, 0.68, 0.36, "#FFFFFF"); _R(d, 0.36, 0.48, 0.62, 0.57, "#FFFFFF")
+    finish(im, "ar_functionality.png", 32)
     tree_folder()
     tree_object()
     return t

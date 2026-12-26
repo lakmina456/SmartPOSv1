@@ -2,6 +2,7 @@
 //   dotnet run --project tools/posting-probe -- <copy database name>
 // Each check compares three things: the store in memory, the tables, and a second store loaded from the tables (a restart).
 using System.Globalization;
+using System.IO;
 using Microsoft.Data.SqlClient;
 using SmartPOSv1.Infrastructure.Data;
 using SmartPOSv1.Models;
@@ -945,6 +946,96 @@ Check("Stock value: units no GRN accounts for take the last price", Added() == (
     Check("A list with no stored form is refused, not written as text", listRefused && Load().Table("loyalty_probe").Count == 1);
     foreach (var t in tables) store.Table(t).RemoveAll(r => r.Text(t == "purchase_orders" ? "PONumber" : t == "collections" ? "CollectionName" : "Name").StartsWith("PROBE"));
     store.PersistTables(tables);
+}
+
+// Access Rights: rules, groups and computers are saved, and the export files come back (E-136, D2-038).
+{
+    const string price = "Sales Invoice - Change Price", spot = "Sales Invoice - Spot Discount";
+    string Rights(StoreData s) => string.Join("\n",
+        s.LoginGroups.Order().Concat(s.Logins.Select(l => $"{l.Name}>{l.Group}").Order()).Concat(s.ComputerGroups.Order()).Concat(s.Computers.Select(c => c.ToString()).Order())
+        .Concat(s.FunctionalityGroups.Select(g => $"{g.Name}:{string.Join(",", g.Members.Order())}").Order())
+        .Concat(s.AccessRights.Select(r => $"{r.Login}|{r.LoginGroup}|{r.ComputerName}|{r.ComputerGroupName}|{r.FunctionalityName}|{r.FunctionalityGroupName}|{r.Access}").Order()));
+    bool Kept(StoreData s) => Rights(s) == Rights(Load());
+    bool Denied(Action action) { try { action(); return false; } catch (InvalidOperationException) { return true; } }
+    var folder = Directory.CreateTempSubdirectory("smartpos-probe-").FullName;
+    var (template, data, atStart) = (Path.Combine(folder, "a.SPART"), Path.Combine(folder, "a.SPARD"), Path.Combine(folder, "start.SPARD"));
+    AccessRightsFile.Save(store, atStart, withData: true);
+    var startRights = Rights(store);
+
+    store.SaveEmployee(new Employee { Code = "PROBE1", FirstName = "Probe", UserName = "probe1", Designation = "Cashier" }, isNew: true, "");
+    store.AddAccessGroup(AccessGroupKind.Login, "PROBE staff");
+    store.SetLoginGroup("probe1", "PROBE staff", bySuperUser: false);
+    store.AddAccessGroup(AccessGroupKind.Computer, "PROBE tills");
+    store.AddComputer(new AccessComputer("PROBE-PC", "", "Till", "10.0.0.5"));
+    store.SetComputerGroup("PROBE-PC", "PROBE tills");
+    store.AddAccessGroup(AccessGroupKind.Functionality, "PROBE prices");
+    store.AddToFunctionalityGroup("PROBE prices", [price, spot]);
+    Check("Access: groups, computer and login group saved", Kept(store) && Load().Logins.Single(l => l.Name == "probe1").Group == "PROBE staff");
+    Check("Access: no rule allows", store.IsAllowed("probe1", "PROBE-PC", spot));
+    store.SetAccessRight("", "PROBE staff", "", "", "", "PROBE prices", false);
+    Check("Access: a functionality group denied to a login group", !store.IsAllowed("probe1", "PROBE-PC", spot) && !store.IsAllowed("probe1", "", price) && store.IsAllowed("probe1", "", "GRN - Add"));
+    store.SetAccessRight("probe1", "", "", "", spot, "", true);
+    Check("Access: the login's own rule wins", store.IsAllowed("probe1", "PROBE-PC", spot) && !store.IsAllowed("probe1", "", price));
+    var forComputer = store.SetAccessRight("", "", "", "PROBE tills", "GRN - Add", "", false);
+    Check("Access: a rule for a computer group only", !store.IsAllowed("probe1", "PROBE-PC", "GRN - Add") && store.IsAllowed("probe1", "OTHER", "GRN - Add") && Kept(store));
+    store.RemoveAccessRight(forComputer);
+    Check("Access: a removed rule stays away after a restart", Load().AccessRights.All(r => r.FunctionalityName != "GRN - Add") && Kept(store));
+    Check("Access: Admin cannot be restricted, Administrators cannot go",
+        Denied(() => store.SetAccessRight("Admin", "", "", "", price, "", false)) && Denied(() => store.DeleteAccessGroup(AccessGroupKind.Login, "Administrators"))
+        && Denied(() => store.SetLoginGroup("probe1", "Administrators", bySuperUser: false)) && Denied(() => store.SetLoginGroup("Admin", "PROBE staff", bySuperUser: true))
+        && Denied(() => store.AddAccessGroup(AccessGroupKind.Login, "probe STAFF")) && Kept(store));
+    var probeEmployee = store.Employees.Single(e => e.Code == "PROBE1");
+    store.SaveEmployee(probeEmployee, isNew: false, probeEmployee.Name, "Cashier");
+    Check("Access: saving the employee keeps the login group", store.Logins.Single(l => l.Name == "probe1").Group == "PROBE staff" && Kept(store));
+
+    AccessRightsFile.Save(store, template, withData: false);
+    AccessRightsFile.Save(store, data, withData: true);
+    Check("Export: no password or hash in the files", store.Employees.Where(e => e.PasswordHash.Length > 0).All(e => !File.ReadAllText(data).Contains(e.PasswordHash))
+        && !File.ReadAllText(template).Contains("probe1") && !File.ReadAllText(template).Contains("PROBE-PC"));
+    var withProbe = Rights(store);
+    var admins = store.Logins.Count(l => l.Group == "Administrators");
+    store.ImportAccessRights(AccessRightsFile.Load(template, withData: false), reset: true, bySuperUser: true);
+    Check("Reset and import template: groups only", store.AccessRights.Count == 0 && store.LoginGroups.Contains("PROBE staff") && store.Logins.Single(l => l.Name == "probe1").Group == ""
+        && store.FunctionalityGroups.Single(g => g.Name == "PROBE prices").Members.Count == 2 && store.Logins.Count(l => l.Group == "Administrators") == admins && Kept(store));
+    var leftOut = store.ImportAccessRights(AccessRightsFile.Load(data, withData: true), reset: false, bySuperUser: true);
+    Check("Import data: all back", leftOut.Count == 0 && Rights(store) == withProbe && Kept(store));
+    store.ImportAccessRights(AccessRightsFile.Load(data, withData: true), reset: false, bySuperUser: true);
+    Check("Import data twice: nothing doubled", Rights(store) == withProbe && Kept(store));
+
+    // Bad files change nothing.
+    var bad = Path.Combine(folder, "bad.SPARD");
+    var text = File.ReadAllText(data);
+    var badFiles = new[] { "", "{", "null", "[]", "{}", text[..(text.Length / 2)], text.Replace("\"PROBE staff\"", "null"), text.Replace("\"Rules\": [", "\"Rules\": [ null,"), text.Replace("\"Version\": 1", "\"Version\": 9"), File.ReadAllText(template) };
+    Check("Import: damaged, newer and wrong files are refused", badFiles.All(t => { File.WriteAllText(bad, t); return Denied(() => AccessRightsFile.Load(bad, withData: true)); }) && Rights(store) == withProbe);
+    File.WriteAllText(bad, text.Replace("\"Name\": \"probe1\",\r\n      \"Group\": \"PROBE staff\"", "\"Name\": \"probe1\",\r\n      \"Group\": \"Administrators\"")
+        .Replace("\"Login\": \"probe1\"", "\"Login\": \"nobody\"").Replace("\"Name\": \"Admin\"", "\"Name\": \"ADMIN\""));
+    var leftOut2 = store.ImportAccessRights(AccessRightsFile.Load(bad, withData: true), reset: false, bySuperUser: false);
+    Check("Import: no new administrator, a rule of an unknown login is left out", leftOut2.Contains("login probe1") && leftOut2.Contains($"rule {spot}") && Rights(store) == withProbe && Kept(store));
+
+    // A failure in the middle of the save.
+    Sql("CREATE TRIGGER dbo.trg_probe ON dbo.AccessRights AFTER INSERT AS THROW 50000, 'probe', 1");
+    var blocked = Denied(() => store.ImportAccessRights(AccessRightsFile.Load(data, withData: true), reset: true, bySuperUser: true));
+    var blockedRule = Denied(() => store.SetAccessRight("probe1", "", "", "", "GRN - Edit", "", false));
+    var blockedDelete = Denied(() => store.DeleteAccessGroup(AccessGroupKind.Functionality, "Sales"));
+    Sql("DROP TRIGGER dbo.trg_probe");
+    Check("Access: a failed save changes nothing", blocked && blockedRule && blockedDelete && Rights(store) == withProbe && Kept(store));
+    store.ImportAccessRights(AccessRightsFile.Load(data, withData: true), reset: true, bySuperUser: true);
+    Check("Reset and import data: all back", Rights(store) == withProbe && Kept(store));
+
+    store.RenameAccessGroup(AccessGroupKind.Login, "PROBE staff", "PROBE team");
+    store.RenameAccessGroup(AccessGroupKind.Functionality, "PROBE prices", "PROBE cost");
+    Check("Access: a renamed group keeps its logins and rules", !store.IsAllowed("probe1", "", price) && Kept(store));
+    probeEmployee.UserName = "probe2";
+    store.SaveEmployee(probeEmployee, isNew: false, probeEmployee.Name, "Cashier");
+    Check("Access: rules follow a renamed login", store.AccessRights.Any(r => r.Login == "probe2") && store.AccessRights.All(r => r.Login != "probe1") && Kept(store));
+    var groupRules = store.AccessRights.Count(r => r.Login.Length == 0);
+    store.DeleteEmployee(probeEmployee);
+    Check("Access: deleting an employee takes only that login's rules", store.AccessRights.Count(r => r.Login.Length == 0) == groupRules && store.AccessRights.All(r => r.Login != "probe2")
+        && Load().Employees.All(e => e.Code != "PROBE1") && Kept(store));
+    store.DeleteComputer("PROBE-PC");
+    store.ImportAccessRights(AccessRightsFile.Load(atStart, withData: true), reset: true, bySuperUser: true);
+    Check("Access: back as at the start", Rights(store) == startRights && Kept(store));
+    Directory.Delete(folder, recursive: true);
 }
 
 Console.WriteLine(failures == 0 ? "ALL PASS" : $"{failures} FAILED");

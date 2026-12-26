@@ -43,16 +43,6 @@ public sealed partial class StoreData
     public List<string> Designations { get; } = ["Manager", "Cashier", "Store Keeper", "Sales Assistant", "Accountant"];
     public List<string> WorkShifts { get; } = ["Morning (8 AM - 4 PM)", "Evening (2 PM - 10 PM)", "Full Day (9 AM - 6 PM)"];
 
-    // ---- Access rights (0096) ----
-    public List<string> LoginGroups { get; } = ["Administrators", "Cashiers", "Store Keepers"];
-    public List<LoginAccount> Logins { get; } = [];
-    public List<string> ComputerGroups { get; } = ["Counters", "Back Office"];
-    public List<(string Name, string Group)> Computers { get; } =
-        [("COUNTER-PC-01", "Counters"), ("COUNTER-PC-02", "Counters"), ("BACKOFFICE-PC", "Back Office")];
-    public List<string> FunctionalityGroups { get; } = ["Sales", "Purchases", "Stock", "Cash", "Masters", "Set-Up"];
-    public List<(string Name, string Group)> Functionalities { get; } = BuildFunctionalities();
-    public List<AccessRight> AccessRights { get; } = [];
-
     // ================= Warehouses =================
 
     public Warehouse DefaultWarehouseOf(BusinessLocation location) =>
@@ -534,8 +524,11 @@ public sealed partial class StoreData
     public string NextEmployeeCode() =>
         $"E{Employees.Select(e => int.TryParse(e.Code.TrimStart('E'), out var n) ? n : 0).DefaultIfEmpty(0).Max() + 1:00000}";
 
-    /// <summary>Adds or updates an employee. A user name gives the employee a login (Access Rights > Logins).</summary>
-    public void SaveEmployee(Employee employee, bool isNew, string oldName)
+    /// <summary>
+    /// Adds or updates an employee. A user name gives the employee a login (Access Rights > Logins). The designation picks
+    /// the login group of a new login; an old login keeps the group given in Access Rights until the designation changes.
+    /// </summary>
+    public void SaveEmployee(Employee employee, bool isNew, string oldName, string? oldDesignation = null)
     {
         if (employee.FirstName.Trim().Length == 0) throw new InvalidOperationException("First Name cannot be empty.");
         if (Employees.Any(e => e != employee && e.Code.Equals(employee.Code, StringComparison.OrdinalIgnoreCase)))
@@ -544,52 +537,39 @@ public sealed partial class StoreData
             Logins.Any(l => l.Name.Equals(employee.UserName, StringComparison.OrdinalIgnoreCase) && l.EmployeeCode != employee.Code))
             throw new InvalidOperationException($"User name {employee.UserName} is already used.");
         if (isNew) Employees.Add(employee);
+        var before = Logins.FirstOrDefault(l => l.EmployeeCode == employee.Code);
         Logins.RemoveAll(l => l.EmployeeCode == employee.Code);
         if (employee.UserName.Length > 0)
-            Logins.Add(new LoginAccount(employee.UserName, employee.Designation == "Manager" ? "Administrators"
-                : employee.Designation == "Store Keeper" ? "Store Keepers" : "Cashiers", employee.Code,
-                employee.IsActive, employee.UserName.Equals("Admin", StringComparison.OrdinalIgnoreCase)));
+        {
+            var isAdmin = SameName(employee.UserName, "Admin");
+            var group = employee.Designation == "Manager" || isAdmin ? Administrators
+                : employee.Designation == "Store Keeper" ? "Store Keepers" : "Cashiers";
+            if (before is not null && oldDesignation == employee.Designation) group = before.Group;
+            Logins.Add(new LoginAccount(employee.UserName, LoginGroups.Contains(group) ? group : "", employee.Code, employee.IsActive, isAdmin));
+        }
         if (!isNew && oldName != employee.Name)
             foreach (var d in StockDocuments.Where(d => d.Employee == oldName)) d.Employee = employee.Name;
         PersistEmployee(employee);
+        // The rules of a login follow its new name, and go when the login goes.
+        if (before is not null && !SameName(before.Name, employee.UserName) && AccessRights.Any(a => SameName(a.Login, before.Name)))
+            ChangeAccess(() =>
+            {
+                if (employee.UserName.Length == 0) AccessRights.RemoveAll(a => SameName(a.Login, before.Name));
+                foreach (var rule in AccessRights.Where(a => SameName(a.Login, before.Name))) rule.Login = employee.UserName;
+            });
     }
 
     public void DeleteEmployee(Employee employee)
     {
         if (Grns.Any(g => g.ReceivingEmployee == employee.Name) || StockDocuments.Any(d => d.Employee == employee.Name))
             throw new InvalidOperationException($"{employee.Name} is on GRNs or stock documents, so the employee cannot be deleted. Mark the employee inactive instead.");
-        Employees.Remove(employee);
-        Logins.RemoveAll(l => l.EmployeeCode == employee.Code);
-        AccessRights.RemoveAll(a => Logins.All(l => l.Name != a.Login) && a.Login != "Admin");
-        try { DatabaseSession.Current?.Users.DeleteEmployeeAsync(employee.Code).GetAwaiter().GetResult(); }
-        catch (Exception ex) { throw new InvalidOperationException("Could not delete the employee in the database.\n" + ex.Message, ex); }
-    }
-
-    // ================= Access rights (0096) =================
-
-    /// <summary>
-    /// Sets one rule: the login (or, with no login, the login group) may or may not use a functionality, on one
-    /// computer, a computer group or (both empty) every computer. A rule for the same who / where / what is replaced.
-    /// </summary>
-    public AccessRight SetAccessRight(string login, string loginGroup, string computer, string computerGroup, string functionality, bool allowed)
-    {
-        if (login.Length == 0 && loginGroup.Length == 0) throw new InvalidOperationException("Pick a login or a login group first.");
-        var group = Functionalities.FirstOrDefault(f => f.Name == functionality).Group
-                    ?? throw new InvalidOperationException($"There is no functionality named {functionality}.");
-        var rule = AccessRights.FirstOrDefault(a => a.Login == login && a.LoginGroup == (login.Length > 0 ? "" : loginGroup)
-            && a.ComputerName == computer && a.ComputerGroupName == (computer.Length > 0 ? "" : computerGroup) && a.FunctionalityName == functionality);
-        if (rule is null)
+        ChangeAccess(() =>
         {
-            rule = new AccessRight
-            {
-                Login = login, LoginGroup = login.Length > 0 ? "" : loginGroup, ComputerName = computer,
-                ComputerGroupName = computer.Length > 0 ? "" : computerGroup, FunctionalityName = functionality, FunctionalityGroupName = group,
-            };
-            AccessRights.Add(rule);
-        }
-        rule.Allowed = allowed;
-        PersistAccessRights();
-        return rule;
+            Employees.Remove(employee);
+            AccessRights.RemoveAll(a => Logins.Any(l => l.EmployeeCode == employee.Code && SameName(l.Name, a.Login)));
+            Logins.RemoveAll(l => l.EmployeeCode == employee.Code);
+            DatabaseSession.Current?.Users.DeleteEmployeeAsync(employee.Code).GetAwaiter().GetResult();
+        });
     }
 
     public void PersistEmployee(Employee employee)
@@ -597,7 +577,7 @@ public sealed partial class StoreData
         if (_seeding) return;
         var session = DatabaseSession.Current;
         if (session is null) return;
-        try { session.Users.UpsertEmployeeAsync(employee).GetAwaiter().GetResult(); }
+        try { session.Users.UpsertEmployeeAsync(employee, Logins.FirstOrDefault(l => l.EmployeeCode == employee.Code)?.Group ?? "").GetAwaiter().GetResult(); }
         catch (Exception ex) { throw new InvalidOperationException("Could not save the employee to the database.\n" + ex.Message, ex); }
     }
 
@@ -605,57 +585,6 @@ public sealed partial class StoreData
     public void PersistLocations()
     {
         PersistWarehouses();
-    }
-
-    private void PersistAccessRights()
-    {
-        if (_seeding) return;
-        var session = DatabaseSession.Current;
-        if (session is null) return;
-        try { session.Users.ReplaceAccessRightsAsync(AccessRights).GetAwaiter().GetResult(); }
-        catch (Exception ex) { throw new InvalidOperationException("Could not save access rights to the database.\n" + ex.Message, ex); }
-    }
-
-    /// <summary>
-    /// Whether a login may use a functionality on a computer. The most exact rule wins: the login's own rule before
-    /// its group's, and a rule for the computer before one for its group before one for every computer. With no rule
-    /// it is allowed.
-    /// </summary>
-    public bool IsAllowed(string login, string computer, string functionality)
-    {
-        var group = Logins.FirstOrDefault(l => l.Name.Equals(login, StringComparison.OrdinalIgnoreCase))?.Group ?? "";
-        var computerGroup = Computers.FirstOrDefault(c => c.Name == computer).Group ?? "";
-        int Score(AccessRight a) =>
-            (a.Login.Equals(login, StringComparison.OrdinalIgnoreCase) ? 8 : a.Login.Length == 0 && a.LoginGroup == group && group.Length > 0 ? 4 : -100)
-            + (a.ComputerName == computer && computer.Length > 0 ? 2 : a.ComputerName.Length == 0 && a.ComputerGroupName == computerGroup && computerGroup.Length > 0 ? 1
-               : a.ComputerName.Length == 0 && a.ComputerGroupName.Length == 0 ? 0 : -100);
-        return AccessRights.Where(a => a.FunctionalityName == functionality).Select(a => (Rule: a, Score: Score(a)))
-            .Where(x => x.Score >= 0).OrderByDescending(x => x.Score).Select(x => (bool?)x.Rule.Allowed).FirstOrDefault() ?? true;
-    }
-
-    private static List<(string Name, string Group)> BuildFunctionalities()
-    {
-        var list = new List<(string, string)>();
-        void Area(string group, string area, params string[] actions)
-        {
-            foreach (var action in actions) list.Add(($"{area} - {action}", group));
-        }
-        Area("Sales", "Sales Invoice", "Add", "View", "Cancel", "Delete", "Change Price", "Spot Discount");
-        Area("Sales", "Sales Return", "Add", "View", "Delete");
-        Area("Sales", "Receive Payment", "Add", "View");
-        Area("Purchases", "GRN", "Add", "View", "Edit", "Delete");
-        Area("Purchases", "Make Payment", "Add", "View", "Delete");
-        Area("Stock", "Manage Stock", "View", "Stock Correction");
-        Area("Stock", "Stock Transfer", "Add", "View", "Delete");
-        Area("Cash", "Cash Register", "Add", "Edit", "View Transactions", "Cash Transfer");
-        Area("Masters", "Item", "Add", "Edit", "Delete");
-        Area("Masters", "Customer", "Add", "Edit", "Delete");
-        Area("Masters", "Supplier", "Add", "Edit", "Delete");
-        Area("Masters", "Employee", "Add", "Edit", "Delete");
-        Area("Set-Up", "Business Location", "Add", "Edit");
-        Area("Set-Up", "Access Rights", "Change");
-        Area("Set-Up", "Database", "Backup", "Restore");
-        return list;
     }
 
     // ================= Sample data =================
@@ -704,7 +633,7 @@ public sealed partial class StoreData
         // One sample rule: cashiers cannot change prices on the bill (shown in red under Functionalities, as in 0096).
         AccessRights.Add(new AccessRight
         {
-            LoginGroup = "Cashiers", FunctionalityName = "Sales Invoice - Change Price", FunctionalityGroupName = "Sales", Allowed = false,
+            LoginGroup = "Cashiers", FunctionalityName = "Sales Invoice - Change Price", Allowed = false,
         });
     }
 

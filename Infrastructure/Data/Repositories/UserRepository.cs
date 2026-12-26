@@ -14,9 +14,11 @@ public interface IUserRepository
         IEnumerable<LoginAccount> logins,
         IEnumerable<AccessRight> rights,
         CancellationToken cancellationToken = default);
-    Task UpsertEmployeeAsync(Employee employee, CancellationToken cancellationToken = default);
+    Task UpsertEmployeeAsync(Employee employee, string loginGroup, CancellationToken cancellationToken = default);
     Task DeleteEmployeeAsync(string employeeCode, CancellationToken cancellationToken = default);
-    Task ReplaceAccessRightsAsync(IEnumerable<AccessRight> rights, CancellationToken cancellationToken = default);
+    /// <summary>Rewrites the login groups and the rules, and the group of each login.</summary>
+    Task SaveAccessAsync(IEnumerable<string> loginGroups, IEnumerable<LoginAccount> logins, IEnumerable<AccessRight> rights,
+        CancellationToken cancellationToken = default);
 }
 
 public sealed class UserRepository(IDbConnectionFactory factory) : IUserRepository
@@ -159,15 +161,7 @@ public sealed class UserRepository(IDbConnectionFactory factory) : IUserReposito
         await ExecAsync(uow, "DELETE FROM dbo.Employees", cancellationToken).ConfigureAwait(false);
         await ExecAsync(uow, "DELETE FROM dbo.LoginGroups", cancellationToken).ConfigureAwait(false);
 
-        foreach (var name in loginGroups.Distinct(StringComparer.OrdinalIgnoreCase))
-        {
-            await using var cmd = uow.Connection.CreateCommand();
-            cmd.Transaction = uow.Transaction;
-            cmd.CommandText = "INSERT INTO dbo.LoginGroups (Name) VALUES (@n)";
-            SqlUtil.Add(cmd, "@n", name);
-            cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
-            await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
-        }
+        await InsertLoginGroupsAsync(uow, loginGroups, cancellationToken).ConfigureAwait(false);
 
         foreach (var e in employees)
             await InsertEmployeeAsync(uow, e, cancellationToken).ConfigureAwait(false);
@@ -194,7 +188,7 @@ public sealed class UserRepository(IDbConnectionFactory factory) : IUserReposito
         await uow.CommitAsync(cancellationToken).ConfigureAwait(false);
     }
 
-    public async Task UpsertEmployeeAsync(Employee employee, CancellationToken cancellationToken = default)
+    public async Task UpsertEmployeeAsync(Employee employee, string loginGroup, CancellationToken cancellationToken = default)
     {
         await using var uow = await UnitOfWork.BeginAsync(factory, cancellationToken).ConfigureAwait(false);
         await using (var del = uow.Connection.CreateCommand())
@@ -208,8 +202,6 @@ public sealed class UserRepository(IDbConnectionFactory factory) : IUserReposito
         await InsertEmployeeAsync(uow, employee, cancellationToken).ConfigureAwait(false);
         if (employee.UserName.Length > 0)
         {
-            var group = employee.Designation == "Manager" ? "Administrators"
-                : employee.Designation == "Store Keeper" ? "Store Keepers" : "Cashiers";
             await using var cmd = uow.Connection.CreateCommand();
             cmd.Transaction = uow.Transaction;
             cmd.CommandText = """
@@ -219,7 +211,7 @@ public sealed class UserRepository(IDbConnectionFactory factory) : IUserReposito
             SqlUtil.Add(cmd, "@login", employee.UserName);
             SqlUtil.Add(cmd, "@hash", employee.PasswordHash);
             SqlUtil.Add(cmd, "@super", string.Equals(employee.UserName, "Admin", StringComparison.OrdinalIgnoreCase));
-            SqlUtil.Add(cmd, "@group", group);
+            SqlUtil.Add(cmd, "@group", loginGroup);
             SqlUtil.Add(cmd, "@code", employee.Code);
             cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
             await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
@@ -229,21 +221,51 @@ public sealed class UserRepository(IDbConnectionFactory factory) : IUserReposito
 
     public async Task DeleteEmployeeAsync(string employeeCode, CancellationToken cancellationToken = default)
     {
-        await using var connection = await factory.CreateOpenConnectionAsync(cancellationToken).ConfigureAwait(false);
-        await using var cmd = connection.CreateCommand();
-        cmd.CommandText = "DELETE FROM dbo.Logins WHERE EmployeeCode = @code; DELETE FROM dbo.Employees WHERE EmployeeCode = @code";
-        SqlUtil.Add(cmd, "@code", employeeCode);
-        cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
-        await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+        await using var uow = await UnitOfWork.BeginAsync(factory, cancellationToken).ConfigureAwait(false);
+        await using (var cmd = uow.Connection.CreateCommand())
+        {
+            cmd.Transaction = uow.Transaction;
+            cmd.CommandText = "DELETE FROM dbo.Logins WHERE EmployeeCode = @code; DELETE FROM dbo.Employees WHERE EmployeeCode = @code";
+            SqlUtil.Add(cmd, "@code", employeeCode);
+            cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
+            await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+        }
+        await uow.CommitAsync(cancellationToken).ConfigureAwait(false);
     }
 
-    public async Task ReplaceAccessRightsAsync(IEnumerable<AccessRight> rights, CancellationToken cancellationToken = default)
+    public async Task SaveAccessAsync(IEnumerable<string> loginGroups, IEnumerable<LoginAccount> logins, IEnumerable<AccessRight> rights,
+        CancellationToken cancellationToken = default)
     {
         await using var uow = await UnitOfWork.BeginAsync(factory, cancellationToken).ConfigureAwait(false);
         await ExecAsync(uow, "DELETE FROM dbo.AccessRights", cancellationToken).ConfigureAwait(false);
+        await ExecAsync(uow, "DELETE FROM dbo.LoginGroups", cancellationToken).ConfigureAwait(false);
+        await InsertLoginGroupsAsync(uow, loginGroups, cancellationToken).ConfigureAwait(false);
+        foreach (var login in logins)
+        {
+            await using var cmd = uow.Connection.CreateCommand();
+            cmd.Transaction = uow.Transaction;
+            cmd.CommandText = "UPDATE dbo.Logins SET LoginGroupName = @group WHERE Login = @login AND LoginGroupName <> @group";
+            SqlUtil.Add(cmd, "@login", login.Name);
+            SqlUtil.Add(cmd, "@group", login.Group);
+            cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
+            await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+        }
         foreach (var a in rights)
             await InsertAccessRightAsync(uow, a, cancellationToken).ConfigureAwait(false);
         await uow.CommitAsync(cancellationToken).ConfigureAwait(false);
+    }
+
+    private async Task InsertLoginGroupsAsync(UnitOfWork uow, IEnumerable<string> loginGroups, CancellationToken cancellationToken)
+    {
+        foreach (var name in loginGroups.Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            await using var cmd = uow.Connection.CreateCommand();
+            cmd.Transaction = uow.Transaction;
+            cmd.CommandText = "INSERT INTO dbo.LoginGroups (Name) VALUES (@n)";
+            SqlUtil.Add(cmd, "@n", name);
+            cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
+            await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+        }
     }
 
     private async Task InsertEmployeeAsync(UnitOfWork uow, Employee e, CancellationToken cancellationToken)

@@ -112,6 +112,7 @@ public sealed partial class StoreData
         CardSlipStatus.Clear();
         foreach (var (k, v) in snapshot.CardSlipStatus) CardSlipStatus[k] = v;
         _hiddenSeeded = true;
+        LoadAccessRows();
         ItemUserFields.EnsureBuiltIn(this);
     }
 

@@ -32,8 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-135.
+Last updated: 2026-12-26, E-136.
 
+- **Access Rights is saved and can be exported and imported (E-136):** change rules, groups and computers only through `Services/StoreData.AccessRights.cs`. D2-038 is BUILT_UNPROVEN. Only four functions ask `LoginService.CanUse`; see Open work.
 - **Item picker, Access Rights, Category Manager and Tax Manager size their columns (E-135):** the item picker's filter panel holds a real category tree now. Left of LIVE-G07: see Open work.
 - **Select Company filters the statements (E-134):** postings by their business location, stock by the location of its warehouse; an empty box is every company. D2-066 stays BUILT_UNPROVEN, because the original's company filter was not run. The working database has sample stock in two warehouses that are not in the warehouse list (Nugegoda, Maharagama, 70 units); it counts for the first location's company.
 - **Items, GRN, Manage Stock, Sales Invoice Manager and Sales Return Manager size their columns (E-133):** `AutoGrid`, with `AutoGrid.PickColumns` for Show / Hide Columns. `GridAutoSize` has a short way for lists over 60 rows (5,000 rows in 0.3 s instead of 13 s); keep it when you change the sizer. LIVE-G07 still lacks: Batch Manager, item picker, Access Rights, report results, hidden modules' lists and small windows.
@@ -130,6 +131,8 @@ Last updated: 2026-12-26, E-135.
 
 ## Open work (update this block)
 
+- **Access Rights (E-136):** most functionalities are not enforced: `LoginService.CanUse` is asked for Change Price, Spot Discount, Set-Up and Access Rights only. Next: ask it in Items, GRN, Sales Invoice, Sales Return, Stock and Cash.
+  Then D2-037 (copy a functionality name with Alt + right-click, Paste), Allow / Block Access By Default, and a real Backup Database.
 - **Purchase Returns leftovers (E-109):** not built: Supplier Credit Note, Return Discount (%), Select Item label, the Purchase
   Return tile of Manage Stock. Not compared live: Adjust Pending GRN with a
   pending GRN, and a printed return.
@@ -260,6 +263,24 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-136  2026-12-26  Claude Code (Opus 5.6)  Access Rights: groups, rules, export and import are real and saved (D2-038)
+- **Original:** not started. Read from `13_Business_Location_Employees/0096` and the tutorials D082, D285, D296, D393, D422, D439 (pictures of the pages, not only their text).
+- **Bugs found and fixed:** a removed rule was never saved and came back after a restart; deleting an employee deleted every rule of the login groups; rules of a renamed login were lost; computers and the computer and functionality
+  groups were fixed sample lists; saving an employee put the login back into the group of its designation; two export tiles had each other's names.
+- **Done:** `Services/StoreData.AccessRights.cs` holds it all. `ChangeAccess` saves in one transaction and puts memory back on failure. Computers, computer groups and functionality groups are rows of the Set-Up table `access_groups`;
+  login groups, logins and rules keep their own tables. The page has trees with members, Create New Group, Create New Computer, Rename, Delete, drag and drop, and the rule menu Allow / Do Not Allow Access and Remove This Access Rule.
+  The list shows every rule (it used to be filtered by what is picked), Access is 1 or 0.
+- **Export / import (`Services/AccessRightsFile.cs`):** `ACCESSRIGHTS.SPART` (template: groups) and `ACCESSRIGHTS.SPARD` (data: also login groups of logins, computers, rules), JSON, never a password. A file is checked whole before anything
+  changes. Unknown logins and functionalities are left out and named in the message. Reset keeps Administrators and its logins.
+- **Rules of our own, for safety (not seen in the original):** the Admin login cannot be restricted or moved (D439 says so for the original's super user); only an administrator can change who the administrators are, also through an
+  import, or change an administrator's password; every change needs "Access Rights - Change". The exact rule wins over its group, and at the same level Deny wins.
+- **Checked on database copies:** build 0/0; posting probe ALL PASS with 20 new access checks (restart, failed save, ten damaged or wrong files, import twice). On screen: groups, computer with a bad IP address, rule menu, Delete key, both
+  exports, reset and import, wrong file, rename, delete, restart. The drop rules were run in memory without a mouse. No new line in error.log. Pictures and files in `live_parity/D2-038/`. Copies dropped, connection.json put back.
+- **Not checked:** dragging with a real mouse; the original's own files (SmartPOS does not read them); saving an employee on screen after a group change (the probe covers it); the reset and import of data on screen (the probe covers it).
+- **Not built:** Paste, Allow / Block Access By Default (they say so) and Alt + right-click to copy a functionality name (D2-037, stays OPEN); the original's Password pane protects functionalities with a password, ours sets login passwords.
+  "Yes" in the backup question still says that the backup is not built. Only Change Price, Spot Discount, opening Set-Up and Access Rights changes obey the rules today; the other functionalities can be set but nothing asks for them.
+- **Note:** commit `25825fc3` ("... E-133") holds only build output and has no entry here; it was not made in this session.
 
 ### E-135  2026-12-26  Claude Code (Opus 5.6)  Item picker, Access Rights, Category and Tax Manager size their columns (LIVE-G07, part)
 - **Original:** not started. Read from `07_Items/0055`, `07_Items/0056` and `13_Business_Location_Employees/0096`.

@@ -247,7 +247,7 @@ public sealed class EmployeeManagerView : RecordManagerView
         ]) { Owner = Owner };
         if (form.ShowDialog() != true || readOnly) return;
 
-        var oldName = e?.Name ?? "";
+        var (oldName, oldDesignation) = (e?.Name ?? "", e?.Designation);
         var target = e ?? new Employee { Code = form.Text("code") };
         target.FirstName = form.Text("first");
         target.MiddleName = form.Text("middle");
@@ -289,7 +289,7 @@ public sealed class EmployeeManagerView : RecordManagerView
         target.MaximumSpotDiscountPercent = target.HasLimitedSpotDiscount ? form["maxSpot"].Number : 0;
         target.Qualification = qualification;
         // The form has already checked the code, the first name and the user name, so SaveEmployee does not refuse here.
-        Store.SaveEmployee(target, isNew, oldName);
+        Store.SaveEmployee(target, isNew, oldName, oldDesignation);
         if (!LoadRows().Contains(target)) ResetFilters();
         if (!target.IsActive && _active.IsChecked == true) _inactive.IsChecked = true;
         Reload(target);
