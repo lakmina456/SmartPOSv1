@@ -137,6 +137,8 @@ public partial class ItemManagerView : UserControl, ISetUpPage
         PictureList.ItemsSource = rows;
         // Newest items stay on top (0058); a header click sorts as the user asks.
         foreach (var column in ItemGrid.Columns) column.SortDirection = null;
+        if (rows.Select(p => p.Name).SequenceEqual(rows.Select(p => p.Name).Order(StringComparer.OrdinalIgnoreCase)))
+            ItemNameColumn.SortDirection = System.ComponentModel.ListSortDirection.Ascending;
         var select = keep is null ? null : rows.FirstOrDefault(p => p.Code == keep.Code);
         ItemGrid.SelectedItem = select ?? rows.FirstOrDefault();
         PictureList.SelectedItem = ItemGrid.SelectedItem;

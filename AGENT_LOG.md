@@ -32,10 +32,11 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-120.
+Last updated: 2026-12-26, E-121.
 
 - **All trees have the original's classic look (E-119):** `WinTree` with a replaceable `TreeIcon`.
-- **The three drill downs go down to brand and type (E-120):** they share `Views/DrillTree.cs`. Next: LIVE-G05 and LIVE-G06 (date box, scroll bar, sort arrow).
+- **The three drill downs go down to brand and type (E-120):** they share `Views/DrillTree.cs`.
+- **Date box, thin scroll bar and sort arrow are the original's everywhere but on the billing screen (E-121).** Next: the New GRN layout fault in Open work.
 
 - **Plain buttons, check boxes and radio buttons have the original's Windows 11 look (E-118):** one template and two unkeyed styles in `Themes/Theme.xaml`; the main billing screen did not change.
 
@@ -130,6 +131,7 @@ Last updated: 2026-12-26, E-120.
 - **Accounts (after E-108):** Not built: card and coupon commission, exchange, opening balances, the account
   group filter of Financial Accounts. D2-065 to D2-093 are not proven row by row yet.
 
+- **New GRN is laid out wrong when maximized (E-121):** blank band on top, no line area. Cause: `DialogBase.FitToScreen` wraps maximized windows in a Viewbox.
 - **Trees (E-119, E-120):** the type level of Stock and Sales Invoice Quantity Drill Down is not confirmed in the original. The tree
   pane of Stock Transactions is not restyled (the original's picture shows it empty). Access Rights > Functionalities is a list without
   the original's dotted lines.
@@ -251,6 +253,22 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-121  2026-12-26  Claude Code (Opus 5.6)  Date box, scroll bar, sort arrow (LIVE-G05, LIVE-G06)
+- **Original:** not started. Measured on saved pictures; the mouse, focus and disabled states come from the Windows theme parts drawn off-screen.
+  Evidence and numbers: `live_parity/LIVE-G05-G06/`.
+- **Done, all in `Themes/Theme.xaml`:** `HdDatePicker` has its own template and is now also the look of every `DatePicker` without a style; an unkeyed
+  `ScrollBar` style; the sort arrow moved from `AutoGridHeader` to `HdGridHeader`, so every grid has it; `HdGrid` has a template in which the vertical
+  bar runs up beside the headers. The main billing screen is locked: its grid uses the new base style `BillingGrid` and its window keeps the old scroll bars.
+  The item list shows the arrow on Item Name only while its rows are in name order (new items come first, 0058).
+- **Checked on a database copy:** build 0/0. The billing screen (empty, three lines, tax details) equals the previous build pixel for pixel except the blinking
+  caret. Looked at Items, GRN, Manage Stock, Stock Drill Down, Held Invoice and New GRN. Item list scrolled to its end in both directions, GRN sorted by a header,
+  calendar opened, a typed date taken. The resting scroll bar equals the Windows part exactly; under the mouse the arrows differ by a few edge pixels.
+- **Not checked:** the real mouse (hover, dragging the thumb, a click on the calendar button): the hover look was only drawn off-screen. A billing list long enough
+  to scroll. The other windows with a date box or a grid were not opened. The drop-down calendar is still WPF's.
+- **Found, not caused by this and not fixed:** New GRN opens with a blank band on top and no room for its lines; the previous build does the same. A maximized
+  window is a few pixels larger than the work area, so `DialogBase.FitToScreen` puts it in a Viewbox. Sales Invoice Manager and Invoice Details are also maximized
+  `DialogBase` windows and may suffer from it (not looked at).
 
 ### E-120  2026-12-26  Claude Code (Opus 5.6)  Brand and type levels in two drill downs
 - **Original:** not started. The tree All > Category > ufBrand > ufType, and the empty list under a type, were seen live only in Daily Sales Drill Down

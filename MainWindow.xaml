@@ -7,6 +7,10 @@
         Background="{StaticResource WindowBrush}" FontFamily="{StaticResource UiFont}" FontSize="12"
         Foreground="{StaticResource TextBrush}" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display"
         PreviewKeyDown="Window_PreviewKeyDown">
+    <Window.Resources>
+        <!-- This screen's look is locked: it keeps the scroll bars it was approved with. -->
+        <Style TargetType="ScrollBar"/>
+    </Window.Resources>
 
     <Grid Margin="3,3,3,3">
         <Grid.ColumnDefinitions>
@@ -241,7 +245,7 @@
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <DataGrid x:Name="InvoiceGrid" Style="{StaticResource HdGrid}" ItemsSource="{Binding Lines}"
+            <DataGrid x:Name="InvoiceGrid" Style="{StaticResource BillingGrid}" ItemsSource="{Binding Lines}"
                       SelectedItem="{Binding SelectedLine}" FontSize="22" RowHeight="32"
                       ColumnHeaderHeight="58">
                 <DataGrid.Columns>

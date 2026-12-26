@@ -74,7 +74,6 @@ public sealed class EditDocumentNumberDateWindow : DialogBase
         _datePicker = new DatePicker
         {
             SelectedDate = date.Date,
-            Height = 24,
             Margin = new Thickness(0, 2, 6, 2),
             IsEnabled = false,
         };

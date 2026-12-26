@@ -296,7 +296,7 @@
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
-                        <DataGridTextColumn Header="Item Name" Width="119" Binding="{Binding Name}" SortMemberPath="Name" SortDirection="Ascending" ElementStyle="{StaticResource ItemCell}"/>
+                        <DataGridTextColumn x:Name="ItemNameColumn" Header="Item Name" Width="119" Binding="{Binding Name}" SortMemberPath="Name" ElementStyle="{StaticResource ItemCell}"/>
                         <DataGridTextColumn Header="Barcode" Width="114" Binding="{Binding Barcode}" ElementStyle="{StaticResource ItemCell}"/>
                         <DataGridTextColumn Header="Search Code" Width="131" Binding="{Binding SearchCode}" ElementStyle="{StaticResource ItemCell}"/>
                         <DataGridTextColumn Header="MRP" Width="107" Binding="{Binding Mrp, StringFormat=N2}" ElementStyle="{StaticResource ItemNumberCell}"/>
