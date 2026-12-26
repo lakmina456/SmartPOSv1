@@ -599,16 +599,16 @@ public partial class SalesInvoiceManagerWindow : DialogBase
 
     private void Edit_Click(object sender, RoutedEventArgs e)
     {
-        if (!RequireInvoice("Please Select Invoice to Clone")) return;
+        if (!RequireInvoice("Please Select Invoice to Edit")) return;
         if (SelectedInvoice is not { } invoice) return;
-        if (invoice.IsCanceled)
+        if (_context.EditInBilling is null)
         {
-            MessageWindow.ShowInfo(this, Title, "A canceled invoice cannot be edited.");
+            MessageWindow.ShowInfo(this, Title, "Edit an invoice from the Sales Invoice Manager of the billing screen.");
             return;
         }
-        // UI shell: open details (same chrome as View). Full in-place edit comes with later billing load.
-        new InvoiceDetailsWindow(invoice, Store, _context.Register) { Owner = this }.ShowDialog();
-        Reload();
+        // The billing screen says why it cannot, or asks to hold or cancel a bill in progress first.
+        if (_context.EditInBilling(invoice)) Close();
+        else Reload();
     }
 
     private void ExportGrn_Click(object sender, RoutedEventArgs e)

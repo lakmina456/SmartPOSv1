@@ -31,6 +31,35 @@ public sealed partial class StoreData
         _openBill = json;
     }
 
+    /// <summary>Why a saved invoice cannot be edited (tutorial D496), or null when it can.</summary>
+    public string? EditRefusal(SavedInvoice invoice, BusinessLocation location)
+    {
+        if (!Invoices.Contains(invoice)) return $"Invoice {invoice.Number} no longer exists.";
+        if (invoice.IsCanceled) return "A canceled invoice cannot be edited.";
+        if (invoice.HasReturns) return $"Invoice {invoice.Number} has sales returns, so it cannot be edited.";
+        if (invoice.Payments.Any(p => p.ReceiptNumber.Length > 0))
+            return $"Payments were received against invoice {invoice.Number}, so it cannot be edited.";
+        if (HiddenTable(HiddenTables.CouponUsage).Any(r => r.Text("InvoiceNumber").Equals(invoice.Number, StringComparison.OrdinalIgnoreCase)))
+            return $"A coupon was used on invoice {invoice.Number}, so it cannot be edited.";
+        if (invoice.BusinessLocation.Length > 0 && invoice.BusinessLocation != location.ShopName)
+            return $"Invoice {invoice.Number} was made at {invoice.BusinessLocation}. Change the business location first.";
+        if (invoice.Charges != SalesCharges.None && !Settings.ApplyAdditionalCharges && !Settings.ApplyAdditionalTax)
+            return $"Invoice {invoice.Number} has additional charges. Switch them on in Invoice Settings to edit it.";
+        return null;
+    }
+
+    /// <summary>
+    /// Saves an edited invoice over the original, under its number: the original's money, stock, balances and account
+    /// entries are taken back and the new ones written in one transaction.
+    /// </summary>
+    public SavedInvoice ReplaceInvoice(SavedInvoice original, BusinessLocation location, Func<SavedInvoice> save) =>
+        Post("Sales Invoice - Delete", "Could not save the edited invoice.", () =>
+        {
+            if (EditRefusal(original, location) is { } why) throw new InvalidOperationException(why);
+            DeleteInvoiceCore(original);
+            return save();
+        }, original);
+
     /// <summary>
     /// Saves the billing screen's bill as a document and drops the unsaved copy in the same transaction, so a crash
     /// cannot bring back a bill that is already saved.

@@ -6,4 +6,4 @@ namespace SmartPOSv1.Models;
 /// invoice, the bill goes to the register of whoever is signed in.
 /// </summary>
 public sealed record OpenBill(IReadOnlyList<InvoiceLine> Lines, string Customer, string CustomerCode, string SalesExecutive,
-    SpotDiscount? InvoiceDiscount, string? Coupon, string HoldNote, int RemovedItems, string? Number = null, DateTime? Date = null);
+    SpotDiscount? InvoiceDiscount, string? Coupon, string HoldNote, int RemovedItems, string? Number = null, DateTime? Date = null, string? Editing = null);

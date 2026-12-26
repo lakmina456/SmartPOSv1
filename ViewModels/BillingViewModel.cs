@@ -131,10 +131,11 @@ public sealed class BillingViewModel : ObservableObject
     public int IdleLogoutMinutes => (int)_store.Settings.Number("gen.idle_minutes");
     private bool LoginTiedToRegister => LoginService.LoginTiedToRegister(_store, LoginName);
     public string CashRegister => _register.Name;
-    public string InvoiceNumber => _numberChosen ?? _store.PeekInvoiceNumber(Location);
-    public DateTime InvoiceDate => _dateChosen ?? DateTime.Today;
+    public string InvoiceNumber => _editing?.Number ?? _numberChosen ?? _store.PeekInvoiceNumber(Location);
+    public DateTime InvoiceDate => _dateChosen ?? _editing?.SavedAt.Date ?? DateTime.Today;
     /// <summary>When the bill is saved: now, or the chosen day at this time.</summary>
-    public DateTime SaleTime => InvoiceDate + DateTime.Now.TimeOfDay;
+    public DateTime SaleTime => _editing is { } original && InvoiceDate == original.SavedAt.Date
+        ? original.SavedAt : InvoiceDate + DateTime.Now.TimeOfDay;
     private string? _numberChosen;
     private DateTime? _dateChosen;
 
@@ -152,12 +153,14 @@ public sealed class BillingViewModel : ObservableObject
             RequestEntryFocus();
             return;
         }
-        if (chosen.FullNumber != number && _store.FindInvoice(chosen.FullNumber) is not null)
+        if (_editing is not null && chosen.FullNumber != number)
+            _dialogs.Info("Error", "The number of an invoice being edited cannot be changed.");
+        else if (chosen.FullNumber != number && _store.FindInvoice(chosen.FullNumber) is not null)
             _dialogs.Info("Error", $"Invoice number {chosen.FullNumber} already exists.");
         else
         {
-            _numberChosen = chosen.FullNumber == series ? null : chosen.FullNumber;
-            _dateChosen = chosen.Date == DateTime.Today ? null : chosen.Date;
+            _numberChosen = _editing is not null || chosen.FullNumber == series ? null : chosen.FullNumber;
+            _dateChosen = chosen.Date == (_editing?.SavedAt.Date ?? DateTime.Today) ? null : chosen.Date;
             KeepOpenBillSoon();
             RaiseNumberAndDateChanged();
         }
@@ -968,12 +971,55 @@ public sealed class BillingViewModel : ObservableObject
                 return !HasLines;
             },
             CloneToBilling = CloneInvoice,
+            EditInBilling = EditInvoice,
         };
         _dialogs.ShowSalesInvoiceManager(context);
         RequestEntryFocus();
     }
 
     /// <summary>Clone Invoice (Sales Invoice Manager): copies a saved invoice's items into a new bill.</summary>
+    // ================= Edit Sales Invoice (tutorial D496) =================
+
+    private SavedInvoice? _editing;
+
+    /// <summary>The invoice being edited, or null for a new bill.</summary>
+    public SavedInvoice? Editing => _editing;
+
+    /// <summary>Opens a saved invoice on the billing screen. Saving it with Pay Now replaces it under the same number.</summary>
+    private bool EditInvoice(SavedInvoice invoice)
+    {
+        if (!Allowed("Sales Invoice - Delete") || !Allowed("Sales Invoice - Add")) return false;
+        if (_store.EditRefusal(invoice, Location) is { } why)
+        {
+            _dialogs.Info("Error", why);
+            return false;
+        }
+        if (!EnsureNoInvoiceInProgress("Edit Sales Invoice")) return false;
+        _editing = invoice;
+        // The customer first: with no lines on the screen yet, picking them re-prices nothing.
+        if (invoice.CustomerInfo is { } customer) ApplyCustomer(customer);
+        else Customer = invoice.Customer;
+        foreach (var line in invoice.Lines) Lines.Add(line.Clone());
+        _invoiceDiscount = invoice.InvoiceDiscount > 0 ? new SpotDiscount(null, invoice.InvoiceDiscount, "") : null;
+        SalesExecutive = invoice.SalesExecutive;
+        HoldNote = invoice.HoldNote;
+        SelectedLine = Lines.LastOrDefault();
+        RaiseTotalsChanged();
+        RaiseNumberAndDateChanged();
+        SetStatus($"Editing invoice {invoice.Number}. Save it with Pay Now (F8), or cancel to leave it unchanged.");
+        return true;
+    }
+
+    /// <summary>An invoice being edited is saved only by Pay Now: says so and returns true.</summary>
+    private bool RefusedWhileEditing()
+    {
+        if (_editing is null) return false;
+        _dialogs.Info("Information",
+            $"Invoice {_editing.Number} is being edited. Save it with Pay Now, or cancel to leave it unchanged.");
+        RequestEntryFocus();
+        return true;
+    }
+
     private bool CloneInvoice(SavedInvoice invoice)
     {
         if (!EnsureNoInvoiceInProgress("Clone Invoice")) return false;
@@ -1180,6 +1226,7 @@ public sealed class BillingViewModel : ObservableObject
     private void HoldInvoice()
     {
         if (!Allowed("Held Invoice - Add")) return;
+        if (RefusedWhileEditing()) return;
         if (!HasLines)
         {
             Notify("There is no invoice in progress.");
@@ -1253,6 +1300,7 @@ public sealed class BillingViewModel : ObservableObject
     /// </summary>
     private void ExpressPay()
     {
+        if (RefusedWhileEditing()) return;
         if (!HasLines)
         {
             Notify("Invoice amount is zero.");
@@ -1311,9 +1359,10 @@ public sealed class BillingViewModel : ObservableObject
             }
             else if (vm.Result is { } result)
             {
-                if (TrySave(() => _store.EndOpenBill(() => _store.SavePaidInvoice(InvoiceNumber, Lines, InvoiceDiscountAmount,
-                        _customerInfo?.Name ?? Customer, _register, SaleTime, SalesExecutive, result.Tenders, result.Returnable,
-                        result.ReturnableAsAdvance, result.Note, result.Delivered, AppliedCoupon(), HoldNote, result.Charges)))
+                SavedInvoice Save() => _store.SavePaidInvoice(InvoiceNumber, Lines, InvoiceDiscountAmount,
+                    _customerInfo?.Name ?? Customer, _register, SaleTime, SalesExecutive, result.Tenders, result.Returnable,
+                    result.ReturnableAsAdvance, result.Note, result.Delivered, AppliedCoupon(), HoldNote, result.Charges);
+                if (TrySave(() => _store.EndOpenBill(() => _editing is { } original ? _store.ReplaceInvoice(original, Location, Save) : Save()))
                     is not { } invoice) return;
                 OnPropertyChanged(nameof(InvoiceNumber));
                 ClearInvoice();
@@ -1443,6 +1492,7 @@ public sealed class BillingViewModel : ObservableObject
         _removedItems = 0;
         _invoiceDiscount = null;
         _coupon = null;
+        _editing = null;
         (_numberChosen, _dateChosen) = (null, null);
         RaiseNumberAndDateChanged();
         SelectedLine = null;
@@ -1484,6 +1534,7 @@ public sealed class BillingViewModel : ObservableObject
     private void Estimate(string caption)
     {
         if (!Allowed("Estimate - Add")) return;
+        if (RefusedWhileEditing()) return;
         if (!HasLines) { Notify("There is no invoice in progress."); return; }
         var print = caption.Contains("Print", StringComparison.OrdinalIgnoreCase);
         if (TrySave(() => CommitEstimate(print)) is not { } estimate) return;
@@ -1581,7 +1632,7 @@ public sealed class BillingViewModel : ObservableObject
         {
             _store.KeepOpenBill(HasLines
                 ? new OpenBill(Lines, Customer, _customerInfo?.Code ?? "", SalesExecutive, _invoiceDiscount, _coupon, HoldNote, _removedItems,
-                    _numberChosen, _dateChosen)
+                    _numberChosen, _dateChosen, _editing?.Number)
                 : null);
         }
         catch (InvalidOperationException ex) { SetError(ex.Message); }
@@ -1601,6 +1652,8 @@ public sealed class BillingViewModel : ObservableObject
         _invoiceDiscount = bill.InvoiceDiscount;
         _coupon = bill.Coupon;
         _removedItems = bill.RemovedItems;
+        // An invoice deleted in the meantime is no longer edited: its items stay as a new bill.
+        _editing = bill.Editing is { } edited ? _store.FindInvoice(edited) : null;
         // A number that was used in the meantime is dropped: the series gives the next one.
         _numberChosen = bill.Number is { } number && _store.FindInvoice(number) is null ? number : null;
         _dateChosen = bill.Date;

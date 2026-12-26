@@ -32,7 +32,10 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-156.
+Last updated: 2026-12-27, E-158.
+
+- **Edit Sales Invoice (E-158):** save an edited bill only through `StoreData.ReplaceInvoice`. A new action that saves the screen bill must call `RefusedWhileEditing` or handle `Editing`.
+- **Wave-1 rows:** being checked one by one since E-157; see the entries.
 
 - **Unsaved bill (E-156):** stored per computer and restored at start. Save a screen bill only through `StoreData.EndOpenBill`.
 
@@ -286,6 +289,18 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-158  2026-12-27  Claude Code (Sonnet 5.6)  Wave-1 rows: Edit Sales Invoice was only a view
+- **Found:** the Edit tile of the Sales Invoice Manager opened the details screen and changed nothing (row D2-202, tutorial D496).
+- **Built:** Edit opens the invoice on the billing screen (number, date, customer, lines, discount, executive, hold note; Pay Now gets its note, delivery flag and charges). Pay Now saves it under the same number: `StoreData.ReplaceInvoice` takes back the old money, stock, balances and account entries and writes the new ones in one transaction. Hold, Express Pay and Estimate are refused while editing; Cancel leaves the invoice unchanged. It needs both the Add and Delete rights. Refused: canceled, with sales returns, with received payments, with a used coupon, made at another location, or with charges while charges are switched off. The unsaved bill keeps the edit through a restart.
+- **Checked (verified):** build 0 errors, 0 warnings; `tools/posting-probe` on a copy ALL PASS, 879 (failed save keeps the original; one invoice under the number; stock and register follow; same after restart; a replaced original is refused). On screen on a database copy: SP-I00011 edited from 421.00 to 476.00, same number and date, one record, debits equal credits, Express Pay refused, the screen empty afterwards and the next number back to SP-I00012.
+- **Not checked:** an edit of a credit, gift card or card invoice on screen; an edit that lowers a batch item's quantity; printing the edited invoice.
+- **Known limit:** a percentage spot discount comes back as the same amount, not as a percentage.
+
+### E-157  2026-12-27  Claude Code (Sonnet 5.6)  Wave-1 rows: chosen invoice number and date
+- **Built:** double-click on Invoice # or Date opens Edit Document Number And Date (row D2-201, tutorial D492). A used number is refused. A chosen number leaves the series where it is, and the series steps over numbers already taken. The look of the billing screen is unchanged.
+- **Checked (verified):** build 0 errors, 0 warnings; posting probe ALL PASS, 868.
+- **Not checked:** the double-click on screen (posted clicks do not reach WPF) and the box it opens.
 
 ### E-156  2026-12-26  Claude Code (Sonnet 5.6)  Remove the test item from the original; keep the unsaved bill
 - **Original, approved (verified):** Cancel Invoice, then Yes, removed the test item of E-155. A normal close asks "Do you want to close the application ?"; after Yes and a restart the bill is empty, invoice number still Hyp-I00013. It is closed. No Save, Delete or Post.

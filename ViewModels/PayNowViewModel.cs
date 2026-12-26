@@ -48,6 +48,14 @@ public sealed class PayNowViewModel : ObservableObject
         Payment.Customer = billing.CustomerInfo;
         Payment.GiftCardLookup = number => _store.CheckGiftCard(number) is var c ? (c.Ok, c.Message, c.Balance) : default;
         Payment.AvailableCredit = AvailableCreditLimit;
+        if (billing.Editing is { } original)
+        {
+            _note = original.Note;
+            _goodsDelivered = original.IsDelivered;
+            _freightText = original.Charges.Freight.ToString("0.00");
+            _packingText = original.Charges.Packing.ToString("0.00");
+            _additionalTax = TaxCatalog.All.FirstOrDefault(t => t.Name == original.Charges.AdditionalTaxName);
+        }
         Payment.Payable = Total;
         Payment.TotalsChanged += (_, _) =>
         {
@@ -77,7 +85,8 @@ public sealed class PayNowViewModel : ObservableObject
         {
             if (_dialogs.ShowTaxManager(_store, isPicker: true, _additionalTax?.Name) is { } tax) SetAdditionalTax(tax);
         });
-        if (ShowAdditionalTax) _additionalTax = TaxCatalog.Find(store.Settings.DefaultAdditionalTax);
+        // An edited invoice keeps its own additional tax, or none.
+        if (ShowAdditionalTax && billing.Editing is null) _additionalTax = TaxCatalog.Find(store.Settings.DefaultAdditionalTax);
         Payment.Payable = Total;
     }
 
@@ -200,6 +209,11 @@ public sealed class PayNowViewModel : ObservableObject
         if (!_billing.HasLines)
         {
             Error = "Invoice Quantity is zero.";
+            return false;
+        }
+        if (_billing.Editing is { } edited)
+        {
+            Error = $"Invoice {edited.Number} is being edited. Save it as an invoice.";
             return false;
         }
         if (Charges != SalesCharges.None)

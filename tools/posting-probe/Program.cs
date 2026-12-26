@@ -491,6 +491,35 @@ MustRollBack("Pay Now", store, "SetUpTableRows", () => PayNow());
     Check("Open bill: an emptied screen keeps nothing", Load().OpenBill is null);
 }
 
+{
+    // Edit Sales Invoice (E-158): the same number, with the old money, stock and entries taken back in the same transaction.
+    var edShop = store.Locations[0];
+    var edCode = Bill()[0].Product.Code;
+    // The catalog is asked each time: a stock move replaces the product object.
+    decimal EdStock() => catalog.FindByCode(edCode)!.Stock;
+    var (edStock0, edCash0, edNext0) = (EdStock(), drawer.Cash, InvoiceNo());
+    var edFirst = store.SaveInvoice(InvoiceNo(), Bill(), 0, buyer.Name, drawer, "Cash", DateTime.Now);
+    var (edStock1, edCash1) = (EdStock(), drawer.Cash);
+    List<InvoiceLine> EdDoubled() { var edLines = Bill(); edLines[0].Quantity *= 2; return edLines; }
+    SavedInvoice EdReplace(SavedInvoice of) => store.ReplaceInvoice(of, edShop,
+        () => store.SaveInvoice(of.Number, EdDoubled(), 0, buyer.Name, drawer, "Cash", of.SavedAt));
+    MustRollBack("Edit invoice", store, "InvoiceItems", () => EdReplace(edFirst));
+    Check("Edit invoice: a failed save keeps the original", ReferenceEquals(store.FindInvoice(edFirst.Number), edFirst)
+        && EdStock() == edStock1 && drawer.Cash == edCash1);
+    var edSecond = EdReplace(edFirst);
+    var edNumber = edFirst.Number;
+    Check("Edit invoice: one invoice under the same number", store.Invoices.Count(i => i.Number == edNumber) == 1
+        && ReferenceEquals(store.FindInvoice(edNumber), edSecond) && InvoiceNo() != edNext0);
+    Check("Edit invoice: stock follows the new quantity", EdStock() == edStock0 - edSecond.Lines.Where(l => l.Product.Code == edCode).Sum(l => l.Quantity),
+        $"      before {edStock0}, sold {edStock1}, edited {EdStock()}");
+    Check("Edit invoice: the register holds the new total only", drawer.Cash == edCash0 + edSecond.Total, $"      {edCash0} {edSecond.Total} {drawer.Cash}");
+    MatchesRestart("Edit invoice", store);
+    var edRefused = false;
+    try { EdReplace(edFirst); } catch (InvalidOperationException) { edRefused = true; }
+    Check("Edit invoice: a replaced original is refused", edRefused && drawer.Cash == edCash0 + edSecond.Total);
+    store.DeleteInvoice(edSecond);
+}
+
 var bill = store.HoldInvoice(Bill(), buyer.Name, "", drawer.Name, null, " Table No. 18 ");
 Check("Hold note: kept after a restart", Load().HeldInvoices.Single(h => h.HoldKey == bill.HoldKey).HoldNote == "Table No. 18");
 MatchesRestart("Hold invoice", store);

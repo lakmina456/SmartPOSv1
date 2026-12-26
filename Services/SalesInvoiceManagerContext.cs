@@ -18,6 +18,9 @@ public sealed class SalesInvoiceManagerContext(StoreData store, IReadOnlyList<He
     /// <summary>Snapshot of the bill being entered on the billing screen, or null when it is empty.</summary>
     public Func<HeldInvoice?>? InProgress { get; init; }
 
+    /// <summary>Edit Sales Invoice: opens the invoice on the billing screen. Null where there is no billing screen.</summary>
+    public Func<SavedInvoice, bool>? EditInBilling { get; init; }
+
     /// <summary>Mark In Progress Invoice As Held. Returns true when the bill was held.</summary>
     public Func<bool>? HoldInProgress { get; init; }
 
