@@ -24,7 +24,7 @@
             <TextBlock x:Name="QuantityText" Margin="20,0,0,0"/>
         </StackPanel>
         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,10,8">
-            <Button Content="OK (F8)" Style="{StaticResource GreenOkButton}" Width="84" Height="22" Margin="0,0,8,0" Click="Accept_Click"/>
+            <Button Content="OK" Style="{StaticResource GreenOkButton}" Width="84" Height="22" Margin="0,0,8,0" Click="Accept_Click"/>
             <Button Content="Cancel" Style="{StaticResource GreenOkButton}" Width="84" Height="22" IsCancel="True"/>
         </StackPanel>
         <DataGrid x:Name="LineGrid" Style="{StaticResource HdListGrid}" IsReadOnly="True" RowHeight="26" FontSize="11"

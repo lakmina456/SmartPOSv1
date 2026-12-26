@@ -1851,10 +1851,10 @@ internal static partial class SettingsLayouts
             F(K.Text, "", 312, 43, 200, 16, key: "lic.computer_id_view", def: "", sample: "computer_id", ro: true),
         ]),
         F(K.Button, "Apply", 518, 72, 75, 28, key: "lic.payroll", act: "license:Payroll Component"),
-        F(K.Label, "HDPayroll Component:", 15, 76, 206, 20, fg: "#494949"),
+        F(K.Label, "Payroll Component:", 15, 76, 206, 20, fg: "#494949"),
         F(K.Text, "", 227, 76, 284, 20, key: "lic.payroll", def: ""),
         F(K.Button, "Apply", 518, 120, 75, 28, key: "lic.crm", act: "license:CRM Component"),
-        F(K.Label, "HDCRM Component:", 15, 124, 206, 20, fg: "#494849"),
+        F(K.Label, "CRM Component:", 15, 124, 206, 20, fg: "#494849"),
         F(K.Text, "", 227, 124, 284, 20, key: "lic.crm", def: ""),
         F(K.Label, "", 15, 172, 10, 30),
     ]);

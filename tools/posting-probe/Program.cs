@@ -1727,5 +1727,27 @@ Check("Stock value: units no GRN accounts for take the last price", Added() == (
     MatchesRestart("Auto break", store);
 }
 
+// Add Invoice Item Note (tutorial D074) stays with its line, saved or not (E-169).
+{
+    store = Load(); catalog = store.Catalog;
+    drawer = store.FindRegister(drawer.Name)!;
+    var noteLines = Bill();
+    noteLines[0].Note = "Issued on special promotion";
+    var noted2 = store.SaveInvoice(InvoiceNo(), noteLines, 0, "", drawer, "Cash", DateTime.Now);
+    Check("Item note: kept with the saved line", Load().Invoices.First(i => i.Number == noted2.Number).Lines[0].Note == noteLines[0].Note);
+    var stored = SmartPOSv1.Infrastructure.Data.Repositories.InvoiceRepository.WriteOpenBill(
+        new OpenBill(noteLines, "", "", "", null, null, "", 0, null, null, null));
+    Check("Item note: kept with the unsaved bill",
+        SmartPOSv1.Infrastructure.Data.Repositories.InvoiceRepository.ReadOpenBill(catalog, stored).Lines[0].Note == noteLines[0].Note);
+    var file = Path.Combine(Path.GetTempPath(), "probe-invoice.csv");
+    var barcode = noteLines[0].Product.Barcode;
+    File.WriteAllText(file, $"Barcode,Quantity\n{barcode},3\nNOPE,1\n{barcode},x\n");
+    var errors = new List<string>();
+    var rows = ItemImport.ReadInvoiceRows(catalog, file, errors);
+    File.Delete(file);
+    Check("Invoice from file: good rows read, bad rows told", rows.Count == 1 && rows[0].Quantity == 3 && errors.Count == 2,
+        string.Join("; ", errors));
+}
+
 Console.WriteLine(failures == 0 ? "ALL PASS" : $"{failures} FAILED");
 return failures == 0 ? 0 : 1;

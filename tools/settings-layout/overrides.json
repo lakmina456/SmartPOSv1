@@ -398,8 +398,14 @@
     "licenses@227,76": {
       "key": "lic.payroll"
     },
+    "licenses@15,76": {
+      "text": "Payroll Component:"
+    },
     "licenses@227,124": {
       "key": "lic.crm"
+    },
+    "licenses@15,124": {
+      "text": "CRM Component:"
     },
     "licenses@518,72": {
       "key": "lic.payroll",

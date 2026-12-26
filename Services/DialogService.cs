@@ -195,6 +195,25 @@ public sealed class DialogService
         return ShowModal(dialog) == true ? dialog.Kept : null;
     }
 
+    /// <summary>The line's new note, or null when cancelled.</summary>
+    public string? ItemNote(StoreData store, InvoiceLine line)
+    {
+        var dialog = new ItemNoteWindow(store, line);
+        return ShowModal(dialog) == true ? dialog.Note : null;
+    }
+
+    /// <summary>The file for Create Invoice From Excel, or null when cancelled.</summary>
+    public string? PickInvoiceFile()
+    {
+        var dialog = new Microsoft.Win32.OpenFileDialog { Title = "Open", Filter = "Excel or text files (*.xlsx;*.xlsm;*.csv;*.txt)|*.xlsx;*.xlsm;*.csv;*.txt" };
+        return dialog.ShowDialog(Application.Current.MainWindow) == true ? dialog.FileName : null;
+    }
+
+    public void ShowAdditionalLicenses(StoreData store)
+    {
+        if (Application.Current.MainWindow is { } owner) Views.SettingsDialogs.Open(owner, store, "licenses");
+    }
+
     public void ShowInvoiceDetails(SavedInvoice invoice, StoreData store, CashRegisterInfo register)
     {
         if (store.May("Sales Invoice - View")) ShowModal(new InvoiceDetailsWindow(invoice, store, register));

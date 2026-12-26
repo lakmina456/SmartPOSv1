@@ -354,6 +354,28 @@ public sealed class ItemImport(ProductCatalog catalog, StoreData store, Business
     ];
 
     /// <summary>One GRN line read from the file. A blank (null) discount or price keeps the line's current value.</summary>
+    /// <summary>
+    /// Create Invoice From Excel (tutorial D292): the rows of a file with the columns Barcode and Quantity. A row whose
+    /// item or quantity cannot be read is told in <paramref name="errors"/> and left out.
+    /// </summary>
+    public static List<(Product Item, decimal Quantity)> ReadInvoiceRows(ProductCatalog catalog, string path, List<string> errors)
+    {
+        var rows = Read(path, out _);
+        var result = new List<(Product, decimal)>();
+        for (var i = 0; i < rows.Count; i++)
+        {
+            var barcode = rows[i].GetValueOrDefault(Key("Barcode"), "");
+            var text = rows[i].GetValueOrDefault(Key("Quantity"), "");
+            var item = barcode.Length > 0 ? catalog.FindByBarcode(barcode) ?? catalog.FindByCode(barcode) : null;
+            var read = decimal.TryParse(text, NumberStyles.Number, CultureInfo.CurrentCulture, out var quantity)
+                || decimal.TryParse(text, NumberStyles.Number, CultureInfo.InvariantCulture, out quantity);
+            if (item is null) errors.Add($"Row {i + 2}: no item has the barcode \"{barcode}\".");
+            else if (!read || quantity <= 0) errors.Add($"Row {i + 2}: Quantity \"{text}\" must be a number above zero.");
+            else result.Add((item, quantity));
+        }
+        return result;
+    }
+
     public sealed record GrnRow(int LineNo, Product Item, decimal Quantity, decimal? FreeQuantity, decimal? DiscountPercent, decimal? UnitPriceBeforeTax,
         decimal? SubTotalAfterTax, decimal? SalesPrice, decimal? Mrp, string BatchNumber, string ExpiryDate);
 

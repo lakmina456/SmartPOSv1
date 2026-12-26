@@ -63,6 +63,18 @@ public sealed class InvoiceLine : ObservableObject
         set { if (SetProperty(ref _discount, value)) OnAmountsChanged(); }
     }
 
+    private string _note = "";
+
+    /// <summary>Add Invoice Item Note (tutorial D074), or empty.</summary>
+    public string Note
+    {
+        get => _note;
+        set { if (SetProperty(ref _note, value)) OnPropertyChanged(nameof(NoteTip)); }
+    }
+
+    /// <summary>The note as the S No. cell's tooltip; null shows none.</summary>
+    public string? NoteTip => Note.Length > 0 ? Note : null;
+
     /// <summary>Why the manual discount was given (tutorial D005), or empty.</summary>
     public string DiscountNote { get; set; } = "";
 
@@ -151,7 +163,7 @@ public sealed class InvoiceLine : ObservableObject
     }
 
     public InvoiceLine Clone() =>
-        new(Product, Quantity) { UnitPrice = UnitPrice, Mrp = Mrp, Discount = Discount, BatchNo = BatchNo, ExpiryDate = ExpiryDate, CatalogPrice = CatalogPrice, TaxRateOverride = TaxRateOverride, TaxNameOverride = TaxNameOverride, Denominations = Denominations, DiscountNote = DiscountNote };
+        new(Product, Quantity) { UnitPrice = UnitPrice, Mrp = Mrp, Discount = Discount, BatchNo = BatchNo, ExpiryDate = ExpiryDate, CatalogPrice = CatalogPrice, TaxRateOverride = TaxRateOverride, TaxNameOverride = TaxNameOverride, Denominations = Denominations, DiscountNote = DiscountNote, Note = Note };
 
     private decimal RemoveTax(decimal amountWithTax) => Math.Round(amountWithTax / (1 + TaxRate / 100m), 2);
 

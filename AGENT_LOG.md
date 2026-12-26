@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-27, E-168.
+Last updated: 2026-12-27, E-169.
 
 - **Edit Sales Invoice (E-158):** save an edited bill only through `StoreData.ReplaceInvoice`. A new action that saves the screen bill must call `RefusedWhileEditing` or handle `Editing`.
 - **Bill of material (E-168):** stock of components moves only through `StoreData.RecordMakeBreak` and `CancelMakeBreak`.
@@ -290,6 +290,29 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-169  2026-12-27  Claude Code (Sonnet 5.6)  Tool strip: item note, invoice from Excel, licenses
+- **Goal:** wave-1 row D2-204: seven catalogue buttons of the billing tool strip did nothing.
+- **Done:**
+  - Add Invoice Item Note (tutorial D074): `Views/ItemNoteWindow`, `InvoiceLine.Note`, column
+    `InvoiceItems.ItemNote` (migration `0031_line_item_note.sql`), kept with the unsaved bill, shown as the
+    S No. cell's tooltip.
+  - Create Invoice From Excel (D292): columns Barcode and Quantity, read by `ItemImport.ReadInvoiceRows` (.xlsx,
+    .csv, '|' .txt). Bad rows are listed and left out.
+  - Additional Licenses opens the existing Settings window. Its two labels carried the original's brand names;
+    they now say "Payroll Component" and "CRM Component" (`tools/settings-layout/overrides.json`, generator rerun).
+  - Break Invoice Item (E-168) is now greyed when the selected line has no bill of material.
+  - OK buttons of the two E-168 windows no longer say "(F8)" (F8 still accepts).
+- **Checked (database copies, dropped afterwards):** build 0/0. Posting probe 940 ALL PASS (note saved and kept
+  with the unsaved bill; file rows read and refused). Screen: Excel file with a bad row gave the message and two
+  lines; note added and shown again; unsaved bill holds it; licenses window opens.
+- **Not checked:** the S No. tooltip on screen, Pick Message and Delete Note, an .xlsx file through the button, the
+  note on printed bills (not added to print layouts), the greyed Break button on screen.
+- **Gotchas:** `settings_gen.py` needs the screenshot folder as its argument on this PC
+  (`F:/HDPOS_Files/HDPOS_Investigation/screenshots/19_Settings_Deep`); `tools/settings-layout/__pycache__` is
+  tracked by git.
+- **Left over:** Add Money To Cash Register and Currency Calculator have no reference picture of their windows;
+  Apply Offer needs an offer engine, which SmartPOS does not have. They still say "not built yet".
 
 ### E-168  2026-12-27  Claude Code (Sonnet 5.6)  Bill of material: BOM Management, auto make, auto break, Break Invoice Item
 - **Goal:** wave-1 rows D2-181 (D152), D2-182 (D153) and D2-189 (D320). Only the HasBOM / Auto Make / Auto Break

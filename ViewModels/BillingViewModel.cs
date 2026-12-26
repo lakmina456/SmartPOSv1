@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
+using System.IO;
 using System.Media;
 using System.Text.Json;
 using System.Windows.Input;
@@ -514,7 +515,8 @@ public sealed class BillingViewModel : ObservableObject
     }
 
     /// <param name="batch">The batch that was scanned; null asks for one when the item needs it.</param>
-    private void AddProduct(Product product, ProductBatch? batch = null)
+    /// <param name="quantity">The quantity read from a file; null adds one and asks what the settings ask.</param>
+    private void AddProduct(Product product, ProductBatch? batch = null, decimal? quantity = null)
     {
         // Set-Up > Items: an inactive item, or one marked Not For Sale, cannot be billed (07_Items/0054 Item Attributes).
         if (!product.IsSellable)
@@ -572,7 +574,7 @@ public sealed class BillingViewModel : ObservableObject
         var line = _store.Settings.EveryItemOnNewLine || measure is not null ? null : Lines.FirstOrDefault(l => l.Product.Code == product.Code && l.BatchNo == batchNo && l.UnitPrice == price && l.Discount == 0);
         if (line is null)
         {
-            line = new InvoiceLine(product, measure?.Total ?? 1)
+            line = new InvoiceLine(product, measure?.Total ?? quantity ?? 1)
             {
                 BatchNo = batchNo,
                 ExpiryDate = batch?.ExpiryDate ?? product.ExpiryDate,
@@ -585,14 +587,14 @@ public sealed class BillingViewModel : ObservableObject
         }
         else
         {
-            line.Quantity += 1;
+            line.Quantity += quantity ?? 1;
         }
         SelectedLine = line;
 
         // Invoice Settings > Operations: ask for the quantity and the price of each added item; Cancel keeps the item as it was added.
         var settings = _store.Settings;
-        if (settings.AskQuantity && !product.UsesMeasuringDenomination) ChangeQuantity();
-        if (settings.AskPrice && _store.May("Sales Invoice - Change Price")) ChangePrice();
+        if (quantity is null && settings.AskQuantity && !product.UsesMeasuringDenomination) ChangeQuantity();
+        if (quantity is null && settings.AskPrice && _store.May("Sales Invoice - Change Price")) ChangePrice();
 
         // The three warnings of Invoice Settings > Warnings (19_Settings/0169).
         var stock = batch?.Stock ?? product.Stock;
@@ -894,6 +896,39 @@ public sealed class BillingViewModel : ObservableObject
         }
         RaiseTotalsChanged();
         SetStatus($"{name} broken into {kept.Count} item(s).");
+        RequestEntryFocus();
+    }
+
+    /// <summary>Create Invoice From Excel (tutorial D292): adds the file's items to the bill.</summary>
+    private void AddItemsFromFile()
+    {
+        if (_dialogs.PickInvoiceFile() is not { } path) return;
+        var errors = new List<string>();
+        List<(Product Item, decimal Quantity)> rows;
+        try
+        {
+            rows = ItemImport.ReadInvoiceRows(_catalog, path, errors);
+        }
+        catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException or System.Xml.XmlException)
+        {
+            Notify(ex.Message);
+            return;
+        }
+        foreach (var (item, quantity) in rows) AddProduct(item, quantity: quantity);
+        if (errors.Count > 0) Notify($"{errors.Count} row(s) were not added.\n" + string.Join("\n", errors.Take(10)));
+        else if (rows.Count == 0) Notify("The file has no rows.");
+        RequestEntryFocus();
+    }
+
+    /// <summary>Add Invoice Item Note (tutorial D074): a note on the selected line, shown on its S No.</summary>
+    private void AddItemNote()
+    {
+        if (SelectedLine is not { } line)
+        {
+            Notify("There is no item to add a note to.");
+            return;
+        }
+        if (_dialogs.ItemNote(_store, line) is { } note) line.Note = note;
         RequestEntryFocus();
     }
 
@@ -1258,7 +1293,11 @@ public sealed class BillingViewModel : ObservableObject
             "simple_price" => ChangePriceCommand,
             "purchase_history" => when(ShowPurchasePriceCommand, () => HasLines),
             "tax_structure" => new RelayCommand(ShowTaxStructure),
-            "break_item" => when(new RelayCommand(BreakInvoiceItem), () => HasLines),
+            "break_item" => when(new RelayCommand(BreakInvoiceItem),
+                () => SelectedLine is { } l && _store.ActiveBom(l.Product.Code).Lines.Count > 0),
+            "add_item_note" => new RelayCommand(AddItemNote),
+            "invoice_from_excel" => new RelayCommand(AddItemsFromFile),
+            "licenses" => new RelayCommand(() => _dialogs.ShowAdditionalLicenses(_store)),
             "edit_sales_tax" => when(new RelayCommand(EditSalesTax), () => HasLines),
             "change_sales_tax" => when(new RelayCommand(ChangeSalesTax), () => HasLines),
             "apply_coupon" => new RelayCommand(ApplyCoupon),

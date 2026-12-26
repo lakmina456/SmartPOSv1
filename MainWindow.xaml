@@ -252,7 +252,14 @@
                       SelectedItem="{Binding SelectedLine}" FontSize="22" RowHeight="32"
                       ColumnHeaderHeight="58">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="S No." Width="44" Binding="{Binding SerialNo}" ElementStyle="{StaticResource TextCell}"/>
+                    <DataGridTextColumn Header="S No." Width="44" Binding="{Binding SerialNo}" ElementStyle="{StaticResource TextCell}">
+                        <!-- Add Invoice Item Note shows the note here (tutorial D074 step 5). -->
+                        <DataGridTextColumn.CellStyle>
+                            <Style TargetType="DataGridCell" BasedOn="{StaticResource HdGridCell}">
+                                <Setter Property="ToolTip" Value="{Binding NoteTip}"/>
+                            </Style>
+                        </DataGridTextColumn.CellStyle>
+                    </DataGridTextColumn>
                     <DataGridTextColumn Header="Barcode" Width="181" Binding="{Binding Product.Code}" ElementStyle="{StaticResource TextCell}"/>
                     <DataGridTextColumn Header="Item Name" Width="*" MinWidth="200" Binding="{Binding Product.Name}" ElementStyle="{StaticResource TextCell}"/>
                     <DataGridTextColumn x:Name="DescriptionColumn" Header="Item Description" Width="200" Visibility="Collapsed"
