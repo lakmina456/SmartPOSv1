@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-125.
+Last updated: 2026-12-26, E-126.
 
 - **All trees have the original's classic look (E-119):** `WinTree` with a replaceable `TreeIcon`.
 - **The three drill downs go down to brand and type (E-120):** they share `Views/DrillTree.cs`.
@@ -252,6 +252,13 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-126  2026-12-26  Claude Code (Opus 5.6)  Daily Sales, Profit & Loss, statements and Stock Transactions sized as the original (LIVE-G07, part)
+- **Original:** not started. Read from `0165`, `0166`, `0150` and `0214`; both sets side by side in `live_parity/LIVE-G07/`.
+- **Done:** these four pages use `UseAutoColumns`, so no amount is cut (Opening Stock 89,639.00 read "9,639.00"). The two statement lists share the width equally and have the same
+  font. The filters of Daily Sales and the statements stand on the original's rows (location or company, then Time Range / From / To / View Details, then Total Amount).
+- **Checked on a database copy:** build 0/0; the four pages opened with rows and compared with the pictures. Copy dropped, connection.json put back.
+- **Not checked / not built:** the original's Profit & Loss has a further column after Total Purchase whose caption is cut in the picture ("Tot... Ret..."); Next Page on the new lists.
 
 ### E-125  2026-12-26  Claude Code (Opus 5.6)  Dates of the statements, Time Range on the Set-Up pages, FIFO stock value
 - **Original:** not started. Read from `20_SetUp_Page4/0213`, `0214`, `18_SetUp_Page3/0165` and the tutorials D197 / D212 (Balance Sheet and Trial Balance drill down).

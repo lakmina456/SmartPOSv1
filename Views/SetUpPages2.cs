@@ -847,16 +847,17 @@ public sealed class StockTransactionsView : RecordManagerView
         LeftPane.Child = pane;
         LeftPane.Visibility = Visibility.Visible;
 
-        AddColumn("Name", "Name", 85);
-        AddColumn("Barcode", "Barcode", 75);
-        AddColumn("Warehouse Name", "WarehouseName", 82);
-        AddColumn("Date", "Date", 95, format: "dd/MM/yyyy hh:mm tt");
-        AddColumn("Transaction Type", "TransactionType", 140);
-        AddColumn("Transaction Stock In", "StockIn", 125, CellKind.Number, "0.###");
-        AddColumn("Transaction Stock Out", "StockOut", 125, CellKind.Number, "0.###");
-        AddColumn("Batch Number", "BatchNumber", 100);
-        AddColumn("Expiry Date", "ExpiryDate", 95, format: "dd/MM/yyyy hh:mm tt");
-        AddColumn("Narration", "Narration", 260);
+        UseAutoColumns(
+            new AutoColumn("Name", "Name", FixedWidth: 115),
+            new AutoColumn("Barcode", "Barcode"),
+            new AutoColumn("Warehouse Name", "WarehouseName", HeaderOnly: true),
+            new AutoColumn("Date", "Date", "dd/MM/yyyy hh:mm tt", FixedWidth: 140, Sorted: ListSortDirection.Descending),
+            new AutoColumn("Transaction Type", "TransactionType"),
+            new AutoColumn("Transaction Stock In", "StockIn", "0.###"),
+            new AutoColumn("Transaction Stock Out", "StockOut", "0.###"),
+            new AutoColumn("Batch Number", "BatchNumber"),
+            new AutoColumn("Expiry Date", "ExpiryDate", "dd/MM/yyyy hh:mm tt", FixedWidth: 140),
+            new AutoColumn("Narration", "Narration"));
 
         var link = new System.Windows.Documents.Hyperlink(new System.Windows.Documents.Run("Next Page"));
         link.Click += (_, _) => { _pages++; Reload(Selected); };

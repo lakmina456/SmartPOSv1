@@ -275,25 +275,29 @@ public sealed class DailySalesView : RecordManagerView
         AddTile("st_drill_down", "Daily Sales Drill Down", (_, _) => OpenDrillDown());
         var row = AddFilterRow();
         (_location, _) = PageBits.LocationPicker(row, store, null, () => Reload());
-        _range = AddCheck(row, "Time Range", left: 4);
-        AddLabel(row, "From");
+        row = AddFilterRow();
+        _range = AddCheck(row, "Time Range", left: 14);
+        AddLabel(row, "From :", bold: true);
         _from = AddDate(row, DateTime.Today, 150);
-        AddLabel(row, "To", left: 6);
+        AddLabel(row, "To :", bold: true, left: 14);
         _to = AddDate(row, DateTime.Today, 150);
         DateTimeBox.BindRange(_range, _from, _to);
         PageBits.ViewDetails(row, () => Reload());
-        _total = new TextBlock { FontWeight = FontWeights.Bold, Foreground = new SolidColorBrush(Color.FromRgb(0x1E, 0x8B, 0x22)), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(14, 0, 0, 0) };
+        row = AddFilterRow();
+        AddLabel(row, "Total Amount :", left: 22);
+        _total = new TextBlock { Foreground = new SolidColorBrush(Color.FromRgb(0x1E, 0x8B, 0x22)), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6, 0, 0, 0) };
         row.Children.Add(_total);
-        AddColumn("Barcode", "Barcode", 90);
-        AddColumn("Item Name", "ItemName", 170);
-        AddColumn("Search Code", "SearchCode", 80);
-        AddColumn("Category", "Category", 100);
-        AddColumn("Sales Quantity", "SalesQuantity", 70, CellKind.Number, "0.###");
-        AddColumn("Sales Amount", "SalesAmount", 80, CellKind.Number, "N2");
-        AddColumn("Return Quantity", "ReturnQuantity", 70, CellKind.Number, "0.###");
-        AddColumn("Return Amount", "ReturnAmount", 80, CellKind.Number, "N2");
-        AddColumn("Total Amount", "TotalAmount", 80, CellKind.Number, "N2");
-        AddColumn("Total Quantity", "TotalQuantity", 70, CellKind.Number, "0.###");
+        UseAutoColumns(
+            new AutoColumn("Barcode", "Barcode"),
+            new AutoColumn("Item Name", "ItemName", HeaderOnly: true),
+            new AutoColumn("Search Code", "SearchCode"),
+            new AutoColumn("Category", "Category"),
+            new AutoColumn("Sales Quantity", "SalesQuantity", "0.###"),
+            new AutoColumn("Sales Amount", "SalesAmount", "N2", Number: true),
+            new AutoColumn("Return Quantity", "ReturnQuantity", "0.###"),
+            new AutoColumn("Return Amount", "ReturnAmount", "N2", Number: true),
+            new AutoColumn("Total Amount", "TotalAmount", "N2", Number: true),
+            new AutoColumn("Total Quantity", "TotalQuantity", "0.###"));
         Reload();
     }
 
@@ -312,7 +316,7 @@ public sealed class DailySalesView : RecordManagerView
     protected override IEnumerable<object> LoadRows()
     {
         var rows = Data();
-        _total.Text = $"Total Amount : {rows.Sum(r => r.TotalAmount):N2}";
+        _total.Text = $"{rows.Sum(r => r.TotalAmount):N2}";
         return rows;
     }
 
@@ -352,17 +356,18 @@ public sealed class ItemProfitLossView : RecordManagerView
         _to = AddDate(row, DateTime.Today);
         PageBits.ViewDetails(row, () => { _pages = 1; Reload(); });
         PageBits.NextPage(Body, () => { _pages++; Reload(Selected); });
-        AddColumn("Name", "Name", 160);
-        AddColumn("Barcode", "Barcode", 90);
-        AddColumn("Uf Brand", "Brand", 80);
-        AddColumn("Uf Type", "ItemType", 70);
-        AddColumn("Sale Purchase Difference", "SalePurchaseDifference", 90, CellKind.Number, "N2");
-        AddColumn("Total Sales Quantity", "SalesQuantity", 70, CellKind.Number, "0.###");
-        AddColumn("Total Sales", "SalesAmount", 80, CellKind.Number, "N2");
-        AddColumn("Total Sales Return Quantity", "ReturnQuantity", 80, CellKind.Number, "0.###");
-        AddColumn("Total Sales Return", "ReturnAmount", 80, CellKind.Number, "N2");
-        AddColumn("Total Received Quantity", "ReceivedQuantity", 80, CellKind.Number, "0.###");
-        AddColumn("Total Purchase", "PurchaseAmount", 80, CellKind.Number, "N2");
+        UseAutoColumns(
+            new AutoColumn("Name", "Name", FixedWidth: 115),
+            new AutoColumn("Barcode", "Barcode"),
+            new AutoColumn("Uf Brand", "Brand"),
+            new AutoColumn("Uf Type", "ItemType"),
+            new AutoColumn("Sale Purchase Difference", "SalePurchaseDifference", "N2", Number: true),
+            new AutoColumn("Total Sales Quantity", "SalesQuantity", "N2", Number: true),
+            new AutoColumn("Total Sales", "SalesAmount", "N2", Number: true),
+            new AutoColumn("Total Sales Return Quantity", "ReturnQuantity", "N2", Number: true),
+            new AutoColumn("Total Sales Return", "ReturnAmount", "N2", Number: true),
+            new AutoColumn("Total Received Quantity", "ReceivedQuantity", "N2", Number: true),
+            new AutoColumn("Total Purchase", "PurchaseAmount", "N2", Number: true));
         Reload();
     }
 
@@ -395,6 +400,8 @@ public sealed class StatementView : RecordManagerView
     private readonly CheckBox _range, _fifo;
     private readonly DateTimeBox _from, _to;
     private readonly TextBox _company;
+    private static readonly AutoColumn[] StatementColumns = [new("Name", "Name", Fill: true), new("Amount", "AmountText", Number: true, Fill: true)];
+    private readonly AutoGrid _rightAuto;
     private readonly DataGrid _right = new() { HeadersVisibility = DataGridHeadersVisibility.Column };
     private readonly TextBlock _rightCount = new() { HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 4, 0, 6) };
     private readonly TextBlock _leftNet = new(), _leftTotal = new(), _rightNet = new(), _rightTotal = new();
@@ -411,20 +418,21 @@ public sealed class StatementView : RecordManagerView
         (_company, _) = PageBits.LocationPicker(row2, store, null, () => { }, company: true);
         _company.Text = store.Locations[0].CompanyName;
         _fifo = AddCheck(row2, "Use FIFO To Get Stock Value", left: 4);
-        _range = AddCheck(row2, "Time Range");
-        AddLabel(row2, "From");
-        _from = AddDate(row2, DateTime.Today, 150);
-        AddLabel(row2, "To", left: 6);
-        _to = AddDate(row2, DateTime.Today, 150);
+        var row3 = AddFilterRow();
+        _range = AddCheck(row3, "Time Range", left: 14);
+        AddLabel(row3, "From :", bold: true);
+        _from = AddDate(row3, DateTime.Today, 150);
+        AddLabel(row3, "To :", bold: true, left: 14);
+        _to = AddDate(row3, DateTime.Today, 150);
         DateTimeBox.BindRange(_range, _from, _to);
-        PageBits.ViewDetails(row2, () => { _shown = true; Reload(); });
+        PageBits.ViewDetails(row3, () => { _shown = true; Reload(); });
 
-        AddColumn("Name", "Name", 260);
-        AddColumn("Amount", "AmountText", 120, CellKind.Number);
+        UseAutoColumns(StatementColumns);
         _right.SetResourceReference(StyleProperty, "HdListGrid");
-        _right.Columns.Add(new DataGridTextColumn { Header = "Name", Binding = new Binding("Name"), Width = 260 });
-        _right.Columns.Add(new DataGridTextColumn { Header = "Amount", Binding = new Binding("AmountText"), Width = 120,
-            ElementStyle = new Style(typeof(TextBlock)) { Setters = { new Setter(TextBlock.TextAlignmentProperty, TextAlignment.Right) } } });
+        _right.BorderThickness = new Thickness(0);
+        _rightAuto = new AutoGrid(_right);
+        var rightFrame = new ContentControl { Content = _right, Margin = new Thickness(0, 4, 4, 0) };
+        rightFrame.SetResourceReference(StyleProperty, "GridFrame");
 
         var right = new DockPanel { Margin = new Thickness(6, 0, 0, 0) };
         var rightTotals = Totals(_rightNet, _rightTotal);
@@ -432,7 +440,7 @@ public sealed class StatementView : RecordManagerView
         DockPanel.SetDock(_rightCount, Dock.Bottom);
         right.Children.Add(rightTotals);
         right.Children.Add(_rightCount);
-        right.Children.Add(_right);
+        right.Children.Add(rightFrame);
         DockPanel.SetDock(right, Dock.Right);
         Body.Children.Insert(0, right);
         Body.SizeChanged += (_, _) => right.Width = Math.Max(100, Body.ActualWidth / 2 - 3);
@@ -459,7 +467,7 @@ public sealed class StatementView : RecordManagerView
         _leftNet.Text = _leftTotal.Text = _rightNet.Text = _rightTotal.Text = "";
         if (!_shown)
         {
-            _right.ItemsSource = null;
+            _rightAuto?.Show(StatementColumns, Array.Empty<StatementLine>(), null);
             _rightCount.Text = "Total Records : 0";
             return [];
         }
@@ -490,7 +498,7 @@ public sealed class StatementView : RecordManagerView
             _leftTotal.Text = $"Total Debit : {left.Sum(x => x.Amount):N2}";
             _rightTotal.Text = $"Total Credit : {right.Sum(x => x.Amount):N2}";
         }
-        _right.ItemsSource = right;
+        _rightAuto.Show(StatementColumns, right, null);
         _rightCount.Text = $"Total Records : {right.Count}";
         return left;
     }
