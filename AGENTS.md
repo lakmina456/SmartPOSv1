@@ -136,6 +136,7 @@ It was re-measured against `HDPOS_Investigation/screenshots/01_Main_Billing_Scre
   `GridCheck` / `GridEditCheck`. Newer small windows have a flat green OK (`GreenOkButton`).
 - Start Cash Register and Currency Denominations use the bevelled green `GreenBevelButton` and the `WinNumberBox` entry box,
   with `Infrastructure/AmountEntry` for digits-only entry (live original, D2-020).
+- The category tree of the three drill downs (Daily Sales, Stock, Sales Invoice Quantity) is `Views/DrillTree.cs`; change it there only.
 - Every tree uses the Theme style `WinTree` (classic +/- boxes, dotted lines, blue folders) with plain text node headers. A tree
   with another picture puts it in its own `Resources` as `TreeIcon` (Modify Report, Access Rights > Logins); the font is the tree's.
 - Set-Up (`06_SetUp_Hub`) is a maximized window (`SetUpWindow`, not a `DialogBase`) that hosts pages

@@ -8,13 +8,12 @@ namespace SmartPOSv1.Views;
 
 /// <summary>
 /// Sales Invoice Quantity Drill Down, opened by the Quantity Total link on billing (live original, 21 Dec 2026). The tree lists
-/// All and the categories of the items on the invoice. "Show Next level" lists the categories under the node picked; a category,
-/// or "Show Items Under Selected Group", lists the invoice lines. Sales Price is the line total (after discount, with tax);
+/// All > Category > ufBrand > ufType of the items on the invoice. "Show Next level" lists the groups one level under the node picked
+/// (under a type the grid is empty); "Show Items Under Selected Group" lists the invoice lines. Sales Price is the line total (after discount, with tax);
 /// Purchase Price is the quantity times the item's last purchase price. Total Quantity is the sum of the rows shown.
 /// </summary>
 public partial class QuantityDrillDownWindow : DialogBase
 {
-    private const string AllNode = "All";
     private readonly IReadOnlyList<InvoiceLine> _lines;
     private List<DrillRow> _rows = [];
     private string _search = "";
@@ -31,21 +30,16 @@ public partial class QuantityDrillDownWindow : DialogBase
     }
 
     private DrillRow? Selected => DrillGrid.SelectedItem as DrillRow;
-    private string Node => (CategoryTree.SelectedItem as TreeViewItem)?.Tag as string ?? AllNode;
+    private DrillNode Node => DrillTree.Picked(CategoryTree);
 
     protected override void Accept() => DialogResult = true;
 
-    private void BuildTree()
-    {
-        CategoryTree.Items.Clear();
-        var root = new TreeViewItem { Header = AllNode, Tag = AllNode, IsExpanded = true };
-        foreach (var category in _lines.Select(l => l.Product.Category).Distinct().Order())
-            root.Items.Add(new TreeViewItem { Header = category, Tag = category });
-        CategoryTree.Items.Add(root);
-        root.IsSelected = true;
-    }
+    private void BuildTree() => DrillTree.Fill(CategoryTree, _lines.Select(l => l.Product));
 
-    private void CategoryTree_SelectedItemChanged(object sender, RoutedPropertyChangedEventArgs<object> e) => Reload();
+    private void CategoryTree_SelectedItemChanged(object sender, RoutedPropertyChangedEventArgs<object> e)
+    {
+        if (CategoryTree.SelectedItem is not null) Reload();
+    }
 
     private void TreePick_Click(object sender, RoutedEventArgs e) =>
         MessageWindow.ShowInfo(this, "Category Tree", "SmartPOS has one category tree, Default. Other category trees are not built yet.");
@@ -53,28 +47,32 @@ public partial class QuantityDrillDownWindow : DialogBase
     private void Apply_Click(object sender, RoutedEventArgs e) => BuildTree();
 
     private static DrillRow ForLine(InvoiceLine l) =>
-        new(l.Product.Name, l.Quantity, l.LineTotal, l.Quantity * l.Product.LastPurchasePrice, l.Product, l.Product.Category);
+        new(l.Product.Name, l.Quantity, l.LineTotal, l.Quantity * l.Product.LastPurchasePrice, l.Product);
 
     private void Reload(DrillRow? keep = null)
     {
         var node = Node;
-        if (ItemsRadio.IsChecked == true || node != AllNode)
+        var under = _lines.Where(l => node.Holds(l.Product));
+        var leaf = false;
+        if (ItemsRadio.IsChecked == true)
         {
-            _rows = _lines.Where(l => node == AllNode || l.Product.Category == node).Select(ForLine).OrderBy(r => r.Name).ToList();
+            _rows = under.Select(ForLine).OrderBy(r => r.Name).ToList();
             NameColumn.Header = "Item Name";
         }
         else
         {
-            _rows = _lines.GroupBy(l => l.Product.Category)
-                .Select(g => new DrillRow(g.Key, g.Sum(l => l.Quantity), g.Sum(l => l.LineTotal), g.Sum(l => l.Quantity * l.Product.LastPurchasePrice), null, g.Key))
+            leaf = node.IsLeaf;
+            _rows = leaf ? [] : under.GroupBy(l => node.GroupOf(l.Product))
+                .Select(g => new DrillRow(g.Key, g.Sum(l => l.Quantity), g.Sum(l => l.LineTotal), g.Sum(l => l.Quantity * l.Product.LastPurchasePrice), null))
                 .OrderBy(r => r.Name).ToList();
-            NameColumn.Header = "Category";
+            NameColumn.Header = node.NextHeader;
         }
         if (_search.Length > 0) _rows = _rows.Where(r => r.Name.Contains(_search, StringComparison.OrdinalIgnoreCase)).ToList();
         DrillGrid.ItemsSource = _rows;
         DrillGrid.SelectedItem = keep is not null ? _rows.FirstOrDefault(r => r.Name == keep.Name) ?? _rows.FirstOrDefault() : _rows.FirstOrDefault();
         QuantityText.Text = _rows.Sum(r => r.Quantity).ToString("N2", CultureInfo.CurrentCulture);
-        RecordsText.Text = $"Total Records : {_rows.Count}";
+        // As in Daily Sales Drill Down: under a type the grid empties and the count is not refreshed.
+        if (!leaf) RecordsText.Text = $"Total Records : {_rows.Count}";
     }
 
     /// <summary>Radio Checked (mouse, Space or UI Automation). Ignored while the window is still being built.</summary>
@@ -83,12 +81,11 @@ public partial class QuantityDrillDownWindow : DialogBase
         if (IsLoaded) Reload(Selected);
     }
 
-    /// <summary>Opens a category: selects it in the tree.</summary>
+    /// <summary>Opens a group: picks it in the tree.</summary>
     private void Drill()
     {
         if (Selected is not { Product: null } row) return;
-        foreach (TreeViewItem child in ((TreeViewItem)CategoryTree.Items[0]).Items)
-            if ((string)child.Tag == row.Category) { child.IsSelected = true; break; }
+        DrillTree.Open(CategoryTree, row.Name);
         FocusGrid(DrillGrid);
     }
 
@@ -97,11 +94,7 @@ public partial class QuantityDrillDownWindow : DialogBase
     private void DrillGrid_PreviewKeyDown(object sender, KeyEventArgs e)
     {
         if (e.Key == Key.Enter) { Drill(); e.Handled = true; }
-        else if (e.Key == Key.Back && Node != AllNode)
-        {
-            ((TreeViewItem)CategoryTree.Items[0]).IsSelected = true;
-            e.Handled = true;
-        }
+        else if (e.Key == Key.Back) e.Handled = DrillTree.Up(CategoryTree);
     }
 
     private void Search_Click(object sender, RoutedEventArgs e)

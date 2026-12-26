@@ -32,9 +32,10 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-119.
+Last updated: 2026-12-26, E-120.
 
-- **All trees have the original's classic look (E-119):** `WinTree` with a replaceable `TreeIcon`. Next: brand and type levels in Stock Drill Down and Sales Invoice Quantity Drill Down, as Daily Sales Drill Down has them.
+- **All trees have the original's classic look (E-119):** `WinTree` with a replaceable `TreeIcon`.
+- **The three drill downs go down to brand and type (E-120):** they share `Views/DrillTree.cs`. Next: LIVE-G05 and LIVE-G06 (date box, scroll bar, sort arrow).
 
 - **Plain buttons, check boxes and radio buttons have the original's Windows 11 look (E-118):** one template and two unkeyed styles in `Themes/Theme.xaml`; the main billing screen did not change.
 
@@ -129,7 +130,7 @@ Last updated: 2026-12-26, E-119.
 - **Accounts (after E-108):** Not built: card and coupon commission, exchange, opening balances, the account
   group filter of Financial Accounts. D2-065 to D2-093 are not proven row by row yet.
 
-- **Trees (E-119):** Stock Drill Down and Sales Invoice Quantity Drill Down stop at the category; the original goes on to brand and type. The tree
+- **Trees (E-119, E-120):** the type level of Stock and Sales Invoice Quantity Drill Down is not confirmed in the original. The tree
   pane of Stock Transactions is not restyled (the original's picture shows it empty). Access Rights > Functionalities is a list without
   the original's dotted lines.
 - **Item user fields (E-116):** the item form has no value boxes for added fields, so [uf...] of an added field stays empty; Rename
@@ -250,6 +251,18 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-120  2026-12-26  Claude Code (Opus 5.6)  Brand and type levels in two drill downs
+- **Original:** not started. The tree All > Category > ufBrand > ufType, and the empty list under a type, were seen live only in Daily Sales Drill Down
+  (`live_parity/D2-002`). Stock and Sales Invoice Quantity Drill Down are assumed to do the same.
+- **Done:** new `Views/DrillTree.cs` (the tree and its nodes), used by Daily Sales, Stock and Sales Invoice Quantity Drill Down; Daily Sales had its own
+  copy. Show Next level lists the groups one level down, with the header Category, ufBrand or ufType. Enter or a double-click opens the group. Under a type
+  the list is empty and Total Records keeps its last count. Backspace goes up one level (before: straight to All).
+- **Checked on a database copy:** build 0/0. By keyboard: Quantity and Daily Sales from All down to a type; Stock from All to a type, Backspace, Show Items
+  and Apply; Show Items in Quantity. The Stock and Quantity numbers equal the database. Copy dropped, connection.json put back. Pictures: `live_parity/LIVE-G02/smartpos_*.png`.
+- **Not checked:** mouse double-click; Show Items and Apply in Daily Sales after the change, and its numbers against the database; an item without a brand or a type (it
+  should give a row with no name that does not open). Posting probe not run (no posting code changed).
+- **Left over / next:** see Open work.
 
 ### E-119  2026-12-26  Claude Code (Opus 5.6)  Classic trees (LIVE-G02)
 - **Original:** not started; saved pictures only. Evidence: `live_parity/LIVE-G02/`.

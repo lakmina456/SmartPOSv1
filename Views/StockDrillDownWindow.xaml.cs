@@ -7,21 +7,20 @@ using SmartPOSv1.Services;
 
 namespace SmartPOSv1.Views;
 
-/// <summary>One row of Stock Drill Down: a category (next level) or an item under the selected group.</summary>
-public sealed record DrillRow(string Name, decimal Quantity, decimal SalesValue, decimal PurchaseValue, Product? Product, string? Category);
+/// <summary>One row of Stock Drill Down: a group one level down, or an item (then <see cref="Product"/> is set).</summary>
+public sealed record DrillRow(string Name, decimal Quantity, decimal SalesValue, decimal PurchaseValue, Product? Product);
 
 /// <summary>
-/// Stock Drill Down (09_Stock/0069), opened from Manage Stock (F6). The tree lists All and the item categories.
-/// "Show Next level" lists the categories under the node picked (All: every category with its total quantity and its
-/// stock value at the sales price); on a category, and with "Show Items Under Selected Group", it lists the items.
+/// Stock Drill Down (09_Stock/0069), opened from Manage Stock (F6). The tree is All > Category > ufBrand > ufType.
+/// "Show Next level" lists the groups one level under the node picked, with their total quantity and their stock value at
+/// the sales price (under a type the grid is empty); "Show Items Under Selected Group" lists the items.
 /// Quantity and Sales Price at the top are the totals of the rows shown. The warehouse box limits the stock to one
 /// warehouse (empty: every warehouse that counts in stock). "As on Date" with "Apply Date" works the stock out as it
-/// stood at that date and time from the stock ledger. Enter or double-click on a category opens it; on an item it
+/// stood at that date and time from the stock ledger. Enter or double-click on a group opens it; on an item it
 /// opens the stock ledger.
 /// </summary>
 public partial class StockDrillDownWindow : DialogBase
 {
-    private const string AllNode = "All";
     private readonly SetUpContext _context;
     private Warehouse? _warehouse;
     private List<DrillRow> _rows = [];
@@ -43,23 +42,18 @@ public partial class StockDrillDownWindow : DialogBase
     private StoreData Store => _context.Store;
     private ProductCatalog Catalog => _context.Catalog;
     private DrillRow? Selected => DrillGrid.SelectedItem as DrillRow;
-    private string Node => (CategoryTree.SelectedItem as TreeViewItem)?.Tag as string ?? AllNode;
+    private DrillNode Node => DrillTree.Picked(CategoryTree);
 
     protected override void Accept() => DialogResult = true;
 
     // ================= Tree =================
 
-    private void BuildTree()
-    {
-        CategoryTree.Items.Clear();
-        var root = new TreeViewItem { Header = AllNode, Tag = AllNode, IsExpanded = true };
-        foreach (var category in Catalog.Categories())
-            root.Items.Add(new TreeViewItem { Header = category, Tag = category });
-        CategoryTree.Items.Add(root);
-        root.IsSelected = true;
-    }
+    private void BuildTree() => DrillTree.Fill(CategoryTree, Catalog.AllForManager());
 
-    private void CategoryTree_SelectedItemChanged(object sender, RoutedPropertyChangedEventArgs<object> e) => Reload();
+    private void CategoryTree_SelectedItemChanged(object sender, RoutedPropertyChangedEventArgs<object> e)
+    {
+        if (CategoryTree.SelectedItem is not null) Reload();
+    }
 
     private void TreePick_Click(object sender, RoutedEventArgs e) =>
         MessageWindow.ShowInfo(this, "Category Tree", "SmartPOS has one category tree, Default. Other category trees are not built yet.");
@@ -91,26 +85,27 @@ public partial class StockDrillDownWindow : DialogBase
     private void Reload(DrillRow? keep = null)
     {
         var asOn = AsOn();
+        var node = Node;
+        var leaf = false;
         var items = Catalog.AllForManager()
+            .Where(p => node.Holds(p))
             .Where(p => OnlyInactiveCheck.IsChecked == true ? !p.IsActive : InactiveAlsoCheck.IsChecked == true || p.IsActive)
             .Select(p => (Product: p, Qty: StockOf(p, asOn)))
             .Where(x => ZeroCheck.IsChecked == true || x.Qty != 0)
             .ToList();
-        var node = Node;
-        var showItems = ItemsRadio.IsChecked == true || node != AllNode;
-        if (showItems)
+        if (ItemsRadio.IsChecked == true)
         {
-            _rows = items.Where(x => node == AllNode || x.Product.Category == node)
-                .Select(x => new DrillRow(x.Product.Name, x.Qty, x.Qty * x.Product.Price, x.Qty * x.Product.LastPurchasePrice, x.Product, x.Product.Category))
+            _rows = items.Select(x => new DrillRow(x.Product.Name, x.Qty, x.Qty * x.Product.Price, x.Qty * x.Product.LastPurchasePrice, x.Product))
                 .OrderBy(r => r.Name).ToList();
             NameColumn.Header = "Item Name";
         }
         else
         {
-            _rows = items.GroupBy(x => x.Product.Category)
-                .Select(g => new DrillRow(g.Key, g.Sum(x => x.Qty), g.Sum(x => x.Qty * x.Product.Price), g.Sum(x => x.Qty * x.Product.LastPurchasePrice), null, g.Key))
+            leaf = node.IsLeaf;
+            _rows = leaf ? [] : items.GroupBy(x => node.GroupOf(x.Product))
+                .Select(g => new DrillRow(g.Key, g.Sum(x => x.Qty), g.Sum(x => x.Qty * x.Product.Price), g.Sum(x => x.Qty * x.Product.LastPurchasePrice), null))
                 .OrderBy(r => r.Name).ToList();
-            NameColumn.Header = "Category";
+            NameColumn.Header = node.NextHeader;
         }
         if (_search.Length > 0) _rows = _rows.Where(r => r.Name.Contains(_search, StringComparison.OrdinalIgnoreCase)).ToList();
         PurchaseColumn.Visibility = PurchasePriceCheck.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
@@ -118,7 +113,8 @@ public partial class StockDrillDownWindow : DialogBase
         DrillGrid.SelectedItem = keep is not null ? _rows.FirstOrDefault(r => r.Name == keep.Name) ?? _rows.FirstOrDefault() : _rows.FirstOrDefault();
         QuantityText.Text = _rows.Sum(r => r.Quantity).ToString("N2", CultureInfo.CurrentCulture);
         ValueText.Text = _rows.Sum(r => r.SalesValue).ToString("N2", CultureInfo.CurrentCulture);
-        RecordsText.Text = $"Total Records : {_rows.Count}";
+        // As in Daily Sales Drill Down: under a type the grid empties and the count is not refreshed.
+        if (!leaf) RecordsText.Text = $"Total Records : {_rows.Count}";
         UpdateTiles();
     }
 
@@ -134,7 +130,7 @@ public partial class StockDrillDownWindow : DialogBase
 
     private void DrillGrid_SelectionChanged(object sender, SelectionChangedEventArgs e) => UpdateTiles();
 
-    /// <summary>Opens a category (selects it in the tree) or, on an item, its stock ledger.</summary>
+    /// <summary>Opens a group (picks it in the tree) or, on an item, its stock ledger.</summary>
     private void Drill()
     {
         if (Selected is not { } row) return;
@@ -143,8 +139,7 @@ public partial class StockDrillDownWindow : DialogBase
             Ledger_Click(this, new RoutedEventArgs());
             return;
         }
-        foreach (TreeViewItem child in ((TreeViewItem)CategoryTree.Items[0]).Items)
-            if ((string)child.Tag == row.Category) { child.IsSelected = true; break; }
+        DrillTree.Open(CategoryTree, row.Name);
         FocusGrid(DrillGrid);
     }
 
@@ -153,11 +148,7 @@ public partial class StockDrillDownWindow : DialogBase
     private void DrillGrid_PreviewKeyDown(object sender, KeyEventArgs e)
     {
         if (e.Key == Key.Enter) { Drill(); e.Handled = true; }
-        else if (e.Key == Key.Back && Node != AllNode)
-        {
-            ((TreeViewItem)CategoryTree.Items[0]).IsSelected = true;
-            e.Handled = true;
-        }
+        else if (e.Key == Key.Back) e.Handled = DrillTree.Up(CategoryTree);
     }
 
     // ================= Warehouse =================
