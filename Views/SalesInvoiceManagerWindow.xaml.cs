@@ -499,20 +499,8 @@ public partial class SalesInvoiceManagerWindow : DialogBase
         FocusGrid(InvoiceGrid);
     }
 
-    private void Missing_Click(object sender, RoutedEventArgs e)
-    {
-        var prefix = _context.Register.Location.DocumentPrefix;
-        var missing = Store.MissingInvoiceNumbers(prefix);
-        var series = Store.Invoices.Where(i => i.Number.StartsWith($"{prefix}-I", StringComparison.OrdinalIgnoreCase))
-            .Select(i => i.Number).OrderBy(n => n, StringComparer.OrdinalIgnoreCase).ToList();
-        var text = series.Count == 0
-            ? $"No sales invoices have been saved with the prefix {prefix} yet."
-            : missing.Count == 0
-                ? $"There are no missing sales invoice numbers from {series[0]} to {series[^1]}."
-                : $"These sales invoice numbers are missing (deleted):\n{string.Join(", ", missing.Take(40))}" +
-                  (missing.Count > 40 ? $"\nand {missing.Count - 40} more." : "");
-        MessageWindow.ShowInfo(this, "Missing Sales Invoice Numbers", text);
-    }
+    private void Missing_Click(object sender, RoutedEventArgs e) =>
+        new MissingNumbersWindow(Store, _context.Register.Location.DocumentPrefix) { Owner = this }.ShowDialog();
 
     /// <summary>Receives, in cash, everything the selected invoice's customer still owes on their invoices.</summary>
     private void ReceiveForCustomer_Click(object sender, RoutedEventArgs e)

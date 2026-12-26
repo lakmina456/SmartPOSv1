@@ -448,6 +448,15 @@ try { store.ChangeInvoiceCustomer(onCredit, other); }
 catch (InvalidOperationException) { customerRefused = true; }
 Check("Change customer: a credit invoice is refused", customerRefused && onCredit.CustomerInfo == buyer);
 var paidInCash = store.SaveInvoice(InvoiceNo(), Bill(), 0, buyer.Name, drawer, "Cash", DateTime.Now);
+// Missing numbers (tutorial D045): a deleted invoice in the middle of the series, with and without a date range.
+var seriesPrefix = store.Locations[0].DocumentPrefix;
+var gapFirst = store.SaveInvoice(store.PeekInvoiceNumber(store.Locations[0]), Bill(), 0, "", drawer, "Cash", DateTime.Now);
+var gapSecond = store.SaveInvoice(store.PeekInvoiceNumber(store.Locations[0]), Bill(), 0, "", drawer, "Cash", DateTime.Now);
+store.DeleteInvoice(gapFirst);
+Check("Missing numbers: the deleted one, in a range that holds its neighbours and not in a range before them",
+    store.MissingInvoiceNumbers(seriesPrefix).Contains(gapFirst.Number)
+    && store.MissingInvoiceNumbers(seriesPrefix, DateTime.Today, DateTime.Today).Contains(gapFirst.Number)
+    && !store.MissingInvoiceNumbers(seriesPrefix, null, DateTime.Today.AddDays(-400)).Any());
 MustRollBack("Change customer", store, "SalesInvoices", () => store.ChangeInvoiceCustomer(paidInCash, other));
 store.ChangeInvoiceCustomer(paidInCash, other);
 MatchesRestart("Change customer", store);

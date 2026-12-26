@@ -751,15 +751,22 @@ public sealed partial class StoreData
     }
 
     /// <summary>Invoice numbers missing from the series of one prefix (deleted invoices).</summary>
-    public IReadOnlyList<string> MissingInvoiceNumbers(string prefix)
+    /// <remarks>
+    /// With a date range (tutorial D045): the gaps after the last number dated before <paramref name="from"/>, up to the
+    /// last number dated inside the range.
+    /// </remarks>
+    public IReadOnlyList<string> MissingInvoiceNumbers(string prefix, DateTime? from = null, DateTime? to = null)
     {
         var lead = $"{prefix}-I";
-        var used = Invoices.Where(i => i.Number.StartsWith(lead, StringComparison.OrdinalIgnoreCase))
-            .Select(i => int.TryParse(i.Number[lead.Length..], out var n) ? n : 0)
-            .Where(n => n > 0)
-            .ToHashSet();
-        if (used.Count == 0) return [];
-        return Enumerable.Range(1, used.Max()).Where(n => !used.Contains(n)).Select(n => $"{lead}{n:00000}").ToList();
+        var saved = Invoices.Where(i => i.Number.StartsWith(lead, StringComparison.OrdinalIgnoreCase))
+            .Select(i => (Number: int.TryParse(i.Number[lead.Length..], out var n) ? n : 0, i.SavedAt.Date))
+            .Where(i => i.Number > 0)
+            .ToList();
+        var last = saved.Where(i => (from is null || i.Date >= from.Value.Date) && (to is null || i.Date <= to.Value.Date))
+            .Select(i => i.Number).DefaultIfEmpty(0).Max();
+        var before = saved.Where(i => from is not null && i.Date < from.Value.Date).Select(i => i.Number).DefaultIfEmpty(0).Max();
+        var used = saved.Select(i => i.Number).ToHashSet();
+        return Enumerable.Range(before + 1, Math.Max(0, last - before)).Where(n => !used.Contains(n)).Select(n => $"{lead}{n:00000}").ToList();
     }
 
     /// <summary>

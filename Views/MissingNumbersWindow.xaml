@@ -1,0 +1,41 @@
+<v:DialogBase x:Class="SmartPOSv1.Views.MissingNumbersWindow"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:v="clr-namespace:SmartPOSv1.Views"
+              Title="Missing Sales Invoice Numbers" Width="560" Height="500" SizeToContent="Manual">
+    <!-- Reference: tutorial D045. -->
+    <DockPanel>
+        <Grid DockPanel.Dock="Top" Margin="10,10,8,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="60"/>
+                <ColumnDefinition Width="124"/>
+                <ColumnDefinition Width="36"/>
+                <ColumnDefinition Width="124"/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="32"/>
+                <RowDefinition Height="28"/>
+            </Grid.RowDefinitions>
+            <TextBlock Text="Prefix :" FontWeight="Bold" VerticalAlignment="Center"/>
+            <ComboBox x:Name="PrefixBox" Grid.Column="1" Height="23" Width="118" HorizontalAlignment="Left"/>
+            <TextBlock Grid.Row="1" Text="From :" FontWeight="Bold" VerticalAlignment="Center"/>
+            <DatePicker x:Name="FromDate" Grid.Row="1" Grid.Column="1" Width="118" HorizontalAlignment="Left" Style="{StaticResource HdDatePicker}"/>
+            <TextBlock Grid.Row="1" Grid.Column="2" Text="To :" FontWeight="Bold" VerticalAlignment="Center"/>
+            <DatePicker x:Name="ToDate" Grid.Row="1" Grid.Column="3" Width="118" HorizontalAlignment="Left" Style="{StaticResource HdDatePicker}"/>
+            <Button Grid.Row="1" Grid.Column="4" Content="Load Missing Numbers" Style="{StaticResource PlainButton}" HorizontalAlignment="Right" MinWidth="142" Click="Load_Click"/>
+        </Grid>
+
+        <Border DockPanel.Dock="Bottom" Padding="0,28,8,10">
+            <Button Content="Close" IsCancel="True" HorizontalAlignment="Right" Style="{StaticResource DialogButton}" MinWidth="80"/>
+        </Border>
+
+        <DataGrid x:Name="NumberGrid" Style="{StaticResource HdListGrid}" RowHeight="30" ColumnHeaderHeight="44" Margin="2,0">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Prefix" Width="90" Binding="{Binding Prefix}" ElementStyle="{StaticResource TextCell}"/>
+                <DataGridTextColumn Header="Missing Absolute Number" Width="190" Binding="{Binding Number}" ElementStyle="{StaticResource TextCell}"/>
+                <DataGridTextColumn Header="Missing Document Number" Width="*" Binding="{Binding Document}" ElementStyle="{StaticResource TextCell}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</v:DialogBase>

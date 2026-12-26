@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-27, E-164.
+Last updated: 2026-12-27, E-165.
 
 - **Edit Sales Invoice (E-158):** save an edited bill only through `StoreData.ReplaceInvoice`. A new action that saves the screen bill must call `RefusedWhileEditing` or handle `Editing`.
 - **Wave-1 rows:** being checked one by one since E-157; see the entries.
@@ -289,6 +289,17 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-165  2026-12-27  Claude Code (Sonnet 5.6)  Wave-1 rows: missing invoice numbers window (D2-171/172/173)
+- **Done:** tutorial D045. "Missing Sales Invoice Numbers" was a message box; it is now `Views/MissingNumbersWindow`:
+  Prefix, From, To, Load Missing Numbers, and a grid of Prefix, Missing Absolute Number, Missing Document Number.
+  `StoreData.MissingInvoiceNumbers` takes the date range.
+- **Already built, marked in the ledger after reading the code against the tutorials:** D2-171 clone invoice
+  (`CloneInvoice`), D2-172 scan order (`Views/ScanCodeOrderWindow`, used by `ProductCatalog.Scan`).
+- **Checked:** build 0/0. `tools/posting-probe` on a copy ALL PASS (891). On a copy with one invoice removed, by UI
+  Automation: the window lists SP-I00005; compared with the tutorial picture.
+- **NOT checked:** the four tool buttons at the top of the original window (their use is not described) are not
+  built. Clone and scan order were not run on screen in this session.
 
 ### E-164  2026-12-27  Claude Code (Sonnet 5.6)  Wave-1 rows: delivery details, change customer (D2-183, D2-196)
 - **Done:** tutorial D410: Mark As Delivered (Sales Invoice Manager, Invoice Details, Deliveries list) opens
