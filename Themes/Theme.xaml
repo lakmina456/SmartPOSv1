@@ -1238,11 +1238,13 @@
         <Setter Property="LineHeight" Value="29"/>
         <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
-        <Setter Property="Margin" Value="1,0,3,0"/>
+        <!-- Right 1, not 3: WinForms keeps a text on one line in 2 px less than a margin of 3 would leave it ("Best Sellers"). -->
+        <Setter Property="Margin" Value="1,0,1,0"/>
         <!-- Centred when it fits; text taller than the row starts at the top and is cut at the bottom, as in the original. -->
         <Setter Property="MaxHeight" Value="{Binding ActualHeight, RelativeSource={RelativeSource AncestorType=DataGridCell}}"/>
     </Style>
     <Style x:Key="AutoGridNumberCell" TargetType="TextBlock" BasedOn="{StaticResource AutoGridCell}">
+        <Setter Property="Margin" Value="1,0,3,0"/>
         <Setter Property="TextAlignment" Value="Right"/>
         <Setter Property="HorizontalAlignment" Value="Right"/>
     </Style>

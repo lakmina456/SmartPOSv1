@@ -18,7 +18,7 @@ public sealed class ReceivePaymentManagerView : RecordManagerView
     private readonly DatePicker _from, _to;
     private readonly CheckBox _inRange;
 
-    public ReceivePaymentManagerView(SetUpContext context) : base(context.Store, isPicker: false, lines: 1)
+    public ReceivePaymentManagerView(SetUpContext context) : base(context.Store, isPicker: false)
     {
         _context = context;
         Register = context.Register;
@@ -33,17 +33,16 @@ public sealed class ReceivePaymentManagerView : RecordManagerView
         _to = AddDate(row, DateTime.Today);
         _inRange = AddCheck(row, "Show In Date Range", left: 8);
 
-        AddColumn("Receive Payment Number", "Number", 190);
-        var date = AddColumn("Date", "Date", 140, format: "dd/MM/yyyy hh:mm tt");
-        date.SortDirection = ListSortDirection.Descending;
-        AddColumn("Customer Name", "CustomerName", 190);
-        AddColumn("Received Amount", "Amount", 130, CellKind.Number, "N2");
-        AddColumn("Adjusted Amount", "AdjustedAmount", 130, CellKind.Number, "N2");
-        AddColumn("Payment Mode", "PaymentMode", 130);
-        AddColumn("Invoices", "InvoiceNumbers", 220);
-        AddColumn("Status", "Status", 90);
-        AddColumn("Cash Register", "RegisterName", 160);
-        AddColumn("Note", "Note", 300);
+        AddColumn("Receive Payment Number", "Number");
+        AddColumn("Date", "Date", format: "dd/MM/yyyy hh:mm tt", sorted: ListSortDirection.Descending);
+        AddColumn("Customer Name", "CustomerName");
+        AddColumn("Received Amount", "Amount", CellKind.Number, "N2");
+        AddColumn("Adjusted Amount", "AdjustedAmount", CellKind.Number, "N2");
+        AddColumn("Payment Mode", "PaymentMode");
+        AddColumn("Invoices", "InvoiceNumbers");
+        AddColumn("Status", "Status");
+        AddColumn("Cash Register", "RegisterName");
+        AddColumn("Note", "Note");
         Reload();
     }
 

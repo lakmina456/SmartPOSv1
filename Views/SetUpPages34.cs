@@ -21,11 +21,14 @@ public sealed class SidePane
     public TextBlock Count { get; } = new() { HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 4, 0, 6) };
     public StackPanel Tiles { get; } = new() { Orientation = Orientation.Horizontal, Margin = new Thickness(2) };
     public TextBox? Search { get; }
+    private readonly AutoGrid _auto;
+    private readonly List<AutoColumn> _columns = [];
     private IList _all = Array.Empty<object>();
     private Func<object, string>? _searchText;
 
     public SidePane(string header, bool search, bool tiles = false)
     {
+        _auto = new AutoGrid(Grid);
         Grid.SetResourceReference(FrameworkElement.StyleProperty, "HdListGrid");
         var title = new TextBlock { Text = header, FontWeight = FontWeights.Bold, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 3, 0, 6) };
         DockPanel.SetDock(title, Dock.Top);
@@ -57,13 +60,11 @@ public sealed class SidePane
         Root.Children.Add(Grid);
     }
 
-    public void Column(string header, string path, double width, bool number = false, string? format = null)
+    /// <summary>A list column, sized to its content; the last one takes the free width.</summary>
+    public void Column(string header, string path)
     {
-        var binding = new Binding(path);
-        if (format is not null) binding.StringFormat = format;
-        var column = new DataGridTextColumn { Header = header, Binding = binding, Width = width };
-        if (number) column.ElementStyle = new Style(typeof(TextBlock)) { Setters = { new Setter(TextBlock.TextAlignmentProperty, TextAlignment.Right) } };
-        Grid.Columns.Add(column);
+        if (_columns.Count > 0) _columns[^1] = _columns[^1] with { Fill = false };
+        _columns.Add(new(header, path, Fill: true));
     }
 
     public Button Tile(string icon, string tip, RoutedEventHandler click)
@@ -86,7 +87,7 @@ public sealed class SidePane
         var keep = Grid.SelectedItem;
         var term = Search?.Text.Trim() ?? "";
         var rows = _all.Cast<object>().Where(r => term.Length == 0 || _searchText is null || _searchText(r).Contains(term, StringComparison.OrdinalIgnoreCase)).ToList();
-        Grid.ItemsSource = rows;
+        _auto.Show(_columns, rows, null);
         Grid.SelectedItem = keep is not null && rows.Contains(keep) ? keep : rows.FirstOrDefault();
         Count.Text = $"Total Records : {rows.Count}";
     }
@@ -124,16 +125,6 @@ internal static class PageBits
         row.Children.Add(button);
         return button;
     }
-
-    public static Hyperlink NextPage(DockPanel body, Action click)
-    {
-        var link = new Hyperlink(new Run("Next Page"));
-        link.Click += (_, _) => click();
-        var text = new TextBlock(link) { HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 4, 0, 0) };
-        DockPanel.SetDock(text, Dock.Bottom);
-        body.Children.Insert(0, text);
-        return link;
-    }
 }
 
 // NameRow (one name in a picker) is declared in ItemFormWindow.xaml.cs.
@@ -157,7 +148,7 @@ public sealed class TaxManagementView : RecordManagerView
 {
     private readonly SidePane _locations = new("Business Locations", search: false);
 
-    public TaxManagementView(StoreData store) : base(store, false, 1)
+    public TaxManagementView(StoreData store) : base(store, false)
     {
         AddTile("im_add", "Add Tax (Insert)", (_, _) => Add());
         AddTile("sim_edit", "Edit Override Value", (_, _) => { if (Selected is { } r) Edit((TaxOverrideRow)r); }, needsRow: true);
@@ -166,16 +157,16 @@ public sealed class TaxManagementView : RecordManagerView
         AddGap();
         AddTile("tx_sync", "Copy These Override Values To All Business Locations", (_, _) => CopyToAll());
         AddTile("tx_percent", "Clear All Override Values Of This Business Location", (_, _) => ClearAll());
-        _locations.Column("Business Location Name", "ShopName", 150);
-        _locations.Column("Document Prefix", "DocumentPrefix", 80);
+        _locations.Column("Business Location Name", "ShopName");
+        _locations.Column("Document Prefix", "DocumentPrefix");
         _locations.Grid.SelectionChanged += (_, _) => Reload();
         LeftPane.Width = 250;
         LeftPane.Child = _locations.Root;
         LeftPane.Visibility = Visibility.Visible;
         FilterPanel.Children.Add(new TextBlock { Text = "Taxes", FontWeight = FontWeights.Bold, HorizontalAlignment = HorizontalAlignment.Center });
-        AddColumn("Display Name", "DisplayName", 200);
-        AddColumn("Default Value", "DefaultValue", 100, CellKind.Number);
-        AddColumn("Override Value", "OverrideValue", 100, CellKind.Number);
+        AddColumn("Display Name", "DisplayName");
+        AddColumn("Default Value", "DefaultValue");
+        AddColumn("Override Value", "OverrideValue");
         _locations.Show(store.Locations);
         Reload();
     }
@@ -265,7 +256,7 @@ public sealed class DailySalesView : RecordManagerView
     private readonly DateTimeBox _from, _to;
     private readonly TextBlock _total;
 
-    public DailySalesView(StoreData store) : base(store, false, 2)
+    public DailySalesView(StoreData store) : base(store, false)
     {
         AddTile("rp_excel", "Export To Excel", (_, _) => Export());
         AddTile("sim_print", "Print", null);
@@ -340,22 +331,20 @@ public sealed class DailySalesView : RecordManagerView
 /// </summary>
 public sealed class ItemProfitLossView : RecordManagerView
 {
-    private const int PageSize = 25;
     private readonly TextBox _location;
     private readonly DatePicker _from, _to;
-    private int _pages = 1;
 
-    public ItemProfitLossView(StoreData store) : base(store, false, 2)
+    public ItemProfitLossView(StoreData store) : base(store, false)
     {
         ToolRow.Visibility = Visibility.Collapsed;
         var row = AddFilterRow();
-        (_location, _) = PageBits.LocationPicker(row, store, null, () => { _pages = 1; Reload(); });
+        (_location, _) = PageBits.LocationPicker(row, store, null, () => FilterChanged());
         AddLabel(row, "From");
         _from = AddDate(row, new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1));
         AddLabel(row, "To", left: 6);
         _to = AddDate(row, DateTime.Today);
-        PageBits.ViewDetails(row, () => { _pages = 1; Reload(); });
-        PageBits.NextPage(Body, () => { _pages++; Reload(Selected); });
+        PageBits.ViewDetails(row, () => FilterChanged());
+        UsePages(25);
         UseAutoColumns(
             new AutoColumn("Name", "Name", FixedWidth: 115),
             new AutoColumn("Barcode", "Barcode"),
@@ -378,12 +367,10 @@ public sealed class ItemProfitLossView : RecordManagerView
         var active = Store.ItemSales(_from.SelectedDate ?? DateTime.Today, _to.SelectedDate ?? DateTime.Today, _location.Text.Length > 0 ? _location.Text : null)
             .ToDictionary(r => r.Item.Code);
         return Store.Catalog.All().OrderBy(p => p.Name)
-            .Select(p => active.TryGetValue(p.Code, out var r) ? r : new StoreData.ItemSalesRow(p, 0, 0, 0, 0, 0, 0, Store.Catalog.DefaultWarehouse))
-            .Take(_pages * PageSize);
+            .Select(p => active.TryGetValue(p.Code, out var r) ? r : new StoreData.ItemSalesRow(p, 0, 0, 0, 0, 0, 0, Store.Catalog.DefaultWarehouse));
     }
 
     protected override string SearchTextOf(object row) => row is StoreData.ItemSalesRow r ? $"{r.Name} {r.Barcode} {r.Brand} {r.ItemType}" : "";
-    protected override string RecordsCaption(int count) => $"Showing \"{count}\" Records";
 }
 
 // ===================================================================== Balance Sheet (0213, 0214)
@@ -406,7 +393,7 @@ public sealed class StatementView : RecordManagerView
     private readonly TextBlock _leftName = new(), _leftNet = new(), _leftTotal = new(), _rightName = new(), _rightNet = new(), _rightTotal = new();
     private Statement _statement = new([], []);
 
-    public StatementView(StoreData store) : base(store, false, 1)
+    public StatementView(StoreData store) : base(store, false)
     {
         // The original has no tiles and no search box here.
         ((FrameworkElement)ToolRow.Parent).Visibility = Visibility.Collapsed;
@@ -558,7 +545,7 @@ public sealed class CollectionsView : RecordManagerView
     private const string Table = "collections";
     private readonly SidePane _types = new("Object Type", search: true);
 
-    public CollectionsView(StoreData store) : base(store, false, 2)
+    public CollectionsView(StoreData store) : base(store, false)
     {
         AddTile("im_add", "Add Collection (Insert)", (_, _) => Add());
         AddTile("sim_edit", "Edit Collection", (_, _) => { if (Selected is SetUpRecord r) Edit(r, false); }, needsRow: true);
@@ -569,18 +556,18 @@ public sealed class CollectionsView : RecordManagerView
         AddTile("im_item_group", "Add Objects To Collection", (_, _) => { if (Selected is SetUpRecord r) AddMember(r); }, needsRow: true);
         AddTile("cm_list", "Objects In Collection", (_, _) => { if (Selected is SetUpRecord r) ShowMembers(r); }, needsRow: true);
         AddTile("im_sort_def", "Renumber Display Index", (_, _) => Renumber());
-        _types.Column("Object Name", "Name", 180);
+        _types.Column("Object Name", "Name");
         _types.Grid.SelectionChanged += (_, _) => Reload();
         _types.Show(new[] { new NameRow("Item"), new NameRow("Customer") }, r => ((NameRow)r).Name);
         LeftPane.Width = 200;
         LeftPane.Child = _types.Root;
         LeftPane.Visibility = Visibility.Visible;
         FilterPanel.Children.Add(new TextBlock { Text = "Collection List", FontWeight = FontWeights.Bold, HorizontalAlignment = HorizontalAlignment.Center });
-        AddColumn("Collection Name", "[CollectionName]", 160);
-        AddColumn("Display Index", "[DisplayIndex]", 80, CellKind.Number);
-        AddColumn("Show On Website", "[ShowOnWebsite]", 90, CellKind.Center);
-        AddColumn("Description", "[Description]", 200);
-        AddColumn("Is Quick Collection", "[IsQuickCollection]", 100, CellKind.Center);
+        AddColumn("Collection Name", "[CollectionName]");
+        AddColumn("Display Index", "[DisplayIndex]", CellKind.Number);
+        AddColumn("Show On Website", "[ShowOnWebsite]");
+        AddColumn("Description", "[Description]");
+        AddColumn("Is Quick Collection", "[IsQuickCollection]");
         Reload();
     }
 
@@ -728,19 +715,17 @@ public sealed record PriceListItemRow(Product Item, decimal Basic, decimal WithT
 public sealed class PriceListsView : RecordManagerView
 {
     private const string Table = "price_lists";
-    private const int PageSize = 25;
     private readonly SidePane _lists = new("PriceLists", search: false, tiles: true);
-    private int _pages = 1;
 
-    public PriceListsView(StoreData store) : base(store, false, 2)
+    public PriceListsView(StoreData store) : base(store, false)
     {
         _lists.Tile("im_add", "Add Price List", (_, _) => EditList(null));
         _lists.Tile("sim_edit", "Edit Price List", (_, _) => { if (List is { } l) EditList(l); });
         _lists.Tile("sim_view", "View Price List", (_, _) => { if (List is { } l) EditList(l, readOnly: true); });
         _lists.Tile("sim_delete", "Delete Price List", (_, _) => DeleteList());
-        _lists.Column("Name", "[Name]", 140);
-        _lists.Column("Is Fixed Margin Percentage", "[IsFixedMarginPercentage]", 100);
-        _lists.Grid.SelectionChanged += (_, _) => { _pages = 1; Reload(); };
+        _lists.Column("Name", "[Name]");
+        _lists.Column("Is Fixed Margin Percentage", "[IsFixedMarginPercentage]");
+        _lists.Grid.SelectionChanged += (_, _) => FilterChanged();
         LeftPane.Width = 260;
         LeftPane.Child = _lists.Root;
         LeftPane.Visibility = Visibility.Visible;
@@ -750,17 +735,17 @@ public sealed class PriceListsView : RecordManagerView
         AddGap();
         AddTile("rp_excel", "Export To Excel", (_, _) => Export());
         AddTile("refresh", "Refresh", (_, _) => Reload(Selected));
-        PageBits.NextPage(Body, () => { _pages++; Reload(Selected); });
-        AddColumn("Basic Sales Price", "BasicSalesPrice", 80, CellKind.Number);
-        AddColumn("Sales Price With Tax", "SalesPriceWithTax", 80, CellKind.Number);
-        AddColumn("MRP", "Mrp", 70, CellKind.Number);
-        AddColumn("Default Basic Sales Price", "DefaultBasicSalesPrice", 80, CellKind.Number);
-        AddColumn("Default Sales Price With Tax", "DefaultSalesPriceWithTax", 80, CellKind.Number);
-        AddColumn("Default MRP", "DefaultMrp", 70, CellKind.Number);
-        AddColumn("Name", "Name", 150);
-        AddColumn("Barcode", "Barcode", 90);
-        AddColumn("Category Name", "CategoryName", 100);
-        AddColumn("Search Code", "SearchCode", 70);
+        UsePages(25);
+        AddColumn("Basic Sales Price", "BasicSalesPrice", CellKind.Number);
+        AddColumn("Sales Price With Tax", "SalesPriceWithTax", CellKind.Number);
+        AddColumn("MRP", "Mrp", CellKind.Number);
+        AddColumn("Default Basic Sales Price", "DefaultBasicSalesPrice", CellKind.Number);
+        AddColumn("Default Sales Price With Tax", "DefaultSalesPriceWithTax", CellKind.Number);
+        AddColumn("Default MRP", "DefaultMrp", CellKind.Number);
+        AddColumn("Name", "Name");
+        AddColumn("Barcode", "Barcode");
+        AddColumn("Category Name", "CategoryName");
+        AddColumn("Search Code", "SearchCode");
         ShowLists();
     }
 
@@ -799,11 +784,10 @@ public sealed class PriceListsView : RecordManagerView
                 return new PriceListItemRow(p, basic, withTax, p.Mrp);
             });
         }
-        return rows.Take(_pages * PageSize);
+        return rows;
     }
 
     protected override string SearchTextOf(object row) => row is PriceListItemRow r ? $"{r.Name} {r.Barcode} {r.SearchCode} {r.CategoryName}" : "";
-    protected override string RecordsCaption(int count) => $"Showing \"{count}\" Records";
 
     private void EditList(SetUpRecord? list, bool readOnly = false)
     {
@@ -908,7 +892,7 @@ public sealed class GraphManagerView : RecordManagerView
     private readonly TreeView _tree = new() { BorderThickness = new Thickness(0) };
     private readonly CheckBox _inactive, _allUnder;
 
-    public GraphManagerView(StoreData store) : base(store, false, 1)
+    public GraphManagerView(StoreData store) : base(store, false)
     {
         AddTile("im_add", "Add Graph (Insert)", (_, _) => Add());
         AddTile("sim_edit", "Edit Graph", (_, _) => { if (Selected is GraphDefinition g) Edit(g); }, needsRow: true);
@@ -940,16 +924,16 @@ public sealed class GraphManagerView : RecordManagerView
         var row = AddFilterRow();
         _inactive = AddCheck(row, "Show Inactive Graphs Also", left: 4);
         _allUnder = AddCheck(row, "Show All Graphs Under Graph Group", left: 10);
-        AddColumn("Search Code", "SearchCode", 80);
-        AddColumn("Hot Key", "HotKey", 60);
-        AddColumn("Name", "Name", 180);
-        AddColumn("Last Run Date", "LastRunDate", 90, format: "dd/MM/yyyy");
-        AddColumn("Run Count", "RunCount", 60, CellKind.Number);
-        AddColumn("Last Update Date", "LastUpdateDate", 90, format: "dd/MM/yyyy");
-        AddColumn("Creation Date", "CreationDate", 90, format: "dd/MM/yyyy");
-        AddColumn("Is Active", "IsActiveText", 60, CellKind.Center);
-        AddColumn("Creator Name", "CreatorName", 90);
-        AddColumn("Description", "Description", 200);
+        AddColumn("Search Code", "SearchCode");
+        AddColumn("Hot Key", "HotKey");
+        AddColumn("Name", "Name");
+        AddColumn("Last Run Date", "LastRunDate", format: "dd/MM/yyyy");
+        AddColumn("Run Count", "RunCount");
+        AddColumn("Last Update Date", "LastUpdateDate", format: "dd/MM/yyyy");
+        AddColumn("Creation Date", "CreationDate", format: "dd/MM/yyyy");
+        AddColumn("Is Active", "IsActiveText");
+        AddColumn("Creator Name", "CreatorName");
+        AddColumn("Description", "Description");
         Grid.KeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.F5 && Selected is GraphDefinition g) { e.Handled = true; Run(g); } };
         LoadTree();
     }

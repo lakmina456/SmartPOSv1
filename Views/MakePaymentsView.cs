@@ -23,12 +23,10 @@ public sealed class MakePaymentsView : RecordManagerView
     private readonly DatePicker _from, _to;
     private readonly CheckBox _inRange;
 
-    public MakePaymentsView(SetUpContext context) : base(context.Store, isPicker: false, lines: 5)
+    public MakePaymentsView(SetUpContext context) : base(context.Store, isPicker: false)
     {
         _context = context;
         Register = context.Register;
-        Grid.RowHeight = double.NaN;
-        Grid.MinRowHeight = 4 * 29 + 3;
         AddTile("im_add", "Make Payment To Supplier (Insert)", (_, _) => Add());
         AddTile("sim_view", "View Supplier Payment (Enter)", (_, _) => { if (Selected is { } r) Open(r); }, needsRow: true);
         AddTile("sim_delete", "Delete Supplier Payment (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true);
@@ -40,14 +38,13 @@ public sealed class MakePaymentsView : RecordManagerView
         _to = AddDate(row, DateTime.Today);
         _inRange = AddCheck(row, "Show In Date Range", left: 8);
 
-        AddColumn("Supplier Payment Number", "Number", 238);
-        var date = AddColumn("Date", "Date", 140, format: "dd/MM/yyyy hh:mm tt");
-        date.SortDirection = ListSortDirection.Descending;
-        AddColumn("Creator", "Creator", 140);
-        AddColumn("Paid Amount", "Amount", 151, CellKind.Number, "N2");
-        AddColumn("Name", "SupplierName", 245);
-        AddColumn("Payment Mode", "Mode", 147);
-        AddColumn("Note", "Note", 656);
+        AddColumn("Supplier Payment Number", "Number");
+        AddColumn("Date", "Date", format: "dd/MM/yyyy hh:mm tt", sorted: ListSortDirection.Descending);
+        AddColumn("Creator", "Creator");
+        AddColumn("Paid Amount", "Amount", CellKind.Number, "N2");
+        AddColumn("Name", "SupplierName");
+        AddColumn("Payment Mode", "Mode");
+        AddColumn("Note", "Note");
         Reload();
     }
 

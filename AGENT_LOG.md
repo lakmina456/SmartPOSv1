@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-130.
+Last updated: 2026-12-26, E-131.
 
 - **Statements measured on the live original (E-129):** Profit And Loss, Balance Sheet and Trial Balance follow its rules, a group opens its accounts, Stock Transactions opens unfiltered. D2-066 stays BUILT_UNPROVEN: Select Company filters nothing yet.
 - **All trees have the original's classic look (E-119):** `WinTree` with a replaceable `TreeIcon`.
@@ -133,8 +133,8 @@ Last updated: 2026-12-26, E-130.
   group filter of Financial Accounts. D2-065 to D2-093 are not proven row by row yet.
 
 - **Statements (E-129):** Select Company filters nothing. The places of Capital Account and Indirect Incomes are assumed.
-- **Stock Transactions (E-129):** in the original the filters run over the full width and the category pane starts below them; in SmartPOS the pane starts at the top and is too narrow for its tiles.
-- **LIVE-G07 (after E-130):** pages that call `AddColumn` (Customers, Suppliers, Employees, Price Lists, Collections ...) and Estimates (`EstimateManagerView`) keep fixed widths and still cut text. The pickers and the hidden modules' lists were not looked at.
+- **Category Tree Manager (seen in E-131):** Selected Order is empty for the tree Default, although a new tree is seeded with Category, Brand, Type. Probably the saved list is not read back as a list. Apply on Stock Transactions uses the plain category list, not the picked tree.
+- **LIVE-G07 (after E-131):** still fixed widths: Items, GRN and Manage Stock pages, Sales Invoice Manager, Batch Manager, item picker, Access Rights, report results. The hidden modules' lists were not looked at.
 - **Trees (E-119, E-120):** the type level of Stock and Sales Invoice Quantity Drill Down is not confirmed in the original. The tree
   pane of Stock Transactions is not restyled (the original's picture shows it empty). Access Rights > Functionalities is a list without
   the original's dotted lines.
@@ -256,6 +256,23 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-131  2026-12-26  Claude Code (Opus 5.6)  All manager pages size their columns to the content; Stock Transactions laid out as the original (LIVE-G07, part)
+- **Original:** not started. Read from the pictures 0074 to 0097, 0134 to 0159, 0205, 0215, 0217, 0221 and from the Stock Transactions capture of E-129 (`D2-066/original/st1.png`).
+- **Done, lists:** `RecordManagerView.AddColumn` and `SidePane.Column` take no width any more; the last column fills. Estimates uses `AutoGrid` too. Image columns are an `AutoColumn` with `IsImage`.
+  Yes / No, quantities and rates stand left as in 0149, 0156, 0159 and 0221; money stands right. The left panes (Warehouses, Customer Group, PriceLists, Business Locations) use the same large cells.
+- **Done, text:** a text cell has a right margin of 1, not 3. WPF broke "Demo Store" and "Best Sellers" where WinForms does not, so the second line was cut. A fill column may now wrap (Note of Cheques) but
+  keeps room for its longest word. This replaces the rule of E-130 that it is never narrower than its content.
+- **Done, pages:** one `UsePages` in the base page instead of five copies: bold "Next Page" above "Showing "25" Records", gone when nothing is left. The search now looks through all rows; it used to look only at
+  the rows already shown on Item Locations, Reorder Manager, Profit & Loss, Price Lists and the paged spec lists.
+- **Done, Stock Transactions:** filters over the full width, category pane (272 px) and the hide / show arrow below them, "..." beside Default opens the Category Tree Manager. That window now opens at the
+  original's 830 x 464; at 560 x 300 it cut its right-hand buttons.
+- **Found on the way and repaired before the commit:** Item Locations, Reorder Manager and Collections did not open, because their left pane selects a row before the list has columns.
+- **Checked on a database copy:** build 0/0; every changed Set-Up page opened (`live_parity/LIVE-G07/E131/`), no new line in error.log after the repairs. Next Page 25, 50, 75, 80 rows; pane hidden and shown; Show Images
+  off on Customers; sort by Customer Code; pickers Customer Manager, Business Locations, Select GRN, Category Tree. Copies dropped, connection.json put back, SmartPOS stopped.
+- **Not checked:** real mouse use; Show Images on Employees, Suppliers and Reports; the pickers for suppliers, employees, cash registers, warehouses and reports; the search over more than one page;
+  long lists (speed). The posting probe was not run: no posting code changed.
+- **Assumed:** the other paged lists drop "Next Page" at the end like Stock Transactions does.
 
 ### E-130  2026-12-26  Claude Code (Opus 5.6)  Every TablePageSpec list sizes its columns to their content (LIVE-G07, part)
 - **Original:** not started. Read from the full-screen pictures 0140, 0144, 0156, 0157, 0216, 0218, 0219 and 0220: columns fit their content, "Yes" stands left, the last column takes the free width.

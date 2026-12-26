@@ -18,7 +18,7 @@ public sealed class BarcodePrintingView : RecordManagerView
 
     public BarcodePrintingView(SetUpContext context) : this(context.Store, context) { Register = context.Register; }
 
-    public BarcodePrintingView(StoreData store, SetUpContext? context = null) : base(store, isPicker: false, lines: 1)
+    public BarcodePrintingView(StoreData store, SetUpContext? context = null) : base(store, isPicker: false)
     {
         _context = context;
         AddTile("im_add", "New Sticker Sheet Setting (Insert)", (_, _) => Add());
@@ -28,8 +28,8 @@ public sealed class BarcodePrintingView : RecordManagerView
         AddGap();
         AddTile("bp_designer", "Design Sticker Layout", (_, _) => Design(), needsRow: true);
 
-        AddColumn("Sticker Sheet Setting Name", nameof(StickerSheetSetting.Name), 456);
-        AddColumn("Sticker Sheet Setting Description", nameof(StickerSheetSetting.Description), 600);
+        AddColumn("Sticker Sheet Setting Name", nameof(StickerSheetSetting.Name));
+        AddColumn("Sticker Sheet Setting Description", nameof(StickerSheetSetting.Description));
         Reload();
     }
 

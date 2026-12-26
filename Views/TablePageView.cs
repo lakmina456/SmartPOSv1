@@ -132,9 +132,8 @@ public class TablePageView : RecordManagerView
     private readonly List<(TableFilter Filter, ToggleButtonHolder Box)> _filters = [];
     private DatePicker? _from, _to;
     private CheckBox? _inRange;
-    private int _pages = 1;
 
-    public TablePageView(StoreData store, TablePageSpec spec, bool isPicker = false) : base(store, isPicker)
+    public TablePageView(StoreData store, TablePageSpec spec, bool isPicker = false) : base(store, isPicker, spec.AutoSize.CellPoints)
     {
         Spec = spec;
         foreach (var tile in spec.Tiles)
@@ -187,20 +186,14 @@ public class TablePageView : RecordManagerView
         if (spec.Note.Length > 0) AddLabel(AddFilterRow(), spec.Note, left: 6);
 
         var listed = spec.Columns.Where(c => c.InList).ToList();
-        UseAutoColumns(spec.AutoSize.CellPoints, spec.AutoSize.HeaderHeight, listed.Select(c =>
+        HeaderHeight = spec.AutoSize.HeaderHeight;
+        UseAutoColumns(listed.Select(c =>
             new AutoColumn(c.Header, $"[{c.Key}]", c.Format, c.Kind == CellKind.Number, Fill: c == listed[^1], Sortable: c.Value is null)
             {
                 Value = c.Value is { } value ? row => value((SetUpRecord)row) : null,
             }).ToArray());
 
-        if (spec.PageSize > 0)
-        {
-            var link = new Hyperlink(new Run("Next Page"));
-            link.Click += (_, _) => { _pages++; Reload(Selected); };
-            var next = new TextBlock(link) { HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 4, 10, 0) };
-            DockPanel.SetDock(next, Dock.Bottom);
-            Body.Children.Insert(0, next);
-        }
+        if (spec.PageSize > 0) UsePages(spec.PageSize);
         Reload();
     }
 
@@ -242,19 +235,11 @@ public class TablePageView : RecordManagerView
             var to = (_to?.SelectedDate ?? DateTime.MaxValue.Date).AddDays(1);
             rows = rows.Where(r => r.Date(range.Key) is { } d && d >= from && d < to);
         }
-        var list = rows.Cast<object>();
-        return Spec.PageSize > 0 ? list.Take(Spec.PageSize * _pages) : list;
+        return rows;
     }
 
     protected override string RecordsCaption(int count) =>
-        Spec.Caption is { } caption ? caption(Rows.Cast<SetUpRecord>().ToList())
-        : Spec.PageSize > 0 ? $"Showing \"{count}\" Records" : base.RecordsCaption(count);
-
-    protected override void FilterChanged()
-    {
-        _pages = 1;
-        base.FilterChanged();
-    }
+        Spec.Caption is { } caption ? caption(Rows.Cast<SetUpRecord>().ToList()) : base.RecordsCaption(count);
 
     protected override string SearchTextOf(object row) =>
         string.Join(" ", Spec.Columns.Where(c => c.InList).Select(c => ((SetUpRecord)row).Text(c.Key)));

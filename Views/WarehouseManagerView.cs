@@ -17,7 +17,7 @@ public sealed class WarehouseManagerView : RecordManagerView
     private readonly System.Windows.Controls.RadioButton _active, _inactive, _customer, _all;
 
     public WarehouseManagerView(StoreData store, bool isPicker = false, Func<Warehouse, bool>? allowed = null, string? current = null)
-        : base(store, isPicker, lines: 4)
+        : base(store, isPicker)
     {
         _allowed = allowed ?? (_ => true);
         AddTile("im_add", "Add Warehouse (Insert)", (_, _) => Add());
@@ -33,12 +33,12 @@ public sealed class WarehouseManagerView : RecordManagerView
         // No radio shows as chosen in 0076; Show All is a guess that matches the 3 records listed there.
         _all = AddRadio(row2, "show", "Show All", isChecked: true);
 
-        AddColumn("Business Location Name", "LocationName", 117);
-        AddColumn("Warehouse Name", "Name", 117);
-        AddColumn("Is Default Warehouse", "IsDefaultText", 207);
-        AddColumn("Is Used For Stock Correction", "IsUsedForStockCorrectionText", 136);
-        AddColumn("Is Active", "IsActiveText", 98);
-        AddColumn("Is Transit Warehouse", "IsTransitText", 94);
+        AddColumn("Business Location Name", "LocationName");
+        AddColumn("Warehouse Name", "Name");
+        AddColumn("Is Default Warehouse", "IsDefaultText");
+        AddColumn("Is Used For Stock Correction", "IsUsedForStockCorrectionText");
+        AddColumn("Is Active", "IsActiveText");
+        AddColumn("Is Transit Warehouse", "IsTransitText");
 
         Reload();
         if (current is not null) SelectWhere(r => ((Warehouse)r).Name == current);

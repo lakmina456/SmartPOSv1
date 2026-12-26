@@ -12,7 +12,7 @@ public sealed class PurchaseReturnManagerView : RecordManagerView
     private readonly DatePicker _from, _to;
     private readonly CheckBox _draft, _inRange;
 
-    public PurchaseReturnManagerView(SetUpContext context) : base(context.Store, isPicker: false, lines: 3, lineHeight: 25)
+    public PurchaseReturnManagerView(SetUpContext context) : base(context.Store, isPicker: false)
     {
         _context = context;
         Register = context.Register;
@@ -34,14 +34,13 @@ public sealed class PurchaseReturnManagerView : RecordManagerView
         _to = AddDate(row, DateTime.Today);
         _inRange = AddCheck(row, "Show In Date Range", left: 20);
 
-        Grid.ColumnHeaderHeight = 42;
-        AddColumn("Business Location", "BusinessLocation", 171);
-        AddColumn("Purchase Return Number", "Number", 176);
-        AddColumn("Date", "Date", 140, format: "dd/MM/yyyy hh:mm tt").SortDirection = ListSortDirection.Descending;
-        AddColumn("Created By", "Creator", 123);
-        AddColumn("Name", "SupplierName", 120);
-        AddColumn("Return Amount", "TotalAmount", 150, CellKind.Number, "N2");
-        AddColumn("Status", "StatusText", 100);
+        AddColumn("Business Location", "BusinessLocation");
+        AddColumn("Purchase Return Number", "Number");
+        AddColumn("Date", "Date", format: "dd/MM/yyyy hh:mm tt", sorted: ListSortDirection.Descending);
+        AddColumn("Created By", "Creator");
+        AddColumn("Name", "SupplierName");
+        AddColumn("Return Amount", "TotalAmount", CellKind.Number, "N2");
+        AddColumn("Status", "StatusText");
         Reload();
     }
 

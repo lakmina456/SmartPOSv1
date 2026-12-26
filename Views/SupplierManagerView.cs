@@ -22,11 +22,9 @@ public sealed class SupplierManagerView : RecordManagerView
     private readonly CheckBox _pending;
     private readonly TextBox _days;
     private readonly RadioButton _active, _inactive, _all;
-    private readonly DataGridColumn _imageColumn = null!;
 
-    public SupplierManagerView(StoreData store, bool isPicker = false, string? current = null) : base(store, isPicker, lines: 3)
+    public SupplierManagerView(StoreData store, bool isPicker = false, string? current = null) : base(store, isPicker)
     {
-        Grid.RowHeight = 100;
         AddTile("im_add", "Add Supplier (Insert)", (_, _) => Add());
         AddTile("sim_edit", "Edit Supplier", (_, _) => { if (SelectedSupplier is { } s) ShowForm(s, readOnly: false); }, needsRow: true);
         AddTile("sim_view", "View Supplier (Enter)", (_, _) => { if (Selected is { } r) Open(r); }, needsRow: true);
@@ -47,12 +45,7 @@ public sealed class SupplierManagerView : RecordManagerView
 
         var row1 = AddFilterRow();
         var images = AddCheck(row1, "Show Images", isChecked: true, left: 4);
-        images.Click += (_, _) =>
-        {
-            var show = images.IsChecked == true;
-            _imageColumn.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
-            Grid.RowHeight = show ? 100 : Lines * 29 + 3;
-        };
+        images.Click += (_, _) => ShowImages(images.IsChecked == true);
         _pending = AddCheck(row1, "Show Supplier have Pending Payment within", left: 16);
         _days = AddNumberBox(row1, "0", 66, "Days");
         var row2 = AddFilterRow();
@@ -61,22 +54,22 @@ public sealed class SupplierManagerView : RecordManagerView
         _all = AddRadio(row2, "show", "Show All");
 
         // 0087 widths; the columns after Address 1 are past the right edge of the screenshot (guesses).
-        _imageColumn = AddImageColumn("PicturePath", 100);
-        AddColumn("Supplier Code", "Code", 141);
-        AddColumn("Name", "Name", 121);
-        AddColumn("Search Code", "SearchCode", 132);
-        AddColumn("VATNo", "VatNo", 92);
-        AddColumn("CSTNo", "CstNo", 92);
-        AddColumn("GSTNumber", "GstNo", 138);
-        AddColumn("TINNo", "TinNo", 221);
-        AddColumn("PANNo", "PanNo", 94);
-        AddColumn("Is Preferred Supplier", "IsPreferredText", 198, sortAscending: true);
-        AddColumn("Payment Terms", "PaymentTermsDays", 157);
-        AddColumn("Address 1", "Address1", 192);
-        AddColumn("Address 2", "Address2", 192);
-        AddColumn("City", "City", 150);
-        AddColumn("Mobile Number", "Mobile", 170);
-        AddColumn("E Mail", "Email", 260);
+        AddImageColumn("PicturePath", 100);
+        AddColumn("Supplier Code", "Code");
+        AddColumn("Name", "Name");
+        AddColumn("Search Code", "SearchCode");
+        AddColumn("VATNo", "VatNo");
+        AddColumn("CSTNo", "CstNo");
+        AddColumn("GSTNumber", "GstNo");
+        AddColumn("TINNo", "TinNo");
+        AddColumn("PANNo", "PanNo");
+        AddColumn("Is Preferred Supplier", "IsPreferredText", sorted: System.ComponentModel.ListSortDirection.Ascending);
+        AddColumn("Payment Terms", "PaymentTermsDays");
+        AddColumn("Address 1", "Address1");
+        AddColumn("Address 2", "Address2");
+        AddColumn("City", "City");
+        AddColumn("Mobile Number", "Mobile");
+        AddColumn("E Mail", "Email");
         Reload();
         if (current is not null && Store.Suppliers.FirstOrDefault(s => s.Name.Equals(current.Trim(), StringComparison.OrdinalIgnoreCase)) is { } pick)
             SelectWhere(r => r == pick);

@@ -14,18 +14,30 @@ namespace SmartPOSv1.Views;
 public partial class EstimateManagerView : UserControl, ISetUpPage
 {
     private readonly SetUpContext _context;
+    private readonly AutoGrid _auto;
     private List<SavedEstimate> _matches = [];
     private string _searchText = "";
 
     public EstimateManagerView(SetUpContext context)
     {
         InitializeComponent();
+        _auto = new AutoGrid(EstimateGrid);
         _context = context;
         FromDate.SelectedDate = DateTime.Today;
         ToDate.SelectedDate = DateTime.Today;
         PreviewKeyDown += View_PreviewKeyDown;
         Loaded += (_, _) => FocusList();
     }
+
+    private static readonly AutoColumn[] Columns =
+    [
+        new("Business Location", "BusinessLocation"), new("Estimate Number", "EstimateNumber"),
+        new("Estimate Date", "EstimateDate", "dd/MM/yyyy hh:mm tt", Sorted: System.ComponentModel.ListSortDirection.Descending),
+        new("Grand Total", "GrandTotal", "N2", Number: true), new("Tax Grand Total", "TaxGrandTotal", "N2", Number: true),
+        new("Total Item Qty", "TotalItemQty", "N2", Number: true), new("Customer Name", "CustomerName"),
+        new("Mobile Number", "MobileNumber"), new("Billing Mobile Number", "BillingMobileNumber"),
+        new("Invoice Note", "InvoiceNote"), new("Hold Note", "HoldNote"), new("Invoice Status", "InvoiceStatus", Fill: true),
+    ];
 
     private StoreData Store => _context.Store;
     private SavedEstimate? Selected => EstimateGrid.SelectedItem as SavedEstimate;
@@ -46,9 +58,7 @@ public partial class EstimateManagerView : UserControl, ISetUpPage
             list = list.Where(e => Contains(e.Number) || Contains(e.Customer) || Contains(e.BusinessLocation) ||
                                    Contains(e.Note) || Contains(e.Total.ToString("N2", CultureInfo.CurrentCulture)));
         _matches = list.OrderByDescending(e => e.SavedAt).ToList();
-        EstimateGrid.ItemsSource = _matches;
-        foreach (var column in EstimateGrid.Columns) column.SortDirection = null;
-        DateColumn.SortDirection = System.ComponentModel.ListSortDirection.Descending;
+        _auto.Show(Columns, _matches, null);
         EstimateGrid.SelectedItem = keep is not null && _matches.Contains(keep) ? keep : _matches.FirstOrDefault();
         RecordsText.Text = $"Total Records : {_matches.Count}";
         UpdateTiles();

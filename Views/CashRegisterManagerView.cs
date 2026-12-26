@@ -19,7 +19,7 @@ public sealed class CashRegisterManagerView : RecordManagerView
     private readonly RadioButton _general, _adjusted, _all;
 
     public CashRegisterManagerView(StoreData store, bool isPicker = false, CashRegisterInfo? current = null)
-        : base(store, isPicker, lines: isPicker ? 4 : 2)
+        : base(store, isPicker)
     {
         AddTile("im_add", "Add Cash Register", (_, _) => Add());
         AddTile("sim_edit", "Edit Cash Register", (_, _) => { if (SelectedRegister is { } r) ShowForm(r, readOnly: false); }, needsRow: true);
@@ -50,16 +50,16 @@ public sealed class CashRegisterManagerView : RecordManagerView
 
         // As the GRN's Pay In Cash picker (08_GRN_Purchase/0066) the window is narrower: the first columns are
         // narrower and the rows hold four wrapped lines.
-        AddColumn("Location Name", "LocationName", isPicker ? 123 : 228);
-        AddColumn("Register Number", "RegisterNumber", isPicker ? 166 : 164);
-        AddColumn("Register Name", "RegisterName", isPicker ? 119 : 234);
-        AddColumn("Is Main Cash Register", "IsMainText", isPicker ? 202 : 204);
-        AddColumn("Current Cash Amount", "Cash", isPicker ? 204 : 202, CellKind.Number, "N2");
-        AddColumn("Is In Use", "IsInUseText", isPicker ? 72 : 102);
-        AddColumn("Is Adjustment Cash Register", "IsAdjustmentText", 189);
-        AddColumn("Prefix", "Prefix", 87);
-        AddColumn("Login", "Login", 81);
-        AddColumn("Is Limited Item", "IsLimitedItemText", 226);
+        AddColumn("Location Name", "LocationName");
+        AddColumn("Register Number", "RegisterNumber");
+        AddColumn("Register Name", "RegisterName");
+        AddColumn("Is Main Cash Register", "IsMainText");
+        AddColumn("Current Cash Amount", "Cash", CellKind.Number, "N2");
+        AddColumn("Is In Use", "IsInUseText");
+        AddColumn("Is Adjustment Cash Register", "IsAdjustmentText");
+        AddColumn("Prefix", "Prefix");
+        AddColumn("Login", "Login");
+        AddColumn("Is Limited Item", "IsLimitedItemText");
 
         Reload();
         if (current is not null)

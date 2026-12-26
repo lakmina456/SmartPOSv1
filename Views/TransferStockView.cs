@@ -17,7 +17,7 @@ public sealed class TransferStockView : RecordManagerView
     private readonly SetUpContext _context;
     private readonly CheckBox _transfer, _correction, _dump, _request;
 
-    public TransferStockView(SetUpContext context) : base(context.Store, isPicker: false, lines: 2)
+    public TransferStockView(SetUpContext context) : base(context.Store, isPicker: false)
     {
         _context = context;
         Register = context.Register;
@@ -43,17 +43,16 @@ public sealed class TransferStockView : RecordManagerView
         _correction = AddCheck(row2, "Show Only Stock Correction", width: 165);
         _request = AddCheck(row2, "Show Only Stock Transfer Request");
 
-        AddColumn("Number", "Number", 196);
-        AddColumn("From Warehouse", "FromWarehouse", 266);
-        AddColumn("To Warehouse", "ToWarehouse", 317);
-        AddColumn("Employee", "Employee", 168);
-        AddColumn("Comment", "Comment", 117);
-        AddColumn("Stock Transfer Type", "TypeText", 226);
-        var date = AddColumn("Date", "Date", 141, format: "dd/MM/yyyy hh:mm tt");
-        date.SortDirection = System.ComponentModel.ListSortDirection.Descending;
-        AddColumn("Status", "StatusText", 98);
-        AddColumn("Is Container Transfer", "IsContainerTransferText", 132);
-        AddColumn("Driver Name", "DriverName", 130);
+        AddColumn("Number", "Number");
+        AddColumn("From Warehouse", "FromWarehouse");
+        AddColumn("To Warehouse", "ToWarehouse");
+        AddColumn("Employee", "Employee");
+        AddColumn("Comment", "Comment");
+        AddColumn("Stock Transfer Type", "TypeText");
+        AddColumn("Date", "Date", format: "dd/MM/yyyy hh:mm tt", sorted: System.ComponentModel.ListSortDirection.Descending);
+        AddColumn("Status", "StatusText");
+        AddColumn("Is Container Transfer", "IsContainerTransferText");
+        AddColumn("Driver Name", "DriverName");
         Reload();
     }
 

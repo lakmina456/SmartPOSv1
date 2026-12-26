@@ -18,11 +18,9 @@ public sealed class EmployeeManagerView : RecordManagerView
     private const string SignedInLogin = "Admin";
 
     private readonly RadioButton _active, _inactive;
-    private readonly DataGridColumn _imageColumn = null!;
 
-    public EmployeeManagerView(StoreData store, bool isPicker = false) : base(store, isPicker, lines: 3)
+    public EmployeeManagerView(StoreData store, bool isPicker = false) : base(store, isPicker)
     {
-        Grid.RowHeight = 100;
         AddTile("im_add", "Add Employee (Insert)", (_, _) => Add());
         AddTile("sim_edit", "Edit Employee", (_, _) => { if (SelectedEmployee is { } e) ShowForm(e, readOnly: false); }, needsRow: true);
         AddTile("sim_view", "View Employee (Enter)", (_, _) => { if (Selected is { } r) Open(r); }, needsRow: true);
@@ -43,24 +41,19 @@ public sealed class EmployeeManagerView : RecordManagerView
         var row2 = AddFilterRow();
         AddRadio(row2, "employees", "Show All", left: 4, width: 172);
         var images = AddCheck(row2, "Show Images", isChecked: true);
-        images.Click += (_, _) =>
-        {
-            var show = images.IsChecked == true;
-            _imageColumn.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
-            Grid.RowHeight = show ? 100 : Lines * 29 + 3;
-        };
+        images.Click += (_, _) => ShowImages(images.IsChecked == true);
 
         // 0094 widths.
-        _imageColumn = AddImageColumn("PicturePath", 100);
-        AddColumn("Employee Code", "Code", 151);
-        AddColumn("Name", "Name", 245, sortAscending: true);
-        AddColumn("Search Code", "SearchCode", 132);
-        AddColumn("Joining Date", "JoiningDate", 141, format: "dd/MM/yyyy hh:mm tt");
-        AddColumn("Department", "Department", 138);
-        AddColumn("Designation", "Designation", 136);
-        AddColumn("Is Active", "IsActiveText", 100);
-        AddColumn("Can Have Appointment", "CanHaveAppointmentText", 213);
-        AddColumn("Work Shift Name", "WorkShift", 356);
+        AddImageColumn("PicturePath", 100);
+        AddColumn("Employee Code", "Code");
+        AddColumn("Name", "Name", sorted: System.ComponentModel.ListSortDirection.Ascending);
+        AddColumn("Search Code", "SearchCode");
+        AddColumn("Joining Date", "JoiningDate", format: "dd/MM/yyyy hh:mm tt");
+        AddColumn("Department", "Department");
+        AddColumn("Designation", "Designation");
+        AddColumn("Is Active", "IsActiveText");
+        AddColumn("Can Have Appointment", "CanHaveAppointmentText");
+        AddColumn("Work Shift Name", "WorkShift");
         Reload();
     }
 

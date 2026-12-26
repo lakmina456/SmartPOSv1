@@ -73,12 +73,14 @@ public static class GridAutoSize
             }
         }
         foreach (var row in rows) grid.Rows.Add(row.Cast<object>().ToArray());
-        // Only now, with its content known: a fill column takes the free width, but never less than its content needs.
+        // Only now, with its content known: a fill column takes the free width. Its text wraps when there is little room (Note
+        // of Cheques, 0142), but the column stays wide enough for its longest word and for a readable line.
         var needed = grid.Columns.Cast<WinForms.DataGridViewColumn>().Select(c => c.Width).ToArray();
         for (var i = 0; i < columns.Count; i++)
         {
             if (!columns[i].Fill) continue;
-            grid.Columns[i].MinimumWidth = needed[i];
+            var word = rows.SelectMany(r => r[i].Split(' ', '\n')).Distinct().Select(w => WinForms.TextRenderer.MeasureText(w, cellFont).Width).DefaultIfEmpty().Max();
+            grid.Columns[i].MinimumWidth = Math.Min(needed[i], Math.Max(word + 6, 240));
             grid.Columns[i].AutoSizeMode = WinForms.DataGridViewAutoSizeColumnMode.Fill;
         }
 

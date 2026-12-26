@@ -21,6 +21,8 @@ public sealed record AutoColumn(string Header, string Path, string? Format = nul
 {
     /// <summary>Works the value out from the row, for a column without a property. Such a column must not be sortable.</summary>
     public Func<object, object?>? Value { get; init; }
+    /// <summary>Path gives a picture; it is drawn in a square cell of <see cref="FixedWidth"/>.</summary>
+    public bool IsImage { get; init; }
 }
 
 /// <summary>
@@ -61,7 +63,7 @@ public sealed class AutoGrid
     /// (the original's Category column keeps its category-level width in the items list).</param>
     public void Show(IReadOnlyList<AutoColumn> columns, IList rows, int? fixedHeaderHeight = 42, IDictionary<string, double>? keepWidths = null)
     {
-        var texts = rows.Cast<object>().Select(row => columns.Select(c => Text(row, c)).ToArray()).ToList();
+        var texts = rows.Cast<object>().Select(row => columns.Select(c => c.IsImage ? "" : Text(row, c)).ToArray()).ToList();
         var sizing = columns.Select(c => new GridAutoSize.Column(c.Header, c.HeaderOnly, c.FixedWidth, c.Fill, c.Sortable)).ToList();
         var fills = columns.Any(c => c.Fill);
         GridAutoSize.Result Measure() => GridAutoSize.Measure(sizing, texts, _cellPoints, fixedHeaderHeight: fixedHeaderHeight,
@@ -77,7 +79,7 @@ public sealed class AutoGrid
                 if (keepWidths.TryGetValue(column.Header, out var kept)) width = Math.Max(width, kept);
                 keepWidths[column.Header] = width;
             }
-            _grid.Columns.Add(new DataGridTextColumn
+            _grid.Columns.Add(column.IsImage ? ImageColumn(column) : new DataGridTextColumn
             {
                 Header = column.Header,
                 Width = width,
@@ -89,7 +91,7 @@ public sealed class AutoGrid
             // Set only here: a null HeaderStyle on a column would hide the grid's own header style.
             if (!column.Sortable) _grid.Columns[i].HeaderStyle = (Style)_grid.FindResource("AutoGridUnsortedHeader");
         }
-        SetHeights(rows, size);
+        SetHeights(rows, size, columns);
         _grid.ItemsSource = rows;
         // After the rows: WPF clears the arrows when the list changes.
         for (var i = 0; i < columns.Count; i++) _grid.Columns[i].SortDirection = columns[i].Sorted;
@@ -97,19 +99,30 @@ public sealed class AutoGrid
         {
             var again = Measure();
             for (var i = 0; i < columns.Count; i++) _grid.Columns[i].Width = again.Widths[i];
-            SetHeights(rows, again);
+            SetHeights(rows, again, columns);
             foreach (var row in rows)
                 if (_grid.ItemContainerGenerator.ContainerFromItem(row) is DataGridRow shown) shown.Height = _heights[row];
         };
     }
 
-    private void SetHeights(IList rows, GridAutoSize.Result size)
+    private void SetHeights(IList rows, GridAutoSize.Result size, IReadOnlyList<AutoColumn> columns)
     {
         // The WinForms header height counts the 2 px top border and the grey and white lines under it (GridFrame).
         _grid.ColumnHeaderHeight = size.HeaderHeight - 3;
         _heights.Clear();
         var index = 0;
-        foreach (var row in rows) _heights[row] = size.RowHeights[index++];
+        double least = columns.FirstOrDefault(c => c.IsImage)?.FixedWidth ?? 0;
+        foreach (var row in rows) _heights[row] = Math.Max(least, size.RowHeights[index++]);
+    }
+
+    private static DataGridTemplateColumn ImageColumn(AutoColumn column)
+    {
+        var image = new FrameworkElementFactory(typeof(Image));
+        image.SetBinding(Image.SourceProperty, new Binding(column.Path));
+        image.SetValue(Image.StretchProperty, System.Windows.Media.Stretch.Uniform);
+        image.SetValue(FrameworkElement.HeightProperty, column.FixedWidth!.Value - 2.0);
+        image.SetValue(System.Windows.Media.RenderOptions.BitmapScalingModeProperty, System.Windows.Media.BitmapScalingMode.HighQuality);
+        return new() { Header = column.Header, Width = column.FixedWidth.Value, CanUserSort = false, CellTemplate = new DataTemplate { VisualTree = image } };
     }
 
     /// <summary>The theme's cell style with the line height of the cell font: 29 px at 18 pt, 25 px at 15.75 pt.</summary>

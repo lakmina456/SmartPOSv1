@@ -11,7 +11,7 @@ using SmartPOSv1.Services;
 namespace SmartPOSv1.Views;
 
 /// <summary>Kind of a manager grid column.</summary>
-public enum CellKind { Text, Number, Center }
+public enum CellKind { Text, Number }
 
 /// <summary>
 /// The shared frame of the Set-Up manager pages of folders 09 to 13 (Transfer Stock 0074, Warehouse Management 0076,
@@ -30,21 +30,21 @@ public enum CellKind { Text, Number, Center }
 /// </summary>
 public abstract class RecordManagerView : UserControl, ISetUpPage, IManagerView
 {
-    private readonly double _lineHeight;
     private readonly List<(Button Tile, Func<object?, bool> Enabled)> _rowTiles = [];
     private List<object> _rows = [];
-    private AutoGrid? _auto;
-    private int? _headerHeight;
-    private IReadOnlyList<AutoColumn> _autoColumns = [];
+    private readonly AutoGrid _auto;
+    private readonly List<AutoColumn> _columns = [];
+    private bool _showImages = true;
+    private TextBlock? _next;
+    private int _pageSize, _pages = 1;
+    private bool _more;
     private string _searchText = "";
 
-    /// <param name="lineHeight">Height of one text line in a row, as measured on the page's screenshot.</param>
-    protected RecordManagerView(StoreData store, bool isPicker, int lines = 2, double lineHeight = 29)
+    /// <param name="cellPoints">Cell font; the original uses a smaller one in its small list windows.</param>
+    protected RecordManagerView(StoreData store, bool isPicker, float cellPoints = GridAutoSize.CellPoints)
     {
-        _lineHeight = lineHeight;
         Store = store;
         IsPicker = isPicker;
-        Lines = lines;
         FontFamily = (FontFamily)FindResource("UiFont");
         FontSize = 11;
         Background = Brushes.White;
@@ -83,20 +83,16 @@ public abstract class RecordManagerView : UserControl, ISetUpPage, IManagerView
         // ----- list -----
         Grid = new DataGrid
         {
-            FontSize = 22,
-            ColumnHeaderHeight = double.NaN, // as high as the wrapped captions need
-            RowHeight = lines * _lineHeight + 3,
             CanUserResizeColumns = true,
             CanUserSortColumns = true,
             HorizontalScrollBarVisibility = ScrollBarVisibility.Visible,
             VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
-            Margin = new Thickness(0, 4, 4, 0),
+            BorderThickness = new Thickness(0),
         };
         Grid.SetResourceReference(StyleProperty, "HdListGrid");
-        Grid.ColumnHeaderStyle = new Style(typeof(System.Windows.Controls.Primitives.DataGridColumnHeader), (Style)FindResource("HdGridHeader"))
-        {
-            Setters = { new Setter(MinHeightProperty, 30d) },
-        };
+        _auto = new AutoGrid(Grid, cellPoints);
+        var frame = new ContentControl { Content = Grid, Margin = new Thickness(0, 4, 4, 0) };
+        frame.SetResourceReference(StyleProperty, "GridFrame");
         Grid.MouseDoubleClick += (_, e) =>
         {
             if (e.OriginalSource is DependencyObject d && FindParent<DataGridRow>(d) is null) return;
@@ -110,7 +106,7 @@ public abstract class RecordManagerView : UserControl, ISetUpPage, IManagerView
         Body = new DockPanel();
         DockPanel.SetDock(RecordsText, Dock.Bottom);
         Body.Children.Add(RecordsText);
-        Body.Children.Add(Grid);
+        Body.Children.Add(frame);
 
         // The optional left pane (Customer Group, 11_Customers/0084) runs beside both the filters and the list.
         LeftPane = new Border { Visibility = Visibility.Collapsed, BorderThickness = new Thickness(1), Margin = new Thickness(2, 0, 4, 4) };
@@ -142,13 +138,27 @@ public abstract class RecordManagerView : UserControl, ISetUpPage, IManagerView
     public CashRegisterInfo? Register { get; set; }
     protected BusinessLocation CurrentLocation => Register?.Location ?? Store.Locations[0];
     protected bool IsPicker { get; }
-    protected int Lines { get; }
     protected Window Owner => Window.GetWindow(this)!;
     protected StackPanel ToolRow { get; }
     protected StackPanel ToolRow2 { get; }
     protected StackPanel FilterPanel { get; }
     protected Grid FilterArea { get; }
     protected DockPanel Body { get; }
+    /// <summary>Lays the page out as Stock Transactions (0150): the filters over the full width, the left pane and the tiles under them.</summary>
+    protected void PutFiltersOnTop()
+    {
+        var strip = (DockPanel)ToolRow.Parent;
+        FilterArea.Children.Remove(FilterPanel);
+        strip.Children.Remove(ToolRow);
+        strip.Height = double.NaN;
+        foreach (FrameworkElement help in strip.Children) help.VerticalAlignment = VerticalAlignment.Top;
+        strip.Children.Add(FilterPanel);
+        ToolRow.Margin = new Thickness(2, 4, 0, 0);
+        DockPanel.SetDock(ToolRow, Dock.Top);
+        ((DockPanel)FilterArea.Parent).Children.Insert(0, ToolRow);
+        FilterArea.MinHeight = 32;
+    }
+
     /// <summary>Left pane beside the filters and the list; collapsed until a page fills it.</summary>
     protected Border LeftPane { get; }
     protected DataGrid Grid { get; }
@@ -237,62 +247,32 @@ public abstract class RecordManagerView : UserControl, ISetUpPage, IManagerView
         return picker;
     }
 
-    /// <summary>A list column. Long values wrap over up to <see cref="Lines"/> lines, as in the reference.</summary>
-    protected DataGridTextColumn AddColumn(string header, string path, double width, CellKind kind = CellKind.Text,
-        string? format = null, bool sortAscending = false)
+    /// <summary>Header height, or null to size it to the wrapped header text.</summary>
+    protected int? HeaderHeight { get; init; }
+
+    /// <summary>A list column, sized to its content like the original's auto-size grid; the last one takes the free width.</summary>
+    protected void AddColumn(string header, string path, CellKind kind = CellKind.Text, string? format = null,
+        System.ComponentModel.ListSortDirection? sorted = null)
     {
-        var binding = new Binding(path);
-        if (format is not null) binding.StringFormat = format;
-        var style = new Style(typeof(TextBlock), (Style)FindResource(kind == CellKind.Number ? "WrapNumberCell" : "WrapCell"));
-        style.Setters.Add(new Setter(TextBlock.LineHeightProperty, _lineHeight));
-        style.Setters.Add(new Setter(TextBlock.MaxHeightProperty, Lines * _lineHeight));
-        style.Setters.Add(new Setter(VerticalAlignmentProperty, VerticalAlignment.Center));
-        if (kind == CellKind.Center) style.Setters.Add(new Setter(TextBlock.TextAlignmentProperty, TextAlignment.Center));
-        var column = new DataGridTextColumn
-        {
-            Header = header,
-            Binding = binding,
-            Width = width,
-            SortMemberPath = path,
-            ElementStyle = style,
-        };
-        // An amount cut at the front reads as another amount, so its column grows to the widest one.
-        if (kind == CellKind.Number) (column.MinWidth, column.Width) = (width, DataGridLength.SizeToCells);
-        if (sortAscending) column.SortDirection = System.ComponentModel.ListSortDirection.Ascending;
-        Grid.Columns.Add(column);
-        return column;
+        if (_columns.Count > 0) _columns[^1] = _columns[^1] with { Fill = false };
+        _columns.Add(new(header, path, format, kind == CellKind.Number, Fill: true, Sorted: sorted));
     }
 
-    /// <summary>Columns sized to their content like the original's auto-size grid (<see cref="AutoGrid"/>), in its frame.
-    /// Use it in place of <see cref="AddColumn"/>.</summary>
-    protected void UseAutoColumns(params AutoColumn[] columns) => UseAutoColumns(GridAutoSize.CellPoints, null, columns);
+    /// <summary>Columns with their own size rules, in place of <see cref="AddColumn"/>.</summary>
+    protected void UseAutoColumns(params AutoColumn[] columns) => _columns.AddRange(columns);
 
-    /// <param name="headerHeight">Header height, or null to size it to the wrapped header text.</param>
-    protected void UseAutoColumns(float cellPoints, int? headerHeight, params AutoColumn[] columns)
+    /// <summary>The Image column of Customers (0084), Suppliers (0087) and Employees (0094): square cells.</summary>
+    protected void AddImageColumn(string path, int size, bool shown = true)
     {
-        _headerHeight = headerHeight;
-        _autoColumns = columns;
-        _auto = new AutoGrid(Grid, cellPoints);
-        var frame = new ContentControl { Margin = Grid.Margin };
-        frame.SetResourceReference(StyleProperty, "GridFrame");
-        Body.Children.Remove(Grid);
-        Grid.Margin = new Thickness(0);
-        Grid.BorderThickness = new Thickness(0);
-        frame.Content = Grid;
-        Body.Children.Add(frame);
+        _columns.Add(new("Image", path, FixedWidth: size, Sortable: false) { IsImage = true });
+        _showImages = shown;
     }
 
-    /// <summary>The Image column of Customers (0084), Suppliers (0087) and Employees (0094).</summary>
-    protected DataGridTemplateColumn AddImageColumn(string path, double width = 66)
+    /// <summary>Shows or hides the Image column (Show Images).</summary>
+    protected void ShowImages(bool show)
     {
-        var image = new FrameworkElementFactory(typeof(Image));
-        image.SetBinding(Image.SourceProperty, new Binding(path));
-        image.SetValue(Image.StretchProperty, Stretch.Uniform);
-        image.SetValue(HeightProperty, Lines * _lineHeight - 2);
-        image.SetValue(RenderOptions.BitmapScalingModeProperty, BitmapScalingMode.HighQuality);
-        var column = new DataGridTemplateColumn { Header = "Image", Width = width, CellTemplate = new DataTemplate { VisualTree = image } };
-        Grid.Columns.Add(column);
-        return column;
+        _showImages = show;
+        Reload(Selected);
     }
 
     // ================= Data =================
@@ -316,24 +296,44 @@ public abstract class RecordManagerView : UserControl, ISetUpPage, IManagerView
     /// <summary>"!" also puts the filters back to how the page opened.</summary>
     protected virtual void ResetFilters() { }
 
+    /// <summary>
+    /// Shows the list in steps of <paramref name="size"/> rows. While there is more, a bold "Next Page" adds the next step, above
+    /// "Showing "25" Records" (0141, 0149, 0150, 0166, 0217); without more it is a plain list (Stock Transactions, E-129).
+    /// </summary>
+    protected void UsePages(int size)
+    {
+        _pageSize = size;
+        var link = new System.Windows.Documents.Hyperlink(new System.Windows.Documents.Run("Next Page")) { FontWeight = FontWeights.Bold };
+        link.Click += (_, _) => { _pages++; Reload(Selected); };
+        _next = new TextBlock(link) { HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 4, 0, 0) };
+        DockPanel.SetDock(_next, Dock.Bottom);
+        Body.Children.Insert(Body.Children.IndexOf(RecordsText) + 1, _next);
+    }
+
     /// <summary>The rows to show out of all that match, for a list with pages.</summary>
-    protected virtual IReadOnlyList<object> PageOf(IReadOnlyList<object> rows) => rows;
+    protected virtual IReadOnlyList<object> PageOf(IReadOnlyList<object> rows)
+    {
+        if (_next is null) return rows;
+        _more = rows.Count > _pageSize * _pages;
+        _next.Visibility = _more ? Visibility.Visible : Visibility.Collapsed;
+        return rows.Take(_pageSize * _pages).ToList();
+    }
 
     /// <summary>Records counted in "Total Records" (Manage Stock leaves out its "All" row, the others count all).</summary>
     protected virtual int CountOf(IReadOnlyList<object> rows) => rows.Count;
 
     /// <summary>Text under the list; the Report Manager shows "Showing \"27\" Records" for a page (14_Reports/0097).</summary>
-    protected virtual string RecordsCaption(int count) => $"Total Records : {count}";
+    protected virtual string RecordsCaption(int count) => _more ? $"Showing \"{count}\" Records" : $"Total Records : {count}";
 
     public virtual void Refresh() => Reload(Selected);
 
     public void Reload(object? keep = null)
     {
+        if (_columns.Count == 0) return; // a side pane selects its first row while the page is still being built
         var rows = LoadRows();
         if (_searchText.Length > 0) rows = rows.Where(r => SearchTextOf(r).Contains(_searchText, StringComparison.OrdinalIgnoreCase));
         _rows = [.. PageOf(rows.ToList())];
-        if (_auto is not null) _auto.Show(_autoColumns, _rows, _headerHeight);
-        else Grid.ItemsSource = _rows;
+        _auto.Show(_columns.Where(c => _showImages || !c.IsImage).ToList(), _rows, HeaderHeight);
         Grid.SelectedItem = keep is not null && _rows.Contains(keep) ? keep : _rows.FirstOrDefault();
         RecordsText.Text = RecordsCaption(CountOf(_rows));
         UpdateTiles();
@@ -345,7 +345,11 @@ public abstract class RecordManagerView : UserControl, ISetUpPage, IManagerView
         if (_rows.FirstOrDefault(test) is { } row) Grid.SelectedItem = row;
     }
 
-    protected virtual void FilterChanged() => Reload(Selected);
+    protected virtual void FilterChanged()
+    {
+        _pages = 1;
+        Reload(Selected);
+    }
 
     protected void UpdateTiles()
     {

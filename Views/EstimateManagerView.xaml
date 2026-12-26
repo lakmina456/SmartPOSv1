@@ -54,25 +54,11 @@
         <TextBlock x:Name="RecordsText" DockPanel.Dock="Bottom" HorizontalAlignment="Center" Margin="0,4,0,6"
                    Text="Total Records : 0"/>
 
-        <DataGrid x:Name="EstimateGrid" Style="{StaticResource HdListGrid}" CanUserSortColumns="True" CanUserResizeColumns="True"
-                  RowHeight="61" FontSize="22" ColumnHeaderHeight="58" BorderThickness="0,2,0,1"
-                  HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Auto"
-                  MouseDoubleClick="EstimateGrid_MouseDoubleClick" PreviewKeyDown="EstimateGrid_PreviewKeyDown"
-                  SelectionChanged="EstimateGrid_SelectionChanged">
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="Business Location" Width="200" Binding="{Binding BusinessLocation}" ElementStyle="{StaticResource WrapCell}" SortMemberPath="BusinessLocation"/>
-                <DataGridTextColumn Header="Estimate Number" Width="178" Binding="{Binding EstimateNumber}" ElementStyle="{StaticResource WrapCell}" SortMemberPath="Number"/>
-                <DataGridTextColumn x:Name="DateColumn" Header="Estimate Date" Width="150" Binding="{Binding EstimateDate, StringFormat=dd/MM/yyyy hh:mm}" ElementStyle="{StaticResource WrapCell}" SortMemberPath="SavedAt"/>
-                <DataGridTextColumn Header="Grand Total" Width="133" Binding="{Binding GrandTotal, StringFormat=N2}" ElementStyle="{StaticResource WrapNumberCell}" SortMemberPath="Total"/>
-                <DataGridTextColumn Header="Tax Grand Total" Width="161" Binding="{Binding TaxGrandTotal, StringFormat=N2}" ElementStyle="{StaticResource WrapNumberCell}" SortMemberPath="TaxTotal"/>
-                <DataGridTextColumn Header="Total Item Qty" Width="119" Binding="{Binding TotalItemQty, StringFormat=N2}" ElementStyle="{StaticResource WrapNumberCell}" SortMemberPath="QuantityTotal"/>
-                <DataGridTextColumn Header="Customer Name" Width="160" Binding="{Binding CustomerName}" ElementStyle="{StaticResource WrapCell}" SortMemberPath="Customer"/>
-                <DataGridTextColumn Header="Mobile Number" Width="140" Binding="{Binding MobileNumber}" ElementStyle="{StaticResource WrapCell}"/>
-                <DataGridTextColumn Header="Billing Mobile Number" Width="170" Binding="{Binding BillingMobileNumber}" ElementStyle="{StaticResource WrapCell}"/>
-                <DataGridTextColumn Header="Invoice Note" Width="160" Binding="{Binding InvoiceNote}" ElementStyle="{StaticResource WrapCell}" SortMemberPath="Note"/>
-                <DataGridTextColumn Header="Hold Note" Width="120" Binding="{Binding HoldNote}" ElementStyle="{StaticResource WrapCell}"/>
-                <DataGridTextColumn Header="Invoice Status" Width="140" Binding="{Binding InvoiceStatus}" ElementStyle="{StaticResource WrapCell}"/>
-            </DataGrid.Columns>
-        </DataGrid>
+        <ContentControl Style="{StaticResource GridFrame}">
+            <DataGrid x:Name="EstimateGrid" Style="{StaticResource HdListGrid}" CanUserSortColumns="True" CanUserResizeColumns="True"
+                      BorderThickness="0" HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Auto"
+                      MouseDoubleClick="EstimateGrid_MouseDoubleClick" PreviewKeyDown="EstimateGrid_PreviewKeyDown"
+                      SelectionChanged="EstimateGrid_SelectionChanged"/>
+        </ContentControl>
     </DockPanel>
 </UserControl>

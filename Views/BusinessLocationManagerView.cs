@@ -12,7 +12,7 @@ namespace SmartPOSv1.Views;
 /// </summary>
 public sealed class BusinessLocationManagerView : RecordManagerView
 {
-    public BusinessLocationManagerView(StoreData store, bool isPicker = false, string? current = null) : base(store, isPicker, lines: 4)
+    public BusinessLocationManagerView(StoreData store, bool isPicker = false, string? current = null) : base(store, isPicker)
     {
         AddTile("im_add", "Add Business Location (Insert)", (_, _) => Add());
         AddTile("sim_edit", "Edit Business Location", (_, _) => { if (SelectedLocation is { } l) ShowForm(l, readOnly: false); }, needsRow: true);
@@ -20,17 +20,17 @@ public sealed class BusinessLocationManagerView : RecordManagerView
         AddTile("sim_delete", "Delete Business Location (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true);
 
         // 0091 widths; City is past the right edge of the screenshot (a guess).
-        AddColumn("Shop Name", "ShopName", 117, sortAscending: true);
-        AddColumn("Document Prefix", "DocumentPrefix", 164);
-        AddColumn("Document Start Number", "DocumentStartNumber", 160, format: "00000");
-        AddColumn("TINNo", "TinNo", 185);
-        AddColumn("Company Name", "CompanyName", 119);
-        AddColumn("Address 1", "Address1", 164);
-        AddColumn("Address 2", "Address2", 230);
-        AddColumn("Phone Number", "Phone", 247);
-        AddColumn("Mobile Number", "Mobile", 149);
-        AddColumn("State", "State", 153);
-        AddColumn("City", "City", 150);
+        AddColumn("Shop Name", "ShopName", sorted: System.ComponentModel.ListSortDirection.Ascending);
+        AddColumn("Document Prefix", "DocumentPrefix");
+        AddColumn("Document Start Number", "DocumentStartNumber", format: "00000");
+        AddColumn("TINNo", "TinNo");
+        AddColumn("Company Name", "CompanyName");
+        AddColumn("Address 1", "Address1");
+        AddColumn("Address 2", "Address2");
+        AddColumn("Phone Number", "Phone");
+        AddColumn("Mobile Number", "Mobile");
+        AddColumn("State", "State");
+        AddColumn("City", "City");
         Reload();
         if (current is not null && Store.Locations.FirstOrDefault(l => l.ShopName.Equals(current.Trim(), StringComparison.OrdinalIgnoreCase)) is { } pick)
             SelectWhere(r => r == pick);

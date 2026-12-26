@@ -128,7 +128,8 @@ It was re-measured against `HDPOS_Investigation/screenshots/01_Main_Billing_Scre
 - A list grid that the original auto-sizes (WinForms AllCells: wrapping Verdana 18 pt bold cells) uses `Views/AutoGrid`
   with `AutoColumn`s: it runs a hidden DataGridView (`Services/GridAutoSize`) and copies its column widths and row
   heights. Wrap such a grid in `<ContentControl Style="{StaticResource GridFrame}">` for the original's frame.
-  Do not guess fixed widths for these grids. A `RecordManagerView` page does all of this with `UseAutoColumns` (Transfer Cash).
+  Do not guess fixed widths for these grids. Every `RecordManagerView` page and `SidePane` does all of this by itself:
+  `AddColumn` takes no width, `UseAutoColumns` is for columns with their own rules, `UsePages(25)` gives "Next Page".
   Every `TablePageSpec` list does it by itself (last column fills), so its columns take no width; `AutoSize` changes the cell size
   and header height (Manage Item User Field, 15.75 pt).
 - Plain buttons are the original's white Windows 11 buttons: `WinButton`, `PlainButton` and `WhiteButton` share

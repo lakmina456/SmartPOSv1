@@ -355,7 +355,7 @@ public static class SettingsDialogs
                 if (rearrange is null) MessageWindow.ShowInfo(owner, "Information", "Open Rearrange from Set-Up > Settings.");
                 else rearrange();
                 return;
-            case "category_tree": new CategoryTreeWindow(store) { Owner = owner, Width = 830, Height = 464 }.ShowDialog(); return;
+            case "category_tree": new CategoryTreeWindow(store) { Owner = owner }.ShowDialog(); return;
         }
         // Every other tile is drawn from its 19_Settings_Deep capture (Views/SettingsLayouts.cs, Views/SettingsForms.cs).
         if (SettingsFormWindow.Open(owner, store, id)) return;
@@ -950,7 +950,7 @@ public sealed class CategoryTreeWindow : DialogBase
         _store = store;
         _isPicker = isPicker;
         Title = "Category Tree Manager";
-        Width = 560; Height = 300;
+        Width = 830; Height = 464;
         SizeToContent = SizeToContent.Manual;
         ResizeMode = ResizeMode.CanResize;
         if (store.Table(Table).Count == 0) store.AddRow(Table, ("Name", "Default"), ("IsUsedForEShop", false), ("Order", new List<string> { "Category", "Brand", "Type" }));
@@ -961,8 +961,8 @@ public sealed class CategoryTreeWindow : DialogBase
         tools.Children.Add(FormBits.Tile("sim_delete", "Delete Category Tree", (_, _) => DeleteTree()));
         tools.Children.Add(new Rectangle { Width = 23 });
         tools.Children.Add(FormBits.Tile("cm_check", "Use This Tree For EShop", (_, _) => UseForShop()));
-        _trees.Column("Name", "[Name]", 90);
-        _trees.Column("Is Used For EShop", "[IsUsedForEShop]", 70);
+        _trees.Column("Name", "[Name]");
+        _trees.Column("Is Used For EShop", "[IsUsedForEShop]");
         _trees.Grid.SelectionChanged += (_, _) => ShowTree();
 
         _available.ItemsSource = FieldNames;
@@ -980,7 +980,7 @@ public sealed class CategoryTreeWindow : DialogBase
         side.Children.Add(FormBits.Green("Save", 40, (_, _) => Save()));
 
         var lists = new Grid();
-        foreach (var w in new[] { 1.3, 1.0, 0.1, 1.0, 0.15 }) lists.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(w, GridUnitType.Star) });
+        foreach (var w in new[] { 1.3, 1.0, 0, 1.0, 0 }) lists.ColumnDefinitions.Add(new ColumnDefinition { Width = w == 0 ? GridLength.Auto : new GridLength(w, GridUnitType.Star) });
         UIElement Titled(string title, UIElement inner) { var d = new DockPanel(); var t = new TextBlock { Text = title }; DockPanel.SetDock(t, Dock.Top); d.Children.Add(t); d.Children.Add(inner); return d; }
         var parts = new UIElement[] { _trees.Root, Titled("Available Fields :", _available), add, Titled("Selected Order :", _selected), side };
         for (var i = 0; i < parts.Length; i++) { Grid.SetColumn(parts[i], i); lists.Children.Add(parts[i]); }

@@ -36,14 +36,17 @@ public sealed record WarehouseItemRow(Product Item, string Warehouse, string Loc
 /// </summary>
 public abstract class WarehouseItemPage : RecordManagerView
 {
-    private const int PageSize = 25;
     private readonly DataGrid _warehouses;
+    private readonly AutoGrid _warehousesAuto;
+    private static readonly AutoColumn[] WarehouseColumns =
+    [
+        new("Business Location Name", "Location") { Value = w => ((Warehouse)w).Location.ShopName }, new("Warehouse Name", "Name"), new("Is Default", "IsDefaultText", Fill: true),
+    ];
     private readonly TextBlock _warehouseCount;
     private readonly TextBox _warehouseSearch;
     private CheckBox? _with, _without;
-    private int _pages = 1;
 
-    protected WarehouseItemPage(StoreData store, string withText, string withoutText) : base(store, false, 4)
+    protected WarehouseItemPage(StoreData store, string withText, string withoutText) : base(store, false)
     {
         var pane = new DockPanel();
         var header = new TextBlock { Text = "Warehouses", FontWeight = FontWeights.Bold, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 3, 0, 8) };
@@ -60,12 +63,10 @@ public abstract class WarehouseItemPage : RecordManagerView
             b.Click += (_, _) => action();
             searchRow.Children.Add(b);
         }
-        _warehouses = new DataGrid { FontSize = 20, RowHeight = 90, ColumnHeaderHeight = double.NaN, HeadersVisibility = DataGridHeadersVisibility.Column };
+        _warehouses = new DataGrid { HeadersVisibility = DataGridHeadersVisibility.Column };
         _warehouses.SetResourceReference(StyleProperty, "HdListGrid");
-        _warehouses.Columns.Add(new DataGridTextColumn { Header = "Business Location Name", Binding = new Binding("Location.ShopName"), Width = 120, ElementStyle = Wrap() });
-        _warehouses.Columns.Add(new DataGridTextColumn { Header = "Warehouse Name", Binding = new Binding("Name"), Width = 120, ElementStyle = Wrap() });
-        _warehouses.Columns.Add(new DataGridTextColumn { Header = "Is Default", Binding = new Binding("IsDefault") { Converter = YesNo.Instance }, Width = 70 });
-        _warehouses.SelectionChanged += (_, _) => { _pages = 1; Reload(Selected); };
+        _warehousesAuto = new AutoGrid(_warehouses);
+        _warehouses.SelectionChanged += (_, _) => FilterChanged();
         _warehouseCount = new TextBlock { HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 4, 0, 6) };
         DockPanel.SetDock(header, Dock.Top);
         DockPanel.SetDock(searchRow, Dock.Top);
@@ -84,18 +85,8 @@ public abstract class WarehouseItemPage : RecordManagerView
         var row2 = AddFilterRow();
         _without = AddCheck(row2, withoutText, left: 4);
 
-        var link = new System.Windows.Documents.Hyperlink(new System.Windows.Documents.Run("Next Page"));
-        link.Click += (_, _) => { _pages++; Reload(Selected); };
-        var next = new TextBlock(link) { HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 4, 0, 0) };
-        DockPanel.SetDock(next, Dock.Bottom);
-        Body.Children.Insert(0, next);
+        UsePages(25);
         LoadWarehouses();
-    }
-
-    private Style Wrap()
-    {
-        var style = new Style(typeof(TextBlock), (Style)FindResource("WrapCell"));
-        return style;
     }
 
     private void LoadWarehouses()
@@ -104,7 +95,7 @@ public abstract class WarehouseItemPage : RecordManagerView
         var list = Store.Warehouses.Where(w => !w.IsAllRow && (text.Length == 0 || w.Name.Contains(text, StringComparison.OrdinalIgnoreCase)
             || w.Location.ShopName.Contains(text, StringComparison.OrdinalIgnoreCase))).ToList();
         var keep = _warehouses.SelectedItem;
-        _warehouses.ItemsSource = list;
+        _warehousesAuto.Show(WarehouseColumns, list, null);
         _warehouses.SelectedItem = keep is not null && list.Contains(keep) ? keep : list.FirstOrDefault();
         _warehouseCount.Text = $"Total Records : {list.Count}";
     }
@@ -127,16 +118,8 @@ public abstract class WarehouseItemPage : RecordManagerView
         var without = _without?.IsChecked == true;
         if (with != without) rows = rows.Where(r => HasValue(r) == with);
         // Items with a value first, as the reference lists them.
-        return rows.OrderByDescending(HasValue).ThenBy(r => r.Name).Take(PageSize * _pages).Cast<object>();
+        return rows.OrderByDescending(HasValue).ThenBy(r => r.Name);
     }
-
-    protected override void FilterChanged()
-    {
-        _pages = 1;
-        base.FilterChanged();
-    }
-
-    protected override string RecordsCaption(int count) => $"Showing \"{count}\" Records";
 
     protected override string SearchTextOf(object row) => row is WarehouseItemRow r ? $"{r.Name} {r.Barcode} {r.SearchCode} {r.Category} {r.Brand} {r.LocationName}" : "";
 
@@ -156,16 +139,16 @@ public sealed class ItemLocationsView : WarehouseItemPage
         AddTile("sim_delete", "Remove Item Location (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true);
         AddTile("st_columns", "Set Location For Many Items", (_, _) => SetForMany());
         AddTile("st_label_edit", "Print Location Labels");
-        AddColumn("Location Name", "LocationName", 115);
-        AddColumn("Name", "Name", 110);
-        AddColumn("Barcode", "Barcode", 88);
-        AddColumn("Description", "Description", 110);
-        AddColumn("Purchase Measuring Unit", "PurchaseUnit", 150);
-        AddColumn("Sales Measuring Unit", "SalesUnit", 135);
-        AddColumn("Search Code", "SearchCode", 106);
-        AddColumn("Category Name", "Category", 110);
-        AddColumn("Uf Brand", "Brand", 110);
-        AddColumn("Uf Type", "ItemType", 110);
+        AddColumn("Location Name", "LocationName");
+        AddColumn("Name", "Name");
+        AddColumn("Barcode", "Barcode");
+        AddColumn("Description", "Description");
+        AddColumn("Purchase Measuring Unit", "PurchaseUnit");
+        AddColumn("Sales Measuring Unit", "SalesUnit");
+        AddColumn("Search Code", "SearchCode");
+        AddColumn("Category Name", "Category");
+        AddColumn("Uf Brand", "Brand");
+        AddColumn("Uf Type", "ItemType");
         Reload();
     }
 
@@ -233,16 +216,16 @@ public sealed class ReorderManagementView : WarehouseItemPage
         AddTile("sim_delete", "Clear Reorder Quantity (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true);
         AddTile("st_columns", "Set Reorder Quantity For Many Items", (_, _) => SetForMany());
         AddTile("st_label_edit", "Items Below Reorder Level", (_, _) => ShowBelow());
-        AddColumn("Name", "Name", 110);
-        AddColumn("Barcode", "Barcode", 88);
-        AddColumn("Minimum Quantity", "MinimumQuantity", 135, CellKind.Number, "0.###");
-        AddColumn("Maximum Quantity", "MaximumQuantity", 135, CellKind.Number, "0.###");
-        AddColumn("Re Order Quantity", "ReOrderQuantity", 95, CellKind.Number, "0.###");
-        AddColumn("Minimum Quantity Required For Web Shop", "WebShopMinimumQuantity", 160, CellKind.Number, "0.###");
-        AddColumn("Sales Measuring Unit", "SalesUnit", 115);
-        AddColumn("Search Code", "SearchCode", 100);
-        AddColumn("Category Name", "Category", 95);
-        AddColumn("Uf Brand", "Brand", 110);
+        AddColumn("Name", "Name");
+        AddColumn("Barcode", "Barcode");
+        AddColumn("Minimum Quantity", "MinimumQuantity", format: "0.###");
+        AddColumn("Maximum Quantity", "MaximumQuantity", format: "0.###");
+        AddColumn("Re Order Quantity", "ReOrderQuantity", format: "0.###");
+        AddColumn("Minimum Quantity Required For Web Shop", "WebShopMinimumQuantity", format: "0.###");
+        AddColumn("Sales Measuring Unit", "SalesUnit");
+        AddColumn("Search Code", "SearchCode");
+        AddColumn("Category Name", "Category");
+        AddColumn("Uf Brand", "Brand");
         Reload();
     }
 
@@ -320,14 +303,6 @@ public sealed class ReorderManagementView : WarehouseItemPage
     }
 }
 
-/// <summary>Bool → "Yes" / "No" for grid columns bound to bool properties.</summary>
-public sealed class YesNo : IValueConverter
-{
-    public static readonly YesNo Instance = new();
-    public object Convert(object value, Type t, object p, System.Globalization.CultureInfo c) => value is true ? "Yes" : "No";
-    public object ConvertBack(object value, Type t, object p, System.Globalization.CultureInfo c) => Binding.DoNothing;
-}
-
 /// <summary>
 /// Cheques (0142): every cheque taken on a bill, with six status tiles and six status checks (no check ticked shows
 /// all). Columns as 0142: Business Location, Customer Name, Cheque Number, Cheque Date, Cheque Status, Cheque Amount,
@@ -337,7 +312,7 @@ public sealed class ChequesView : RecordManagerView
 {
     private readonly List<(CheckBox Box, string Status)> _checks = [];
 
-    public ChequesView(StoreData store) : base(store, false, 4)
+    public ChequesView(StoreData store) : base(store, false)
     {
         AddTile("chq_deposit", "Deposit Cheque To Bank", (_, _) => SetStatus("Deposited To Bank"), needsRow: true);
         AddTile("chq_return", "Return Cheque To Customer", (_, _) => SetStatus("Returned To Customer"), needsRow: true);
@@ -350,16 +325,16 @@ public sealed class ChequesView : RecordManagerView
         foreach (var (row, status, left) in new[] { (row1, "Deposited To Bank", 4.0), (row1, "Received", 0.0), (row1, "Bounced", 0.0),
                      (row2, "Returned To Customer", 4.0), (row2, "Cleared", 0.0), (row2, "Lost", 0.0) })
             _checks.Add((AddCheck(row, status, left: left, width: status.Length > 10 ? 130 : 70), status));
-        AddColumn("Business Location", "BusinessLocation", 135);
-        AddColumn("Customer Name", "CustomerName", 135);
-        AddColumn("Cheque Number", "ChequeNumber", 125);
-        AddColumn("Cheque Date", "ChequeDate", 95, format: "dd/MM/yyyy");
-        AddColumn("Cheque Status", "ChequeStatus", 115);
-        AddColumn("Cheque Amount", "ChequeAmount", 125, CellKind.Number, "N2");
-        AddColumn("Received Cheques Bank Name", "ReceivedBankName", 150);
-        AddColumn("Deposited Bank Name", "DepositedBankName", 165);
-        AddColumn("Last Updated Date", "LastUpdatedDate", 95, format: "dd/MM/yyyy");
-        AddColumn("Note", "Note", 220);
+        AddColumn("Business Location", "BusinessLocation");
+        AddColumn("Customer Name", "CustomerName");
+        AddColumn("Cheque Number", "ChequeNumber");
+        AddColumn("Cheque Date", "ChequeDate", format: "dd/MM/yyyy");
+        AddColumn("Cheque Status", "ChequeStatus");
+        AddColumn("Cheque Amount", "ChequeAmount", CellKind.Number, "N2");
+        AddColumn("Received Cheques Bank Name", "ReceivedBankName");
+        AddColumn("Deposited Bank Name", "DepositedBankName");
+        AddColumn("Last Updated Date", "LastUpdatedDate", format: "dd/MM/yyyy");
+        AddColumn("Note", "Note");
         Reload();
     }
 
@@ -449,7 +424,7 @@ public sealed class TransferCashView : RecordManagerView
 {
     private readonly CheckBox _pending, _approved, _rejected;
 
-    public TransferCashView(StoreData store, CashRegisterInfo? register) : base(store, false, 3)
+    public TransferCashView(StoreData store, CashRegisterInfo? register) : base(store, false)
     {
         Register = register;
         AddTile("im_add", "Transfer Cash (Insert)", (_, _) => Add());
@@ -544,7 +519,7 @@ public sealed class FinancialTransactionsView : RecordManagerView
     private bool _filtered, _chequesOnly;
     private int _page, _matching;
 
-    public FinancialTransactionsView(StoreData store) : base(store, false, 3)
+    public FinancialTransactionsView(StoreData store) : base(store, false)
     {
         AddTile("im_add", "Add Journal Entry (Insert)", (_, _) => Add());
         AddTile("sim_delete", "Delete Journal Entry (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true);
@@ -582,18 +557,17 @@ public sealed class FinancialTransactionsView : RecordManagerView
         FilterPanel.Height = 92;
 
         // Header height and widths as the live original shows them.
-        Grid.ColumnHeaderHeight = 60;
-        AddColumn("Business Location", "BusinessLocation", 171);
-        AddColumn("Transaction Type", "TransactionType", 169);
-        AddColumn("Account Name", "AccountName", 120);
-        AddColumn("Transaction Date", "TransactionDate", 218, format: "dd/MM/yyyy hh:mm tt");
-        AddColumn("Credit Amount", "CreditAmount", 145, CellKind.Number, "N2");
-        AddColumn("Debit Amount", "DebitAmount", 139, CellKind.Number, "N2");
-        AddColumn("Narration Text", "NarrationText", 344);
-        AddColumn("Cheque Date", "ChequeDate", 140);
-        AddColumn("Cheque Number", "ChequeNumber", 160);
-        AddColumn("Bank Name", "BankName", 120);
-        AddColumn("Cash Register Name", "CashRegister", 120);
+        AddColumn("Business Location", "BusinessLocation");
+        AddColumn("Transaction Type", "TransactionType");
+        AddColumn("Account Name", "AccountName");
+        AddColumn("Transaction Date", "TransactionDate", format: "dd/MM/yyyy hh:mm tt");
+        AddColumn("Credit Amount", "CreditAmount", CellKind.Number, "N2");
+        AddColumn("Debit Amount", "DebitAmount", CellKind.Number, "N2");
+        AddColumn("Narration Text", "NarrationText");
+        AddColumn("Cheque Date", "ChequeDate");
+        AddColumn("Cheque Number", "ChequeNumber");
+        AddColumn("Bank Name", "BankName");
+        AddColumn("Cash Register Name", "CashRegister");
 
         _previous = PageLink("Previous Page", -1);
         _next = PageLink("Next Page", +1);
@@ -778,38 +752,33 @@ public sealed record StockTransactionRow(StockMove Move, Product? Item, string W
 /// </summary>
 public sealed class StockTransactionsView : RecordManagerView
 {
-    private const int PageSize = 25;
     private readonly TextBox _company, _warehouse, _item;
     private readonly CheckBox _corrections, _dumps, _transfers, _timeRange;
     private readonly DateTimeBox _from, _to;
     private readonly TreeView _categories;
-    private readonly TextBlock _next;
     private (DateTime From, DateTime To)? _dates;
-    private bool _more;
-    private int _pages = 1;
 
-    public StockTransactionsView(StoreData store) : base(store, false, 3)
+    public StockTransactionsView(StoreData store) : base(store, false)
     {
-        var row1 = AddFilterRow();
-        AddLabel(row1, "Company :", left: 30);
+        PutFiltersOnTop();
+        AddTile("cm_back", "Hide / Show Category Tree", (_, _) => LeftPane.Visibility =
+            LeftPane.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible);
+        var row1 = FormRow("Company :");
         _company = Box(row1, Store.Locations[0].ShopName);
         _corrections = AddCheck(row1, "Show Stock Correction Transactions", left: 14);
-        var row2 = AddFilterRow();
-        AddLabel(row2, "Warehouse :", left: 24);
+        var row2 = FormRow("Warehouse :");
         _warehouse = Box(row2, "");
         _dumps = AddCheck(row2, "Show Dump Stock Transactions", left: 14);
-        var row3 = AddFilterRow();
-        AddLabel(row3, "Item :", left: 52);
+        var row3 = FormRow("Item :");
         _item = Box(row3, "");
         _transfers = AddCheck(row3, "Show Stock Transfer Transactions", left: 14);
-        var row4 = AddFilterRow();
-        AddLabel(row4, "From :", left: 46);
+        var row4 = FormRow("From :");
         _from = AddDate(row4, DateTime.Today, 150);
-        AddLabel(row4, "To :", left: 8);
+        AddLabel(row4, "To :", left: 18);
         _to = AddDate(row4, DateTime.Today, 150);
         _timeRange = AddCheck(row4, "Apply Time Range", left: 8);
         DateTimeBox.BindRange(_timeRange, _from, _to);
-        var details = new Button { Content = "View Details", Width = 72 };
+        var details = new Button { Content = "View Details", Width = 95, Height = 22, Margin = new Thickness(6, 0, 0, 0) };
         details.SetResourceReference(StyleProperty, "WinButton");
         details.Click += (_, _) =>
         {
@@ -828,20 +797,28 @@ public sealed class StockTransactionsView : RecordManagerView
                      ("cm_collapse", "Clear Category Filter", () => SelectCategory(null)),
                  })
         {
-            var b = new Button { Content = $"/Assets/Toolbar/{icon}.png", Tag = $"/Assets/Toolbar/{icon}_off.png", ToolTip = tip, Width = 30, Height = 30 };
+            var b = new Button { Content = $"/Assets/Toolbar/{icon}.png", Tag = $"/Assets/Toolbar/{icon}_off.png", ToolTip = tip };
             b.SetResourceReference(StyleProperty, "WindowToolTile");
             b.Click += (_, _) => action();
             tools.Children.Add(b);
         }
-        var treeRow = new StackPanel { Margin = new Thickness(4, 2, 4, 4) };
+        var treeRow = new StackPanel { Margin = new Thickness(8, 4, 4, 4) };
         treeRow.Children.Add(new TextBlock { Text = "Select Category Tree :" });
         var treeBox = new StackPanel { Orientation = Orientation.Horizontal };
-        var treeName = new TextBox { Width = 80, Text = "Default", IsReadOnly = true };
+        var treeName = new TextBox { Width = 99, Height = 20, Text = "Default", IsReadOnly = true };
         treeName.SetResourceReference(StyleProperty, "FormBox");
-        var apply = new Button { Content = "Apply", Width = 40, Margin = new Thickness(26, 0, 0, 0) };
+        var apply = new Button { Content = "Apply", Width = 48, Height = 22, Margin = new Thickness(8, 0, 0, 0) };
         apply.SetResourceReference(StyleProperty, "WinButton");
         apply.Click += (_, _) => FilterChanged();
+        var pickTree = new Button { Content = "...", Width = 24, Height = 22, Margin = new Thickness(2, 0, 0, 0) };
+        pickTree.SetResourceReference(StyleProperty, "WinButton");
+        pickTree.Click += (_, _) =>
+        {
+            var picker = new CategoryTreeWindow(Store, isPicker: true) { Owner = Owner };
+            if (picker.ShowDialog() == true && picker.PickedTree is { } tree) treeName.Text = tree;
+        };
         treeBox.Children.Add(treeName);
+        treeBox.Children.Add(pickTree);
         treeBox.Children.Add(apply);
         treeRow.Children.Add(treeBox);
         _categories = new TreeView { BorderThickness = new Thickness(0) };
@@ -853,7 +830,7 @@ public sealed class StockTransactionsView : RecordManagerView
         pane.Children.Add(tools);
         pane.Children.Add(treeRow);
         pane.Children.Add(_categories);
-        LeftPane.Width = 125;
+        LeftPane.Width = 272;
         LeftPane.Child = pane;
         LeftPane.Visibility = Visibility.Visible;
 
@@ -871,21 +848,26 @@ public sealed class StockTransactionsView : RecordManagerView
             new AutoColumn("Document Type", "TransactionType"),
             new AutoColumn("Document Number Number", "DocumentNumber")); // the original's caption
 
-        var link = new System.Windows.Documents.Hyperlink(new System.Windows.Documents.Run("Next Page"));
-        link.Click += (_, _) => { _pages++; Reload(Selected); };
-        _next = new TextBlock(link) { HorizontalAlignment = HorizontalAlignment.Center };
-        DockPanel.SetDock(_next, Dock.Bottom);
-        Body.Children.Insert(0, _next);
+        UsePages(25);
         Reload();
+    }
+
+    /// <summary>A filter row with its caption right-aligned before the boxes.</summary>
+    private StackPanel FormRow(string caption)
+    {
+        var row = AddFilterRow();
+        row.Height = 26;
+        row.Children.Add(new TextBlock { Text = caption, Width = 72, Margin = new Thickness(0, 0, 8, 0), TextAlignment = TextAlignment.Right, VerticalAlignment = VerticalAlignment.Center });
+        return row;
     }
 
     private TextBox Box(StackPanel row, string text)
     {
-        var box = new TextBox { Width = 100, Text = text, Height = 18 };
+        var box = new TextBox { Width = 220, Text = text, Height = 20 };
         box.SetResourceReference(StyleProperty, "FormBox");
         box.KeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.Enter) FilterChanged(); };
         row.Children.Add(box);
-        var dots = new Button { Content = "...", Width = 18, Height = 18, Margin = new Thickness(2, 0, 0, 0) };
+        var dots = new Button { Content = "...", Width = 24, Height = 20, Margin = new Thickness(2, 0, 0, 0) };
         dots.SetResourceReference(StyleProperty, "WinButton");
         dots.Click += (_, _) => FilterChanged();
         row.Children.Add(dots);
@@ -922,20 +904,6 @@ public sealed class StockTransactionsView : RecordManagerView
         return rows.OrderByDescending(r => r.Date);
     }
 
-    protected override IReadOnlyList<object> PageOf(IReadOnlyList<object> rows)
-    {
-        _more = rows.Count > PageSize * _pages;
-        _next.Visibility = _more ? Visibility.Visible : Visibility.Collapsed;
-        return rows.Take(PageSize * _pages).ToList();
-    }
-
-    protected override void FilterChanged()
-    {
-        _pages = 1;
-        base.FilterChanged();
-    }
-
-    protected override string RecordsCaption(int count) => _more ? $"Showing \"{count}\" Records" : base.RecordsCaption(count);
 
     protected override string SearchTextOf(object row) => row is StockTransactionRow r ? $"{r.Name} {r.Barcode} {r.TransactionType} {r.Narration}" : "";
 
@@ -972,7 +940,7 @@ public sealed class StockTransactionsView : RecordManagerView
 /// </summary>
 public sealed class CreditCardSlipsView : RecordManagerView
 {
-    public CreditCardSlipsView(StoreData store) : base(store, false, 2)
+    public CreditCardSlipsView(StoreData store) : base(store, false)
     {
         AddTile("cm_check", "Mark Slip As Settled", (_, _) => SetStatus("Settled"), needsRow: true);
         AddTile("cu_loyalty_check", "Mark Slip As Received", (_, _) => SetStatus("Received"), needsRow: true);
@@ -983,16 +951,16 @@ public sealed class CreditCardSlipsView : RecordManagerView
         AddTile("sim_view", "View Slip (Enter)", (_, _) => { if (Selected is { } r) Open(r); }, needsRow: true);
         AddTile("sd_find", "Show Additional Transaction Detail",
             (_, _) => new CreditCardTransactionDetailWindow { Owner = Owner }.ShowDialog(), needsRow: true);
-        AddColumn("Card Holder Name", "CardHolderName", 100);
-        AddColumn("Approval Number", "ApprovalNumber", 100);
-        AddColumn("Bank Name", "BankName", 103);
-        AddColumn("Date", "Date", 87, format: "dd/MM/yyyy hh:mm");
-        AddColumn("Amount", "Amount", 82, CellKind.Number, "N2");
-        AddColumn("Status", "Status", 82);
-        AddColumn("Register Number", "RegisterNumber", 103);
-        AddColumn("Register Name", "RegisterName", 125);
-        AddColumn("Location Name", "LocationName", 125);
-        AddColumn("Login Name", "LoginName", 125);
+        AddColumn("Card Holder Name", "CardHolderName");
+        AddColumn("Approval Number", "ApprovalNumber");
+        AddColumn("Bank Name", "BankName");
+        AddColumn("Date", "Date", format: "dd/MM/yyyy hh:mm");
+        AddColumn("Amount", "Amount", CellKind.Number, "N2");
+        AddColumn("Status", "Status");
+        AddColumn("Register Number", "RegisterNumber");
+        AddColumn("Register Name", "RegisterName");
+        AddColumn("Location Name", "LocationName");
+        AddColumn("Login Name", "LoginName");
         Reload();
     }
 
@@ -1043,7 +1011,7 @@ public sealed record MeasuringUnitRow(MeasuringUnit Unit, int SortIndex, string 
 /// </summary>
 public sealed class MeasuringUnitsView : RecordManagerView
 {
-    public MeasuringUnitsView(StoreData store) : base(store, false, 1)
+    public MeasuringUnitsView(StoreData store) : base(store, false)
     {
         AddTile("im_add", "Add Measuring Unit (Insert)", (_, _) => Add());
         AddTile("sim_edit", "Edit Measuring Unit", (_, _) => { if (Selected is { } r) Edit((MeasuringUnitRow)r); }, needsRow: true);
@@ -1055,10 +1023,9 @@ public sealed class MeasuringUnitsView : RecordManagerView
         AddTile("im_tiles_view", "Show As Tiles");
         var row = AddFilterRow();
         AddCheck(row, "Show Images", left: 4);
-        AddColumn("Name", "Name", 520, sortAscending: true);
-        AddColumn("Sort Index", "SortIndex", 80, CellKind.Number);
-        AddColumn("Color", "Color", 200);
-        Grid.FontSize = 18;
+        AddColumn("Name", "Name", sorted: System.ComponentModel.ListSortDirection.Ascending);
+        AddColumn("Sort Index", "SortIndex");
+        AddColumn("Color", "Color");
         Reload();
     }
 

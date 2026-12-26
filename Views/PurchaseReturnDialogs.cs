@@ -35,26 +35,25 @@ public sealed class GrnPickerWindow : ManagerHostWindow
     {
         private readonly IReadOnlyList<Grn> _grns;
 
-        public GrnPickerView(StoreData store, IReadOnlyList<Grn> grns) : base(store, isPicker: true, lines: 4, lineHeight: 25)
+        public GrnPickerView(StoreData store, IReadOnlyList<Grn> grns) : base(store, isPicker: true, 15.75f)
         {
             _grns = grns;
             ((FrameworkElement)ToolRow.Parent).Visibility = Visibility.Collapsed;
             FilterArea.MinHeight = 32;
-            Grid.ColumnHeaderHeight = 58;
-            AddColumn("GRNNumber", "Number", 161);
-            AddColumn("Date", "Date", 140, format: "dd/MM/yyyy hh:mm tt").SortDirection = ListSortDirection.Descending;
-            AddColumn("GRN Age", "Age", 102);
-            AddColumn("Item Received Date", "ReceivedOn", 140, format: "dd/MM/yyyy hh:mm tt");
-            AddColumn("Is Payment By Cash", "IsPaymentByCashText", 151);
-            AddColumn("Status", "StatusText", 89);
-            AddColumn("Warehouse Name", "Warehouse", 119);
-            AddColumn("Supplier Name", "SupplierName", 120);
-            AddColumn("Payment Status", "PaymentStatus", 157);
-            AddColumn("Grand Total", "GrandTotal", 152, CellKind.Number, "N2");
-            AddColumn("Total Tax Amount", "TotalTax", 174, CellKind.Number, "N2");
-            AddColumn("Supplier Invoice Number", "SupplierInvoiceNumber", 170);
-            AddColumn("Supplier Invoice Date", "SupplierInvoiceDate", 140, format: "dd/MM/yyyy");
-            AddColumn("Created By", "ReceivingEmployee", 150);
+            AddColumn("GRNNumber", "Number");
+            AddColumn("Date", "Date", format: "dd/MM/yyyy hh:mm tt", sorted: ListSortDirection.Descending);
+            AddColumn("GRN Age", "Age");
+            AddColumn("Item Received Date", "ReceivedOn", format: "dd/MM/yyyy hh:mm tt");
+            AddColumn("Is Payment By Cash", "IsPaymentByCashText");
+            AddColumn("Status", "StatusText");
+            AddColumn("Warehouse Name", "Warehouse");
+            AddColumn("Supplier Name", "SupplierName");
+            AddColumn("Payment Status", "PaymentStatus");
+            AddColumn("Grand Total", "GrandTotal", CellKind.Number, "N2");
+            AddColumn("Total Tax Amount", "TotalTax", CellKind.Number, "N2");
+            AddColumn("Supplier Invoice Number", "SupplierInvoiceNumber");
+            AddColumn("Supplier Invoice Date", "SupplierInvoiceDate", format: "dd/MM/yyyy");
+            AddColumn("Created By", "ReceivingEmployee");
             Reload();
         }
 

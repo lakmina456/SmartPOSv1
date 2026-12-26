@@ -52,21 +52,17 @@ public sealed class ReportManagerView : RecordManagerView
     private const string AllGroups = "All";
     private readonly TreeView _tree = new() { BorderThickness = new Thickness(0) };
     private readonly CheckBox _inactive, _underGroup, _textOnly, _laserOnly, _images;
-    private readonly DataGridColumn _pictureColumn;
     private readonly TextBlock _previous, _next;
     private readonly SetUpContext? _context;
     private int _page;
     private string _group;
 
     public ReportManagerView(StoreData store, SetUpContext? context = null, bool isPicker = false, string? group = null)
-        : base(store, isPicker, lines: isPicker ? 1 : 4)
+        : base(store, isPicker, isPicker ? 9 : GridAutoSize.CellPoints)
     {
         _context = context;
         _group = group ?? AllGroups;
         // Rows grow with their text, up to four lines (0097).
-        Grid.RowHeight = double.NaN;
-        Grid.MinRowHeight = isPicker ? 22 : 32;
-        if (isPicker) Grid.FontSize = 12;
 
         if (!isPicker)
         {
@@ -124,20 +120,18 @@ public sealed class ReportManagerView : RecordManagerView
         _textOnly = AddCheck(row2, "Show Only Text Reports", left: 4);
         _laserOnly = AddCheck(row2, "Show Only Laser Printer Reports");
         _images = AddCheck(row2, "Show Images");
-        _images.Click += (_, _) => _pictureColumn!.Visibility = _images.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        _images.Click += (_, _) => ShowImages(_images.IsChecked == true);
 
-        // ----- list (widths measured on 0097) -----
-        _pictureColumn = AddImageColumn("Picture", 50);
-        _pictureColumn.Visibility = Visibility.Collapsed;
-        AddColumn("Name", "Name", isPicker ? 190 : 230);
-        AddColumn("Description", "Description", isPicker ? 220 : 300);
+        // ----- list -----
+        AddImageColumn("Picture", 50, shown: false);
+        AddColumn("Name", "Name");
+        AddColumn("Description", "Description");
         if (!isPicker)
         {
-            AddColumn("Search Code", "SearchCode", 120);
-            AddColumn("Hot Key", "HotKey", 110);
-            AddColumn("Report Format", "Format", 130);
-            AddColumn("Last Run Date", "LastRun", 210);
-            Grid.FontSize = 16;
+            AddColumn("Search Code", "SearchCode");
+            AddColumn("Hot Key", "HotKey");
+            AddColumn("Report Format", "Format");
+            AddColumn("Last Run Date", "LastRun");
         }
 
         // ----- Previous Page / Next Page under the list -----

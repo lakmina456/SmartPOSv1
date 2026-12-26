@@ -37,13 +37,12 @@ public sealed class CustomerManagerView : RecordManagerView
     private readonly TextBox _days, _groupSearch;
     private readonly RadioButton _active, _inactive, _alsoInactive;
     private readonly DataGrid _groupGrid;
+    private readonly AutoGrid _groupAuto;
     private readonly TextBlock _groupCount;
-    private readonly DataGridColumn _imageColumn;
     private string _groupSearchText = "";
 
-    public CustomerManagerView(StoreData store, bool isPicker = false) : base(store, isPicker, lines: 3)
+    public CustomerManagerView(StoreData store, bool isPicker = false) : base(store, isPicker)
     {
-        Grid.RowHeight = 100;
         static bool Enrolled(object? row) => row is Customer { IsLoyaltyEnrolled: true };
 
         // ----- main tool strip -----
@@ -103,10 +102,9 @@ public sealed class CustomerManagerView : RecordManagerView
         groupSearchRow.Children.Add(PaneButton("Search", 50, "Search groups", () => SearchGroups(_groupSearch.Text.Trim())));
         groupSearchRow.Children.Add(PaneButton("!", 16, "Show all groups", () => { _groupSearch.Text = ""; SearchGroups(""); }));
         groupSearchRow.Children.Add(PaneButton("->", 18, "Next group", NextGroup));
-        _groupGrid = new DataGrid { FontSize = 22, RowHeight = 36, ColumnHeaderHeight = 22, HeadersVisibility = DataGridHeadersVisibility.Column };
+        _groupGrid = new DataGrid { HeadersVisibility = DataGridHeadersVisibility.Column };
         _groupGrid.SetResourceReference(StyleProperty, "HdListGrid");
-        foreach (var (title, path) in new[] { ("Name", "Name"), ("Description", "Description") })
-            _groupGrid.Columns.Add(new DataGridTextColumn { Header = title, Binding = new Binding(path), Width = 132 });
+        _groupAuto = new AutoGrid(_groupGrid);
         _groupGrid.SelectionChanged += (_, _) => { if (_showAll.IsChecked != true) Reload(Selected); };
         _groupCount = new TextBlock { HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 4, 0, 6) };
         foreach (var top in new FrameworkElement[] { header, _showAll, groupSearchRow })
@@ -125,7 +123,7 @@ public sealed class CustomerManagerView : RecordManagerView
         // ----- filters -----
         var row1 = AddFilterRow();
         _showImages = AddCheck(row1, "Show Images", isChecked: true, left: 4);
-        _showImages.Click += (_, _) => ShowImages();
+        _showImages.Click += (_, _) => ShowImages(_showImages.IsChecked == true);
         var row2 = AddFilterRow();
         _pendingOnly = AddCheck(row2, "Show Only Customer With Pending Payment", left: 4);
         _days = AddNumberBox(row2, "0", 66, "Days");
@@ -135,20 +133,20 @@ public sealed class CustomerManagerView : RecordManagerView
         _alsoInactive = AddRadio(row3, "show", "Also Show InActive");
 
         // ----- list (0084 widths); columns after Telephone Number are past the right edge of 0084 (guesses) -----
-        _imageColumn = AddImageColumn("PicturePath", 102);
-        AddColumn("Customer Code", "Code", 153);
-        AddColumn("Name", "Name", 121, sortAscending: true);
-        AddColumn("Search Code", "SearchCode", 130);
-        AddColumn("Customer Group Name", "Group", 123);
-        AddColumn("Is Enrolled For Loyalty Points", "IsLoyaltyEnrolledText", 151);
-        AddColumn("Loyalty Number", "LoyaltyNumber", 157);
-        AddColumn("Current Store Credit", "StoreCredit", 126, CellKind.Number, "N2");
-        AddColumn("Mobile Number", "Mobile", 185);
-        AddColumn("Telephone Number", "Telephone", 170);
-        AddColumn("Loyalty Points", "LoyaltyPoints", 140, CellKind.Number, "N2");
-        AddColumn("E Mail", "Email", 260);
-        AddColumn("Address 1", "Address1", 230);
-        AddColumn("City", "City", 150);
+        AddImageColumn("PicturePath", 100);
+        AddColumn("Customer Code", "Code");
+        AddColumn("Name", "Name", sorted: System.ComponentModel.ListSortDirection.Ascending);
+        AddColumn("Search Code", "SearchCode");
+        AddColumn("Customer Group Name", "Group");
+        AddColumn("Is Enrolled For Loyalty Points", "IsLoyaltyEnrolledText");
+        AddColumn("Loyalty Number", "LoyaltyNumber");
+        AddColumn("Current Store Credit", "StoreCredit", CellKind.Number, "N2");
+        AddColumn("Mobile Number", "Mobile");
+        AddColumn("Telephone Number", "Telephone");
+        AddColumn("Loyalty Points", "LoyaltyPoints", CellKind.Number, "N2");
+        AddColumn("E Mail", "Email");
+        AddColumn("Address 1", "Address1");
+        AddColumn("City", "City");
 
         Store.RefreshLoyaltyPoints();
         Reload();
@@ -210,7 +208,7 @@ public sealed class CustomerManagerView : RecordManagerView
         var keep = SelectedGroup?.Name;
         var groups = Store.CustomerGroups.Where(g => text.Length == 0 || g.Name.Contains(text, StringComparison.OrdinalIgnoreCase) ||
                                                       g.Description.Contains(text, StringComparison.OrdinalIgnoreCase)).ToList();
-        _groupGrid.ItemsSource = groups;
+        _groupAuto.Show([new("Name", "Name"), new("Description", "Description", Fill: true)], groups, null);
         _groupGrid.SelectedItem = groups.FirstOrDefault(g => g.Name == keep) ?? groups.FirstOrDefault();
         _groupCount.Text = $"Total Records : {groups.Count}";
     }
@@ -227,13 +225,6 @@ public sealed class CustomerManagerView : RecordManagerView
         new CustomerGroupManagerWindow(Store) { Owner = Owner }.ShowDialog();
         SearchGroups(_groupSearchText);
         Reload(Selected);
-    }
-
-    private void ShowImages()
-    {
-        var show = _showImages.IsChecked == true;
-        _imageColumn.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
-        Grid.RowHeight = show ? 100 : Lines * 29 + 3;
     }
 
     private static Button PaneButton(string text, double width, string toolTip, Action click)
@@ -678,15 +669,15 @@ public sealed class CustomerManagerWindow : ManagerHostWindow
 /// <summary>Customer Group Manager (the first tile above the Customer Group pane): add, edit and delete groups.</summary>
 public sealed class CustomerGroupManagerView : RecordManagerView
 {
-    public CustomerGroupManagerView(StoreData store) : base(store, isPicker: false, lines: 1)
+    public CustomerGroupManagerView(StoreData store) : base(store, isPicker: false)
     {
         AddTile("im_add", "Add Customer Group (Insert)", (_, _) => Add());
         AddTile("sim_edit", "Edit Customer Group", (_, _) => { if (Selected is CustomerGroup g) ShowForm(g, false); }, needsRow: true);
         AddTile("sim_view", "View Customer Group (Enter)", (_, _) => { if (Selected is { } r) Open(r); }, needsRow: true);
         AddTile("sim_delete", "Delete Customer Group (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true);
-        AddColumn("Name", "Name", 180);
-        AddColumn("Description", "Description", 260);
-        AddColumn("Price Discount %", "PriceDiscountPercent", 180, CellKind.Number, "0.##");
+        AddColumn("Name", "Name");
+        AddColumn("Description", "Description");
+        AddColumn("Price Discount %", "PriceDiscountPercent", CellKind.Number, "0.##");
         Reload();
     }
 
