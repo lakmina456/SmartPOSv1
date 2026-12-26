@@ -812,6 +812,28 @@ foreach (var (layoutName, layout) in new[] { ("3 inch", SmartPOSv1.Services.Repo
     if (layoutName != "Text")
         Check($"Charges: {layoutName} bill prints them", with.Contains("Charges :") && with.Contains("170.00") && !without.Contains("Charges :"), with);
 }
+// The executive's commission: on the total with the charges, or without them (D442).
+var seller = store.Employees.First();
+var percentBefore = seller.SalesCommissionPercent;
+seller.SalesCommissionPercent = 2;
+SavedInvoice SoldBy(bool withCharges)
+{
+    store.ChangeSettings([new("inv.exec_commission_with_charges", withCharges.ToString())]);
+    var total = Bill().Sum(l => l.LineTotal) + 170;
+    return store.SavePaidInvoice(InvoiceNo(), Bill(), 0, "", drawer, DateTime.Now, seller.Name,
+        [new InvoicePayment(DateTime.Now, total + store.RoundOffFor(total), "Cash")], 0, false, "", true, charges: charges);
+}
+var (onAll, onGoods) = (SoldBy(true), SoldBy(false));
+Check("Commission: 2% of the total with the charges", onAll.SalesCommission == Math.Round(onAll.Total * 0.02m, 2, MidpointRounding.AwayFromZero), $"{onAll.Total} {onAll.SalesCommission}");
+Check("Commission: without the charges when the setting is off", onGoods.SalesCommission == Math.Round((onGoods.Total - 170) * 0.02m, 2, MidpointRounding.AwayFromZero), $"{onGoods.Total} {onGoods.SalesCommission}");
+Check("Commission: nothing without an executive", charged.SalesCommission == 0 && uncharged.SalesCommission == 0);
+Check("Commission: kept after a restart", Load().Invoices.Single(i => i.Number == onAll.Number).SalesCommission == onAll.SalesCommission);
+MatchesRestart("Sales with commission", store);
+store.ChangeSettings([new("inv.exec_commission_with_charges", "True")]);
+seller.SalesCommissionPercent = percentBefore;
+store.DeleteInvoice(onAll);
+store.DeleteInvoice(onGoods);
+
 // Puts the stock back for the later checks.
 store.DeleteInvoice(charged);
 store.DeleteInvoice(uncharged);

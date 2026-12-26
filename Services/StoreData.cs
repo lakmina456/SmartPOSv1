@@ -199,6 +199,18 @@ public sealed partial class StoreData
         Post("Sales Invoice - Add", "Could not save the invoice.", () => SavePaidInvoiceCore(number, lines, invoiceDiscount, customer, register, savedAt,
             salesExecutive, tenders, returnable, returnableAsAdvance, note, delivered, coupon, holdNote, charges ?? SalesCharges.None));
 
+    /// <summary>
+    /// The executive's "Sales Commission Percent" of the invoice total. Additional charges count only with Invoice Settings >
+    /// "Calculate Sales Executive Commission on Grand Total with Additional Charges" (D442: 577.00 x 2% = 11.54).
+    /// </summary>
+    private decimal CommissionOn(SavedInvoice invoice)
+    {
+        var executive = Employees.FirstOrDefault(e => e.Name.Equals(invoice.SalesExecutive, StringComparison.OrdinalIgnoreCase));
+        if (executive is not { SalesCommissionPercent: > 0 }) return 0;
+        var amount = invoice.Total - (Settings.CommissionWithCharges ? 0 : invoice.Charges.Total);
+        return Math.Round(amount * executive.SalesCommissionPercent / 100m, 2, MidpointRounding.AwayFromZero);
+    }
+
     private SavedInvoice SavePaidInvoiceCore(string number, IEnumerable<InvoiceLine> lines, decimal invoiceDiscount,
         string customer, CashRegisterInfo register, DateTime savedAt, string salesExecutive,
         IReadOnlyList<InvoicePayment> tenders, decimal returnable, bool returnableAsAdvance, string note, bool delivered, CouponUse? coupon,
@@ -217,6 +229,7 @@ public sealed partial class StoreData
         };
         invoice.ApplyCharges(charges);
         invoice.ApplyRoundOff(RoundOffFor(invoice.Total));
+        invoice.SalesCommission = CommissionOn(invoice);
         Invoices.Add(invoice);
         NextInvoiceNumber++;
         MoveInvoiceStock(invoice, -1, "SALES", savedAt);
@@ -466,6 +479,7 @@ public sealed partial class StoreData
             SalesExecutive = salesExecutive.Trim(),
             HoldNote = holdNote.Trim(),
         };
+        invoice.SalesCommission = CommissionOn(invoice);
         Invoices.Add(invoice);
         NextInvoiceNumber++;
         MoveInvoiceStock(invoice, -1, "SALES", savedAt);

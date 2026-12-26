@@ -159,7 +159,7 @@
                 </Grid>
                 <TextBlock x:Name="InvoiceExecutiveText" Canvas.Left="218" Canvas.Top="47" Style="{StaticResource V}" Text="-----"/>
                 <TextBlock Canvas.Left="0" Canvas.Top="68" Width="202" Style="{StaticResource L}" Text="Invoice Sales Commission Amount :"/>
-                <TextBlock x:Name="InvoiceCommissionText" Canvas.Left="218" Canvas.Top="68" Style="{StaticResource V}" Text="0.00"/>
+                <TextBlock x:Name="InvoiceCommissionText" Canvas.Left="218" Canvas.Top="68" Style="{StaticResource V}"/>
                 <TextBlock Canvas.Left="0" Canvas.Top="88" Width="202" Style="{StaticResource L}" Text="Spot Discount Reason :"/>
                 <TextBlock x:Name="SpotReasonText" Canvas.Left="218" Canvas.Top="88" Style="{StaticResource V}"/>
                 <TextBlock Canvas.Left="0" Canvas.Top="108" Width="202" Style="{StaticResource L}" Text="Spot Discount Amount :"/>

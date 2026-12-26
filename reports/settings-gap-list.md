@@ -118,6 +118,7 @@ Cancel / Esc closes without saving.
 | Change Logo / Remove Logo | the store's picture in place of the cart badge on the billing header (E-147) |
 | Apply Additional Charges, Apply Additional Tax, Default Additional Tax | Freight, Packing and Additional Tax on Pay Now (E-149) |
 | On Screen Numpad Keyboard | the Keypad opens on a click on a number box (E-151) |
+| Calculate Sales Executive Commission on Grand Total with Additional Charges | the invoice executive's commission, with or without the charges (E-153) |
 | Change Price On Enter Key | Enter on the bill or an empty entry box opens Change Price (E-152) |
 | Allow Duplicate Supplier Invoice Number in GRN | off: a saved GRN may not repeat the supplier's invoice number (E-152) |
 | Default Sales / Purchase Tax and Unit | filled in on a new item (E-152) |

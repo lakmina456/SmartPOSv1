@@ -32,7 +32,10 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-152.
+Last updated: 2026-12-26, E-153.
+
+- **Open, needs the user (E-153):** item level sales commission (D612) needs a salesperson panel on the locked main billing screen.
+- **Gap seen, not changed (E-153):** Express Pay saves without the round off (`SaveInvoiceCore` has no `ApplyRoundOff`, and its pop-up shows round off 0), so with Settings > Invoice "Round off" above 0.01 it differs from Pay Now.
 
 - **Keypad (E-151):** a click on any right aligned, editable TextBox opens `Views/KeypadWindow.cs` when the setting asks for it. So right align a box only when it takes a number.
 
@@ -280,6 +283,13 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-153  2026-12-26  Claude Code (Sonnet 5.6)  Invoice sales executive commission (tutorial D442, D2-158)
+- **Built:** a saved invoice stores the sales executive's "Sales Commission Percent" of its total (migration `0027`), shown as "Invoice Sales Commission Amount" in Sales Invoice Details. "Calculate Sales Executive Commission on Grand Total with Additional Charges" (on by default) decides whether Pay Now charges count.
+- **Own decisions:** the commission applies whenever the executive has a percent, because the item level panel does not exist yet. No account entry is made (none seen in the tutorial). A sales return does not take commission back. "Total Commision Expense" on Pay Now was left alone: the tutorial shows 0.00 there with a 2% executive.
+- **Checked (verified):** build 0 errors, 0 warnings; `tools/posting-probe` on a copy ALL PASS, 852 (with and without charges, no executive, restart). Evidence: `live_parity/E153_sales_commission`.
+- **Not checked:** the figure on the Sales Invoice Details screen, Express Pay with an executive. The original was not started.
+- **Not built:** item level executives and commission, "Apply Commission only for Items without Item Level Executive", commission reports.
 
 ### E-152  2026-12-26  Claude Code (Sonnet 5.6)  Four more settings act
 - **Built:** "Change Price On Enter Key" (Invoice): Enter with the bill grid or an empty Barcode, Item Name, Search Code or Stock box focused opens Change Price. "Allow Duplicate Supplier Invoice Number in GRN" (General): when off, the store refuses a saved GRN that repeats the same supplier's invoice number. Default Sales Tax, Default Purchase Tax, Default Sales Unit and Default Purchase Unit fill a new item.

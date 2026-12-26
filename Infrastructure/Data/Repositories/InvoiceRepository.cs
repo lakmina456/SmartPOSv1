@@ -50,7 +50,7 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
                 SELECT InvoiceNumber, DocumentType, SavedAt, CustomerCode, CustomerName, CashRegisterName, BusinessLocationName,
                        SalesExecutive, CreatorName, PaymentMode, InvoiceDiscount, SpotDiscountPercent, SpotDiscountAmount, SpotDiscountReason,
                        Total, TaxTotal, QuantityTotal, RoundOff, TenderedAmount, ChangeDue, Note, IsCanceled, CanceledAt, IsDelivered, HoldNote,
-                       Freight, Packing, AdditionalTaxName, AdditionalTax
+                       Freight, Packing, AdditionalTaxName, AdditionalTax, SalesCommission
                 FROM dbo.SalesInvoices ORDER BY SavedAt, InvoiceNumber
                 """;
             cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
@@ -69,7 +69,7 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
                     SqlUtil.Dec(reader, 18), SqlUtil.Dec(reader, 19),
                     reader.IsDBNull(20) ? "" : reader.GetString(20),
                     SqlUtil.Bit(reader, 21), SqlUtil.Date(reader, 22), SqlUtil.Bit(reader, 23), SqlUtil.Str(reader, 24),
-                    new SalesCharges(SqlUtil.Dec(reader, 25), SqlUtil.Dec(reader, 26), SqlUtil.Str(reader, 27), SqlUtil.Dec(reader, 28))));
+                    new SalesCharges(SqlUtil.Dec(reader, 25), SqlUtil.Dec(reader, 26), SqlUtil.Str(reader, 27), SqlUtil.Dec(reader, 28)), SqlUtil.Dec(reader, 29)));
             }
         }
 
@@ -160,6 +160,7 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
             invoice.ApplyCharges(header.Charges);
             if (header.RoundOff != 0) invoice.ApplyRoundOff(header.RoundOff);
             invoice.TenderedAmount = header.TenderedAmount;
+            invoice.SalesCommission = header.SalesCommission;
             invoice.ChangeDue = header.ChangeDue;
             if (!header.IsDelivered) invoice.SetDelivered(false);
             if (paymentsByInvoice.TryGetValue(header.Number, out var pays))
@@ -264,7 +265,7 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
             invoice.InvoiceDiscount, null, null, "", invoice.Total, invoice.TaxTotal, invoice.QuantityTotal, invoice.RoundOff,
             invoice.TenderedAmount, invoice.ChangeDue, invoice.Note, invoice.IsCanceled, invoice.CanceledAt, invoice.IsDelivered,
             invoice.HoldNote, cancellationToken).ConfigureAwait(false);
-        if (invoice.Charges != SalesCharges.None) await SaveChargesAsync(uow, invoice, cancellationToken).ConfigureAwait(false);
+        if (invoice.Charges != SalesCharges.None || invoice.SalesCommission != 0) await SaveChargesAsync(uow, invoice, cancellationToken).ConfigureAwait(false);
 
         for (var i = 0; i < invoice.Lines.Count; i++)
             await InsertLineAsync(uow, invoice.Number, i, invoice.Lines[i], invoice.ReturnedQuantity(i), cancellationToken)
@@ -455,7 +456,7 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
         await using var cmd = uow.Connection.CreateCommand();
         cmd.Transaction = uow.Transaction;
         cmd.CommandText = """
-            UPDATE dbo.SalesInvoices SET Freight = @f, Packing = @p, AdditionalTaxName = @tn, AdditionalTax = @t
+            UPDATE dbo.SalesInvoices SET Freight = @f, Packing = @p, AdditionalTaxName = @tn, AdditionalTax = @t, SalesCommission = @sc
             WHERE InvoiceNumber = @n
             """;
         SqlUtil.Add(cmd, "@n", invoice.Number);
@@ -463,6 +464,7 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
         SqlUtil.Add(cmd, "@p", invoice.Charges.Packing);
         SqlUtil.Add(cmd, "@tn", invoice.Charges.AdditionalTaxName);
         SqlUtil.Add(cmd, "@t", invoice.Charges.AdditionalTax);
+        SqlUtil.Add(cmd, "@sc", invoice.SalesCommission);
         cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
         await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
     }
@@ -490,7 +492,7 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
         decimal InvoiceDiscount, decimal? SpotPercent, decimal? SpotAmount, string SpotReason,
         decimal Total, decimal TaxTotal, decimal QuantityTotal, decimal RoundOff, decimal TenderedAmount, decimal ChangeDue,
         string Note, bool IsCanceled, DateTime? CanceledAt, bool IsDelivered, string HoldNote,
-        SalesCharges Charges);
+        SalesCharges Charges, decimal SalesCommission);
 
     private sealed record LineRow(
         int LineIndex, string ItemCode, string ItemName, string Barcode, string Unit, decimal Quantity, decimal UnitPrice,

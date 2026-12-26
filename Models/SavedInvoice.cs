@@ -77,6 +77,9 @@ public sealed class SavedInvoice
     /// <summary>Freight, packing and additional tax typed in Pay Now. They are part of <see cref="Total"/>, not of any line.</summary>
     public SalesCharges Charges { get; private set; } = SalesCharges.None;
 
+    /// <summary>The invoice sales executive's commission, worked out when the invoice was saved (tutorial D442).</summary>
+    public decimal SalesCommission { get; set; }
+
     /// <summary>Adds the charges to the total. Once, before the round off and before anything is paid.</summary>
     public void ApplyCharges(SalesCharges charges)
     {

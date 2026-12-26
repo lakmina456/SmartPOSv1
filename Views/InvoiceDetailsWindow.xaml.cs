@@ -97,6 +97,7 @@ public partial class InvoiceDetailsWindow : DialogBase
         var executive = i.SalesExecutive.Length == 0 ? "-----" : i.SalesExecutive;
         ItemExecutiveText.Text = executive;
         InvoiceExecutiveText.Text = executive;
+        InvoiceCommissionText.Text = Format(i.SalesCommission);
         SpotReasonText.Text = "";
         SpotAmountText.Text = Format(i.InvoiceDiscount);
         CreatorText.Text = i.CreatorName;
