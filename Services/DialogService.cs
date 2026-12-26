@@ -291,6 +291,13 @@ public sealed class DialogService
         return ShowModal(dialog) == true ? dialog.Picked : null;
     }
 
+    /// <summary>Measuring Denomination for a measured item; null when it is closed.</summary>
+    public MeasuringDenomination? Measure(string itemName, MeasuringDenomination current)
+    {
+        var dialog = new MeasuringDenominationWindow(itemName, current);
+        return ShowModal(dialog) == true ? dialog.Result : null;
+    }
+
     /// <summary>Pay Now (F8). True when the cashier saved; the choices are in <see cref="PayNowViewModel.Result"/>.</summary>
     public bool PayNow(PayNowViewModel vm) => ShowModal(new PayNowWindow(vm)) == true;
 

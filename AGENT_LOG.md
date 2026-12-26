@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-147.
+Last updated: 2026-12-26, E-148.
 
 - **Six General Settings work (E-145):** phone number length, maximum back date, days for sales return, default credit limit, negative transfer warning, zero MRP. A new way to set a document date must call `Access.AllowsDate`. Settings tabs now switch with Ctrl+Tab and Left / Right.
 
@@ -273,6 +273,14 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-148  2026-12-26  Claude Code (Sonnet 5.6)  Measuring Denomination (tutorial D659, D2-003)
+- **Built:** adding an item with "Use Measuring denomination" opens the Measuring Denomination window (Consider Only Number of Pieces, S No. / Qty / No of Pieces). The line quantity is the sum of the sizes times their pieces. Change Quantity (F2) reopens it. Ticking the item attribute ticks "Is Measured at the time of sale". The pieces are stored per invoice line (`InvoiceItems.Denominations`, migration `0023`) and the Sales Invoice Details tile shows them, read only.
+- **Own decisions:** closing the window on a new item adds nothing. Each entry is a line of its own. Enter and Tab walk the cells and open the next row.
+- **Found while testing:** the first version left the cursor in the pieces cell after the last row, so the next size overwrote the piece count. Fixed before commit.
+- **Checked (verified):** build 0 errors, 0 warnings; `tools/posting-probe` on a copy ALL PASS, 801. On screen on a copy: 1 x 1.2 and 2 x 1.3 typed by keyboard billed 3.8 at 566.20; F8; the held bill stored the pieces. Evidence: `live_parity/E148_measuring_denomination`.
+- **Not checked on screen:** F2 on such a line, the Invoice Details tile, pieces only, the tick in the item form, Pay Now and picking the held bill again.
+- **Not built:** the denomination on a sales return, on purchase documents and in Pictorial Billing beyond the same window.
 
 ### E-147  2026-12-26  Claude Code (Sonnet 5.6)  Change Logo and Remove Logo (tutorial D180, D2-186)
 - **Built:** Settings > General > Application shows the chosen picture, and Apply saves it. It replaces the cart badge on the billing header; "SmartPOS v1" stays under it. Remove Logo brings the badge back.

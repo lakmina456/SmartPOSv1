@@ -489,16 +489,30 @@ public sealed class BillingViewModel : ObservableObject
         var batchNo = batch?.BatchNo ?? product.BatchNo;
 
         // Same item, same batch, same price and no spot discount: add to the existing line.
-        var line = _store.Settings.EveryItemOnNewLine ? null : Lines.FirstOrDefault(l => l.Product.Code == product.Code && l.BatchNo == batchNo && l.UnitPrice == price && l.Discount == 0);
+        // An item with Use Measuring denomination asks for its pieces first; each time is a line of its own (tutorial D659).
+        MeasuringDenomination? measure = null;
+        if (product.UsesMeasuringDenomination)
+        {
+            measure = _dialogs.Measure(product.Name, new MeasuringDenomination(false, []));
+            if (measure is null)
+            {
+                SetStatus($"{product.Name} not added: no measuring denomination entered.");
+                RequestEntryFocus();
+                return;
+            }
+        }
+
+        var line = _store.Settings.EveryItemOnNewLine || measure is not null ? null : Lines.FirstOrDefault(l => l.Product.Code == product.Code && l.BatchNo == batchNo && l.UnitPrice == price && l.Discount == 0);
         if (line is null)
         {
-            line = new InvoiceLine(product)
+            line = new InvoiceLine(product, measure?.Total ?? 1)
             {
                 BatchNo = batchNo,
                 ExpiryDate = batch?.ExpiryDate ?? product.ExpiryDate,
                 CatalogPrice = catalogPrice,
                 UnitPrice = price,
                 Mrp = batch?.Mrp ?? product.Mrp,
+                Denominations = measure?.ToText() ?? "",
             };
             Lines.Add(line);
         }
@@ -510,7 +524,7 @@ public sealed class BillingViewModel : ObservableObject
 
         // Invoice Settings > Operations: ask for the quantity and the price of each added item; Cancel keeps the item as it was added.
         var settings = _store.Settings;
-        if (settings.AskQuantity) ChangeQuantity();
+        if (settings.AskQuantity && !product.UsesMeasuringDenomination) ChangeQuantity();
         if (settings.AskPrice && _store.May("Sales Invoice - Change Price")) ChangePrice();
 
         // The three warnings of Invoice Settings > Warnings (19_Settings/0169).
@@ -629,7 +643,14 @@ public sealed class BillingViewModel : ObservableObject
     private void ChangeQuantity()
     {
         if (RequireSelection("Change Quantity", "There is no item to Change the Quantity.") is not { } line) return;
-        var qty = _dialogs.EnterQuantity(line);
+        decimal? qty;
+        if (line.Product.UsesMeasuringDenomination)
+        {
+            var measure = _dialogs.Measure(line.Product.Name, MeasuringDenomination.Parse(line.Denominations));
+            if (measure is not null) line.Denominations = measure.ToText();
+            qty = measure?.Total;
+        }
+        else qty = _dialogs.EnterQuantity(line);
         if (qty is { } value)
         {
             line.Quantity = value;

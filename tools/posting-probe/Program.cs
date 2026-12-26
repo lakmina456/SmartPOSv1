@@ -431,6 +431,16 @@ store.RemoveHeldInvoice(bill);
     Check("Credit limit: system default only when set", ownOnly == 500 && store.CreditLimitOf(limited) == 900);
     store.Settings.Set("gen.credit_limit", "0");
 
+    // Measuring denomination (tutorial D659: 1 piece of 1.2 and 2 of 1.3 are 3.8) (E-148).
+    var pieces = new MeasuringDenomination(false, [new(1.2m, 1), new(1.3m, 2)]);
+    var read = MeasuringDenomination.Parse(pieces.ToText());
+    Check("Measuring denomination: total and text", pieces.Total == 3.8m && read.Total == 3.8m && !read.PiecesOnly && read.Rows.Count == 2
+        && MeasuringDenomination.Parse(new MeasuringDenomination(true, [new(0, 3)]).ToText()) is { PiecesOnly: true, Total: 3 });
+    var measuredLine = new InvoiceLine(store.Catalog.FindByCode("T00071")!, 3.8m) { Denominations = pieces.ToText() };
+    var measuredHeld = store.HoldInvoice([measuredLine], "", "", drawer.Name, null);
+    Check("Measuring denomination: kept with a held bill", Load().HeldInvoices.Single(h => h.HoldKey == measuredHeld.HoldKey).Lines[0] is { Quantity: 3.8m, Denominations: "1.2x1;1.3x2" });
+    store.RemoveHeldInvoice(measuredHeld);
+
     // Specify Order To Scan From Barcode (tutorial D582) (E-146).
     var order = new AppSettings().ScanOrder;
     Check("Scan order: barcodes by default, not batch numbers", order.SequenceEqual(["Barcode", "CustomFieldBarcode", "AlternateBarcode"]));

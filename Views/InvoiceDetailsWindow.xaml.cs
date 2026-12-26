@@ -128,7 +128,14 @@ public partial class InvoiceDetailsWindow : DialogBase
     private void LineGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         TaxTile.IsEnabled = SelectedLine is not null;
+        MeasuringTile.IsEnabled = SelectedLine is { Line.Denominations.Length: > 0 };
         ReturnItemTile.IsEnabled = !_invoice.IsCanceled && SelectedLine is not null;
+    }
+
+    private void Measuring_Click(object sender, RoutedEventArgs e)
+    {
+        if (SelectedLine is { Line: var line })
+            new MeasuringDenominationWindow(line.Product.Name, MeasuringDenomination.Parse(line.Denominations), readOnly: true) { Owner = this }.ShowDialog();
     }
 
     private void LineGrid_MouseDoubleClick(object sender, MouseButtonEventArgs e)

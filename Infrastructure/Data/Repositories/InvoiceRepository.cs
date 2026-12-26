@@ -76,7 +76,8 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
         {
             cmd.CommandText = """
                 SELECT InvoiceNumber, LineIndex, ItemCode, ItemName, Barcode, MeasuringUnit, Quantity, UnitPrice, MRP,
-                       CatalogPrice, Discount, TaxRate, TaxRateOverride, BatchNumber, ExpiryDate, ReturnedQuantity
+                       CatalogPrice, Discount, TaxRate, TaxRateOverride, BatchNumber, ExpiryDate, ReturnedQuantity,
+                       Denominations
                 FROM dbo.InvoiceItems ORDER BY InvoiceNumber, LineIndex
                 """;
             cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
@@ -91,7 +92,7 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
                     SqlUtil.Str(reader, 5), SqlUtil.Dec(reader, 6), SqlUtil.Dec(reader, 7), SqlUtil.Dec(reader, 8),
                     SqlUtil.Dec(reader, 9), SqlUtil.Dec(reader, 10), SqlUtil.Dec(reader, 11),
                     reader.IsDBNull(12) ? null : reader.GetDecimal(12),
-                    SqlUtil.Str(reader, 13), SqlUtil.Date(reader, 14), SqlUtil.Dec(reader, 15)));
+                    SqlUtil.Str(reader, 13), SqlUtil.Date(reader, 14), SqlUtil.Dec(reader, 15), SqlUtil.Str(reader, 16)));
             }
         }
 
@@ -345,9 +346,9 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
         cmd.CommandText = """
             INSERT INTO dbo.InvoiceItems
             (InvoiceNumber, LineIndex, ItemCode, ItemName, Barcode, MeasuringUnit, Quantity, UnitPrice, MRP, CatalogPrice,
-             Discount, TaxRate, TaxRateOverride, BatchNumber, ExpiryDate, ReturnedQuantity)
+             Discount, TaxRate, TaxRateOverride, BatchNumber, ExpiryDate, ReturnedQuantity, Denominations)
             VALUES
-            (@n,@i,@code,@name,@bc,@u,@qty,@up,@mrp,@cp,@d,@tr,@tro,@batch,@exp,@ret)
+            (@n,@i,@code,@name,@bc,@u,@qty,@up,@mrp,@cp,@d,@tr,@tro,@batch,@exp,@ret,@den)
             """;
         SqlUtil.Add(cmd, "@n", invoiceNumber);
         SqlUtil.Add(cmd, "@i", index);
@@ -365,6 +366,7 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
         SqlUtil.Add(cmd, "@batch", line.BatchNo);
         SqlUtil.Add(cmd, "@exp", line.ExpiryDate);
         SqlUtil.Add(cmd, "@ret", returned);
+        SqlUtil.Add(cmd, "@den", line.Denominations);
         cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
         await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
     }
@@ -430,6 +432,7 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
             TaxRateOverride = row.TaxRateOverride,
             BatchNo = row.BatchNumber,
             ExpiryDate = row.ExpiryDate,
+            Denominations = row.Denominations,
         };
     }
 
@@ -470,7 +473,7 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
     private sealed record LineRow(
         int LineIndex, string ItemCode, string ItemName, string Barcode, string Unit, decimal Quantity, decimal UnitPrice,
         decimal Mrp, decimal CatalogPrice, decimal Discount, decimal TaxRate, decimal? TaxRateOverride,
-        string BatchNumber, DateTime? ExpiryDate, decimal ReturnedQuantity);
+        string BatchNumber, DateTime? ExpiryDate, decimal ReturnedQuantity, string Denominations);
 
     private sealed record PaymentRow(
         int PaymentIndex, DateTime PaidAt, decimal Amount, string Mode, string BankName, string ChequeNumber,

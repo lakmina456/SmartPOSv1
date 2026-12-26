@@ -80,6 +80,7 @@ public sealed record Product(
     public ItemFlags Flags { get; init; } = ItemFlags.Default;
 
     public bool IsActive => Flags.HasFlag(ItemFlags.IsActive);
+    public bool UsesMeasuringDenomination => Flags.HasFlag(ItemFlags.UseMeasuringDenomination);
     public bool NotForSale => Flags.HasFlag(ItemFlags.NotForSale);
 
     /// <summary>Billing offers the item only when it is active and not marked Not For Sale.</summary>

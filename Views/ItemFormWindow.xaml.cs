@@ -272,6 +272,9 @@ public partial class ItemFormWindow : DialogBase
     }
 
     /// <summary>Only / Not For Online Shop, and Manual / Auto Batch, cannot both be ticked.</summary>
+    /// <summary>"Use Measuring denomination" ticks "Is Measured at the time of sale" too (tutorial D659).</summary>
+    private void Denomination_Checked(object sender, RoutedEventArgs e) => MeasuredCheck.IsChecked = true;
+
     private void Attribute_Click(object sender, RoutedEventArgs e)
     {
         if (sender is not CheckBox { IsChecked: true } box) return;

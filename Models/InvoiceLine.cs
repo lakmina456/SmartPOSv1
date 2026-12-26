@@ -35,6 +35,9 @@ public sealed class InvoiceLine : ObservableObject
 
     public Product Product { get; }
 
+    /// <summary>The measuring denomination that makes up <see cref="Quantity"/> (<see cref="MeasuringDenomination.ToText"/>), else "".</summary>
+    public string Denominations { get; set; } = "";
+
     public int SerialNo { get => _serialNo; set => SetProperty(ref _serialNo, value); }
 
     public decimal Quantity
@@ -108,7 +111,7 @@ public sealed class InvoiceLine : ObservableObject
     }
 
     public InvoiceLine Clone() =>
-        new(Product, Quantity) { UnitPrice = UnitPrice, Mrp = Mrp, Discount = Discount, BatchNo = BatchNo, ExpiryDate = ExpiryDate, CatalogPrice = CatalogPrice, TaxRateOverride = TaxRateOverride };
+        new(Product, Quantity) { UnitPrice = UnitPrice, Mrp = Mrp, Discount = Discount, BatchNo = BatchNo, ExpiryDate = ExpiryDate, CatalogPrice = CatalogPrice, TaxRateOverride = TaxRateOverride, Denominations = Denominations };
 
     private decimal RemoveTax(decimal amountWithTax) => Math.Round(amountWithTax / (1 + TaxRate / 100m), 2);
 

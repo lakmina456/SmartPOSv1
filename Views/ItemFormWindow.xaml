@@ -113,7 +113,7 @@
             <CheckBox x:Name="LabelCheck" Canvas.Left="294" Canvas.Top="252" Content="Has Label" Foreground="Salmon" Click="Attribute_Click"/>
             <CheckBox x:Name="StickerCheck" Canvas.Left="653" Canvas.Top="252" Content="Need To Print Barcode Sticker" Foreground="#E0301E" IsChecked="True" Click="Attribute_Click"/>
             <CheckBox x:Name="MeasuredCheck" Canvas.Left="294" Canvas.Top="272" Content="Is Measured at the time of sale" Foreground="DarkGoldenrod" Click="Attribute_Click"/>
-            <CheckBox x:Name="DenominationCheck" Canvas.Left="463" Canvas.Top="272" Content="Use Measuring denomination" Foreground="DarkGoldenrod" Click="Attribute_Click"/>
+            <CheckBox x:Name="DenominationCheck" Checked="Denomination_Checked" Canvas.Left="463" Canvas.Top="272" Content="Use Measuring denomination" Foreground="DarkGoldenrod" Click="Attribute_Click"/>
             <CheckBox x:Name="ScaleCheck" Canvas.Left="653" Canvas.Top="272" Content="Weighing scale used while selling" Foreground="DarkGoldenrod" Click="Attribute_Click"/>
             <CheckBox x:Name="KitCheck" Canvas.Left="294" Canvas.Top="290" Content="Is a Kit" Foreground="Chocolate" Click="Attribute_Click"/>
             <CheckBox x:Name="OnlyOnlineCheck" Canvas.Left="294" Canvas.Top="310" Content="Only For Online Shop" Foreground="LightSeaGreen" Click="Attribute_Click"/>
