@@ -1,6 +1,7 @@
 <Window x:Class="SmartPOSv1.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:v="clr-namespace:SmartPOSv1.Views"
         Title="SmartPOS" Icon="{StaticResource AppIcon}"
         Height="800" Width="1366" MinWidth="1180" MinHeight="680"
         WindowState="Maximized" WindowStartupLocation="CenterScreen"
@@ -231,7 +232,7 @@
                             <Border Width="24" Visibility="{Binding IsBlank, Converter={StaticResource BoolToVisibility}}"/>
                             <Button Style="{StaticResource ToolTile}" Content="{Binding Icon}" ToolTip="{Binding Caption}"
                                     AutomationProperties.Name="{Binding Caption}"
-                                    Command="{Binding Command}" CommandParameter="{Binding Parameter}"
+                                    Command="{Binding Command}" CommandParameter="{Binding Parameter}" v:Access.Right="{Binding Right}"
                                     Visibility="{Binding IsBlank, Converter={StaticResource BoolToVisibility}, ConverterParameter=Invert}"/>
                         </Grid>
                     </DataTemplate>
@@ -395,9 +396,9 @@
                     <RowDefinition/>
                 </Grid.RowDefinitions>
                 <Button Grid.RowSpan="2" Style="{StaticResource PayActionButton}" Content="Express&#x0a;Pay" Tag="(F5)"
-                        Command="{Binding ExpressPayCommand}"/>
+                        Command="{Binding ExpressPayCommand}" v:Access.Right="Sales Invoice - Add"/>
                 <Button Grid.RowSpan="2" Grid.Column="1" Style="{StaticResource PayActionButton}" Content="Pay Now" Tag="(F8)"
-                        Command="{Binding PayNowCommand}"/>
+                        Command="{Binding PayNowCommand}" v:Access.Right="Sales Invoice - Add"/>
                 <Button Grid.Column="2" Style="{StaticResource PayActionButton}" Content="Estimate" Tag="(F11)"
                         Command="{Binding EstimateCommand}" CommandParameter="Estimate (F11)"/>
                 <Button Grid.Row="1" Grid.Column="2" Style="{StaticResource PayActionButton}" Content="Save &amp; Print&#x0a;Estimate"

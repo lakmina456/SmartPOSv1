@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-139.
+Last updated: 2026-12-26, E-140.
 
 - **Remind Database Backup works (E-139):** at the first sign-in of a start, `DatabaseActions.RemindBackup` offers a backup when the last one (`bak.last` in the settings) was made before yesterday. The interval and the text are our own choice. A UI test on a copy meets this box first: set `bak.last` to today, or answer No.
 - **Backup and Restore Database are real (E-138):** `Infrastructure/Data/DatabaseBackup.cs` (SQL Server work) and `Views/DatabaseActions.cs` (boxes). "Backup on Application is Close" is on by default, so closing SmartPOS now writes a dated file to Settings > Backup > Backup Folder (`C:\SmartPOS\Backup`) and keeps the newest 10. A test that closes the app normally does this too: set `bak.folder` on the copy first.
@@ -134,7 +134,7 @@ Last updated: 2026-12-26, E-139.
 
 ## Open work (update this block)
 
-- **Access Rights (E-137):** not covered by any functionality: held invoices, estimates, Start Cash Register, categories, taxes, settings, purchase orders and the other Set-Up lists. Item saves and deletes are refused by the forms and pages, not by `ProductCatalog`. D2-037 (copy and paste a functionality name) is open.
+- **Access Rights (E-137):** not covered by any functionality: held invoices, estimates, Start Cash Register, categories, taxes, settings, purchase orders and the other Set-Up lists. Item saves and deletes are refused by the forms and pages, not by `ProductCatalog`. Copy, Paste and the default rules are built (E-140).
   Then D2-037 (copy a functionality name with Alt + right-click, Paste), Allow / Block Access By Default, and a real Backup Database.
 - **Purchase Returns leftovers (E-109):** not built: Supplier Credit Note, Return Discount (%), Select Item label, the Purchase
   Return tile of Manage Stock. Not compared live: Adjust Pending GRN with a
@@ -266,6 +266,14 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-140  2026-12-26  Claude Code (Opus 5.6)  Access Rights: copy a functionality from a button, Paste, Allow / Block Access By Default (D2-037)
+- **Original:** tutorials D393 (Alt + right click copies one functionality, Shift + Alt + right click adds to those copied, Paste on a functionality group) and D048 (Block Access By Default on a functionality).
+- **Done:** `Access.WatchCopy` listens to every button of the app and copies its `Access.Right`. All tiles with a right have one, also the tool strip, Express Pay, Pay Now and the Manage Stock function. Paste is grey while nothing is copied. Allow / Block Access By Default, on functionality groups and on functionalities, makes a rule for every login and computer; any rule for a login, group or computer wins over it, and administrators are never blocked.
+- **Fixed on the way:** the store refused a rule without a login or computer, so a default rule could not be saved.
+- **Checked (verified):** build 0 errors, 0 warnings. Probe on a copy: ALL PASS, 771 checks (3 new). Copy, add, Paste and the grey state were run on the real pages in memory. On screen on a copy: block and allow for a group, block for one functionality, saved, and a cashier then does not see Add GRN. The billing screen looks the same. Evidence: `live_parity/D2-037`.
+- **Not checked:** the real Alt + right click with a mouse (a posted click does not reach WPF; the key and button logic was called directly), and what the original shows after a copy. A grey button cannot be copied, because it gets no mouse input.
+- **Left over / next:** LIVE-G07.
 
 ### E-139  2026-12-26  Claude Code (Opus 5.6)  Settings > General > "Remind Database Backup" does its work
 - **Goal:** the user asked for the reminder next.

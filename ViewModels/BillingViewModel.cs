@@ -873,17 +873,17 @@ public sealed class BillingViewModel : ObservableObject
         const string t = "/Assets/Toolbar/";
         ICommand When(ICommand command, Func<bool> canRun) => new RelayCommand(() => command.Execute(null), canRun);
 
-        yield return new("refresh", "Composite Sales Return", t + "01_composite_return.png", CompositeSalesReturnCommand);
+        yield return new("refresh", "Composite Sales Return", t + "01_composite_return.png", CompositeSalesReturnCommand, right: "Sales Return - Add");
         yield return new("register_amount", "Current Cash Register Amount", t + "02_register_amount.png", ShowCashRegisterAmountCommand);
-        yield return new("register_transfer", "Cash Register Transfer Document", t + "03_register_transfer.png", CashTransferCommand);
+        yield return new("register_transfer", "Cash Register Transfer Document", t + "03_register_transfer.png", CashTransferCommand, right: "Cash Register - Cash Transfer");
         yield return new("change_register", "Change Cash Register", t + "04_change_register.png", When(ChangeCashRegisterCommand, () => !LoginTiedToRegister));
         yield return new("sales_invoice", "Sales Invoice", t + "05_sales_invoice.png", SalesInvoiceManagerCommand);
         yield return new("sales_return", "Sales Return", t + "06_sales_return.png", SalesReturnManagerCommand);
-        yield return new("receive_payment", "Receive Payments", t + "07_receive_payment.png", ReceivePaymentCommand);
-        yield return new("change_price", "Change Item Price (F3)", t + "08_change_price.png", ChangePriceCommand);
+        yield return new("receive_payment", "Receive Payments", t + "07_receive_payment.png", ReceivePaymentCommand, right: "Receive Payment - Add");
+        yield return new("change_price", "Change Item Price (F3)", t + "08_change_price.png", ChangePriceCommand, right: "Sales Invoice - Change Price");
         yield return new("business_location", "Change Business Location", t + "09_business_location.png", When(ChangeBusinessLocationCommand, () => !LoginTiedToRegister));
         yield return new("purchase_price", "Show Purchase Price", t + "10_purchase_price.png", When(ShowPurchasePriceCommand, () => HasLines));
-        yield return new("spot_discount", "Add Spot Discount", t + "11_spot_discount.png", When(AddSpotDiscountCommand, () => HasLines));
+        yield return new("spot_discount", "Add Spot Discount", t + "11_spot_discount.png", When(AddSpotDiscountCommand, () => HasLines), right: "Sales Invoice - Spot Discount");
         yield return new("cancel_spot", "Cancel Spot Discount", t + "12_cancel_spot.png", When(CancelSpotDiscountCommand, () => HasSpotDiscount));
         yield return new("pictorial", "Pictorial Billing", t + "13_pictorial_billing.png", PictorialBillingCommand);
         yield return new("switch_user", "Switch User", t + "14_switch_user.png", SwitchUserCommand);

@@ -332,8 +332,6 @@ public sealed class AccessRightsView : UserControl, ISetUpPage
         return item;
     }
 
-    private void NotBuilt(string text) => MessageWindow.ShowInfo(Owner, "Access Rights", $"{text} is not built yet.");
-
     /// <summary>Create New Group on the free room; on a group also its other actions (D285, D393).</summary>
     private void GroupMenu(ItemCollection items, AccessGroupKind kind, Node? node)
     {
@@ -351,8 +349,7 @@ public sealed class AccessRightsView : UserControl, ISetUpPage
         if (kind == AccessGroupKind.Functionality)
         {
             items.Add(new Separator());
-            Item(items, "Allow Access By Default", () => NotBuilt("Allow Access By Default"));
-            Item(items, "Block Access By Default", () => NotBuilt("Block Access By Default"));
+            DefaultItems(items, [node]);
         }
         Item(items, "Rename", () =>
         {
@@ -365,7 +362,7 @@ public sealed class AccessRightsView : UserControl, ISetUpPage
         });
         if (kind != AccessGroupKind.Functionality) return;
         items.Add(new Separator());
-        Item(items, "Paste", () => NotBuilt("Paste"));
+        Item(items, "Paste", () => _store.AddToFunctionalityGroup(node.Name, Access.Copied)).IsEnabled = Access.Copied.Count > 0;
         items.Add(new Separator());
         RuleItems(items, [node]);
     }
@@ -387,9 +384,24 @@ public sealed class AccessRightsView : UserControl, ISetUpPage
     {
         items.Clear();
         var names = SelectedFunctionalities.ToList();
-        RuleItems(items, names.Select(n => new Node(AccessGroupKind.Functionality, n, IsGroup: false)).ToList());
+        var nodes = names.Select(n => new Node(AccessGroupKind.Functionality, n, IsGroup: false)).ToList();
+        DefaultItems(items, nodes);
+        items.Add(new Separator());
+        RuleItems(items, nodes);
         items.Add(new Separator());
         AddToGroupItem(items, AccessGroupKind.Functionality, names);
+    }
+
+    /// <summary>A rule for every login and computer; a rule made for one of them is more exact and wins (D048, D393).</summary>
+    private void DefaultItems(ItemCollection items, IReadOnlyList<Node> what)
+    {
+        void Default(string text, bool allowed) => Item(items, text, () =>
+        {
+            foreach (var node in what)
+                _store.SetAccessRight("", "", "", "", node.IsGroup ? "" : node.Name, node.IsGroup ? node.Name : "", allowed);
+        }).IsEnabled = what.Count > 0;
+        Default("Allow Access By Default", true);
+        Default("Block Access By Default", false);
     }
 
     /// <summary>The keyboard's way to do what dragging onto a login or computer does, for the ones picked.</summary>

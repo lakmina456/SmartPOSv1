@@ -126,8 +126,6 @@ public sealed partial class StoreData
         if (rule.Login.Length > 0) rule.LoginGroup = "";
         if (rule.ComputerName.Length > 0) rule.ComputerGroupName = "";
         if (rule.FunctionalityName.Length > 0) rule.FunctionalityGroupName = "";
-        if (rule.Login.Length + rule.LoginGroup.Length + rule.ComputerName.Length + rule.ComputerGroupName.Length == 0)
-            throw new InvalidOperationException("Pick a login, a login group, a computer or a computer group first.");
         if (rule.FunctionalityName.Length + rule.FunctionalityGroupName.Length == 0)
             throw new InvalidOperationException("Pick a functionality or a functionality group first.");
         if (rule.FunctionalityName.Length > 0 && Functionalities.All(f => f.Name != rule.FunctionalityName))

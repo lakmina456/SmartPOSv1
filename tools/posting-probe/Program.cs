@@ -1044,6 +1044,15 @@ Check("Stock value: units no GRN accounts for take the last price", Added() == (
     store.ImportAccessRights(AccessRightsFile.Load(atStart, withData: true), reset: true);
     Check("Access: back as at the start", Rights(store) == startRights && Kept(store));
 
+    // A rule for nobody in particular is the default for everybody (E-140).
+    store.SetAccessRight("", "", "", "", "GRN - Add", "", false);
+    Check("Default: blocked for everybody but the administrator, also after a restart",
+        !Load().IsAllowed("nadeesha", "", "GRN - Add") && DeniedTo("nadeesha", () => store.Require("GRN - Add")) && !DeniedTo("Admin", () => store.Require("GRN - Add")));
+    store.SetAccessRight("nadeesha", "", "", "", "GRN - Add", "", true);
+    Check("Default: a login's own rule wins", store.IsAllowed("nadeesha", "", "GRN - Add") && !store.IsAllowed("kasun", "", "GRN - Add"));
+    foreach (var rule in store.AccessRights.Where(r => r.FunctionalityName == "GRN - Add" && r.LoginGroup == "" && r.ComputerName == "" && r.ComputerGroupName == "").ToList()) store.RemoveAccessRight(rule);
+    Check("Default: removed again", Rights(store) == startRights && Kept(store));
+
     // The rules are enforced by the store itself (E-137): a denied login saves and deletes nothing.
     store.SaveEmployee(new Employee { Code = "PROBE3", FirstName = "Denied", UserName = "probe3", Designation = "Cashier" }, isNew: true, "");
     store = Load(); catalog = store.Catalog; shop = store.Locations[0];

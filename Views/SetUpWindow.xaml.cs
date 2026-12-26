@@ -190,7 +190,7 @@ public partial class SetUpWindow : Window
     /// <summary>Opens a function: inside the window when built here, in its own window when built earlier, else a placeholder.</summary>
     public void Open(SetUpModule module)
     {
-        if (module.Id == "manage_stock" && !Access.Allows(this, _context.Store, "Manage Stock - View")) return;
+        if (module.Right.Length > 0 && !Access.Allows(this, _context.Store, module.Right)) return;
         // Loader only on first open of a function (or external window). Re-selecting an already-open page is instant.
         var needsAccessCheck = _context.OpenExisting.ContainsKey(module.Id)
             || IsManagerWindow(module.Id)

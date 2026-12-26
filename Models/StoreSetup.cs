@@ -112,7 +112,7 @@ public sealed class CardSlip(string approvalNumber, DateTime date, decimal amoun
 
 /// <summary>A tool strip button on the billing screen. "Blank" entries are the gaps between groups.</summary>
 public sealed class ToolStripButton(string id, string caption, string icon, System.Windows.Input.ICommand? command,
-    object? parameter = null)
+    object? parameter = null, string right = "")
 {
     public const string BlankId = "blank";
 
@@ -121,6 +121,8 @@ public sealed class ToolStripButton(string id, string caption, string icon, Syst
     public string Icon { get; } = icon;
     public System.Windows.Input.ICommand? Command { get; } = command;
     public object? Parameter { get; } = parameter;
+    /// <summary>The functionality it needs (Access Rights), or empty.</summary>
+    public string Right { get; } = right;
     public bool IsBlank => Id == BlankId;
 
     public static ToolStripButton Blank() => new(BlankId, "Blank", "", null);

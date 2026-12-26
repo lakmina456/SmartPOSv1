@@ -1,6 +1,7 @@
 <Window x:Class="SmartPOSv1.Views.SetUpWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:v="clr-namespace:SmartPOSv1.Views"
         Title="Set-Up" Width="990" Height="720" MinWidth="760" MinHeight="560"
         Style="{StaticResource DialogWindow}" SizeToContent="Manual" ResizeMode="CanResize"
         WindowStartupLocation="CenterOwner" WindowState="Maximized" FontFamily="{StaticResource ButtonFont}">
@@ -15,6 +16,7 @@
             <Setter Property="Height" Value="76"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="ToolTip" Value="{Binding Module.Caption}"/>
+            <Setter Property="v:Access.Right" Value="{Binding Module.Right}"/>
             <Setter Property="AutomationProperties.Name" Value="{Binding Module.Caption}"/>
             <Setter Property="Template">
                 <Setter.Value>
