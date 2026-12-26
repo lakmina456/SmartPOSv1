@@ -41,7 +41,7 @@ public sealed record CategoryValueRow(string Category, decimal Quantity, decimal
 /// </summary>
 public partial class ManageStockView : UserControl, ISetUpPage
 {
-    private const int PageSize = 100;
+    private const int PageSize = 25;
 
     private readonly SetUpContext _context;
     private static readonly Warehouse AllRow = new()
@@ -53,11 +53,30 @@ public partial class ManageStockView : UserControl, ISetUpPage
     private List<ItemStockRow> _matches = [];
     private string _searchText = "";
     private string _warehouseSearch = "";
-    private int _page;
+    private int _pages = 1;
+    private readonly AutoGrid _warehouseList, _stock;
+    private readonly HashSet<string> _hiddenColumns = [];
+
+    /// <summary>Both lists are sized to their content (0068).</summary>
+    private static readonly AutoColumn[] WarehouseColumns =
+    [
+        new("Business Location Name", "LocationName"), new("Warehouse Name", "Name"), new("Is Default Warehouse", "IsDefaultText"),
+        new("Is Used For Stock Correction", "IsUsedForStockCorrectionText"),
+    ];
+
+    private static readonly AutoColumn[] StockColumns =
+    [
+        new("Image", "Product.PicturePath", FixedWidth: 100, Sortable: false) { IsImage = true },
+        new("Barcode", "Barcode"), new("Name", "Name", Sorted: System.ComponentModel.ListSortDirection.Ascending), new("Quantity", "Quantity", "0.###"),
+        new("Sales Measuring Unit", "Unit"), new("Search Code", "SearchCode"), new("Category Name", "Category"), new("Is Gift Card", "IsGiftCardText"),
+        new("Not For Sale", "NotForSaleText"), new("Is Auto Batch", "IsAutoBatchText"), new("Reorder Level", "ReorderLevel", "0.###"),
+    ];
 
     public ManageStockView(SetUpContext context)
     {
         InitializeComponent();
+        _warehouseList = new AutoGrid(WarehouseGrid);
+        _stock = new AutoGrid(StockGrid);
         _context = context;
         StockGrid.SelectionMode = DataGridSelectionMode.Extended;
         PreviewKeyDown += View_PreviewKeyDown;
@@ -88,7 +107,7 @@ public partial class ManageStockView : UserControl, ISetUpPage
             list = list.Where(w => w.Name.Contains(_warehouseSearch, StringComparison.OrdinalIgnoreCase) ||
                                    w.LocationName.Contains(_warehouseSearch, StringComparison.OrdinalIgnoreCase));
         _warehouses = list.ToList();
-        WarehouseGrid.ItemsSource = new[] { AllRow }.Concat(_warehouses).ToList();
+        _warehouseList.Show(WarehouseColumns, new[] { AllRow }.Concat(_warehouses).ToList(), null);
         WarehouseGrid.SelectedItem = keep is not null && _warehouses.Contains(keep) ? keep : AllRow;
         // The All Warehouses row is not counted (0068 lists 5 rows, Total Records : 4).
         WarehouseRecordsText.Text = $"Total Records : {_warehouses.Count}";
@@ -97,7 +116,7 @@ public partial class ManageStockView : UserControl, ISetUpPage
     private void WarehouseGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (!IsLoaded) return;
-        _page = 0;
+        _pages = 1;
         Reload(Selected?.Product);
     }
 
@@ -176,15 +195,13 @@ public partial class ManageStockView : UserControl, ISetUpPage
         if (_searchText.Length > 0)
             list = list.Where(r => Has(r.Barcode) || Has(r.Name) || Has(r.SearchCode) || Has(r.Category));
         _matches = list.OrderBy(r => r.Name).ToList();
-        var pages = Math.Max(1, (_matches.Count + PageSize - 1) / PageSize);
-        if (_page >= pages) _page = 0;
-        var shown = _matches.Skip(_page * PageSize).Take(PageSize).ToList();
-        StockGrid.ItemsSource = shown;
-        foreach (var column in StockGrid.Columns) column.SortDirection = null;
-        NameColumn.SortDirection = System.ComponentModel.ListSortDirection.Ascending;
+        if (keep is not null && _matches.FindIndex(r => r.Product.Code == keep.Code) is var at && at >= PageSize * _pages) _pages = at / PageSize + 1;
+        var shown = _matches.Take(PageSize * _pages).ToList();
+        _stock.Show(StockColumns.Where(c => c.IsImage ? ImagesCheck.IsChecked == true : !_hiddenColumns.Contains(c.Header)).ToList(), shown, null);
         StockGrid.SelectedItem = keep is not null ? shown.FirstOrDefault(r => r.Product.Code == keep.Code) ?? shown.FirstOrDefault() : shown.FirstOrDefault();
-        NextPageLink.IsEnabled = pages > 1;
-        ShowingText.Text = $"Showing \"{shown.Count}\" Records" + (pages > 1 ? $" (page {_page + 1} of {pages}, {_matches.Count} in all)" : "");
+        var more = shown.Count < _matches.Count;
+        NextPageLink.Visibility = more ? Visibility.Visible : Visibility.Collapsed;
+        ShowingText.Text = more ? $"Showing \"{shown.Count}\" Records" : $"Total Records : {shown.Count}";
     }
 
     private static int DaysIn(TextBox box, int fallback) =>
@@ -195,14 +212,14 @@ public partial class ManageStockView : UserControl, ISetUpPage
     private void FocusList()
     {
         StockGrid.Focus();
-        if (StockGrid.SelectedItem is null) return;
+        if (StockGrid.SelectedItem is null || StockGrid.Columns.Count == 0) return;
         StockGrid.ScrollIntoView(StockGrid.SelectedItem);
-        StockGrid.CurrentCell = new DataGridCellInfo(StockGrid.SelectedItem, StockGrid.Columns[1]);
+        StockGrid.CurrentCell = new DataGridCellInfo(StockGrid.SelectedItem, StockGrid.Columns[ImagesCheck.IsChecked == true ? 1 : 0]);
     }
 
     private void Filter_Click(object sender, RoutedEventArgs e)
     {
-        _page = 0;
+        _pages = 1;
         Reload(Selected?.Product);
     }
 
@@ -214,20 +231,19 @@ public partial class ManageStockView : UserControl, ISetUpPage
         e.Handled = true;
     }
 
-    private void Images_Click(object sender, RoutedEventArgs e) =>
-        ImageColumn.Visibility = ImagesCheck.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+    private void Images_Click(object sender, RoutedEventArgs e) => Reload(Selected?.Product);
 
     private void NextPage_Click(object sender, RoutedEventArgs e)
     {
-        _page++;
-        Reload();
+        _pages++;
+        Reload(Selected?.Product);
         FocusList();
     }
 
     private void Search_Click(object sender, RoutedEventArgs e)
     {
         _searchText = SearchBox.Text.Trim();
-        _page = 0;
+        _pages = 1;
         Reload();
         FocusList();
     }
@@ -243,7 +259,7 @@ public partial class ManageStockView : UserControl, ISetUpPage
     {
         SearchBox.Text = _searchText = "";
         ReorderCheck.IsChecked = InactiveCheck.IsChecked = NegativeCheck.IsChecked = ExpiringCheck.IsChecked = HideZeroCheck.IsChecked = false;
-        _page = 0;
+        _pages = 1;
         Reload();
         FocusList();
     }
@@ -258,7 +274,7 @@ public partial class ManageStockView : UserControl, ISetUpPage
             var index = (start + i) % _matches.Count;
             var row = _matches[index];
             if (!(row.Barcode + " " + row.Name + " " + row.SearchCode).Contains(text, StringComparison.OrdinalIgnoreCase)) continue;
-            if (index / PageSize != _page) { _page = index / PageSize; Reload(row.Product); }
+            if (index >= PageSize * _pages) Reload(row.Product);
             else StockGrid.SelectedItem = ((IEnumerable<ItemStockRow>)StockGrid.ItemsSource).First(r => r.Product.Code == row.Product.Code);
             FocusList();
             return;
@@ -368,12 +384,7 @@ public partial class ManageStockView : UserControl, ISetUpPage
 
     private void Columns_Click(object sender, RoutedEventArgs e)
     {
-        var columns = StockGrid.Columns.Where(c => c != ImageColumn).ToList();
-        var fields = columns.Select(c => new FormField(c.Header?.ToString() ?? "", (c.Visibility == Visibility.Visible).ToString(), FieldKind.Check)).ToList();
-        var form = new FieldFormWindow("Show / Hide Columns", fields, validate: f => f.Any(x => x.IsChecked) ? null : "Keep at least one column.") { Owner = Owner };
-        if (form.ShowDialog() != true) return;
-        for (var i = 0; i < columns.Count; i++)
-            columns[i].Visibility = form.Fields[i].IsChecked ? Visibility.Visible : Visibility.Collapsed;
+        if (AutoGrid.PickColumns(Owner, StockColumns.Where(c => !c.IsImage), _hiddenColumns)) Reload(Selected?.Product);
     }
 
     // ================= Keys =================

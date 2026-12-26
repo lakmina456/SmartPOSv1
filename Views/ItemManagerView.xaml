@@ -43,14 +43,6 @@
             </Setter>
         </Style>
         <!-- Grid cells: bold Verdana, long names wrap up to three lines beside the 84 px picture (0058) -->
-        <Style x:Key="ItemCell" TargetType="TextBlock" BasedOn="{StaticResource WrapCell}">
-            <Setter Property="MaxHeight" Value="84"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-        </Style>
-        <Style x:Key="ItemNumberCell" TargetType="TextBlock" BasedOn="{StaticResource WrapNumberCell}">
-            <Setter Property="MaxHeight" Value="84"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-        </Style>
         <!-- Frame round a filter-mode tile: pale blue on the active mode (D668 deep pass) -->
         <Style x:Key="ModeFrame" TargetType="Border">
             <Setter Property="BorderThickness" Value="1"/>
@@ -184,8 +176,8 @@
                         <DockPanel x:Name="TreePane" Visibility="Collapsed">
                             <TextBlock DockPanel.Dock="Top" Text="Select Category Tree :" Margin="11,6,0,2"/>
                             <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="6,0,0,6" Height="20">
-                                <TextBox Text="Default" Width="99" IsReadOnly="True" Background="White" Style="{StaticResource FormBox}"/>
-                                <Button Content="..." Width="24" Margin="2,0,0,0" Style="{StaticResource WinButton}" ToolTip="SmartPOS has one category tree (Default)" IsEnabled="False"/>
+                                <TextBox x:Name="TreeBox" Text="Default" Width="99" IsReadOnly="True" Background="White" Style="{StaticResource FormBox}"/>
+                                <Button Content="..." Width="24" Margin="2,0,0,0" Style="{StaticResource WinButton}" ToolTip="Category Tree Manager" Click="TreePick_Click"/>
                                 <Button Content="Apply" Width="46" Margin="9,0,0,0" Style="{StaticResource WinButton}" Click="TreeApply_Click"/>
                             </StackPanel>
                             <TreeView x:Name="CategoryTreeView" Style="{StaticResource WinTree}" BorderBrush="#828790" SelectedItemChanged="CategoryTreeView_SelectedItemChanged"/>
@@ -198,7 +190,7 @@
                             <TextBlock DockPanel.Dock="Top" Text="Select Category Tree :" Margin="11,6,0,2"/>
                             <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="6,0,0,6" Height="20">
                                 <TextBox Text="Default" Width="99" IsReadOnly="True" Background="White" Style="{StaticResource FormBox}"/>
-                                <Button Content="..." Width="24" Margin="2,0,0,0" Style="{StaticResource WinButton}" ToolTip="SmartPOS has one category tree (Default)" IsEnabled="False"/>
+                                <Button Content="..." Width="24" Margin="2,0,0,0" Style="{StaticResource WinButton}" ToolTip="Other category trees are not built yet for this pane" IsEnabled="False"/>
                                 <Button Content="Apply" Width="46" Margin="9,0,0,0" Style="{StaticResource WinButton}" Click="LevelApply_Click"/>
                             </StackPanel>
                             <Border BorderThickness="0,1,0,0" BorderBrush="{StaticResource PanelBorderBrush}">
@@ -282,39 +274,11 @@
                 </StackPanel>
 
                 <Grid>
-                <DataGrid x:Name="ItemGrid" Style="{StaticResource HdListGrid}" FontSize="20" ColumnHeaderHeight="59"
-                          CanUserResizeColumns="True" CanUserSortColumns="True" HorizontalScrollBarVisibility="Visible"
-                          VerticalScrollBarVisibility="Auto" MouseDoubleClick="ItemGrid_MouseDoubleClick"
-                          PreviewKeyDown="ItemGrid_PreviewKeyDown" SelectionChanged="ItemGrid_SelectionChanged">
-                    <DataGrid.Columns>
-                        <DataGridTemplateColumn x:Name="ImageColumn" Header="Image" Width="100">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <Border Background="White" Margin="-5,0" Padding="4">
-                                        <Image Source="{Binding PicturePath}" Height="84" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
-                                    </Border>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
-                        <DataGridTextColumn x:Name="ItemNameColumn" Header="Item Name" Width="119" Binding="{Binding Name}" SortMemberPath="Name" ElementStyle="{StaticResource ItemCell}"/>
-                        <DataGridTextColumn Header="Barcode" Width="114" Binding="{Binding Barcode}" ElementStyle="{StaticResource ItemCell}"/>
-                        <DataGridTextColumn Header="Search Code" Width="131" Binding="{Binding SearchCode}" ElementStyle="{StaticResource ItemCell}"/>
-                        <DataGridTextColumn Header="MRP" Width="107" Binding="{Binding Mrp, StringFormat=N2}" ElementStyle="{StaticResource ItemNumberCell}"/>
-                        <DataGridTextColumn Header="Sales Price" Width="116" Binding="{Binding Price, StringFormat=N2}" ElementStyle="{StaticResource ItemNumberCell}"/>
-                        <DataGridTextColumn x:Name="PurchasePriceColumn" Header="Last Purchase Price" Width="130" Visibility="Collapsed" Binding="{Binding LastPurchasePrice, StringFormat=N2}" ElementStyle="{StaticResource ItemNumberCell}"/>
-                        <DataGridTextColumn Header="Sales Measuring Unit" Width="149" Binding="{Binding Unit}" ElementStyle="{StaticResource ItemCell}"/>
-                        <DataGridTextColumn Header="Purchase Measuring Unit" Width="148" Binding="{Binding PurchaseUnit}" ElementStyle="{StaticResource ItemCell}"/>
-                        <DataGridTextColumn Header="Sales Tax Name" Width="120" Binding="{Binding SalesTaxName}" ElementStyle="{StaticResource ItemCell}"/>
-                        <DataGridTextColumn Header="Sales Tax Percent" Width="111" Binding="{Binding SalesTaxPercentText}" ElementStyle="{StaticResource ItemNumberCell}"/>
-                        <DataGridTextColumn Header="Purchase Tax Name" Width="119" Binding="{Binding PurchaseTaxName}" ElementStyle="{StaticResource ItemCell}"/>
-                        <DataGridTextColumn Header="Purchase Tax Percent" Width="120" Binding="{Binding PurchaseTaxPercentText}" ElementStyle="{StaticResource ItemNumberCell}"/>
-                        <DataGridTextColumn Header="Category" Width="130" Binding="{Binding Category}" ElementStyle="{StaticResource ItemCell}"/>
-                        <DataGridTextColumn Header="Brand" Width="120" Binding="{Binding Brand}" ElementStyle="{StaticResource ItemCell}"/>
-                        <DataGridTextColumn Header="Type" Width="110" Binding="{Binding ItemType}" ElementStyle="{StaticResource ItemCell}"/>
-                        <DataGridTextColumn Header="Stock" Width="100" Binding="{Binding Stock, StringFormat=0.###}" ElementStyle="{StaticResource ItemNumberCell}"/>
-                        <DataGridTextColumn Header="HSN/SAC" Width="100" Binding="{Binding Hsn}" ElementStyle="{StaticResource ItemCell}"/>
-                    </DataGrid.Columns>
-                </DataGrid>
+                <ContentControl x:Name="ItemFrame" Style="{StaticResource GridFrame}">
+                    <DataGrid x:Name="ItemGrid" Style="{StaticResource HdListGrid}" BorderThickness="0" CanUserResizeColumns="True" CanUserSortColumns="True"
+                              HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Auto" MouseDoubleClick="ItemGrid_MouseDoubleClick"
+                              PreviewKeyDown="ItemGrid_PreviewKeyDown" SelectionChanged="ItemGrid_SelectionChanged"/>
+                </ContentControl>
                 <!-- Show Picture View (D668 p7, live original): white tiles, picture over the name on two lines -->
                 <ListBox x:Name="PictureList" Visibility="Collapsed" Background="#D3D3D3" BorderBrush="#828790"
                          ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionChanged="PictureList_SelectionChanged"

@@ -45,21 +45,11 @@
         </Grid>
 
         <!-- ===== Return list (columns after Return Amount are past the reference's right edge: assumed) ===== -->
-        <DataGrid x:Name="ReturnGrid" Style="{StaticResource HdListGrid}" CanUserSortColumns="True" CanUserResizeColumns="True"
-                  RowHeight="61" FontSize="22" ColumnHeaderHeight="44" BorderThickness="0,2,0,1"
-                  HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Auto"
-                  MouseDoubleClick="ReturnGrid_MouseDoubleClick" PreviewKeyDown="ReturnGrid_PreviewKeyDown"
-                  SelectionChanged="ReturnGrid_SelectionChanged">
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="Sales Return Number" Width="200" Binding="{Binding Number}" ElementStyle="{StaticResource WrapCell}" SortMemberPath="Number"/>
-                <DataGridTextColumn Header="Date" Width="140" Binding="{Binding Date, StringFormat=dd/MM/yyyy hh:mm}" ElementStyle="{StaticResource WrapCell}" SortMemberPath="Date"/>
-                <DataGridTextColumn Header="Inv Number" Width="176" Binding="{Binding InvoiceNumber}" ElementStyle="{StaticResource WrapCell}" SortMemberPath="InvoiceNumber"/>
-                <DataGridTextColumn Header="Total Item Qty" Width="118" Binding="{Binding TotalItemQty, StringFormat=N2}" ElementStyle="{StaticResource WrapNumberCell}" SortMemberPath="TotalItemQty"/>
-                <DataGridTextColumn Header="Return Amount" Width="150" Binding="{Binding ReturnAmount, StringFormat=N2}" ElementStyle="{StaticResource WrapNumberCell}" SortMemberPath="ReturnAmount"/>
-                <DataGridTextColumn Header="Customer Name" Width="220" Binding="{Binding Customer}" ElementStyle="{StaticResource WrapCell}" SortMemberPath="Customer"/>
-                <DataGridTextColumn Header="Refund Mode" Width="200" Binding="{Binding RefundMode}" ElementStyle="{StaticResource WrapCell}" SortMemberPath="RefundMode"/>
-                <DataGridTextColumn Header="Cash Register" Width="290" Binding="{Binding CashRegister}" ElementStyle="{StaticResource WrapCell}" SortMemberPath="CashRegister"/>
-            </DataGrid.Columns>
-        </DataGrid>
+        <ContentControl Style="{StaticResource GridFrame}">
+            <DataGrid x:Name="ReturnGrid" Style="{StaticResource HdListGrid}" CanUserSortColumns="True" CanUserResizeColumns="True" BorderThickness="0"
+                      HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Auto"
+                      MouseDoubleClick="ReturnGrid_MouseDoubleClick" PreviewKeyDown="ReturnGrid_PreviewKeyDown"
+                      SelectionChanged="ReturnGrid_SelectionChanged"/>
+        </ContentControl>
     </DockPanel>
 </v:DialogBase>

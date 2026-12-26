@@ -19,9 +19,20 @@ public partial class SalesReturnManagerWindow : DialogBase
     private readonly StoreData _store;
     private readonly CashRegisterInfo _register;
 
+    private readonly AutoGrid _auto;
+
+    /// <summary>Sized to their content (0011), newest first.</summary>
+    private static readonly AutoColumn[] Columns =
+    [
+        new("Sales Return Number", "Number"), new("Date", "Date", "dd/MM/yyyy hh:mm", Sorted: System.ComponentModel.ListSortDirection.Descending),
+        new("Inv Number", "InvoiceNumber"), new("Total Item Qty", "TotalItemQty", "N2", Number: true), new("Return Amount", "ReturnAmount", "N2", Number: true),
+        new("Customer Name", "Customer"), new("Refund Mode", "RefundMode"), new("Cash Register", "CashRegister"),
+    ];
+
     public SalesReturnManagerWindow(ProductCatalog catalog, DialogService dialogs, StoreData store, CashRegisterInfo register)
     {
         InitializeComponent();
+        _auto = new AutoGrid(ReturnGrid);
         _catalog = catalog;
         _dialogs = dialogs;
         _store = store;
@@ -93,7 +104,7 @@ public partial class SalesReturnManagerWindow : DialogBase
         var text = SearchBox.Text.Trim();
         if (text.Length > 0) rows = rows.Where(r => Matches(r, text));
         var list = rows.ToList();
-        ReturnGrid.ItemsSource = list;
+        _auto.Show(Columns, list, null);
         ReturnGrid.SelectedItem = select is not null && list.Contains(select) ? select : list.FirstOrDefault();
         RecordsText.Text = $"Total Records : {list.Count}";
         UpdateTiles();

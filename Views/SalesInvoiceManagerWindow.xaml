@@ -74,29 +74,11 @@
         </Grid>
 
         <!-- ===== Invoice list ===== -->
-        <DataGrid x:Name="InvoiceGrid" Style="{StaticResource HdListGrid}" CanUserSortColumns="True" CanUserResizeColumns="True"
-                  RowHeight="61" FontSize="22" ColumnHeaderHeight="58" BorderThickness="0,2,0,1"
-                  HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Auto"
-                  MouseDoubleClick="InvoiceGrid_MouseDoubleClick" PreviewKeyDown="InvoiceGrid_PreviewKeyDown"
-                  SelectionChanged="InvoiceGrid_SelectionChanged">
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="Hold Invoice Note" Width="172" Binding="{Binding HoldNote}" ElementStyle="{StaticResource WrapCell}" SortMemberPath="HoldNote"/>
-                <DataGridTextColumn Header="Inv Number" Width="178" Binding="{Binding Number}" ElementStyle="{StaticResource WrapCell}" SortMemberPath="Number"/>
-                <DataGridTextColumn x:Name="DateColumn" Header="Invoice Date" Width="140" Binding="{Binding Date, StringFormat=dd/MM/yyyy hh:mm}" ElementStyle="{StaticResource WrapCell}" SortMemberPath="Date"/>
-                <DataGridTextColumn Header="Grand Total" Width="133" Binding="{Binding Total, StringFormat=N2}" ElementStyle="{StaticResource WrapNumberCell}" SortMemberPath="Total"/>
-                <DataGridTextColumn Header="Tax Grand Total" Width="161" Binding="{Binding TaxTotal, StringFormat=N2}" ElementStyle="{StaticResource WrapNumberCell}" SortMemberPath="TaxTotal"/>
-                <DataGridTextColumn Header="Total Item Qty" Width="119" Binding="{Binding QuantityTotal, StringFormat=N2}" ElementStyle="{StaticResource WrapNumberCell}" SortMemberPath="QuantityTotal"/>
-                <DataGridTextColumn Header="Payment Status" Width="157" Binding="{Binding PaymentStatus}" ElementStyle="{StaticResource WrapCell}" SortMemberPath="PaymentStatus"/>
-                <DataGridTextColumn Header="Invoice Status" Width="154" Binding="{Binding InvoiceStatus}" ElementStyle="{StaticResource WrapCell}" SortMemberPath="InvoiceStatus"/>
-                <DataGridTextColumn Header="Invoice Pending Amount" Width="223" Binding="{Binding PendingAmount, StringFormat=N2}" ElementStyle="{StaticResource WrapNumberCell}" SortMemberPath="PendingAmount"/>
-                <DataGridTextColumn Header="Cash Register" Width="290" Binding="{Binding CashRegister}" ElementStyle="{StaticResource WrapCell}" SortMemberPath="CashRegister"/>
-                <DataGridTextColumn Header="Customer Name" Width="120" Binding="{Binding CustomerName}" ElementStyle="{StaticResource WrapCell}" SortMemberPath="CustomerName"/>
-                <DataGridTextColumn Header="Mobile Number" Width="190" Binding="{Binding Mobile}" ElementStyle="{StaticResource WrapCell}" SortMemberPath="Mobile"/>
-                <!-- Columns past the right edge of the reference screenshot (assumed, see the gap list). -->
-                <DataGridTextColumn Header="Payment Mode" Width="150" Binding="{Binding PaymentMode}" ElementStyle="{StaticResource WrapCell}" SortMemberPath="PaymentMode"/>
-                <DataGridTextColumn Header="Sales Executive" Width="190" Binding="{Binding SalesExecutive}" ElementStyle="{StaticResource WrapCell}" SortMemberPath="SalesExecutive"/>
-                <DataGridTextColumn Header="Business Location" Width="300" Binding="{Binding BusinessLocation}" ElementStyle="{StaticResource WrapCell}" SortMemberPath="BusinessLocation"/>
-            </DataGrid.Columns>
-        </DataGrid>
+        <ContentControl Style="{StaticResource GridFrame}">
+            <DataGrid x:Name="InvoiceGrid" Style="{StaticResource HdListGrid}" CanUserSortColumns="True" CanUserResizeColumns="True" BorderThickness="0"
+                      HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Auto"
+                      MouseDoubleClick="InvoiceGrid_MouseDoubleClick" PreviewKeyDown="InvoiceGrid_PreviewKeyDown"
+                      SelectionChanged="InvoiceGrid_SelectionChanged"/>
+        </ContentControl>
     </DockPanel>
 </v:DialogBase>

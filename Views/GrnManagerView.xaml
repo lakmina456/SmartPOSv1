@@ -6,19 +6,6 @@
          1 px ≈ 1.32 WPF) from the Set-Up content edge. Tooltips other than "Add GRN" are not shown in the reference:
          they are guesses (see reports/grn-purchase-gap-list.md). The 13th column is cut off in the reference: guessed
          as Supplier Invoice Number. -->
-    <UserControl.Resources>
-        <!-- Rows hold four wrapped lines of 22 px bold Verdana (row 119 px in the reference) -->
-        <Style x:Key="GrnCell" TargetType="TextBlock" BasedOn="{StaticResource WrapCell}">
-            <Setter Property="LineHeight" Value="29"/>
-            <Setter Property="MaxHeight" Value="116"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-        </Style>
-        <Style x:Key="GrnNumberCell" TargetType="TextBlock" BasedOn="{StaticResource GrnCell}">
-            <Setter Property="TextAlignment" Value="Right"/>
-            <Setter Property="HorizontalAlignment" Value="Right"/>
-        </Style>
-    </UserControl.Resources>
-
     <DockPanel>
         <!-- ===== Tool strip: 40px tiles on a 44px pitch, groups 4 / 4 / 2 ===== -->
         <DockPanel DockPanel.Dock="Top" Height="40" Margin="2,6,6,0">
@@ -64,28 +51,10 @@
 
         <TextBlock x:Name="RecordsText" DockPanel.Dock="Bottom" HorizontalAlignment="Center" Margin="0,4,0,6"/>
 
-        <DataGrid x:Name="GrnGrid" Style="{StaticResource HdListGrid}" FontSize="22" ColumnHeaderHeight="58" RowHeight="119"
-                  CanUserResizeColumns="True" CanUserSortColumns="True" HorizontalScrollBarVisibility="Visible"
-                  VerticalScrollBarVisibility="Auto" Margin="0,0,4,0" MouseDoubleClick="GrnGrid_MouseDoubleClick"
-                  PreviewKeyDown="GrnGrid_PreviewKeyDown" SelectionChanged="GrnGrid_SelectionChanged">
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="Business Location" Width="172" Binding="{Binding BusinessLocation}" ElementStyle="{StaticResource GrnCell}"/>
-                <DataGridTextColumn Header="GRN Number" Width="183" Binding="{Binding Number}" ElementStyle="{StaticResource GrnCell}"/>
-                <DataGridTextColumn x:Name="DateColumn" Header="Date" Width="140" Binding="{Binding Date, StringFormat='dd/MM/yyyy hh:mm tt'}" SortMemberPath="Date" SortDirection="Descending" ElementStyle="{StaticResource GrnCell}"/>
-                <DataGridTextColumn Header="GRN Age" Width="102" Binding="{Binding Age}" ElementStyle="{StaticResource GrnCell}"/>
-                <DataGridTextColumn Header="Is Payment By Cash" Width="150" Binding="{Binding IsPaymentByCashText}" ElementStyle="{StaticResource GrnCell}"/>
-                <DataGridTextColumn Header="Item Received Date" Width="141" Binding="{Binding ReceivedOn, StringFormat='dd/MM/yyyy hh:mm tt'}" SortMemberPath="ReceivedOn" ElementStyle="{StaticResource GrnCell}"/>
-                <DataGridTextColumn Header="Status" Width="96" Binding="{Binding StatusText}" ElementStyle="{StaticResource GrnCell}"/>
-                <DataGridTextColumn Header="Warehouse Name" Width="119" Binding="{Binding Warehouse}" ElementStyle="{StaticResource GrnCell}"/>
-                <DataGridTextColumn Header="Supplier Name" Width="120" Binding="{Binding SupplierName}" ElementStyle="{StaticResource GrnCell}"/>
-                <DataGridTextColumn Header="Payment Status" Width="157" Binding="{Binding PaymentStatus}" ElementStyle="{StaticResource GrnCell}"/>
-                <DataGridTextColumn Header="Grand Total" Width="152" Binding="{Binding GrandTotal, StringFormat=N2}" SortMemberPath="GrandTotal" ElementStyle="{StaticResource GrnNumberCell}"/>
-                <DataGridTextColumn Header="Total Tax Amount" Width="174" Binding="{Binding TotalTax, StringFormat=N2}" SortMemberPath="TotalTax" ElementStyle="{StaticResource GrnNumberCell}"/>
-                <DataGridTextColumn Header="Supplier Invoice Number" Width="170" Binding="{Binding SupplierInvoiceNumber}" ElementStyle="{StaticResource GrnCell}"/>
-                <DataGridTextColumn Header="Pending Amount" Width="150" Binding="{Binding PendingAmount, StringFormat=N2}" SortMemberPath="PendingAmount" ElementStyle="{StaticResource GrnNumberCell}"/>
-                <DataGridTextColumn Header="Due Date" Width="140" Binding="{Binding DueDate, StringFormat='dd/MM/yyyy'}" SortMemberPath="DueDate" ElementStyle="{StaticResource GrnCell}"/>
-                <DataGridTextColumn Header="Receiving Employee" Width="150" Binding="{Binding ReceivingEmployee}" ElementStyle="{StaticResource GrnCell}"/>
-            </DataGrid.Columns>
-        </DataGrid>
+        <ContentControl Style="{StaticResource GridFrame}" Margin="0,0,4,0">
+            <DataGrid x:Name="GrnGrid" Style="{StaticResource HdListGrid}" BorderThickness="0" CanUserResizeColumns="True" CanUserSortColumns="True"
+                      HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Auto" MouseDoubleClick="GrnGrid_MouseDoubleClick"
+                      PreviewKeyDown="GrnGrid_PreviewKeyDown" SelectionChanged="GrnGrid_SelectionChanged"/>
+        </ContentControl>
     </DockPanel>
 </UserControl>

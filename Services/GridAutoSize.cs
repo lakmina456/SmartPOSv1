@@ -9,7 +9,7 @@ namespace SmartPOSv1.Services;
 /// DataGridView is run with the same fonts and texts and its sizes are read back (in WPF units). Measured against the
 /// live original on 21 Dec 2026 (Daily Sales Drill Down, live_parity/D2-002): every column width equal.
 /// </summary>
-public static class GridAutoSize
+public static partial class GridAutoSize
 {
     /// <param name="Header">Column header text.</param>
     /// <param name="HeaderOnly">Size by the header only (the original's Item Name column; long names wrap down).</param>
@@ -20,6 +20,16 @@ public static class GridAutoSize
 
     /// <summary>Cell font: Verdana 18 pt bold (24 px), as in the original's list grids.</summary>
     public const float CellPoints = 18;
+
+    /// <summary>
+    /// Above this many rows only the rows that can set a column width go through the grid, which needs 2 to 4 ms a row. The
+    /// widths stay the same. Every row is then as high as its text needs; in the grid the first rows can stay higher, because
+    /// it measured them while the columns were still narrow.
+    /// </summary>
+    private const int LongList = 60;
+
+    /// <summary>The widest texts of a column that are tried: a wrapped column is not always widest for its longest text.</summary>
+    private const int WidestTexts = 40;
 
     /// <param name="HeaderHeight">Header height; equal to the fixed height when one was given.</param>
     public sealed record Result(double[] Widths, double[] RowHeights, double HeaderHeight);
@@ -72,25 +82,67 @@ public static class GridAutoSize
                 grid.Columns[i].Width = fixedWidth;
             }
         }
-        foreach (var row in rows) grid.Rows.Add(row.Cast<object>().ToArray());
+        var lineWidths = new Dictionary<string, int>();
+        int LineWidth(string text) => lineWidths.TryGetValue(text, out var width) ? width
+            : lineWidths[text] = WinForms.TextRenderer.MeasureText(text, cellFont).Width;
+        var longList = rows.Count > LongList;
+        // Verdana digits are equally wide: numbers and dates that differ only in their digits are measured once.
+        if (longList) rows = rows.Select(r => r.Select(t => Digit().Replace(t, "0")).ToArray()).ToList();
+        foreach (var row in longList ? WidthRows(rows, columns.Count, LineWidth) : rows) grid.Rows.Add(row.Cast<object>().ToArray());
         // Only now, with its content known: a fill column takes the free width. Its text wraps when there is little room (Note
         // of Cheques, 0142), but the column stays wide enough for its longest word and for a readable line.
         var needed = grid.Columns.Cast<WinForms.DataGridViewColumn>().Select(c => c.Width).ToArray();
         for (var i = 0; i < columns.Count; i++)
         {
             if (!columns[i].Fill) continue;
-            var word = rows.SelectMany(r => r[i].Split(' ', '\n')).Distinct().Select(w => WinForms.TextRenderer.MeasureText(w, cellFont).Width).DefaultIfEmpty().Max();
+            var word = rows.SelectMany(r => r[i].Split(' ', '\n')).Distinct().Select(LineWidth).DefaultIfEmpty().Max();
             grid.Columns[i].MinimumWidth = Math.Min(needed[i], Math.Max(word + 6, 240));
             grid.Columns[i].AutoSizeMode = WinForms.DataGridViewAutoSizeColumnMode.Fill;
         }
 
         var scale = grid.DeviceDpi / 96.0;
-        return new Result(
-            grid.Columns.Cast<WinForms.DataGridViewColumn>().Select(c => c.Width / scale).ToArray(),
-            grid.Rows.Cast<WinForms.DataGridViewRow>().Select(r => r.Height / scale).ToArray(),
+        var widths = grid.Columns.Cast<WinForms.DataGridViewColumn>().Select(c => c.Width).ToArray();
+        var headerHeight = grid.ColumnHeadersHeight;
+        var heights = longList ? LongListHeights(grid, rows, widths, LineWidth) : grid.Rows.Cast<WinForms.DataGridViewRow>().Select(r => r.Height).ToArray();
+        return new Result(widths.Select(w => w / scale).ToArray(), heights.Select(h => h / scale).ToArray(),
             // An auto-sized header in the original is 1 px taller than in this hidden grid (24 / 42 against 23 / 41,
             // Sales Returns / Sales Invoices For Item, live 21 Dec 2026).
-            (grid.ColumnHeadersHeight + (fixedHeaderHeight is null ? 1 : 0)) / scale);
+            (headerHeight + (fixedHeaderHeight is null ? 1 : 0)) / scale);
+    }
+
+    [System.Text.RegularExpressions.GeneratedRegex("[1-9]")]
+    private static partial System.Text.RegularExpressions.Regex Digit();
+
+    /// <summary>The rows of a long list that hold the widest texts of some column.</summary>
+    private static List<string[]> WidthRows(IReadOnlyList<string[]> rows, int columns, Func<string, int> lineWidth) =>
+        Enumerable.Range(0, columns)
+            .SelectMany(c => rows.DistinctBy(r => r[c]).OrderByDescending(r => lineWidth(r[c])).Take(WidestTexts))
+            .Concat(rows.Take(LongList)).Distinct().ToList();
+
+    /// <summary>Row heights of a long list for known widths. Only texts wider than their column can make a row higher, so
+    /// rows with the same such texts are measured once.</summary>
+    private static int[] LongListHeights(WinForms.DataGridView grid, IReadOnlyList<string[]> rows, int[] widths, Func<string, int> lineWidth)
+    {
+        grid.Rows.Clear();
+        for (var i = 0; i < widths.Length; i++)
+        {
+            grid.Columns[i].AutoSizeMode = WinForms.DataGridViewAutoSizeColumnMode.None;
+            grid.Columns[i].MinimumWidth = 2;
+            grid.Columns[i].Width = widths[i];
+        }
+        var measured = new Dictionary<string, int>();
+        return rows.Select(row =>
+        {
+            var wrapped = row.Select((text, i) => text.Contains('\n') || (text.Contains(' ') && lineWidth(text) > widths[i] - 12) ? text : "").ToArray();
+            var key = string.Join('\u001f', wrapped);
+            if (!measured.TryGetValue(key, out var height))
+            {
+                height = grid.Rows[grid.Rows.Add(wrapped.Cast<object>().ToArray())].Height;
+                grid.Rows.Clear();
+                measured[key] = height;
+            }
+            return height;
+        }).ToArray();
     }
 
     /// <summary>A WinForms label shows "&amp;x" as an underlined x and "&amp;&amp;" as "&amp;"; the original's

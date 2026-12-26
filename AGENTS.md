@@ -186,8 +186,8 @@ It was re-measured against `HDPOS_Investigation/screenshots/01_Main_Billing_Scre
 - Sales Invoice Manager and Sales Invoice Details (`02_Sales_Invoice_Manager/0007`, `0008`) are maximized
   `DialogBase` windows with 40px `WindowToolTile` tiles on a 44px pitch and 24px between groups. A disabled tile
   shows its grey `_off` drawing (Tag), not a faded one. Their tiles are `sim_*.png` (manager) and `sid_*.png`
-  (details), drawn by `python3 Assets/Toolbar/make_icons.py sim` (shapes only, works on any OS). Grid rows: manager
-  61px with 22pt bold text that wraps onto two lines and is cut off (`WrapCell`), details 33px. Opened as a picker
+  (details), drawn by `python3 Assets/Toolbar/make_icons.py sim` (shapes only, works on any OS). Grid rows: the
+  manager's list is an `AutoGrid` (as Sales Return Manager, Items, GRN and Manage Stock), details 33px. Opened as a picker
   from Composite Sales Return, the manager is a normal window with OK (F8) / Cancel and lists saved invoices only.
 - Toolbar tiles come from `BillingViewModel.CreateToolButtons` and the user's tool-strip order
   (`DefaultToolStrip`). Dialog toolbar icons are `dlg_*.png`, tool-strip icons `ts_*.png`,

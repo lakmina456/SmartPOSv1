@@ -6,14 +6,6 @@
          (Stock Correction). Two panes: List of Warehouses (417 of 1302 reference px) and Warehouse Wise Item Stock.
          The reference shows no tooltips: every tile's name below is a guess (reports/stock-gap-list.md). -->
     <UserControl.Resources>
-        <Style x:Key="StockCell" TargetType="TextBlock" BasedOn="{StaticResource WrapCell}">
-            <Setter Property="LineHeight" Value="29"/>
-            <Setter Property="MaxHeight" Value="146"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-        </Style>
-        <Style x:Key="StockNumberCell" TargetType="TextBlock" BasedOn="{StaticResource StockCell}">
-            <Setter Property="TextAlignment" Value="Left"/>
-        </Style>
         <Style x:Key="PaneTitle" TargetType="TextBlock">
             <Setter Property="FontWeight" Value="Bold"/>
             <Setter Property="Margin" Value="6,4,0,0"/>
@@ -75,16 +67,10 @@
                         </StackPanel>
                     </Grid>
                     <TextBlock x:Name="WarehouseRecordsText" DockPanel.Dock="Bottom" HorizontalAlignment="Center" Margin="0,4,0,6"/>
-                    <DataGrid x:Name="WarehouseGrid" Style="{StaticResource HdListGrid}" FontSize="22" ColumnHeaderHeight="44" RowHeight="NaN"
-                              MinRowHeight="35" HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Auto"
-                              SelectionChanged="WarehouseGrid_SelectionChanged" PreviewKeyDown="WarehouseGrid_PreviewKeyDown">
-                        <DataGrid.Columns>
-                            <DataGridTextColumn Header="Business Location Name" Width="91" Binding="{Binding LocationName}" ElementStyle="{StaticResource StockCell}"/>
-                            <DataGridTextColumn Header="Warehouse Name" Width="91" Binding="{Binding Name}" ElementStyle="{StaticResource StockCell}"/>
-                            <DataGridTextColumn Header="Is Default Warehouse" Width="155" Binding="{Binding IsDefaultText}" ElementStyle="{StaticResource StockCell}"/>
-                            <DataGridTextColumn Header="Is Used For Stock Correction" Width="75" Binding="{Binding IsUsedForStockCorrectionText}" ElementStyle="{StaticResource StockCell}"/>
-                        </DataGrid.Columns>
-                    </DataGrid>
+                    <ContentControl Style="{StaticResource GridFrame}">
+                        <DataGrid x:Name="WarehouseGrid" Style="{StaticResource HdListGrid}" BorderThickness="0" HorizontalScrollBarVisibility="Visible"
+                                  VerticalScrollBarVisibility="Auto" SelectionChanged="WarehouseGrid_SelectionChanged" PreviewKeyDown="WarehouseGrid_PreviewKeyDown"/>
+                    </ContentControl>
                 </DockPanel>
             </Border>
 
@@ -124,29 +110,11 @@
                                 Focusable="False" Click="NextPage_Click"/>
                         <TextBlock x:Name="ShowingText" HorizontalAlignment="Center"/>
                     </StackPanel>
-                    <DataGrid x:Name="StockGrid" Style="{StaticResource HdListGrid}" FontSize="22" ColumnHeaderHeight="44" RowHeight="NaN" MinRowHeight="40"
-                              CanUserSortColumns="True" HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Auto"
-                              MouseDoubleClick="StockGrid_MouseDoubleClick" PreviewKeyDown="StockGrid_PreviewKeyDown">
-                        <DataGrid.Columns>
-                            <DataGridTemplateColumn x:Name="ImageColumn" Header="Image" Width="80" Visibility="Collapsed">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <Image Source="{Binding Product.PicturePath}" Height="60" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                            </DataGridTemplateColumn>
-                            <DataGridTextColumn Header="Barcode" Width="87" Binding="{Binding Barcode}" ElementStyle="{StaticResource StockCell}"/>
-                            <DataGridTextColumn x:Name="NameColumn" Header="Name" Width="91" Binding="{Binding Name}" SortDirection="Ascending" ElementStyle="{StaticResource StockCell}"/>
-                            <DataGridTextColumn Header="Quantity" Width="82" Binding="{Binding Quantity, StringFormat=0.###}" SortMemberPath="Quantity" ElementStyle="{StaticResource StockNumberCell}"/>
-                            <DataGridTextColumn Header="Sales Measuring Unit" Width="124" Binding="{Binding Unit}" ElementStyle="{StaticResource StockCell}"/>
-                            <DataGridTextColumn Header="Search Code" Width="101" Binding="{Binding SearchCode}" ElementStyle="{StaticResource StockCell}"/>
-                            <DataGridTextColumn Header="Category Name" Width="91" Binding="{Binding Category}" ElementStyle="{StaticResource StockCell}"/>
-                            <DataGridTextColumn Header="Is Gift Card" Width="91" Binding="{Binding IsGiftCardText}" ElementStyle="{StaticResource StockCell}"/>
-                            <DataGridTextColumn Header="Not For Sale" Width="98" Binding="{Binding NotForSaleText}" ElementStyle="{StaticResource StockCell}"/>
-                            <DataGridTextColumn Header="Is Auto Batch" Width="100" Binding="{Binding IsAutoBatchText}" ElementStyle="{StaticResource StockCell}"/>
-                            <DataGridTextColumn Header="Reorder Level" Width="100" Binding="{Binding ReorderLevel, StringFormat=0.###}" SortMemberPath="ReorderLevel" ElementStyle="{StaticResource StockNumberCell}"/>
-                        </DataGrid.Columns>
-                    </DataGrid>
+                    <ContentControl Style="{StaticResource GridFrame}">
+                        <DataGrid x:Name="StockGrid" Style="{StaticResource HdListGrid}" BorderThickness="0" CanUserSortColumns="True"
+                                  HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Auto"
+                                  MouseDoubleClick="StockGrid_MouseDoubleClick" PreviewKeyDown="StockGrid_PreviewKeyDown"/>
+                    </ContentControl>
                 </DockPanel>
             </Border>
         </Grid>

@@ -16,12 +16,15 @@ namespace SmartPOSv1.Views;
 public partial class GrnManagerView : UserControl, ISetUpPage
 {
     private readonly SetUpContext _context;
+    private readonly AutoGrid _auto;
+    private readonly HashSet<string> _hiddenColumns = [];
     private List<Grn> _matches = [];
     private string _searchText = "";
 
     public GrnManagerView(SetUpContext context)
     {
         InitializeComponent();
+        _auto = new AutoGrid(GrnGrid);
         _context = context;
         FromDate.SelectedDate = DateTime.Today;
         ToDate.SelectedDate = DateTime.Today;
@@ -37,6 +40,18 @@ public partial class GrnManagerView : UserControl, ISetUpPage
     public void Refresh() => Reload(Selected);
 
     // ================= List =================
+
+    /// <summary>Sized to their content (0061, 0067), newest first.</summary>
+    private static readonly AutoColumn[] AllColumns =
+    [
+        new("Business Location", "BusinessLocation"), new("GRN Number", "Number"),
+        new("Date", "Date", "dd/MM/yyyy hh:mm tt", Sorted: System.ComponentModel.ListSortDirection.Descending),
+        new("GRN Age", "Age"), new("Is Payment By Cash", "IsPaymentByCashText"), new("Item Received Date", "ReceivedOn", "dd/MM/yyyy hh:mm tt"),
+        new("Status", "StatusText"), new("Warehouse Name", "Warehouse"), new("Supplier Name", "SupplierName"), new("Payment Status", "PaymentStatus"),
+        new("Grand Total", "GrandTotal", "N2", Number: true), new("Total Tax Amount", "TotalTax", "N2", Number: true),
+        new("Supplier Invoice Number", "SupplierInvoiceNumber"), new("Pending Amount", "PendingAmount", "N2", Number: true),
+        new("Due Date", "DueDate", "dd/MM/yyyy"), new("Receiving Employee", "ReceivingEmployee"),
+    ];
 
     private void Reload(Grn? keep = null)
     {
@@ -55,10 +70,7 @@ public partial class GrnManagerView : UserControl, ISetUpPage
                                    Contains(g.BusinessLocation) || Contains(g.Warehouse));
         _matches = list.OrderByDescending(g => g.Date).ToList();
 
-        GrnGrid.ItemsSource = _matches;
-        // Keep the Date column's sort arrow (0061 shows Date sorted newest first).
-        foreach (var column in GrnGrid.Columns) column.SortDirection = null;
-        DateColumn.SortDirection = System.ComponentModel.ListSortDirection.Descending;
+        _auto.Show(AllColumns.Where(c => !_hiddenColumns.Contains(c.Header)).ToList(), _matches, null);
         GrnGrid.SelectedItem = keep is not null && _matches.Contains(keep) ? keep : _matches.FirstOrDefault();
         RecordsText.Text = $"Total Records : {_matches.Count}";
         UpdateTiles();
@@ -77,7 +89,7 @@ public partial class GrnManagerView : UserControl, ISetUpPage
     private void FocusList()
     {
         GrnGrid.Focus();
-        if (GrnGrid.SelectedItem is null) return;
+        if (GrnGrid.SelectedItem is null || GrnGrid.Columns.Count == 0) return;
         GrnGrid.ScrollIntoView(GrnGrid.SelectedItem);
         GrnGrid.CurrentCell = new DataGridCellInfo(GrnGrid.SelectedItem, GrnGrid.Columns[0]);
     }
@@ -257,14 +269,7 @@ public partial class GrnManagerView : UserControl, ISetUpPage
     /// <summary>Ticks which grid columns show. The choice lasts while the Set-Up window is open.</summary>
     private void Columns_Click(object sender, RoutedEventArgs e)
     {
-        var fields = GrnGrid.Columns
-            .Select(c => new FormField(c.Header?.ToString() ?? "", (c.Visibility == Visibility.Visible).ToString(), FieldKind.Check))
-            .ToList();
-        var form = new FieldFormWindow("Show / Hide Columns", fields,
-            validate: f => f.Any(x => x.IsChecked) ? null : "Keep at least one column.") { Owner = Owner };
-        if (form.ShowDialog() != true) return;
-        for (var i = 0; i < GrnGrid.Columns.Count; i++)
-            GrnGrid.Columns[i].Visibility = form.Fields[i].IsChecked ? Visibility.Visible : Visibility.Collapsed;
+        if (AutoGrid.PickColumns(Owner, AllColumns, _hiddenColumns)) Reload(Selected);
     }
 
     private void Note_Click(object sender, RoutedEventArgs e)

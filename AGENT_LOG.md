@@ -32,8 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-132.
+Last updated: 2026-12-26, E-133.
 
+- **Items, GRN, Manage Stock, Sales Invoice Manager and Sales Return Manager size their columns (E-133):** `AutoGrid`, with `AutoGrid.PickColumns` for Show / Hide Columns. `GridAutoSize` has a short way for lists over 60 rows (5,000 rows in 0.3 s instead of 13 s); keep it when you change the sizer. LIVE-G07 still lacks: Batch Manager, item picker, Access Rights, report results, hidden modules' lists and small windows.
 - **Set-Up lists are stored now (E-132):** a list in a `SetUpRecord` (tree order, collection members, price list prices, document and purchase order lines, loyalty ranges, offer groups and locations) used to be written as its .NET type name and was lost at the next start. It is JSON now; a new list type must be added to `ListKinds` in `SetupMiscRepository.cs`, or saving is refused. Read names with `SetUpRecord.List(key)`. A Set-Up page that writes no event log must call `Store.PersistTables(...)` itself. Category trees work in Stock Transactions, the three drill downs and Pictorial Billing (`StoreData.CategoryTreeOrder`, `DrillTree`).
 - **Statements measured on the live original (E-129):** Profit And Loss, Balance Sheet and Trial Balance follow its rules, a group opens its accounts, Stock Transactions opens unfiltered. D2-066 stays BUILT_UNPROVEN: Select Company filters nothing yet.
 - **All trees have the original's classic look (E-119):** `WinTree` with a replaceable `TreeIcon`.
@@ -257,6 +258,18 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-133  2026-12-26  Claude Code (Opus 5.6)  Items, GRN, Manage Stock and both sales managers size their columns; the sizer is fast on long lists (LIVE-G07, part)
+- **Original:** not started. Read from `07_Items/0058`, `08_GRN_Purchase/0067`, `09_Stock/0068`, `02_Sales_Invoice_Manager/0007`, `03_Sales_Return/0011` and `live_parity/D2-015`.
+- **Done:** the five lists use `AutoGrid` in the original's frame, so names, dates and amounts are not cut. Next Page adds 25 rows on Items (was 50) and Manage Stock (was 100, and it turned the page instead of adding).
+  Items: the category tree of the filter panel follows the picked tree ("..." was off), all levels of it.
+- **Found and fixed, speed:** the hidden WinForms grid needs 2 to 4 ms a row, so a list of 5,000 invoices would have taken 13 s. For more than 60 rows only the rows with the widest texts of each column go through it, and
+  a row height is measured once per wrapping pattern. On 32 random lists of 80 to 230 rows the widths were equal in 31 (one column of very long random texts was 70 px narrower).
+  Row heights differ on purpose: the old way left some rows one line too high, never too low.
+- **Checked on a database copy:** build 0/0. Items with 70 items: 25, 50, 70 rows, Show Images, Show Purchase Price, picture view, tree node Dairy; Manage Stock Next Page, Show Images, a hidden column; GRN with a hidden column;
+  Sales Invoice Manager with 3,011 invoices: open about 1 s, search 0.3 s, Pending filter. No new line in error.log. Pictures in `live_parity/LIVE-G07/E133/`. Copy dropped, connection.json put back, SmartPOS stopped.
+- **Not checked:** real mouse use; the tree "..." on Items with another tree (the same code as in E-132); "Next" (->) search over more than one page; the managers as pickers and as item or register history. The posting
+  probe was not run: no posting code changed. Show Categories by Level still has its "..." off.
 
 ### E-132  2026-12-26  Claude Code (Opus 5.6)  Category trees are saved and used; Set-Up lists survive a restart (D2-247)
 - **Original:** not started. Used `live_parity/D2-066/original/st_open.png` (Stock Transactions shows no tree until Apply, white tree box) and tutorial D237 p4 to p6 (a new tree starts empty,

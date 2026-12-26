@@ -105,6 +105,17 @@ public sealed class AutoGrid
         };
     }
 
+    /// <summary>Show / Hide Columns: a tick per column. True when the user pressed OK; <paramref name="hidden"/> then holds the headers left out.</summary>
+    public static bool PickColumns(Window owner, IEnumerable<AutoColumn> columns, ISet<string> hidden)
+    {
+        var fields = columns.Select(c => new FormField(c.Header, (!hidden.Contains(c.Header)).ToString(), FieldKind.Check)).ToList();
+        var form = new FieldFormWindow("Show / Hide Columns", fields, validate: f => f.Any(x => x.IsChecked) ? null : "Keep at least one column.") { Owner = owner };
+        if (form.ShowDialog() != true) return false;
+        hidden.Clear();
+        foreach (var field in form.Fields.Where(f => !f.IsChecked)) hidden.Add(field.Label);
+        return true;
+    }
+
     private void SetHeights(IList rows, GridAutoSize.Result size, IReadOnlyList<AutoColumn> columns)
     {
         // The WinForms header height counts the 2 px top border and the grey and white lines under it (GridFrame).

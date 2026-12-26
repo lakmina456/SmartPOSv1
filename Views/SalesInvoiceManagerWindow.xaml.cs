@@ -108,8 +108,20 @@ public partial class SalesInvoiceManagerWindow : DialogBase
 {
     private readonly SalesInvoiceManagerContext _context;
     private readonly bool _isPicker;
-    private readonly ObservableCollection<ManagerRow> _rows = [];
-    private readonly ListCollectionView _view;
+    private readonly List<ManagerRow> _rows = [];
+    private readonly AutoGrid _auto;
+
+    /// <summary>Sized to their content (0007), newest first. The columns after Mobile Number are past the picture's edge: assumed.</summary>
+    private static readonly AutoColumn[] Columns =
+    [
+        new("Hold Invoice Note", "HoldNote"), new("Inv Number", "Number"),
+        new("Invoice Date", "Date", "dd/MM/yyyy hh:mm", Sorted: ListSortDirection.Descending), new("Grand Total", "Total", "N2", Number: true),
+        new("Tax Grand Total", "TaxTotal", "N2", Number: true), new("Total Item Qty", "QuantityTotal", "N2", Number: true),
+        new("Payment Status", "PaymentStatus"), new("Invoice Status", "InvoiceStatus"), new("Invoice Pending Amount", "PendingAmount", "N2", Number: true),
+        new("Cash Register", "CashRegister"), new("Customer Name", "CustomerName"), new("Mobile Number", "Mobile"), new("Payment Mode", "PaymentMode"),
+        new("Sales Executive", "SalesExecutive"), new("Business Location", "BusinessLocation"),
+    ];
+
     private string _searchText = "";
     private bool _ready;
 
@@ -118,6 +130,7 @@ public partial class SalesInvoiceManagerWindow : DialogBase
         InitializeComponent();
         _context = context;
         _isPicker = isPicker;
+        _auto = new AutoGrid(InvoiceGrid);
         if (isPicker)
         {
             Title = "Select Sales Invoice";
@@ -133,12 +146,6 @@ public partial class SalesInvoiceManagerWindow : DialogBase
             Width = 800;
             Height = 552;
         }
-
-        _view = new ListCollectionView(_rows) { Filter = o => Matches((ManagerRow)o) };
-        InvoiceGrid.ItemsSource = _view;
-        // Newest first, with the sort arrow on Invoice Date as in the reference. Any header click re-sorts.
-        InvoiceGrid.Items.SortDescriptions.Add(new SortDescription(nameof(ManagerRow.Date), ListSortDirection.Descending));
-        DateColumn.SortDirection = ListSortDirection.Descending;
 
         FromDate.SelectedDate = ToDate.SelectedDate = DateTime.Today;
         FromDate.SelectedDateChanged += (_, _) => { if (ApplyDateCheck.IsChecked == true) ApplyFilter(); };
@@ -198,16 +205,14 @@ public partial class SalesInvoiceManagerWindow : DialogBase
     private void ApplyFilter()
     {
         if (!_ready) return;
-        var keep = SelectedRow;
-        _view.Refresh();
-        SelectAfterChange(keep);
+        SelectAfterChange(SelectedRow);
     }
 
     private void SelectAfterChange(ManagerRow? preferred)
     {
-        InvoiceGrid.SelectedItem = preferred is not null && _view.Contains(preferred)
-            ? preferred
-            : InvoiceGrid.Items.Count > 0 ? InvoiceGrid.Items[0] : null;
+        var shown = _rows.Where(Matches).OrderByDescending(r => r.Date).ToList();
+        _auto.Show(Columns, shown, null);
+        InvoiceGrid.SelectedItem = preferred is not null && shown.Contains(preferred) ? preferred : shown.FirstOrDefault();
         if (InvoiceGrid.SelectedItem is not null) InvoiceGrid.ScrollIntoView(InvoiceGrid.SelectedItem);
         RecordsText.Text = $"Total Records : {InvoiceGrid.Items.Count}";
         UpdateToolBar();

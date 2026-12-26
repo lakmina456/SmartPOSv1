@@ -30,7 +30,7 @@ public sealed class FilterOption(string name) : ObservableObject
 /// </summary>
 public partial class ItemManagerView : UserControl, ISetUpPage
 {
-    private const int PageSize = 50;
+    private const int PageSize = 25;
 
     private readonly SetUpContext _context;
     private readonly Action<string> _openById;
@@ -43,11 +43,14 @@ public partial class ItemManagerView : UserControl, ISetUpPage
     private bool _pictureView;
     private List<Product> _matches = [];
     private int _shown;
+    private string _tree = "Default";
+    private readonly AutoGrid _auto;
     private string _searchText = "";
 
     public ItemManagerView(SetUpContext context, Action<string> openById)
     {
         InitializeComponent();
+        _auto = new AutoGrid(ItemGrid);
         _context = context;
         _openById = openById;
         CategoryList.ItemsSource = _categories;
@@ -130,15 +133,28 @@ public partial class ItemManagerView : UserControl, ISetUpPage
             .Any(v => v.Contains(_searchText, StringComparison.OrdinalIgnoreCase));
     }
 
+    /// <summary>Sized to their content (0053, 0058).</summary>
+    private List<AutoColumn> Columns(bool byName)
+    {
+        List<AutoColumn> columns = [];
+        if (ImagesCheck.IsChecked == true) columns.Add(new("Image", "PicturePath", FixedWidth: 100, Sortable: false) { IsImage = true });
+        columns.AddRange([new("Item Name", "Name", Sorted: byName ? System.ComponentModel.ListSortDirection.Ascending : null), new("Barcode", "Barcode"),
+            new("Search Code", "SearchCode"), new("MRP", "Mrp", "N2", Number: true), new("Sales Price", "Price", "N2", Number: true)]);
+        if (PurchasePriceCheck.IsChecked == true) columns.Add(new("Last Purchase Price", "LastPurchasePrice", "N2", Number: true));
+        columns.AddRange([new("Sales Measuring Unit", "Unit"), new("Purchase Measuring Unit", "PurchaseUnit"), new("Sales Tax Name", "SalesTaxName"),
+            new("Sales Tax Percent", "SalesTaxPercentText", Number: true), new("Purchase Tax Name", "PurchaseTaxName"),
+            new("Purchase Tax Percent", "PurchaseTaxPercentText", Number: true), new("Category", "Category"), new("Brand", "Brand"), new("Type", "ItemType"),
+            new("Stock", "Stock", "0.###", Number: true), new("HSN/SAC", "Hsn")]);
+        return columns;
+    }
+
     private void ShowPage(Product? keep)
     {
         var rows = _matches.Take(_shown).ToList();
-        ItemGrid.ItemsSource = rows;
-        PictureList.ItemsSource = rows;
         // Newest items stay on top (0058); a header click sorts as the user asks.
-        foreach (var column in ItemGrid.Columns) column.SortDirection = null;
-        if (rows.Select(p => p.Name).SequenceEqual(rows.Select(p => p.Name).Order(StringComparer.OrdinalIgnoreCase)))
-            ItemNameColumn.SortDirection = System.ComponentModel.ListSortDirection.Ascending;
+        var byName = rows.Select(p => p.Name).SequenceEqual(rows.Select(p => p.Name).Order(StringComparer.OrdinalIgnoreCase));
+        _auto.Show(Columns(byName), rows, null);
+        PictureList.ItemsSource = rows;
         var select = keep is null ? null : rows.FirstOrDefault(p => p.Code == keep.Code);
         ItemGrid.SelectedItem = select ?? rows.FirstOrDefault();
         PictureList.SelectedItem = ItemGrid.SelectedItem;
@@ -147,8 +163,9 @@ public partial class ItemManagerView : UserControl, ISetUpPage
             ItemGrid.ScrollIntoView(ItemGrid.SelectedItem);
             PictureList.ScrollIntoView(ItemGrid.SelectedItem);
         }
-        RecordsText.Text = $"Showing \"{rows.Count}\" Records";
-        NextPageLink.Visibility = _shown < _matches.Count ? Visibility.Visible : Visibility.Hidden;
+        var more = _shown < _matches.Count;
+        RecordsText.Text = more ? $"Showing \"{rows.Count}\" Records" : $"Total Records : {rows.Count}";
+        NextPageLink.Visibility = more ? Visibility.Visible : Visibility.Hidden;
         UpdateToolBar();
     }
 
@@ -187,9 +204,9 @@ public partial class ItemManagerView : UserControl, ISetUpPage
             return;
         }
         ItemGrid.Focus();
-        if (ItemGrid.SelectedItem is null) return;
+        if (ItemGrid.SelectedItem is null || ItemGrid.Columns.Count == 0) return;
         ItemGrid.ScrollIntoView(ItemGrid.SelectedItem);
-        ItemGrid.CurrentCell = new DataGridCellInfo(ItemGrid.SelectedItem, ItemGrid.Columns[1]);
+        ItemGrid.CurrentCell = new DataGridCellInfo(ItemGrid.SelectedItem, ItemGrid.Columns[ImagesCheck.IsChecked == true ? 1 : 0]);
     }
 
     // ================= Search and options =================
@@ -245,9 +262,8 @@ public partial class ItemManagerView : UserControl, ISetUpPage
 
     private void Option_Click(object sender, RoutedEventArgs e)
     {
-        ImageColumn.Visibility = ImagesCheck.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
-        PurchasePriceColumn.Visibility = PurchasePriceCheck.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (ReferenceEquals(sender, InactiveCheck)) Reload(Selected);
+        else ShowPage(Selected);
     }
 
     // ================= Filter panel: five modes (D668) =================
@@ -261,12 +277,7 @@ public partial class ItemManagerView : UserControl, ISetUpPage
                 if (ShowAllCheck.IsChecked == true || CategoryPickGrid.SelectedItem is not string category) return _ => true;
                 return p => p.Category.Equals(category, StringComparison.OrdinalIgnoreCase);
             case FilterMode.Tree:
-                return (CategoryTreeView.SelectedItem as TreeViewItem)?.Tag switch
-                {
-                    (string c, string b) => p => p.Category.Equals(c, StringComparison.OrdinalIgnoreCase) && p.Brand.Equals(b, StringComparison.OrdinalIgnoreCase),
-                    (string c, null) => p => p.Category.Equals(c, StringComparison.OrdinalIgnoreCase),
-                    _ => _ => true,
-                };
+                return DrillTree.Picked(CategoryTreeView) is { } node ? node.Holds : _ => true;
             case FilterMode.Level:
                 var levelCats = Ticked(_levelCategories);
                 var levelBrands = Ticked(_levelBrands);
@@ -355,22 +366,10 @@ public partial class ItemManagerView : UserControl, ISetUpPage
         LevelBrandList.Visibility = show;
     }
 
-    /// <summary>Show Categories Tree: All > category > brand, drawn by the classic WinTree style.</summary>
-    private void LoadTree()
-    {
-        CategoryTreeView.Items.Clear();
-        var root = new TreeViewItem { Header = "All", Tag = "All", IsExpanded = true };
-        var items = Catalog.AllForManager();
-        foreach (var category in CategoryNames())
-        {
-            var node = new TreeViewItem { Header = category, Tag = (category, (string?)null) };
-            foreach (var brand in items.Where(p => p.Category.Equals(category, StringComparison.OrdinalIgnoreCase) && p.Brand.Length > 0)
-                         .Select(p => p.Brand).Distinct(StringComparer.OrdinalIgnoreCase).Order(StringComparer.OrdinalIgnoreCase))
-                node.Items.Add(new TreeViewItem { Header = brand, Tag = (category, (string?)brand) });
-            root.Items.Add(node);
-        }
-        CategoryTreeView.Items.Add(root);
-    }
+    /// <summary>Show Categories Tree: the levels of the applied category tree.</summary>
+    private void LoadTree() => DrillTree.Fill(CategoryTreeView, Catalog.AllForManager(), _context.Store.CategoryTreeOrder(_tree));
+
+    private void TreePick_Click(object sender, RoutedEventArgs e) => TreeBox.Text = CategoryTreeWindow.Pick(Owner, _context.Store) ?? TreeBox.Text;
 
     private void LoadCollections()
     {
@@ -398,9 +397,10 @@ public partial class ItemManagerView : UserControl, ISetUpPage
         if (IsLoaded) Reload(Selected);
     }
 
-    /// <summary>Apply reloads the tree (SmartPOS has the one Default tree) and shows the items of the picked node.</summary>
+    /// <summary>Apply builds the tree named in the box and shows all its items.</summary>
     private void TreeApply_Click(object sender, RoutedEventArgs e)
     {
+        _tree = TreeBox.Text;
         LoadTree();
         Reload(Selected);
     }
@@ -522,7 +522,7 @@ public partial class ItemManagerView : UserControl, ISetUpPage
     {
         _pictureView = !_pictureView;
         PictureList.Visibility = _pictureView ? Visibility.Visible : Visibility.Collapsed;
-        ItemGrid.Visibility = _pictureView ? Visibility.Collapsed : Visibility.Visible;
+        ItemFrame.Visibility = _pictureView ? Visibility.Collapsed : Visibility.Visible;
         SizePanel.Visibility = _pictureView ? Visibility.Visible : Visibility.Collapsed;
         ViewTile2.Content = _pictureView ? "/Assets/Toolbar/im_list_view.png" : "/Assets/Toolbar/im_tiles_view.png";
         ViewTile2.Tag = _pictureView ? "/Assets/Toolbar/im_list_view_off.png" : "/Assets/Toolbar/im_tiles_view_off.png";
