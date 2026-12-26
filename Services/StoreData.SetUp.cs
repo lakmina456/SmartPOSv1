@@ -203,13 +203,29 @@ public sealed partial class StoreData
 
     // ================= Statements (0213, 0214) =================
 
-    /// <summary>Value of all stock at cost on a day (Opening / Closing Stock of the statements).</summary>
-    public decimal StockValue(DateTime asOn)
+    /// <summary>
+    /// Value of all stock at a moment (Opening / Closing Stock of the statements): at the last purchase price, or with
+    /// <paramref name="fifo"/> at what the units still there cost, the oldest having left first (tutorial D197).
+    /// </summary>
+    public decimal StockValue(DateTime asOn, bool fifo = false)
     {
+        var received = fifo
+            ? Grns.Where(g => g.Status == GrnStatus.Saved && g.Date <= asOn).OrderByDescending(g => g.Date).SelectMany(g => g.Lines).ToLookup(l => l.Product.Code)
+            : null;
         var total = 0m;
         foreach (var group in Catalog.StockMoves.Where(m => m.Date <= asOn).GroupBy(m => m.ItemCode))
             if (Catalog.FindByCode(group.Key) is { } product)
-                total += Math.Max(0, group.Sum(m => m.Quantity)) * product.Cost;
+            {
+                var left = Math.Max(0, group.Sum(m => m.Quantity));
+                foreach (var line in received?[group.Key] ?? [])
+                {
+                    var units = Math.Min(left, line.SalesQuantity);
+                    total += units * line.PurchasePriceForItem;
+                    left -= units;
+                }
+                // Units no GRN accounts for (opening stock) have no price of their own.
+                total += left * product.Cost;
+            }
         return Math.Round(total, 2);
     }
 
@@ -227,16 +243,16 @@ public sealed partial class StoreData
     /// Profit And Loss: left Purchase Accounts and Opening Stock, right Sales Accounts and Closing Stock. The expense and
     /// income groups show when something was posted to them.
     /// </summary>
-    public (List<StatementLine> Left, List<StatementLine> Right, decimal NetProfit) ProfitAndLoss(DateTime from, DateTime to)
+    public (List<StatementLine> Left, List<StatementLine> Right, decimal NetProfit) ProfitAndLoss(DateTime from, DateTime to, bool fifo = false)
     {
         var groups = GroupBalances(from, to);
         var left = new List<StatementLine>
         {
-            new("Purchase Accounts", groups.GetValueOrDefault("Purchase Accounts")), new("Opening Stock", from.Date == DateTime.MinValue ? 0 : StockValue(from.Date.AddTicks(-1))),
+            new("Purchase Accounts", groups.GetValueOrDefault("Purchase Accounts")), new("Opening Stock", from == DateTime.MinValue ? 0 : StockValue(from.AddTicks(-1), fifo)),
         };
         var right = new List<StatementLine>
         {
-            new("Sales Accounts", -groups.GetValueOrDefault("Sales Accounts")), new("Closing Stock", StockValue(to.Date.AddDays(1).AddTicks(-1))),
+            new("Sales Accounts", -groups.GetValueOrDefault("Sales Accounts")), new("Closing Stock", StockValue(to, fifo)),
         };
         foreach (var group in new[] { "Direct Expenses", "Indirect Expenses" })
             if (groups.GetValueOrDefault(group) is var amount and not 0) left.Add(new(group, amount));
@@ -244,20 +260,20 @@ public sealed partial class StoreData
         return (left, right, right.Sum(l => l.Amount) - left.Sum(l => l.Amount));
     }
 
-    /// <summary>Balance of every account up to a day: debit minus credit.</summary>
+    /// <summary>Balance of every account between two moments, both included: debit minus credit.</summary>
     public Dictionary<string, decimal> AccountBalances(DateTime from, DateTime to) =>
-        FaPostings().Where(p => p.TransactionDate.Date >= from.Date && p.TransactionDate.Date <= to.Date)
+        FaPostings().Where(p => p.TransactionDate >= from && p.TransactionDate <= to)
             .GroupBy(p => p.AccountName).ToDictionary(g => g.Key, g => g.Sum(p => p.DebitAmount - p.CreditAmount));
 
     /// <summary>Balance Sheet by account group. The capital is what the assets leave over.</summary>
-    public (List<StatementLine> Left, List<StatementLine> Right) BalanceSheet(DateTime from, DateTime to)
+    public (List<StatementLine> Left, List<StatementLine> Right) BalanceSheet(DateTime from, DateTime to, bool fifo = false)
     {
         var groups = GroupBalances(from, to);
-        var (_, _, profit) = ProfitAndLoss(from, to);
+        var (_, _, profit) = ProfitAndLoss(from, to, fifo);
         var right = new List<StatementLine>
         {
             new("Cash-in-Hand", groups.GetValueOrDefault("Cash-in-hand")), new("Sundry Debtors", groups.GetValueOrDefault("Sundry Debtors")),
-            new("Closing Stock", StockValue(to.Date.AddDays(1).AddTicks(-1))),
+            new("Closing Stock", StockValue(to, fifo)),
         };
         if (groups.GetValueOrDefault("Bank Accounts") is var bank and not 0) right.Insert(1, new("Bank Accounts", bank));
         var left = new List<StatementLine>

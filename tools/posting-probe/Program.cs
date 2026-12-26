@@ -847,10 +847,26 @@ Check("Merge into a supplier without an account: the account takes its name", Ba
 books = Books(store);
 MatchesRestart("Merge into a new supplier", store);
 
-var (debit, credit2) = store.TrialBalance(DateTime.MinValue, DateTime.Today);
+var (debit, credit2) = store.TrialBalance(DateTime.MinValue, DateTime.MaxValue);
 Check("Trial Balance: debit equals credit", debit.Sum(l => l.Amount) == credit2.Sum(l => l.Amount));
-var (assetsSide, capitalSide) = store.BalanceSheet(DateTime.MinValue, DateTime.Today);
+var (assetsSide, capitalSide) = store.BalanceSheet(DateTime.MinValue, DateTime.MaxValue);
 Check("Balance Sheet: both sides equal", assetsSide.Sum(l => l.Amount) == capitalSide.Sum(l => l.Amount));
+
+// Tutorial D197: 2 units bought at 100, then 1 at 110. FIFO (2 x 100) + (1 x 110), otherwise 3 at the last price, 110.
+var (plainBefore, fifoBefore) = (store.StockValue(DateTime.MaxValue), store.StockValue(DateTime.MaxValue, fifo: true));
+var fifoItem = catalog.Add(catalog.FindByCode("T00071")! with { Code = "PROBE-F", Barcode = "PROBE-F", Name = "Probe FIFO", SalesUnitsPerPurchaseUnit = 1 }, 0);
+foreach (var (quantity, price) in new[] { (2m, 100m), (1m, 110m) })
+{
+    var layer = NewGrn(store, GrnStatus.Saved, false, (fifoItem.Code, quantity));
+    (layer.Lines[0].TaxRate, layer.Lines[0].UnitPriceBeforeTax, layer.Lines[0].SalesPrice) = (0, price, 0);
+    store.SaveGrn(layer, catalog, drawer);
+}
+(decimal, decimal) Added() => (store.StockValue(DateTime.MaxValue) - plainBefore, store.StockValue(DateTime.MaxValue, fifo: true) - fifoBefore);
+Check("Stock value: 330 at the last price, 310 with FIFO", Added() == (330, 310), Added().ToString());
+catalog.StockMoves.Add(new StockMove(DateTime.Now, fifoItem.Code, -1, "probe"));
+Check("Stock value: one sold, the oldest leaves first", Added() == (220, 210), Added().ToString());
+catalog.StockMoves.Add(new StockMove(DateTime.Now, fifoItem.Code, 2, "probe"));
+Check("Stock value: units no GRN accounts for take the last price", Added() == (440, 420), Added().ToString());
 
 Console.WriteLine(failures == 0 ? "ALL PASS" : $"{failures} FAILED");
 return failures == 0 ? 0 : 1;

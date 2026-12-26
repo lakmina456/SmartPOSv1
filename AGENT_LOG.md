@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-124.
+Last updated: 2026-12-26, E-125.
 
 - **All trees have the original's classic look (E-119):** `WinTree` with a replaceable `TreeIcon`.
 - **The three drill downs go down to brand and type (E-120):** they share `Views/DrillTree.cs`.
@@ -252,6 +252,20 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-125  2026-12-26  Claude Code (Opus 5.6)  Dates of the statements, Time Range on the Set-Up pages, FIFO stock value
+- **Original:** not started. Read from `20_SetUp_Page4/0213`, `0214`, `18_SetUp_Page3/0165` and the tutorials D197 / D212 (Balance Sheet and Trial Balance drill down).
+- **Changed behaviour:** on Daily Sales and on Profit And Loss / Balance Sheet / Trial Balance the From and To dates always count and Time Range only adds the times. Before,
+  Daily Sales showed today and the statements showed everything until Time Range was ticked. From of the statements starts at today (was 1 January), so pick the start of the year
+  for a full Balance Sheet, as the tutorial says.
+- **Built:** Time Range with the time in the box on Daily Sales, the statements, Stock Transactions and Financial Transactions (`DateTimeBox.BindRange`; `RecordManagerView.AddDate`
+  now makes a `DateTimeBox`). Use FIFO To Get Stock Value did nothing; `StockValue(asOn, fifo)` now values what is left at the newest GRN prices, else at the last purchase price.
+  `AccountBalances` and the statements take exact moments. View Details on Stock Transactions reads the list again; it used to open the selected row (Enter / double-click still do).
+- **Checked:** build 0/0; posting probe 629 of 629 on a copy, 3 new ones with the tutorial's FIFO example. On a second copy: Daily Sales of 25/05/2026 1,648.00, to noon 1,106.00;
+  Profit And Loss, Balance Sheet (58,096.60) and Trial Balance (56,715.41) have equal sides; Stock Transactions to 10:41 AM leaves out the later sale. Copies dropped, connection.json put back.
+- **Not checked / assumed:** what View Details does on the original's Stock Transactions; FIFO for opening stock and returns (last purchase price is used); the original's
+  "Diff. in Opening Balances" line and Show Closing Stock box are not built; the original lists account groups in the Trial Balance, SmartPOS lists accounts.
+- **Found:** amounts and headers are cut on Daily Sales, the statements and Stock Transactions (fixed column widths, LIVE-G07).
 
 ### E-124  2026-12-26  Claude Code (Opus 5.6)  Time inside the date box (LIVE-G08); Apply Time Range in View Ledger
 - **Original:** not started. Read from `live_parity/D2-002/original_time_range.png`. That View Ledger shows its times the same way is assumed.

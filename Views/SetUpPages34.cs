@@ -262,7 +262,7 @@ public sealed class DailySalesView : RecordManagerView
 {
     private readonly TextBox _location;
     private readonly CheckBox _range;
-    private readonly DatePicker _from, _to;
+    private readonly DateTimeBox _from, _to;
     private readonly TextBlock _total;
 
     public DailySalesView(StoreData store) : base(store, false, 2)
@@ -277,14 +277,13 @@ public sealed class DailySalesView : RecordManagerView
         (_location, _) = PageBits.LocationPicker(row, store, null, () => Reload());
         _range = AddCheck(row, "Time Range", left: 4);
         AddLabel(row, "From");
-        _from = AddDate(row, DateTime.Today);
+        _from = AddDate(row, DateTime.Today, 150);
         AddLabel(row, "To", left: 6);
-        _to = AddDate(row, DateTime.Today);
+        _to = AddDate(row, DateTime.Today, 150);
+        DateTimeBox.BindRange(_range, _from, _to);
         PageBits.ViewDetails(row, () => Reload());
         _total = new TextBlock { FontWeight = FontWeights.Bold, Foreground = new SolidColorBrush(Color.FromRgb(0x1E, 0x8B, 0x22)), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(14, 0, 0, 0) };
         row.Children.Add(_total);
-        _range.Click += (_, _) => UpdateDates();
-        UpdateDates();
         AddColumn("Barcode", "Barcode", 90);
         AddColumn("Item Name", "ItemName", 170);
         AddColumn("Search Code", "SearchCode", 80);
@@ -303,21 +302,12 @@ public sealed class DailySalesView : RecordManagerView
     /// <summary>Daily Sales Drill Down (D667), opened for this page's business location and dates.</summary>
     private void OpenDrillDown()
     {
-        var (from, to) = Dates();
-        new DailySalesDrillDownWindow(Store, Register, _location.Text, from, to) { Owner = Window.GetWindow(this) }.ShowDialog();
+        new DailySalesDrillDownWindow(Store, Register, _location.Text, _from.Value.Date, _to.Value.Date) { Owner = Window.GetWindow(this) }.ShowDialog();
     }
 
-    private void UpdateDates() => _from.IsEnabled = _to.IsEnabled = _range.IsChecked == true;
-
-    private (DateTime From, DateTime To) Dates() => _range.IsChecked == true
-        ? (_from.SelectedDate ?? DateTime.Today, _to.SelectedDate ?? DateTime.Today) : (DateTime.Today, DateTime.Today);
-
-    private List<StoreData.ItemSalesRow> Data()
-    {
-        var (from, to) = Dates();
-        return Store.ItemSales(from, to, _location.Text.Length > 0 ? _location.Text : null)
+    private List<StoreData.ItemSalesRow> Data() =>
+        Store.ItemSales(_from.Value, _to.End, _location.Text.Length > 0 ? _location.Text : null, withTime: true)
             .Where(r => r.SalesQuantity != 0 || r.ReturnQuantity != 0).ToList();
-    }
 
     protected override IEnumerable<object> LoadRows()
     {
@@ -403,7 +393,7 @@ public sealed class StatementView : RecordManagerView
 {
     private readonly RadioButton _pl, _bs, _tb;
     private readonly CheckBox _range, _fifo;
-    private readonly DatePicker _from, _to;
+    private readonly DateTimeBox _from, _to;
     private readonly TextBox _company;
     private readonly DataGrid _right = new() { HeadersVisibility = DataGridHeadersVisibility.Column };
     private readonly TextBlock _rightCount = new() { HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 4, 0, 6) };
@@ -423,12 +413,11 @@ public sealed class StatementView : RecordManagerView
         _fifo = AddCheck(row2, "Use FIFO To Get Stock Value", left: 4);
         _range = AddCheck(row2, "Time Range");
         AddLabel(row2, "From");
-        _from = AddDate(row2, new DateTime(DateTime.Today.Year, 1, 1));
+        _from = AddDate(row2, DateTime.Today, 150);
         AddLabel(row2, "To", left: 6);
-        _to = AddDate(row2, DateTime.Today);
+        _to = AddDate(row2, DateTime.Today, 150);
+        DateTimeBox.BindRange(_range, _from, _to);
         PageBits.ViewDetails(row2, () => { _shown = true; Reload(); });
-        _range.Click += (_, _) => _from.IsEnabled = _to.IsEnabled = _range.IsChecked == true;
-        _from.IsEnabled = _to.IsEnabled = false;
 
         AddColumn("Name", "Name", 260);
         AddColumn("Amount", "AmountText", 120, CellKind.Number);
@@ -474,12 +463,12 @@ public sealed class StatementView : RecordManagerView
             _rightCount.Text = "Total Records : 0";
             return [];
         }
-        var from = _range.IsChecked == true ? _from.SelectedDate ?? DateTime.Today : DateTime.MinValue;
-        var to = _range.IsChecked == true ? _to.SelectedDate ?? DateTime.Today : DateTime.Today;
+        // The dates always count; Time Range only adds the times (0214, tutorial D197).
+        var (from, to, fifo) = (_from.Value, _to.End, _fifo.IsChecked == true);
         List<StatementLine> left, right;
         if (_pl.IsChecked == true)
         {
-            var (l, r, profit) = Store.ProfitAndLoss(from, to);
+            var (l, r, profit) = Store.ProfitAndLoss(from, to, fifo);
             left = l; right = r;
             _leftNet.Text = profit >= 0 ? $"Net Profit : {profit:N2}" : "Net Profit :";
             _rightNet.Text = profit < 0 ? $"Net Loss : {-profit:N2}" : "Net Loss :";
@@ -488,7 +477,7 @@ public sealed class StatementView : RecordManagerView
         }
         else if (_bs.IsChecked == true)
         {
-            (left, right) = Store.BalanceSheet(from, to);
+            (left, right) = Store.BalanceSheet(from, to, fifo);
             _leftTotal.Text = $"Total : {left.Sum(x => x.Amount):N2}";
             _rightTotal.Text = $"Total : {right.Sum(x => x.Amount):N2}";
         }

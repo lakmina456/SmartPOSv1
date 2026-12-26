@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Input;
 
 namespace SmartPOSv1.Views;
@@ -38,6 +39,17 @@ public sealed class DateTimeBox : DatePicker
             var date = (SelectedDate ?? DateTime.Today).Date;
             return ShowTime ? date + Time : date;
         }
+    }
+
+    /// <summary>The last moment of a period that ends here: the end of the minute when the time is shown, otherwise of the day.</summary>
+    public DateTime End => (ShowTime ? Value.AddMinutes(1) : Value.AddDays(1)).AddTicks(-1);
+
+    /// <summary>Makes <paramref name="range"/> the Time Range tick of a From and a To box: 12:00 AM to 11:59 PM until changed.</summary>
+    public static void BindRange(CheckBox range, DateTimeBox from, DateTimeBox to)
+    {
+        to.Time = new TimeSpan(23, 59, 0);
+        foreach (var box in new[] { from, to })
+            box.SetBinding(ShowTimeProperty, new Binding(nameof(CheckBox.IsChecked)) { Source = range });
     }
 
     public override void OnApplyTemplate()

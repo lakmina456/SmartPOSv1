@@ -45,8 +45,8 @@ public partial class ViewLedgerWindow : DialogBase
             return;
         }
         // With Apply Time Range up to the end of the To minute, otherwise the whole To day.
-        var end = ToDate.ShowTime ? to.AddMinutes(1) : to.AddDays(1);
-        var rows = _entries.Where(x => x.Date >= from && x.Date < end).ToList();
+        var end = ToDate.End;
+        var rows = _entries.Where(x => x.Date >= from && x.Date <= end).ToList();
         var opening = _entries.Where(x => x.Date < from).Sum(x => x.Debit - x.Credit);
         var credit = rows.Sum(x => x.Credit);
         var debit = rows.Sum(x => x.Debit);

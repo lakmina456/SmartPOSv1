@@ -536,7 +536,7 @@ public sealed class TransferCashView : RecordManagerView
 public sealed class FinancialTransactionsView : RecordManagerView
 {
     private const int PageSize = 15;
-    private readonly DatePicker _from, _to;
+    private readonly DateTimeBox _from, _to;
     private readonly CheckBox _timeRange, _related;
     private readonly RadioButton _documents, _transactions;
     private readonly ComboBox _company, _location, _account;
@@ -558,10 +558,11 @@ public sealed class FinancialTransactionsView : RecordManagerView
 
         var row1 = AddFilterRow();
         AddLabel(row1, "From :", left: 14);
-        _from = AddDate(row1, DateTime.Today);
+        _from = AddDate(row1, DateTime.Today, 150);
         AddLabel(row1, "To :", left: 8);
-        _to = AddDate(row1, DateTime.Today);
+        _to = AddDate(row1, DateTime.Today, 150);
         _timeRange = AddCheck(row1, "Apply Time Range", left: 8);
+        DateTimeBox.BindRange(_timeRange, _from, _to);
         var details = new Button { Content = "View Details", Width = 72, Margin = new Thickness(6, 0, 0, 0) };
         details.SetResourceReference(StyleProperty, "WinButton");
         details.Click += (_, _) => { _filtered = true; FilterChanged(); };
@@ -637,10 +638,8 @@ public sealed class FinancialTransactionsView : RecordManagerView
 
     private IEnumerable<FaPosting> Filtered(IEnumerable<FaPosting> rows)
     {
-        var from = _from.SelectedDate ?? DateTime.Today;
-        var to = (_to.SelectedDate ?? DateTime.Today).AddDays(1);
-        if (_timeRange.IsChecked == true) rows = rows.Where(p => p.TransactionDate >= from && p.TransactionDate < to);
-        else rows = rows.Where(p => p.TransactionDate.Date >= from.Date && p.TransactionDate.Date < to);
+        var (from, to) = (_from.Value, _to.End);
+        rows = rows.Where(p => p.TransactionDate >= from && p.TransactionDate <= to);
         if (_location.Text.Length > 0) rows = rows.Where(p => p.BusinessLocation == _location.Text);
         if (_company.Text.Length > 0)
         {
@@ -747,7 +746,7 @@ public sealed class FinancialTransactionsView : RecordManagerView
 
     private void ShowTrialBalance()
     {
-        var (left, right) = Store.TrialBalance(DateTime.MinValue, DateTime.Today);
+        var (left, right) = Store.TrialBalance(DateTime.MinValue, DateTime.Today.AddDays(1).AddTicks(-1));
         var rows = left.Select(l => new { Account = l.Name, Debit = l.Amount, Credit = 0m })
             .Concat(right.Select(r => new { Account = r.Name, Debit = 0m, Credit = r.Amount })).ToList();
         ShowList("Trial Balance", $"Debit {left.Sum(l => l.Amount):N2}, Credit {right.Sum(r => r.Amount):N2}",
@@ -779,7 +778,7 @@ public sealed class StockTransactionsView : RecordManagerView
     private const int PageSize = 25;
     private readonly TextBox _company, _warehouse, _item;
     private readonly CheckBox _corrections, _dumps, _transfers, _timeRange;
-    private readonly DatePicker _from, _to;
+    private readonly DateTimeBox _from, _to;
     private readonly TreeView _categories;
     private int _pages = 1;
 
@@ -799,13 +798,14 @@ public sealed class StockTransactionsView : RecordManagerView
         _transfers = AddCheck(row3, "Show Stock Transfer Transactions", left: 14);
         var row4 = AddFilterRow();
         AddLabel(row4, "From :", left: 46);
-        _from = AddDate(row4, DateTime.Today);
+        _from = AddDate(row4, DateTime.Today, 150);
         AddLabel(row4, "To :", left: 8);
-        _to = AddDate(row4, DateTime.Today);
+        _to = AddDate(row4, DateTime.Today, 150);
         _timeRange = AddCheck(row4, "Apply Time Range", left: 8);
+        DateTimeBox.BindRange(_timeRange, _from, _to);
         var details = new Button { Content = "View Details", Width = 72 };
         details.SetResourceReference(StyleProperty, "WinButton");
-        details.Click += (_, _) => { if (Selected is { } r) Open(r); };
+        details.Click += (_, _) => FilterChanged();
         row4.Children.Add(details);
 
         // ----- category tree pane (0150 left) -----
@@ -896,9 +896,9 @@ public sealed class StockTransactionsView : RecordManagerView
     {
         var items = Catalog.All().ToDictionary(p => p.Code);
         IEnumerable<StockTransactionRow> rows = Catalog.StockMoves.Select(m => new StockTransactionRow(m, items.GetValueOrDefault(m.ItemCode), Catalog.WarehouseOf(m)));
-        var from = _from?.SelectedDate ?? DateTime.Today;
-        var to = (_to?.SelectedDate ?? DateTime.Today).AddDays(1);
-        rows = _timeRange?.IsChecked == true ? rows.Where(r => r.Date >= from && r.Date < to) : rows.Where(r => r.Date.Date >= from.Date && r.Date < to);
+        var from = _from?.Value ?? DateTime.Today;
+        var to = _to?.End ?? DateTime.Today.AddDays(1).AddTicks(-1);
+        rows = rows.Where(r => r.Date >= from && r.Date <= to);
         // 0150 lists transfers with the three checks clear, so the checks narrow the list to their kinds and none shows all.
         var kinds = new List<string>();
         if (_corrections?.IsChecked == true) kinds.Add("STOCK CORRECTION");

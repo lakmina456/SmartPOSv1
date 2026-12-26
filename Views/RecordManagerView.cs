@@ -224,9 +224,9 @@ public abstract class RecordManagerView : UserControl, ISetUpPage, IManagerView
     protected void AddLabel(StackPanel row, string text, bool bold = false, double left = 0) =>
         row.Children.Add(new TextBlock { Text = text, FontWeight = bold ? FontWeights.Bold : FontWeights.Normal, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(left, 0, 5, 0) });
 
-    protected DatePicker AddDate(StackPanel row, DateTime? date, double width = 104)
+    protected DateTimeBox AddDate(StackPanel row, DateTime? date, double width = 104)
     {
-        var picker = new DatePicker { SelectedDate = date, Width = width, SelectedDateFormat = DatePickerFormat.Short };
+        var picker = new DateTimeBox { SelectedDate = date, Width = width, SelectedDateFormat = DatePickerFormat.Short };
         picker.SetResourceReference(StyleProperty, "HdDatePicker");
         picker.SelectedDateChanged += (_, _) => { if (IsLoaded) FilterChanged(); };
         row.Children.Add(picker);

@@ -71,7 +71,7 @@ public partial class DailySalesDrillDownWindow : DialogBase
 
     /// <summary>The From / To bounds; with Time Range up to the end of the To minute, otherwise whole days.</summary>
     private (DateTime From, DateTime To) Range() =>
-        (FromDate.Value, (ToDate.ShowTime ? ToDate.Value.AddMinutes(1) : ToDate.Value.AddDays(1)).AddTicks(-1));
+        (FromDate.Value, ToDate.End);
 
     private string? LocationFilter => _location.Text.Length > 0 ? _location.Text : null;
 
