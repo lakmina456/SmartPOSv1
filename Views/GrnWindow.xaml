@@ -268,6 +268,9 @@
             <TextBox x:Name="ChargesBox" Canvas.Left="106" Canvas.Top="127" Width="69" Style="{StaticResource NumBox}" Text="0.00" LostFocus="Charges_LostFocus" KeyDown="AmountBox_KeyDown"/>
             <CheckBox x:Name="ChargesCheck" Canvas.Left="183" Canvas.Top="129" Content="Apply For Effective Price" Click="Charges_Changed"
                       ToolTip="Share the additional charges over the items' effective rate per unit"/>
+            <!-- General Settings > "Allow to Pay Additional Charges in GRN to Supplier" (tutorial D068). -->
+            <CheckBox x:Name="ChargesSupplierCheck" Canvas.Left="183" Canvas.Top="149" Content="Apply To Supplier Payment" Click="ChargesSupplier_Click"/>
+            <TextBlock x:Name="CreditText" Canvas.Left="0" Canvas.Top="170" Width="340" Style="{StaticResource L}"/>
 
             <TextBlock Canvas.Left="350" Canvas.Top="11" Width="167" Style="{StaticResource L}" Text="SubTotal Before Tax :"/>
             <TextBox x:Name="SubTotalBeforeTaxBox" Canvas.Left="529" Canvas.Top="9" Style="{StaticResource TotalBox}"/>
@@ -284,6 +287,11 @@
             <TextBlock Canvas.Left="350" Canvas.Top="123" Width="167" Style="{StaticResource L}" Text="Use Supplier Advance Amount :"/>
             <TextBox x:Name="AdvanceUsedBox" Canvas.Left="529" Canvas.Top="121" Width="98" Height="19" Style="{StaticResource NumBox}"
                      LostFocus="AdvanceUsed_LostFocus" KeyDown="AmountBox_KeyDown"/>
+            <!-- General Settings > "Allow to Add Discount in GRN with No Effect on Purchase Price" (tutorial D130). -->
+            <Button x:Name="PaymentDiscountLink" Canvas.Left="400" Canvas.Top="146" Width="117" Style="{StaticResource LinkButton}"
+                    HorizontalContentAlignment="Right" Content="Discount Amount :" ToolTip="Work it out from a percent" Click="PaymentDiscountPercent_Click"/>
+            <TextBox x:Name="PaymentDiscountBox" Canvas.Left="529" Canvas.Top="144" Width="98" Height="19" Style="{StaticResource NumBox}"
+                     LostFocus="PaymentDiscount_LostFocus" KeyDown="AmountBox_KeyDown" MouseDoubleClick="PaymentDiscountPercent_Click"/>
             <CheckBox x:Name="CashCheck" Canvas.Left="347" Canvas.Top="176" Foreground="#1F5FD6" Click="Cash_Click">
                 <TextBlock Text="Pay In Cash" FontSize="12"/>
             </CheckBox>

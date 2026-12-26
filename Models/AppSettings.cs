@@ -74,6 +74,8 @@ public sealed class AppSettings
     public bool ShowHsnColumn => Flag("inv.show_hsn");
     public string FirstControl => Get("inv.first_control", "Barcode");
     public string DefaultPaymentMode => Get("inv.default_payment_mode", "Cash");
+    public bool GrnChargesToSupplier => Flag("gen.grn_charges_supplier");
+    public bool GrnDiscountNoEffect => Flag("gen.grn_discount_no_effect");
     public bool ApplyAdditionalCharges => Flag("inv.additional_charges");
     public bool ApplyAdditionalTax => Flag("inv.additional_tax");
     public string DefaultAdditionalTax => Get("inv.default_additional_tax");

@@ -69,6 +69,17 @@ public sealed class Grn
     public decimal InvoiceDiscountAmount { get; set; }
     public decimal AdditionalCharges { get; set; }
     public decimal RoundOff { get; set; }
+
+    /// <summary>"Discount Amount" under the totals: comes off what is paid, not off the items' purchase price (General Settings).</summary>
+    public decimal PaymentDiscount { get; set; }
+
+    /// <summary>
+    /// Saved with General Settings > "Allow to Pay Additional Charges in GRN to Supplier": the charges stay out of the totals
+    /// and are owed to the supplier only when <see cref="ChargesToSupplier"/> is ticked (tutorial D068).
+    /// </summary>
+    public bool ChargesSeparate { get; set; }
+    public bool ChargesToSupplier { get; set; }
+    public decimal SupplierCharges => ChargesSeparate && ChargesToSupplier ? AdditionalCharges : 0;
     public decimal SupplierAdvanceUsed { get; set; }
     public bool IsPaymentByCash { get; set; }
     public string CashRegister { get; set; } = "";
@@ -78,9 +89,11 @@ public sealed class Grn
     public decimal SubTotalBeforeTax => Lines.Sum(l => l.SubTotalBeforeTax);
     public decimal TotalTax => Lines.Sum(l => l.TotalTax);
     public decimal SubTotal => Lines.Sum(l => l.SubTotalAfterTax);
-    public decimal TotalAmount => SubTotal - InvoiceDiscountAmount + AdditionalCharges + RoundOff;
-    public decimal GrandTotal => TotalAmount - SupplierAdvanceUsed;
-    public decimal PendingAmount => Status == GrnStatus.Saved ? Math.Max(0, GrandTotal - PaidAmount) : 0;
+    public decimal TotalAmount => SubTotal - InvoiceDiscountAmount + (ChargesSeparate ? 0 : AdditionalCharges) + RoundOff;
+    public decimal GrandTotal => TotalAmount - PaymentDiscount - SupplierAdvanceUsed;
+    /// <summary>"Total Credit Amount To Supplier": the grand total and the charges the supplier is to be paid.</summary>
+    public decimal Payable => GrandTotal + SupplierCharges;
+    public decimal PendingAmount => Status == GrnStatus.Saved ? Math.Max(0, Payable - PaidAmount) : 0;
 
     // ---- GRN Manager columns (08_GRN_Purchase/0061) ----
     public int Age => Math.Max(0, (DateTime.Today - Date.Date).Days);

@@ -113,7 +113,7 @@ public sealed class GrnRepository(IDbConnectionFactory factory) : IGrnRepository
                 SELECT GrnNumber, GrnDate, ReceivedOn, BusinessLocationName, WarehouseName, SupplierCode,
                        SupplierInvoiceNumber, SupplierInvoiceDate, PaymentTermsDays, ReceivingEmployee, Note,
                        InvoiceDiscountAmount, AdditionalCharges, RoundOff, SupplierAdvanceUsed, IsPaymentByCash,
-                       CashRegisterName, Status, PaidAmount
+                       CashRegisterName, Status, PaidAmount, PaymentDiscount, ChargesSeparate, ChargesToSupplier
                 FROM dbo.Grns ORDER BY GrnDate, GrnNumber
                 """;
             cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
@@ -128,7 +128,8 @@ public sealed class GrnRepository(IDbConnectionFactory factory) : IGrnRepository
                     SqlUtil.Str(reader, 9), reader.IsDBNull(10) ? "" : reader.GetString(10),
                     SqlUtil.Dec(reader, 11), SqlUtil.Dec(reader, 12), SqlUtil.Dec(reader, 13),
                     SqlUtil.Dec(reader, 14), SqlUtil.Bit(reader, 15), SqlUtil.Str(reader, 16),
-                    SqlUtil.Str(reader, 17), SqlUtil.Dec(reader, 18)));
+                    SqlUtil.Str(reader, 17), SqlUtil.Dec(reader, 18), SqlUtil.Dec(reader, 19),
+                    SqlUtil.Bit(reader, 20), SqlUtil.Bit(reader, 21)));
             }
         }
 
@@ -215,6 +216,9 @@ public sealed class GrnRepository(IDbConnectionFactory factory) : IGrnRepository
                 CashRegister = header.CashRegister,
                 Status = status,
                 PaidAmount = header.PaidAmount,
+                PaymentDiscount = header.PaymentDiscount,
+                ChargesSeparate = header.ChargesSeparate,
+                ChargesToSupplier = header.ChargesToSupplier,
             });
         }
 
@@ -445,10 +449,10 @@ public sealed class GrnRepository(IDbConnectionFactory factory) : IGrnRepository
                 (GrnNumber, GrnDate, ReceivedOn, BusinessLocationName, WarehouseName, SupplierCode,
                  SupplierInvoiceNumber, SupplierInvoiceDate, PaymentTermsDays, ReceivingEmployee, Note,
                  InvoiceDiscountAmount, AdditionalCharges, RoundOff, SupplierAdvanceUsed, IsPaymentByCash,
-                 CashRegisterName, Status, PaidAmount)
+                 CashRegisterName, Status, PaidAmount, PaymentDiscount, ChargesSeparate, ChargesToSupplier)
                 VALUES
                 (@n,@d,@recv,@bl,@wh,@sc,@sinv,@sid,@terms,@emp,@note,
-                 @idisc,@chg,@roff,@adv,@cash,@cr,@status,@paid)
+                 @idisc,@chg,@roff,@adv,@cash,@cr,@status,@paid,@pdisc,@csep,@csup)
                 """;
             SqlUtil.Add(cmd, "@n", grn.Number);
             SqlUtil.Add(cmd, "@d", grn.Date);
@@ -469,6 +473,9 @@ public sealed class GrnRepository(IDbConnectionFactory factory) : IGrnRepository
             SqlUtil.Add(cmd, "@cr", grn.CashRegister);
             SqlUtil.Add(cmd, "@status", grn.Status.ToString());
             SqlUtil.Add(cmd, "@paid", grn.PaidAmount);
+            SqlUtil.Add(cmd, "@pdisc", grn.PaymentDiscount);
+            SqlUtil.Add(cmd, "@csep", grn.ChargesSeparate);
+            SqlUtil.Add(cmd, "@csup", grn.ChargesToSupplier);
             cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
             await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
         }
@@ -618,7 +625,7 @@ public sealed class GrnRepository(IDbConnectionFactory factory) : IGrnRepository
         string? SupplierCode, string SupplierInvoiceNumber, DateTime? SupplierInvoiceDate, int PaymentTermsDays,
         string ReceivingEmployee, string Note, decimal InvoiceDiscountAmount, decimal AdditionalCharges,
         decimal RoundOff, decimal SupplierAdvanceUsed, bool IsPaymentByCash, string CashRegister, string Status,
-        decimal PaidAmount);
+        decimal PaidAmount, decimal PaymentDiscount, bool ChargesSeparate, bool ChargesToSupplier);
 
     private sealed record GrnLineRow(
         int LineIndex, string ItemCode, decimal Quantity, decimal UnitPriceBeforeTax, decimal ItemDiscountPercent,

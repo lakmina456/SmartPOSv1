@@ -32,7 +32,10 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-149.
+Last updated: 2026-12-26, E-150.
+
+- **GRN discount and charges (E-150):** what a GRN owes the supplier is `Grn.Payable` (grand total and supplier charges), not `GrandTotal`. A GRN keeps the way it was saved (`ChargesSeparate`), whatever the setting is now.
+- **Open question for the live original:** does a GRN without "Allow to Pay Additional Charges in GRN to Supplier" add the charges to the total? SmartPOS still does (E-150).
 
 - **Pay Now charges (E-149):** `SavedInvoice.Charges` (freight, packing, additional tax) is part of `Total` and not of any line. Code that shares `Total` over the lines must take `Charges.Total` out first, as `NetUnitPrice` does. Apply them before the round off and the payments.
 
@@ -275,6 +278,12 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-150  2026-12-26  Claude Code (Sonnet 5.6)  GRN Discount Amount and charges paid to the supplier (tutorials D130, D068; D2-078, D2-072)
+- **Built (General Settings, All Documents, GRN):** with "Allow to Add Discount in GRN with No Effect on Purchase Price" the GRN has Discount Amount under the totals (typed, or a percent of the sub total before tax by the link or a double click). It lowers what is paid and posts to Purchase Discount A/c; the items' purchase price does not change. With "Allow to Pay Additional Charges in GRN to Supplier" the charges stay out of Total Amount and Grand Total, "Apply To Supplier Payment" and "Total Credit Amount To Supplier" appear, and the applied charges post to Purchase Freight A/c. Migrations `0025`, `0026`.
+- **Own decisions:** with the second setting off, GRNs work as before (charges in the total), so no default behaviour changed. The tutorial's picture suggests the original never adds them to the total; this needs a live check. Purchase Discount A/c is in Indirect Incomes and Purchase Freight A/c in Direct Expenses (groups not seen). A purchase return takes back neither.
+- **Checked (verified):** build 0 errors, 0 warnings; `tools/posting-probe` on a copy ALL PASS, 840 (totals, pending, cash, account entries, restart, delete, discount above the amount refused). On screen on a copy: typed and percent discount, the credit line, and a saved GRN with both (row and balanced account entries). Evidence: `live_parity/E150_grn_discount_charges`.
+- **Not checked:** the screen with the settings off after a restart, viewing or editing a saved GRN that has them, a held GRN with them, Save & Print, Pay In Cash from the screen. The original was not started.
 
 ### E-149  2026-12-26  Claude Code (Sonnet 5.6)  Additional Charges and Additional Tax on Pay Now (tutorials D090, D004, D2-364)
 - **Built:** with Settings > Invoice > "Apply Additional Charges", Pay Now has Freight and Packing. With "Apply Additional Tax" it has Additional Tax (picker, Default Additional Tax filled in), "Apply on basic" and Additional Tax Amount. The amounts are added to the total before the round off, saved on the invoice (migration `0024`), shown in the fields Sales Invoice Details already had, and printed on the sample bills (A4 and both 3 inch layouts show one "Charges" figure; the plain print lists each part). `AdditionalCharges` is a new report field. Both settings are off by default, so Pay Now is unchanged without them.

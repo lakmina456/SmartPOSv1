@@ -117,6 +117,8 @@ Cancel / Esc closes without saving.
 | Specify Order To Scan From Barcode | the order the Barcode box tries barcodes and batch numbers in (E-146) |
 | Change Logo / Remove Logo | the store's picture in place of the cart badge on the billing header (E-147) |
 | Apply Additional Charges, Apply Additional Tax, Default Additional Tax | Freight, Packing and Additional Tax on Pay Now (E-149) |
+| Allow to Add Discount in GRN with No Effect on Purchase Price | "Discount Amount" under the GRN totals, posted to Purchase Discount A/c (E-150) |
+| Allow to Pay Additional Charges in GRN to Supplier | charges kept out of the GRN totals, "Apply To Supplier Payment", Purchase Freight A/c (E-150) |
 
 ## Still different / guessed
 - Every other setting is saved and shown again but changes nothing yet: the app has no matching behaviour (printers, scales, pole display, SMS gateway, online shop, cloud sync, database tools, translation, fonts, grid colours, code formats, financial year, back date, labels).

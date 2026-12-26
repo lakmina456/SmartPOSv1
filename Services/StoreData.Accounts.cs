@@ -39,6 +39,7 @@ public sealed partial class StoreData
 
     private static FaAccount PettyCash(string shop) => ShopAccount("Petty Cash A/c", "Cash-in-hand", shop);
     private static FaAccount Discount(string shop) => ShopAccount("Discount A/c", "Indirect Expenses", shop, profitAndLoss: true);
+    private static FaAccount PurchaseDiscount(string shop) => ShopAccount("Purchase Discount A/c", "Indirect Incomes", shop, profitAndLoss: true);
     private static FaAccount RoundOff(string shop) => ShopAccount("Round Off A/c", "Indirect Expenses", shop, profitAndLoss: true);
     private static FaAccount StoreCredit(string shop) => ShopAccount("Store Credit A/c", "Current Liabilities", shop);
     private static FaAccount GiftCard(string shop) => ShopAccount("Gift Card A/c", "Current Liabilities", shop);
@@ -48,6 +49,8 @@ public sealed partial class StoreData
         new(Settings.Get(setting, "Sales A/c"), "Sales Accounts", true, "Auto Generated Sales Account");
     private FaAccount PurchaseAccount(string setting = "fa.purchase") =>
         new(Settings.Get(setting, "Purchase A/c"), "Purchase Accounts", true, "Auto Generated Purchase Account");
+
+    private static FaAccount PurchaseFreight() => new("Purchase Freight A/c", "Direct Expenses", true, "Auto Generated Purchase Freight Account");
 
     // Invoice lines name the parts of a GST "CGST 2.5"; the Tax Manager and the accounts name them "CGST@2.5".
     private static FaAccount SalesTax(string tax) =>
@@ -277,10 +280,13 @@ public sealed partial class StoreData
         foreach (var (tax, amount) in SharedTax(grn.Lines.SelectMany(PurchaseTaxParts), grn.TotalTax))
             list.Debit(PurchaseTax(tax), amount, "Purchase", $"Debited based on Received Item Entry No.{grn.Number}");
         list.Debit(RoundOff(shop), grn.RoundOff, type, $"Debited based on Received Item Entry No.{grn.Number}");
+        list.Debit(PurchaseFreight(), grn.SupplierCharges, "FreightCharges", $"Debited based on freight charges for GRN No.{grn.Number}{invoice}");
+        list.Credit(SupplierAccount(grn.Supplier), grn.SupplierCharges, "FreightCharges", $"Credited based on freight charges for GRN No.{grn.Number}{invoice}");
         // Without a supplier no supplier payment exists, so the cash is credited here.
         if (grn.Supplier is null && grn.PaidAmount > 0)
             list.Credit(PettyCash(shop), grn.PaidAmount, "Cash", $"Paid in cash for Received Item Entry No.{grn.Number}{invoice}", grn.CashRegister);
-        list.Credit(SupplierAccount(grn.Supplier), grn.TotalAmount - (grn.Supplier is null ? grn.PaidAmount : 0), type,
+        list.Credit(PurchaseDiscount(shop), grn.PaymentDiscount, "Discount", $"Credited based on Received Item Entry No.{grn.Number}{invoice}");
+        list.Credit(SupplierAccount(grn.Supplier), grn.TotalAmount - grn.PaymentDiscount - (grn.Supplier is null ? grn.PaidAmount : 0), type,
             $"Credited based on Received Item Entry No.{grn.Number}{invoice}");
         return list;
     }

@@ -247,7 +247,7 @@ public sealed class SupplierManagerView : RecordManagerView
     {
         if (SelectedSupplier is not { } supplier) return;
         var lines = Store.Grns.Where(g => g.Supplier == supplier && g.Status == GrnStatus.Saved)
-            .Select(g => (g.Date, Text: $"GRN {g.Number}", Owed: g.GrandTotal, Paid: 0m))
+            .Select(g => (g.Date, Text: $"GRN {g.Number}", Owed: g.Payable, Paid: 0m))
             .Concat(Store.SupplierPayments.Where(p => p.Supplier == supplier)
                 .Select(p => (p.Date, Text: $"Payment {p.Number} ({p.Mode})", Owed: 0m, Paid: p.Amount)))
             .Concat(Store.PurchaseReturns.Where(r => r.Supplier == supplier && r.Status == PurchaseReturnStatus.Saved)

@@ -229,6 +229,56 @@ MustRollBack("Save the held GRN", store, "GrnItems", () =>
 store.DeleteGrn(held, catalog);
 MatchesRestart("Delete the held GRN", store);
 
+// "Discount Amount": less to pay the supplier, the same purchase price, and the discount in its own account.
+Grn Discounted(decimal discount)
+{
+    var grn = NewGrn(store, GrnStatus.Saved, false, ("T00071", 2));
+    grn.PaymentDiscount = discount;
+    return store.SaveGrn(grn, catalog, null);
+}
+var full = Discounted(0);
+var cheaper = Discounted(10);
+string PurchaseDebit(Grn g) => store.FaPostings().Where(e => e.DocumentNumber == g.Number && e.AccountName == "Purchase A/c").Sum(e => e.DebitAmount).ToString();
+Check("GRN discount: less to pay, same purchase price",
+    cheaper.GrandTotal == cheaper.TotalAmount - 10 && cheaper.PendingAmount == cheaper.GrandTotal
+    && PurchaseDebit(cheaper) == (cheaper.TotalAmount - cheaper.RoundOff - cheaper.TotalTax).ToString());
+Check("GRN discount: credited to Purchase Discount A/c",
+    store.FaPostings().Any(e => e.DocumentNumber == cheaper.Number && e.AccountName.StartsWith("Purchase Discount A/c") && e.CreditAmount == 10)
+    && store.FaPostings().Where(e => e.DocumentNumber == cheaper.Number).Sum(e => e.DebitAmount - e.CreditAmount) == 0, Entries(cheaper.Number));
+var cheaperAgain = Load().Grns.Single(g => g.Number == cheaper.Number);
+Check("GRN discount: kept after a restart", cheaperAgain.PaymentDiscount == 10 && cheaperAgain.GrandTotal == cheaper.GrandTotal);
+MatchesRestart("GRN with a discount", store);
+var tooMuch = "";
+try { Discounted(1_000_000); }
+catch (InvalidOperationException ex) { tooMuch = ex.Message; }
+Check("GRN discount: more than the amount to pay is refused", tooMuch.Length > 0 && Load().Grns.Count == store.Grns.Count);
+store.DeleteGrn(cheaper, catalog);
+store.DeleteGrn(full, catalog);
+MatchesRestart("Delete the discounted GRN", store);
+
+// Additional charges kept out of the totals, and owed to the supplier only when applied to the payment.
+Grn Carried(bool separate, bool toSupplier, bool cash = false)
+{
+    var grn = NewGrn(store, GrnStatus.Saved, cash, ("T00071", 2));
+    (grn.AdditionalCharges, grn.ChargesSeparate, grn.ChargesToSupplier) = (20, separate, toSupplier);
+    return store.SaveGrn(grn, catalog, cash ? drawer : null);
+}
+var cashBeforeCharges = drawer.Cash;
+var (inTotal, notPaid, applied, paidCash) = (Carried(false, false), Carried(true, false), Carried(true, true), Carried(true, true, true));
+Check("GRN charges: in the total without the setting", inTotal.Payable == inTotal.TotalAmount && inTotal.TotalAmount == inTotal.SubTotal + 20);
+Check("GRN charges: out of the total and not owed when not applied", notPaid.Payable == notPaid.SubTotal && notPaid.PendingAmount == notPaid.SubTotal);
+Check("GRN charges: owed when applied, on top of the grand total", applied.GrandTotal == applied.SubTotal && applied.PendingAmount == applied.GrandTotal + 20);
+Check("GRN charges: debited to Purchase Freight A/c",
+    store.FaPostings().Any(e => e.DocumentNumber == applied.Number && e.AccountName == "Purchase Freight A/c" && e.DebitAmount == 20)
+    && store.FaPostings().Where(e => e.DocumentNumber == applied.Number).Sum(e => e.DebitAmount - e.CreditAmount) == 0
+    && !store.FaPostings().Any(e => e.DocumentNumber == notPaid.Number && e.AccountName == "Purchase Freight A/c"), Entries(applied.Number));
+Check("GRN charges: a cash GRN pays them", paidCash.PaidAmount == paidCash.Payable && drawer.Cash == cashBeforeCharges - paidCash.Payable);
+var paidAgain = Load().Grns.Single(g => g.Number == applied.Number);
+Check("GRN charges: kept after a restart", paidAgain.ChargesSeparate && paidAgain.ChargesToSupplier && paidAgain.PendingAmount == applied.PendingAmount);
+MatchesRestart("GRNs with charges", store);
+foreach (var carried in new[] { paidCash, applied, notPaid, inTotal }) store.DeleteGrn(carried, catalog);
+MatchesRestart("Delete the GRNs with charges", store);
+
 // A GRN on credit, paid later from the second register: deleting it gives the cash back to that register.
 var credit = store.SaveGrn(NewGrn(store, GrnStatus.Saved, false, ("T00076", 2)), catalog, null);
 var secondCash = second.Cash;

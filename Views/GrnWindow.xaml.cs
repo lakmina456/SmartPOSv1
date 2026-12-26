@@ -59,6 +59,8 @@ public partial class GrnWindow : DialogBase
     private bool _dateChanged;
     private decimal _invoiceDiscountAmount; // a discount on the total after tax (Discount On Total Before Tax not ticked)
     private decimal _charges;
+    private decimal _paymentDiscount;
+    private bool _chargesSeparate;
     private decimal _roundOff;
     private decimal _advanceUsed;
     private bool _dirty;
@@ -103,7 +105,7 @@ public partial class GrnWindow : DialogBase
             TermsBox.Text = "";
             EmployeeBox.Text = "";
             NoteBox.Text = "";
-            _invoiceDiscountAmount = _charges = _roundOff = _advanceUsed = 0;
+            _invoiceDiscountAmount = _charges = _roundOff = _advanceUsed = _paymentDiscount = 0;
             CashCheck.IsChecked = false;
         }
         else
@@ -128,6 +130,8 @@ public partial class GrnWindow : DialogBase
             NoteBox.Text = clone ? "" : grn.Note;
             _invoiceDiscountAmount = grn.InvoiceDiscountAmount;
             _charges = grn.AdditionalCharges;
+            _paymentDiscount = grn.PaymentDiscount;
+            ChargesSupplierCheck.IsChecked = grn.ChargesToSupplier;
             _roundOff = clone ? 0 : grn.RoundOff;
             _advanceUsed = clone ? 0 : grn.SupplierAdvanceUsed;
             CashCheck.IsChecked = grn.IsPaymentByCash;
@@ -140,6 +144,12 @@ public partial class GrnWindow : DialogBase
         WarehouseBox.Text = _warehouse;
         SupplierBox.Text = _supplier?.Name ?? "";
         ChargesBox.Text = _charges.ToString("0.00", CultureInfo.CurrentCulture);
+        // A GRN keeps the way it was saved; a new one follows the setting.
+        _chargesSeparate = _original?.ChargesSeparate ?? Store.Settings.GrnChargesToSupplier;
+        ChargesSupplierCheck.Visibility = CreditText.Visibility = _chargesSeparate ? Visibility.Visible : Visibility.Collapsed;
+        // A GRN that already has the discount keeps showing it after the setting is turned off.
+        PaymentDiscountLink.Visibility = PaymentDiscountBox.Visibility =
+            Store.Settings.GrnDiscountNoEffect || _paymentDiscount != 0 ? Visibility.Visible : Visibility.Collapsed;
         ShowNumberAndDate();
         ApplyMode();
         UpdateTotals();
@@ -226,8 +236,9 @@ public partial class GrnWindow : DialogBase
     private static decimal Gross(GrnLine line) => line.UnitPriceBeforeTax * line.Quantity * (1 - line.ItemDiscountPercent / 100m);
 
     private decimal SubTotal => _lines.Sum(l => l.SubTotalAfterTax);
-    private decimal TotalAmount => SubTotal - _invoiceDiscountAmount + _charges + _roundOff;
-    private decimal GrandTotal => TotalAmount - _advanceUsed;
+    private decimal TotalAmount => SubTotal - _invoiceDiscountAmount + (_chargesSeparate ? 0 : _charges) + _roundOff;
+    private decimal GrandTotal => TotalAmount - _paymentDiscount - _advanceUsed;
+    private decimal Payable => GrandTotal + (_chargesSeparate && ChargesSupplierCheck.IsChecked == true ? _charges : 0);
 
     /// <summary>Supplier advance that can be used: an edited GRN gets back the advance it used before.</summary>
     private decimal AvailableAdvance =>
@@ -240,7 +251,7 @@ public partial class GrnWindow : DialogBase
         var subBefore = _lines.Sum(l => l.SubTotalBeforeTax);
         var tax = _lines.Sum(l => l.TotalTax);
         var beforeTaxDiscount = R(_lines.Sum(l => Gross(l)) - subBefore);
-        _advanceUsed = Math.Max(0, Math.Min(_advanceUsed, Math.Min(AvailableAdvance, Math.Max(0, TotalAmount))));
+        _advanceUsed = Math.Max(0, Math.Min(_advanceUsed, Math.Min(AvailableAdvance, Math.Max(0, TotalAmount - _paymentDiscount))));
 
         SubTotalBeforeTaxBox.Text = Format(subBefore);
         TotalTaxBox.Text = Format(tax);
@@ -248,7 +259,9 @@ public partial class GrnWindow : DialogBase
         if (!RoundOffBox.IsKeyboardFocusWithin) RoundOffBox.Text = Format(_roundOff);
         TotalAmountBox.Text = Format(TotalAmount);
         if (!AdvanceUsedBox.IsKeyboardFocusWithin) AdvanceUsedBox.Text = _advanceUsed == 0 ? "" : Format(_advanceUsed);
+        if (!PaymentDiscountBox.IsKeyboardFocusWithin) PaymentDiscountBox.Text = Format(_paymentDiscount);
         GrandTotalBox.Text = Format(GrandTotal);
+        CreditText.Text = $"Total Credit Amount To Supplier : {Format(Payable)}";
         DiscountAmountText.Text = Format(beforeTaxDiscount + _invoiceDiscountAmount);
         AdvanceText.Text = Format(_supplier?.AdvanceAmount ?? 0);
         PackagesText.Text = Format(_lines.Sum(l => l.Quantity));
@@ -773,6 +786,12 @@ public partial class GrnWindow : DialogBase
 
     private void Charges_Changed(object sender, RoutedEventArgs e) => ShareCharges();
 
+    private void ChargesSupplier_Click(object sender, RoutedEventArgs e)
+    {
+        _dirty = true;
+        UpdateTotals();
+    }
+
     private void RoundOff_LostFocus(object sender, RoutedEventArgs e)
     {
         if (!TryParseAmount(RoundOffBox.Text.Length == 0 ? "0" : RoundOffBox.Text, out var value) || Math.Abs(value) >= Math.Max(1, SubTotal))
@@ -783,6 +802,36 @@ public partial class GrnWindow : DialogBase
         _roundOff = R(value);
         _dirty = true;
         UpdateTotals();
+    }
+
+    private void PaymentDiscount_LostFocus(object sender, RoutedEventArgs e)
+    {
+        var text = PaymentDiscountBox.Text.Trim();
+        if (!TryParseAmount(text.Length == 0 ? "0" : text, out var value)) value = -1;
+        SetPaymentDiscount(value);
+    }
+
+    /// <summary>Double click on the box, or the link: the discount as a percent of the sub total before tax.</summary>
+    private void PaymentDiscountPercent_Click(object sender, RoutedEventArgs e)
+    {
+        var amount = _lines.Sum(l => l.SubTotalBeforeTax);
+        var prompt = new TextPromptWindow("Apply Discount", $"Discount percent on {amount:N2}", "0", numeric: true) { Owner = this };
+        if (prompt.ShowDialog() != true || !TryParseAmount(prompt.Value, out var percent)) return;
+        SetPaymentDiscount(R(amount * percent / 100m));
+    }
+
+    private void SetPaymentDiscount(decimal value)
+    {
+        if (value < 0 || value > Math.Max(0, TotalAmount))
+            MessageWindow.ShowWarning(this, "Discount Amount", $"Enter a discount from 0 to {Math.Max(0, TotalAmount):N2}.");
+        else if (R(value) != _paymentDiscount)
+        {
+            _paymentDiscount = R(value);
+            _dirty = true;
+        }
+        UpdateTotals();
+        // The box keeps the focus after a double click, so show the value it now stands for.
+        PaymentDiscountBox.Text = Format(_paymentDiscount);
     }
 
     private void AdvanceUsed_LostFocus(object sender, RoutedEventArgs e)
@@ -845,6 +894,9 @@ public partial class GrnWindow : DialogBase
             InvoiceDiscountAmount = _invoiceDiscountAmount,
             AdditionalCharges = _charges,
             RoundOff = _roundOff,
+            PaymentDiscount = _paymentDiscount,
+            ChargesSeparate = _chargesSeparate,
+            ChargesToSupplier = _chargesSeparate && ChargesSupplierCheck.IsChecked == true,
             SupplierAdvanceUsed = _advanceUsed,
             IsPaymentByCash = CashCheck.IsChecked == true,
             Status = status,
@@ -903,14 +955,14 @@ public partial class GrnWindow : DialogBase
                 MessageWindow.ShowWarning(this, Title, "The grand total is below zero. Check the discount, round off and advance.");
                 return;
             }
-            if (CashCheck.IsChecked == true && GrandTotal > 0)
+            if (CashCheck.IsChecked == true && Payable > 0)
             {
                 var picker = new CashRegisterManagerWindow(Store, isPicker: true, _context.Register) { Owner = this };
                 if (picker.ShowDialog() != true || picker.SelectedRegister is not { } picked) return;
                 var available = picked.Cash + CashBackOnEdit(picked);
-                if (available < GrandTotal)
+                if (available < Payable)
                 {
-                    MessageWindow.ShowWarning(this, "Pay In Cash", $"{picked.Name} has only {available:N2} in cash, so it cannot pay {GrandTotal:N2}.");
+                    MessageWindow.ShowWarning(this, "Pay In Cash", $"{picked.Name} has only {available:N2} in cash, so it cannot pay {Payable:N2}.");
                     return;
                 }
                 register = picked;
@@ -955,8 +1007,10 @@ public partial class GrnWindow : DialogBase
         if (grn.InvoiceDiscountAmount != 0) totals.Add(("Invoice Discount", DocumentPrint.Money(grn.InvoiceDiscountAmount)));
         if (grn.AdditionalCharges != 0) totals.Add(("Additional Charges", DocumentPrint.Money(grn.AdditionalCharges)));
         if (grn.RoundOff != 0) totals.Add(("Round Off", DocumentPrint.Money(grn.RoundOff)));
+        if (grn.PaymentDiscount != 0) totals.Add(("Discount Amount", DocumentPrint.Money(grn.PaymentDiscount)));
         if (grn.SupplierAdvanceUsed != 0) totals.Add(("Advance Used", DocumentPrint.Money(grn.SupplierAdvanceUsed)));
         totals.Add(("Grand Total", DocumentPrint.Money(grn.GrandTotal)));
+        if (grn.SupplierCharges != 0) totals.Add(("Total Credit Amount To Supplier", DocumentPrint.Money(grn.Payable)));
         return DocumentPrint.Print(this, "GOODS RECEIVED NOTE", grn.Number, grn.Date,
             [("Supplier", grn.SupplierName), ("Supplier Invoice", grn.SupplierInvoiceNumber), ("Business Location", grn.BusinessLocation),
              ("Warehouse", grn.Warehouse), ("Received By", grn.ReceivingEmployee), ("Paid In Cash", grn.IsPaymentByCash ? grn.CashRegister : "")],

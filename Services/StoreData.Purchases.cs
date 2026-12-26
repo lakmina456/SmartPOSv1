@@ -45,6 +45,8 @@ public sealed partial class StoreData
 
     private Grn SaveGrnCore(Grn grn, ProductCatalog catalog, CashRegisterInfo? cashRegister)
     {
+        if (grn.PaymentDiscount < 0 || grn.PaymentDiscount > 0 && grn.GrandTotal < 0)
+            throw new InvalidOperationException("The discount amount cannot be below zero or more than the amount to pay.");
         var location = LocationNamed(grn.BusinessLocation);
         var existing = Grns.FirstOrDefault(g => g.Number == grn.Number);
         if (existing is { Status: GrnStatus.Saved })
@@ -67,6 +69,9 @@ public sealed partial class StoreData
             InvoiceDiscountAmount = grn.InvoiceDiscountAmount,
             AdditionalCharges = grn.AdditionalCharges,
             RoundOff = grn.RoundOff,
+            PaymentDiscount = grn.PaymentDiscount,
+            ChargesSeparate = grn.ChargesSeparate,
+            ChargesToSupplier = grn.ChargesToSupplier,
             SupplierAdvanceUsed = grn.SupplierAdvanceUsed,
             IsPaymentByCash = grn.IsPaymentByCash,
             Status = grn.Status,
@@ -87,17 +92,17 @@ public sealed partial class StoreData
         if (saved.Supplier is { } supplier && saved.SupplierAdvanceUsed > 0)
             supplier.AdvanceAmount -= saved.SupplierAdvanceUsed;
         SupplierPayment? autoPayment = null;
-        if (saved.IsPaymentByCash && cashRegister is not null && saved.GrandTotal > 0)
+        if (saved.IsPaymentByCash && cashRegister is not null && saved.Payable > 0)
         {
-            cashRegister.Cash -= saved.GrandTotal;
+            cashRegister.Cash -= saved.Payable;
             saved.CashRegister = cashRegister.Name;
-            saved.PaidAmount = saved.GrandTotal;
+            saved.PaidAmount = saved.Payable;
             if (saved.Supplier is not null)
             {
                 autoPayment = new SupplierPayment(TakeSupplierPaymentNumber(location), saved.Date, saved.Supplier,
-                    saved.GrandTotal, "Cash", cashRegister.Name, CashGrnNarration(saved))
+                    saved.Payable, "Cash", cashRegister.Name, CashGrnNarration(saved))
                 {
-                    Allocations = [(saved.Number, saved.GrandTotal)], BusinessLocation = location.ShopName,
+                    Allocations = [(saved.Number, saved.Payable)], BusinessLocation = location.ShopName,
                 };
                 SupplierPayments.Add(autoPayment);
             }
@@ -218,7 +223,7 @@ public sealed partial class StoreData
 
     /// <summary>"GRN cleared by cash payment: SP-R00005 : 800.1 against Supplier Invoice Number:INV-001" (0089 Note).</summary>
     private static string CashGrnNarration(Grn grn) =>
-        $"GRN cleared by cash payment: {grn.Number} : {grn.GrandTotal:0.##} against Supplier Invoice Number:{grn.SupplierInvoiceNumber}";
+        $"GRN cleared by cash payment: {grn.Number} : {grn.Payable:0.##} against Supplier Invoice Number:{grn.SupplierInvoiceNumber}";
 
     /// <summary>Saved GRNs of a supplier that still have money pending, oldest due date first (Make Payment GRN Info).</summary>
     public IReadOnlyList<Grn> PendingGrnsOf(Supplier supplier) =>
