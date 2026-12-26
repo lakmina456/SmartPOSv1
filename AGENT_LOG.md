@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-27, E-172.
+Last updated: 2026-12-27, E-173.
 
 - **Edit Sales Invoice (E-158):** save an edited bill only through `StoreData.ReplaceInvoice`. A new action that saves the screen bill must call `RefusedWhileEditing` or handle `Editing`.
 - **Bill of material (E-168):** stock of components moves only through `StoreData.RecordMakeBreak` and `CancelMakeBreak`.
@@ -290,6 +290,15 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-173  2026-12-27  Claude Code (Sonnet 5.6)  Pictorial Billing filters by category and user fields
+- **Goal:** wave-1 row D2-191 (tutorial D373). The ledger note said items have no user fields; that was wrong:
+  Brand and Type are the item's user fields.
+- **Done:** Show Hierarchy Filter now shows one ticked list per field (the picked tree's levels, then Category,
+  Brand and Type). Ticks in one list widen the choice; each list with a tick narrows it. Before, only the tree's
+  first field had a list.
+- **Checked (database copy, dropped afterwards):** build 0/0; 14 items, tick Grocery 5, plus Paddy Fields 2.
+- **Not checked:** another category tree, Refresh Filters and Unselect All on screen, comparison with the original.
 
 ### E-172  2026-12-27  Claude Code (Sonnet 5.6)  Change Purchase Tax on the GRN
 - **Goal:** the GRN half of wave-1 row D2-178 (tutorial D134 step 2): no tool button to change the tax of GRN lines.

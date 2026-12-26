@@ -92,15 +92,26 @@
                         </Button.Template>
                     </Button>
                 </StackPanel>
-                <TextBlock x:Name="LevelHeading" DockPanel.Dock="Top" Text="Category" Margin="6,2,0,2"/>
-                <ListBox x:Name="FilterList" Margin="6,0,4,4" Height="109" VerticalAlignment="Top"
-                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
-                    <ListBox.ItemTemplate>
-                        <DataTemplate>
-                            <CheckBox Content="{Binding Name}" IsChecked="{Binding IsChecked}" Margin="0,1" Click="FilterOption_Click"/>
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>
-                </ListBox>
+                <!-- One ticked list per field: the tree's levels, then the other user fields (tutorial D373). -->
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ItemsControl x:Name="FilterGroups">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Field}" Margin="6,2,0,2"/>
+                                    <ListBox ItemsSource="{Binding Options}" Margin="6,0,4,4" Height="109"
+                                             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <CheckBox Content="{Binding Name}" IsChecked="{Binding IsChecked}" Margin="0,1" Click="FilterOption_Click"/>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
             </DockPanel>
 
             <Border BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,1,1,1" Background="{StaticResource PictorialAreaBrush}">

@@ -21,7 +21,7 @@ public partial class PictorialBillingWindow : Window
     private List<Product> _filtered = [];
     private int _page;
     private readonly List<string> _levelValues = [];
-    private readonly System.Collections.ObjectModel.ObservableCollection<FilterOption> _filterOptions = [];
+    private IReadOnlyList<FilterGroup> _filterGroups = [];
     private IReadOnlyList<string> _order = ["Category", "Brand", "Type"];
     private int _level;
 
@@ -48,10 +48,11 @@ public partial class PictorialBillingWindow : Window
     private void Filter()
     {
         var q = SearchBox.Text.Trim();
-        var ticked = _filterOptions.Where(o => o.IsChecked).Select(o => o.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        // Ticks of one field widen the choice; each field with a tick narrows it.
+        var ticked = _filterGroups.Select(g => (g.Field, Values: g.Ticked())).Where(g => g.Values.Count > 0).ToList();
         IEnumerable<Product> items = _vm.Products.Where(p =>
             Enumerable.Range(0, _levelValues.Count).All(i => string.Equals(FieldOf(p, _order[i]), _levelValues[i], StringComparison.OrdinalIgnoreCase)) &&
-            (ticked.Count == 0 || ticked.Contains(FieldOf(p, _order[0]))) &&
+            ticked.All(g => g.Values.Contains(FieldOf(p, g.Field))) &&
             (q.Length == 0 || p.Name.Contains(q, StringComparison.OrdinalIgnoreCase) || p.Code.Contains(q, StringComparison.OrdinalIgnoreCase)));
         items = DisplayByCombo.SelectedIndex switch
         {
@@ -159,13 +160,13 @@ public partial class PictorialBillingWindow : Window
 
     private void FillFilterList()
     {
-        LevelHeading.Text = _order[0];
-        var ticked = _filterOptions.Where(o => o.IsChecked).Select(o => o.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        _filterOptions.Clear();
-        foreach (var name in _vm.Products.Select(p => FieldOf(p, _order[0])).Where(v => v.Length > 0)
-                     .Distinct(StringComparer.OrdinalIgnoreCase).Order(StringComparer.OrdinalIgnoreCase))
-            _filterOptions.Add(new FilterOption(name) { IsChecked = ticked.Contains(name) });
-        FilterList.ItemsSource = _filterOptions;
+        var ticked = _filterGroups.ToDictionary(g => g.Field, g => g.Ticked());
+        _filterGroups = _order.Concat(["Category", "Brand", "Type"]).Distinct(StringComparer.OrdinalIgnoreCase)
+            .Select(field => new FilterGroup(field, _vm.Products.Select(p => FieldOf(p, field)).Where(v => v.Length > 0)
+                .Distinct(StringComparer.OrdinalIgnoreCase).Order(StringComparer.OrdinalIgnoreCase)
+                .Select(name => new FilterOption(name) { IsChecked = ticked.GetValueOrDefault(field)?.Contains(name) == true }).ToList()))
+            .Where(g => g.Options.Count > 0).ToList();
+        FilterGroups.ItemsSource = _filterGroups;
     }
 
     private void FilterOption_Click(object sender, RoutedEventArgs e) => Filter();
@@ -180,7 +181,7 @@ public partial class PictorialBillingWindow : Window
     /// <summary>Unselect All: clears every tick and the picked levels, so all items show again.</summary>
     private void UnselectAll_Click(object sender, RoutedEventArgs e)
     {
-        foreach (var o in _filterOptions) o.IsChecked = false;
+        foreach (var o in _filterGroups.SelectMany(g => g.Options)) o.IsChecked = false;
         _levelValues.Clear();
         _level = 0;
         SearchBox.Text = "";
@@ -200,7 +201,7 @@ public partial class PictorialBillingWindow : Window
         _order = _vm.CategoryTreeOrder(TreeBox.Text);
         _levelValues.Clear();
         _level = 0;
-        foreach (var o in _filterOptions) o.IsChecked = false;
+        foreach (var o in _filterGroups.SelectMany(g => g.Options)) o.IsChecked = false;
         if (FilterPanel.Visibility == Visibility.Visible) FillFilterList();
         if (CategoryBar.Visibility == Visibility.Visible) ShowLevelBar();
         Filter();
@@ -271,5 +272,10 @@ public partial class PictorialBillingWindow : Window
     private void Vm_InvoiceSaved(object? sender, EventArgs e)
     {
         if (KeepOpenCheck.IsChecked != true) Close();
+    }
+
+    private sealed record FilterGroup(string Field, IReadOnlyList<FilterOption> Options)
+    {
+        public HashSet<string> Ticked() => Options.Where(o => o.IsChecked).Select(o => o.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
     }
 }
