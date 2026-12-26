@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-127.
+Last updated: 2026-12-26, E-128.
 
 - **All trees have the original's classic look (E-119):** `WinTree` with a replaceable `TreeIcon`.
 - **The three drill downs go down to brand and type (E-120):** they share `Views/DrillTree.cs`.
@@ -131,6 +131,7 @@ Last updated: 2026-12-26, E-127.
 - **Accounts (after E-108):** Not built: card and coupon commission, exchange, opening balances, the account
   group filter of Financial Accounts. D2-065 to D2-093 are not proven row by row yet.
 
+- **Statements (E-128):** double-click on a group is not built. Lists with fixed column widths still cut names, barcodes and dates (LIVE-G07).
 - **Trees (E-119, E-120):** the type level of Stock and Sales Invoice Quantity Drill Down is not confirmed in the original. The tree
   pane of Stock Transactions is not restyled (the original's picture shows it empty). Access Rights > Functionalities is a list without
   the original's dotted lines.
@@ -252,6 +253,18 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-128  2026-12-26  Claude Code (Opus 5.6)  Balance Sheet and Trial Balance by account group (D2-066, part)
+- **Original:** not started. Rules worked out from the figures in the tutorials D197 and D212: closing stock 1,24,282.06 - 33,800 = Current Assets 90,482.06; opening stock
+  17,647.06 = "Diff. in Opening Balances", left on the Balance Sheet, right on the Trial Balance, where it is also part of Current Assets.
+- **Changed behaviour:** both statements list the main groups (Current Assets, Current Liabilities, Profit & Loss A/c, Purchase / Sales Accounts ...). Before, the Balance Sheet
+  listed smaller groups and made up a Capital Account to balance, and the Trial Balance listed accounts. The Trial Balance tile on Financial Transactions still lists every account.
+- **Built:** Show Closing Stock (Balance Sheet only), Diff. in Opening Balances, FIFO on both.
+- **Checked:** build 0/0; posting probe 651 of 651 on a copy, 24 of them these statements from four start dates, with and without FIFO and Show Closing Stock. On a second copy
+  the three pages were opened from 01/12/2026: 99,150.00 on both sides, 99,150.00 with the stock shown, 100,666.10. Copies dropped, connection.json put back.
+  Picture: `live_parity/D2-066/`.
+- **Assumed:** Bank Accounts, Cash-in-hand and Sundry Debtors belong to Current Assets, Sundry Creditors and Duties & Taxes to Current Liabilities; a profit stands left, a loss right.
+- **Not built:** double-click on a group (the original opens Manage Financial Account on that group). The filter rows are not indented as the original's.
 
 ### E-127  2026-12-26  Claude Code (Opus 5.6)  No cut amounts or captions on the Set-Up lists (LIVE-G07, part)
 - **Original:** not started, no new measurement. This is a repair of SmartPOS, not the original's exact sizes.

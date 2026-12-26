@@ -397,7 +397,7 @@ public sealed class ItemProfitLossView : RecordManagerView
 public sealed class StatementView : RecordManagerView
 {
     private readonly RadioButton _pl, _bs, _tb;
-    private readonly CheckBox _range, _fifo;
+    private readonly CheckBox _range, _fifo, _stock;
     private readonly DateTimeBox _from, _to;
     private readonly TextBox _company;
     private static readonly AutoColumn[] StatementColumns = [new("Name", "Name", Fill: true), new("Amount", "AmountText", Number: true, Fill: true)];
@@ -426,6 +426,8 @@ public sealed class StatementView : RecordManagerView
         _to = AddDate(row3, DateTime.Today, 150);
         DateTimeBox.BindRange(_range, _from, _to);
         PageBits.ViewDetails(row3, () => { _shown = true; Reload(); });
+        _stock = AddCheck(row3, "Show Closing Stock", left: 14);
+        _stock.Visibility = Visibility.Hidden;
 
         UseAutoColumns(StatementColumns);
         _right.SetResourceReference(StyleProperty, "HdListGrid");
@@ -447,7 +449,12 @@ public sealed class StatementView : RecordManagerView
         var leftTotals = Totals(_leftNet, _leftTotal);
         DockPanel.SetDock(leftTotals, Dock.Bottom);
         Body.Children.Insert(Body.Children.IndexOf(RecordsText), leftTotals);
-        foreach (var radio in new[] { _pl, _bs, _tb }) radio.Click += (_, _) => { _shown = false; Reload(); };
+        foreach (var radio in new[] { _pl, _bs, _tb }) radio.Checked += (_, _) =>
+        {
+            _stock.Visibility = _bs.IsChecked == true ? Visibility.Visible : Visibility.Hidden;
+            _shown = false;
+            Reload();
+        };
         Reload();
     }
 
@@ -485,22 +492,25 @@ public sealed class StatementView : RecordManagerView
         }
         else if (_bs.IsChecked == true)
         {
-            (left, right) = Store.BalanceSheet(from, to, fifo);
-            _leftTotal.Text = $"Total : {left.Sum(x => x.Amount):N2}";
-            _rightTotal.Text = $"Total : {right.Sum(x => x.Amount):N2}";
+            (left, right, var opening) = Store.BalanceSheet(from, to, fifo, _stock.IsChecked == true);
+            ShowTotals(opening, 0);
         }
         else
         {
-            (left, right) = Store.TrialBalance(from, to);
-            var gap = left.Sum(x => x.Amount) - right.Sum(x => x.Amount);
-            _leftNet.Text = gap < 0 ? $"Difference : {-gap:N2}" : "";
-            _rightNet.Text = gap > 0 ? $"Difference : {gap:N2}" : "";
-            _leftTotal.Text = $"Total Debit : {left.Sum(x => x.Amount):N2}";
-            _rightTotal.Text = $"Total Credit : {right.Sum(x => x.Amount):N2}";
+            (left, right, var opening) = Store.TrialBalance(from, to, fifo);
+            ShowTotals(0, opening);
         }
         _rightAuto.Show(StatementColumns, right, null);
         _rightCount.Text = $"Total Records : {right.Count}";
         return left;
+
+        void ShowTotals(decimal leftDifference, decimal rightDifference)
+        {
+            _leftNet.Text = $"Diff. in Opening Balances : {leftDifference:N2}";
+            _rightNet.Text = $"Diff. in Opening Balances : {rightDifference:N2}";
+            _leftTotal.Text = $"Total : {left.Sum(x => x.Amount) + leftDifference:N2}";
+            _rightTotal.Text = $"Total : {right.Sum(x => x.Amount) + rightDifference:N2}";
+        }
     }
 
     protected override string SearchTextOf(object row) => ((StatementLine)row).Name;

@@ -746,10 +746,11 @@ public sealed class FinancialTransactionsView : RecordManagerView
 
     private void ShowTrialBalance()
     {
-        var (left, right) = Store.TrialBalance(DateTime.MinValue, DateTime.Today.AddDays(1).AddTicks(-1));
-        var rows = left.Select(l => new { Account = l.Name, Debit = l.Amount, Credit = 0m })
-            .Concat(right.Select(r => new { Account = r.Name, Debit = 0m, Credit = r.Amount })).ToList();
-        ShowList("Trial Balance", $"Debit {left.Sum(l => l.Amount):N2}, Credit {right.Sum(r => r.Amount):N2}",
+        // Every account; the statement on the Balance Sheet page lists the account groups.
+        var rows = Store.AccountBalances(DateTime.MinValue, DateTime.Today.AddDays(1).AddTicks(-1)).Where(b => b.Value != 0)
+            .OrderBy(b => b.Value < 0).ThenBy(b => b.Key)
+            .Select(b => new { Account = b.Key, Debit = Math.Max(0, b.Value), Credit = Math.Max(0, -b.Value) }).ToList();
+        ShowList("Trial Balance", $"Debit {rows.Sum(r => r.Debit):N2}, Credit {rows.Sum(r => r.Credit):N2}",
             [new("Account Name", "Account", 260), new("Debit", "Debit", 120, true, "N2"), new("Credit", "Credit", 120, true, "N2")], rows);
     }
 }

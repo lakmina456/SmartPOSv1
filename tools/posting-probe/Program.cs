@@ -847,10 +847,19 @@ Check("Merge into a supplier without an account: the account takes its name", Ba
 books = Books(store);
 MatchesRestart("Merge into a new supplier", store);
 
-var (debit, credit2) = store.TrialBalance(DateTime.MinValue, DateTime.MaxValue);
-Check("Trial Balance: debit equals credit", debit.Sum(l => l.Amount) == credit2.Sum(l => l.Amount));
-var (assetsSide, capitalSide) = store.BalanceSheet(DateTime.MinValue, DateTime.MaxValue);
-Check("Balance Sheet: both sides equal", assetsSide.Sum(l => l.Amount) == capitalSide.Sum(l => l.Amount));
+foreach (var start in new[] { DateTime.MinValue, new DateTime(2026, 6, 1), new DateTime(2026, 12, 1), DateTime.Today })
+    foreach (var fifo in new[] { false, true })
+    {
+        var name = $"from {start:dd/MM/yyyy}{(fifo ? ", FIFO" : "")}";
+        var (debit, credit2, openingCredit) = store.TrialBalance(start, DateTime.MaxValue, fifo);
+        Check($"Trial Balance {name}: debit equals credit", debit.Sum(l => l.Amount) == credit2.Sum(l => l.Amount) + openingCredit);
+        foreach (var showStock in new[] { false, true })
+        {
+            var (leftSide, rightSide, openingLeft) = store.BalanceSheet(start, DateTime.MaxValue, fifo, showStock);
+            Check($"Balance Sheet {name}{(showStock ? ", closing stock shown" : "")}: both sides equal",
+                leftSide.Sum(l => l.Amount) + openingLeft == rightSide.Sum(l => l.Amount));
+        }
+    }
 
 // Tutorial D197: 2 units bought at 100, then 1 at 110. FIFO (2 x 100) + (1 x 110), otherwise 3 at the last price, 110.
 var (plainBefore, fifoBefore) = (store.StockValue(DateTime.MaxValue), store.StockValue(DateTime.MaxValue, fifo: true));

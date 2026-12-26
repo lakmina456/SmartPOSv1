@@ -248,7 +248,7 @@ public sealed partial class StoreData
         var groups = GroupBalances(from, to);
         var left = new List<StatementLine>
         {
-            new("Purchase Accounts", groups.GetValueOrDefault("Purchase Accounts")), new("Opening Stock", from == DateTime.MinValue ? 0 : StockValue(from.AddTicks(-1), fifo)),
+            new("Purchase Accounts", groups.GetValueOrDefault("Purchase Accounts")), new("Opening Stock", OpeningStock(from, fifo)),
         };
         var right = new List<StatementLine>
         {
@@ -265,32 +265,56 @@ public sealed partial class StoreData
         FaPostings().Where(p => p.TransactionDate >= from && p.TransactionDate <= to)
             .GroupBy(p => p.AccountName).ToDictionary(g => g.Key, g => g.Sum(p => p.DebitAmount - p.CreditAmount));
 
-    /// <summary>Balance Sheet by account group. The capital is what the assets leave over.</summary>
-    public (List<StatementLine> Left, List<StatementLine> Right) BalanceSheet(DateTime from, DateTime to, bool fifo = false)
+    /// <summary>
+    /// The groups as the Balance Sheet and the Trial Balance list them: cash, banks and debtors are Current Assets;
+    /// creditors and taxes are Current Liabilities (tutorials D197, D212).
+    /// </summary>
+    private Dictionary<string, decimal> MainGroupBalances(DateTime from, DateTime to) =>
+        GroupBalances(from, to).GroupBy(g => g.Key switch
+        {
+            "Bank Accounts" or "Cash-in-hand" or "Sundry Debtors" => "Current Assets",
+            "Duties & Taxes" or "Sundry Creditors" => "Current Liabilities",
+            var other => other,
+        }).ToDictionary(g => g.Key, g => g.Sum(x => x.Value));
+
+    private decimal OpeningStock(DateTime from, bool fifo) => from == DateTime.MinValue ? 0 : StockValue(from.AddTicks(-1), fifo);
+
+    /// <summary>
+    /// Balance Sheet: liabilities left, assets right; a group with the opposite balance stands on the other side. The closing
+    /// stock is part of Current Assets, or a line of its own with <paramref name="showStock"/>. OpeningDifference (left side) is
+    /// the opening stock, which no account entry covers. With it both sides are equal (figures of tutorial D197).
+    /// </summary>
+    public (List<StatementLine> Left, List<StatementLine> Right, decimal OpeningDifference) BalanceSheet(DateTime from, DateTime to,
+        bool fifo = false, bool showStock = false)
     {
-        var groups = GroupBalances(from, to);
-        var (_, _, profit) = ProfitAndLoss(from, to, fifo);
-        var right = new List<StatementLine>
+        var groups = MainGroupBalances(from, to);
+        var stock = StockValue(to, fifo);
+        var lines = new List<(string Name, decimal Debit)>
         {
-            new("Cash-in-Hand", groups.GetValueOrDefault("Cash-in-hand")), new("Sundry Debtors", groups.GetValueOrDefault("Sundry Debtors")),
-            new("Closing Stock", StockValue(to, fifo)),
+            ("Capital Account", groups.GetValueOrDefault("Capital Account")),
+            ("Current Liabilities", groups.GetValueOrDefault("Current Liabilities")),
+            ("Current Assets", groups.GetValueOrDefault("Current Assets") + (showStock ? 0 : stock)),
         };
-        if (groups.GetValueOrDefault("Bank Accounts") is var bank and not 0) right.Insert(1, new("Bank Accounts", bank));
-        var left = new List<StatementLine>
-        {
-            new("Sundry Creditors", -groups.GetValueOrDefault("Sundry Creditors")), new("Duties & Taxes", -groups.GetValueOrDefault("Duties & Taxes")),
-            new(profit >= 0 ? "Net Profit" : "Net Loss", profit),
-        };
-        if (groups.GetValueOrDefault("Current Liabilities") is var liabilities and not 0) left.Insert(1, new("Current Liabilities", -liabilities));
-        left.Insert(0, new("Capital Account", right.Sum(l => l.Amount) - left.Sum(l => l.Amount)));
-        return (left, right);
+        if (showStock) lines.Add(("Closing Stock", stock));
+        var left = lines.Where(l => l.Debit < 0).Select(l => new StatementLine(l.Name, -l.Debit)).ToList();
+        var right = lines.Where(l => l.Debit > 0).Select(l => new StatementLine(l.Name, l.Debit)).ToList();
+        var profit = ProfitAndLoss(from, to, fifo).NetProfit;
+        (profit > 0 ? left : right).Add(new("Profit & Loss A/c", Math.Abs(profit)));
+        return (left, right, OpeningStock(from, fifo));
     }
 
-    public (List<StatementLine> Debit, List<StatementLine> Credit) TrialBalance(DateTime from, DateTime to)
+    /// <summary>
+    /// Trial Balance by account group, the opening stock in Current Assets. OpeningDifference (credit side) is that same stock,
+    /// which has no credit entry (figures of tutorial D212).
+    /// </summary>
+    public (List<StatementLine> Debit, List<StatementLine> Credit, decimal OpeningDifference) TrialBalance(DateTime from, DateTime to, bool fifo = false)
     {
-        var balances = AccountBalances(from, to).Where(b => b.Value != 0).OrderBy(b => b.Key).ToList();
-        return (balances.Where(b => b.Value > 0).Select(b => new StatementLine(b.Key, b.Value)).ToList(),
-                balances.Where(b => b.Value < 0).Select(b => new StatementLine(b.Key, -b.Value)).ToList());
+        var opening = OpeningStock(from, fifo);
+        var groups = MainGroupBalances(from, to);
+        groups["Current Assets"] = groups.GetValueOrDefault("Current Assets") + opening;
+        var lines = groups.Where(g => g.Value != 0).OrderBy(g => g.Key).ToList();
+        return (lines.Where(l => l.Value > 0).Select(l => new StatementLine(l.Key, l.Value)).ToList(),
+                lines.Where(l => l.Value < 0).Select(l => new StatementLine(l.Key, -l.Value)).ToList(), opening);
     }
 
     // ================= Item-wise sales and profit (0165, 0166) =================
