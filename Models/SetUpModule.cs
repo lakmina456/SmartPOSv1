@@ -115,6 +115,31 @@ public sealed class SetUpLayout
         Page = Math.Min(Page, PageCount - 1);
     }
 
+    /// <summary>The stored form: shown ids, then hidden ids.</summary>
+    public string ToText() => $"{string.Join(',', Order)}|{string.Join(',', Hidden)}";
+
+    /// <summary>Takes a stored layout; the factory one when nothing is stored. A button added since stays where the factory puts it.</summary>
+    public void Load(string stored)
+    {
+        Reset();
+        var parts = stored.Split('|');
+        if (parts.Length != 2) return;
+        var known = SetUpModules.All.Select(m => m.Id).ToHashSet();
+        List<string> Read(string text) => text.Split(',', StringSplitOptions.RemoveEmptyEntries).Where(known.Contains).Distinct().ToList();
+        var (shown, hidden) = (Read(parts[0]), Read(parts[1]));
+        if (shown.Count == 0) return;
+        var added = known.Except(shown).Except(hidden).ToHashSet();
+        shown.AddRange(Order.Where(added.Contains));
+        hidden.AddRange(Hidden.Where(added.Contains));
+        Order.Clear();
+        Order.AddRange(shown);
+        Hidden.Clear();
+        Hidden.AddRange(hidden);
+    }
+
+    /// <summary>The setting that keeps a login's layout.</summary>
+    public static string SettingKey(string login) => "ui.setup." + login;
+
     public void Hide(string id)
     {
         if (!Order.Remove(id)) return;

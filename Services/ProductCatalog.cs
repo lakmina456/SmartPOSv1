@@ -498,6 +498,31 @@ public sealed class ProductCatalog
             .ToList();
     }
 
+    /// <summary>
+    /// The main screen's Search with Stock, by Settings > Invoice > Search with Stock Settings (tutorial D380): the
+    /// fields looked in, barcode and search code whole when "Exact Match" is ticked, items without stock only with
+    /// "Show Zero Item Stock". The boxes for user fields and item location have nothing to search here.
+    /// </summary>
+    public IReadOnlyList<Product> SearchWithStock(string query, AppSettings settings, int max = 12)
+    {
+        var q = query.Trim();
+        if (q.Length == 0) return [];
+        bool On(string key, bool unsaved = false) => settings.Get("inv.search_with." + key, unsaved.ToString()) == bool.TrueString;
+        var (category, name, zero) = (On("category_x", true), On("name_x", true), On("show_zero_item_stock"));
+        var (barcode, wholeBarcode, code, wholeCode) = (On("barcode_x", true), On("exact_match"), On("searchcode_x"), On("exact_match_x"));
+        bool Has(string value, bool whole) => whole ? value.Equals(q, StringComparison.OrdinalIgnoreCase) : value.Contains(q, StringComparison.OrdinalIgnoreCase);
+
+        return _products
+            .Where(p => p.IsSellable && (zero || p.Stock > 0))
+            .Where(p => (name && Has(p.Name, false)) || (category && Has(p.Category, false))
+                || (barcode && (Has(p.Barcode, wholeBarcode) || Has(p.Code, wholeBarcode)))
+                || (code && p.SearchCode.Length > 0 && Has(p.SearchCode, wholeCode)))
+            .OrderBy(p => p.Name.StartsWith(q, StringComparison.OrdinalIgnoreCase) ? 0 : 1)
+            .ThenBy(p => p.Name)
+            .Take(max)
+            .ToList();
+    }
+
     /// <summary>Saves a new selling price and MRP for an item (the "Apply Change Permanently" option).</summary>
     public Product UpdatePrice(Product product, decimal price, decimal mrp)
     {

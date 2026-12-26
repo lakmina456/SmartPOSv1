@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-27, E-165.
+Last updated: 2026-12-27, E-166.
 
 - **Edit Sales Invoice (E-158):** save an edited bill only through `StoreData.ReplaceInvoice`. A new action that saves the screen bill must call `RefusedWhileEditing` or handle `Editing`.
 - **Wave-1 rows:** being checked one by one since E-157; see the entries.
@@ -289,6 +289,18 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-166  2026-12-27  Claude Code (Sonnet 5.6)  Wave-1 rows: stock search settings, Set-Up layout (D2-192, D2-039)
+- **Done:** tutorial D380: billing's "Search with Stock" ignored Search with Stock Settings. `ProductCatalog
+  .SearchWithStock` now looks in the ticked fields (category, name, barcode, search code), takes barcode / search code
+  whole with "Exact Match" and shows items without stock only with "Show Zero Item Stock". The user-field and
+  location boxes have nothing to search here. Tutorial D468: the Set-Up layout was lost at each start and "Copy setup
+  layout from login" knew only "Admin". It is now kept per login (setting `ui.setup.<login>`) and any login's saved
+  layout can be copied.
+- **Checked:** build 0/0. `tools/posting-probe` on a copy ALL PASS (894): partial and exact barcode, an unticked
+  field, the layout's stored form.
+- **NOT checked:** neither on screen. D2-197 (Search Code while billing) was already built (Item Name
+  honours Accept Barcode / Search Code) and is marked from the code.
 
 ### E-165  2026-12-27  Claude Code (Sonnet 5.6)  Wave-1 rows: missing invoice numbers window (D2-171/172/173)
 - **Done:** tutorial D045. "Missing Sales Invoice Numbers" was a message box; it is now `Views/MissingNumbersWindow`:

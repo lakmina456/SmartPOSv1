@@ -622,6 +622,28 @@ store.RemoveHeldInvoice(bill);
         (taxedBack.TaxName, taxedBack.TaxRate, taxedBack.TaxAmount) == ("VAT 5%", 5m, taxedLine.TaxAmount) && (taxedOpen.TaxName, taxedOpen.TaxRate) == ("VAT 5%", 5m));
     store.RemoveHeldInvoice(taxedHeld);
 
+    // Set-Up layout kept per login (tutorial D468, E-166).
+    var layout = new SmartPOSv1.Models.SetUpLayout();
+    layout.Hide(layout.Order[0]);
+    var keptLayout = new SmartPOSv1.Models.SetUpLayout();
+    keptLayout.Load(layout.ToText());
+    var fromNothing = new SmartPOSv1.Models.SetUpLayout();
+    fromNothing.Load("");
+    Check("Set-Up layout: kept as text, factory layout when nothing is kept", keptLayout.Order.SequenceEqual(layout.Order) && keptLayout.Hidden.SequenceEqual(layout.Hidden)
+        && fromNothing.Order.SequenceEqual(new SmartPOSv1.Models.SetUpLayout().Order));
+
+    // Search with Stock Settings (tutorial D380, E-166).
+    var looked = store.Catalog.FindByCode("T00071")!;
+    store.Settings.Set("inv.search_with.name_x", "False");
+    var byPartBarcode = store.Catalog.SearchWithStock(looked.Barcode[..^2], store.Settings).Any(p => p.Code == looked.Code);
+    store.Settings.Set("inv.search_with.exact_match", "True");
+    Check("Stock search: a part of a barcode, then only the whole one with Exact Match", byPartBarcode
+        && !store.Catalog.SearchWithStock(looked.Barcode[..^2], store.Settings).Any(p => p.Code == looked.Code)
+        && store.Catalog.SearchWithStock(looked.Barcode, store.Settings).Any(p => p.Code == looked.Code));
+    Check("Stock search: a field that is not ticked is not looked in", !store.Catalog.SearchWithStock(looked.Name, store.Settings).Any(p => p.Code == looked.Code));
+    store.Settings.Set("inv.search_with.name_x", "True");
+    store.Settings.Set("inv.search_with.exact_match", "False");
+
     // Price lists (tutorials D127, D131): typed prices for all groups are offered on the bill; a group's list applies by itself (E-161).
     var priced = store.Catalog.FindByCode("T00071")!;
     var everyone = new SmartPOSv1.Models.SetUpRecord("price_lists");

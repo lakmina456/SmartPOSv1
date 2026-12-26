@@ -492,8 +492,8 @@ public sealed class BillingViewModel : ObservableObject
     public Product? PickItem(string search) => _dialogs.PickItem(_store, _catalog, search);
 
     private void UpdateSuggestions(string query, bool inStockOnly) =>
-        ShowSuggestions(_catalog.Search(query, inStockOnly, byBarcode: _store.Settings.SearchNameByBarcode,
-            bySearchCode: _store.Settings.SearchNameByCode), inStockOnly);
+        ShowSuggestions(inStockOnly ? _catalog.SearchWithStock(query, _store.Settings)
+            : _catalog.Search(query, byBarcode: _store.Settings.SearchNameByBarcode, bySearchCode: _store.Settings.SearchNameByCode), inStockOnly);
 
     private void ShowSuggestions(IReadOnlyList<Product> products, bool fromStockSearch)
     {
@@ -1698,6 +1698,7 @@ public sealed class BillingViewModel : ObservableObject
     {
         LoginName = login;
         ApplyToolStrip(SavedToolStrip());   // each login keeps its own layout
+        _setUpLayout.Load(_store.Settings.Get(SetUpLayout.SettingKey(login)));
         if (LoginService.AssociatedRegister(_store, login) is { } tied && tied != _register)
         {
             _register = tied;

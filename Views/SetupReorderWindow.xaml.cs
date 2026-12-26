@@ -20,16 +20,17 @@ public sealed record ReorderCell(SetUpModule Module, bool IsHidden, bool IsPicke
 /// </summary>
 public partial class SetupReorderWindow : DialogBase
 {
-    private const string LoginName = "Admin";
+    private readonly Services.StoreData _store;
     private readonly SetUpLayout _original;
     private readonly SetUpLayout _work;
     private string? _pickedId;
     private Point _dragStart;
     private string? _dragId;
 
-    public SetupReorderWindow(SetUpLayout layout)
+    public SetupReorderWindow(SetUpLayout layout, Services.StoreData store)
     {
         InitializeComponent();
+        _store = store;
         _original = layout;
         _work = layout.Clone();
         Loaded += (_, _) => Rebuild();
@@ -215,7 +216,7 @@ public partial class SetupReorderWindow : DialogBase
         e.Handled = true;
     }
 
-    /// <summary>SmartPOS has one login so far (Admin), so only its saved layout can be copied.</summary>
+    /// <summary>Takes the layout another login saved (tutorial D468).</summary>
     private void CopyFromLogin()
     {
         var login = CopyLoginBox.Text.Trim();
@@ -224,12 +225,19 @@ public partial class SetupReorderWindow : DialogBase
             MessageWindow.ShowInfo(this, Title, "Type the login whose Set-Up layout you want to copy.");
             return;
         }
-        if (!login.Equals(LoginName, StringComparison.OrdinalIgnoreCase))
+        var stored = _store.Settings.Get(SetUpLayout.SettingKey(login));
+        if (login.Equals(_store.CurrentLogin, StringComparison.OrdinalIgnoreCase)) _work.CopyFrom(_original);
+        else if (stored.Length > 0)
         {
-            MessageWindow.ShowWarning(this, Title, $"There is no login named \"{login}\".");
+            var other = new SetUpLayout();
+            other.Load(stored);
+            _work.CopyFrom(other);
+        }
+        else
+        {
+            MessageWindow.ShowWarning(this, Title, $"The login \"{login}\" has no saved Set-Up layout.");
             return;
         }
-        _work.CopyFrom(_original);
         _pickedId = null;
         Rebuild();
     }

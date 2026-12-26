@@ -178,9 +178,13 @@ public partial class SetUpWindow : Window
     /// <summary>The Setup Button Reorder Manager, also opened by Settings > Rearrange (0168).</summary>
     private void Reorder()
     {
-        var dialog = new SetupReorderWindow(Layout) { Owner = this };
+        var dialog = new SetupReorderWindow(Layout, _context.Store) { Owner = this };
         if (dialog.ShowDialog() != true) return;
         Layout.CopyFrom(dialog.Result);
+        // Kept per login, so it comes back after a restart and another login can copy it (tutorial D468).
+        _context.Store.Settings.Set(SetUpLayout.SettingKey(_context.Store.CurrentLogin), Layout.ToText());
+        try { _context.Store.PersistSettings(); }
+        catch (InvalidOperationException ex) { MessageWindow.ShowWarning(this, "Set-Up", ex.Message); }
         if (_selectedId is not null && !Layout.Order.Contains(_selectedId)) ShowWelcome();
         ShowNav();
     }
