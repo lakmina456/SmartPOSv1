@@ -706,6 +706,7 @@ public sealed class FinancialTransactionsView : RecordManagerView
         }
         if (!MessageWindow.Confirm(Owner, Title, $"Delete journal entry {p.DocumentNumber} (both postings)?")) return;
         Store.Table("fa_manual").RemoveAll(r => r.Text("DocumentNumber") == p.DocumentNumber);
+        Store.PersistTables("fa_manual");
         Reload();
     }
 
@@ -742,7 +743,6 @@ public sealed record StockTransactionRow(StockMove Move, Product? Item, string W
     public DateTime? ExpiryDate => Item?.ExpiryDate;
     public string Narration => Move.Narration;
     public string DocumentNumber => Move.DocumentNumber;
-    public string Category => Item?.Category ?? "";
 }
 
 /// <summary>
@@ -755,7 +755,7 @@ public sealed class StockTransactionsView : RecordManagerView
     private readonly TextBox _company, _warehouse, _item;
     private readonly CheckBox _corrections, _dumps, _transfers, _timeRange;
     private readonly DateTimeBox _from, _to;
-    private readonly TreeView _categories;
+    private readonly TreeView _categories = new() { BorderThickness = new Thickness(0) };
     private (DateTime From, DateTime To)? _dates;
 
     public StockTransactionsView(StoreData store) : base(store, false)
@@ -792,9 +792,9 @@ public sealed class StockTransactionsView : RecordManagerView
         var tools = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(2) };
         foreach (var (icon, tip, action) in new (string, string, Action)[]
                  {
-                     ("cm_list", "Show All Categories", () => SelectCategory(null)), ("cm_filter", "Filter By Category", () => FilterChanged()),
-                     ("pb_category", "Expand All", () => SetExpanded(true)), ("pb_filter", "Collapse All", () => SetExpanded(false)),
-                     ("cm_collapse", "Clear Category Filter", () => SelectCategory(null)),
+                     ("cm_list", "Show All Categories", ShowAllCategories), ("cm_filter", "Filter By Category", () => FilterChanged()),
+                     ("pb_category", "Expand All", () => DrillTree.SetExpanded(_categories, true)), ("pb_filter", "Collapse All", () => DrillTree.SetExpanded(_categories, false)),
+                     ("cm_collapse", "Clear Category Filter", ShowAllCategories),
                  })
         {
             var b = new Button { Content = $"/Assets/Toolbar/{icon}.png", Tag = $"/Assets/Toolbar/{icon}_off.png", ToolTip = tip };
@@ -807,23 +807,22 @@ public sealed class StockTransactionsView : RecordManagerView
         var treeBox = new StackPanel { Orientation = Orientation.Horizontal };
         var treeName = new TextBox { Width = 99, Height = 20, Text = "Default", IsReadOnly = true };
         treeName.SetResourceReference(StyleProperty, "FormBox");
+        treeName.SetResourceReference(BackgroundProperty, "WindowBrush"); // white in the original
         var apply = new Button { Content = "Apply", Width = 48, Height = 22, Margin = new Thickness(8, 0, 0, 0) };
         apply.SetResourceReference(StyleProperty, "WinButton");
-        apply.Click += (_, _) => FilterChanged();
+        apply.Click += (_, _) => DrillTree.Fill(_categories, Catalog.AllForManager(), Store.CategoryTreeOrder(treeName.Text));
         var pickTree = new Button { Content = "...", Width = 24, Height = 22, Margin = new Thickness(2, 0, 0, 0) };
         pickTree.SetResourceReference(StyleProperty, "WinButton");
         pickTree.Click += (_, _) =>
         {
-            var picker = new CategoryTreeWindow(Store, isPicker: true) { Owner = Owner };
-            if (picker.ShowDialog() == true && picker.PickedTree is { } tree) treeName.Text = tree;
+            if (CategoryTreeWindow.Pick(Owner, Store) is { } tree) treeName.Text = tree;
         };
         treeBox.Children.Add(treeName);
         treeBox.Children.Add(pickTree);
         treeBox.Children.Add(apply);
         treeRow.Children.Add(treeBox);
-        _categories = new TreeView { BorderThickness = new Thickness(0) };
-        foreach (var cat in Catalog.All().Select(p => p.Category).Where(c => c.Length > 0).Distinct().Order())
-            _categories.Items.Add(new TreeViewItem { Header = cat, Tag = cat });
+        // Empty until Apply (live original, live_parity/D2-066/original/st_open.png).
+        _categories.SetResourceReference(StyleProperty, "WinTree");
         _categories.SelectedItemChanged += (_, _) => FilterChanged();
         DockPanel.SetDock(tools, Dock.Top);
         DockPanel.SetDock(treeRow, Dock.Top);
@@ -874,15 +873,9 @@ public sealed class StockTransactionsView : RecordManagerView
         return box;
     }
 
-    private void SetExpanded(bool expanded)
+    private void ShowAllCategories()
     {
-        foreach (var item in _categories.Items.OfType<TreeViewItem>()) item.IsExpanded = expanded;
-    }
-
-    private void SelectCategory(string? category)
-    {
-        foreach (var item in _categories.Items.OfType<TreeViewItem>()) item.IsSelected = category is not null && (string)item.Tag == category;
-        FilterChanged();
+        if (_categories.Items.OfType<TreeViewItem>().FirstOrDefault() is { } all) all.IsSelected = true;
     }
 
     protected override string Title => "Stock Transactions";
@@ -900,7 +893,7 @@ public sealed class StockTransactionsView : RecordManagerView
         if (kinds.Count > 0) rows = rows.Where(r => kinds.Contains(r.TransactionType));
         if (_warehouse is { Text.Length: > 0 }) rows = rows.Where(r => r.WarehouseName.Contains(_warehouse.Text.Trim(), StringComparison.OrdinalIgnoreCase));
         if (_item is { Text.Length: > 0 }) rows = rows.Where(r => r.Name.Contains(_item.Text.Trim(), StringComparison.OrdinalIgnoreCase) || r.Barcode == _item.Text.Trim());
-        if (_categories?.SelectedItem is TreeViewItem { Tag: string category }) rows = rows.Where(r => r.Category == category);
+        if (DrillTree.Picked(_categories) is { Path.Count: > 0 } node) rows = rows.Where(r => r.Item is { } item && node.Holds(item));
         return rows.OrderByDescending(r => r.Date);
     }
 

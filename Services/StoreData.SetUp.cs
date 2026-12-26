@@ -58,6 +58,11 @@ public sealed partial class StoreData
         return row;
     }
 
+    /// <summary>The fields a category tree goes down by, top first. An unknown or empty tree counts as Default: Category, Brand, Type.</summary>
+    public IReadOnlyList<string> CategoryTreeOrder(string tree) =>
+        Table("category_trees").FirstOrDefault(r => string.Equals(r.Text("Name"), tree, StringComparison.OrdinalIgnoreCase))?.List("Order") is { Count: > 0 } order
+            ? order : ["Category", "Brand", "Type"];
+
     // ================= Event log (20_SetUp_Page4/0216) =================
 
     public void LogEvent(string code, string name, string narration, string login = "Admin")
@@ -120,8 +125,8 @@ public sealed partial class StoreData
         catch (Exception ex) { throw new InvalidOperationException("Could not save Set-Up data to the database.\n" + ex.Message, ex); }
     }
 
-    /// <summary>Rewrites only these Set-Up tables (a sale paid by gift card or with a coupon).</summary>
-    private void PersistTables(params string[] names)
+    /// <summary>Rewrites only these Set-Up tables (a sale paid by gift card or with a coupon, a Set-Up page that writes no event log).</summary>
+    public void PersistTables(params string[] names)
     {
         if (_seeding || _hiddenSeeding) return;
         var session = DatabaseSession.Current;
@@ -502,7 +507,7 @@ public sealed partial class StoreData
             ("RenameFieldName", ""), ("CurrentVersion", 6m), ("CurrentDefinitionDate", today.AddDays(-60)));
         AddRow("email_settings", ("MailType", "System Email"), ("FromEmail", ""), ("FromName", "SmartPOS"), ("SmtpServer", ""), ("Port", 587m), ("UseSsl", true));
         AddRow("email_settings", ("MailType", "Online Product Enquiry Email"), ("FromEmail", ""), ("FromName", "SmartPOS"), ("SmtpServer", ""), ("Port", 587m), ("UseSsl", true));
-        AddRow("category_trees", ("Name", "Default"), ("IsUsedForEShop", false), ("Order", "Category, Brand, Type"));
+        AddRow("category_trees", ("Name", "Default"), ("IsUsedForEShop", false), ("Order", CategoryTreeOrder("Default").ToList()));
 
         // Item Locations and reorder quantities of a few sample items.
         var warehouse = Catalog.DefaultWarehouse;

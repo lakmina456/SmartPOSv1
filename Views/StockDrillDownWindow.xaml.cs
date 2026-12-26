@@ -42,21 +42,23 @@ public partial class StockDrillDownWindow : DialogBase
     private StoreData Store => _context.Store;
     private ProductCatalog Catalog => _context.Catalog;
     private DrillRow? Selected => DrillGrid.SelectedItem as DrillRow;
-    private DrillNode Node => DrillTree.Picked(CategoryTree);
+    private DrillNode Node => DrillTree.Picked(CategoryTree)!;
 
     protected override void Accept() => DialogResult = true;
 
     // ================= Tree =================
 
-    private void BuildTree() => DrillTree.Fill(CategoryTree, Catalog.AllForManager());
+    private string _tree = "Default";
+
+    private void BuildTree() => DrillTree.Fill(CategoryTree, Catalog.AllForManager(), Store.CategoryTreeOrder(_tree));
 
     private void CategoryTree_SelectedItemChanged(object sender, RoutedPropertyChangedEventArgs<object> e)
     {
         if (CategoryTree.SelectedItem is not null) Reload();
     }
 
-    private void TreePick_Click(object sender, RoutedEventArgs e) =>
-        MessageWindow.ShowInfo(this, "Category Tree", "SmartPOS has one category tree, Default. Other category trees are not built yet.");
+    /// <summary>Another tree shows from Apply on.</summary>
+    private void TreePick_Click(object sender, RoutedEventArgs e) => TreeBox.Text = _tree = CategoryTreeWindow.Pick(this, Store) ?? _tree;
 
     private void Apply_Click(object sender, RoutedEventArgs e)
     {

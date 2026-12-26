@@ -403,9 +403,7 @@ public sealed class BillingViewModel : ObservableObject
     }
 
     /// <summary>The field order of a category tree (Default: Category, Brand, Type).</summary>
-    public IReadOnlyList<string> CategoryTreeOrder(string tree) =>
-        _store.Table("category_trees").FirstOrDefault(r => string.Equals(r.Text("Name"), tree, StringComparison.OrdinalIgnoreCase))?.Raw("Order") is List<string> order
-            ? order : ["Category", "Brand", "Type"];
+    public IReadOnlyList<string> CategoryTreeOrder(string tree) => _store.CategoryTreeOrder(tree);
 
     /// <summary>Pictorial Billing's Item "...": the same picker; returns the item instead of adding it.</summary>
     public Product? PickItem(string search) => _dialogs.PickItem(_store, _catalog, search);
@@ -713,7 +711,7 @@ public sealed class BillingViewModel : ObservableObject
             Notify("There is no item in invoice.");
             return;
         }
-        _dialogs.ShowQuantityDrillDown(Lines.ToList());
+        _dialogs.ShowQuantityDrillDown(_store, Lines.ToList());
         RequestEntryFocus();
     }
 

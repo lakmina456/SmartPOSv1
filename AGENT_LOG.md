@@ -32,8 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-131.
+Last updated: 2026-12-26, E-132.
 
+- **Set-Up lists are stored now (E-132):** a list in a `SetUpRecord` (tree order, collection members, price list prices, document and purchase order lines, loyalty ranges, offer groups and locations) used to be written as its .NET type name and was lost at the next start. It is JSON now; a new list type must be added to `ListKinds` in `SetupMiscRepository.cs`, or saving is refused. Read names with `SetUpRecord.List(key)`. A Set-Up page that writes no event log must call `Store.PersistTables(...)` itself. Category trees work in Stock Transactions, the three drill downs and Pictorial Billing (`StoreData.CategoryTreeOrder`, `DrillTree`).
 - **Statements measured on the live original (E-129):** Profit And Loss, Balance Sheet and Trial Balance follow its rules, a group opens its accounts, Stock Transactions opens unfiltered. D2-066 stays BUILT_UNPROVEN: Select Company filters nothing yet.
 - **All trees have the original's classic look (E-119):** `WinTree` with a replaceable `TreeIcon`.
 - **The three drill downs go down to brand and type (E-120):** they share `Views/DrillTree.cs`.
@@ -133,10 +134,10 @@ Last updated: 2026-12-26, E-131.
   group filter of Financial Accounts. D2-065 to D2-093 are not proven row by row yet.
 
 - **Statements (E-129):** Select Company filters nothing. The places of Capital Account and Indirect Incomes are assumed.
-- **Category Tree Manager (seen in E-131):** Selected Order is empty for the tree Default, although a new tree is seeded with Category, Brand, Type. Probably the saved list is not read back as a list. Apply on Stock Transactions uses the plain category list, not the picked tree.
+- **Category trees (E-132):** Available Fields is a fixed list (Category, Brand, Type, Unit, Supplier); the original lists the item user fields. The item picker's Category Tree box still filters by a flat category list. In Stock and Sales Invoice Quantity Drill Down the first column header stays "Category" at every level.
+- **Lost Set-Up lists (E-132):** lines, members and prices saved before E-132 cannot be recovered. In the working database this is the sample data of customer receipts, exchanges, loyalty, make plans, packages and wish lists; they open with no lines.
 - **LIVE-G07 (after E-131):** still fixed widths: Items, GRN and Manage Stock pages, Sales Invoice Manager, Batch Manager, item picker, Access Rights, report results. The hidden modules' lists were not looked at.
-- **Trees (E-119, E-120):** the type level of Stock and Sales Invoice Quantity Drill Down is not confirmed in the original. The tree
-  pane of Stock Transactions is not restyled (the original's picture shows it empty). Access Rights > Functionalities is a list without
+- **Trees (E-119, E-120):** the type level of Stock and Sales Invoice Quantity Drill Down is not confirmed in the original. Access Rights > Functionalities is a list without
   the original's dotted lines.
 - **Item user fields (E-116):** the item form has no value boxes for added fields, so [uf...] of an added field stays empty; Rename
   Field Name is kept but renames nothing yet. The original's own .UserFields file cannot be read.
@@ -256,6 +257,23 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-132  2026-12-26  Claude Code (Opus 5.6)  Category trees are saved and used; Set-Up lists survive a restart (D2-247)
+- **Original:** not started. Used `live_parity/D2-066/original/st_open.png` (Stock Transactions shows no tree until Apply, white tree box) and tutorial D237 p4 to p6 (a new tree starts empty,
+  "Category Tree Name", "Saved successfully.").
+- **Cause of the empty Selected Order:** Default was seeded as the text "Category, Brand, Type" and every reader wanted a list. Behind it were two larger faults: `SetupMiscRepository.ToXml` wrote every
+  list as its .NET type name, so its content was lost at the next start, and the tree window never saved at all. Six rows (one in each of six tables) of the working database hold only such a type name.
+- **Done, storage:** lists are stored as JSON with their kind; an unknown list type is refused; an old lost list is read as empty. One reader for names, `SetUpRecord.List`. `PoLine` moved to `Models`.
+- **Done, saving:** Category Tree, Collections, Price Lists, Document Notes, graph groups, Access Requests (delete), Event Logs (delete all) and deleting a manual journal now save at once. Before, their change
+  reached the database only if some later action saved the Set-Up tables.
+- **Done, trees:** `DrillTree` / `DrillNode` follow the order of the picked tree. Apply on Stock Transactions builds that tree and a click filters by the node; Expand All and Collapse All work on every level. "..." on the
+  Daily Sales, Stock and Sales Invoice Quantity Drill Down opens the Category Tree Manager (it was a "not built yet" box).
+- **Checked:** build 0/0. Posting probe on a copy ALL PASS, 678 checks, 9 new (each list kind after a reload, an old lost list, a refused list type). On a second copy: Default shows Category, Brand, Type; tree
+  "By Unit" added, ordered, saved, still there after a restart; Stock Transactions, all three drill downs and Pictorial Billing follow a picked or changed tree; a copied collection is in the database at once.
+  No new line in error.log. Pictures in `live_parity/D2-247/E132/`. Copies dropped, connection.json put back, SmartPOS stopped.
+- **Not checked:** the original's own Category Tree Manager in use; real mouse use; rename, delete and Use This Tree For EShop; on screen: saving Price Lists, collection members, Document Notes, graph groups,
+  Access Requests, Event Logs, journals and purchase order lines (the storage of the lists is covered by the probe). A tree by Supplier shows only All, because no demo item has a supplier.
+- **Assumed:** a tree without fields counts as Default when it is applied, and Save refuses it.
 
 ### E-131  2026-12-26  Claude Code (Opus 5.6)  All manager pages size their columns to the content; Stock Transactions laid out as the original (LIVE-G07, part)
 - **Original:** not started. Read from the pictures 0074 to 0097, 0134 to 0159, 0205, 0215, 0217, 0221 and from the Stock Transactions capture of E-129 (`D2-066/original/st1.png`).

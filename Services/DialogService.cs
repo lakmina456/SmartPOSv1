@@ -65,7 +65,7 @@ public sealed class DialogService
         return ShowModal(dialog) == true ? dialog.Amount : null;
     }
 
-    public void ShowQuantityDrillDown(IReadOnlyList<InvoiceLine> lines) => ShowModal(new QuantityDrillDownWindow(lines));
+    public void ShowQuantityDrillDown(StoreData store, IReadOnlyList<InvoiceLine> lines) => ShowModal(new QuantityDrillDownWindow(store, lines));
 
     public decimal? EnterQuantity(InvoiceLine line)
     {

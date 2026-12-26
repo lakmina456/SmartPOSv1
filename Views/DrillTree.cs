@@ -4,48 +4,38 @@ using SmartPOSv1.Models;
 namespace SmartPOSv1.Views;
 
 /// <summary>
-/// A node of the Default category tree, All > Category > ufBrand > ufType (live original, live_parity/D2-002): depth 0 All,
-/// 1 a category, 2 a brand, 3 a type.
+/// A node of a category tree: the fields the tree goes down by (Category Tree Manager's Selected Order) and the values picked
+/// so far. No value is All. The Default tree is All > Category > ufBrand > ufType (live original, live_parity/D2-002).
 /// </summary>
-public sealed record DrillNode(int Depth, string Category, string Brand, string Type)
+public sealed class DrillNode(IReadOnlyList<string> order, IReadOnlyList<string> path)
 {
-    public static readonly DrillNode All = new(0, "", "", "");
-    private static readonly string[] LevelHeaders = ["Category", "ufBrand", "ufType"];
+    public IReadOnlyList<string> Path => path;
 
-    /// <summary>A type: nothing is below it.</summary>
-    public bool IsLeaf => Depth >= LevelHeaders.Length;
+    /// <summary>The last field: nothing is below it.</summary>
+    public bool IsLeaf => path.Count >= order.Count;
 
-    /// <summary>Column header of the level below; a type keeps its own.</summary>
-    public string NextHeader => LevelHeaders[Math.Min(Depth, LevelHeaders.Length - 1)];
+    private string NextField => order[Math.Min(path.Count, order.Count - 1)];
 
-    public bool Holds(string category, string brand, string type) =>
-        (Depth < 1 || category == Category) && (Depth < 2 || brand == Brand) && (Depth < 3 || type == Type);
+    /// <summary>Column header of the level below; the last level keeps its own. Brand and Type are user fields in the original.</summary>
+    public string NextHeader => NextField is "Brand" or "Type" ? "uf" + NextField : NextField;
 
-    public bool Holds(Product item) => Holds(item.Category, item.Brand, item.ItemType);
+    public bool Holds(Product item) => !path.Where((value, level) => item.TreeField(order[level]) != value).Any();
 
     /// <summary>The group one level below this node that an item belongs to.</summary>
-    public string GroupOf(string category, string brand, string type) => Depth switch { 0 => category, 1 => brand, _ => type };
+    public string GroupOf(Product item) => item.TreeField(NextField);
 
-    public string GroupOf(Product item) => GroupOf(item.Category, item.Brand, item.ItemType);
-
-    /// <summary>The node of a group one level below, or null under a type.</summary>
-    public DrillNode? Child(string name) => Depth switch
-    {
-        0 => new(1, name, "", ""),
-        1 => this with { Depth = 2, Brand = name },
-        2 => this with { Depth = 3, Type = name },
-        _ => null,
-    };
+    /// <summary>The node of a group one level below.</summary>
+    public DrillNode Child(string name) => new(order, [.. path, name]);
 }
 
-/// <summary>The category tree of the three drill down windows (Daily Sales, Stock, Sales Invoice Quantity).</summary>
+/// <summary>The category tree of Stock Transactions and the three drill down windows (Daily Sales, Stock, Sales Invoice Quantity).</summary>
 public static class DrillTree
 {
-    /// <summary>Fills the tree with the categories of the items, their brands and their types, and picks All.</summary>
-    public static void Fill(TreeView tree, IEnumerable<Product> items)
+    /// <summary>Fills the tree with the groups of the items, level by level in <paramref name="order"/>, and picks All.</summary>
+    public static void Fill(TreeView tree, IEnumerable<Product> items, IReadOnlyList<string> order)
     {
         tree.Items.Clear();
-        var root = NewItem("All", DrillNode.All, items.ToList());
+        var root = NewItem("All", new DrillNode(order, []), items.ToList());
         root.IsExpanded = true;
         tree.Items.Add(root);
         root.IsSelected = true;
@@ -56,11 +46,12 @@ public static class DrillTree
         var item = new TreeViewItem { Header = text, Tag = node };
         if (!node.IsLeaf)
             foreach (var group in items.GroupBy(node.GroupOf).Where(g => g.Key.Length > 0).OrderBy(g => g.Key))
-                item.Items.Add(NewItem(group.Key, node.Child(group.Key)!, group.ToList()));
+                item.Items.Add(NewItem(group.Key, node.Child(group.Key), group.ToList()));
         return item;
     }
 
-    public static DrillNode Picked(TreeView tree) => (tree.SelectedItem as TreeViewItem)?.Tag as DrillNode ?? DrillNode.All;
+    /// <summary>The picked node, or null when nothing is picked.</summary>
+    public static DrillNode? Picked(TreeView tree) => (tree.SelectedItem as TreeViewItem)?.Tag as DrillNode;
 
     /// <summary>Picks the group below the picked node and opens the tree down to it.</summary>
     public static void Open(TreeView tree, string name)
@@ -77,5 +68,14 @@ public static class DrillTree
         if (tree.SelectedItem is not TreeViewItem { Parent: TreeViewItem parent }) return false;
         parent.IsSelected = true;
         return true;
+    }
+
+    public static void SetExpanded(ItemsControl parent, bool expanded)
+    {
+        foreach (var item in parent.Items.OfType<TreeViewItem>())
+        {
+            item.IsExpanded = expanded;
+            SetExpanded(item, expanded);
+        }
     }
 }

@@ -889,5 +889,42 @@ Check("Stock value: one sold, the oldest leaves first", Added() == (220, 210), A
 catalog.StockMoves.Add(new StockMove(DateTime.Now, fifoItem.Code, 2, "probe"));
 Check("Stock value: units no GRN accounts for take the last price", Added() == (440, 420), Added().ToString());
 
+// Set-Up rows that hold lists come back whole after a restart (E-132).
+{
+    const string lost = "PROBE lost list";
+    Check("Category tree Default: Category, Brand, Type", store.CategoryTreeOrder("Default").SequenceEqual(["Category", "Brand", "Type"]));
+    store.AddRow("category_trees", ("Name", "PROBE tree"), ("Order", new List<string> { "Supplier", "Unit", "Category" }));
+    store.AddRow("price_lists", ("Name", "PROBE prices"), ("Items", new Dictionary<string, decimal> { ["T00071"] = 12.345m }));
+    store.AddRow("collections", ("CollectionName", "PROBE members, one"), ("Members", new List<string> { "T00071", "a, b" }));
+    store.AddRow("purchase_orders", ("PONumber", "PROBE"), ("Lines", new List<PoLine> { new() { ItemCode = "T00071", ItemName = "Tea <&> \"x\"", PaidQty = 2.5m, UnitPrice = 100, TaxPercent = 8 } }));
+    store.AddRow("wish_lists", ("Name", "PROBE"), ("Lines", new List<DocLine> { new() { ItemCode = "T00071", Quantity = 3, UnitPrice = 9.99m, AddedOn = new DateTime(2026, 12, 26, 9, 30, 0), Selected = false } }));
+    store.AddRow("loyalty_probe", ("Name", "PROBE"), ("InvoiceRanges", new List<(decimal, decimal)> { (0m, 0.01m), (1000m, 0.02m) }));
+    var tables = new[] { "category_trees", "price_lists", "collections", "purchase_orders", "wish_lists", "loyalty_probe" };
+    store.PersistTables(tables);
+    var fresh = Load();
+    SetUpRecord Row(StoreData s, string table, string key, string value) => s.Table(table).Single(r => r.Text(key) == value);
+    Check("Restart: category tree order", fresh.CategoryTreeOrder("PROBE tree").SequenceEqual(["Supplier", "Unit", "Category"]));
+    Check("Restart: price list prices", Row(fresh, "price_lists", "Name", "PROBE prices").Raw("Items") is Dictionary<string, decimal> { Count: 1 } prices && prices["T00071"] == 12.345m);
+    Check("Restart: collection members", Row(fresh, "collections", "CollectionName", "PROBE members, one").List("Members").SequenceEqual(["T00071", "a, b"]));
+    Check("Restart: purchase order lines", Row(fresh, "purchase_orders", "PONumber", "PROBE").Raw("Lines") is List<PoLine> { Count: 1 } po
+        && po[0] is { ItemName: "Tea <&> \"x\"", PaidQty: 2.5m, SubTotal: 270 });
+    Check("Restart: document lines", Row(fresh, "wish_lists", "Name", "PROBE").Raw("Lines") is List<DocLine> { Count: 1 } doc
+        && doc[0] is { Quantity: 3, UnitPrice: 9.99m, Selected: false, AddedOn.Hour: 9 });
+    Check("Restart: loyalty ranges", StoreData.InvoiceRangesOf(Row(fresh, "loyalty_probe", "Name", "PROBE")).SequenceEqual([(0m, 0.01m), (1000m, 0.02m)]));
+
+    // A row written before E-132 holds the type name in place of the list.
+    store.AddRow("category_trees", ("Name", lost), ("Order", new List<string>().ToString() ?? ""));
+    store.PersistTables("category_trees");
+    fresh = Load();
+    Check("Restart: a list lost by an older version is empty", Row(fresh, "category_trees", "Name", lost).Raw("Order") is List<string> { Count: 0 }
+        && fresh.CategoryTreeOrder(lost).Count == 3);
+    var listRefused = false;
+    store.AddRow("loyalty_probe", ("Name", "PROBE 2"), ("Unknown", new List<int> { 1 }));
+    try { store.PersistTables("loyalty_probe"); } catch (InvalidOperationException) { listRefused = true; }
+    Check("A list with no stored form is refused, not written as text", listRefused && Load().Table("loyalty_probe").Count == 1);
+    foreach (var t in tables) store.Table(t).RemoveAll(r => r.Text(t == "purchase_orders" ? "PONumber" : t == "collections" ? "CollectionName" : "Name").StartsWith("PROBE"));
+    store.PersistTables(tables);
+}
+
 Console.WriteLine(failures == 0 ? "ALL PASS" : $"{failures} FAILED");
 return failures == 0 ? 0 : 1;

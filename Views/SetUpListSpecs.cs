@@ -278,7 +278,9 @@ public static class SetUpListSpecs
             .Tile("link:View Request", "View the request", needsRow: true, run: (v, r) => v.ShowForm(r!, readOnly: true))
             .Tile("link:Delete Request", "Delete the request", needsRow: true, run: (v, r) =>
             {
-                if (MessageWindow.Confirm(v.Owner, "Delete Request", "Delete this access request?")) v.Store.Table("access_requests").Remove(r!);
+                if (!MessageWindow.Confirm(v.Owner, "Delete Request", "Delete this access request?")) return;
+                v.Store.Table("access_requests").Remove(r!);
+                v.Store.PersistTables("access_requests");
             });
         foreach (var status in new[] { "Show All", "Pending", "Approved", "Rejected", "Cancelled", "Invalid" })
             s.Radio(status, status == "Show All" ? null : r => r.Text("Status") == status, status == "Pending");
@@ -382,7 +384,9 @@ public static class SetUpListSpecs
         s.Tile("sim_delete", "Delete Event Log (Delete)", TileAction.Delete, true)
             .Tile("rp_deactivate", "Delete All Event Logs", run: (v, _) =>
             {
-                if (MessageWindow.Confirm(v.Owner, "Event Logs", "Delete all event logs?")) v.Store.Table("event_logs").Clear();
+                if (!MessageWindow.Confirm(v.Owner, "Event Logs", "Delete all event logs?")) return;
+                v.Store.Table("event_logs").Clear();
+                v.Store.PersistTables("event_logs");
             })
             .Tile("rp_excel", "Export Event Logs").Tile("rp_preview_print", "Print Event Logs");
         s.Col("Event Date", "EventDate", format: DT).Col("Event Code", "EventCode").Col("Event Name", "EventName").Col("Narration", "Narration")

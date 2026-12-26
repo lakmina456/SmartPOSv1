@@ -152,6 +152,7 @@ public sealed class DocumentNoteManagerWindow : DialogBase
             _store.Table(Table).Add(row);
         }
         row["NoteText"] = prompt.Value;
+        _store.PersistTables(Table);
         Filter();
         _grid.SelectedItem = row;
         _grid.ScrollIntoView(row);
@@ -165,6 +166,7 @@ public sealed class DocumentNoteManagerWindow : DialogBase
         if (Selected is not { } row) return;
         if (!MessageWindow.Confirm(this, "Delete Document Note", "Do you want to delete the selected note?")) return;
         _store.Table(Table).Remove(row);
+        _store.PersistTables(Table);
         Filter();
     }
 

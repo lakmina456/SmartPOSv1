@@ -1,4 +1,6 @@
+using System.Collections;
 using System.Globalization;
+using System.Text.Json;
 using System.Xml.Linq;
 using SmartPOSv1.Models;
 using SmartPOSv1.Services;
@@ -331,6 +333,30 @@ public sealed class SetupMiscRepository(IDbConnectionFactory factory) : ISetupMi
         }
     }
 
+    /// <summary>The lists a Set-Up row can hold. They are stored as JSON under these kinds.</summary>
+    private static readonly Dictionary<string, Type> ListKinds = new()
+    {
+        ["names"] = typeof(List<string>),
+        ["lines"] = typeof(List<DocLine>),
+        ["polines"] = typeof(List<PoLine>),
+        ["ranges"] = typeof(List<(decimal, decimal)>),
+        ["prices"] = typeof(Dictionary<string, decimal>),
+    };
+
+    private static readonly JsonSerializerOptions ListOptions = new() { IncludeFields = true, IgnoreReadOnlyProperties = true };
+
+    private static (string Kind, string Text) ListToText(string key, object list)
+    {
+        var kind = ListKinds.FirstOrDefault(k => k.Value == list.GetType()).Key
+            ?? throw new NotSupportedException($"Set-Up field {key} holds a {list.GetType()}, which has no stored form.");
+        return (kind, JsonSerializer.Serialize(list, list.GetType(), ListOptions));
+    }
+
+    /// <summary>Until E-132 a list was stored as the name of its type and its content was lost: such a field is an empty list.</summary>
+    private static object TextOrLostList(string text) =>
+        text.StartsWith("System.Collections.Generic.", StringComparison.Ordinal) && ListKinds.Values.FirstOrDefault(t => t.ToString() == text) is { } type
+            ? Activator.CreateInstance(type)! : text;
+
     internal static string ToXml(SetUpRecord row)
     {
         var fields = new List<XElement>();
@@ -346,6 +372,8 @@ public sealed class SetupMiscRepository(IDbConnectionFactory factory) : ISetupMi
                 int i => ("n", i.ToString(CultureInfo.InvariantCulture)),
                 long l => ("n", l.ToString(CultureInfo.InvariantCulture)),
                 double x => ("n", Convert.ToDecimal(x).ToString(CultureInfo.InvariantCulture)),
+                string s => ("s", s),
+                IEnumerable list => ListToText(key, list),
                 _ => ("s", raw.ToString() ?? ""),
             };
             fields.Add(new XElement("F", new XAttribute("K", key), new XAttribute("T", kind), text));
@@ -370,7 +398,8 @@ public sealed class SetupMiscRepository(IDbConnectionFactory factory) : ISetupMi
                 "b" => text.Equals("true", StringComparison.OrdinalIgnoreCase),
                 "n" when decimal.TryParse(text, NumberStyles.Number, CultureInfo.InvariantCulture, out var n) => n,
                 "d" when DateTime.TryParse(text, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out var d) => d,
-                _ => text,
+                _ when ListKinds.TryGetValue(kind, out var type) => JsonSerializer.Deserialize(text, type, ListOptions),
+                _ => TextOrLostList(text),
             };
             row[key] = value;
         }

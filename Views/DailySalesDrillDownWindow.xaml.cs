@@ -34,6 +34,7 @@ public partial class DailySalesDrillDownWindow : DialogBase
     private IReadOnlyList<StoreData.ItemSalesRow> _sales = [];
     private List<SalesDrillRow> _rows = [];
     private string _search = "";
+    private string _tree = "Default";
 
     public DailySalesDrillDownWindow(StoreData store, CashRegisterInfo? register, string location, DateTime from, DateTime to)
     {
@@ -55,8 +56,8 @@ public partial class DailySalesDrillDownWindow : DialogBase
         _location.Text = location.Length > 0 ? location : store.Locations.FirstOrDefault()?.ShopName ?? "";
         FromDate.SelectedDate = from;
         ToDate.SelectedDate = to;
-        // White like the reference; SmartPOS has one tree, so the text always stays "Default".
-        TreeBox.TextChanged += (_, _) => TreeBox.Text = "Default";
+        // White like the reference; the text always names the picked tree.
+        TreeBox.TextChanged += (_, _) => TreeBox.Text = _tree;
         PreviewKeyDown += Window_PreviewKeyDown;
         RecordsText.Text = "Total Records : 0";
         LoadSales();
@@ -65,7 +66,7 @@ public partial class DailySalesDrillDownWindow : DialogBase
 
     private SalesDrillRow? Selected => DrillGrid.SelectedItem as SalesDrillRow;
 
-    private DrillNode Node => DrillTree.Picked(CategoryTree);
+    private DrillNode Node => DrillTree.Picked(CategoryTree)!;
 
     protected override void Accept() => DialogResult = true;
 
@@ -86,14 +87,14 @@ public partial class DailySalesDrillDownWindow : DialogBase
     /// <summary>Every category of the catalogue (sold or not, as in the original), its brands and their types.</summary>
     private void BuildTree()
     {
-        DrillTree.Fill(CategoryTree, _store.Catalog.All());
+        DrillTree.Fill(CategoryTree, _store.Catalog.All(), _store.CategoryTreeOrder(_tree));
         Reload();
     }
 
-    private static SalesDrillRow Sum(string name, DrillNode node, IEnumerable<StoreData.ItemSalesRow> rows)
+    private static SalesDrillRow Sum(string name, IEnumerable<StoreData.ItemSalesRow> rows)
     {
         var list = rows.ToList();
-        return new(name, list.Count > 0 ? list[0].Category : node.Category, list.Sum(r => r.SalesQuantity), list.Sum(r => r.SalesAmount),
+        return new(name, list[0].Category, list.Sum(r => r.SalesQuantity), list.Sum(r => r.SalesAmount),
             list.Sum(r => r.ReturnQuantity), list.Sum(r => r.ReturnAmount), null);
     }
 
@@ -112,7 +113,7 @@ public partial class DailySalesDrillDownWindow : DialogBase
     private void Reload()
     {
         var node = Node;
-        var under = _sales.Where(s => node.Holds(s.Category, s.Brand, s.ItemType)).ToList();
+        var under = _sales.Where(s => node.Holds(s.Item)).ToList();
         AutoColumn[] columns;
         var leaf = false;
         if (ItemsRadio.IsChecked == true)
@@ -126,12 +127,12 @@ public partial class DailySalesDrillDownWindow : DialogBase
             leaf = node.IsLeaf;
             columns = [new(node.NextHeader, "Name",
                 Sorted: System.ComponentModel.ListSortDirection.Ascending), .. Numbers];
-            _rows = leaf ? [] : under.GroupBy(s => node.GroupOf(s.Category, s.Brand, s.ItemType)).Select(g => Sum(g.Key, node, g)).OrderBy(r => r.Name).ToList();
+            _rows = leaf ? [] : under.GroupBy(s => node.GroupOf(s.Item)).Select(g => Sum(g.Key, g)).OrderBy(r => r.Name).ToList();
         }
         if (_search.Length > 0) _rows = _rows.Where(r => $"{r.Name} {r.Barcode} {r.SearchCode}".Contains(_search, StringComparison.OrdinalIgnoreCase)).ToList();
         _auto.Show(columns, _rows, keepWidths: _widths);
         DrillGrid.SelectedItem = _rows.FirstOrDefault();
-        PathText.Text = GridAutoSize.AsLabel(string.Join(" > ", new[] { node.Category, node.Brand, node.Type }.Where(p => p.Length > 0)));
+        PathText.Text = GridAutoSize.AsLabel(string.Join(" > ", node.Path));
         TotalText.Text = Format(_rows.Sum(r => r.TotalAmount));
         // Live original: under a type there is no next level; the grid empties and the count is not refreshed.
         if (!leaf) RecordsText.Text = $"Total Records : {_rows.Count}";
@@ -148,8 +149,8 @@ public partial class DailySalesDrillDownWindow : DialogBase
 
     private void DrillGrid_SelectionChanged(object sender, SelectionChangedEventArgs e) => UpdateTiles();
 
-    private void TreePick_Click(object sender, RoutedEventArgs e) =>
-        MessageWindow.ShowInfo(this, "Category Tree", "SmartPOS has one category tree, Default. Other category trees are not built yet.");
+    /// <summary>Another tree shows from Apply on.</summary>
+    private void TreePick_Click(object sender, RoutedEventArgs e) => TreeBox.Text = _tree = CategoryTreeWindow.Pick(this, _store) ?? _tree;
 
     private void Apply_Click(object sender, RoutedEventArgs e) => BuildTree();
 

@@ -953,7 +953,7 @@ public sealed class CategoryTreeWindow : DialogBase
         Width = 830; Height = 464;
         SizeToContent = SizeToContent.Manual;
         ResizeMode = ResizeMode.CanResize;
-        if (store.Table(Table).Count == 0) store.AddRow(Table, ("Name", "Default"), ("IsUsedForEShop", false), ("Order", new List<string> { "Category", "Brand", "Type" }));
+        if (store.Table(Table).Count == 0) store.AddRow(Table, ("Name", "Default"), ("IsUsedForEShop", false), ("Order", store.CategoryTreeOrder("Default").ToList()));
 
         var tools = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(2) };
         tools.Children.Add(FormBits.Tile("im_add", "Add Category Tree", (_, _) => EditTree(null)));
@@ -1002,7 +1002,7 @@ public sealed class CategoryTreeWindow : DialogBase
 
     private void ShowTree()
     {
-        _order = Tree?.Raw("Order") is List<string> order ? [.. order] : [];
+        _order = [.. Tree?.List("Order") ?? []];
         ShowOrder();
     }
 
@@ -1033,17 +1033,19 @@ public sealed class CategoryTreeWindow : DialogBase
         if (Tree is not { } tree) return;
         if (_order.Count == 0) { MessageWindow.ShowInfo(this, "Error", "Select at least one field for the tree."); return; }
         tree["Order"] = new List<string>(_order);
-        MessageWindow.ShowInfo(this, "Information", $"The order of \"{tree.Text("Name")}\" is saved: {string.Join(" > ", _order)}.");
+        _store.PersistTables(Table);
+        MessageWindow.ShowInfo(this, "Information", "Saved successfully.");
     }
 
     private void EditTree(SetUpRecord? tree)
     {
         var form = new DetailFormWindow(tree is null ? "Add Category Tree" : "Rename Category Tree",
-            [new DetailSection(null, 0, new DetailField("name", "Name", tree?.Text("Name") ?? "") { Required = true })],
+            [new DetailSection(null, 0, new DetailField("name", "Category Tree Name", tree?.Text("Name") ?? "") { Required = true })],
             validate: f => _store.Table(Table).Any(r => r != tree && string.Equals(r.Text("Name"), f.Text("name"), StringComparison.OrdinalIgnoreCase)) ? "A tree with this name already exists." : null) { Owner = this };
         if (form.ShowDialog() != true) return;
-        if (tree is null) tree = _store.AddRow(Table, ("Name", form.Text("name")), ("IsUsedForEShop", false), ("Order", new List<string> { "Category" }));
+        if (tree is null) tree = _store.AddRow(Table, ("Name", form.Text("name")), ("IsUsedForEShop", false), ("Order", new List<string>()));
         else tree["Name"] = form.Text("name");
+        _store.PersistTables(Table);
         _trees.Show(_store.Table(Table), r => ((SetUpRecord)r).Text("Name"));
         _trees.Grid.SelectedItem = tree;
     }
@@ -1054,6 +1056,7 @@ public sealed class CategoryTreeWindow : DialogBase
         if (tree.Flag("IsUsedForEShop")) { MessageWindow.ShowInfo(this, "Error", "This tree is used for the eShop. Use another tree for the eShop first."); return; }
         if (!MessageWindow.Confirm(this, "Delete Category Tree", $"Delete the tree \"{tree.Text("Name")}\"?")) return;
         _store.Table(Table).Remove(tree);
+        _store.PersistTables(Table);
         _trees.Show(_store.Table(Table), r => ((SetUpRecord)r).Text("Name"));
     }
 
@@ -1061,8 +1064,16 @@ public sealed class CategoryTreeWindow : DialogBase
     {
         if (Tree is not { } tree) return;
         foreach (var r in _store.Table(Table)) r["IsUsedForEShop"] = r == tree;
+        _store.PersistTables(Table);
         _trees.Show(_store.Table(Table), r => ((SetUpRecord)r).Text("Name"));
         _trees.Grid.SelectedItem = tree;
+    }
+
+    /// <summary>The "..." beside a Select Category Tree box: the name of the picked tree, or null when cancelled.</summary>
+    public static string? Pick(Window? owner, StoreData store)
+    {
+        var picker = new CategoryTreeWindow(store, isPicker: true) { Owner = owner };
+        return picker.ShowDialog() == true ? picker.PickedTree : null;
     }
 
     /// <summary>Picker mode: the tree picked with OK, and its field order (for example Category > Brand > Type).</summary>
@@ -1074,7 +1085,7 @@ public sealed class CategoryTreeWindow : DialogBase
         if (!_isPicker) { Save(); return; }
         if (Tree is not { } tree) { MessageWindow.ShowInfo(this, "Information", "Please select a category tree."); return; }
         PickedTree = tree.Text("Name");
-        PickedOrder = tree.Raw("Order") is List<string> order ? [.. order] : ["Category"];
+        PickedOrder = _store.CategoryTreeOrder(PickedTree);
         DialogResult = true;
     }
 }

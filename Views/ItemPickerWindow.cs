@@ -278,8 +278,7 @@ public sealed class ItemPickerWindow : DialogBase
     /// <summary>"..." beside Select Category Tree: the Category Tree Manager as a picker.</summary>
     private void PickCategoryTree()
     {
-        var picker = new CategoryTreeWindow(_store, isPicker: true) { Owner = this };
-        if (picker.ShowDialog() == true && picker.PickedTree is { } tree) _treeBox.Text = tree;
+        if (CategoryTreeWindow.Pick(this, _store) is { } tree) _treeBox.Text = tree;
     }
 
     private void ToggleFilterPanel() =>

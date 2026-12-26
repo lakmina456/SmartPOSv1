@@ -30,7 +30,16 @@ public sealed class SetUpRecord
         DateTime d => d.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture),
         decimal m => m.ToString("0.##", CultureInfo.CurrentCulture),
         bool b => b ? "Yes" : "No",
+        IEnumerable<string> list => string.Join(", ", list),
         var o => o.ToString() ?? "",
+    };
+
+    /// <summary>Names kept as a list, or as text with commas between them.</summary>
+    public IReadOnlyList<string> List(string key) => Raw(key) switch
+    {
+        IEnumerable<string> list => list.ToList(),
+        string text => text.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries),
+        _ => [],
     };
 
     public decimal Number(string key) => Raw(key) switch
@@ -58,6 +67,24 @@ public sealed class SetUpRecord
         _values.Clear();
         foreach (var (k, v) in other._values) _values[k] = v;
     }
+}
+
+/// <summary>One line of a purchase order.</summary>
+public sealed class PoLine
+{
+    public int SNo { get; set; }
+    public required string ItemCode { get; init; }
+    public required string ItemName { get; init; }
+    public string Barcode { get; init; } = "";
+    public decimal PaidQty { get; set; } = 1;
+    public decimal FreeQty { get; set; }
+    public decimal TotalQty => PaidQty + FreeQty;
+    public decimal UnitPrice { get; set; }
+    public decimal DiscountPercent { get; set; }
+    public decimal TaxPercent { get; init; }
+    public decimal SubTotalBeforeTax => Math.Round(PaidQty * UnitPrice * (1 - DiscountPercent / 100m), 2);
+    public decimal TaxAmount => Math.Round(SubTotalBeforeTax * TaxPercent / 100m, 2);
+    public decimal SubTotal => SubTotalBeforeTax + TaxAmount;
 }
 
 /// <summary>A cheque received from a customer (Set-Up > Cheques, 17_SetUp_Page2/0142).</summary>

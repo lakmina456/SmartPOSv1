@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using SmartPOSv1.Models;
+using SmartPOSv1.Services;
 
 namespace SmartPOSv1.Views;
 
@@ -14,35 +15,38 @@ namespace SmartPOSv1.Views;
 /// </summary>
 public partial class QuantityDrillDownWindow : DialogBase
 {
+    private readonly StoreData _store;
     private readonly IReadOnlyList<InvoiceLine> _lines;
+    private string _tree = "Default";
     private List<DrillRow> _rows = [];
     private string _search = "";
 
-    public QuantityDrillDownWindow(IReadOnlyList<InvoiceLine> lines)
+    public QuantityDrillDownWindow(StoreData store, IReadOnlyList<InvoiceLine> lines)
     {
         InitializeComponent();
+        _store = store;
         _lines = lines;
         BuildTree();
-        // The reference's box is white (not the grey read-only look). SmartPOS has one tree, so the text always stays "Default".
-        TreeBox.TextChanged += (_, _) => TreeBox.Text = "Default";
+        // The reference's box is white (not the grey read-only look). The text always names the picked tree.
+        TreeBox.TextChanged += (_, _) => TreeBox.Text = _tree;
         PreviewKeyDown += Window_PreviewKeyDown;
         Loaded += (_, _) => FocusGrid(DrillGrid);
     }
 
     private DrillRow? Selected => DrillGrid.SelectedItem as DrillRow;
-    private DrillNode Node => DrillTree.Picked(CategoryTree);
+    private DrillNode Node => DrillTree.Picked(CategoryTree)!;
 
     protected override void Accept() => DialogResult = true;
 
-    private void BuildTree() => DrillTree.Fill(CategoryTree, _lines.Select(l => l.Product));
+    private void BuildTree() => DrillTree.Fill(CategoryTree, _lines.Select(l => l.Product), _store.CategoryTreeOrder(_tree));
 
     private void CategoryTree_SelectedItemChanged(object sender, RoutedPropertyChangedEventArgs<object> e)
     {
         if (CategoryTree.SelectedItem is not null) Reload();
     }
 
-    private void TreePick_Click(object sender, RoutedEventArgs e) =>
-        MessageWindow.ShowInfo(this, "Category Tree", "SmartPOS has one category tree, Default. Other category trees are not built yet.");
+    /// <summary>Another tree shows from Apply on.</summary>
+    private void TreePick_Click(object sender, RoutedEventArgs e) => TreeBox.Text = _tree = CategoryTreeWindow.Pick(this, _store) ?? _tree;
 
     private void Apply_Click(object sender, RoutedEventArgs e) => BuildTree();
 

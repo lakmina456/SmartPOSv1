@@ -379,7 +379,7 @@ public partial class ItemManagerView : UserControl, ISetUpPage
         var rows = _context.Store.Table("collections")
             .Where(r => r.Text("ObjectType") != "Customer")
             .Select(r => new CollectionRow(r.Text("CollectionName"), r.Text("Description"), r.Number("DisplayIndex"),
-                r.Raw("Members") is List<string> members ? members.ToHashSet() : []))
+                r.List("Members").ToHashSet()))
             .Where(r => key.Length == 0 || r.Name.Contains(key, StringComparison.OrdinalIgnoreCase) || r.Description.Contains(key, StringComparison.OrdinalIgnoreCase))
             .OrderBy(r => r.Name, StringComparer.OrdinalIgnoreCase)
             .ToList();

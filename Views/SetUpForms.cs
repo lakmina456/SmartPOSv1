@@ -69,24 +69,6 @@ internal static class FormBits
     public static Hyperlink Link(string text) => new(new Run(text));
 }
 
-/// <summary>One line of a purchase order.</summary>
-public sealed class PoLine
-{
-    public int SNo { get; set; }
-    public required string ItemCode { get; init; }
-    public required string ItemName { get; init; }
-    public string Barcode { get; init; } = "";
-    public decimal PaidQty { get; set; } = 1;
-    public decimal FreeQty { get; set; }
-    public decimal TotalQty => PaidQty + FreeQty;
-    public decimal UnitPrice { get; set; }
-    public decimal DiscountPercent { get; set; }
-    public decimal TaxPercent { get; init; }
-    public decimal SubTotalBeforeTax => Math.Round(PaidQty * UnitPrice * (1 - DiscountPercent / 100m), 2);
-    public decimal TaxAmount => Math.Round(SubTotalBeforeTax * TaxPercent / 100m, 2);
-    public decimal SubTotal => SubTotalBeforeTax + TaxAmount;
-}
-
 /// <summary>
 /// New General PO (17_SetUp_Page2/0153): business location, delivery date, PO number and date, supplier with email and
 /// number, Deliver To, the two send checks (greyed until the supplier has an email / number, as the reference), the
@@ -392,7 +374,7 @@ public sealed class OfferWindow : DialogBase
         _readOnly = readOnly;
         Title = record.Text("OfferName").Length == 0 && !readOnly ? "Add New Offer" : readOnly ? "View Offer" : "Edit Offer";
         Width = 760; SizeToContent = SizeToContent.Height; ResizeMode = ResizeMode.NoResize; FontSize = 11;
-        _groups = (record.Raw("CustomerGroups") as IEnumerable<string>)?.ToList() ?? [];
+        _groups = record.List("CustomerGroups").ToList();
 
         _type = FormBits.Box(260, record.Text("OfferType"), readOnly: true);
         _name = FormBits.Box(260, record.Text("OfferName"));
@@ -432,7 +414,7 @@ public sealed class OfferWindow : DialogBase
         var repeatLine = FormBits.Line(FormBits.Label("", 110), _repeated, dayBox);
         main.Children.Add(repeatLine);
 
-        var savedLocations = (record.Raw("Locations") as IEnumerable<string>)?.ToList() ?? [];
+        var savedLocations = record.List("Locations");
         _allLocations = new RadioButton { Content = "Applicable To All Business Locations", IsChecked = savedLocations.Count == 0, Margin = new Thickness(4, 2, 0, 2) };
         _someLocations = new RadioButton { Content = "Applicable Only For Selected Business Locations", IsChecked = savedLocations.Count > 0, Margin = new Thickness(4, 2, 0, 2) };
         _locations = new ListBox { Height = 70, Margin = new Thickness(4) };

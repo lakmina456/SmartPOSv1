@@ -27,6 +27,16 @@ public sealed record Product(
     /// <summary>Pack shot shown in Pictorial Billing and Item Manager (drawn by Assets/Toolbar/make_icons.py), or the picked file.</summary>
     public string PicturePath => PictureFile ?? (HasPicture ? $"/Assets/Products/{Code}.png" : "/Assets/Products/no_image.png");
 
+    /// <summary>The item's value for a field of a category tree (Category Tree Manager's Available Fields).</summary>
+    public string TreeField(string field) => field switch
+    {
+        "Brand" => Brand,
+        "Type" => ItemType,
+        "Unit" => Unit,
+        "Supplier" => PreferredSupplier,
+        _ => Category,
+    };
+
     // ---- Item master fields (Set-Up > Items, 07_Items/0054) ----
 
     /// <summary>

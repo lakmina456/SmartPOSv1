@@ -610,6 +610,7 @@ public sealed class CollectionsView : RecordManagerView
         record["IsQuickCollection"] = form.Checked("quick");
         record["Description"] = form.Text("desc");
         if (isNew) Store.Table(Table).Add(record);
+        Store.PersistTables(Table);
         Reload();
         SelectWhere(o => o == record);
     }
@@ -621,6 +622,7 @@ public sealed class CollectionsView : RecordManagerView
         var r = (SetUpRecord)row;
         if (!MessageWindow.Confirm(Owner, "Delete Collection", $"Delete the collection \"{r.Text("CollectionName")}\"?")) return;
         Store.Table(Table).Remove(r);
+        Store.PersistTables(Table);
         Reload();
     }
 
@@ -633,6 +635,7 @@ public sealed class CollectionsView : RecordManagerView
         copy["CollectionName"] = name;
         copy["Members"] = new List<string>(Members(source));
         Store.Table(Table).Add(copy);
+        Store.PersistTables(Table);
         Reload();
         SelectWhere(o => o == copy);
     }
@@ -664,6 +667,7 @@ public sealed class CollectionsView : RecordManagerView
         var picker = new PickerWindow($"Add To {r.Text("CollectionName")}", columns, rows, nameOf, null) { Owner = Owner };
         if (picker.ShowDialog() != true || picker.SelectedName is not { Length: > 0 } picked) return;
         members.Add(picked);
+        Store.PersistTables(Table);
         MessageWindow.ShowInfo(Owner, "Information", $"Added. The collection now holds {members.Count} object(s).");
     }
 
@@ -814,11 +818,15 @@ public sealed class PriceListsView : RecordManagerView
         list["MarginPercent"] = form["margin"].Number;
         list["CustomerGroup"] = form.Text("group");
         if (isNew) Store.Table(Table).Add(list);
+        Store.PersistTables(Table);
         // The bill prices a customer of the group with the group's discount (BillingViewModel), so the list's margin
         // becomes that discount.
         var index = Store.CustomerGroups.FindIndex(g => g.Name == form.Text("group"));
         if (index >= 0 && form.Checked("fixed"))
+        {
             Store.CustomerGroups[index] = Store.CustomerGroups[index] with { PriceDiscountPercent = form["margin"].Number };
+            Store.PersistCustomerGroups();
+        }
         ShowLists();
         _lists.Grid.SelectedItem = list;
     }
@@ -828,6 +836,7 @@ public sealed class PriceListsView : RecordManagerView
         if (List is not { } list) return;
         if (!MessageWindow.Confirm(Owner, "Delete Price List", $"Delete the price list \"{list.Text("Name")}\"?")) return;
         Store.Table(Table).Remove(list);
+        Store.PersistTables(Table);
         ShowLists();
     }
 
@@ -850,6 +859,7 @@ public sealed class PriceListsView : RecordManagerView
         ], validate: f => f["price"].Number <= 0 ? "Sales Price With Tax must be more than 0." : null) { Owner = Owner };
         if (form.ShowDialog() != true) return;
         prices[item.Code] = form["price"].Number;
+        Store.PersistTables(Table);
         Reload();
         SelectWhere(o => ((PriceListItemRow)o).Item == item);
     }
@@ -863,6 +873,7 @@ public sealed class PriceListsView : RecordManagerView
             return;
         }
         Prices(list).Remove(((PriceListItemRow)row).Item.Code);
+        Store.PersistTables(Table);
         Reload();
     }
 
@@ -1058,6 +1069,7 @@ public sealed class GraphManagerView : RecordManagerView
             if (GroupRows.All(r => r.Text("Name") != name)) Store.AddRow("graph_groups", ("Name", name));
             foreach (var g in Store.Graphs.Where(g => g.Group == current)) g.Group = name;
         }
+        Store.PersistSetupMisc();
         LoadTree(name);
     }
 
@@ -1071,6 +1083,7 @@ public sealed class GraphManagerView : RecordManagerView
             return;
         }
         GroupRows.RemoveAll(r => r.Text("Name") == group);
+        Store.PersistTables("graph_groups");
         LoadTree();
     }
 }

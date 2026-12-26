@@ -314,12 +314,7 @@ public sealed partial class StoreData
         setting.Raw("FlatRanges") as List<(decimal, decimal)> ?? [];
 
     /// <summary>Customer groups of a loyalty setting or penalty: a list, or one or more names typed with commas.</summary>
-    public static IReadOnlyList<string> GroupsOf(SetUpRecord setting) => setting.Raw("CustomerGroups") switch
-    {
-        List<string> list => list,
-        string text when text.Trim().Length > 0 => text.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries),
-        _ => [],
-    };
+    public static IReadOnlyList<string> GroupsOf(SetUpRecord setting) => setting.List("CustomerGroups");
 
     // ================= Billing API: round off =================
 

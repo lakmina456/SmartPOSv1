@@ -155,13 +155,7 @@ public partial class PictorialBillingWindow : Window
         _vm.Products.Where(p => Enumerable.Range(0, Math.Min(_level, _levelValues.Count))
             .All(i => string.Equals(FieldOf(p, _order[i]), _levelValues[i], StringComparison.OrdinalIgnoreCase)));
 
-    private static string FieldOf(Product p, string field) => field switch
-    {
-        "Brand" => p.Brand,
-        "Type" => p.ItemType,
-        "Unit" => p.Unit,
-        _ => p.Category,
-    };
+    private static string FieldOf(Product p, string field) => p.TreeField(field);
 
     private void FillFilterList()
     {
@@ -204,7 +198,6 @@ public partial class PictorialBillingWindow : Window
     private void ApplyTree_Click(object sender, RoutedEventArgs e)
     {
         _order = _vm.CategoryTreeOrder(TreeBox.Text);
-        if (_order.Count == 0) _order = ["Category"];
         _levelValues.Clear();
         _level = 0;
         foreach (var o in _filterOptions) o.IsChecked = false;
