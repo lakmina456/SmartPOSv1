@@ -81,6 +81,36 @@ public sealed class InvoiceLine : ObservableObject
     /// <summary>Tax percent this line is worked out with.</summary>
     public decimal TaxRate => _taxRateOverride ?? Product.TaxRate;
 
+    private string? _taxNameOverride;
+
+    /// <summary>The tax picked for this line by Change Sales Tax, or null for the item's own.</summary>
+    public string? TaxNameOverride
+    {
+        get => _taxNameOverride;
+        set { if (SetProperty(ref _taxNameOverride, value)) OnAmountsChanged(); }
+    }
+
+    public string TaxName => _taxNameOverride ?? Product.TaxName;
+
+    /// <summary>Tax Percent cell: "***" for a tax of more than one part.</summary>
+    public string TaxPercentText => TaxBreakdown().Count > 1 ? "***" : TaxRate.ToString("0.##");
+
+    /// <summary>The price that keeps the price before tax at another tax percent.</summary>
+    public decimal PriceWithRate(decimal rate) => Math.Round(BasePrice * (1 + rate / 100m), 2, MidpointRounding.AwayFromZero);
+
+    /// <summary>
+    /// Taxes this line, and only it, at another rate (Edit Tax, Change Sales Tax: tutorials D406, D171). The price
+    /// before tax stays, so the price moves. A name picks another tax definition.
+    /// </summary>
+    public void SetTax(decimal rate, string? name = null)
+    {
+        var price = PriceWithRate(rate);
+        if (name is not null) TaxNameOverride = name;
+        TaxRateOverride = rate;
+        UnitPrice = price;
+        if (Discount > GrossAmount) Discount = GrossAmount;
+    }
+
     public decimal GrossAmount => Quantity * UnitPrice;
     public decimal LineTotal => GrossAmount - Discount;
     public decimal BasePrice => RemoveTax(UnitPrice);
@@ -97,7 +127,14 @@ public sealed class InvoiceLine : ObservableObject
     public IReadOnlyList<TaxComponentLine> TaxBreakdown()
     {
         var parts = Product.TaxComponents;
-        if (_taxRateOverride is { } rate)
+        if (_taxNameOverride is { } picked)
+        {
+            var tax = TaxCatalog.Find(picked);
+            parts = tax is { IsStructure: true, Parts.Count: > 0, Percent: > 0 }
+                ? tax.Parts.Select(p => (p, Math.Round((TaxCatalog.Find(p)?.Percent ?? 0) * TaxRate / tax.Percent, 4))).ToList()
+                : [(picked, TaxRate)];
+        }
+        else if (_taxRateOverride is { } rate)
             parts = Product.TaxRate > 0 && parts.Count > 0
                 ? parts.Select(p => (p.Name, Math.Round(p.Percent * rate / Product.TaxRate, 4))).ToList()
                 : [(Product.SalesTaxName, rate)];
@@ -114,7 +151,7 @@ public sealed class InvoiceLine : ObservableObject
     }
 
     public InvoiceLine Clone() =>
-        new(Product, Quantity) { UnitPrice = UnitPrice, Mrp = Mrp, Discount = Discount, BatchNo = BatchNo, ExpiryDate = ExpiryDate, CatalogPrice = CatalogPrice, TaxRateOverride = TaxRateOverride, Denominations = Denominations, DiscountNote = DiscountNote };
+        new(Product, Quantity) { UnitPrice = UnitPrice, Mrp = Mrp, Discount = Discount, BatchNo = BatchNo, ExpiryDate = ExpiryDate, CatalogPrice = CatalogPrice, TaxRateOverride = TaxRateOverride, TaxNameOverride = TaxNameOverride, Denominations = Denominations, DiscountNote = DiscountNote };
 
     private decimal RemoveTax(decimal amountWithTax) => Math.Round(amountWithTax / (1 + TaxRate / 100m), 2);
 
@@ -126,5 +163,7 @@ public sealed class InvoiceLine : ObservableObject
         OnPropertyChanged(nameof(BaseTotal));
         OnPropertyChanged(nameof(TaxAmount));
         OnPropertyChanged(nameof(UnitTaxAmount));
+        OnPropertyChanged(nameof(TaxName));
+        OnPropertyChanged(nameof(TaxPercentText));
     }
 }

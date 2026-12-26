@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-27, E-161.
+Last updated: 2026-12-27, E-162.
 
 - **Edit Sales Invoice (E-158):** save an edited bill only through `StoreData.ReplaceInvoice`. A new action that saves the screen bill must call `RefusedWhileEditing` or handle `Editing`.
 - **Wave-1 rows:** being checked one by one since E-157; see the entries.
@@ -289,6 +289,26 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-162  2026-12-27  Claude Code (Sonnet 5.6)  Wave-1 rows: tax of a bill line; tool strip kept (D2-184/185/187/194)
+- **Done:** tutorials D406, D171, D188, D172. Two Manage Tool Strip buttons, "Edit Tax" and "Change Sales Tax" (not
+  on the default strip; icons `ts_edit_sales_tax` / `ts_change_sales_tax`). Edit Tax opens `Views/EditTaxWindow`
+  (percent or amount, the price before tax stays). Change Sales Tax opens the Tax Manager as "Invoice Tax Manager"
+  with Remove Tax and Apply To Selected Items / Complete Sales Invoice; the bill grid now allows Ctrl+click
+  (`SelectionMode="Extended"`, look unchanged). A change that would price a line above its MRP is refused.
+  `InvoiceLine.SetTax` / `TaxNameOverride` / `TaxName` hold it; migration `0030_line_tax_name.sql` adds `TaxName` to
+  InvoiceItems and SalesReturnItems. Sales return Change Sales Tax used to change only the price and kept the item's
+  tax percent; it now uses `SetTax`. Change Item Price used the item's percent, now the line's.
+- **Also:** the Manage Tool Strip layout was never saved (back to the default at each start). It is now kept per login
+  (setting `ui.toolstrip.<login>`).
+- **Both need** the right "Sales Invoice - Change Price" (our choice; the original's right is not known).
+- **Checked:** build 0/0. `tools/posting-probe` on a copy ALL PASS (885): price before tax kept; name and rate kept
+  with a held bill, the open bill and a sales return. On a copy, by UI Automation: a layout put in the setting loads;
+  Edit Tax 149.00 at 18% to 5% gives 132.58; Change Sales Tax CGST@14 on the whole bill gives 143.95; both windows
+  compared with the tutorial pictures.
+- **NOT checked:** Ctrl+click and Apply To Selected Items on screen; Remove Tax on screen; saving the layout from the
+  Manage Tool Strip window and loading it after a restart; the sales return buttons on screen; account entries of a
+  sale whose tax was changed to a tax with parts (the accounts read the line's tax name, not run with a structure).
 
 ### E-161  2026-12-27  Claude Code (Sonnet 5.6)  Wave-1 rows: price lists on the bill (D2-176, D2-177, D2-198)
 - **Done:** tutorials D127, D131, D446. Billing an item that a price list with typed prices and no customer group

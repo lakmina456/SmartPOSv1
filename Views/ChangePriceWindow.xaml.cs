@@ -25,7 +25,7 @@ public partial class ChangePriceWindow : DialogBase
         InitializeComponent();
         _line = line;
         _maxPrice = maxPrice;
-        _taxFactor = 1 + line.Product.TaxRate / 100m;
+        _taxFactor = 1 + line.TaxRate / 100m;
 
         CodeText.Text = line.Product.Code;
         NameText.Text = line.Product.Name;

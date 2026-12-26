@@ -105,7 +105,7 @@ public sealed class BillingViewModel : ObservableObject
         ShowShortcutsCommand = new RelayCommand(ShowShortcuts);
 
         _toolButtons = CreateToolButtons().ToDictionary(b => b.Id);
-        ApplyToolStrip(DefaultToolStrip);
+        ApplyToolStrip(SavedToolStrip());
         RestoreOpenBill();
     }
 
@@ -834,6 +834,55 @@ public sealed class BillingViewModel : ObservableObject
         RequestEntryFocus();
     }
 
+    /// <summary>The bill lines selected in the grid (Ctrl+click selects several). Set by the view.</summary>
+    public Func<IReadOnlyList<InvoiceLine>>? SelectedLinesSource { get; set; }
+
+    /// <summary>Edit Tax: another percent or amount of tax on the selected line, for this bill only (tutorial D406).</summary>
+    private void EditSalesTax()
+    {
+        if (!Allowed("Sales Invoice - Change Price")) return;
+        if (SelectedLine is not { } line)
+        {
+            Notify("There is no item to Edit Tax.");
+            return;
+        }
+        if (_dialogs.EditLineTax(line) is { } rate)
+        {
+            line.SetTax(rate);
+            RaiseTotalsChanged();
+            SetStatus($"{line.Product.Name}: tax set to {rate:0.##}% for this bill.");
+        }
+        RequestEntryFocus();
+    }
+
+    /// <summary>Change Sales Tax: another tax on the selected lines or the whole bill (tutorial D171).</summary>
+    private void ChangeSalesTax()
+    {
+        if (!Allowed("Sales Invoice - Change Price")) return;
+        if (!HasLines)
+        {
+            Notify("There is no item to Change Sales Tax.");
+            return;
+        }
+        var selected = SelectedLinesSource?.Invoke() is { Count: > 0 } picked ? picked : SelectedLine is { } one ? [one] : [];
+        if (_dialogs.PickInvoiceTax(_store) is not { } choice)
+        {
+            RequestEntryFocus();
+            return;
+        }
+        var lines = choice.WholeInvoice ? Lines.ToList() : selected.ToList();
+        // A dearer tax raises the price, which must stay within the MRP. Nothing is changed when one line cannot take it.
+        if (lines.FirstOrDefault(l => l.Mrp > 0 && l.PriceWithRate(choice.Tax.Percent) > l.Mrp) is { } over)
+        {
+            Notify($"{over.Product.Name}: the price with {choice.Tax.Name} would be more than its MRP {over.Mrp:N2}.");
+            return;
+        }
+        foreach (var line in lines) line.SetTax(choice.Tax.Percent, choice.Tax.Name);
+        RaiseTotalsChanged();
+        SetStatus($"Tax {choice.Tax.Name} applied to {lines.Count} item(s).");
+        RequestEntryFocus();
+    }
+
     private void AddSpotDiscount()
     {
         if (!Allowed("Sales Invoice - Spot Discount")) return;
@@ -1133,6 +1182,8 @@ public sealed class BillingViewModel : ObservableObject
             "simple_price" => ChangePriceCommand,
             "purchase_history" => when(ShowPurchasePriceCommand, () => HasLines),
             "tax_structure" => new RelayCommand(ShowTaxStructure),
+            "edit_sales_tax" => when(new RelayCommand(EditSalesTax), () => HasLines),
+            "change_sales_tax" => when(new RelayCommand(ChangeSalesTax), () => HasLines),
             "apply_coupon" => new RelayCommand(ApplyCoupon),
             "calculator" => new RelayCommand(() => RunWindowsTool("calc.exe", caption)),
             "on_screen_keyboard" => new RelayCommand(() => RunWindowsTool("osk.exe", caption)),
@@ -1271,12 +1322,20 @@ public sealed class BillingViewModel : ObservableObject
         }
     }
 
+    private string ToolStripKey => "ui.toolstrip." + LoginName;
+
+    private IReadOnlyList<string> SavedToolStrip() =>
+        _store.Settings.Get(ToolStripKey).Split(',', StringSplitOptions.RemoveEmptyEntries) is { Length: > 0 } saved ? saved : DefaultToolStrip;
+
     private void ManageToolStrip()
     {
         var layout = _dialogs.ManageToolStrip(ToolStrip.ToList(), AllToolButtons, DefaultToolStrip);
         if (layout is not null)
         {
             ApplyToolStrip(layout);
+            // Kept per login, so it comes back after a restart. A layout is not a store setting: no right is asked.
+            _store.Settings.Set(ToolStripKey, string.Join(',', layout));
+            TrySave(() => { _store.PersistSettings(); return layout; });
             SetStatus("Tool strip buttons updated.");
         }
         RequestEntryFocus();
@@ -1638,6 +1697,7 @@ public sealed class BillingViewModel : ObservableObject
     private void ApplyLogin(string login)
     {
         LoginName = login;
+        ApplyToolStrip(SavedToolStrip());   // each login keeps its own layout
         if (LoginService.AssociatedRegister(_store, login) is { } tied && tied != _register)
         {
             _register = tied;

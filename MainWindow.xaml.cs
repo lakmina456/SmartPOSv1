@@ -33,6 +33,7 @@ namespace SmartPOSv1
             _vm.SelectEntryTextRequested += (_, _) => Dispatcher.BeginInvoke(() => { BarcodeBox.Focus(); BarcodeBox.SelectAll(); });
             _vm.PropertyChanged += ViewModel_PropertyChanged;
             _vm.ScreenSettingsChanged += (_, _) => ApplyScreenSettings();
+            _vm.SelectedLinesSource = () => InvoiceGrid.SelectedItems.OfType<Models.InvoiceLine>().ToList();
             DataContext = _vm;
             ApplyScreenSettings();
             Loaded += (_, _) => FocusEntry();

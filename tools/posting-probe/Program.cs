@@ -589,6 +589,19 @@ store.RemoveHeldInvoice(bill);
         && SmartPOSv1.Infrastructure.Data.Repositories.InvoiceRepository.ReadOpenBill(store.Catalog, SmartPOSv1.Infrastructure.Data.Repositories.InvoiceRepository.WriteOpenBill(new OpenBill([notedLine], "", "", "", null, null, "", 0)).Replace("\"DiscountNote\":\"Torn packet\"", "\"Old\":0")).Lines[0].DiscountNote == "");
     store.RemoveHeldInvoice(notedHeld);
 
+    // Edit Tax / Change Sales Tax (tutorials D406, D171): one line's tax, kept with the document (E-162).
+    var taxedLine = new InvoiceLine(store.Catalog.FindByCode("T00071")!, 2);
+    var beforeTaxPrice = taxedLine.BasePrice;
+    taxedLine.SetTax(5m, "VAT 5%");
+    Check("Line tax: the price before tax stays and the price moves", taxedLine.BasePrice == beforeTaxPrice && taxedLine.UnitPrice == Math.Round(beforeTaxPrice * 1.05m, 2) && taxedLine.TaxName == "VAT 5%");
+    var taxedHeld = store.HoldInvoice([taxedLine], "", "", drawer.Name, null);
+    var taxedBack = Load().HeldInvoices.Single(h => h.HoldKey == taxedHeld.HoldKey).Lines[0];
+    var taxedOpen = SmartPOSv1.Infrastructure.Data.Repositories.InvoiceRepository.ReadOpenBill(store.Catalog,
+        SmartPOSv1.Infrastructure.Data.Repositories.InvoiceRepository.WriteOpenBill(new OpenBill([taxedLine], "", "", "", null, null, "", 0))).Lines[0];
+    Check("Line tax: name and rate kept with a held bill and the open bill",
+        (taxedBack.TaxName, taxedBack.TaxRate, taxedBack.TaxAmount) == ("VAT 5%", 5m, taxedLine.TaxAmount) && (taxedOpen.TaxName, taxedOpen.TaxRate) == ("VAT 5%", 5m));
+    store.RemoveHeldInvoice(taxedHeld);
+
     // Price lists (tutorials D127, D131): typed prices for all groups are offered on the bill; a group's list applies by itself (E-161).
     var priced = store.Catalog.FindByCode("T00071")!;
     var everyone = new SmartPOSv1.Models.SetUpRecord("price_lists");
@@ -668,6 +681,14 @@ SalesReturnRecord Return(string refund, decimal quantity, bool withInvoice = tru
 foreach (var table in new[] { "SalesReturns", "SalesReturnItems", "StockTransactions", "InvoiceItems", "Customers", "CashRegisters" })
     MustRollBack("Sales return", store, table, () => Return("Return Cash", 1));
 MustRollBack("Sales return on a gift card", store, "CashRegisters", () => Return("Issue GiftCard", 1));
+var taxedReturnLine = new InvoiceLine(store.Catalog.FindByCode("T00071")!, 1);
+taxedReturnLine.SetTax(5m, "VAT 5%");
+var taxedReturn = store.SaveReturn(new SalesReturnRecord
+{
+    Number = store.PeekReturnNumber(store.Locations[0]), Date = DateTime.Now, Items = [new ReturnedItem(taxedReturnLine, -1)], RefundMode = "Return Cash",
+    CashRegister = drawer.Name, BusinessLocation = store.Locations[0].ShopName, Warehouse = store.DefaultWarehouseOf(store.Locations[0]).Name,
+}, drawer);
+Check("Sales return: the changed tax is kept with the return", Load().Returns.Single(r => r.Number == taxedReturn.Number).Items[0].Line is { TaxName: "VAT 5%", TaxRate: 5m });
 var (returnStock, returnCash) = (catalog.FindByCode("T00071")!.Stock, drawer.Cash);
 var cashReturn = Return("Return Cash", 1);
 Check("Sales return: stock up 1, cash down by the refund", catalog.FindByCode("T00071")!.Stock == returnStock + 1 && drawer.Cash == returnCash - cashReturn.ReturnAmount);

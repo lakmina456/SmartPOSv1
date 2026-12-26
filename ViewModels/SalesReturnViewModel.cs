@@ -647,19 +647,18 @@ public sealed class SalesReturnViewModel : ObservableObject
             _dialogs.ShowTaxManager(_store, isPicker: false);
             return;
         }
-        var tax = _dialogs.ShowTaxManager(_store, isPicker: true, SelectedLine.Line.Product.SalesTaxName);
+        var tax = _dialogs.ShowTaxManager(_store, isPicker: true, SelectedLine.Line.TaxNameOverride ?? SelectedLine.Line.Product.SalesTaxName);
         if (tax is null) return;
         // Apply chosen tax by keeping base price and rebuilding the tax-inclusive unit price.
         var line = SelectedLine.Line;
-        var basePrice = line.BasePrice;
-        var newPrice = Math.Round(basePrice * (1 + tax.Percent / 100m), 2, MidpointRounding.AwayFromZero);
+        var newPrice = line.PriceWithRate(tax.Percent);
         if (newPrice > SelectedLine.SoldPrice)
         {
             _dialogs.Info("Information",
                 $"{SelectedLine.ItemName}: refund with tax {tax.Name} would exceed the sold price {SelectedLine.SoldPrice:N2}.");
             return;
         }
-        line.UnitPrice = newPrice;
+        line.SetTax(tax.Percent, tax.Name);
         Info($"{SelectedLine.ItemName}: sales return tax set to {tax.Name} ({tax.Percent:0.##}%).");
         RaiseTotals();
     }

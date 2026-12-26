@@ -2331,6 +2331,8 @@ if __name__ == "__main__":
         tiles[f"{fid}.png"] = glyph_tile(colour, glyph, ink)
     for fid, _, colour, glyph in CATALOGUE:
         tiles[f"ts_{fid}.png"] = glyph_tile(colour, glyph)
+    tiles["ts_edit_sales_tax.png"] = percent_tile("#9FE0D4", "pencil")
+    tiles["ts_change_sales_tax.png"] = percent_tile("#F2A3C9", "return")
     for name, img in tiles.items():
         finish(img, name)
     products = os.path.join(OUT, "..", "Products")

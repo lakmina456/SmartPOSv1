@@ -22,10 +22,10 @@ public sealed class InvoiceDetailLine
     public string ItemName => Line.Product.Name;
     public decimal BasicPrice => Line.BasePrice;
     public decimal UnitTaxAmount => Line.UnitTaxAmount;
-    public string TaxType => Line.Product.TaxName;
+    public string TaxType => Line.TaxName;
 
     /// <summary>"***" when the tax has several components (CGST + SGST), as in the reference.</summary>
-    public string TaxPercent => Line.Product.HasCompositeTax ? "***" : Line.Product.TaxRate.ToString("0.00", CultureInfo.CurrentCulture);
+    public string TaxPercent => Line.TaxBreakdown().Count > 1 ? "***" : Line.TaxRate.ToString("0.00", CultureInfo.CurrentCulture);
 
     public decimal UnitPrice => Line.UnitPrice;
     public decimal Quantity => Line.Quantity;

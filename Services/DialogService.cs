@@ -302,6 +302,20 @@ public sealed class DialogService
         return ShowModal(dialog) == true ? dialog.Picked : null;
     }
 
+    /// <summary>Invoice Tax Manager (tutorial D171). Null when cancelled.</summary>
+    public (TaxDefinition Tax, bool WholeInvoice)? PickInvoiceTax(StoreData store)
+    {
+        var dialog = new TaxManagerWindow(store, isPicker: true, forInvoice: true);
+        return ShowModal(dialog) == true ? dialog.InvoiceChoice : null;
+    }
+
+    /// <summary>Edit Tax Definition for one bill line (tutorial D406): the new tax percent, or null when cancelled.</summary>
+    public decimal? EditLineTax(InvoiceLine line)
+    {
+        var dialog = new EditTaxWindow(line);
+        return ShowModal(dialog) == true ? dialog.Rate : null;
+    }
+
     /// <summary>Item Additional Price Manager: which price the item is billed at. Null when cancelled.</summary>
     public ItemPrice? PickPrice(Product product, IReadOnlyList<ItemPrice> prices)
     {

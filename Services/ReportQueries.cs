@@ -66,7 +66,7 @@ public static class ReportQueries
             ["TotalItemQty"] = invoice.QuantityTotal,
             ["ReceivedAmount"] = received,
             ["ChangeDue"] = invoice.ChangeDue,
-            ["TaxDetailString"] = string.Join(", ", invoice.Lines.GroupBy(l => l.Product.TaxName)
+            ["TaxDetailString"] = string.Join(", ", invoice.Lines.GroupBy(l => l.TaxName)
                 .Select(g => $"{g.Key} {g.Sum(l => l.TaxAmount):0.00}")),
         };
         var records = new List<IReadOnlyDictionary<string, object?>>();
@@ -90,7 +90,7 @@ public static class ReportQueries
                 ["ItemTotal"] = line.LineTotal,
                 ["ItemLevelDiscAmount"] = line.Discount,
                 ["VatAmount"] = line.TaxAmount,
-                ["TaxName"] = line.Product.TaxName,
+                ["TaxName"] = line.TaxName,
                 ["IsOfferItem"] = line.Discount > 0 ? 1 : 0,
                 ["ItemCreationDate"] = store.Catalog.FindByCode(line.Product.Code)?.CreatedOrder is { } order
                     ? invoice.SavedAt.Date.AddDays(-30 - order) : invoice.SavedAt.Date,
@@ -213,7 +213,7 @@ public static class ReportQueries
                 break;
             case "tax":
                 table = New("Tax Name", typeof(string), "Taxable Amount", typeof(decimal), "Tax Amount", typeof(decimal));
-                foreach (var g in lines.GroupBy(x => x.Line.Product.TaxName).OrderBy(g => g.Key))
+                foreach (var g in lines.GroupBy(x => x.Line.TaxName).OrderBy(g => g.Key))
                     table.Rows.Add(g.Key, g.Sum(x => x.Line.BaseTotal), g.Sum(x => x.Line.TaxAmount));
                 break;
             case "returns":

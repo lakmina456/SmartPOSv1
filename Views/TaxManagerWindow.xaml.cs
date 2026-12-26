@@ -17,13 +17,14 @@ public partial class TaxManagerWindow : DialogBase
     private readonly StoreData _store;
     private readonly ProductCatalog _catalog;
     private readonly bool _isPicker;
+    private readonly bool _forInvoice;
     private readonly AutoGrid _auto;
 
     /// <summary>Sized to their content; the first and last share the free room (0056).</summary>
     private static readonly AutoColumn[] Columns =
         [new("Tax Name", "Name", Fill: true), new("Tax Percent", "PercentText"), new("Is Tax Structure", "IsStructureText"), new("In State", "InState", Fill: true)];
 
-    public TaxManagerWindow(StoreData store, bool isPicker, string? current = null)
+    public TaxManagerWindow(StoreData store, bool isPicker, string? current = null, bool forInvoice = false)
     {
         InitializeComponent();
         _auto = new AutoGrid(TaxGrid);
@@ -31,6 +32,13 @@ public partial class TaxManagerWindow : DialogBase
         _catalog = store.Catalog;
         Access.HideDenied(this, store);
         _isPicker = isPicker;
+        _forInvoice = forInvoice;
+        if (forInvoice)
+        {
+            Title = "Invoice Tax Manager";
+            RemoveTaxBox.Visibility = InvoiceButtons.Visibility = Visibility.Visible;
+            OkButton.Visibility = Visibility.Collapsed;
+        }
         if (!isPicker)
         {
             OkButton.Visibility = Visibility.Collapsed;
@@ -42,8 +50,26 @@ public partial class TaxManagerWindow : DialogBase
 
     public TaxDefinition? SelectedTax => TaxGrid.SelectedItem as TaxDefinition;
 
+    /// <summary>Invoice Tax Manager: the tax to put on the bill (Exempt with Remove Tax) and whether on every line.</summary>
+    public (TaxDefinition Tax, bool WholeInvoice)? InvoiceChoice { get; private set; }
+
+    private void ApplySelected_Click(object sender, RoutedEventArgs e) => Apply(wholeInvoice: false);
+
+    private void ApplyAll_Click(object sender, RoutedEventArgs e) => Apply(wholeInvoice: true);
+
+    private void Apply(bool wholeInvoice)
+    {
+        var tax = RemoveTaxBox.IsChecked == true
+            ? TaxCatalog.Find("Exempt") ?? new TaxDefinition("Exempt", 0, false, 1, [])
+            : SelectedTax;
+        if (tax is null) return;
+        InvoiceChoice = (tax, wholeInvoice);
+        DialogResult = true;
+    }
+
     protected override void Accept()
     {
+        if (_forInvoice) { Apply(wholeInvoice: false); return; }
         if (!_isPicker) { DialogResult = true; return; }
         if (SelectedTax is not null) DialogResult = true;
     }

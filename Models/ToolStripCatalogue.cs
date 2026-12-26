@@ -25,6 +25,8 @@ public static class ToolStripCatalogue
         ("cheque_fa", "Issue Cheque FA Transaction"),
         ("simple_price", "Simple Change Price"),
         ("tax_structure", "Show Tax Structure Detail"),
+        ("edit_sales_tax", "Edit Tax"),
+        ("change_sales_tax", "Change Sales Tax"),
         ("purchase_history", "View Purchase Price History"),
         ("appointments", "Appointment Calendar"),
         ("licenses", "Additional Licenses"),

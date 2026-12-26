@@ -32,6 +32,9 @@
             </StackPanel>
         </DockPanel>
 
+        <!-- Invoice Tax Manager (tutorial D171) only. -->
+        <CheckBox x:Name="RemoveTaxBox" DockPanel.Dock="Top" Content="Remove Tax" Margin="6,6,0,0" Visibility="Collapsed"/>
+
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Right" Margin="2,6,2,6">
             <TextBox x:Name="SearchBox" Width="119" Height="20" VerticalContentAlignment="Center" KeyDown="SearchBox_KeyDown"/>
             <Button Content="Search" Style="{StaticResource WinButton}" Width="63" Height="20" Margin="4,0,0,0" Click="Search_Click"/>
@@ -43,6 +46,10 @@
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="0,0,2,0">
                 <Button x:Name="OkButton" Content="OK" Style="{StaticResource DialogButton}" MinWidth="79" Click="Accept_Click"/>
                 <Button x:Name="CancelButton" Content="Cancel" IsCancel="True" Style="{StaticResource DialogButton}" MinWidth="79"/>
+            </StackPanel>
+            <StackPanel x:Name="InvoiceButtons" Orientation="Horizontal" Visibility="Collapsed">
+                <Button Content="Apply To Selected Items" Style="{StaticResource DialogButton}" Click="ApplySelected_Click"/>
+                <Button Content="Apply To Complete Sales Invoice" Style="{StaticResource DialogButton}" Click="ApplyAll_Click"/>
             </StackPanel>
             <!-- The reference shows no record count in this window. -->
             <TextBlock/>

@@ -68,7 +68,7 @@ public sealed class SalesReturnRepository(IDbConnectionFactory factory) : ISales
         {
             cmd.CommandText = """
                 SELECT ReturnNumber, LineIndex, SourceLineIndex, ItemCode, ItemName, Barcode, MeasuringUnit, Quantity,
-                       UnitPrice, MRP, CatalogPrice, Discount, TaxRate, TaxRateOverride, BatchNumber, ExpiryDate
+                       UnitPrice, MRP, CatalogPrice, Discount, TaxRate, TaxRateOverride, BatchNumber, ExpiryDate, TaxName
                 FROM dbo.SalesReturnItems ORDER BY ReturnNumber, LineIndex
                 """;
             cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
@@ -83,7 +83,7 @@ public sealed class SalesReturnRepository(IDbConnectionFactory factory) : ISales
                     SqlUtil.Str(reader, 5), SqlUtil.Str(reader, 6), SqlUtil.Dec(reader, 7), SqlUtil.Dec(reader, 8),
                     SqlUtil.Dec(reader, 9), SqlUtil.Dec(reader, 10), SqlUtil.Dec(reader, 11), SqlUtil.Dec(reader, 12),
                     reader.IsDBNull(13) ? null : reader.GetDecimal(13),
-                    SqlUtil.Str(reader, 14), SqlUtil.Date(reader, 15)));
+                    SqlUtil.Str(reader, 14), SqlUtil.Date(reader, 15), SqlUtil.Str(reader, 16)));
             }
         }
 
@@ -212,9 +212,9 @@ public sealed class SalesReturnRepository(IDbConnectionFactory factory) : ISales
             cmd.CommandText = """
                 INSERT INTO dbo.SalesReturnItems
                 (ReturnNumber, LineIndex, SourceLineIndex, ItemCode, ItemName, Barcode, MeasuringUnit, Quantity,
-                 UnitPrice, MRP, CatalogPrice, Discount, TaxRate, TaxRateOverride, BatchNumber, ExpiryDate)
+                 UnitPrice, MRP, CatalogPrice, Discount, TaxRate, TaxRateOverride, BatchNumber, ExpiryDate, TaxName)
                 VALUES
-                (@n,@i,@src,@code,@name,@bc,@u,@qty,@up,@mrp,@cp,@d,@tr,@tro,@batch,@exp)
+                (@n,@i,@src,@code,@name,@bc,@u,@qty,@up,@mrp,@cp,@d,@tr,@tro,@batch,@exp,@taxName)
                 """;
             SqlUtil.Add(cmd, "@n", record.Number);
             SqlUtil.Add(cmd, "@i", i);
@@ -230,6 +230,7 @@ public sealed class SalesReturnRepository(IDbConnectionFactory factory) : ISales
             SqlUtil.Add(cmd, "@d", line.Discount);
             SqlUtil.Add(cmd, "@tr", line.Product.TaxRate);
             SqlUtil.Add(cmd, "@tro", line.TaxRateOverride);
+            SqlUtil.Add(cmd, "@taxName", line.TaxNameOverride ?? "");
             SqlUtil.Add(cmd, "@batch", line.BatchNo);
             SqlUtil.Add(cmd, "@exp", line.ExpiryDate);
             cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
@@ -266,6 +267,7 @@ public sealed class SalesReturnRepository(IDbConnectionFactory factory) : ISales
             Discount = row.Discount,
             CatalogPrice = row.CatalogPrice,
             TaxRateOverride = row.TaxRateOverride,
+            TaxNameOverride = row.TaxName.Length == 0 ? null : row.TaxName,
             BatchNo = row.BatchNumber,
             ExpiryDate = row.ExpiryDate,
         };
@@ -304,5 +306,5 @@ public sealed class SalesReturnRepository(IDbConnectionFactory factory) : ISales
     private sealed record LineRow(
         int LineIndex, int SourceLineIndex, string ItemCode, string ItemName, string Barcode, string Unit,
         decimal Quantity, decimal UnitPrice, decimal Mrp, decimal CatalogPrice, decimal Discount, decimal TaxRate,
-        decimal? TaxRateOverride, string BatchNumber, DateTime? ExpiryDate);
+        decimal? TaxRateOverride, string BatchNumber, DateTime? ExpiryDate, string TaxName);
 }
