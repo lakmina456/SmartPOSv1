@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-27, E-170.
+Last updated: 2026-12-27, E-171.
 
 - **Edit Sales Invoice (E-158):** save an edited bill only through `StoreData.ReplaceInvoice`. A new action that saves the screen bill must call `RefusedWhileEditing` or handle `Editing`.
 - **Bill of material (E-168):** stock of components moves only through `StoreData.RecordMakeBreak` and `CancelMakeBreak`.
@@ -290,6 +290,20 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-171  2026-12-27  Claude Code (Sonnet 5.6)  Warehouse per customer
+- **Goal:** wave-1 row D2-179 (tutorial D139).
+- **Done:** the Warehouse form has a Customer lookup (usable with Settings > General > Allow To Associate Customer
+  With Warehouse) and the list a Customer column. With the setting on, a customer with a warehouse at this location
+  is billed only items that have stock there (search list, barcode and save), and the invoice takes its stock from
+  it. Cancel and delete return stock to the warehouse the sale took it from. New column `Warehouses.CustomerCode`
+  (migration `0033_customer_warehouse.sql`). The old "Is Associated With Customer" tick was never saved; it is
+  replaced by the customer.
+- **Checked (database copies, dropped afterwards):** build 0/0. Posting probe 961 ALL PASS. Screen: added a
+  customer warehouse (name in the list), put the customer on the bill, scanning an item gave the refusal.
+- **Not checked:** a sale from the customer's warehouse through the screen (probe only), the search list filter on
+  screen, the customer picker button, sales return (goes to the warehouse the return screen uses, not the
+  customer's), comparison with the original.
 
 ### E-170  2026-12-27  Claude Code (Sonnet 5.6)  Label numbers on the invoice (Add Labels)
 - **Goal:** wave-1 row D2-180 (tutorial D144). Only the Set-Up Labels list existed.

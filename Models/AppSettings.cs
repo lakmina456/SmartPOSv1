@@ -41,6 +41,7 @@ public sealed class AppSettings
     public bool WarnPriceBelowPurchase => Flag("inv.warn_price_below_purchase");
     public bool WarnExpired => Flag("inv.warn_expired");
     public bool UseCustomerGroupPrice => Flag("inv.use_group_price");
+    public bool CustomerWarehouses => Flag("gen.customer_warehouse");
     public bool IsCustomerMandatory => Flag("inv.customer_mandatory");
     public int InvoicesToPrint => Math.Max(1, (int)Number("inv.invoices_to_print"));
 

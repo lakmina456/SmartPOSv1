@@ -16,7 +16,13 @@ public sealed class Warehouse
     public bool IsUsedForStockCorrection { get; set; }
     public bool IsActive { get; set; } = true;
     public bool IsTransit { get; set; }
-    public bool IsAssociatedWithCustomer { get; set; }
+    /// <summary>The customer whose warehouse this is (tutorial D139), by code; empty for the shop's own.</summary>
+    public string CustomerCode { get; set; } = "";
+
+    public bool IsAssociatedWithCustomer => CustomerCode.Length > 0;
+
+    /// <summary>The customer's name, filled in for the warehouse list's Customer column.</summary>
+    public string CustomerName { get; set; } = "";
 
     /// <summary>The "All Warehouses" row at the top of Manage Stock's warehouse list (not a real warehouse).</summary>
     public bool IsAllRow { get; init; }

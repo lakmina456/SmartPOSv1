@@ -503,6 +503,9 @@ public sealed class BillingViewModel : ObservableObject
 
     private void ShowSuggestions(IReadOnlyList<Product> products, bool fromStockSearch)
     {
+        // A customer with a warehouse of their own is billed only what is in it (tutorial D139).
+        if (_store.CustomerWarehouse(Customer, _register.Location) is { } own)
+            products = products.Where(p => _catalog.StockIn(p.Code, own.Name) > 0).ToList();
         Suggestions.Clear();
         foreach (var p in products) Suggestions.Add(p);
         SelectedSuggestion = Suggestions.FirstOrDefault();
@@ -527,6 +530,13 @@ public sealed class BillingViewModel : ObservableObject
         if (!product.IsSellable)
         {
             var refusal = product.IsActive ? $"{product.Name} is marked Not For Sale." : $"{product.Name} is inactive.";
+            SetError(refusal);
+            Notify(refusal);
+            return;
+        }
+        if (_store.CustomerWarehouse(Customer, _register.Location) is { } own && _catalog.StockIn(product.Code, own.Name) <= 0)
+        {
+            var refusal = $"{product.Name} has no stock in {own.Name}, the customer's warehouse.";
             SetError(refusal);
             Notify(refusal);
             return;

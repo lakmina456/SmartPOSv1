@@ -1777,5 +1777,31 @@ Check("Stock value: units no GRN accounts for take the last price", Added() == (
     MatchesRestart("Labels", store);
 }
 
+// Allow To Associate Customer With Warehouse (tutorial D139, E-171).
+{
+    store = Load(); catalog = store.Catalog;
+    drawer = store.FindRegister(drawer.Name)!;
+    var client = store.Customers.First(c => c.Name.Length > 0);
+    var item = Bill()[0].Product.Code;
+    var own = new Warehouse { Name = "Probe Customer Warehouse", Location = drawer.Location, CustomerCode = client.Code };
+    store.SaveWarehouse(own, null, "");
+    Check("Customer warehouse: kept with its customer", Load().Warehouses.First(w => w.Name == own.Name).CustomerCode == client.Code);
+    Check("Customer warehouse: not used while the setting is off", store.CustomerWarehouse(client.Name, drawer.Location) is null);
+    store.ChangeSettings(new Dictionary<string, string> { ["gen.customer_warehouse"] = bool.TrueString });
+    Check("Customer warehouse: found when the setting is on", store.CustomerWarehouse(client.Name, drawer.Location) == own);
+    var mainStore = store.DefaultWarehouseOf(drawer.Location).Name;
+    SavedInvoice Sale() => store.SaveInvoice(InvoiceNo(), [new InvoiceLine(catalog.FindByCode(item)!, 2)], 0, client.Name, drawer, "Cash", DateTime.Now);
+    string WhyNot(Action action) { try { action(); return ""; } catch (InvalidOperationException ex) { return ex.Message; } }
+    Check("Customer warehouse: an item not in it is refused", WhyNot(() => Sale()).Contains("has no stock in"));
+    catalog.MoveStock(item, 5, own.Name, DateTime.Now, "probe", "probe", "probe");
+    var (inShop, inOwn) = (catalog.StockIn(item, mainStore), catalog.StockIn(item, own.Name));
+    var theirs = Sale();
+    Check("Customer warehouse: the sale takes its stock", catalog.StockIn(item, own.Name) == inOwn - 2 && catalog.StockIn(item, mainStore) == inShop);
+    store.ChangeSettings(new Dictionary<string, string> { ["gen.customer_warehouse"] = bool.FalseString });
+    store.CancelInvoice(theirs);
+    Check("Customer warehouse: cancel returns the stock there, setting off or not", catalog.StockIn(item, own.Name) == inOwn && catalog.StockIn(item, mainStore) == inShop);
+    MatchesRestart("Customer warehouse", store);
+}
+
 Console.WriteLine(failures == 0 ? "ALL PASS" : $"{failures} FAILED");
 return failures == 0 ? 0 : 1;

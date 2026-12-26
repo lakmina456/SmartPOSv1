@@ -116,7 +116,7 @@ public sealed class RegisterRepository(IDbConnectionFactory factory) : IRegister
         await using (var cmd = connection.CreateCommand())
         {
             cmd.CommandText = """
-                SELECT Name, BusinessLocationName, IsDefaultWarehouse, IsUsedForStockCorrection, IsActive, IsTransitWarehouse
+                SELECT Name, BusinessLocationName, IsDefaultWarehouse, IsUsedForStockCorrection, IsActive, IsTransitWarehouse, CustomerCode
                 FROM dbo.Warehouses ORDER BY Name
                 """;
             cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
@@ -135,6 +135,7 @@ public sealed class RegisterRepository(IDbConnectionFactory factory) : IRegister
                     IsUsedForStockCorrection = SqlUtil.Bit(reader, 3),
                     IsActive = SqlUtil.Bit(reader, 4),
                     IsTransit = SqlUtil.Bit(reader, 5),
+                    CustomerCode = SqlUtil.Str(reader, 6),
                 });
             }
         }
@@ -238,8 +239,8 @@ public sealed class RegisterRepository(IDbConnectionFactory factory) : IRegister
             cmd.Transaction = uow.Transaction;
             cmd.CommandText = """
                 INSERT INTO dbo.Warehouses
-                (Name, BusinessLocationName, IsDefaultWarehouse, IsUsedForStockCorrection, IsActive, IsTransitWarehouse)
-                VALUES (@name,@loc,@def,@corr,@act,@tr)
+                (Name, BusinessLocationName, IsDefaultWarehouse, IsUsedForStockCorrection, IsActive, IsTransitWarehouse, CustomerCode)
+                VALUES (@name,@loc,@def,@corr,@act,@tr,@cust)
                 """;
             SqlUtil.Add(cmd, "@name", wh.Name);
             SqlUtil.Add(cmd, "@loc", wh.LocationName);
@@ -247,6 +248,7 @@ public sealed class RegisterRepository(IDbConnectionFactory factory) : IRegister
             SqlUtil.Add(cmd, "@corr", wh.IsUsedForStockCorrection);
             SqlUtil.Add(cmd, "@act", wh.IsActive);
             SqlUtil.Add(cmd, "@tr", wh.IsTransit);
+            SqlUtil.Add(cmd, "@cust", wh.CustomerCode);
             cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
             await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
         }

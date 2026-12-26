@@ -39,6 +39,7 @@ public sealed class WarehouseManagerView : RecordManagerView
         AddColumn("Is Used For Stock Correction", "IsUsedForStockCorrectionText");
         AddColumn("Is Active", "IsActiveText");
         AddColumn("Is Transit Warehouse", "IsTransitText");
+        AddColumn("Customer", "CustomerName");
 
         Reload();
         if (current is not null) SelectWhere(r => ((Warehouse)r).Name == current);
@@ -47,13 +48,17 @@ public sealed class WarehouseManagerView : RecordManagerView
     protected override string Title => "Warehouse Management";
     public Warehouse? SelectedWarehouse => Selected as Warehouse;
 
-    protected override IEnumerable<object> LoadRows() =>
-        Store.Warehouses.Where(_allowed)
+    protected override IEnumerable<object> LoadRows()
+    {
+        foreach (var warehouse in Store.Warehouses)
+            warehouse.CustomerName = Store.Customers.FirstOrDefault(c => c.Code == warehouse.CustomerCode)?.Name ?? "";
+        return Store.Warehouses.Where(_allowed)
             .Where(w => _all.IsChecked == true
                         || (_active.IsChecked == true && w.IsActive)
                         || (_inactive.IsChecked == true && !w.IsActive)
                         || (_customer.IsChecked == true && w.IsAssociatedWithCustomer))
             .OrderBy(w => Store.Locations.IndexOf(w.Location)).ThenBy(w => w.IsUsedForStockCorrection).ThenByDescending(w => w.IsDefault).ThenBy(w => w.Name);
+    }
 
     protected override string SearchTextOf(object row) => $"{((Warehouse)row).Name} {((Warehouse)row).LocationName}";
 
@@ -89,25 +94,32 @@ public sealed class WarehouseManagerView : RecordManagerView
                     { ReadOnly = warehouse is not null },
                 new DetailField("active", "Is Active", (warehouse?.IsActive ?? true).ToString(), DetailKind.Check),
                 new DetailField("transit", "Is Transit Warehouse", (warehouse?.IsTransit ?? false).ToString(), DetailKind.Check),
-                new DetailField("customer", "Is Associated With Customer", (warehouse?.IsAssociatedWithCustomer ?? false).ToString(), DetailKind.Check)),
+                // Settings > General > Allow To Associate Customer With Warehouse (tutorial D139).
+                new DetailField("customer", "Customer", Store.Customers.FirstOrDefault(c => c.Code == warehouse?.CustomerCode)?.Name ?? "", DetailKind.Lookup)
+                {
+                    BoxWidth = 220, ReadOnly = !Store.Settings.CustomerWarehouses,
+                    Pick = _ => new CustomerManagerWindow(Store) { Owner = Owner } is var picker && picker.ShowDialog() == true ? picker.Picked?.Name : null,
+                }),
         ], readOnly, validate: f =>
         {
             if (f.Checked("default") && f.Checked("correction")) return "A stock correction warehouse cannot be the default warehouse.";
             if (f.Checked("default") && !f.Checked("active")) return "The default warehouse must be active.";
             if (warehouse is { IsDefault: true } && !f.Checked("default"))
                 return "Make another warehouse the default instead; a location always has one default warehouse.";
+            if (f.Text("customer").Trim().Length > 0 && Store.FindCustomer(f.Text("customer")) is null)
+                return $"{f.Text("customer")} is not a customer.";
             return null;
         }) { Owner = Owner };
         if (form.ShowDialog() != true || readOnly) return;
         var oldName = warehouse?.Name ?? "";
         var target = warehouse ?? new Warehouse { Name = "", Location = Store.LocationNamed(form.Text("location")) };
-        var backup = (target.Name, target.IsDefault, target.IsUsedForStockCorrection, target.IsActive, target.IsTransit, target.IsAssociatedWithCustomer);
+        var backup = (target.Name, target.IsDefault, target.IsUsedForStockCorrection, target.IsActive, target.IsTransit, target.CustomerCode);
         target.Name = form.Text("name");
         target.IsDefault = form.Checked("default");
         target.IsUsedForStockCorrection = form.Checked("correction");
         target.IsActive = form.Checked("active");
         target.IsTransit = form.Checked("transit");
-        target.IsAssociatedWithCustomer = form.Checked("customer");
+        target.CustomerCode = Store.FindCustomer(form.Text("customer"))?.Code ?? "";
         try
         {
             Store.SaveWarehouse(target, warehouse, oldName);
@@ -115,7 +127,7 @@ public sealed class WarehouseManagerView : RecordManagerView
         }
         catch (InvalidOperationException ex)
         {
-            (target.Name, target.IsDefault, target.IsUsedForStockCorrection, target.IsActive, target.IsTransit, target.IsAssociatedWithCustomer) = backup;
+            (target.Name, target.IsDefault, target.IsUsedForStockCorrection, target.IsActive, target.IsTransit, target.CustomerCode) = backup;
             MessageWindow.ShowWarning(Owner, title, ex.Message);
             return;
         }

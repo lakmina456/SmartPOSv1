@@ -58,12 +58,40 @@ public sealed partial class StoreData
     public IEnumerable<Warehouse> StockWarehouses => Warehouses.Where(w => !w.IsUsedForStockCorrection);
 
     /// <summary>Adds a warehouse (Warehouse Management > Add). A new default replaces the location's old default.</summary>
+    /// <summary>
+    /// The customer's own warehouse at a location, when Settings > General allows one (tutorial D139); null otherwise.
+    /// The customer's invoices sell only what is in it.
+    /// </summary>
+    public Warehouse? CustomerWarehouse(string customer, BusinessLocation location) =>
+        Settings.CustomerWarehouses && FindCustomer(customer) is { } known
+            ? Warehouses.FirstOrDefault(w => w.IsActive && w.Location == location && w.CustomerCode == known.Code)
+            : null;
+
+    /// <summary>
+    /// The warehouse an invoice takes its stock from. Taking it back (cancel, delete) returns it where the sale took it,
+    /// even when the customer's warehouse has changed since.
+    /// </summary>
+    private string InvoiceWarehouse(SavedInvoice invoice, int sign)
+    {
+        if (sign > 0 && _catalog.StockMoves.LastOrDefault(m => m.DocumentType == "SALES" && m.DocumentNumber == invoice.Number) is { } sold)
+            return _catalog.WarehouseOf(sold);
+        var location = LocationNamed(invoice.BusinessLocation);
+        if (sign > 0 || CustomerWarehouse(invoice.Customer, location) is not { } own) return DefaultWarehouseOf(location).Name;
+        if (invoice.Lines.FirstOrDefault(l => _catalog.StockIn(l.Product.Code, own.Name) <= 0) is { } missing)
+            throw new InvalidOperationException($"{missing.Product.Name} has no stock in {own.Name}, the customer's warehouse.");
+        return own.Name;
+    }
+
     public void SaveWarehouse(Warehouse warehouse, Warehouse? original, string oldName)
     {
         if (warehouse.Name.Trim().Length == 0) throw new InvalidOperationException("Warehouse Name cannot be empty.");
         if (Warehouses.Any(w => w != original && w.Name.Equals(warehouse.Name.Trim(), StringComparison.OrdinalIgnoreCase)))
             throw new InvalidOperationException($"A warehouse named {warehouse.Name.Trim()} already exists.");
         warehouse.Name = warehouse.Name.Trim();
+        if (warehouse.IsAssociatedWithCustomer && (warehouse.IsDefault || warehouse.IsUsedForStockCorrection))
+            throw new InvalidOperationException("The default and the stock correction warehouse cannot belong to a customer.");
+        if (warehouse.IsAssociatedWithCustomer && Warehouses.Any(w => w != original && w != warehouse && w.Location == warehouse.Location && w.CustomerCode == warehouse.CustomerCode))
+            throw new InvalidOperationException("This customer already has a warehouse at this business location.");
         if (warehouse.IsDefault)
             foreach (var w in Warehouses.Where(w => w.Location == warehouse.Location && w != warehouse)) w.IsDefault = false;
         if (original is null) Warehouses.Add(warehouse);
@@ -90,6 +118,7 @@ public sealed partial class StoreData
     {
         if (warehouse.IsDefault) throw new InvalidOperationException($"{warehouse.Name} is the default warehouse of {warehouse.LocationName}, so it cannot be deleted.");
         if (warehouse.IsUsedForStockCorrection) throw new InvalidOperationException($"{warehouse.Name} is used for stock correction, so it cannot be deleted.");
+        if (warehouse.IsAssociatedWithCustomer) throw new InvalidOperationException($"{warehouse.Name} belongs to a customer. Remove the customer from it first.");
         if (_catalog.StockMoves.Any(m => _catalog.WarehouseOf(m) == warehouse.Name))
             throw new InvalidOperationException($"{warehouse.Name} has stock transactions, so it cannot be deleted. Mark it inactive instead.");
         Warehouses.Remove(warehouse);
@@ -262,7 +291,7 @@ public sealed partial class StoreData
     private void MoveInvoiceStock(SavedInvoice invoice, int sign, string what, DateTime at)
     {
         if (_seeding) return;
-        var warehouse = DefaultWarehouseOf(LocationNamed(invoice.BusinessLocation)).Name;
+        var warehouse = InvoiceWarehouse(invoice, sign);
         if (sign < 0) AutoMake(invoice, warehouse, at);
         MoveInvoiceLabels(invoice, warehouse, sold: sign < 0, at);
         for (var i = 0; i < invoice.Lines.Count; i++)
