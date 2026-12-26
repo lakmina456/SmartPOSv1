@@ -1979,16 +1979,8 @@ def stock_customer_tiles():
     im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     _E(d, 0.32, 0.08, 0.68, 0.44, "#F1C9A5", "#8A5A3A", 4); _G(d, [(0.14, 0.92), (0.20, 0.56), (0.80, 0.56), (0.86, 0.92)], "#2D7FD8", "#1A3A8A")
     finish(im, "ar_login.png", 32)
-    # Tree folders in the Stock Drill Down window (09/0069), 16 px.
-    for name, open_ in (("sd_folder", False), ("sd_folder_open", True)):
-        im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-        _G(d, [(0.06, 0.22), (0.38, 0.22), (0.46, 0.32), (0.94, 0.32), (0.94, 0.86), (0.06, 0.86)], "#D9A520", "#8A6408")
-        if open_:
-            _G(d, [(0.18, 0.46), (1.00, 0.46), (0.88, 0.86), (0.06, 0.86)], "#F7D774", "#8A6408")
-        else:
-            _R(d, 0.06, 0.40, 0.94, 0.86, "#F2C744", "#8A6408", 2)
-        finish(im, f"{name}.png", 32)
     tree_folder()
+    tree_object()
     return t
 
 
@@ -2011,6 +2003,13 @@ def tree_folder():
     fill(1, 14, 14, 14, rgb(edge)); px[1, 14] = px[14, 14] = rgb("#343499")
     fill(2, 15, 13, 15, rgb(base))                      # shadow line
     im.save(os.path.join(OUT, "tree_folder.png"))
+
+
+def tree_object():
+    """Ring in front of the objects of Modify Report (14_Reports/0104), 16 px."""
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    _E(d, 0.18, 0.12, 0.82, 0.88, "#7F7FF8"); _E(d, 0.34, 0.30, 0.66, 0.70, "#FFFFFF")
+    finish(im, "tree_object.png", 16)
 
 
 # ---- Reports (rp_) and Barcode Printing (bp_) tiles, 14_Reports / 16_Barcode_Printing; each with _off ----

@@ -48,7 +48,7 @@ public sealed class ModifyReportWindow : DialogBase
     private readonly ComboBox _hotKey;
     private readonly CheckBox _defineLayout, _multiple, _distinct, _dataPages;
     private readonly ListBox _secondary, _dynamic, _columns, _parameters, _conditions, _sort;
-    private readonly TreeView _tree = new();
+    private readonly TreeView _tree = new() { BorderThickness = new Thickness(0) };
     private ListBox _target;
 
     public ModifyReportWindow(StoreData store, ReportDefinition report, bool isNew)
@@ -105,6 +105,8 @@ public sealed class ModifyReportWindow : DialogBase
         AddRow(head, 4, "Report Description :", _description);
 
         // ----- objects -----
+        _tree.SetResourceReference(StyleProperty, "WinTree");
+        _tree.Resources["TreeIcon"] = new System.Windows.Media.Imaging.BitmapImage(new Uri("pack://application:,,,/Assets/Toolbar/tree_object.png"));
         foreach (var (name, columns) in Objects)
         {
             var node = new TreeViewItem { Header = name, Tag = name };

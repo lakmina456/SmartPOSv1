@@ -52,24 +52,11 @@ public partial class StockDrillDownWindow : DialogBase
     private void BuildTree()
     {
         CategoryTree.Items.Clear();
-        var root = new TreeViewItem { Header = TreeHeader(AllNode, open: true), Tag = AllNode, IsExpanded = true };
+        var root = new TreeViewItem { Header = AllNode, Tag = AllNode, IsExpanded = true };
         foreach (var category in Catalog.Categories())
-            root.Items.Add(new TreeViewItem { Header = TreeHeader(category, open: false), Tag = category });
+            root.Items.Add(new TreeViewItem { Header = category, Tag = category });
         CategoryTree.Items.Add(root);
         root.IsSelected = true;
-    }
-
-    /// <summary>A folder picture and the node's name (the reference tree's yellow and blue folders).</summary>
-    internal static StackPanel TreeHeader(string text, bool open)
-    {
-        var panel = new StackPanel { Orientation = Orientation.Horizontal };
-        panel.Children.Add(new Image
-        {
-            Source = new System.Windows.Media.Imaging.BitmapImage(new Uri($"pack://application:,,,/Assets/Toolbar/{(open ? "sd_folder_open" : "sd_folder")}.png")),
-            Width = 16, Height = 16, Margin = new Thickness(0, 0, 4, 0),
-        });
-        panel.Children.Add(new TextBlock { Text = text, VerticalAlignment = VerticalAlignment.Center });
-        return panel;
     }
 
     private void CategoryTree_SelectedItemChanged(object sender, RoutedPropertyChangedEventArgs<object> e) => Reload();

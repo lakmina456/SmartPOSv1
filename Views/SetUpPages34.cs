@@ -890,9 +890,10 @@ public sealed class GraphManagerView : RecordManagerView
         AddTile("rp_deactivate", "Deactivate Graph", (_, _) => SetActive(false), enabled: r => r is GraphDefinition { IsActive: true });
 
         var pane = new DockPanel();
-        var header = new TextBlock { Text = "Graph Def Group", FontWeight = FontWeights.Bold, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 3, 0, 6) };
+        var header = new TextBlock { Text = "Graph Def Group", Margin = new Thickness(4, 3, 0, 3) };
         DockPanel.SetDock(header, Dock.Top);
         pane.Children.Add(header);
+        _tree.SetResourceReference(StyleProperty, "WinTree");
         pane.Children.Add(_tree);
         _tree.SelectedItemChanged += (_, _) => { Reload(); UpdateTiles(); };
         LeftPane.Width = 180;

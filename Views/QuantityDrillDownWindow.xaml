@@ -46,7 +46,7 @@
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <TreeView x:Name="CategoryTree" Grid.RowSpan="2" BorderBrush="{StaticResource PanelBorderBrush}" SelectedItemChanged="CategoryTree_SelectedItemChanged"/>
+            <TreeView x:Name="CategoryTree" Grid.RowSpan="2" Style="{StaticResource WinTree}" SelectedItemChanged="CategoryTree_SelectedItemChanged"/>
 
             <DockPanel Grid.Column="1" Margin="1,0,0,0">
                 <Grid DockPanel.Dock="Top" Height="20" Margin="10,39,0,0">

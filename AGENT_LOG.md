@@ -32,9 +32,11 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-118.
+Last updated: 2026-12-26, E-119.
 
-- **Plain buttons, check boxes and radio buttons have the original's Windows 11 look (E-118):** one template and two unkeyed styles in `Themes/Theme.xaml`; the main billing screen did not change. Next: LIVE-G02 (trees that still have triangles and yellow folders).
+- **All trees have the original's classic look (E-119):** `WinTree` with a replaceable `TreeIcon`. Next: brand and type levels in Stock Drill Down and Sales Invoice Quantity Drill Down, as Daily Sales Drill Down has them.
+
+- **Plain buttons, check boxes and radio buttons have the original's Windows 11 look (E-118):** one template and two unkeyed styles in `Themes/Theme.xaml`; the main billing screen did not change.
 
 - **Merge Suppliers is saved (E-117):** `StoreData.MergeSuppliers` does the whole merge in one `Post`. `Post` now also puts back the supplier list, opening balances and the supplier of GRNs and returns. How the original merges was not looked at.
 
@@ -127,6 +129,9 @@ Last updated: 2026-12-26, E-118.
 - **Accounts (after E-108):** Not built: card and coupon commission, exchange, opening balances, the account
   group filter of Financial Accounts. D2-065 to D2-093 are not proven row by row yet.
 
+- **Trees (E-119):** Stock Drill Down and Sales Invoice Quantity Drill Down stop at the category; the original goes on to brand and type. The tree
+  pane of Stock Transactions is not restyled (the original's picture shows it empty). Access Rights > Functionalities is a list without
+  the original's dotted lines.
 - **Item user fields (E-116):** the item form has no value boxes for added fields, so [uf...] of an added field stays empty; Rename
   Field Name is kept but renames nothing yet. The original's own .UserFields file cannot be read.
 
@@ -245,6 +250,18 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-119  2026-12-26  Claude Code (Opus 5.6)  Classic trees (LIVE-G02)
+- **Original:** not started; saved pictures only. Evidence: `live_parity/LIVE-G02/`.
+- **Done:** `WinTree` for Stock Drill Down, Sales Invoice Quantity Drill Down, Reports, Graph, Modify Report (own ring picture `tree_object.png`) and
+  Access Rights > Logins (person picture). `TreeLineConverter` draws the line between several top nodes. The captions over the Reports and Graph trees
+  are not bold any more, as in the pictures. The yellow `sd_folder*.png` had no use left and are gone, from `make_icons.py` too.
+- **Checked on a database copy:** build 0/0; each tree opened and compared with the original's picture; picking a node filters the list in Stock Drill Down,
+  Reports and Quantity Drill Down; the Down key moves the selection; a node of Modify Report and of Daily Sales Drill Down opens. The trees of
+  Items and Daily Sales Drill Down look as before. Copy dropped, connection.json put back.
+- **Not checked:** mouse clicks and double-clicks on a node, the Report Navigator picker, the picture of the column nodes in Modify Report (the original's
+  was not seen; they have the ring too). Posting probe not run (no posting code changed).
+- **Left over / next:** see Open work.
 
 ### E-118  2026-12-26  Claude Code (Opus 5.6)  Windows 11 buttons, check boxes and radio buttons (LIVE-G01, LIVE-G03)
 - **Original:** not started. Colours and sizes were read from pictures saved earlier. Evidence and numbers: `live_parity/LIVE-G01-G03/`.

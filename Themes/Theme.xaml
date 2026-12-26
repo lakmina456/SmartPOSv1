@@ -1350,9 +1350,11 @@
         </Setter>
     </Style>
 
-    <!-- Classic Windows tree (the original's category trees: Daily Sales Drill Down, Item Manager > Show Categories Tree;
+    <!-- Classic Windows tree (every tree of the original: drill downs, Item Manager, Reports, Graph, Modify Report, Access Rights;
          measured live, D2-002 / D2-015): 16 px rows, 19 px indent, a 9 px grey +/- box, grey dotted lines on every other
-         pixel, the blue folder (tree_folder.png) and the name. A node's Header is its text. -->
+         pixel, the blue folder (tree_folder.png) and the name. A node's Header is its text. A tree with another picture puts it in its own
+         Resources as TreeIcon; the font is the tree's. -->
+    <BitmapImage x:Key="TreeIcon" UriSource="pack://application:,,,/Assets/Toolbar/tree_folder.png"/>
     <infra:TreeLineConverter x:Key="TreeLine"/>
     <DrawingBrush x:Key="TreeDotBrush" TileMode="Tile" Viewport="0,0,2,2" ViewportUnits="Absolute" Viewbox="0,0,2,2" ViewboxUnits="Absolute">
         <DrawingBrush.Drawing>
@@ -1395,8 +1397,6 @@
         </Setter>
     </Style>
     <Style x:Key="WinTreeItem" TargetType="TreeViewItem">
-        <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
-        <Setter Property="FontSize" Value="11"/>
         <Setter Property="Foreground" Value="Black"/>
         <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
         <Setter Property="Template">
@@ -1417,7 +1417,7 @@
                         <ToggleButton x:Name="Expander" Style="{StaticResource WinTreeExpander}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="5,4,0,0"
                                       IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}}"/>
                         <StackPanel Grid.Column="1" Orientation="Horizontal">
-                            <Image Source="/Assets/Toolbar/tree_folder.png" Width="16" Height="16" Margin="1,0,3,0"/>
+                            <Image Source="{DynamicResource TreeIcon}" Width="16" Height="16" Margin="1,0,3,0"/>
                             <Border x:Name="Bd" Padding="2,0,2,0" Height="16">
                                 <ContentPresenter x:Name="PART_Header" ContentSource="Header" VerticalAlignment="Center" Margin="0,0,0,2"/>
                             </Border>
@@ -1427,6 +1427,9 @@
                     <ControlTemplate.Triggers>
                         <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Converter={StaticResource TreeLine}}" Value="Root">
                             <Setter TargetName="UpLine" Property="Visibility" Value="Collapsed"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Converter={StaticResource TreeLine}}" Value="First">
+                            <Setter TargetName="UpLine" Property="Margin" Value="9,8,0,0"/>
                         </DataTrigger>
                         <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Converter={StaticResource TreeLine}}" Value="Last">
                             <Setter TargetName="UpLine" Property="Grid.RowSpan" Value="1"/>
@@ -1460,6 +1463,8 @@
         </Setter>
     </Style>
     <Style x:Key="WinTree" TargetType="TreeView">
+        <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
+        <Setter Property="FontSize" Value="11"/>
         <Setter Property="BorderBrush" Value="{StaticResource PanelBorderBrush}"/>
         <Setter Property="Padding" Value="3,1,0,0"/>
         <Setter Property="UseLayoutRounding" Value="True"/>

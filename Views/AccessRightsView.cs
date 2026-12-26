@@ -64,6 +64,9 @@ public sealed class AccessRightsView : UserControl, ISetUpPage
         // ----- panes -----
         _loginGroups = PaneList();
         _logins = new TreeView { BorderThickness = new Thickness(0) };
+        _logins.SetResourceReference(StyleProperty, "WinTree");
+        _logins.SetResourceReference(FontFamilyProperty, "GridFont");
+        _logins.Resources["TreeIcon"] = Icon("ar_login");
         _computerGroups = PaneList();
         _computers = PaneList();
         _functionalityGroups = PaneList();
@@ -249,11 +252,7 @@ public sealed class AccessRightsView : UserControl, ISetUpPage
         var group = _loginGroups.SelectedItem as string;
         foreach (var login in _store.Logins.Where(l => group is null || l.Group == group).OrderBy(l => l.Name))
         {
-            var header = new StackPanel { Orientation = Orientation.Horizontal };
-            header.Children.Add(new Image { Source = Icon("ar_login"), Width = 16, Height = 16, Margin = new Thickness(0, 0, 4, 0) });
-            header.Children.Add(new TextBlock { Text = login.Name, VerticalAlignment = VerticalAlignment.Center });
-            var item = new TreeViewItem { Header = header, Tag = login, IsSelected = login.Name == keep };
-            _logins.Items.Add(item);
+            _logins.Items.Add(new TreeViewItem { Header = login.Name, Tag = login, IsSelected = login.Name == keep });
         }
         _filling = false;
     }

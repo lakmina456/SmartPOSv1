@@ -96,9 +96,11 @@ public sealed class ReportManagerView : RecordManagerView
 
         // ----- Report Def Groups -----
         var pane = new DockPanel();
-        var header = new TextBlock { Text = "Report Def Groups", FontWeight = FontWeights.Bold, Margin = new Thickness(4, 3, 0, 3) };
+        var header = new TextBlock { Text = "Report Def Groups", Margin = new Thickness(4, 3, 0, 3) };
         DockPanel.SetDock(header, Dock.Top);
         pane.Children.Add(header);
+        _tree.SetResourceReference(StyleProperty, "WinTree");
+        _tree.SetResourceReference(FontFamilyProperty, "GridFont");
         pane.Children.Add(_tree);
         _tree.SelectedItemChanged += (_, _) =>
         {
@@ -263,23 +265,7 @@ public sealed class ReportManagerView : RecordManagerView
         select.IsSelected = true;
     }
 
-    private static TreeViewItem TreeNode(string name)
-    {
-        var icon = new Image { Width = 16, Height = 16, Margin = new Thickness(0, 0, 4, 0), Source = new BitmapImage(new Uri("pack://application:,,,/Assets/Toolbar/sd_folder.png")) };
-        var header = new StackPanel { Orientation = Orientation.Horizontal };
-        header.Children.Add(icon);
-        header.Children.Add(new TextBlock { Text = name, VerticalAlignment = VerticalAlignment.Center });
-        var item = new TreeViewItem { Header = header, Tag = name };
-        item.Selected += (_, e) =>
-        {
-            if (e.OriginalSource == item) icon.Source = new BitmapImage(new Uri("pack://application:,,,/Assets/Toolbar/sd_folder_open.png"));
-        };
-        item.Unselected += (_, e) =>
-        {
-            if (e.OriginalSource == item) icon.Source = new BitmapImage(new Uri("pack://application:,,,/Assets/Toolbar/sd_folder.png"));
-        };
-        return item;
-    }
+    private static TreeViewItem TreeNode(string name) => new() { Header = name, Tag = name };
 
     private void UpdateGroupTiles()
     {

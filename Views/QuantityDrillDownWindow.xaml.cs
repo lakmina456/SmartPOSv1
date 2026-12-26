@@ -38,9 +38,9 @@ public partial class QuantityDrillDownWindow : DialogBase
     private void BuildTree()
     {
         CategoryTree.Items.Clear();
-        var root = new TreeViewItem { Header = StockDrillDownWindow.TreeHeader(AllNode, open: true), Tag = AllNode, IsExpanded = true };
+        var root = new TreeViewItem { Header = AllNode, Tag = AllNode, IsExpanded = true };
         foreach (var category in _lines.Select(l => l.Product.Category).Distinct().Order())
-            root.Items.Add(new TreeViewItem { Header = StockDrillDownWindow.TreeHeader(category, open: false), Tag = category });
+            root.Items.Add(new TreeViewItem { Header = category, Tag = category });
         CategoryTree.Items.Add(root);
         root.IsSelected = true;
     }
