@@ -32,9 +32,11 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-116.
+Last updated: 2026-12-26, E-117.
 
-- **Manage Item User Field built (E-116):** `Services/ItemUserFields.cs`, `Views/ItemUserFieldWindows.cs`; LIVE-G14 is BUILT_UNPROVEN, because no save was run in the original. A list page can size its columns with `TablePageSpec.AutoSize`. Next: Merge Suppliers (lost at restart), then LIVE-G01 / G03 (button, radio and check box look). D2-016, D2-021, D2-365, D2-362 and LIVE-G11 need the user.
+- **Merge Suppliers is saved (E-117):** `StoreData.MergeSuppliers` does the whole merge in one `Post`. `Post` now also puts back the supplier list, opening balances and the supplier of GRNs and returns. How the original merges was not looked at. Next: LIVE-G01 / G03 (button, radio and check box look).
+
+- **Manage Item User Field built (E-116):** `Services/ItemUserFields.cs`, `Views/ItemUserFieldWindows.cs`; LIVE-G14 is BUILT_UNPROVEN, because no save was run in the original. A list page can size its columns with `TablePageSpec.AutoSize`. D2-016, D2-021, D2-365, D2-362 and LIVE-G11 need the user.
 
 - **Master-only cash transfers (E-115):** Add New Cash Transfer locks To Cash Register to the master register; LIVE-G13 is PARITY_OK. Next: LIVE-G14 (Manage Item User Field).
 
@@ -120,7 +122,6 @@ Last updated: 2026-12-26, E-116.
 - **Purchase Returns leftovers (E-109):** not built: Supplier Credit Note, Return Discount (%), Select Item label, the Purchase
   Return tile of Manage Stock. Not compared live: Adjust Pending GRN with a
   pending GRN, and a printed return.
-- **Merge Suppliers (seen in E-109):** `SupplierManagerView.Merge` changes memory only and is lost at the next start.
 - **Accounts (after E-108):** Not built: card and coupon commission, exchange, opening balances, the account
   group filter of Financial Accounts. D2-065 to D2-093 are not proven row by row yet.
 
@@ -242,6 +243,20 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-117  2026-12-26  Claude Code (Opus 5.6)  Merge Suppliers is saved
+- **Problem:** the merge changed memory only, so the first supplier and its documents were back at the next start.
+- **Done:** `StoreData.MergeSuppliers` in one transaction: GRNs, payments and purchase returns get the second supplier; advance, other pending and
+  opening balance are added; the account lines, journal lines too, go to the second supplier's account; preferred supplier of items, purchase orders,
+  supplier cheques, credit notes and manual round offs take the new name; the first supplier is deleted; one event log line. The undo steps of
+  the accounts are now general (`_undoSteps`). Two side effects: a renamed customer, supplier or shop account now renames its journal lines too, and
+  saving a document of a supplier that was deleted or merged is refused instead of bringing the supplier back.
+- **Checked:** build 0/0. Posting probe 626 of 626 on a copy, 42 of them new: a failed write in each of seven tables changes nothing in memory or in the
+  database, restart, books, account balances, merge into a supplier without an account. Through the Suppliers page on another copy: No changes nothing,
+  Yes merges, still merged after a restart. Copies dropped, connection.json put back, the working database has its 3 suppliers.
+- **Not checked:** the original's Merge Suppliers (its window, question and rules); a failed merge shown on the screen; old event log lines keep the old name.
+- **Gotcha:** supplier names are unique in the database (UX_Suppliers_Name), so a lookup by name is safe. The picker's button is named `OK` for UI Automation.
+- **Left over / next:** Merge Employees and the merge tile of Financial Accounts are still not built.
 
 ### E-116  2026-12-26  Claude Code (Opus 5.6)  Manage Item User Field (LIVE-G14)
 - **Original, looked at only, start approved by the user:** list, Add, Edit, View, Export, Import and Add Suggested. Nothing was saved, and Brand and

@@ -11,6 +11,9 @@ public sealed partial class StoreData
 {
     private bool _posting;
 
+    /// <summary>How to put back what <see cref="CaptureForUndo"/> does not copy; run in reverse order.</summary>
+    private readonly List<Action> _undoSteps = [];
+
     /// <summary>
     /// Runs one document save or delete whole or not at all. Everything <paramref name="work"/> persists joins one
     /// transaction. A failure undoes the tables and the store, and reaches the caller as an InvalidOperationException.
@@ -21,7 +24,7 @@ public sealed partial class StoreData
     {
         if (_posting || _seeding) return work();
         var undo = CaptureForUndo(changedInvoices);
-        _accountUndo.Clear();
+        _undoSteps.Clear();
         var session = DatabaseSession.Current;
         _posting = true;
         try
@@ -34,7 +37,7 @@ public sealed partial class StoreData
         catch (Exception ex)
         {
             undo();
-            for (var i = _accountUndo.Count - 1; i >= 0; i--) _accountUndo[i]();
+            for (var i = _undoSteps.Count - 1; i >= 0; i--) _undoSteps[i]();
             if (ex is InvalidOperationException) throw;
             throw new InvalidOperationException(failure + "\n" + ex.Message, ex);
         }
@@ -57,10 +60,10 @@ public sealed partial class StoreData
         var undoOthers = CaptureReturnsReceiptsAndTransfers();
         var undoCatalog = _catalog.CaptureForUndo();
         var registers = CaptureRegisterMoney();
-        var suppliers = Suppliers.Select(s => (Supplier: s, s.AdvanceAmount, s.OtherPendingAmount)).ToList();
-        var grns = Grns.Select(g => (Grn: g, g.PaidAmount)).ToList();
+        var suppliers = Suppliers.Select(s => (Supplier: s, s.AdvanceAmount, s.OtherPendingAmount, s.OpeningBalance)).ToList();
+        var grns = Grns.Select(g => (Grn: g, g.PaidAmount, g.Supplier)).ToList();
         var payments = SupplierPayments.ToList();
-        var purchaseReturns = PurchaseReturns.ToList();
+        var purchaseReturns = PurchaseReturns.Select(r => (Return: r, r.Supplier)).ToList();
         var (nextGrn, nextPayment, nextPurchaseReturn) = (_nextGrnNo, _nextSupplierPaymentNo, _nextPurchaseReturnNo);
         return () =>
         {
@@ -68,18 +71,19 @@ public sealed partial class StoreData
             undoOthers();
             undoCatalog();
             registers();
-            foreach (var (supplier, advance, other) in suppliers)
-                (supplier.AdvanceAmount, supplier.OtherPendingAmount) = (advance, other);
+            foreach (var (supplier, advance, other, opening) in suppliers)
+                (supplier.AdvanceAmount, supplier.OtherPendingAmount, supplier.OpeningBalance) = (advance, other, opening);
+            Restore(Suppliers, suppliers.Select(s => s.Supplier));
             Grns.Clear();
-            foreach (var (grn, paid) in grns)
+            foreach (var (grn, paid, supplier) in grns)
             {
-                grn.PaidAmount = paid;
+                (grn.PaidAmount, grn.Supplier) = (paid, supplier);
                 Grns.Add(grn);
             }
             SupplierPayments.Clear();
             SupplierPayments.AddRange(payments);
-            PurchaseReturns.Clear();
-            PurchaseReturns.AddRange(purchaseReturns);
+            foreach (var (entry, supplier) in purchaseReturns) entry.Supplier = supplier;
+            Restore(PurchaseReturns, purchaseReturns.Select(r => r.Return));
             (_nextGrnNo, _nextSupplierPaymentNo, _nextPurchaseReturnNo) = (nextGrn, nextPayment, nextPurchaseReturn);
         };
     }

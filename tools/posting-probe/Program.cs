@@ -57,17 +57,17 @@ string Memory(StoreData s, bool counters = true)
 {
     var lines = new List<string>();
     lines.AddRange(s.Catalog.AllForManager().OrderBy(p => p.Code).Select(p =>
-        $"item {p.Code} {p.Stock:0.####} {p.Cost:0.####} {p.LastPurchasePrice:0.####} {p.Price:0.####} {p.Mrp:0.####} " +
+        $"item {p.Code} {p.Stock:0.####} {p.Cost:0.####} {p.LastPurchasePrice:0.####} {p.Price:0.####} {p.Mrp:0.####} {p.PreferredSupplier} " +
         string.Join(";", s.Catalog.BatchesOf(p).Select(b => $"{b.BatchNo}/{b.Stock:0.####}").Order())));
     lines.AddRange(s.Catalog.StockMoves.Select(m => $"move {m.ItemCode} {m.Quantity:0.####} {m.Narration} {m.DocumentNumber}").Order());
     lines.AddRange(s.Grns.Select(g => $"grn {g.Number} {g.Status} {g.PaidAmount:0.##} {g.GrandTotal:0.##} {g.CashRegister} {g.SupplierName} {g.Lines.Count}").Order());
-    lines.AddRange(s.SupplierPayments.Select(p => $"pay {p.Number} {p.Amount:0.##} {p.Mode} {p.CashRegister} {p.AdvanceAmount:0.##} " +
+    lines.AddRange(s.SupplierPayments.Select(p => $"pay {p.Number} {p.Supplier.Code} {p.Amount:0.##} {p.Mode} {p.CashRegister} {p.AdvanceAmount:0.##} " +
         string.Join(";", p.Allocations.Select(a => $"{a.GrnNumber}/{a.Amount:0.##}"))).Order());
     lines.AddRange(s.PurchaseReturns.Select(r => $"purchase return {r.Number} {r.Status} {r.GrnNumber} {r.SupplierName} {r.Warehouse} {r.TotalAmount:0.##} " +
         $"{r.InvoiceDiscountAmount:0.##} {r.GrnRoundOff:0.##} {r.AdvanceAmount:0.##} {r.OtherPendingCleared:0.##} {r.CashRegister} {r.Note} " +
         string.Join(";", r.Lines.Select(l => $"{l.Item.Product.Code}/{l.GrnLineIndex}/{l.Item.Quantity:0.###}/{l.Item.FreeQuantity:0.###}/{l.Item.TotalTax:0.##}")) + " " +
         string.Join(";", r.Allocations.Select(a => $"{a.GrnNumber}/{a.Amount:0.##}").Order())).Order());
-    lines.AddRange(s.Suppliers.Select(x => $"supplier {x.Code} {x.AdvanceAmount:0.##} {x.OtherPendingAmount:0.##}").Order());
+    lines.AddRange(s.Suppliers.Select(x => $"supplier {x.Code} {x.Name} {x.AdvanceAmount:0.##} {x.OtherPendingAmount:0.##} {x.OpeningBalance:0.##}").Order());
     lines.AddRange(s.Locations.SelectMany(l => l.Registers).Select(r => $"register {r.Name} {r.Cash:0.##} {r.CardSlips.Count}").Order());
     lines.AddRange(s.Invoices.Select(i => $"invoice {i.Number} {i.Total:0.##} {i.RoundOff:0.##} {i.Customer} {i.IsCanceled} {i.IsDelivered} " +
         string.Join(";", i.Lines.Select((l, n) => $"{l.Product.Code}/{l.Quantity:0.###}/{i.ReturnedQuantity(n):0.###}")) + " " +
@@ -75,7 +75,8 @@ string Memory(StoreData s, bool counters = true)
     lines.AddRange(s.Estimates.Select(e => $"estimate {e.Number} {e.Total:0.##}").Order());
     lines.AddRange(s.HeldInvoices.Select(h => $"held {h.HoldKey} {h.ItemCount}").Order());
     lines.AddRange(s.Customers.Select(c => $"customer {c.Code} {c.StoreCredit:0.##} {c.AdvanceAmount:0.##} {c.LoyaltyPoints:0.##}").Order());
-    foreach (var t in new[] { StoreData.HiddenTables.GiftCards, StoreData.HiddenTables.GiftCardHistory, StoreData.HiddenTables.Coupons, StoreData.HiddenTables.CouponUsage })
+    foreach (var t in new[] { StoreData.HiddenTables.GiftCards, StoreData.HiddenTables.GiftCardHistory, StoreData.HiddenTables.Coupons, StoreData.HiddenTables.CouponUsage,
+                 "purchase_orders", "supplier_cheques", "credit_notes", "fa_manual" })
         lines.AddRange(s.HiddenTable(t).Select(x => $"{t} " + string.Join(";", x.Keys.Order().Select(k => $"{k}={x.Text(k)}"))).Order());
     lines.AddRange(s.Returns.Select(x => $"return {x.Number} {x.ReturnAmount:0.##} {x.RefundMode} {x.InvoiceNumber} {x.Customer} {x.GiftCardNumber}").Order());
     lines.AddRange(s.Receipts.Select(x => $"receipt {x.Number} {x.CustomerName} {x.Amount:0.##} {x.PaymentMode} {x.InvoiceNumbers} {x.Returnable:0.##} {x.CanceledAt is null}").Order());
@@ -783,6 +784,68 @@ NumberSurvives("Purchase return", s => s.PurchaseReturns.Count, s =>
 });
 store = Load();
 Check("Books after all purchase returns", books == Books(store), Diff(books, Books(store)));
+
+// ================= Merge suppliers =================
+
+catalog = store.Catalog;
+drawer = store.FindRegister(drawer.Name)!;
+from = store.Suppliers.First(x => x.IsActive);
+var into = store.Suppliers.First(x => x != from);
+var bystander = new Supplier { Code = store.NextSupplierCode(), Name = "Probe Bystander" };
+store.SaveSupplier(bystander);
+(from.OpeningBalance, into.OpeningBalance) = (30, 12);
+(from.AdvanceAmount, from.OtherPendingAmount) = (from.AdvanceAmount + 25, from.OtherPendingAmount + 40);
+store.SaveSupplier(from);
+store.SaveSupplier(into);
+var mergeGrn = store.SaveGrn(NewGrn(store, GrnStatus.Saved, false, ("T00071", 5)), catalog, drawer);
+store.PaySupplier(mergeGrn, 20, drawer, DateTime.Now);
+var intoOwn = NewGrn(store, GrnStatus.Saved, false, ("T00071", 2));
+intoOwn.Supplier = into;
+store.SaveGrn(intoOwn, catalog, drawer);
+store.SaveGrn(NewGrn(store, GrnStatus.Held, false, ("T00071", 1)), catalog, drawer);
+store.SavePurchaseReturn(Back(mergeGrn, PurchaseReturnStatus.Saved, "", ("T00071", 1, 0)));
+var preferring = catalog.FindByCode("T00077")!;
+catalog.Replace(preferring, preferring with { PreferredSupplier = from.Name });
+var fromAccount = store.Table("financial_accounts").Select(a => a.Text("AccountName")).First(a => a.Contains($"[S-{from.Code}]"));
+store.AddRow("fa_manual", ("AccountName", fromAccount), ("Narration", "probe"));
+store.AddRow("purchase_orders", ("PONumber", "PROBE-1"), ("SupplierName", from.Name));
+store.AddRow("supplier_cheques", ("ChequeNumber", "PROBE-1"), ("SupplierName", from.Name));
+store.AddRow("credit_notes", ("Number", "PROBE-1"), ("Supplier", from.Name));
+store.PersistSetupMisc();
+books = Books(store);
+MatchesRestart("Merge start", store);
+
+Refused("Merge a supplier into itself", "two different suppliers", () => store.MergeSuppliers(from, from));
+foreach (var table in new[] { "Grns", "SupplierPayments", "SupplierReturns", "Suppliers", "AccountEntries", "Items", "SetUpTableRows" })
+    MustRollBack("Merge suppliers", store, table, () => store.MergeSuppliers(from, into));
+decimal BookOf(string text, Supplier s) => decimal.Parse(text.Split('\n').First(l => l.StartsWith($"supplier {s.Code} ")).Split(' ')[^1]);
+decimal BalanceOf(Supplier s) => store.AccountBalances(DateTime.MinValue, DateTime.MaxValue.Date).Where(b => b.Key.Contains($"[S-{s.Code}]")).Sum(b => b.Value);
+var (oldBooks, bothBalances, fromCounts) = (Books(store), BalanceOf(from) + BalanceOf(into),
+    (store.Grns.Count(g => g.Supplier == from || g.Supplier == into), store.SupplierPayments.Count(p => p.Supplier == from || p.Supplier == into), store.PurchaseReturns.Count(r => r.Supplier == from || r.Supplier == into)));
+var (advances, others, openings) = (from.AdvanceAmount + into.AdvanceAmount, from.OtherPendingAmount + into.OtherPendingAmount, from.OpeningBalance + into.OpeningBalance);
+store.MergeSuppliers(from, into);
+Check("Merge: the first supplier is gone and the balances are added", !store.Suppliers.Contains(from) &&
+    (advances, others, openings) == (into.AdvanceAmount, into.OtherPendingAmount, into.OpeningBalance));
+Check("Merge: every GRN, payment and return belongs to the second", fromCounts ==
+    (store.Grns.Count(g => g.Supplier == into), store.SupplierPayments.Count(p => p.Supplier == into), store.PurchaseReturns.Count(r => r.Supplier == into)));
+Check("Merge: one account with both balances", BalanceOf(into) == bothBalances && BalanceOf(from) == 0 &&
+    !store.Table("financial_accounts").Any(a => a.Text("AccountName").Contains($"[S-{from.Code}]")));
+Check("Merge: the books add up", BookOf(Books(store), into) == BookOf(oldBooks, from) + BookOf(oldBooks, into));
+Check("Merge: items, orders, cheques, credit notes and journal lines name the second", catalog.FindByCode("T00077")!.PreferredSupplier == into.Name &&
+    store.Table("purchase_orders").First(r => r.Text("PONumber") == "PROBE-1").Text("SupplierName") == into.Name &&
+    store.Table("supplier_cheques").First(r => r.Text("ChequeNumber") == "PROBE-1").Text("SupplierName") == into.Name &&
+    store.Table("credit_notes").First(r => r.Text("Number") == "PROBE-1").Text("Supplier") == into.Name &&
+    store.Table("fa_manual").First(r => r.Text("Narration") == "probe").Text("AccountName").Contains($"[S-{into.Code}]"));
+books = Books(store);
+MatchesRestart("Merge suppliers", store);
+var stale = NewGrn(store, GrnStatus.Saved, false, ("T00071", 1));
+stale.Supplier = from;
+Refused("Save a GRN of a supplier that was merged away", "deleted or merged", () => store.SaveGrn(stale, catalog, drawer));
+
+store.MergeSuppliers(into, bystander);
+Check("Merge into a supplier without an account: the account takes its name", BalanceOf(bystander) == bothBalances);
+books = Books(store);
+MatchesRestart("Merge into a new supplier", store);
 
 var (debit, credit2) = store.TrialBalance(DateTime.MinValue, DateTime.Today);
 Check("Trial Balance: debit equals credit", debit.Sum(l => l.Amount) == credit2.Sum(l => l.Amount));

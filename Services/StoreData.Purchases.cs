@@ -333,9 +333,49 @@ public sealed partial class StoreData
         PersistDeleteSupplier(supplier.Code);
     }
 
+    /// <summary>
+    /// Merge Suppliers: everything of the first supplier goes to the second (GRNs, payments, purchase returns, balances, account
+    /// lines, preferred supplier of items, Set-Up lists), and the first one is deleted. One save, whole or not at all.
+    /// </summary>
+    public void MergeSuppliers(Supplier from, Supplier into) => Post("Could not merge the suppliers.", () =>
+    {
+        if (from == into || !Suppliers.Contains(from) || !Suppliers.Contains(into)) throw new InvalidOperationException("Select two different suppliers.");
+        foreach (var grn in Grns.Where(g => g.Supplier == from)) grn.Supplier = into;
+        foreach (var entry in PurchaseReturns.Where(r => r.Supplier == from)) entry.Supplier = into;
+        for (var i = 0; i < SupplierPayments.Count; i++)
+            if (SupplierPayments[i].Supplier == from) SupplierPayments[i] = SupplierPayments[i] with { Supplier = into };
+        into.AdvanceAmount += from.AdvanceAmount;
+        into.OtherPendingAmount += from.OtherPendingAmount;
+        into.OpeningBalance += from.OpeningBalance;
+        Suppliers.Remove(from);
+        PersistMergedSupplier(from.Code, into.Code);
+        PersistSupplier(into);
+        MergeSupplierAccounts(from, into);
+
+        // These keep only the supplier's name, which is unique.
+        bool IsFrom(string name) => name.Trim().Equals(from.Name.Trim(), StringComparison.OrdinalIgnoreCase);
+        foreach (var item in _catalog.AllForManager().Where(p => IsFrom(p.PreferredSupplier)))
+            _catalog.Replace(item, item with { PreferredSupplier = into.Name });
+        foreach (var (table, key) in new[] { ("purchase_orders", "SupplierName"), ("supplier_cheques", "SupplierName"), ("credit_notes", "Supplier") })
+            foreach (var row in Table(table).Where(r => IsFrom(r.Text(key)))) ChangeRow(row, key, into.Name);
+        foreach (var row in HiddenTable(HiddenTables.RoundOffs).Where(r => r.Text("PartyType") == "Supplier" && IsFrom(r.Text("PartyName"))))
+            ChangeRow(row, "PartyName", into.Name);
+        // Writes every Set-Up list, so the rows above are in this save too.
+        LogEvent("SUPPLIER_MERGE", "Merge Suppliers", $"{from.Name} ({from.Code}) merged into {into.Name} ({into.Code}).");
+    });
+
+    private void PersistMergedSupplier(string fromCode, string intoCode)
+    {
+        if (_seeding || DatabaseSession.Current is not { } session) return;
+        try { session.Purchases.MergeSupplierAsync(fromCode, intoCode).GetAwaiter().GetResult(); }
+        catch (Exception ex) { throw new InvalidOperationException("Could not merge the suppliers in the database.\n" + ex.Message, ex); }
+    }
+
     private void PersistSupplier(Supplier supplier)
     {
         if (_seeding) return;
+        // An open GRN or payment window can still hold a supplier that was merged or deleted; saving it would bring the supplier back.
+        if (!Suppliers.Contains(supplier)) throw new InvalidOperationException($"{supplier.Name} was deleted or merged. Select the supplier again.");
         var session = DatabaseSession.Current;
         if (session is null) return;
         try { session.Purchases.UpsertSupplierAsync(supplier).GetAwaiter().GetResult(); }

@@ -21,6 +21,9 @@ public interface IGrnRepository
     Task UpsertSupplierAsync(Supplier supplier, CancellationToken cancellationToken = default);
     Task DeleteSupplierAsync(string supplierCode, CancellationToken cancellationToken = default);
 
+    /// <summary>Gives every GRN, payment and purchase return of one supplier to another and deletes the first.</summary>
+    Task MergeSupplierAsync(string fromCode, string intoCode, CancellationToken cancellationToken = default);
+
     Task UpsertGrnAsync(Grn grn, CancellationToken cancellationToken = default);
     Task DeleteGrnAsync(string grnNumber, CancellationToken cancellationToken = default);
 
@@ -323,6 +326,26 @@ public sealed class GrnRepository(IDbConnectionFactory factory) : IGrnRepository
     {
         await using var uow = await UnitOfWork.BeginAsync(factory, cancellationToken).ConfigureAwait(false);
         await DeleteSupplierCoreAsync(uow, supplierCode, cancellationToken).ConfigureAwait(false);
+        await uow.CommitAsync(cancellationToken).ConfigureAwait(false);
+    }
+
+    public async Task MergeSupplierAsync(string fromCode, string intoCode, CancellationToken cancellationToken = default)
+    {
+        await using var uow = await UnitOfWork.BeginAsync(factory, cancellationToken).ConfigureAwait(false);
+        await using (var cmd = uow.Connection.CreateCommand())
+        {
+            cmd.Transaction = uow.Transaction;
+            cmd.CommandText = """
+                UPDATE dbo.Grns SET SupplierCode = @into, ModificationDate = SYSUTCDATETIME() WHERE SupplierCode = @from;
+                UPDATE dbo.SupplierPayments SET SupplierCode = @into, ModificationDate = SYSUTCDATETIME() WHERE SupplierCode = @from;
+                UPDATE dbo.SupplierReturns SET SupplierCode = @into, ModificationDate = SYSUTCDATETIME() WHERE SupplierCode = @from;
+                """;
+            SqlUtil.Add(cmd, "@from", fromCode);
+            SqlUtil.Add(cmd, "@into", intoCode);
+            cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
+            await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+        }
+        await DeleteSupplierCoreAsync(uow, fromCode, cancellationToken).ConfigureAwait(false);
         await uow.CommitAsync(cancellationToken).ConfigureAwait(false);
     }
 

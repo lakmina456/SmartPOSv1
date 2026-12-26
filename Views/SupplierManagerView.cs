@@ -308,7 +308,7 @@ public sealed class SupplierManagerView : RecordManagerView
         ], Store.SupplierPayments.Where(p => p.Supplier == supplier).OrderByDescending(p => p.Date).ToList());
     }
 
-    /// <summary>Merge Suppliers: the selected supplier's GRNs, payments, advance and other pending move to the supplier picked; the selected one is deleted.</summary>
+    /// <summary>Merge Suppliers: the selected supplier goes into the supplier picked (<see cref="StoreData.MergeSuppliers"/>) and is deleted.</summary>
     private void Merge()
     {
         if (SelectedSupplier is not { } from) return;
@@ -318,15 +318,13 @@ public sealed class SupplierManagerView : RecordManagerView
             others, o => ((Supplier)o).Name, null) { Owner = Owner };
         if (picker.ShowDialog() != true || others.FirstOrDefault(s => s.Name == picker.SelectedName) is not { } into) return;
         if (!MessageWindow.Confirm(Owner, "Merge Suppliers",
-                $"Move every GRN and payment of {from.Name} to {into.Name} and delete {from.Name}? This cannot be undone.")) return;
-        foreach (var grn in Store.Grns.Where(g => g.Supplier == from)) grn.Supplier = into;
-        foreach (var entry in Store.PurchaseReturns.Where(r => r.Supplier == from)) entry.Supplier = into;
-        for (var i = 0; i < Store.SupplierPayments.Count; i++)
-            if (Store.SupplierPayments[i].Supplier == from) Store.SupplierPayments[i] = Store.SupplierPayments[i] with { Supplier = into };
-        into.AdvanceAmount += from.AdvanceAmount;
-        into.OtherPendingAmount += from.OtherPendingAmount;
-        into.OpeningBalance += from.OpeningBalance;
-        Store.Suppliers.Remove(from);
+                $"Move every GRN, payment, purchase return and balance of {from.Name} to {into.Name} and delete {from.Name}? This cannot be undone.")) return;
+        try { Store.MergeSuppliers(from, into); }
+        catch (InvalidOperationException ex)
+        {
+            MessageWindow.ShowWarning(Owner, "Merge Suppliers", ex.Message);
+            return;
+        }
         Reload(into);
     }
 }
