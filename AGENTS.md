@@ -147,6 +147,8 @@ It was re-measured against `HDPOS_Investigation/screenshots/01_Main_Billing_Scre
 - Access Rights rules, groups and computers change only through `Services/StoreData.AccessRights.cs` (one transaction); a function asks
   `StoreData.May` / `Require("<Functionality>")` (every save and delete in the store must), a page hides its tile with `right:` or `v:Access.Right` and
   stops its keys with `UseRights` / `Access.Allows` (E-137). The export files hold no passwords.
+- Save the values of a Settings window only through `StoreData.ChangeSettings` (it asks the right and saves before it uses them); read "Startup
+  Windows" with `AppSettings.StartupWindow(login)`, because each login has its own (E-143).
 - Back up and restore only through `Views/DatabaseActions.cs` (boxes and rights) and `Infrastructure/Data/DatabaseBackup.cs` (SQL Server work) (E-138).
 - A `SetUpRecord` may hold only the list types in `ListKinds` (`SetupMiscRepository.cs`). A Set-Up page that writes no event log saves with `Store.PersistTables(...)`.
 - Every tree uses the Theme style `WinTree` (classic +/- boxes, dotted lines, blue folders) with plain text node headers. A tree

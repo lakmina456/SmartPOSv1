@@ -259,9 +259,9 @@ public sealed class DialogService
     public void ShowTaxDefinition(InvoiceLine line) => ShowModal(new TaxDefinitionWindow(line));
 
     /// <summary>Tax Manager (CSR Change Sales Return Tax / Set-Up). Null when cancelled in picker mode.</summary>
-    public TaxDefinition? ShowTaxManager(ProductCatalog catalog, bool isPicker, string? current = null)
+    public TaxDefinition? ShowTaxManager(StoreData store, bool isPicker, string? current = null)
     {
-        var dialog = new TaxManagerWindow(catalog, isPicker, current);
+        var dialog = new TaxManagerWindow(store, isPicker, current);
         return ShowModal(dialog) == true ? dialog.SelectedTax : null;
     }
 
@@ -318,6 +318,8 @@ public sealed class DialogService
 
     /// <summary>Receive Payment (04_Receive_Payment/0014). True when a receipt was saved.</summary>
     public bool ReceivePayment(ReceivePaymentViewModel vm) => ShowModal(new ReceivePaymentWindow(vm)) == true;
+
+    public void ShowDashboard(StoreData store) => ShowModal(new DashboardWindow(store));
 
     /// <summary>Set-Up (06_SetUp_Hub/0047). Maximized unless it was left restored earlier in the session.</summary>
     /// <summary>Set-Up hub: flashes the HDPOS-style access-check loader, then opens the maximized Set-Up window.</summary>

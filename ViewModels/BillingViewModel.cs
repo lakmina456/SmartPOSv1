@@ -1064,6 +1064,7 @@ public sealed class BillingViewModel : ObservableObject
 
     private void HoldInvoice()
     {
+        if (!Allowed("Held Invoice - Add")) return;
         if (!HasLines)
         {
             Notify("There is no invoice in progress.");
@@ -1083,6 +1084,7 @@ public sealed class BillingViewModel : ObservableObject
 
     private void PickHeldInvoice()
     {
+        if (!Allowed("Held Invoice - Pick")) return;
         // The invoice-in-progress check comes first, even with no held invoices (live original, live_parity/D2-363).
         if (HasLines)
         {
@@ -1235,6 +1237,18 @@ public sealed class BillingViewModel : ObservableObject
     }
 
     /// <summary>
+    /// Settings > General > Startup Windows (tutorial D227): opens the login's own window after sign-in, over the billing screen.
+    /// A login without access to Set-Up stays on billing.
+    /// </summary>
+    public void OpenStartupWindow()
+    {
+        var window = _store.Settings.StartupWindow(LoginName);
+        if (window is not ("Setup Window" or "Dashboard") || !LoginService.CanOpenSetUp(_store, LoginName)) return;
+        if (window == "Dashboard") _dialogs.ShowDashboard(_store);
+        else OpenSetUp();
+    }
+
+    /// <summary>
     /// Opens Set-Up (also over a bill in progress). Items added or edited there are sellable at once (billing reads the catalog);
     /// screens built earlier (Sales Invoices, Sales Returns, cash registers) open from its tool bar; Receive Payments is a
     /// Set-Up page of its own (ReceivePaymentManagerView).
@@ -1334,6 +1348,7 @@ public sealed class BillingViewModel : ObservableObject
     /// <summary>Estimate (F11) and Save &amp; Print Estimate (Alt+F11): refuses empty bill, saves quotation, optional print.</summary>
     private void Estimate(string caption)
     {
+        if (!Allowed("Estimate - Add")) return;
         if (!HasLines) { Notify("There is no invoice in progress."); return; }
         var print = caption.Contains("Print", StringComparison.OrdinalIgnoreCase);
         if (TrySave(() => CommitEstimate(print)) is not { } estimate) return;

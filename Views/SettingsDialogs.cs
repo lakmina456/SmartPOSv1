@@ -300,8 +300,12 @@ public sealed class SettingsWindow : DialogBase
             MessageWindow.ShowInfo(this, "Error", error);
             return;
         }
-        _store.Settings.Apply(_values);
-        _store.PersistSettings();
+        try { _store.ChangeSettings(_values); }
+        catch (InvalidOperationException ex)
+        {
+            MessageWindow.ShowInfo(this, "Error", ex.Message);
+            return;
+        }
         _store.LogEvent("SETTINGS", "Change Settings", $"{_title} saved ({_values.Count} value(s) changed).");
         DialogResult = true;
     }
@@ -339,6 +343,7 @@ public static class SettingsDialogs
 
     public static void Open(Window owner, StoreData store, string id, Action? rearrange = null)
     {
+        if (!Access.Allows(owner, store, "Settings - Change")) return;
         switch (id)
         {
             // Sizes of the manager windows are the captured ones (19_Settings_Deep/*/NOTES.md), frame included.

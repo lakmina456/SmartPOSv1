@@ -84,6 +84,7 @@ public sealed class ItemNameTemplateWindow : DialogBase
 
     private bool HasTemplate()
     {
+        if (!Access.Allows(this, _store, "Item - Edit")) return false;
         if (_template.Text.Trim().Length > 0) return true;
         MessageWindow.ShowWarning(this, "Error", "Please specify the Item Unique name Template.");
         _template.Focus();
@@ -98,7 +99,7 @@ public sealed class ItemNameTemplateWindow : DialogBase
 
     private void ApplyToAll()
     {
-        if (!HasTemplate() || !Access.Allows(this, _store, "Item - Edit")) return;
+        if (!HasTemplate()) return;
         if (!MessageWindow.Confirm(this, "Confirm", "This will change all the existing item's unique name. Are you sure, you want to continue ?"))
             return;
         Save();

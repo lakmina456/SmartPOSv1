@@ -14,6 +14,7 @@ namespace SmartPOSv1.Views;
 /// </summary>
 public partial class CategoryManagerWindow : DialogBase
 {
+    private readonly StoreData _store;
     private readonly ProductCatalog _catalog;
     private readonly bool _isPicker;
     private readonly AutoGrid _auto;
@@ -26,11 +27,13 @@ public partial class CategoryManagerWindow : DialogBase
         new("Barcode Prefix", "BarcodePrefix"), new("Not For Portal", "NotForPortalText"), new("Display Index", "DisplayIndex"),
     ];
 
-    public CategoryManagerWindow(ProductCatalog catalog, bool isPicker, string? current = null)
+    public CategoryManagerWindow(StoreData store, bool isPicker, string? current = null)
     {
         InitializeComponent();
         _auto = new AutoGrid(CategoryGrid);
-        _catalog = catalog;
+        _store = store;
+        _catalog = store.Catalog;
+        Access.HideDenied(this, store);
         _isPicker = isPicker;
         if (!isPicker)
         {
@@ -81,6 +84,7 @@ public partial class CategoryManagerWindow : DialogBase
 
     private void Add_Click(object sender, RoutedEventArgs e)
     {
+        if (!Access.Allows(this, _store, "Category - Add")) return;
         var form = new FieldFormWindow("Add Category", FieldsOf(null), validate: f => Check(f, null)) { Owner = this };
         if (form.ShowDialog() != true) return;
         var f = form.Fields;
@@ -94,7 +98,7 @@ public partial class CategoryManagerWindow : DialogBase
 
     private void Edit_Click(object sender, RoutedEventArgs e)
     {
-        if (SelectedCategory is not { } category) return;
+        if (SelectedCategory is not { } category || !Access.Allows(this, _store, "Category - Edit")) return;
         var form = new FieldFormWindow("Edit Category", FieldsOf(category), validate: f => Check(f, category)) { Owner = this };
         if (form.ShowDialog() != true) return;
         var f = form.Fields;
@@ -116,7 +120,7 @@ public partial class CategoryManagerWindow : DialogBase
 
     private void Delete_Click(object sender, RoutedEventArgs e)
     {
-        if (SelectedCategory is not { } category) return;
+        if (SelectedCategory is not { } category || !Access.Allows(this, _store, "Category - Delete")) return;
         if (!MessageWindow.Confirm(this, "Delete Category", $"Delete category {category.Name}?")) return;
         try
         {

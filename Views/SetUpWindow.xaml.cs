@@ -238,7 +238,7 @@ public partial class SetUpWindow : Window
     {
         Window? window = id switch
         {
-            "categories" => new CategoryManagerWindow(_context.Catalog, isPicker: false),
+            "categories" => new CategoryManagerWindow(_context.Store, isPicker: false),
             "stock_ledger" => new StockLedgerWindow(_context, null, null),
             _ => null,
         };

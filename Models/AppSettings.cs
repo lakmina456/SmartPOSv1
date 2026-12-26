@@ -43,6 +43,14 @@ public sealed class AppSettings
     public bool UseCustomerGroupPrice => Flag("inv.use_group_price");
     public bool IsCustomerMandatory => Flag("inv.customer_mandatory");
     public int InvoicesToPrint => Math.Max(1, (int)Number("inv.invoices_to_print"));
+
+    /// <summary>The key a login's value is kept under: "Startup Windows" is its own for each login (tutorial D227), the rest is shared.</summary>
+    public static string KeyFor(string key, string login) => key == StartupKey && login.Length > 0 ? $"{key}@{login.ToLowerInvariant()}" : key;
+    private const string StartupKey = "gen.startup";
+
+    /// <summary>The window a login starts with: "Billing Window", "Setup Window" or "Dashboard".</summary>
+    public string StartupWindow(string login) => Get(KeyFor(StartupKey, login), Get(StartupKey));
+
     public bool ShowHoldNotePanel => Flag("inv.hold_note_panel");
     public bool AskForHoldNote => Flag("inv.ask_hold_note");
     public bool ShowReturnablePopup => Flag("inv.show_returnable_popup");

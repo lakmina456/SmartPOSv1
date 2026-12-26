@@ -503,7 +503,7 @@ public sealed partial class StoreData
     public SavedEstimate SaveEstimate(string number, IEnumerable<InvoiceLine> lines, decimal invoiceDiscount,
         string customer, CashRegisterInfo register, DateTime savedAt, string salesExecutive = "", string note = "",
         string holdNote = "") =>
-        Post("Could not save the estimate.", () => SaveEstimateCore(number, lines, invoiceDiscount, customer, register, savedAt,
+        Post("Estimate - Add", "Could not save the estimate.", () => SaveEstimateCore(number, lines, invoiceDiscount, customer, register, savedAt,
             salesExecutive, note, holdNote));
 
     private SavedEstimate SaveEstimateCore(string number, IEnumerable<InvoiceLine> lines, decimal invoiceDiscount,
@@ -523,12 +523,14 @@ public sealed partial class StoreData
         return estimate;
     }
 
-    public void DeleteEstimate(SavedEstimate estimate) => Post("Could not delete the estimate.", () =>
+    public void DeleteEstimate(SavedEstimate estimate) => Post("Estimate - Delete", "Could not delete the estimate.", () => DeleteEstimateCore(estimate));
+
+    private void DeleteEstimateCore(SavedEstimate estimate)
     {
         Estimates.Remove(estimate);
         PersistDeleteDocument(estimate.Number);
         PersistSalesSeries();
-    });
+    }
 
     /// <summary>Convert Estimate To Invoice: a credit invoice with the estimate's lines takes the place of the estimate.</summary>
     public SavedInvoice ConvertEstimate(SavedEstimate estimate, CashRegisterInfo register, DateTime at) =>
@@ -537,13 +539,13 @@ public sealed partial class StoreData
             var invoice = SaveInvoice($"{register.Location.DocumentPrefix}-I{NextInvoiceNumber:00000}", estimate.Lines,
                 estimate.InvoiceDiscount, estimate.Customer, register, "Credit", at, estimate.SalesExecutive, paidAmount: 0, intoRegister: false,
                 holdNote: estimate.HoldNote);
-            DeleteEstimate(estimate);
+            DeleteEstimateCore(estimate); // the bill replaces it, so this needs no right to delete estimates
             return invoice;
         });
 
     /// <summary>Holds the current bill for later (F6). Persists when the database session is attached.</summary>
     public HeldInvoice HoldInvoice(IEnumerable<InvoiceLine> lines, string customer, string salesExecutive,
-        string cashRegister, SpotDiscount? invoiceDiscount, string note = "") => Post("Could not hold the invoice.", () =>
+        string cashRegister, SpotDiscount? invoiceDiscount, string note = "") => Post("Held Invoice - Add", "Could not hold the invoice.", () =>
     {
         var held = new HeldInvoice(lines, customer, salesExecutive, cashRegister, invoiceDiscount, note: note);
         HeldInvoices.Add(held);
@@ -552,7 +554,7 @@ public sealed partial class StoreData
     });
 
     /// <summary>Removes a held bill after it is picked back onto the billing screen.</summary>
-    public void RemoveHeldInvoice(HeldInvoice held) => Post("Could not pick up the held invoice.", () =>
+    public void RemoveHeldInvoice(HeldInvoice held) => Post("Held Invoice - Pick", "Could not pick up the held invoice.", () =>
     {
         HeldInvoices.Remove(held);
         PersistDeleteDocument(held.HoldKey);

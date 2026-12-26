@@ -40,6 +40,8 @@ namespace SmartPOSv1
             Closed += (_, _) => _idleTimer.Stop();
         }
 
+        public void OpenStartupWindow() => _vm.OpenStartupWindow();
+
         private void IdleTimer_Tick(object? sender, EventArgs e)
         {
             var minutes = _vm.IdleLogoutMinutes;

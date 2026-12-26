@@ -1,6 +1,7 @@
 <UserControl x:Class="SmartPOSv1.Views.EstimateManagerView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:SmartPOSv1.Views"
              FontFamily="{StaticResource UiFont}" FontSize="11" Background="White" Focusable="True">
     <!-- Reference: screenshots/18_SetUp_Page3/0205_Estimates_Open + behaviour_map p3_08_Estimates. -->
     <DockPanel>
@@ -8,20 +9,20 @@
             <Button DockPanel.Dock="Right" Style="{StaticResource HelpTile}" ToolTip="Shortcut keys" Click="Help_Click"/>
             <StackPanel Orientation="Horizontal">
                 <Button x:Name="ViewTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_view.png"
-                        Tag="/Assets/Toolbar/sim_view_off.png" ToolTip="View Estimate (Enter)"
+                        Tag="/Assets/Toolbar/sim_view_off.png" ToolTip="View Estimate (Enter)" v:Access.Right="Estimate - View"
                         AutomationProperties.Name="View Estimate (Enter)" Click="View_Click"/>
                 <Button x:Name="DeleteTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_delete.png"
-                        Tag="/Assets/Toolbar/sim_delete_off.png" ToolTip="Delete Estimate (Delete)"
+                        Tag="/Assets/Toolbar/sim_delete_off.png" ToolTip="Delete Estimate (Delete)" v:Access.Right="Estimate - Delete"
                         AutomationProperties.Name="Delete Estimate (Delete)" Click="Delete_Click"/>
                 <Button x:Name="CloneTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_clone.png"
-                        Tag="/Assets/Toolbar/sim_clone_off.png" ToolTip="Clone Estimate"
+                        Tag="/Assets/Toolbar/sim_clone_off.png" ToolTip="Clone Estimate" v:Access.Right="Estimate - Add"
                         AutomationProperties.Name="Clone Estimate" Click="Clone_Click"/>
                 <Button x:Name="ConvertTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_edit.png"
-                        Tag="/Assets/Toolbar/sim_edit_off.png" ToolTip="Convert Estimate To Invoice"
+                        Tag="/Assets/Toolbar/sim_edit_off.png" ToolTip="Convert Estimate To Invoice" v:Access.Right="Sales Invoice - Add"
                         AutomationProperties.Name="Convert Estimate To Invoice" Click="Convert_Click"/>
                 <Rectangle Width="20"/>
                 <Button x:Name="PrintTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_print_estimate.png"
-                        Tag="/Assets/Toolbar/sim_print_estimate_off.png" ToolTip="Print Estimate"
+                        Tag="/Assets/Toolbar/sim_print_estimate_off.png" ToolTip="Print Estimate" v:Access.Right="Estimate - View"
                         AutomationProperties.Name="Print Estimate" Click="Print_Click"/>
                 <Button x:Name="KotTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_invoice_kots.png"
                         Tag="/Assets/Toolbar/sim_invoice_kots_off.png" ToolTip="Show Estimate KOTs"

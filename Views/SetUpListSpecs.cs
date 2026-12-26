@@ -361,7 +361,7 @@ public static class SetUpListSpecs
         s.Tile(icon, tip, needsRow: needsRow, run: (v, r) =>
         {
             // The Tax Manager (07_Items/0056) owns adding, editing and deleting taxes, so its rules stay in one place.
-            new TaxManagerWindow(v.Store.Catalog, false, r?.Text("Name")) { Owner = v.Owner }.ShowDialog();
+            new TaxManagerWindow(v.Store, false, r?.Text("Name")) { Owner = v.Owner }.ShowDialog();
         });
 
     private static TablePageSpec Companies()

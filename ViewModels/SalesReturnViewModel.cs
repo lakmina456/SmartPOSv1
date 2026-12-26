@@ -639,10 +639,10 @@ public sealed class SalesReturnViewModel : ObservableObject
     {
         if (SelectedLine is null)
         {
-            _dialogs.ShowTaxManager(_catalog, isPicker: false);
+            _dialogs.ShowTaxManager(_store, isPicker: false);
             return;
         }
-        var tax = _dialogs.ShowTaxManager(_catalog, isPicker: true, SelectedLine.Line.Product.SalesTaxName);
+        var tax = _dialogs.ShowTaxManager(_store, isPicker: true, SelectedLine.Line.Product.SalesTaxName);
         if (tax is null) return;
         // Apply chosen tax by keeping base price and rebuilding the tax-inclusive unit price.
         var line = SelectedLine.Line;

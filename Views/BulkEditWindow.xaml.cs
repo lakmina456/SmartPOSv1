@@ -113,7 +113,7 @@ public partial class BulkEditWindow : DialogBase
 
     private void Category_Click(object sender, RoutedEventArgs e)
     {
-        var picker = new CategoryManagerWindow(Catalog, isPicker: true, CategoryBox.Text) { Owner = this };
+        var picker = new CategoryManagerWindow(_context.Store, isPicker: true, CategoryBox.Text) { Owner = this };
         if (picker.ShowDialog() != true || picker.SelectedCategory is not { } c) return;
         CategoryBox.Text = c.Name;
         CategoryApply.IsChecked = true;
@@ -148,7 +148,7 @@ public partial class BulkEditWindow : DialogBase
 
     private void PickTax(TextBox target, CheckBox apply)
     {
-        var picker = new TaxManagerWindow(Catalog, isPicker: true, target.Text) { Owner = this };
+        var picker = new TaxManagerWindow(_context.Store, isPicker: true, target.Text) { Owner = this };
         if (picker.ShowDialog() != true || picker.SelectedTax is not { } tax) return;
         target.Text = tax.Name;
         apply.IsChecked = true;

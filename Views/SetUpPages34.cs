@@ -150,13 +150,14 @@ public sealed class TaxManagementView : RecordManagerView
 
     public TaxManagementView(StoreData store) : base(store, false)
     {
-        AddTile("im_add", "Add Tax (Insert)", (_, _) => Add());
-        AddTile("sim_edit", "Edit Override Value", (_, _) => { if (Selected is { } r) Edit((TaxOverrideRow)r); }, needsRow: true);
+        UseRights(add: "Tax - Add", delete: "Tax - Edit");
+        AddTile("im_add", "Add Tax (Insert)", (_, _) => Add(), right: "Tax - Add");
+        AddTile("sim_edit", "Edit Override Value", (_, _) => { if (Selected is { } r) Edit((TaxOverrideRow)r); }, needsRow: true, right: "Tax - Edit");
         AddTile("sim_view", "View Tax (Enter)", (_, _) => { if (Selected is { } r) Open(r); }, needsRow: true);
-        AddTile("sim_delete", "Remove Override Value (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true);
+        AddTile("sim_delete", "Remove Override Value (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true, right: "Tax - Edit");
         AddGap();
-        AddTile("tx_sync", "Copy These Override Values To All Business Locations", (_, _) => CopyToAll());
-        AddTile("tx_percent", "Clear All Override Values Of This Business Location", (_, _) => ClearAll());
+        AddTile("tx_sync", "Copy These Override Values To All Business Locations", (_, _) => CopyToAll(), right: "Tax - Edit");
+        AddTile("tx_percent", "Clear All Override Values Of This Business Location", (_, _) => ClearAll(), right: "Tax - Edit");
         _locations.Column("Business Location Name", "ShopName");
         _locations.Column("Document Prefix", "DocumentPrefix");
         _locations.Grid.SelectionChanged += (_, _) => Reload();
@@ -182,7 +183,7 @@ public sealed class TaxManagementView : RecordManagerView
 
     protected override void Add()
     {
-        new TaxManagerWindow(Store.Catalog, false) { Owner = Owner }.ShowDialog();
+        new TaxManagerWindow(Store, false) { Owner = Owner }.ShowDialog();
         Reload(Selected);
     }
 

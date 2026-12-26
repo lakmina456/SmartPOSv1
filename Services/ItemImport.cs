@@ -222,6 +222,9 @@ public sealed class ItemImport(ProductCatalog catalog, StoreData store, Business
         return unit?.Name;
     }
 
+    private bool IsNewCategory(string name) => !catalog.ItemCategories.Any(c => c.Name.Equals(name, StringComparison.OrdinalIgnoreCase))
+        && !catalog.Categories().Contains(name, StringComparer.OrdinalIgnoreCase);
+
     /// <summary>
     /// Creates the valid items with their categories, suppliers and warehouses. When some rows had errors (Ignore Errors),
     /// stock is not created, as the original's check box says.
@@ -233,10 +236,10 @@ public sealed class ItemImport(ProductCatalog catalog, StoreData store, Business
         store.Require("Item - Add");
         if (rows.Any(r => r.Item is not null && r.Supplier.Length > 0 && !store.Suppliers.Any(s => s.Name.Equals(r.Supplier, StringComparison.OrdinalIgnoreCase))))
             store.Require("Supplier - Add");
+        if (rows.Any(r => r.Item is not null && IsNewCategory(r.Category))) store.Require("Category - Add");
         foreach (var row in rows.Where(r => r.Item is not null))
         {
-            if (!catalog.ItemCategories.Any(c => c.Name.Equals(row.Category, StringComparison.OrdinalIgnoreCase))
-                && !catalog.Categories().Contains(row.Category, StringComparer.OrdinalIgnoreCase))
+            if (IsNewCategory(row.Category))
             {
                 catalog.AddCategory(new ItemCategory { Name = row.Category });
                 log($"Category {row.Category} created.");

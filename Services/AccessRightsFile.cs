@@ -20,6 +20,8 @@ public sealed class AccessRightsFile
     public List<string> LoginGroups { get; set; } = [];
     public List<string> ComputerGroups { get; set; } = [];
     public List<GroupEntry> FunctionalityGroups { get; set; } = [];
+    /// <summary>The functionalities the program had when the file was made. Empty in files from before E-143.</summary>
+    public List<string> Functionalities { get; set; } = [];
     public List<LoginEntry> Logins { get; set; } = [];
     public List<AccessComputer> Computers { get; set; } = [];
     public List<RuleEntry> Rules { get; set; } = [];
@@ -40,6 +42,7 @@ public sealed class AccessRightsFile
             LoginGroups = store.LoginGroups.ToList(),
             ComputerGroups = store.ComputerGroups.ToList(),
             FunctionalityGroups = store.FunctionalityGroups.Select(g => new GroupEntry(g.Name, g.Members.ToList())).ToList(),
+            Functionalities = store.Functionalities.Select(f => f.Name).ToList(),
         };
         if (withData)
         {
@@ -76,7 +79,7 @@ public sealed class AccessRightsFile
     {
         static bool Named(string? name) => name is { Length: > 0 and <= MaxName } && name.Trim() == name;
         static bool Text(string? text) => text is { Length: <= MaxName };
-        return LoginGroups is not null && ComputerGroups is not null && FunctionalityGroups is not null && Logins is not null && Computers is not null && Rules is not null
+        return LoginGroups is not null && ComputerGroups is not null && FunctionalityGroups is not null && Logins is not null && Computers is not null && Rules is not null && Functionalities is not null
             && LoginGroups.All(Named) && ComputerGroups.All(Named)
             && FunctionalityGroups.All(g => g is not null && Named(g.Name) && g.Functionalities is not null && g.Functionalities.All(Named))
             && Logins.All(l => l is not null && Named(l.Name) && Text(l.Group))

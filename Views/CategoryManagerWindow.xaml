@@ -10,13 +10,13 @@
             <Button DockPanel.Dock="Right" Style="{StaticResource HelpTile}" ToolTip="Help" Click="Help_Click" Margin="0,2,8,0"/>
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                 <Button x:Name="AddTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_add.png"
-                        Tag="/Assets/Toolbar/im_add_off.png" ToolTip="Add Category" Click="Add_Click"/>
+                        Tag="/Assets/Toolbar/im_add_off.png" ToolTip="Add Category" v:Access.Right="Category - Add" Click="Add_Click"/>
                 <Button x:Name="EditTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_edit.png"
-                        Tag="/Assets/Toolbar/sim_edit_off.png" ToolTip="Edit Category" Click="Edit_Click"/>
+                        Tag="/Assets/Toolbar/sim_edit_off.png" ToolTip="Edit Category" v:Access.Right="Category - Edit" Click="Edit_Click"/>
                 <Button x:Name="ViewTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_view.png"
                         Tag="/Assets/Toolbar/sim_view_off.png" ToolTip="View Category" Click="View_Click"/>
                 <Button x:Name="DeleteTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_delete.png"
-                        Tag="/Assets/Toolbar/sim_delete_off.png" ToolTip="Delete Category" Click="Delete_Click"/>
+                        Tag="/Assets/Toolbar/sim_delete_off.png" ToolTip="Delete Category" v:Access.Right="Category - Delete" Click="Delete_Click"/>
             </StackPanel>
         </DockPanel>
 

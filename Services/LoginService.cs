@@ -149,10 +149,14 @@ public sealed class LoginService(StoreData store)
         return store.IsAllowed(loginName, Environment.MachineName, functionality);
     }
 
+    /// <summary>
+    /// Any Set-Up functionality opens Set-Up. "Settings - Change" does not count: it is newer than the others (E-143), so a login
+    /// kept out by a rule for each of them would get in again.
+    /// </summary>
     public static bool CanOpenSetUp(StoreData store, string loginName)
     {
         if (IsSuperUser(store, loginName)) return true;
-        return store.Functionalities.Where(f => f.Group == "Set-Up")
+        return store.Functionalities.Where(f => f.Group == "Set-Up" && f.Name != "Settings - Change")
             .Any(f => store.IsAllowed(loginName, Environment.MachineName, f.Name));
     }
 

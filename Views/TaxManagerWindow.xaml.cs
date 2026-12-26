@@ -14,6 +14,7 @@ namespace SmartPOSv1.Views;
 /// </summary>
 public partial class TaxManagerWindow : DialogBase
 {
+    private readonly StoreData _store;
     private readonly ProductCatalog _catalog;
     private readonly bool _isPicker;
     private readonly AutoGrid _auto;
@@ -22,11 +23,13 @@ public partial class TaxManagerWindow : DialogBase
     private static readonly AutoColumn[] Columns =
         [new("Tax Name", "Name", Fill: true), new("Tax Percent", "PercentText"), new("Is Tax Structure", "IsStructureText"), new("In State", "InState", Fill: true)];
 
-    public TaxManagerWindow(ProductCatalog catalog, bool isPicker, string? current = null)
+    public TaxManagerWindow(StoreData store, bool isPicker, string? current = null)
     {
         InitializeComponent();
         _auto = new AutoGrid(TaxGrid);
-        _catalog = catalog;
+        _store = store;
+        _catalog = store.Catalog;
+        Access.HideDenied(this, store);
         _isPicker = isPicker;
         if (!isPicker)
         {
@@ -64,6 +67,7 @@ public partial class TaxManagerWindow : DialogBase
 
     private void Add_Click(object sender, RoutedEventArgs e)
     {
+        if (!Access.Allows(this, _store, "Tax - Add")) return;
         var form = new FieldFormWindow("Add Tax",
         [
             new("Tax Name", "", required: true),
@@ -80,6 +84,7 @@ public partial class TaxManagerWindow : DialogBase
 
     private void AddStructure_Click(object sender, RoutedEventArgs e)
     {
+        if (!Access.Allows(this, _store, "Tax - Add")) return;
         var form = new FieldFormWindow("Add Tax Structure",
         [
             new("Tax Name", "", required: true),
@@ -106,7 +111,7 @@ public partial class TaxManagerWindow : DialogBase
 
     private void Edit_Click(object sender, RoutedEventArgs e)
     {
-        if (SelectedTax is not { } tax) return;
+        if (SelectedTax is not { } tax || !Access.Allows(this, _store, "Tax - Edit")) return;
         var used = IsUsed(tax);
         var form = new FieldFormWindow("Edit Tax",
         [
@@ -152,7 +157,7 @@ public partial class TaxManagerWindow : DialogBase
 
     private void Delete_Click(object sender, RoutedEventArgs e)
     {
-        if (SelectedTax is not { } tax) return;
+        if (SelectedTax is not { } tax || !Access.Allows(this, _store, "Tax - Delete")) return;
         if (!MessageWindow.Confirm(this, "Delete Tax", $"Delete tax {tax.Name}?")) return;
         try
         {

@@ -10,16 +10,16 @@
             <Button DockPanel.Dock="Right" Style="{StaticResource HelpTile}" ToolTip="Help" Click="Help_Click" Margin="0,2,8,0"/>
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/im_add.png" Tag="/Assets/Toolbar/im_add_off.png"
-                        ToolTip="Add Tax" Click="Add_Click"/>
+                        ToolTip="Add Tax" v:Access.Right="Tax - Add" Click="Add_Click"/>
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/pk_add_more.png" Tag="/Assets/Toolbar/pk_add_more_off.png"
-                        ToolTip="Add Tax Structure" Click="AddStructure_Click"/>
+                        ToolTip="Add Tax Structure" v:Access.Right="Tax - Add" Click="AddStructure_Click"/>
                 <Button x:Name="EditTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_edit.png"
-                        Tag="/Assets/Toolbar/sim_edit_off.png" ToolTip="Edit Tax" Click="Edit_Click"/>
+                        Tag="/Assets/Toolbar/sim_edit_off.png" ToolTip="Edit Tax" v:Access.Right="Tax - Edit" Click="Edit_Click"/>
                 <Button x:Name="ViewTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_view.png"
                         Tag="/Assets/Toolbar/sim_view_off.png" ToolTip="View Tax" Click="View_Click"/>
                 <Rectangle Width="23"/>
                 <Button x:Name="DeleteTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_delete.png"
-                        Tag="/Assets/Toolbar/sim_delete_off.png" ToolTip="Delete Tax" Click="Delete_Click"/>
+                        Tag="/Assets/Toolbar/sim_delete_off.png" ToolTip="Delete Tax" v:Access.Right="Tax - Delete" Click="Delete_Click"/>
                 <Rectangle Width="23"/>
                 <!-- Tool tips of the next three tiles are guesses: the screenshot shows no tool tip. -->
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/pk_tax_down.png" Tag="/Assets/Toolbar/pk_tax_down_off.png"

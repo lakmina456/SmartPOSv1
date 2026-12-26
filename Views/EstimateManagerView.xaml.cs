@@ -23,6 +23,7 @@ public partial class EstimateManagerView : UserControl, ISetUpPage
         InitializeComponent();
         _auto = new AutoGrid(EstimateGrid);
         _context = context;
+        Access.HideDenied(this, context.Store);
         FromDate.SelectedDate = DateTime.Today;
         ToDate.SelectedDate = DateTime.Today;
         PreviewKeyDown += View_PreviewKeyDown;
@@ -130,7 +131,7 @@ public partial class EstimateManagerView : UserControl, ISetUpPage
 
     private void View_Click(object sender, RoutedEventArgs e)
     {
-        if (Selected is not { } estimate) return;
+        if (Selected is not { } estimate || !Access.Allows(Owner, Store, "Estimate - View")) return;
         ShowReport(estimate);
     }
 
@@ -157,7 +158,7 @@ public partial class EstimateManagerView : UserControl, ISetUpPage
 
     private void Delete_Click(object sender, RoutedEventArgs e)
     {
-        if (Selected is not { } estimate) return;
+        if (Selected is not { } estimate || !Access.Allows(Owner, Store, "Estimate - Delete")) return;
         if (!MessageWindow.Confirm(Owner, "Delete Estimate", $"Delete estimate {estimate.Number}?")) return;
         var index = _matches.IndexOf(estimate);
         if (!Try(() => Store.DeleteEstimate(estimate), "Delete Estimate")) return;

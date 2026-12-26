@@ -140,12 +140,25 @@ public sealed partial class StoreData
     }
 
     /// <summary>Writes AppSettings into ConfigSettings when a database session is attached.</summary>
-    public void PersistSettings()
+    public void PersistSettings() => PersistSettings(Settings.Snapshot());
+
+    /// <summary>Saves the values of a Settings window, then uses them. When the save fails, nothing has changed.</summary>
+    public void ChangeSettings(IEnumerable<KeyValuePair<string, string>> values)
+    {
+        Require("Settings - Change");
+        var changed = values.ToDictionary(v => AppSettings.KeyFor(v.Key, CurrentLogin), v => v.Value, StringComparer.OrdinalIgnoreCase);
+        var all = new Dictionary<string, string>(Settings.Snapshot(), StringComparer.OrdinalIgnoreCase);
+        foreach (var (key, value) in changed) all[key] = value;
+        PersistSettings(all);
+        Settings.Apply(changed);
+    }
+
+    private void PersistSettings(IReadOnlyDictionary<string, string> values)
     {
         if (_seeding) return;
         var session = DatabaseSession.Current;
         if (session is null) return;
-        try { session.Settings.UpsertManyAsync(Settings.Snapshot()).GetAwaiter().GetResult(); }
+        try { session.Settings.UpsertManyAsync(values).GetAwaiter().GetResult(); }
         catch (Exception ex) { throw new InvalidOperationException("Could not save settings to the database.\n" + ex.Message, ex); }
     }
 

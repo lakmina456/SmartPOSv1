@@ -108,6 +108,7 @@ public partial class App : Application
             main.Show();
             if (!reminded) DatabaseActions.RemindBackup(main, store); // once for each start, not after an idle logout
             reminded = true;
+            if (main.IsVisible) main.OpenStartupWindow();
             Dispatcher.PushFrame(frame);
             if (!idleLogout)
             {

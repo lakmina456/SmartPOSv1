@@ -32,7 +32,10 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-142.
+Last updated: 2026-12-26, E-143.
+
+- **Startup Windows works and five more areas have access rules (E-143):** held invoices, estimates, categories, taxes and settings. Save the values of a Settings window only through `StoreData.ChangeSettings`. A functionality added later joins its group by itself (`AddNewFunctionalities`).
+- **Hold note (E-142):** two settings, both off by default: "Show Hold Note Panel" and "Ask For Hold Note".
 
 - **Remind Database Backup works (E-139):** at the first sign-in of a start, `DatabaseActions.RemindBackup` offers a backup when the last one (`bak.last` in the settings) was made before yesterday. The interval and the text are our own choice. A UI test on a copy meets this box first: set `bak.last` to today, or answer No.
 - **Backup and Restore Database are real (E-138):** `Infrastructure/Data/DatabaseBackup.cs` (SQL Server work) and `Views/DatabaseActions.cs` (boxes). "Backup on Application is Close" is on by default, so closing SmartPOS now writes a dated file to Settings > Backup > Backup Folder (`C:\SmartPOS\Backup`) and keeps the newest 10. A test that closes the app normally does this too: set `bak.folder` on the copy first.
@@ -266,6 +269,19 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-143  2026-12-26  Claude Code (Opus 5.6)  Startup Windows, and access rules for held invoices, estimates, categories, taxes and settings
+- **References:** tutorial D227 (Startup Windows is "user (login) specific"). The names of the new functionalities are our own; no reference shows the original's. The original was not started.
+- **Startup Windows (Settings > General):** Billing Window, Setup Window or Dashboard opens over the billing screen after sign-in, also after an idle logout. Each login has its own value, kept as `gen.startup@<login>`; `gen.startup` is the default. A login without access to Set-Up stays on billing.
+- **New functionalities:** Held Invoice - Add / Pick, Estimate - Add / View / Delete, Category - Add / Edit / Delete, Tax - Add / Edit / Delete, Settings - Change. The store refuses held invoices, estimates and settings. Categories and taxes are refused by their windows, the item form and the item import, because `ProductCatalog` does not know the login. The pages hide the tiles; the buttons on the locked billing screen stay and show the refusal.
+- **Settings are saved first and used after that:** a failed save used to leave the new values in memory (`StoreData.ChangeSettings`).
+- **Rules that exist already:** a new functionality is put into its group when older rows or an older export file are loaded, so a rule for the whole group covers it. One that the user takes out stays out. "Settings - Change" alone does not open Set-Up, or a login kept out by a rule for each Set-Up functionality would have got in again.
+- **Converting an estimate** needs Sales Invoice - Add, not Estimate - Delete.
+- **Checked (verified):** build 0 errors, 0 warnings; `tools/posting-probe` on a copy ALL PASS, 789 (13 new). On screen on copies: Setup Window for one login and Dashboard for another, closing both; the value set in General Settings, kept after a restart and not used for the other login; with everything denied, the refusals of hold, pick, estimate and settings, and the hidden tiles of Estimates, Tax Management and Category Manager. Evidence: `live_parity/E143_startup_and_rights`.
+- **Not checked on screen:** the tiles of Tax Manager, the refusals in the item form and the item import, the estimate buttons in Pay Now, a login kept out of Set-Up with Setup Window as its start, and the start window after an idle logout.
+- **Known limits:** a rule for a group that the user renamed or made does not get new functionalities. "Print Estimate" follows Estimate - View. The manager pages behind Settings (Email, Fields, Category Tree) are closed only by their opener.
+- **Test traps:** Set-Up takes the title of its open page, so keep its handle. The probe's `Load()` does not read `ConfigSettings`; use its `SavedSettings()`.
+- **Left over / next:** the rest of LIVE-G07 has no picture to compare with. D2-016, D2-021, D2-365, D2-362 and LIVE-G11 need the user.
 
 ### E-142  2026-12-26  Claude Code (Opus 5.6)  Hold note on a held invoice (tutorial D661)
 - **Reference:** tutorial D661 only. The original was not started for this.

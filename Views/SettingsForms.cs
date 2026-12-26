@@ -128,7 +128,7 @@ public sealed class SettingsFormWindow : DialogBase
         if (_values.TryGetValue(key, out var v)) return v;
         if (_parent is not null) return _parent.Value(key);
         var fallback = _defaults.TryGetValue(key, out var d) ? d : "";
-        return _store.Settings.Get(key, fallback);
+        return _store.Settings.Get(AppSettings.KeyFor(key, _store.CurrentLogin), _store.Settings.Get(key, fallback));
     }
 
     /// <summary>Changes a value from code (a button, a child dialog) and updates its controls.</summary>
@@ -663,8 +663,12 @@ public sealed class SettingsFormWindow : DialogBase
             foreach (var (k, v) in _values) _parent.SetValue(k, v);
         else if (_values.Count > 0)
         {
-            _store.Settings.Apply(_values);
-            _store.PersistSettings();
+            try { _store.ChangeSettings(_values); }
+            catch (InvalidOperationException ex)
+            {
+                MessageWindow.ShowInfo(this, "Error", ex.Message);
+                return;
+            }
             _store.LogEvent("SETTINGS", "Change Settings", $"{Title} saved ({_values.Count} value(s) changed).");
         }
         DialogResult = true;

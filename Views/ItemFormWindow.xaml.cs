@@ -332,7 +332,7 @@ public partial class ItemFormWindow : DialogBase
 
     private void Category_Click(object sender, RoutedEventArgs e)
     {
-        var picker = new CategoryManagerWindow(Catalog, isPicker: true, CategoryBox.Text) { Owner = this };
+        var picker = new CategoryManagerWindow(_context.Store, isPicker: true, CategoryBox.Text) { Owner = this };
         if (picker.ShowDialog() == true && picker.SelectedCategory is { } category) CategoryBox.Text = category.Name;
     }
 
@@ -346,7 +346,7 @@ public partial class ItemFormWindow : DialogBase
 
     private void PickTax(TextBox target)
     {
-        var picker = new TaxManagerWindow(Catalog, isPicker: true, target.Text) { Owner = this };
+        var picker = new TaxManagerWindow(_context.Store, isPicker: true, target.Text) { Owner = this };
         if (picker.ShowDialog() == true && picker.SelectedTax is { } tax) target.Text = tax.Name;
     }
 
@@ -441,6 +441,7 @@ public partial class ItemFormWindow : DialogBase
 
         if (!Catalog.ItemCategories.Any(c => c.Name.Equals(item.Category, StringComparison.OrdinalIgnoreCase)))
         {
+            if (!Access.Allows(this, _context.Store, "Category - Add")) return null;
             if (!MessageWindow.Confirm(this, Title, $"Category \"{item.Category}\" is not in the Category Manager. Create it?"))
             {
                 CategoryBox.Focus();

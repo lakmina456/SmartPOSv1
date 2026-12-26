@@ -1062,6 +1062,29 @@ Check("Stock value: units no GRN accounts for take the last price", Added() == (
     foreach (var rule in store.AccessRights.Where(r => r.FunctionalityName == "GRN - Add" && r.LoginGroup == "" && r.ComputerName == "" && r.ComputerGroupName == "").ToList()) store.RemoveAccessRight(rule);
     Check("Default: removed again", Rights(store) == startRights && Kept(store));
 
+    // Functionalities newer than the saved rows or the file join their group; one taken out by the user stays out (E-143).
+    Check("New functionality: in its group", store.FunctionalityGroups.Single(g => g.Name == "Set-Up").Members.Contains("Settings - Change"));
+    store.RemoveFromFunctionalityGroup("Set-Up", "Settings - Change");
+    Check("New functionality: taken out stays out after a restart", !Load().FunctionalityGroups.Single(g => g.Name == "Set-Up").Members.Contains("Settings - Change") && Kept(store));
+    var oldFile = AccessRightsFile.Load(atStart, withData: true);
+    oldFile.Functionalities.Clear();
+    foreach (var g in oldFile.FunctionalityGroups) g.Functionalities.RemoveAll(m => m == "Settings - Change" || m.StartsWith("Estimate - ") || m.StartsWith("Tax - "));
+    store.ImportAccessRights(oldFile, reset: true);
+    Check("New functionality: added after an import of an older file", Rights(store) == startRights && Kept(store));
+
+    // Startup Windows is kept for each login; a failed or refused save changes nothing.
+    var startBefore = store.Settings.StartupWindow("nadeesha");
+    store.CurrentLogin = "kasun";
+    store.ChangeSettings([new("gen.startup", "Setup Window")]);
+    store.CurrentLogin = "";
+    AppSettings SavedSettings() { var s = new AppSettings(); s.Apply(session.Settings.LoadAllAsync().GetAwaiter().GetResult()); return s; }
+    Check("Startup window: own value for a login", SavedSettings().StartupWindow("Kasun") == "Setup Window" && SavedSettings().StartupWindow("nadeesha") == startBefore);
+    Sql("CREATE TRIGGER dbo.trg_probe ON dbo.ConfigSettings AFTER INSERT, UPDATE AS THROW 50000, 'probe', 1");
+    var panelBefore = store.Settings.ShowHoldNotePanel;
+    var settingBlocked = Denied(() => store.ChangeSettings([new("inv.hold_note_panel", (!store.Settings.ShowHoldNotePanel).ToString())]));
+    Sql("DROP TRIGGER dbo.trg_probe");
+    Check("Settings: a failed save changes nothing", settingBlocked && store.Settings.ShowHoldNotePanel == panelBefore && SavedSettings().ShowHoldNotePanel == panelBefore);
+
     // The rules are enforced by the store itself (E-137): a denied login saves and deletes nothing.
     store.SaveEmployee(new Employee { Code = "PROBE3", FirstName = "Denied", UserName = "probe3", Designation = "Cashier" }, isNew: true, "");
     store = Load(); catalog = store.Catalog; shop = store.Locations[0];
@@ -1083,6 +1106,9 @@ Check("Stock value: units no GRN accounts for take the last price", Added() == (
     var goneBack = store.SavePurchaseReturn(Back(grnIn, PurchaseReturnStatus.Saved, store.PeekPurchaseReturnNumber(shop), ("T00071", 1, 0)));
     var adminEmployee = store.Employees.Single(e => e.Code == store.Logins.Single(l => l.Name == "Admin").EmployeeCode);
     var plain = store.Employees.Single(e => e.Code == "PROBE3");
+    var heldBill = store.HoldInvoice(Bill(), "", "", drawer.Name, null);
+    SavedEstimate Offer() => store.SaveEstimate(store.PeekEstimateNumber(shop), Bill(), 0, buyer.Name, drawer, DateTime.Now);
+    var offer = Offer();
     (string Right, Action Try)[] guarded =
     [
         ("Sales Invoice - Add", () => Express()), ("Sales Invoice - Add", () => PayNow()),
@@ -1110,6 +1136,9 @@ Check("Stock value: units no GRN accounts for take the last price", Added() == (
         ("Supplier - Add", () => store.SaveSupplier(new Supplier { Code = "PROBES", Name = "Denied" })), ("Supplier - Edit", () => store.SaveSupplier(store.Suppliers[0])),
         ("Supplier - Delete", () => store.DeleteSupplier(store.Suppliers[0])), ("Supplier - Delete", () => store.MergeSuppliers(store.Suppliers[0], store.Suppliers[1])),
         ("Employee - Add", () => store.SaveEmployee(new Employee { Code = "PROBE4", FirstName = "Denied" }, isNew: true, "")),
+        ("Held Invoice - Add", () => store.HoldInvoice(Bill(), "", "", drawer.Name, null)), ("Held Invoice - Pick", () => store.RemoveHeldInvoice(heldBill)),
+        ("Estimate - Add", () => Offer()), ("Estimate - Delete", () => store.DeleteEstimate(offer)), ("Sales Invoice - Add", () => store.ConvertEstimate(offer, drawer, DateTime.Now)),
+        ("Settings - Change", () => store.ChangeSettings([new("gen.startup", "Dashboard")])),
         ("Employee - Edit", () => store.SaveEmployee(plain, isNew: false, plain.Name, plain.Designation)), ("Employee - Delete", () => store.DeleteEmployee(plain)),
     ];
     foreach (var right in guarded.Select(g => g.Right).Distinct()) store.SetAccessRight("probe3", "", "", "", right, "", false);
@@ -1127,6 +1156,13 @@ Check("Stock value: units no GRN accounts for take the last price", Added() == (
     Same("Enforced: memory unchanged", memoryThen, Memory(store));
     Check("Enforced: employees, logins and rules unchanged", rightsThen == Rights(store) && Kept(store) && Load().Employees.Count == store.Employees.Count);
 
+    Check("Enforced: settings unchanged", store.Settings.StartupWindow("probe3") != "Dashboard" && SavedSettings().StartupWindow("probe3") != "Dashboard");
+    foreach (var rule in store.AccessRights.Where(r => r.Login == "probe3" && r.FunctionalityName != "Estimate - Delete").ToList()) store.RemoveAccessRight(rule);
+    store.CurrentLogin = "probe3";
+    var fromOffer = store.ConvertEstimate(offer, drawer, DateTime.Now);
+    store.CurrentLogin = "";
+    Check("Enforced: converting an estimate needs no right to delete estimates", store.Estimates.All(q => q.Number != offer.Number) && store.Invoices.Contains(fromOffer));
+    store.RemoveHeldInvoice(heldBill);
     foreach (var rule in store.AccessRights.Where(r => r.Login == "probe3").ToList()) store.RemoveAccessRight(rule);
     store.CurrentLogin = "probe3";
     var allowedSale = Express();

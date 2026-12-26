@@ -72,7 +72,7 @@ public sealed partial class StoreData
     {
         var table = Table(AccessTable);
         table.Clear();
-        AddRow(AccessTable, ("Kind", "Saved"));
+        AddRow(AccessTable, ("Kind", "Saved"), ("Members", Functionalities.Select(f => f.Name).ToList()));
         foreach (var g in ComputerGroups) AddRow(AccessTable, ("Kind", "ComputerGroup"), ("Name", g));
         foreach (var c in Computers)
             AddRow(AccessTable, ("Kind", "Computer"), ("Name", c.Name), ("Group", c.Group), ("Description", c.Description), ("IpAddress", c.IpAddress));
@@ -91,6 +91,23 @@ public sealed partial class StoreData
             .Select(r => new AccessComputer(r.Text("Name"), r.Text("Group"), r.Text("Description"), r.Text("IpAddress"))));
         Restore(FunctionalityGroups, rows.Where(r => r.Text("Kind") == "FunctionalityGroup")
             .Select(r => new FunctionalityGroup(r.Text("Name"), r.List("Members"))));
+        AddNewFunctionalities(rows.FirstOrDefault(r => r.Text("Kind") == "Saved")?.List("Members") ?? []);
+    }
+
+    /// <summary>Areas added in E-143. Rows saved before that do not say which functionalities they knew.</summary>
+    private static readonly string[] AreasOfE143 = ["Held Invoice", "Estimate", "Category", "Tax", "Settings"];
+
+    /// <summary>
+    /// Puts functionalities newer than the saved rows into the group they belong to, so a rule for the group covers them too:
+    /// a login kept out of the whole Set-Up group must not get in through a new functionality.
+    /// </summary>
+    private void AddNewFunctionalities(IReadOnlyCollection<string> known)
+    {
+        foreach (var (name, group) in Functionalities)
+        {
+            var isNew = known.Count > 0 ? !known.Contains(name) : AreasOfE143.Contains(name[..name.LastIndexOf(" - ", StringComparison.Ordinal)]);
+            if (isNew && FunctionalityGroups.FirstOrDefault(g => SameName(g.Name, group)) is { } home && !home.Members.Contains(name)) home.Members.Add(name);
+        }
     }
 
     // ================= The signed-in login =================
@@ -322,6 +339,7 @@ public sealed partial class StoreData
                 if (Functionalities.All(f => f.Name != member)) left.Add($"functionality {member}");
                 else if (!group.Members.Contains(member)) group.Members.Add(member);
         }
+        if (reset) AddNewFunctionalities(file.Functionalities);
         if (!file.HasData) return left;
 
         string? Known(IEnumerable<string> names, string name) => name.Length == 0 ? "" : names.FirstOrDefault(n => SameName(n, name));
@@ -377,6 +395,8 @@ public sealed partial class StoreData
         Area("Sales", "Sales Invoice", "Add", "View", "Cancel", "Delete", "Change Price", "Spot Discount");
         Area("Sales", "Sales Return", "Add", "View", "Delete");
         Area("Sales", "Receive Payment", "Add", "View", "Delete");
+        Area("Sales", "Held Invoice", "Add", "Pick");
+        Area("Sales", "Estimate", "Add", "View", "Delete");
         Area("Purchases", "GRN", "Add", "View", "Edit", "Delete");
         Area("Purchases", "Purchase Return", "Add", "View", "Delete");
         Area("Purchases", "Make Payment", "Add", "View", "Delete");
@@ -384,12 +404,15 @@ public sealed partial class StoreData
         Area("Stock", "Stock Transfer", "Add", "View", "Delete");
         Area("Cash", "Cash Register", "Add", "Edit", "View Transactions", "Cash Transfer");
         Area("Masters", "Item", "Add", "Edit", "Delete");
+        Area("Masters", "Category", "Add", "Edit", "Delete");
+        Area("Masters", "Tax", "Add", "Edit", "Delete");
         Area("Masters", "Customer", "Add", "Edit", "Delete");
         Area("Masters", "Supplier", "Add", "Edit", "Delete");
         Area("Masters", "Employee", "Add", "Edit", "Delete");
         Area("Set-Up", "Business Location", "Add", "Edit", "Delete");
         Area("Set-Up", "Access Rights", "Change");
         Area("Set-Up", "Database", "Backup", "Restore");
+        Area("Set-Up", "Settings", "Change");
         return list;
     }
 }

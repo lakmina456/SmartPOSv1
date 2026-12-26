@@ -6,7 +6,7 @@ public sealed record SetUpModule(string Id, string Caption)
     public string Icon => $"/Assets/Toolbar/su_{Id}.png";
 
     /// <summary>The functionality that opens it (Access Rights), or empty: most rights stop an action, not the page.</summary>
-    public string Right => Id == "manage_stock" ? "Manage Stock - View" : "";
+    public string Right => Id switch { "manage_stock" => "Manage Stock - View", "settings" => "Settings - Change", _ => "" };
 }
 
 /// <summary>

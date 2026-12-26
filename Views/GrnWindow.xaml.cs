@@ -545,7 +545,7 @@ public partial class GrnWindow : DialogBase
     private void LineGrid_MouseDoubleClick(object sender, MouseButtonEventArgs e)
     {
         if (_mode == GrnWindowMode.View || SelectedLine is not { } line || LineGrid.CurrentColumn != TaxColumn) return;
-        var picker = new TaxManagerWindow(Catalog, true, line.TaxName) { Owner = this };
+        var picker = new TaxManagerWindow(Store, true, line.TaxName) { Owner = this };
         if (picker.ShowDialog() != true || picker.SelectedTax is not { } tax) return;
         line.TaxRate = tax.Percent;
         line.TaxLabel = TaxCatalog.NameOf(tax.Percent) == tax.Name ? null : tax.Name;
