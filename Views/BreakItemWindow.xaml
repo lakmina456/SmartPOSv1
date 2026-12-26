@@ -1,0 +1,49 @@
+<v:DialogBase x:Class="SmartPOSv1.Views.BreakItemWindow"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:v="clr-namespace:SmartPOSv1.Views"
+              Title="Break Invoice Item" Width="734" Height="470" SizeToContent="Manual" FontSize="11">
+    <!-- Reference: tutorial D152 step 12. -->
+    <v:DialogBase.Resources>
+        <Style x:Key="CellText" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+        </Style>
+        <Style x:Key="CellNumber" TargetType="TextBlock" BasedOn="{StaticResource CellText}">
+            <Setter Property="TextAlignment" Value="Right"/>
+        </Style>
+    </v:DialogBase.Resources>
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Margin="6,4,6,4">
+            <StackPanel Orientation="Horizontal">
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/dlg_select_all.png" ToolTip="Select All" Click="SelectAll_Click"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/dlg_unselect_all.png" ToolTip="Unselect All" Click="UnselectAll_Click"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/dlg_select_invert.png" ToolTip="Invert Selection" Click="Invert_Click"/>
+            </StackPanel>
+            <TextBlock x:Name="ItemText" Margin="38,14,0,4"/>
+            <TextBlock x:Name="QuantityText" Margin="20,0,0,0"/>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,10,8">
+            <Button Content="OK (F8)" Style="{StaticResource GreenOkButton}" Width="84" Height="22" Margin="0,0,8,0" Click="Accept_Click"/>
+            <Button Content="Cancel" Style="{StaticResource GreenOkButton}" Width="84" Height="22" IsCancel="True"/>
+        </StackPanel>
+        <DataGrid x:Name="LineGrid" Style="{StaticResource HdListGrid}" IsReadOnly="True" RowHeight="26" FontSize="11"
+                  ColumnHeaderHeight="46" PreviewKeyDown="LineGrid_PreviewKeyDown">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="SNo" Width="44" Binding="{Binding SerialNo}" ElementStyle="{StaticResource CellText}"/>
+                <DataGridTemplateColumn Header="Select Item" Width="90">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <CheckBox IsChecked="{Binding Selected, UpdateSourceTrigger=PropertyChanged}" Focusable="False"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="Barcode" Width="134" Binding="{Binding Barcode}" ElementStyle="{StaticResource CellText}"/>
+                <DataGridTextColumn Header="Item Name" Width="*" Binding="{Binding Name}" ElementStyle="{StaticResource CellText}"/>
+                <DataGridTextColumn Header="Quantity" Width="90" Binding="{Binding Quantity, StringFormat=N2}" ElementStyle="{StaticResource CellNumber}"/>
+                <DataGridTextColumn Header="Invoice Quantity" Width="90" Binding="{Binding InvoiceQuantity, StringFormat=N2}" ElementStyle="{StaticResource CellNumber}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</v:DialogBase>

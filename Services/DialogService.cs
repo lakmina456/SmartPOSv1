@@ -187,6 +187,14 @@ public sealed class DialogService
         return ShowModal(picker) == true && picker.SelectedName is { } code ? items.FirstOrDefault(p => p.Code == code) : null;
     }
 
+    /// <summary>Break Invoice Item: the components to keep on the bill, or null when cancelled.</summary>
+    public IReadOnlyList<(Product Item, decimal Quantity)>? BreakItem(string itemName, decimal quantity,
+        IReadOnlyList<(Product Item, decimal Quantity)> components)
+    {
+        var dialog = new BreakItemWindow(itemName, quantity, components);
+        return ShowModal(dialog) == true ? dialog.Kept : null;
+    }
+
     public void ShowInvoiceDetails(SavedInvoice invoice, StoreData store, CashRegisterInfo register)
     {
         if (store.May("Sales Invoice - View")) ShowModal(new InvoiceDetailsWindow(invoice, store, register));

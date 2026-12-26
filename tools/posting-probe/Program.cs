@@ -1658,5 +1658,74 @@ Check("Stock value: units no GRN accounts for take the last price", Added() == (
     Directory.Delete(folder, recursive: true);
 }
 
+// Bill of material: make and break, auto make on a sale, auto break on a GRN (tutorials D152, D153, D320; E-168).
+{
+    store = Load(); catalog = store.Catalog;
+    drawer = store.FindRegister(drawer.Name)!;
+    books = Books(store);
+    var free = catalog.AllForManager().Where(p => !catalog.IsBatchItem(p) && !p.UsesMeasuringDenomination && p.IsSellable).Take(3).ToList();
+    var (whole, partA, partB) = (free[0].Code, free[1].Code, free[2].Code);
+    var shelf = store.DefaultWarehouseOf(drawer.Location).Name;
+    string Refusal(Action action) { try { action(); return ""; } catch (InvalidOperationException ex) { return ex.Message; } }
+    void Flags(ItemFlags flags) => catalog.Replace(catalog.FindByCode(whole)!, catalog.FindByCode(whole)! with { Flags = ItemFlags.Default | flags });
+    decimal In(string code) => catalog.StockIn(code, shelf);
+    (decimal, decimal, decimal) Stocks() => (In(whole), In(partA), In(partB));
+    SavedInvoice Sell(decimal quantity) =>
+        store.SaveInvoice(InvoiceNo(), [new InvoiceLine(catalog.FindByCode(whole)!, quantity)], 0, "", drawer, "Cash", DateTime.Now);
+
+    Flags(ItemFlags.HasBom);
+    var bom = new ItemBom([new BomLine(partA, 2), new BomLine(partB, 0.5m)], 10, 5);
+    store.SaveBom(whole, bom, "Item - Edit");
+    var reread2 = Load().BomOf(whole);
+    Check("BOM: reread2 with the making cost", reread2.Lines.SequenceEqual(bom.Lines) && reread2.Labour == 10 && reread2.Packaging == 5);
+    MustRollBack("Save BOM", store, "SetUpTableRows", () => store.SaveBom(whole, bom with { Labour = 99 }, "Item - Edit"));
+
+    var start = Stocks();
+    var made = store.RecordMakeBreak("Make", catalog.FindByCode(whole)!, 4, shelf, "probe", "", DateTime.Now);
+    Check("Make: adds the item, takes the components", Stocks() == (start.Item1 + 4, start.Item2 - 8, start.Item3 - 2), Stocks().ToString());
+    MustRollBack("Cancel make", store, "SetUpTableRows", () => store.CancelMakeBreak(made, DateTime.Now));
+    store.CancelMakeBreak(made, DateTime.Now);
+    Check("Make cancelled: stock as before", Stocks() == start, Stocks().ToString());
+    MustRollBack("Make", store, "SetUpTableRows", () => store.RecordMakeBreak("Make", catalog.FindByCode(whole)!, 1, shelf, "probe", "", DateTime.Now));
+    MatchesRestart("Make and cancel", store);
+
+    Flags(ItemFlags.HasBom | ItemFlags.IsAutoMake);
+    start = Stocks();
+    var over = Math.Max(0, start.Item1) + 2;
+    var sale = Sell(over);
+    Check("Auto make: only what the shelf is short of", Stocks() == (start.Item1 + 2 - over, start.Item2 - 4, start.Item3 - 1), Stocks().ToString());
+    MustRollBack("Cancel an auto-made sale", store, "SetUpTableRows", () => store.CancelInvoice(sale));
+    store.CancelInvoice(sale);
+    Check("Auto make: cancelling the invoice unmakes", Stocks() == start, Stocks().ToString());
+    sale = Sell(over);
+    store.DeleteInvoice(sale);
+    Check("Auto make: deleting the invoice unmakes", Stocks() == start, Stocks().ToString());
+    MustRollBack("Auto-made sale", store, "SetUpTableRows", () => Sell(over));
+    Flags(ItemFlags.IsAutoMake); // HasBOM unticked
+    sale = Sell(over);
+    Check("Auto make: nothing without HasBOM", In(partA) == start.Item2);
+    store.DeleteInvoice(sale);
+    MatchesRestart("Auto make", store);
+
+    Flags(ItemFlags.HasBom | ItemFlags.IsAutoBreak);
+    start = Stocks();
+    var broken = store.SaveGrn(NewGrn(store, GrnStatus.Saved, false, (whole, 3)), catalog, drawer);
+    var units = broken.Lines.Sum(l => l.SalesQuantity);
+    Check("Auto break: a received pack becomes its pieces", Stocks() == (start.Item1, start.Item2 + 2 * units, start.Item3 + 0.5m * units), Stocks().ToString());
+    MustRollBack("Delete an auto-broken GRN", store, "SetUpTableRows", () => store.DeleteGrn(broken, catalog));
+    var gone = In(partA) - 1;
+    catalog.MoveStock(partA, -gone, shelf, DateTime.Now, "probe", "probe", "probe");
+    var (memoryBefore, tablesBefore) = (Memory(store), Tables());
+    var message = Refusal(() => store.DeleteGrn(broken, catalog));
+    Check("Auto break: GRN delete refused once a piece is sold", message.Contains("already been sold"), message);
+    Same("Auto break refusal: tables unchanged", tablesBefore, Tables());
+    Same("Auto break refusal: memory unchanged", memoryBefore, Memory(store));
+    catalog.MoveStock(partA, gone, shelf, DateTime.Now, "probe", "probe", "probe");
+    store.DeleteGrn(broken, catalog);
+    Check("Auto break: deleting the GRN takes the pieces back", Stocks() == start, Stocks().ToString());
+    Check("BOM: a component knows its whole", store.BomUsing(partA)?.Code == whole);
+    MatchesRestart("Auto break", store);
+}
+
 Console.WriteLine(failures == 0 ? "ALL PASS" : $"{failures} FAILED");
 return failures == 0 ? 0 : 1;

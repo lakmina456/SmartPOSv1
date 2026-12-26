@@ -32,9 +32,10 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-27, E-167.
+Last updated: 2026-12-27, E-168.
 
 - **Edit Sales Invoice (E-158):** save an edited bill only through `StoreData.ReplaceInvoice`. A new action that saves the screen bill must call `RefusedWhileEditing` or handle `Editing`.
+- **Bill of material (E-168):** stock of components moves only through `StoreData.RecordMakeBreak` and `CancelMakeBreak`.
 - **Wave-1 rows:** being checked one by one since E-157; see the entries.
 
 - **Unsaved bill (E-156):** stored per computer and restored at start. Save a screen bill only through `StoreData.EndOpenBill`.
@@ -289,6 +290,36 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-168  2026-12-27  Claude Code (Sonnet 5.6)  Bill of material: BOM Management, auto make, auto break, Break Invoice Item
+- **Goal:** wave-1 rows D2-181 (D152), D2-182 (D153) and D2-189 (D320). Only the HasBOM / Auto Make / Auto Break
+  flags existed; nothing moved component stock.
+- **Done:**
+  - `Services/StoreData.Bom.cs` (new): a bill of material is kept in the Set-Up table `item_bom` (one row per
+    component, with labour and packaging). `SaveBom` asks the item right. `ActiveBom` is the BOM only while HasBOM
+    is ticked.
+  - `RecordMakeBreak` / `CancelMakeBreak` now run in `Post` and also move the components; the record keeps what it
+    moved (`Components`), so a later BOM change cannot unbalance a cancel. Manual Make therefore takes component
+    stock now (before, it only added the made item).
+  - Auto make: a sale makes only what the warehouse is short of; cancel and delete of the invoice unmake it.
+  - Auto break: a GRN breaks what it receives; deleting or editing the GRN takes the pieces back and is refused
+    once some of them have left the warehouse.
+  - `Views/BomWindow` (BOM button replaces the HasBOM caption on the item form; OK can change the sales price),
+    `Views/BreakItemWindow` and the tool strip button Break Invoice Item. It breaks at most the packs in stock and
+    bills the ticked components at their own prices. A sale of an auto-make item warns about short components, not
+    about the pack's own stock. An item used as a component cannot be deleted.
+- **Checked (database copies, dropped afterwards):** build 0/0. Posting probe 937 ALL PASS (before the last two
+  billing-view changes, which touch no posting code). Screen run on a copy: tick HasBOM, BOM button, two
+  components by barcode, charges, margin, Apply, price warning, save; then sell the item, Break Invoice Item with
+  one component unticked; bill shows the other component and stock moved -1 / +1 / +1. Screenshots of both new
+  windows looked at against D320 p4 and D152 p11.
+- **Choices to confirm (not verified on the original):** Break Invoice Item moves stock at once, so it stays if the
+  bill is then cancelled. Break with no pack in stock moves nothing and only bills the components. The BOM OK
+  price question uses the basic (before tax) price.
+- **Not checked:** auto make and auto break through the screen (probe only); purchase return of an auto-broken
+  pack (it takes the pack's stock back, not the pieces); the stock warning text on screen; Item Name and Search
+  Code pickers in the BOM window; removing a component with Del; a clone of an item with a BOM; the original app.
+- **Left over / next:** the remaining wave-1 rows.
 
 ### E-167  2026-12-27  Claude Code (Sonnet 5.6)  Wave-1 rows: restart invoice numbers by prefix (D2-206)
 - **Done:** tutorial D570. Code Format > Invoice stored "Document Prefix" and nothing used it. A new prefix (1 to 6

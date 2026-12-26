@@ -263,6 +263,7 @@ public sealed partial class StoreData
     {
         if (_seeding) return;
         var warehouse = DefaultWarehouseOf(LocationNamed(invoice.BusinessLocation)).Name;
+        if (sign < 0) AutoMake(invoice, warehouse, at);
         for (var i = 0; i < invoice.Lines.Count; i++)
         {
             var line = invoice.Lines[i];
@@ -271,6 +272,7 @@ public sealed partial class StoreData
             _catalog.MoveStock(line.Product.Code, sign * qty, warehouse, at, $"{what} based on {invoice.Number}",
                 what, invoice.Number, batchNo: line.BatchNo);
         }
+        if (sign > 0) CancelAutoMakeBreak("Make", invoice.Number, at);
     }
 
     /// <summary>Puts returned items back in stock (+1) or takes them out again when the return is deleted (-1).</summary>

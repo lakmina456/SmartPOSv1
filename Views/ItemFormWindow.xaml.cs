@@ -25,6 +25,8 @@ public partial class ItemFormWindow : DialogBase
     private readonly ItemFormMode _mode;
     private readonly Dictionary<ItemFlags, CheckBox> _flagBoxes;
     private decimal _openingStock;
+    private ItemBom _bom = ItemBom.Empty;
+    private bool _bomChanged;
     private string? _pictureFile;
     private bool _hasPicture;
     private bool _ownBarcode;
@@ -54,6 +56,15 @@ public partial class ItemFormWindow : DialogBase
             [ItemFlags.OnlyOnline] = OnlyOnlineCheck, [ItemFlags.NotOnline] = NotOnlineCheck, [ItemFlags.EshopWhenOutOfStock] = EshopStockCheck,
             [ItemFlags.HasVariant] = VariantCheck,
         };
+
+        // Ticking HasBOM turns the caption into the BOM button (D320 step 4).
+        var bomButton = new Button { Content = "BOM", Width = 40, Height = 19, Padding = new Thickness(0) };
+        bomButton.MinWidth = 0;
+        bomButton.Margin = new Thickness(0, -3, 0, -3);
+        bomButton.SetResourceReference(StyleProperty, "PlainButton");
+        bomButton.Click += Bom_Click;
+        BomCheck.Checked += (_, _) => BomCheck.Content = bomButton;
+        BomCheck.Unchecked += (_, _) => BomCheck.Content = "HasBOM";
 
         Load(item);
         switch (mode)
@@ -95,6 +106,8 @@ public partial class ItemFormWindow : DialogBase
     /// <summary>Fills the form from an item, or with the defaults of a new item (0054).</summary>
     private void Load(Product? p)
     {
+        _bom = p is null ? ItemBom.Empty : _context.Store.BomOf(p.Code);
+        _bomChanged = false;
         _ownBarcode = false;
         BarcodeBox.IsReadOnly = true;
         BarcodeBox.Background = System.Windows.Media.Brushes.Gainsboro;
@@ -282,6 +295,28 @@ public partial class ItemFormWindow : DialogBase
         else if (ReferenceEquals(box, NotOnlineCheck)) OnlyOnlineCheck.IsChecked = false;
         else if (ReferenceEquals(box, ManualBatchCheck)) AutoBatchCheck.IsChecked = false;
         else if (ReferenceEquals(box, AutoBatchCheck)) ManualBatchCheck.IsChecked = false;
+        // Auto make and auto break work from the bill of material.
+        else if (ReferenceEquals(box, AutoMakeCheck) || ReferenceEquals(box, AutoBreakCheck)) BomCheck.IsChecked = true;
+    }
+
+    // ================= Bill of material =================
+
+    private void Bom_Click(object sender, RoutedEventArgs e)
+    {
+        var price = TryParseAmount(SalesPriceBox.Text, out var shown) ? shown : 0;
+        var cost = TryParseAmount(PurchasePriceBox.Text, out var bought) ? bought : 0;
+        var rate = TaxCatalog.Find(SalesTaxBox.Text)?.Percent ?? 0;
+        var parent = new Product(_original?.Code ?? Catalog.NextCode(), BarcodeBox.Text.Trim(), NameBox.Text.Trim(), SalesUnitBox.Text.Trim(),
+            price, cost, rate, 0) { Category = CategoryBox.Text.Trim(), PriceIncludesTax = IncludesTaxCheck.IsChecked == true };
+        var window = new BomWindow(_context.Store, Catalog, parent, _bom) { Owner = this };
+        if (window.ShowDialog() != true) return;
+        _bom = window.Result;
+        _bomChanged = true;
+        if (window.NewBasicPrice == parent.PriceBeforeTax) return;
+        SalesPriceBox.Text = Format(parent.PriceIncludesTax
+            ? Math.Round(window.NewBasicPrice * (1 + rate / 100m), 2, MidpointRounding.AwayFromZero)
+            : window.NewBasicPrice);
+        Price_LostFocus(SalesPriceBox, new RoutedEventArgs());
     }
 
     // ================= Prices =================
@@ -458,6 +493,9 @@ public partial class ItemFormWindow : DialogBase
         }
 
         var saved = _original is null ? Catalog.Add(item, _openingStock) : Catalog.Replace(_original, item);
+        // A clone takes the bill of material with it.
+        if (_bomChanged || _original is null && _bom.Lines.Count > 0)
+            _context.Store.SaveBom(saved.Code, _bom, _original is null ? "Item - Add" : "Item - Edit");
         Saved.Add(saved);
         return saved;
     }

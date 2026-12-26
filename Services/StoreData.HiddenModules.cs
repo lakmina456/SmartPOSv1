@@ -376,34 +376,43 @@ public sealed partial class StoreData
     }
 
     /// <summary>
-    /// Make &amp; Break: makes (or breaks) an item, moving stock and keeping the record. Billing's Break Invoice Item uses
-    /// it with type "Break" and the invoice number. Make adds the item's stock; Break takes it off.
+    /// Make &amp; Break: makes (or breaks) an item, moving stock and keeping the record. Make adds the item's stock and takes
+    /// its bill of material's components; Break takes the item and puts the components back. An automatic one carries the
+    /// number of its invoice or GRN.
     /// </summary>
     public SetUpRecord RecordMakeBreak(string type, Product item, decimal quantity, string warehouse, string madeBy, string note,
-        DateTime at, string invoiceNumber = "", bool manual = true)
-    {
-        var docId = NextNumber(HiddenTables.MakeBreak, $"{Locations[0].DocumentPrefix}-MB");
-        Catalog.MoveStock(item.Code, type == "Break" ? -quantity : quantity, warehouse, at, $"{type} {docId}", type, docId);
-        var row = AddRow(HiddenTables.MakeBreak, ("DocID", docId), ("Type", type), ("Date", at), ("ItemCode", item.Code), ("ItemName", item.Name),
-            ("Quantity", quantity), ("Warehouse", warehouse), ("MadeBy", madeBy), ("InvoiceIdNumber", invoiceNumber), ("IsManualMake", manual),
-            ("IsCancelled", false), ("Note", note), ("BusinessLocation", Locations[0].ShopName));
-        HiddenLog("MAKE_BREAK", type == "Break" ? "Break Item" : "Make Item", $"{type} {docId}: {quantity:0.###} x {item.Name}.");
-        return row;
-    }
+        DateTime at, string invoiceNumber = "", bool manual = true) =>
+        Post("Could not save the make / break.", () =>
+        {
+            var number = _numbers.GetValueOrDefault(HiddenTables.MakeBreak, 1);
+            if (_posting) _undoSteps.Add(() => _numbers[HiddenTables.MakeBreak] = number);
+            var docId = NextNumber(HiddenTables.MakeBreak, $"{Locations[0].DocumentPrefix}-MB");
+            var back = type == "Break";
+            var parts = ActiveBom(item.Code).Lines.Select(l => new BomLine(l.ComponentCode, l.Quantity * quantity)).ToList();
+            Catalog.MoveStock(item.Code, back ? -quantity : quantity, warehouse, at, $"{type} {docId}", type, docId);
+            foreach (var part in parts)
+                Catalog.MoveStock(part.ComponentCode, back ? part.Quantity : -part.Quantity, warehouse, at, $"{type} {docId}", type, docId);
+            var row = AddRow(HiddenTables.MakeBreak, ("DocID", docId), ("Type", type), ("Date", at), ("ItemCode", item.Code), ("ItemName", item.Name),
+                ("Quantity", quantity), ("Warehouse", warehouse), ("MadeBy", madeBy), ("InvoiceIdNumber", invoiceNumber), ("IsManualMake", manual),
+                ("IsCancelled", false), ("Note", note), ("BusinessLocation", Locations[0].ShopName), ("Components", ComponentsText(parts)));
+            if (_posting) _undoSteps.Add(() => Table(HiddenTables.MakeBreak).Remove(row));
+            HiddenLog("MAKE_BREAK", back ? "Break Item" : "Make Item", $"{type} {docId}: {quantity:0.###} x {item.Name}.");
+            return row;
+        });
 
     /// <summary>Cancels a make or break: puts the stock back the other way.</summary>
-    public void CancelMakeBreak(SetUpRecord row, DateTime at)
+    public void CancelMakeBreak(SetUpRecord row, DateTime at) => Post("Could not cancel the make / break.", () =>
     {
         if (row.Flag("IsCancelled")) throw new InvalidOperationException($"{row.Text("DocID")} is already cancelled.");
-        var code = row.Text("ItemCode");
-        if (code.Length > 0 && Catalog.FindByCode(code) is not null)
-        {
-            var qty = row.Number("Quantity");
-            Catalog.MoveStock(code, row.Text("Type") == "Break" ? qty : -qty, row.Text("Warehouse"), at, $"Cancel {row.Text("DocID")}", "Cancel " + row.Text("Type"), row.Text("DocID"));
-        }
-        row["IsCancelled"] = true;
+        var back = row.Text("Type") == "Break";
+        var parts = ComponentsOf(row).Select(p => (p.ComponentCode, Quantity: back ? -p.Quantity : p.Quantity))
+            .Prepend((ComponentCode: row.Text("ItemCode"), Quantity: back ? row.Number("Quantity") : -row.Number("Quantity")));
+        foreach (var (code, quantity) in parts)
+            if (code.Length > 0 && Catalog.FindByCode(code) is not null)
+                Catalog.MoveStock(code, quantity, row.Text("Warehouse"), at, $"Cancel {row.Text("DocID")}", "Cancel " + row.Text("Type"), row.Text("DocID"));
+        ChangeRow(row, "IsCancelled", true);
         HiddenLog("MAKE_BREAK_CANCEL", "Cancel Make & Break", $"{row.Text("DocID")} cancelled.");
-    }
+    });
 
     /// <summary>The open cash register session of a register, or null.</summary>
     public SetUpRecord? OpenCrSession(string register) =>

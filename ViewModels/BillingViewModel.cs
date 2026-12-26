@@ -596,8 +596,9 @@ public sealed class BillingViewModel : ObservableObject
 
         // The three warnings of Invoice Settings > Warnings (19_Settings/0169).
         var stock = batch?.Stock ?? product.Stock;
-        if (settings.WarnNegativeStock && stock < Lines.Where(l => l.Product.Code == product.Code && l.BatchNo == batchNo).Sum(l => l.Quantity))
-            SetError($"{product.Name}: only {stock:0.##} {product.Unit} in stock{(batch is null ? "" : $" in batch {batch.BatchNo}")}.");
+        var sold = Lines.Where(l => l.Product.Code == product.Code && l.BatchNo == batchNo).Sum(l => l.Quantity);
+        if (settings.WarnNegativeStock && StockWarning(product, batch, stock, sold) is { } shortage)
+            SetError(shortage);
         else if (settings.WarnPriceBelowPurchase && product.Cost > 0 && line.UnitPrice < product.Cost)
             SetError($"{product.Name}: sales price {line.UnitPrice:N2} is less than the purchase price {product.Cost:N2}.");
         else if (settings.WarnExpired && line.ExpiryDate is { } expiry && expiry.Date < DateTime.Today)
@@ -838,6 +839,81 @@ public sealed class BillingViewModel : ObservableObject
     public Func<IReadOnlyList<InvoiceLine>>? SelectedLinesSource { get; set; }
 
     /// <summary>Edit Tax: another percent or amount of tax on the selected line, for this bill only (tutorial D406).</summary>
+    /// <summary>
+    /// Break Invoice Item (tutorial D152): breaks the selected line's quantity into its bill of material (all components
+    /// go into stock) and bills the ticked components at their own prices in place of the line.
+    /// </summary>
+    private void BreakInvoiceItem()
+    {
+        if (SelectedLine is not { } line)
+        {
+            Notify("There is no item to Break.");
+            return;
+        }
+        var components = _store.ActiveBom(line.Product.Code).Lines
+            .Select(l => (Item: _catalog.FindByCode(l.ComponentCode)!, l.Quantity)).ToList();
+        if (components.Count == 0)
+        {
+            Notify($"{line.Product.Name} has no bill of material (Edit Item > HasBOM > BOM).");
+            return;
+        }
+        if (_dialogs.BreakItem(line.Product.Name, line.Quantity, components) is not { } kept)
+        {
+            RequestEntryFocus();
+            return;
+        }
+        var warehouse = _store.DefaultWarehouseOf(_register.Location).Name;
+        // Only packs that are in stock are broken; without one the components are simply billed.
+        var inStock = Math.Min(line.Quantity, Math.Max(0, _catalog.StockIn(line.Product.Code, warehouse)));
+        try
+        {
+            if (inStock > 0)
+                _store.RecordMakeBreak("Break", line.Product, inStock, warehouse, _store.CurrentLogin,
+                    $"Break Invoice Item on {InvoiceNumber}", DateTime.Now, InvoiceNumber);
+        }
+        catch (InvalidOperationException ex)
+        {
+            Notify(ex.Message);
+            return;
+        }
+        var name = line.Product.Name;
+        var at = Lines.IndexOf(line);
+        Lines.RemoveAt(at);
+        foreach (var (item, quantity) in kept)
+        {
+            var part = new InvoiceLine(item, quantity)
+            {
+                BatchNo = item.BatchNo,
+                ExpiryDate = item.ExpiryDate,
+                CatalogPrice = item.Price,
+                UnitPrice = PriceFor(_customerInfo, item, item.Price),
+                Mrp = item.Mrp,
+            };
+            Lines.Insert(at++, part);
+            SelectedLine = part;
+        }
+        RaiseTotalsChanged();
+        SetStatus($"{name} broken into {kept.Count} item(s).");
+        RequestEntryFocus();
+    }
+
+    /// <summary>
+    /// The negative stock warning for <paramref name="sold"/> of an item on the bill, or null. An auto-make item is made
+    /// from its components when the invoice is saved, so it is short only when they are (tutorial D153).
+    /// </summary>
+    private string? StockWarning(Product product, ProductBatch? batch, decimal stock, decimal sold)
+    {
+        if (stock >= sold) return null;
+        var madeFrom = product.Flags.HasFlag(ItemFlags.IsAutoMake) ? _store.ActiveBom(product.Code).Lines : [];
+        if (madeFrom.Count == 0)
+            return $"{product.Name}: only {stock:0.##} {product.Unit} in stock{(batch is null ? "" : $" in batch {batch.BatchNo}")}.";
+        var making = sold - Math.Max(0, stock);
+        foreach (var part in madeFrom)
+            if (_catalog.FindByCode(part.ComponentCode) is { } component && component.Stock < part.Quantity * making)
+                return $"{component.Name}: only {component.Stock:0.##} {component.Unit} in stock to make {product.Name}.";
+        return null;
+    }
+
     private void EditSalesTax()
     {
         if (!Allowed("Sales Invoice - Change Price")) return;
@@ -1182,6 +1258,7 @@ public sealed class BillingViewModel : ObservableObject
             "simple_price" => ChangePriceCommand,
             "purchase_history" => when(ShowPurchasePriceCommand, () => HasLines),
             "tax_structure" => new RelayCommand(ShowTaxStructure),
+            "break_item" => when(new RelayCommand(BreakInvoiceItem), () => HasLines),
             "edit_sales_tax" => when(new RelayCommand(EditSalesTax), () => HasLines),
             "change_sales_tax" => when(new RelayCommand(ChangeSalesTax), () => HasLines),
             "apply_coupon" => new RelayCommand(ApplyCoupon),

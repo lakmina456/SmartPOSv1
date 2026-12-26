@@ -93,6 +93,7 @@ public sealed partial class StoreData
         foreach (var line in saved.Lines.Where(l => l.TotalQuantity > 0))
             line.Product = catalog.ReceiveStock(line.Product, line.SalesQuantity, line.PurchasePriceForItem, line.SalesPrice,
                 line.Mrp, saved.Number, saved.Date, saved.Warehouse);
+        AutoBreak(saved, saved.Warehouse.Length > 0 ? saved.Warehouse : DefaultWarehouseOf(location).Name);
 
         if (saved.Supplier is { } supplier && saved.SupplierAdvanceUsed > 0)
             supplier.AdvanceAmount -= saved.SupplierAdvanceUsed;
@@ -136,6 +137,8 @@ public sealed partial class StoreData
         if (grn.Status == GrnStatus.Saved)
         {
             var warehouse = grn.Warehouse.Length > 0 ? grn.Warehouse : DefaultWarehouseOf(LocationNamed(grn.BusinessLocation)).Name;
+            CheckCanUnbreak(grn.Number, warehouse);
+            CancelAutoMakeBreak("Break", grn.Number, DateTime.Now);
             var short_ = grn.Lines.FirstOrDefault(l => catalog.StockIn(l.Product.Code, warehouse) < l.SalesQuantity);
             if (short_ is not null)
                 throw new InvalidOperationException(

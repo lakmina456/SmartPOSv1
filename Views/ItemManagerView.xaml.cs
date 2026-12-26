@@ -613,10 +613,16 @@ public partial class ItemManagerView : UserControl, ISetUpPage
                 $"{item.Name} is used on invoices, GRNs or purchase returns, so it cannot be deleted. Untick Is Active in Edit Item instead.");
             return;
         }
+        if (_context.Store.BomUsing(item.Code) is { } whole)
+        {
+            MessageWindow.ShowWarning(Owner, "Delete Item", $"{item.Name} is a component of {whole.Name}, so it cannot be deleted. Remove it from that bill of material first.");
+            return;
+        }
         if (!MessageWindow.Confirm(Owner, "Delete Item", $"Delete {item.Name} ({item.Barcode})?")) return;
         try
         {
             Catalog.Remove(item);
+            _context.Store.SaveBom(item.Code, ItemBom.Empty, "Item - Delete");
             _context.Messages.Add($"Item {item.Name} deleted.");
             var index = _matches.IndexOf(item);
             Reload(index + 1 < _matches.Count ? _matches[index + 1] : null);
