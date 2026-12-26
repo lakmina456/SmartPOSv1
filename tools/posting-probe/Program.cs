@@ -1156,11 +1156,11 @@ Check("Stock value: units no GRN accounts for take the last price", Added() == (
     Check("Backup: the file is written", new FileInfo(good).Length > 100_000 && Directory.GetFiles(folder).Length == 1);
     File.WriteAllText(Path.Combine(folder, "old.txt"), "keep");
     Check("Backup: a folder that cannot be written is refused", Try(() => DatabaseBackup.Save(session, Path.Combine(folder, "old.txt", "x.bak"))).Length > 0);
-    foreach (var day in new[] { "20260101_000000", "20260102_000000", "20260103_000000" }) File.WriteAllText(Path.Combine(folder, $"{saved.Database}_{day}.bak"), "old");
+    foreach (var day in new[] { "2026-01-01", "2026-01-02", "2026-01-03" }) File.WriteAllText(Path.Combine(folder, $"{saved.Database} - {day} 00-00-00-000.bak"), "old");
     File.WriteAllText(Path.Combine(folder, $"{saved.Database}_mine.bak"), "mine");
     var dated = DatabaseBackup.SaveDated(session, folder, 2);
     Check("Backup on close: keeps the newest two and other files", File.Exists(dated) && File.Exists(good) && File.Exists(Path.Combine(folder, $"{saved.Database}_mine.bak"))
-        && Directory.GetFiles(folder, $"{saved.Database}_2026*.bak").Length == 2 && !File.Exists(Path.Combine(folder, $"{saved.Database}_20260102_000000.bak")));
+        && Directory.GetFiles(folder, $"{saved.Database} - *.bak").Length == 2 && !File.Exists(Path.Combine(folder, $"{saved.Database} - 2026-01-02 00-00-00-000.bak")));
 
     Sql("UPDATE dbo.Customers SET Name = Name + N' changed'");
     var edited = Tables();

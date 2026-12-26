@@ -82,6 +82,7 @@ public partial class App : Application
         }
 
         var loginService = new LoginService(store);
+        var reminded = false;
         while (true)
         {
             var loginWindow = new LoginWindow(loginService, switchUser: false);
@@ -104,6 +105,8 @@ public partial class App : Application
             var frame = new DispatcherFrame();
             main.Closed += (_, _) => frame.Continue = false;
             main.Show();
+            if (!reminded) DatabaseActions.RemindBackup(main, store); // once for each start, not after an idle logout
+            reminded = true;
             Dispatcher.PushFrame(frame);
             if (!idleLogout)
             {

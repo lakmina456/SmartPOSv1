@@ -32,8 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-138.
+Last updated: 2026-12-26, E-139.
 
+- **Remind Database Backup works (E-139):** at the first sign-in of a start, `DatabaseActions.RemindBackup` offers a backup when the last one (`bak.last` in the settings) was made before yesterday. The interval and the text are our own choice. A UI test on a copy meets this box first: set `bak.last` to today, or answer No.
 - **Backup and Restore Database are real (E-138):** `Infrastructure/Data/DatabaseBackup.cs` (SQL Server work) and `Views/DatabaseActions.cs` (boxes). "Backup on Application is Close" is on by default, so closing SmartPOS now writes a dated file to Settings > Backup > Backup Folder (`C:\SmartPOS\Backup`) and keeps the newest 10. A test that closes the app normally does this too: set `bak.folder` on the copy first.
 - **Access rights are enforced (E-137):** the store refuses the save itself (`StoreData.Require`, or `Post("<functionality>", ...)`) and the pages hide the tile (`AddTile(..., right:)`, `v:Access.Right` with `Access.HideDenied`) and stop the key (`UseRights`, `Access.Allows`). `StoreData.CurrentLogin` is the signed-in login; empty means no checks (start-up, onboarding, probe). A new save or delete must ask its functionality in the store.
 - **Access Rights is saved and can be exported and imported (E-136):** change rules, groups and computers only through `Services/StoreData.AccessRights.cs`. D2-038 is BUILT_UNPROVEN. Only four functions ask `LoginService.CanUse`; see Open work.
@@ -265,6 +266,15 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-139  2026-12-26  Claude Code (Opus 5.6)  Settings > General > "Remind Database Backup" does its work
+- **Goal:** the user asked for the reminder next.
+- **Original:** only the check box is documented (`19_Settings_Deep/05_General`, on by default; ConfigSettings name `RemindForDatabaseBackup`). No tutorial, screenshot or note shows the reminder itself, its text or its interval, so these are **our own choice**, not a copy.
+- **Done:** after the first sign-in of a start (not after an idle logout) a Yes/No box says when the database was last backed up, or that it never was, and offers Backup Database. It appears when the last backup was made before yesterday, the setting is on, and the login may use Database - Backup. The time is kept in the setting `bak.last`, written by Backup Database and by the backup on close.
+- **Also:** the backups on close are named as the original names its own: `<database> - 2026-12-26 19-44-23-270.bak` (read from the original's backup folder). This corrects the name given in E-138.
+- **Checked (verified):** build 0 errors, 0 warnings. Probe on a copy: ALL PASS, 768 checks. On screen on a copy: never backed up (No goes on to billing), old (Yes backs up, time stored), recent (no box), switched off (no box), login without the right (no box), time stored on close. Evidence: `live_parity/E139_backup_reminder`.
+- **Not checked:** when and how the original reminds. A backup made outside SmartPOS is not counted.
+- **Left over / next:** D2-037. "Startup Windows" in the same dialog is saved but does nothing yet.
 
 ### E-138  2026-12-26  Claude Code (Opus 5.6)  Backup Database, Restore Database and the backup on close (D2-315, CODE-9ad8bce6, CODE-cd955091)
 - **Goal:** the second part of the user's request: a real Backup Database.

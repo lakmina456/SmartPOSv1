@@ -37,13 +37,13 @@ public static class DatabaseBackup
         }
     }
 
-    /// <summary>A dated backup in <paramref name="folder"/>; only the newest <paramref name="keep"/> of these files stay.</summary>
+    /// <summary>A backup in <paramref name="folder"/>, named by its time as the original names it; only the newest <paramref name="keep"/> of these files stay.</summary>
     public static string SaveDated(DatabaseSession session, string folder, int keep)
     {
         var name = FileName(session);
-        var path = Path.Combine(folder, $"{name}_{DateTime.Now:yyyyMMdd_HHmmss}.bak");
+        var path = Path.Combine(folder, $"{name} - {DateTime.Now:yyyy-MM-dd HH-mm-ss-fff}.bak");
         Save(session, path);
-        var own = new Regex($@"^{Regex.Escape(name)}_\d{{8}}_\d{{6}}\.bak$", RegexOptions.IgnoreCase);
+        var own = new Regex($@"^{Regex.Escape(name)} - \d{{4}}-\d\d-\d\d \d\d-\d\d-\d\d-\d{{3}}\.bak$", RegexOptions.IgnoreCase);
         foreach (var old in Directory.GetFiles(folder, "*.bak").Where(f => own.IsMatch(Path.GetFileName(f)))
                      .OrderByDescending(Path.GetFileName, StringComparer.OrdinalIgnoreCase).Skip(Math.Max(1, keep)))
             TryDelete(old);

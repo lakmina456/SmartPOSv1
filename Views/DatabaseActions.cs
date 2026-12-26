@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.IO;
 using System.Windows;
 using Microsoft.Data.SqlClient;
@@ -11,6 +12,8 @@ namespace SmartPOSv1.Views;
 public static class DatabaseActions
 {
     private const string RestoreWarning = "Database Restore Warning";
+    private const string LastBackupKey = "bak.last";
+    private const string LastBackupFormat = "yyyy-MM-dd HH:mm:ss";
 
     /// <summary>Asks for a file and backs the database up to it. False when the user cancels or it fails.</summary>
     public static bool Backup(Window owner, StoreData store)
@@ -23,6 +26,7 @@ public static class DatabaseActions
             MessageWindow.ShowInfo(owner, "Error", $"Could not save database backup.\n\n{error}");
             return false;
         }
+        NoteBackup(session, store);
         MessageWindow.ShowInfo(owner, "Success", "Database is backed up successfully.");
         return true;
     }
@@ -55,6 +59,31 @@ public static class DatabaseActions
         if (!store.Settings.Flag("bak.on_close") || DatabaseSession.Current is not { } session) return;
         if (Try(null, BusyKind.Backup, () => DatabaseBackup.SaveDated(session, store.Settings.Get("bak.folder"), (int)store.Settings.Number("bak.keep"))) is { } error)
             new MessageWindow("Error", $"Could not save database backup.\n\n{error}", MessageKind.Error, ["OK"], 0).ShowDialog();
+        else NoteBackup(session, store);
+    }
+
+    /// <summary>
+    /// Settings > General > "Remind Database Backup": offers a backup when the last one was made before yesterday.
+    /// The original's own box and interval are not known (E-139).
+    /// </summary>
+    public static void RemindBackup(Window owner, StoreData store)
+    {
+        if (!store.Settings.RemindBackup || !store.May("Database - Backup")) return;
+        var made = DateTime.TryParseExact(store.Settings.Get(LastBackupKey), LastBackupFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out var last);
+        if (made && last >= DateTime.Today.AddDays(-1)) return;
+        var box = new MessageWindow("Backup Database", (made ? $"The database was last backed up on {last:d}." : "The database has not been backed up yet.") +
+            "\n\nDo you want to back it up now?", MessageKind.Question, ["Yes", "No"], 0) { Owner = owner };
+        box.ShowDialog();
+        if (box.Choice == 0) Backup(owner, store);
+    }
+
+    /// <summary>Keeps the time for the reminder. The backup itself is good when this fails: the reminder then only comes too early.</summary>
+    private static void NoteBackup(DatabaseSession session, StoreData store)
+    {
+        var now = DateTime.Now.ToString(LastBackupFormat, CultureInfo.InvariantCulture);
+        store.Settings.Set(LastBackupKey, now);
+        try { session.Settings.UpsertAsync(LastBackupKey, now).GetAwaiter().GetResult(); }
+        catch (SqlException) { }
     }
 
     private static bool Warn(Window owner, string message)
