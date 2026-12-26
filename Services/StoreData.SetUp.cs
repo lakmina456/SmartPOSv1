@@ -212,13 +212,14 @@ public sealed partial class StoreData
     /// Value of all stock at a moment (Opening / Closing Stock of the statements): at the last purchase price, or with
     /// <paramref name="fifo"/> at what the units still there cost, the oldest having left first (tutorial D197).
     /// </summary>
-    public decimal StockValue(DateTime asOn, bool fifo = false)
+    public decimal StockValue(DateTime asOn, bool fifo = false, string company = "")
     {
+        var inCompany = WarehouseFilter(company);
         var received = fifo
-            ? Grns.Where(g => g.Status == GrnStatus.Saved && g.Date <= asOn).OrderByDescending(g => g.Date).SelectMany(g => g.Lines).ToLookup(l => l.Product.Code)
+            ? Grns.Where(g => g.Status == GrnStatus.Saved && g.Date <= asOn && inCompany(g.Warehouse)).OrderByDescending(g => g.Date).SelectMany(g => g.Lines).ToLookup(l => l.Product.Code)
             : null;
         var total = 0m;
-        foreach (var group in Catalog.StockMoves.Where(m => m.Date <= asOn).GroupBy(m => m.ItemCode))
+        foreach (var group in Catalog.StockMoves.Where(m => m.Date <= asOn && inCompany(Catalog.WarehouseOf(m))).GroupBy(m => m.ItemCode))
             if (Catalog.FindByCode(group.Key) is { } product)
             {
                 var left = Math.Max(0, group.Sum(m => m.Quantity));
@@ -232,6 +233,24 @@ public sealed partial class StoreData
                 total += left * product.Cost;
             }
         return Math.Round(total, 2);
+    }
+
+    /// <summary>Test for the business locations of a company; an empty name takes every location.</summary>
+    private Func<string, bool> LocationFilter(string company)
+    {
+        if (company.Length == 0) return _ => true;
+        var shops = Locations.Where(l => l.CompanyName == company).Select(l => l.ShopName).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        return shops.Contains;
+    }
+
+    /// <summary>Test for the warehouses of a company's locations; an empty name takes every warehouse. Stock in a warehouse that
+    /// is not in the list belongs to the first location, so that no stock is left out.</summary>
+    private Func<string, bool> WarehouseFilter(string company)
+    {
+        if (company.Length == 0) return _ => true;
+        var companies = Warehouses.GroupBy(w => w.Name, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(g => g.Key, g => g.First().Location.CompanyName, StringComparer.OrdinalIgnoreCase);
+        return name => companies.GetValueOrDefault(name, Locations[0].CompanyName) == company;
     }
 
     private const string ProfitLine = "Profit & Loss A/c", OpeningStockMove = "OPENING STOCK";
@@ -253,34 +272,41 @@ public sealed partial class StoreData
     };
 
     /// <summary>Debit minus credit of each statement group between two moments.</summary>
-    private Dictionary<string, decimal> GroupBalances(DateTime from, DateTime to)
+    private Dictionary<string, decimal> GroupBalances(DateTime from, DateTime to, string company)
     {
         var groups = Table("financial_accounts").GroupBy(a => a.Text("AccountName"), StringComparer.OrdinalIgnoreCase)
             .ToDictionary(g => g.Key, g => StatementGroupOf(g.First()), StringComparer.OrdinalIgnoreCase);
-        return AccountBalances(from, to).GroupBy(b => groups.GetValueOrDefault(b.Key, "Capital Account"))
+        return AccountBalances(from, to, company).GroupBy(b => groups.GetValueOrDefault(b.Key, "Capital Account"))
             .ToDictionary(g => g.Key, g => g.Sum(b => b.Value));
     }
 
     /// <summary>Balance of every account between two moments, both included: debit minus credit.</summary>
-    public Dictionary<string, decimal> AccountBalances(DateTime from, DateTime to) =>
-        FaPostings().Where(p => p.TransactionDate >= from && p.TransactionDate <= to)
+    public Dictionary<string, decimal> AccountBalances(DateTime from, DateTime to, string company = "")
+    {
+        var inCompany = LocationFilter(company);
+        return FaPostings().Where(p => p.TransactionDate >= from && p.TransactionDate <= to && inCompany(p.BusinessLocation))
             .GroupBy(p => p.AccountName).ToDictionary(g => g.Key, g => g.Sum(p => p.DebitAmount - p.CreditAmount));
+    }
 
     /// <summary>Value of the stock before a period.</summary>
-    private decimal StockBefore(DateTime from, bool fifo) => from == DateTime.MinValue ? 0 : StockValue(from.AddTicks(-1), fifo);
+    private decimal StockBefore(DateTime from, bool fifo, string company) => from == DateTime.MinValue ? 0 : StockValue(from.AddTicks(-1), fifo, company);
 
     /// <summary>Value of the opening stock entered within a period. No account entry covers it.</summary>
-    private decimal OpeningStockEntered(DateTime from, DateTime to) => Math.Round(Catalog.StockMoves
-        .Where(m => m.DocumentType == OpeningStockMove && m.Date >= from && m.Date <= to)
-        .Sum(m => m.Quantity * (Catalog.FindByCode(m.ItemCode)?.Cost ?? 0)), 2);
+    private decimal OpeningStockEntered(DateTime from, DateTime to, string company)
+    {
+        var inCompany = WarehouseFilter(company);
+        return Math.Round(Catalog.StockMoves
+            .Where(m => m.DocumentType == OpeningStockMove && m.Date >= from && m.Date <= to && inCompany(Catalog.WarehouseOf(m)))
+            .Sum(m => m.Quantity * (Catalog.FindByCode(m.ItemCode)?.Cost ?? 0)), 2);
+    }
 
     /// <summary>Profit And Loss: debit balances and the opening stock left, credit balances and the closing stock right.</summary>
-    public Statement ProfitAndLoss(DateTime from, DateTime to, bool fifo = false)
+    public Statement ProfitAndLoss(DateTime from, DateTime to, bool fifo = false, string company = "")
     {
-        var groups = GroupBalances(from, to);
+        var groups = GroupBalances(from, to, company);
         var lines = GroupLines(groups, ProfitAndLossGroups);
-        lines.Add(("Opening Stock", StockBefore(from, fifo) + OpeningStockEntered(from, to)));
-        lines.Add(("Closing Stock", -StockValue(to, fifo)));
+        lines.Add(("Opening Stock", StockBefore(from, fifo, company) + OpeningStockEntered(from, to, company)));
+        lines.Add(("Closing Stock", -StockValue(to, fifo, company)));
         return new(Side(lines, 1), Side(lines, -1));
     }
 
@@ -288,24 +314,24 @@ public sealed partial class StoreData
     /// Balance Sheet: credit balances left, debit balances right, a profit left and a loss right. The stock counts with its change
     /// in the period, as part of Current Assets or with <paramref name="showStock"/> as the line Closing Stock.
     /// </summary>
-    public Statement BalanceSheet(DateTime from, DateTime to, bool fifo = false, bool showStock = false)
+    public Statement BalanceSheet(DateTime from, DateTime to, bool fifo = false, bool showStock = false, string company = "")
     {
-        var groups = GroupBalances(from, to);
-        var stock = StockValue(to, fifo) - StockBefore(from, fifo);
+        var groups = GroupBalances(from, to, company);
+        var stock = StockValue(to, fifo, company) - StockBefore(from, fifo, company);
         if (!showStock) groups["Current Assets"] = groups.GetValueOrDefault("Current Assets") + stock;
         var lines = GroupLines(groups, BalanceSheetGroups);
         if (showStock) lines.Add(("Closing Stock", stock));
-        var result = ProfitAndLoss(from, to, fifo);
+        var result = ProfitAndLoss(from, to, fifo, company);
         var (left, right) = (Side(lines, -1), Side(lines, 1));
         (result.RightDifference > 0 ? right : left).Add(new(ProfitLine, result.LeftDifference + result.RightDifference));
         return new(left, right);
     }
 
     /// <summary>Trial Balance: debit balances left, credit balances right; the opening stock entered in the period is in Current Assets.</summary>
-    public Statement TrialBalance(DateTime from, DateTime to)
+    public Statement TrialBalance(DateTime from, DateTime to, string company = "")
     {
-        var groups = GroupBalances(from, to);
-        groups["Current Assets"] = groups.GetValueOrDefault("Current Assets") + OpeningStockEntered(from, to);
+        var groups = GroupBalances(from, to, company);
+        groups["Current Assets"] = groups.GetValueOrDefault("Current Assets") + OpeningStockEntered(from, to, company);
         var lines = GroupLines(groups, [.. BalanceSheetGroups, .. ProfitAndLossGroups]);
         return new(Side(lines, 1), Side(lines, -1));
     }
@@ -321,11 +347,11 @@ public sealed partial class StoreData
     /// The accounts behind a statement line that had an entry up to <paramref name="to"/>, by name, or null for a stock line.
     /// Profit &amp; Loss A/c stands for all accounts of the Profit And Loss groups.
     /// </summary>
-    public IReadOnlyList<SetUpRecord>? AccountsOfLine(string line, DateTime to)
+    public IReadOnlyList<SetUpRecord>? AccountsOfLine(string line, DateTime to, string company = "")
     {
         if (line is "Opening Stock" or "Closing Stock") return null;
         string[] groups = line == ProfitLine ? ProfitAndLossGroups : [line];
-        var used = AccountBalances(DateTime.MinValue, to);
+        var used = AccountBalances(DateTime.MinValue, to, company);
         return Table("financial_accounts").Where(a => groups.Contains(StatementGroupOf(a)) && used.ContainsKey(a.Text("AccountName")))
             .OrderBy(a => a.Text("AccountName"), StringComparer.CurrentCultureIgnoreCase).ToList();
     }

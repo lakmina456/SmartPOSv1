@@ -871,6 +871,27 @@ foreach (var line in store.TrialBalance(DateTime.MinValue, DateTime.MaxValue) is
     var sum = Math.Abs(accounts.Sum(a => balances[a.Text("AccountName")]) + (line.Name == "Current Assets" ? all.RightDifference : 0));
     Check($"Accounts of {line.Name} add up to the line", sum == line.Amount, $"{sum} / {line.Amount}");
 }
+// Select Company (E-134): each company has its own locations and warehouses, and the companies add up to the whole.
+{
+    var secondShop = store.Locations[^1];
+    var (home, own) = (store.Locations[0].CompanyName, secondShop.CompanyName);
+    secondShop.CompanyName = "PROBE company";
+    decimal Net(Statement s) => s.Left.Sum(l => l.Amount) - s.Right.Sum(l => l.Amount);
+    var (begin, end) = (DateTime.MinValue, DateTime.MaxValue);
+    Check("Company: two locations to split", store.Locations.Count > 1, $"{store.Locations.Count}");
+    // Negative stock counts as nothing in its own company, so the stock values need not add up to the whole.
+    decimal CompanyStock(bool second) => Math.Round(catalog.StockMoves.Where(m => second == store.Warehouses.Any(w => w.Location == secondShop && w.Name == catalog.WarehouseOf(m)))
+        .GroupBy(m => m.ItemCode).Sum(g => Math.Max(0, g.Sum(m => m.Quantity)) * (catalog.FindByCode(g.Key)?.Cost ?? 0)), 2);
+    Check("Company: stock value of each", store.StockValue(end, false, home) == CompanyStock(false) && store.StockValue(end, false, "PROBE company") == CompanyStock(true));
+    decimal NetWithoutStock(string company) => Net(store.ProfitAndLoss(begin, end, false, company)) + store.StockValue(end, false, company);
+    var parts = new[] { home, "PROBE company" }.Select(c => store.AccountBalances(begin, end, c)).ToList();
+    Check("Company: account balances add up", store.AccountBalances(begin, end).All(b => b.Value == parts.Sum(p => p.GetValueOrDefault(b.Key))));
+    Check("Company: Trial Balances add up", Net(store.TrialBalance(begin, end)) == Net(store.TrialBalance(begin, end, home)) + Net(store.TrialBalance(begin, end, "PROBE company")));
+    Check("Company: Profit And Loss add up", NetWithoutStock("") == NetWithoutStock(home) + NetWithoutStock("PROBE company"));
+    Check("Company: the split is real", store.AccountBalances(begin, end, home).Count > 0 && store.StockValue(end, false, "PROBE company") != store.StockValue(end));
+    Check("Company without locations: empty statements", store.TrialBalance(begin, end, "PROBE none") is { Left.Count: 0, Right.Count: 0 } && store.StockValue(end, true, "PROBE none") == 0);
+    secondShop.CompanyName = own;
+}
 Check("Accounts of a stock line: none", store.AccountsOfLine("Closing Stock", DateTime.MaxValue) is null);
 
 // Tutorial D197: 2 units bought at 100, then 1 at 110. FIFO (2 x 100) + (1 x 110), otherwise 3 at the last price, 110.

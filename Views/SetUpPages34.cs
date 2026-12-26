@@ -385,6 +385,7 @@ public sealed class StatementView : RecordManagerView
 {
     private readonly RadioButton _pl, _bs, _tb;
     private readonly CheckBox _range, _fifo, _stock;
+    private readonly TextBox _company;
     private readonly DateTimeBox _from, _to;
     private static readonly AutoColumn[] StatementColumns = [new("Name", "Name", Fill: true), new("Amount", "AmountText", Number: true, Fill: true)];
     private readonly AutoGrid _rightAuto;
@@ -392,6 +393,7 @@ public sealed class StatementView : RecordManagerView
     private readonly TextBlock _rightCount = new() { HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 4, 0, 6) };
     private readonly TextBlock _leftName = new(), _leftNet = new(), _leftTotal = new(), _rightName = new(), _rightNet = new(), _rightTotal = new();
     private Statement _statement = new([], []);
+    private string _shownCompany = "";
 
     public StatementView(StoreData store) : base(store, false)
     {
@@ -405,8 +407,10 @@ public sealed class StatementView : RecordManagerView
         _tb = AddRadio(row1, "kind", "Trial Balance", left: 12);
         var row2 = AddFilterRow();
         row2.Margin = new Thickness(68, 15, 0, 11);
-        var (company, _) = PageBits.LocationPicker(row2, store, null, () => { }, company: true);
-        company.Width = 257;
+        (_company, _) = PageBits.LocationPicker(row2, store, null, () => { }, company: true);
+        _company.Width = 257;
+        _company.ToolTip = "Empty: every company. Delete empties the box.";
+        _company.PreviewKeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.Delete) _company.Text = ""; };
         var caption = row2.Children.OfType<TextBlock>().First();
         (caption.Text, caption.FontWeight) = ("Select Company :", FontWeights.Bold);
         _fifo = AddCheck(row2, "Use FIFO To Get Stock Value", left: 4);
@@ -503,9 +507,10 @@ public sealed class StatementView : RecordManagerView
                 $"From date (\"{from:yyyy/MM/dd HH:mm:ss}\") cannot be greater than the To date (\"{to:yyyy/MM/dd HH:mm:ss}\")."));
             return;
         }
-        _statement = _pl.IsChecked == true ? Store.ProfitAndLoss(from, to, fifo)
-            : _bs.IsChecked == true ? Store.BalanceSheet(from, to, fifo, _stock.IsChecked == true)
-            : Store.TrialBalance(from, to);
+        _shownCompany = _company.Text;
+        _statement = _pl.IsChecked == true ? Store.ProfitAndLoss(from, to, fifo, _shownCompany)
+            : _bs.IsChecked == true ? Store.BalanceSheet(from, to, fifo, _stock.IsChecked == true, _shownCompany)
+            : Store.TrialBalance(from, to, _shownCompany);
         Reload();
     }
 
@@ -525,8 +530,8 @@ public sealed class StatementView : RecordManagerView
     protected override void Open(object row)
     {
         var line = ((StatementLine)row).Name;
-        if (Store.AccountsOfLine(line, _to.End) is null) return;
-        new TablePageWindow(new TablePageView(Store, SetUpListSpecs.AccountsOfStatementLine(Store, line, _to.End), isPicker: true), 995, 661, isPicker: true)
+        if (Store.AccountsOfLine(line, _to.End, _shownCompany) is null) return;
+        new TablePageWindow(new TablePageView(Store, SetUpListSpecs.AccountsOfStatementLine(Store, line, _to.End, _shownCompany), isPicker: true), 995, 661, isPicker: true)
             { Owner = Owner, Title = "Manage Financial Account" }.ShowDialog();
     }
 

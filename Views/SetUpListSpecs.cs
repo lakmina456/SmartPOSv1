@@ -70,13 +70,13 @@ public static class SetUpListSpecs
     }
 
     /// <summary>The accounts of a statement line with their balances at <paramref name="to"/>; a debit balance is negative, as in the live original.</summary>
-    public static TablePageSpec AccountsOfStatementLine(StoreData store, string line, DateTime to)
+    public static TablePageSpec AccountsOfStatementLine(StoreData store, string line, DateTime to, string company = "")
     {
-        var balances = store.AccountBalances(DateTime.MinValue, to);
+        var balances = store.AccountBalances(DateTime.MinValue, to, company);
         var s = FinancialAccounts();
         s.PageSize = 0;
         s.Note = $"Closing Balances as of date :     {to:dd/MM/yyyy hh:mm tt}";
-        s.Source = st => st.AccountsOfLine(line, to) ?? [];
+        s.Source = st => st.AccountsOfLine(line, to, company) ?? [];
         s.Columns.Insert(s.Columns.FindIndex(c => c.Key == "AccountType") + 1, new("Closing Balance", "ClosingBalance", CellKind.Number, "N2")
         {
             Edit = null,

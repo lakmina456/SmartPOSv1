@@ -32,8 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-133.
+Last updated: 2026-12-26, E-134.
 
+- **Select Company filters the statements (E-134):** postings by their business location, stock by the location of its warehouse; an empty box is every company. D2-066 stays BUILT_UNPROVEN, because the original's company filter was not run. The working database has sample stock in two warehouses that are not in the warehouse list (Nugegoda, Maharagama, 70 units); it counts for the first location's company.
 - **Items, GRN, Manage Stock, Sales Invoice Manager and Sales Return Manager size their columns (E-133):** `AutoGrid`, with `AutoGrid.PickColumns` for Show / Hide Columns. `GridAutoSize` has a short way for lists over 60 rows (5,000 rows in 0.3 s instead of 13 s); keep it when you change the sizer. LIVE-G07 still lacks: Batch Manager, item picker, Access Rights, report results, hidden modules' lists and small windows.
 - **Set-Up lists are stored now (E-132):** a list in a `SetUpRecord` (tree order, collection members, price list prices, document and purchase order lines, loyalty ranges, offer groups and locations) used to be written as its .NET type name and was lost at the next start. It is JSON now; a new list type must be added to `ListKinds` in `SetupMiscRepository.cs`, or saving is refused. Read names with `SetUpRecord.List(key)`. A Set-Up page that writes no event log must call `Store.PersistTables(...)` itself. Category trees work in Stock Transactions, the three drill downs and Pictorial Billing (`StoreData.CategoryTreeOrder`, `DrillTree`).
 - **Statements measured on the live original (E-129):** Profit And Loss, Balance Sheet and Trial Balance follow its rules, a group opens its accounts, Stock Transactions opens unfiltered. D2-066 stays BUILT_UNPROVEN: Select Company filters nothing yet.
@@ -258,6 +259,16 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-134  2026-12-26  Claude Code (Opus 5.6)  Select Company filters Profit And Loss, Balance Sheet and Trial Balance (D2-066)
+- **Original:** not started. `live_parity/D2-066/original/bs1.png` shows an empty Select Company box; the live figures of E-129 were read with it empty, so empty means every company.
+- **Done:** `ProfitAndLoss`, `BalanceSheet`, `TrialBalance`, `AccountBalances`, `AccountsOfLine` and `StockValue` take a company. A line opened with Enter shows the accounts and balances of the company in the statement.
+  Delete empties the box.
+- **Found:** stock moves of two warehouses that are not in the warehouse list would have dropped out of every company; they count for the first location. Negative stock counts as nothing within its company, so the stock values
+  of the companies can add up to more than the whole.
+- **Checked:** build 0/0. Posting probe on a copy ALL PASS, 685 checks, 7 new with two companies (accounts, Trial Balance, Profit And Loss and stock per company, a company without locations). On a second copy: Trial Balance from
+  01/01/2020 for all, for the only company (the same figures) and after Delete. No new line in error.log. Copies dropped, connection.json put back, SmartPOS stopped.
+- **Not checked:** the original with a company picked (its rule for stock and for shared accounts is assumed); two companies on the screen, because the sample data has one; the accounts window with a company; real mouse use.
 
 ### E-133  2026-12-26  Claude Code (Opus 5.6)  Items, GRN, Manage Stock and both sales managers size their columns; the sizer is fast on long lists (LIVE-G07, part)
 - **Original:** not started. Read from `07_Items/0058`, `08_GRN_Purchase/0067`, `09_Stock/0068`, `02_Sales_Invoice_Manager/0007`, `03_Sales_Return/0011` and `live_parity/D2-015`.
