@@ -7,24 +7,27 @@ namespace SmartPOSv1.Views;
 public partial class ItemPriceWindow : DialogBase
 {
     /// <param name="invoiceSales">Invoice total after all discounts.</param>
-    public ItemPriceWindow(InvoiceLine line, IEnumerable<InvoiceLine> lines, decimal invoiceSales)
+    /// <param name="addPercent">Invoice Settings > "While showing purchase price from Invoice screen add % Amount".</param>
+    public ItemPriceWindow(InvoiceLine line, IEnumerable<InvoiceLine> lines, decimal invoiceSales, decimal addPercent)
     {
         InitializeComponent();
         var p = line.Product;
-        var invoiceCost = lines.Sum(l => l.Quantity * l.Product.Cost);
-        var lineCost = line.Quantity * p.Cost;
+        decimal CostOf(InvoiceLine l) => l.Product.Cost * (1 + addPercent / 100m);
+        var cost = CostOf(line);
+        var invoiceCost = lines.Sum(l => l.Quantity * CostOf(l));
+        var lineCost = line.Quantity * cost;
 
         NameText.Text = p.Name;
         CodeText.Text = p.Code;
         QtyText.Text = line.Quantity.ToString(p.IsWeighed ? "0.000" : "0.00");
-        UnitCostText.Text = Format(p.Cost);
+        UnitCostText.Text = Format(cost);
         UnitSaleText.Text = Format(line.UnitPrice);
         TotalCostText.Text = Format(lineCost);
         TotalSaleText.Text = Format(line.LineTotal);
         InvoiceCostText.Text = Format(invoiceCost);
         InvoiceSaleText.Text = Format(invoiceSales);
 
-        SetDiff(UnitDiffText, line.UnitPrice - p.Cost);
+        SetDiff(UnitDiffText, line.UnitPrice - cost);
         SetDiff(TotalDiffText, line.LineTotal - lineCost);
         SetDiff(InvoiceDiffText, invoiceSales - invoiceCost);
         MarginText.Text = invoiceSales == 0 ? "-" : $"{(invoiceSales - invoiceCost) / invoiceSales * 100:0.00} %";

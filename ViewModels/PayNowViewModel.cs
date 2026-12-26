@@ -72,6 +72,9 @@ public sealed class PayNowViewModel : ObservableObject
 
     public PaymentDetailViewModel Payment { get; } = new();
 
+    /// <summary>Invoice Settings > Default payment mode: the tab Pay Now opens with.</summary>
+    public string DefaultPaymentMode => _store.Settings.DefaultPaymentMode;
+
     // ---- Header ----
     public string InvoiceNumber => _billing.InvoiceNumber;
     public DateTime InvoiceDate => DateTime.Today;

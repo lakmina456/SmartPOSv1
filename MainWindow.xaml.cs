@@ -27,11 +27,13 @@ namespace SmartPOSv1
             InitializeComponent();
             _taxColumns = [BasePriceColumn, BaseTotalColumn, TaxNameColumn, TaxRateColumn, TaxAmountColumn];
             _vm = new BillingViewModel(catalog, new DialogService(), store, login, loginName);
-            _vm.EntryFocusRequested += (_, _) => FocusBarcode();
+            _vm.EntryFocusRequested += (_, _) => FocusEntry();
             _vm.SelectEntryTextRequested += (_, _) => Dispatcher.BeginInvoke(() => { BarcodeBox.Focus(); BarcodeBox.SelectAll(); });
             _vm.PropertyChanged += ViewModel_PropertyChanged;
+            _vm.ScreenSettingsChanged += (_, _) => ShowSettingColumns();
             DataContext = _vm;
-            Loaded += (_, _) => FocusBarcode();
+            ShowSettingColumns();
+            Loaded += (_, _) => FocusEntry();
             PreviewMouseMove += (_, _) => _lastActivity = DateTime.Now;
             PreviewKeyDown += (_, _) => _lastActivity = DateTime.Now;
             _idleTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(15) };
@@ -50,7 +52,28 @@ namespace SmartPOSv1
             IdleLogoutRequested?.Invoke(this, EventArgs.Empty);
         }
 
-        private void FocusBarcode() => Dispatcher.BeginInvoke(() => BarcodeBox.Focus());
+        /// <summary>
+        /// Puts the cursor in Invoice Settings > "First Control on Billing Window". Customer and Sales Executive are first only on
+        /// an empty bill; after that the next item comes, so the cursor goes to Barcode.
+        /// </summary>
+        private void FocusEntry() => Dispatcher.BeginInvoke(() => (_vm.Settings.FirstControl switch
+        {
+            "Item Name" => ItemNameBox,
+            "Search Code" => SearchCodeBox,
+            "Customer" when !_vm.HasLines => CustomerBox,
+            "Sales Executive" when !_vm.HasLines => ExecutiveBox,
+            _ => BarcodeBox,
+        }).Focus());
+
+        /// <summary>Invoice Settings > Invoice Screen Grid and Show HSN Code While Billing.</summary>
+        private void ShowSettingColumns()
+        {
+            static Visibility Shown(bool on) => on ? Visibility.Visible : Visibility.Collapsed;
+            UnitColumn.Visibility = Shown(_vm.Settings.ShowUnitColumn);
+            DescriptionColumn.Visibility = Shown(_vm.Settings.ShowDescriptionColumn);
+            MrpColumn.Visibility = Shown(_vm.Settings.ShowMrpColumn);
+            HsnColumn.Visibility = Shown(_vm.Settings.ShowHsnColumn);
+        }
 
         /// <summary>
         /// Routes function keys and Alt shortcuts. Handled here (not with KeyBindings) so F10 and

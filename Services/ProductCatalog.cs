@@ -462,7 +462,8 @@ public sealed class ProductCatalog
     }
 
     /// <summary>Billing's item search: sellable items only unless includeNotForSale (GRN and history screens look at every item).</summary>
-    public IReadOnlyList<Product> Search(string query, bool inStockOnly = false, int max = 12, bool includeNotForSale = false)
+    public IReadOnlyList<Product> Search(string query, bool inStockOnly = false, int max = 12, bool includeNotForSale = false,
+        bool byBarcode = true, bool bySearchCode = true)
     {
         var q = query.Trim();
         if (q.Length == 0) return [];
@@ -470,8 +471,8 @@ public sealed class ProductCatalog
             .Where(p => !inStockOnly || p.Stock > 0)
             .Where(p => includeNotForSale || p.IsSellable)
             .Where(p => p.Name.Contains(q, StringComparison.OrdinalIgnoreCase) ||
-                        p.Code.Contains(q, StringComparison.OrdinalIgnoreCase) ||
-                        (p.SearchCode.Length > 0 && p.SearchCode.Contains(q, StringComparison.OrdinalIgnoreCase)))
+                        (byBarcode && (p.Code.Contains(q, StringComparison.OrdinalIgnoreCase) || p.Barcode.Contains(q, StringComparison.OrdinalIgnoreCase))) ||
+                        (bySearchCode && p.SearchCode.Length > 0 && p.SearchCode.Contains(q, StringComparison.OrdinalIgnoreCase)))
             .OrderBy(p => p.Name.StartsWith(q, StringComparison.OrdinalIgnoreCase) ? 0 : 1)
             .ThenBy(p => p.Name)
             .Take(max)

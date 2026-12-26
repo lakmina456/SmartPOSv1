@@ -27,17 +27,20 @@ public partial class HeldInvoicesWindow : DialogBase
 
     private readonly IReadOnlyList<Row> _all;
     private readonly AutoGrid _auto;
+    private readonly string _olderText = "";
     private bool _ready;
 
     public HeldInvoicesWindow(StoreData store)
     {
         InitializeComponent();
         _auto = new AutoGrid(InvoiceGrid);
-        _all = store.HeldInvoices.Select(h =>
+        _all = store.PickableHeldInvoices.Select(h =>
         {
             var customer = store.Customers.FirstOrDefault(c => c.Name == h.Customer);
             return new Row(h, h.HoldNote, h.Customer, customer?.Mobile ?? "", customer?.BillingMobile ?? "");
         }).ToList();
+        if (store.HeldInvoices.Count - _all.Count is > 0 and var older)
+            _olderText = $"        Held more than {store.Settings.HoldDays} day(s) ago, not listed : {older}";
         FromDate.SelectedDate = DateTime.Today;
         ToDate.SelectedDate = DateTime.Today;
         _ready = true;
@@ -71,7 +74,7 @@ public partial class HeldInvoicesWindow : DialogBase
         var list = rows.ToList();
         _auto.Show(Columns, list, null);
         if (list.Count > 0) InvoiceGrid.SelectedIndex = list.Count - 1;
-        RecordsText.Text = $"Total Records : {list.Count}";
+        RecordsText.Text = $"Total Records : {list.Count}{_olderText}";
     }
 
     private void FocusSelectedRow()

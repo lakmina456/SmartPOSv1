@@ -40,6 +40,7 @@ public sealed class BillingViewModel : ObservableObject
     private string _salesExecutive = "";
     private bool _showTaxDetails;
     private bool _showOfferDetails;
+    private int _removedItems;
     private string _statusMessage = "";
     private bool _statusIsError;
     private string _loginName = "Admin";
@@ -52,6 +53,7 @@ public sealed class BillingViewModel : ObservableObject
         _login = login;
         _register = LoginService.AssociatedRegister(store, loginName) ?? store.Locations[0].Registers[0];
         _loginName = store.CurrentLogin = loginName;
+        _showOfferDetails = store.Settings.ShowOfferDetails;
         Lines.CollectionChanged += Lines_CollectionChanged;
 
         AddByBarcodeCommand = new RelayCommand(AddByBarcode);
@@ -75,7 +77,7 @@ public sealed class BillingViewModel : ObservableObject
         PickHoldNoteCommand = new RelayCommand(PickHoldNote);
         ChooseBottomPanelCommand = new RelayCommand(() => SetStatus("Choose: the other bottom panels are not built yet."));
         CancelInvoiceCommand = new RelayCommand(CancelInvoice);
-        ExpressPayCommand = new RelayCommand(ExpressPay);
+        ExpressPayCommand = new RelayCommand(ExpressPay, () => ShowExpressPay);
         ToggleTaxDetailsCommand = new RelayCommand(() => ShowTaxDetails = !ShowTaxDetails);
 
         CompositeSalesReturnCommand = new RelayCommand(OpenCompositeSalesReturn);
@@ -106,6 +108,12 @@ public sealed class BillingViewModel : ObservableObject
 
     /// <summary>Raised when keyboard focus should go back to the barcode box.</summary>
     public event EventHandler? EntryFocusRequested;
+
+    /// <summary>Set-Up was closed: the billing screen reads its column settings again.</summary>
+    public event EventHandler? ScreenSettingsChanged;
+
+    public AppSettings Settings => _store.Settings;
+    public bool ShowExpressPay => _store.Settings.ShowExpressPay;
 
     /// <summary>Raised after an invoice is saved, so Pictorial Billing can close unless told to stay open.</summary>
     public event EventHandler? InvoiceSaved;
@@ -427,7 +435,8 @@ public sealed class BillingViewModel : ObservableObject
     public Product? PickItem(string search) => _dialogs.PickItem(_store, _catalog, search);
 
     private void UpdateSuggestions(string query, bool inStockOnly) =>
-        ShowSuggestions(_catalog.Search(query, inStockOnly), inStockOnly);
+        ShowSuggestions(_catalog.Search(query, inStockOnly, byBarcode: _store.Settings.SearchNameByBarcode,
+            bySearchCode: _store.Settings.SearchNameByCode), inStockOnly);
 
     private void ShowSuggestions(IReadOnlyList<Product> products, bool fromStockSearch)
     {
@@ -475,7 +484,7 @@ public sealed class BillingViewModel : ObservableObject
         var batchNo = batch?.BatchNo ?? product.BatchNo;
 
         // Same item, same batch, same price and no spot discount: add to the existing line.
-        var line = Lines.FirstOrDefault(l => l.Product.Code == product.Code && l.BatchNo == batchNo && l.UnitPrice == price && l.Discount == 0);
+        var line = _store.Settings.EveryItemOnNewLine ? null : Lines.FirstOrDefault(l => l.Product.Code == product.Code && l.BatchNo == batchNo && l.UnitPrice == price && l.Discount == 0);
         if (line is null)
         {
             line = new InvoiceLine(product)
@@ -494,8 +503,12 @@ public sealed class BillingViewModel : ObservableObject
         }
         SelectedLine = line;
 
-        // The three warnings of Invoice Settings > Warnings (19_Settings/0169).
+        // Invoice Settings > Operations: ask for the quantity and the price of each added item; Cancel keeps the item as it was added.
         var settings = _store.Settings;
+        if (settings.AskQuantity) ChangeQuantity();
+        if (settings.AskPrice && _store.May("Sales Invoice - Change Price")) ChangePrice();
+
+        // The three warnings of Invoice Settings > Warnings (19_Settings/0169).
         var stock = batch?.Stock ?? product.Stock;
         if (settings.WarnNegativeStock && stock < Lines.Where(l => l.Product.Code == product.Code && l.BatchNo == batchNo).Sum(l => l.Quantity))
             SetError($"{product.Name}: only {stock:0.##} {product.Unit} in stock{(batch is null ? "" : $" in batch {batch.BatchNo}")}.");
@@ -574,6 +587,22 @@ public sealed class BillingViewModel : ObservableObject
         return true;
     }
 
+    /// <summary>Invoice Settings > Is Sales Executive Mandatory: a bill cannot be saved without one.</summary>
+    private bool ExecutiveMissing()
+    {
+        if (!_store.Settings.IsExecutiveMandatory || SalesExecutive.Trim().Length > 0) return false;
+        Notify("Please select a sales executive. Sales executive is mandatory for an invoice.", "Error");
+        return true;
+    }
+
+    /// <summary>Invoice Settings > Allow Invoice with Zero Grand Total: off, a bill of 0.00 is refused like an empty one.</summary>
+    private bool ZeroTotalRefused()
+    {
+        if (Total != 0 || _store.Settings.AllowZeroTotal) return false;
+        Notify("Invoice amount is zero.");
+        return true;
+    }
+
     /// <summary>Returns the selected line, or reports that one is needed.</summary>
     private InvoiceLine? RequireSelection(string action, string noItemMessage)
     {
@@ -640,11 +669,21 @@ public sealed class BillingViewModel : ObservableObject
     private void RemoveItem()
     {
         if (RequireSelection("Remove Item", "There is no item to remove.") is not { } line) return;
+        var limit = _store.Settings.MaxItemsRemoved;
+        if (limit > 0 && _removedItems >= limit)
+        {
+            Notify($"Only {limit} item(s) can be removed from an invoice.", "Error");
+            return;
+        }
         if (!_dialogs.Confirm("Confirm", $"Are you sure, you want to remove \"{line.Product.Name}\" from invoice ?")) { RequestEntryFocus(); return; }
         var index = Lines.IndexOf(line);
         Lines.Remove(line);
         SelectedLine = Lines.Count == 0 ? null : Lines[Math.Min(index, Lines.Count - 1)];
+        // The last line takes the whole bill away, so the count starts again with the next bill.
+        _removedItems = HasLines ? _removedItems + 1 : 0;
         SetStatus($"Removed {line.Product.Name}.");
+        if (_store.Settings.PrintTokenForRemovedItem && !PrintToken("REMOVED ITEM", InvoiceNumber, [line], Customer))
+            SetError($"Removed {line.Product.Name}. The token was not printed.");
         RequestEntryFocus();
     }
 
@@ -660,7 +699,7 @@ public sealed class BillingViewModel : ObservableObject
     private void ShowPurchasePrice()
     {
         if (RequireSelection("Show Purchase Price", "There is no item to show the purchase price.") is not { } line) return;
-        _dialogs.ShowItemPrice(line, Lines, Total);
+        _dialogs.ShowItemPrice(line, Lines, Total, _store.Settings.PurchasePriceAddPercent);
         RequestEntryFocus();
     }
 
@@ -1075,10 +1114,14 @@ public sealed class BillingViewModel : ObservableObject
             if (_dialogs.AskHoldNote() is not { } note) return;
             HoldNote = note;
         }
-        if (TrySave(() => _store.HoldInvoice(Lines, Customer, SalesExecutive, CashRegister, _invoiceDiscount, HoldNote)) is null) return;
+        if (TrySave(() => _store.HoldInvoice(Lines, Customer, SalesExecutive, CashRegister, _invoiceDiscount, HoldNote)) is not { } held) return;
         ClearInvoice();
         OnPropertyChanged(nameof(HeldInvoiceCount));
         SetStatus("Invoice held. Press F7 to pick it up again.");
+        // A held bill has no number yet (the next bill takes the one on screen), so its token carries the hold note or the time.
+        if (_store.Settings.PrintTokenOnHold &&
+            !PrintToken("TOKEN", held.HoldNote.Length > 0 ? held.HoldNote : $"{held.HeldAt:HH:mm:ss}", held.Lines, held.Customer))
+            SetError("Invoice held. The token was not printed.");
         RequestEntryFocus();
     }
 
@@ -1091,9 +1134,11 @@ public sealed class BillingViewModel : ObservableObject
             Notify("There is already an invoice in progress. Please cancel or hold the current invoice before picking another held invoice.", "Error");
             return;
         }
-        if (_store.HeldInvoices.Count == 0)
+        if (_store.PickableHeldInvoices.Count == 0)
         {
-            Notify("There are no held invoices.", "Error");
+            var older = _store.HeldInvoices.Count;
+            Notify("There are no held invoices." + (older == 0 ? "" :
+                $"\n{older} held more than {_store.Settings.HoldDays} day(s) ago (Settings > Invoice > Number of days to hold invoice)."), "Error");
             return;
         }
 
@@ -1136,7 +1181,7 @@ public sealed class BillingViewModel : ObservableObject
             Notify("Invoice amount is zero.");
             return;
         }
-        if (!Allowed("Sales Invoice - Add") || CustomerMissing()) return;
+        if (!Allowed("Sales Invoice - Add") || ZeroTotalRefused() || CustomerMissing() || ExecutiveMissing()) return;
         // Invoice Settings > Invoice Express Pay Settings (19_Settings/0169).
         var settings = _store.Settings;
         if (settings.ShowExpressPayWarning && !_dialogs.Confirm("Express Pay", $"Save this invoice of {Total:N2} as paid in full by {settings.ExpressPayMode}?"))
@@ -1178,7 +1223,7 @@ public sealed class BillingViewModel : ObservableObject
             Notify("Invoice Quantity is zero.");
             return;
         }
-        if (!Allowed("Sales Invoice - Add") || CustomerMissing()) return;
+        if (!Allowed("Sales Invoice - Add") || ZeroTotalRefused() || CustomerMissing() || ExecutiveMissing()) return;
         var vm = new PayNowViewModel(this, _store, _dialogs);
         if (_dialogs.PayNow(vm))
         {
@@ -1265,7 +1310,11 @@ public sealed class BillingViewModel : ObservableObject
         var context = new SetUpContext(_catalog, _store, _dialogs, _register, _setUpLayout);
         context.OpenExisting["sales_invoices"] = OpenSalesInvoiceManager;
         context.OpenExisting["sales_returns"] = OpenSalesReturnManager;
+        var offersBefore = _store.Settings.ShowOfferDetails;
         _dialogs.ShowSetUp(context);
+        if (_store.Settings.ShowOfferDetails != offersBefore) ShowOfferDetails = !offersBefore;
+        OnPropertyChanged(nameof(ShowExpressPay));
+        ScreenSettingsChanged?.Invoke(this, EventArgs.Empty);
         OnPropertyChanged(nameof(Products));
         OnPropertyChanged(nameof(ProductCategories));
         OnPropertyChanged(nameof(InvoiceNumber));
@@ -1296,18 +1345,24 @@ public sealed class BillingViewModel : ObservableObject
         else if (_store.Invoices.LastOrDefault() is { } last) { lines = last.Lines; number = last.Number; customer = last.Customer; }
         else { Notify("There is no invoice to print as token."); return; }
         var token = number.Contains("-I") ? number[(number.LastIndexOf("-I", StringComparison.Ordinal) + 2)..].TrimStart('0') : number;
-        var rows = lines.Select(l => (IReadOnlyList<string>)[l.Product.Name, DocumentPrint.Qty(l.Quantity)]).ToList();
-        if (_dialogs.PrintSlip("TOKEN", token.Length == 0 ? number : token, DateTime.Now,
-                [("Invoice No :", number), ("Customer :", customer), ("Cash Register :", CashRegister)],
-                new DocumentPrint.SlipTable(["Item Name", ">Qty"], rows), [("Quantity Total :", DocumentPrint.Qty(lines.Sum(l => l.Quantity)))],
-                titleSize: 28))
-            SetStatus($"Token printed for {number}.");
+        if (PrintToken("TOKEN", token.Length == 0 ? number : token, lines, customer, number)) SetStatus($"Token printed for {number}.");
         RequestEntryFocus();
+    }
+
+    /// <summary>The token slip: a big title and number, the items and their quantities, no prices.</summary>
+    private bool PrintToken(string title, string number, IReadOnlyList<InvoiceLine> lines, string customer, string? invoiceNumber = null)
+    {
+        var rows = lines.Select(l => (IReadOnlyList<string>)[l.Product.Name, DocumentPrint.Qty(l.Quantity)]).ToList();
+        List<(string, string)> fields = [("Customer :", customer), ("Cash Register :", CashRegister)];
+        if (invoiceNumber is not null) fields.Insert(0, ("Invoice No :", invoiceNumber));
+        return _dialogs.PrintSlip(title, number, DateTime.Now, fields, new DocumentPrint.SlipTable(["Item Name", ">Qty"], rows),
+            [("Quantity Total :", DocumentPrint.Qty(lines.Sum(l => l.Quantity)))], titleSize: 28);
     }
 
     private void ClearInvoice()
     {
         Lines.Clear();
+        _removedItems = 0;
         _invoiceDiscount = null;
         _coupon = null;
         SelectedLine = null;

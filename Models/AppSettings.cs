@@ -53,6 +53,31 @@ public sealed class AppSettings
 
     public bool ShowHoldNotePanel => Flag("inv.hold_note_panel");
     public bool AskForHoldNote => Flag("inv.ask_hold_note");
+    /// <summary>Held Invoice lists the bills held in the last days; 0 lists all.</summary>
+    public int HoldDays => Math.Max(0, (int)Number("inv.hold_days"));
+    public bool PrintTokenOnHold => Flag("inv.token_hold");
+    public bool PrintTokenForRemovedItem => Flag("inv.token_removed");
+    /// <summary>Lines the cashier may remove from one bill; 0 is no limit.</summary>
+    public int MaxItemsRemoved => Math.Max(0, (int)Number("inv.max_items_removed"));
+    public bool AskQuantity => Flag("inv.ask_quantity");
+    public bool AskPrice => Flag("inv.ask_price");
+    public bool EveryItemOnNewLine => Flag("inv.manual_discount") && Flag("inv.discount_line");
+    public bool SearchNameByBarcode => Flag("inv.accept_barcode");
+    public bool SearchNameByCode => Flag("inv.accept_search_code");
+    public bool AllowZeroTotal => Flag("inv.zero_total");
+    public bool IsExecutiveMandatory => Flag("inv.exec_mandatory");
+    public bool ShowExpressPay => Flag("inv.show_express");
+    public bool ShowOfferDetails => Flag("inv.offer_details");
+    public bool ShowUnitColumn => Flag("inv.show_mu_column");
+    public bool ShowDescriptionColumn => Flag("inv.show_description");
+    public bool ShowMrpColumn => Flag("inv.show_mrp");
+    public bool ShowHsnColumn => Flag("inv.show_hsn");
+    public string FirstControl => Get("inv.first_control", "Barcode");
+    public string DefaultPaymentMode => Get("inv.default_payment_mode", "Cash");
+    /// <summary>Added to every purchase price in Show Purchase Price.</summary>
+    public decimal PurchasePriceAddPercent => Number("inv.purchase_price_add_percent");
+    /// <summary>Copies of a Receive Payment receipt (Settings > General > All Documents).</summary>
+    public int ReceiptsToPrint => Math.Max(1, (int)Number("gen.receipts"));
     public bool ShowReturnablePopup => Flag("inv.show_returnable_popup");
     public bool ShowExpressPayWarning => Flag("inv.express_warning");
     public bool PrintInExpressPay => Flag("inv.express_print");

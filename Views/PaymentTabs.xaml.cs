@@ -95,10 +95,11 @@ public partial class PaymentTabs : UserControl
         }
     }
 
-    /// <summary>Shows the first tab (Cash) with the cursor in its box.</summary>
-    public void ShowFirstTab()
+    /// <summary>Shows the tab of a payment mode as Invoice Settings names it ("Store Credit"), else the first tab, with the cursor in its box.</summary>
+    public void ShowFirstTab(string mode = "")
     {
-        Tabs.SelectedIndex = 0;
+        var key = mode == "Advance Amount" ? "Advance" : mode.Replace(" ", "");
+        Tabs.SelectedItem = _all.TryGetValue(key, out var entry) && Tabs.Items.Contains(entry.Tab) ? entry.Tab : Tabs.Items[0];
         Dispatcher.BeginInvoke(new Action(FocusAmount), System.Windows.Threading.DispatcherPriority.Input);
     }
 

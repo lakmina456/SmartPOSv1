@@ -385,6 +385,24 @@ Check("Hold note: kept after a restart", Load().HeldInvoices.Single(h => h.HoldK
 MatchesRestart("Hold invoice", store);
 MustRollBack("Hold invoice", store, "InvoiceItems", () => store.HoldInvoice(Bill(), "", "", drawer.Name, null));
 store.RemoveHeldInvoice(bill);
+{
+    // Number of days to hold invoice (E-144): older bills are not offered, but they stay stored.
+    HeldInvoice HeldAgo(int days) { var h = new HeldInvoice(Bill(), "", "", drawer.Name, null, heldAt: DateTime.Now.AddDays(-days)); store.HeldInvoices.Add(h); return h; }
+    var keepDays = store.Settings.Get("inv.hold_days");
+    var (today, yesterday, older) = (HeldAgo(0), HeldAgo(1), HeldAgo(2));
+    store.Settings.Set("inv.hold_days", "1");
+    Check("Hold days: 1 offers today and yesterday", store.PickableHeldInvoices.Contains(today) && store.PickableHeldInvoices.Contains(yesterday)
+        && !store.PickableHeldInvoices.Contains(older) && store.HeldInvoices.Contains(older));
+    store.Settings.Set("inv.hold_days", "0");
+    Check("Hold days: 0 offers all", store.PickableHeldInvoices.Count == store.HeldInvoices.Count);
+    store.Settings.Set("inv.hold_days", keepDays);
+    store.HeldInvoices.RemoveAll(h => h == today || h == yesterday || h == older);
+
+    // Accept Barcode / Search Code in Item Name.
+    var byCode = store.Catalog.Search("T00071");
+    Check("Item name search: barcode only when accepted", byCode.Any(p => p.Code == "T00071") && store.Catalog.Search("T00071", byBarcode: false, bySearchCode: false).Count == 0
+        && store.Catalog.Search(byCode[0].Name, byBarcode: false, bySearchCode: false).Any(p => p.Code == byCode[0].Code));
+}
 MatchesRestart("Pick held invoice", store);
 var noted = store.SaveInvoice(InvoiceNo(), Bill(), 0, "", drawer, "Cash", DateTime.Now, holdNote: bill.HoldNote);
 var notedPaid = store.SavePaidInvoice(InvoiceNo(), Bill(), 0, buyer.Name, drawer, DateTime.Now, "", [], 0, false, "", true, holdNote: "Table 7");

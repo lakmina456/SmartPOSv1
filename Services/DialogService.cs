@@ -107,8 +107,8 @@ public sealed class DialogService
     public void ShowStock(Product? product, string warehouse, StoreData store) =>
         ShowModal(new StockDetailsWindow(product, warehouse, store, includeNotForSale: false));
 
-    public void ShowItemPrice(InvoiceLine line, IEnumerable<InvoiceLine> lines, decimal invoiceSales) =>
-        ShowModal(new ItemPriceWindow(line, lines, invoiceSales));
+    public void ShowItemPrice(InvoiceLine line, IEnumerable<InvoiceLine> lines, decimal invoiceSales, decimal addPercent) =>
+        ShowModal(new ItemPriceWindow(line, lines, invoiceSales, addPercent));
 
     public SpotDiscountResult? SpotDiscount(decimal linesTotal, decimal linesBeforeTax, InvoiceLine? selectedLine, SpotDiscount? current, decimal? maxPercent = null)
     {

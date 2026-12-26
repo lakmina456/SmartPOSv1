@@ -18,7 +18,7 @@ public partial class PayNowWindow : DialogBase
         _vm = vm;
         DataContext = vm;
         PreviewKeyDown += Window_PreviewKeyDown;
-        Loaded += (_, _) => Tabs.ShowFirstTab();
+        Loaded += (_, _) => Tabs.ShowFirstTab(vm.DefaultPaymentMode);
     }
 
     protected override void Accept() => Save(print: false);

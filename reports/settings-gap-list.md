@@ -96,6 +96,18 @@ Cancel / Esc closes without saving.
 | Show Invoice Express Pay Warning | Express Pay asks to confirm first |
 | Print Invoice In Express Pay | Express Pay prints the invoice (on by default, as in the shot; it warns when no invoice report is set) |
 | Default payment mode of Express Pay / Ask for payment mode | the mode saved on an Express Pay invoice, or a Cash / Card / Cancel question |
+| Number of days to hold invoice | Held Invoice lists the bills of the last days (0 = all); older ones are kept and counted under the list (E-144) |
+| Print Token on Hold Invoice / Print Token for Removed Items | prints a token slip on hold / on Remove Item (E-144) |
+| Max Items can be removed from Sales Invoice | refuses Remove Item above the number (0 = no limit) (E-144) |
+| Always ask for quantity / price change once item is added | opens the quantity / Change Price window after each item (E-144) |
+| Is Sales Executive Mandatory, Allow Invoice with Zero Grand Total | Pay Now and Express Pay refuse to save (E-144) |
+| Show Measuring Unit, Item Description, MRP Column, Show HSN Code While Billing | columns of the billing grid (E-144) |
+| Show Express Pay Button, Show Offer Details, First Control on Billing Window | hides the button and F5; opens the offer panel at start; where the cursor goes (E-144) |
+| Accept Barcode / Search Code in Item Name | what the Item Name box searches (E-144) |
+| Default payment mode | the tab Pay Now opens with (E-144) |
+| Add Every Invoice Item as a New Line Item | no merging with an equal line (E-144) |
+| While Showing purchase price add % Amount | added to the costs in Show Purchase Price (E-144) |
+| Number of Receipts Payment to Print (General) | copies of a Receive Payment receipt (E-144) |
 
 ## Still different / guessed
 - Every other setting is saved and shown again but changes nothing yet: the app has no matching behaviour (printers, scales, pole display, SMS gateway, online shop, cloud sync, database tools, translation, fonts, grid colours, code formats, financial year, back date, labels).

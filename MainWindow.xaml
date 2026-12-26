@@ -254,8 +254,14 @@
                     <DataGridTextColumn Header="S No." Width="44" Binding="{Binding SerialNo}" ElementStyle="{StaticResource TextCell}"/>
                     <DataGridTextColumn Header="Barcode" Width="181" Binding="{Binding Product.Code}" ElementStyle="{StaticResource TextCell}"/>
                     <DataGridTextColumn Header="Item Name" Width="*" MinWidth="200" Binding="{Binding Product.Name}" ElementStyle="{StaticResource TextCell}"/>
+                    <DataGridTextColumn x:Name="DescriptionColumn" Header="Item Description" Width="200" Visibility="Collapsed"
+                                        Binding="{Binding Product.Description}" ElementStyle="{StaticResource TextCell}"/>
+                    <DataGridTextColumn x:Name="HsnColumn" Header="HSN Code" Width="110" Visibility="Collapsed"
+                                        Binding="{Binding Product.Hsn}" ElementStyle="{StaticResource TextCell}"/>
                     <DataGridTextColumn Header="Qty / Weight" Width="79" Binding="{Binding Quantity, StringFormat=0.###}" ElementStyle="{StaticResource NumberCell}"/>
-                    <DataGridTextColumn Header="Measuring Unit" Width="100" Binding="{Binding Product.Unit}" ElementStyle="{StaticResource TextCell}"/>
+                    <DataGridTextColumn x:Name="UnitColumn" Header="Measuring Unit" Width="100" Binding="{Binding Product.Unit}" ElementStyle="{StaticResource TextCell}"/>
+                    <DataGridTextColumn x:Name="MrpColumn" Header="MRP" Width="120" Visibility="Collapsed"
+                                        Binding="{Binding Mrp, StringFormat=N2}" ElementStyle="{StaticResource NumberCell}"/>
                     <DataGridTextColumn Header="Unit Price with Tax" Width="189" Binding="{Binding UnitPrice, StringFormat=N2}" ElementStyle="{StaticResource NumberCell}"/>
                     <DataGridTextColumn Header="Total with Tax" Width="171" Binding="{Binding LineTotal, StringFormat=N2}" ElementStyle="{StaticResource NumberCell}"/>
                     <DataGridTextColumn Header="Item Level Discount Amount" Width="150" Binding="{Binding Discount, StringFormat=N2}" ElementStyle="{StaticResource NumberCell}"/>
@@ -385,14 +391,14 @@
                 </Grid.RowDefinitions>
                 <Button Content="Customer :" Style="{StaticResource LinkButton}" HorizontalAlignment="Right" Margin="0,0,8,0"
                         VerticalAlignment="Center" FontSize="11" Command="{Binding PickCustomerCommand}"/>
-                <TextBox Grid.Column="1" Style="{StaticResource HeaderEntryTextBox}"
+                <TextBox x:Name="CustomerBox" Grid.Column="1" Style="{StaticResource HeaderEntryTextBox}"
                          Text="{Binding Customer, UpdateSourceTrigger=PropertyChanged}"/>
                 <Button Grid.Column="2" Style="{StaticResource LookupButton}" Width="22" Height="18" Margin="3,0,0,0"
                         Command="{Binding PickCustomerCommand}"/>
 
                 <TextBlock Grid.Row="2" Text="Sales Executive :" HorizontalAlignment="Right" VerticalAlignment="Center"
                            Margin="0,0,8,0" FontSize="11"/>
-                <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource HeaderEntryTextBox}"
+                <TextBox x:Name="ExecutiveBox" Grid.Row="2" Grid.Column="1" Style="{StaticResource HeaderEntryTextBox}"
                          Text="{Binding SalesExecutive, UpdateSourceTrigger=PropertyChanged}"/>
                 <Button Grid.Row="2" Grid.Column="2" Style="{StaticResource LookupButton}" Width="22" Height="18" Margin="3,0,0,0"
                         Command="{Binding PickSalesExecutiveCommand}"/>
@@ -411,6 +417,7 @@
                     <RowDefinition/>
                 </Grid.RowDefinitions>
                 <Button Grid.RowSpan="2" Style="{StaticResource PayActionButton}" Content="Express&#x0a;Pay" Tag="(F5)"
+                        Visibility="{Binding ShowExpressPay, Converter={StaticResource BoolToVisibility}}"
                         Command="{Binding ExpressPayCommand}" v:Access.Right="Sales Invoice - Add"/>
                 <Button Grid.RowSpan="2" Grid.Column="1" Style="{StaticResource PayActionButton}" Content="Pay Now" Tag="(F8)"
                         Command="{Binding PayNowCommand}" v:Access.Right="Sales Invoice - Add"/>

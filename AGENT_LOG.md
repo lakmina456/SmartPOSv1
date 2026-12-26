@@ -32,7 +32,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-143.
+Last updated: 2026-12-26, E-144.
+
+- **Nineteen more Invoice Settings work (E-144):** see "Settings the app now acts on" in `reports/settings-gap-list.md`. Read a setting through its property in `AppSettings`. The billing screen reads its columns and buttons again when Set-Up closes (`BillingViewModel.ScreenSettingsChanged`).
 
 - **Startup Windows works and five more areas have access rules (E-143):** held invoices, estimates, categories, taxes and settings. Save the values of a Settings window only through `StoreData.ChangeSettings`. A functionality added later joins its group by itself (`AddNewFunctionalities`).
 - **Hold note (E-142):** two settings, both off by default: "Show Hold Note Panel" and "Ask For Hold Note".
@@ -269,6 +271,17 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-144  2026-12-26  Claude Code (Opus 5.6)  Hold invoice settings and other Invoice Settings that did nothing
+- **References:** the settings page (`19_Settings_Deep/01_Invoice`) and the setting names in `reports/original-system-map/08_SETTINGS_GATES.csv`. They give names and defaults, not behaviour. The original was not started, so what follows is what the labels say, not proven behaviour.
+- **Number of days to hold invoice (default 1):** Held Invoice (F7) lists bills held today or in the last N days; 0 lists all. Older bills are not deleted: a count is shown under the list, and a larger number brings them back. Deleting them would have been a guess that loses data.
+- **Tokens:** "Print Token on Hold Invoice" prints the items without prices. The slip carries the hold note or the time, because a held bill has no number and the next bill takes the one on screen. "Print Token for Removed Items" prints a "REMOVED ITEM" slip. If printing fails the bill is still held or the item removed, and the status text says so.
+- **Also built:** the settings listed in `reports/settings-gap-list.md` with the mark E-144.
+- **Changed by a default:** a bill with a total of 0.00 is refused ("Invoice amount is zero.") unless "Allow Invoice OR Advance Booking with Zero Grand Total" is ticked. The Item Name box finds search codes only with "Accept Search Code in Item Name" ticked. Both follow the original's defaults.
+- **Checked (verified):** build 0 errors, 0 warnings; `tools/posting-probe` on a copy ALL PASS, 792. On screen on copies: with the default settings the billing screen is pixel for pixel as before; the new columns, the quantity question, the missing sales executive, the first control, the hold days with an old bill, the removal limit, both tokens as far as the printer's own window, the Pay Now tab, the hidden Express Pay button and the offer panel. Evidence: `live_parity/E144_invoice_settings`.
+- **Not checked on screen:** the printed token itself, the price question, the zero total refusal, one line per item, the added % in Show Purchase Price, the number of receipts, and a settings change that takes effect when Set-Up closes.
+- **Known limits:** the removal count starts again when the bill is held and picked up. The place and width of the new columns are our own.
+- **Not built on purpose:** "Cash Register Start is required to make Invoice": a start with a zero balance is not stored today, so such a register could never bill. "Delete Attached Tokens when Invoice is Cancelled": SmartPOS keeps no tokens for an invoice.
 
 ### E-143  2026-12-26  Claude Code (Opus 5.6)  Startup Windows, and access rules for held invoices, estimates, categories, taxes and settings
 - **References:** tutorial D227 (Startup Windows is "user (login) specific"). The names of the new functionalities are our own; no reference shows the original's. The original was not started.

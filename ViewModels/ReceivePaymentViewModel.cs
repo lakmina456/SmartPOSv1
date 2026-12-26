@@ -197,7 +197,12 @@ public sealed class ReceivePaymentViewModel : ObservableObject
             return false;
         }
         var received = allocations.Sum(a => a.AdjustedAmount);
-        var printed = print && PrintReceipt(receipt, customer.Name, allocations, tenders, returnable);
+        var printed = false;
+        for (var copy = 0; print && copy < _store.Settings.ReceiptsToPrint; copy++)
+        {
+            if (!PrintReceipt(receipt, customer.Name, allocations, tenders, returnable)) break;
+            printed = true;
+        }
         SavedMessage = $"Payment {receipt} saved: {received:N2} received from {customer.Name}" +
                        (returnable > 0 ? SaveReturnableAsAdvance ? $", {returnable:N2} kept as advance." : $", give back {returnable:N2}." : ".") +
                        (printed ? " Printed." : "");

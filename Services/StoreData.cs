@@ -543,6 +543,12 @@ public sealed partial class StoreData
             return invoice;
         });
 
+    /// <summary>
+    /// The bills Held Invoice (F7) offers: those held in the last "Number of days to hold invoice" days. Older ones are kept, not deleted.
+    /// </summary>
+    public IReadOnlyList<HeldInvoice> PickableHeldInvoices =>
+        HeldInvoices.Where(h => Settings.HoldDays == 0 || h.HeldAt.Date >= DateTime.Today.AddDays(-Settings.HoldDays)).ToList();
+
     /// <summary>Holds the current bill for later (F6). Persists when the database session is attached.</summary>
     public HeldInvoice HoldInvoice(IEnumerable<InvoiceLine> lines, string customer, string salesExecutive,
         string cashRegister, SpotDiscount? invoiceDiscount, string note = "") => Post("Held Invoice - Add", "Could not hold the invoice.", () =>
