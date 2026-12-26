@@ -32,11 +32,11 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-121.
+Last updated: 2026-12-26, E-122.
 
 - **All trees have the original's classic look (E-119):** `WinTree` with a replaceable `TreeIcon`.
 - **The three drill downs go down to brand and type (E-120):** they share `Views/DrillTree.cs`.
-- **Date box, thin scroll bar and sort arrow are the original's everywhere but on the billing screen (E-121).** Next: the New GRN layout fault in Open work.
+- **Date box, thin scroll bar and sort arrow are the original's everywhere but on the billing screen (E-121).**
 
 - **Plain buttons, check boxes and radio buttons have the original's Windows 11 look (E-118):** one template and two unkeyed styles in `Themes/Theme.xaml`; the main billing screen did not change.
 
@@ -131,7 +131,6 @@ Last updated: 2026-12-26, E-121.
 - **Accounts (after E-108):** Not built: card and coupon commission, exchange, opening balances, the account
   group filter of Financial Accounts. D2-065 to D2-093 are not proven row by row yet.
 
-- **New GRN is laid out wrong when maximized (E-121):** blank band on top, no line area. Cause: `DialogBase.FitToScreen` wraps maximized windows in a Viewbox.
 - **Trees (E-119, E-120):** the type level of Stock and Sales Invoice Quantity Drill Down is not confirmed in the original. The tree
   pane of Stock Transactions is not restyled (the original's picture shows it empty). Access Rights > Functionalities is a list without
   the original's dotted lines.
@@ -253,6 +252,12 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-122  2026-12-26  Claude Code (Opus 5.6)  Maximized dialogs fill the screen again
+- **Original:** not started. Compared with the saved `live_parity/D2-007/original_new_grn.png`.
+- **Done:** `DialogBase.FitToScreen` leaves a maximized window alone. It used to wrap New GRN in a Viewbox (blank band on top, no line area; found in E-121).
+- **Checked on a database copy:** build 0/0; New GRN, Sales Invoice Manager and Sales Invoice Details opened and fill the screen. Copy dropped, connection.json put back.
+- **Not checked:** a screen of another size or scaling; restoring such a window from maximized to normal.
 
 ### E-121  2026-12-26  Claude Code (Opus 5.6)  Date box, scroll bar, sort arrow (LIVE-G05, LIVE-G06)
 - **Original:** not started. Measured on saved pictures; the mouse, focus and disabled states come from the Windows theme parts drawn off-screen.

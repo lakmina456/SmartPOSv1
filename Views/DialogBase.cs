@@ -33,6 +33,8 @@ public abstract class DialogBase : Window
     private void FitToScreen()
     {
         var area = SystemParameters.WorkArea;
+        // A maximized window is a few pixels larger than the work area, but it fits.
+        if (WindowState == WindowState.Maximized) return;
         if (Content is not UIElement content || content is Viewbox) return;
         if (ActualHeight <= area.Height && ActualWidth <= area.Width) return;
         Content = null;
