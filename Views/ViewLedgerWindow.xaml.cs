@@ -13,11 +13,21 @@ namespace SmartPOSv1.Views;
 /// </summary>
 public partial class ViewLedgerWindow : DialogBase
 {
+    /// <summary>The original keeps the date column at 141 and sizes the others; GSTNumber takes the free room (0010, purchase-return/18).</summary>
+    private static readonly AutoColumn[] Columns =
+    [
+        new("Transaction Date", "Date", "dd/MM/yyyy hh:mm tt", FixedWidth: 141),
+        new("Credit Amount", "Credit", "N2", Number: true, Sortable: false), new("Debit Amount", "Debit", "N2", Number: true, Sortable: false),
+        new("Narration Text", "Narration", Sortable: false), new("Document Type", "DocumentType"), new("GSTNumber", "GstNumber", Fill: true),
+    ];
+
     private readonly IReadOnlyList<LedgerEntry> _entries;
+    private readonly AutoGrid _auto;
 
     public ViewLedgerWindow(Customer customer, StoreData store, DateTime date)
     {
         InitializeComponent();
+        _auto = new AutoGrid(LedgerGrid);
         _entries = store.CustomerLedger(customer);
         AccountBox.Text = customer.LedgerAccount;
         FromDate.SelectedDate = ToDate.SelectedDate = date.Date;
@@ -51,7 +61,7 @@ public partial class ViewLedgerWindow : DialogBase
         var credit = rows.Sum(x => x.Credit);
         var debit = rows.Sum(x => x.Debit);
 
-        LedgerGrid.ItemsSource = rows;
+        _auto.Show(Columns, rows, null);
         LedgerGrid.SelectedIndex = rows.Count > 0 ? 0 : -1;
         OpeningText.Text = Format(opening);
         CreditText.Text = Format(credit);

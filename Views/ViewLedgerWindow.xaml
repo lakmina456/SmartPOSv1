@@ -57,17 +57,9 @@
             <TextBlock x:Name="NetText" Canvas.Left="675" Canvas.Top="77" Style="{StaticResource GreenValue}"/>
         </Canvas>
 
-        <DataGrid x:Name="LedgerGrid" Grid.Row="1" Style="{StaticResource HdListGrid}" RowHeight="33" FontSize="22" ColumnHeaderHeight="41"
-                  BorderThickness="0,1,0,1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="Transaction Date" Width="141" Binding="{Binding Date, StringFormat=dd/MM/yyyy}" ElementStyle="{StaticResource TextCell}"/>
-                <DataGridTextColumn Header="Credit Amount" Width="126" Binding="{Binding Credit, StringFormat=N2}" ElementStyle="{StaticResource NumberCell}"/>
-                <DataGridTextColumn Header="Debit Amount" Width="121" Binding="{Binding Debit, StringFormat=N2}" ElementStyle="{StaticResource NumberCell}"/>
-                <DataGridTextColumn Header="Narration Text" Width="130" Binding="{Binding Narration}" ElementStyle="{StaticResource TextCell}"/>
-                <DataGridTextColumn Header="Document Type" Width="155" Binding="{Binding DocumentType}" ElementStyle="{StaticResource TextCell}"/>
-                <DataGridTextColumn Header="GSTNumber" Width="*" MinWidth="120" Binding="{Binding GstNumber}" ElementStyle="{StaticResource TextCell}"/>
-            </DataGrid.Columns>
-        </DataGrid>
+        <ContentControl Grid.Row="1" Style="{StaticResource GridFrame}">
+            <DataGrid x:Name="LedgerGrid" Style="{StaticResource HdListGrid}" BorderThickness="0" CanUserSortColumns="True"/>
+        </ContentControl>
 
         <Grid Grid.Row="2">
             <TextBlock x:Name="RecordsText" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,22,0,0" Text="Total Records : 0"/>

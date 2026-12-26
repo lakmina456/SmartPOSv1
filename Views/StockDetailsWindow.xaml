@@ -2,53 +2,46 @@
               xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
               xmlns:v="clr-namespace:SmartPOSv1.Views"
-              Title="Item Stock Details" Width="820" Height="460" SizeToContent="Manual" ResizeMode="CanResize">
-    <DockPanel Margin="8">
-        <Grid DockPanel.Dock="Top" Margin="0,4,0,8">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="90"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="80"/>
-                <ColumnDefinition Width="300"/>
-            </Grid.ColumnDefinitions>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="22"/>
-                <RowDefinition Height="22"/>
-                <RowDefinition Height="22"/>
-                <RowDefinition Height="30"/>
-            </Grid.RowDefinitions>
-            <TextBlock Text="Item Name :" Style="{StaticResource BoldLabel}"/>
-            <TextBlock x:Name="NameText" Grid.Column="1" Style="{StaticResource ValueText}" TextTrimming="CharacterEllipsis"/>
-            <TextBlock Grid.Row="1" Text="Barcode :" Style="{StaticResource BoldLabel}"/>
-            <TextBlock x:Name="CodeText" Grid.Row="1" Grid.Column="1" Style="{StaticResource ValueText}"/>
-            <TextBlock Grid.Row="2" Text="Sales Price :" Style="{StaticResource BoldLabel}"/>
-            <TextBlock x:Name="PriceText" Grid.Row="2" Grid.Column="1" Style="{StaticResource ValueText}"/>
+              Title="Item Stock Details" Width="780" Height="465" SizeToContent="Manual" ResizeMode="CanResize">
+    <!-- Reference: 05_Test_Sale_Workflow/0029, behaviour_map/23 probe_03 (1:1). -->
+    <DockPanel>
+        <Canvas DockPanel.Dock="Top" Height="129">
+            <Canvas.Resources>
+                <Style x:Key="Caption" TargetType="TextBlock">
+                    <Setter Property="Width" Value="83"/>
+                    <Setter Property="TextAlignment" Value="Right"/>
+                    <Setter Property="FontFamily" Value="{StaticResource GridFont}"/>
+                    <Setter Property="FontWeight" Value="Bold"/>
+                </Style>
+            </Canvas.Resources>
+            <TextBlock Canvas.Top="22" Text="Item Name:" Style="{StaticResource Caption}"/>
+            <TextBlock x:Name="NameText" Canvas.Left="95" Canvas.Top="22" Width="255" Text="-" TextTrimming="CharacterEllipsis"/>
+            <TextBlock Canvas.Top="46" Text="Barcode:" Style="{StaticResource Caption}"/>
+            <TextBlock x:Name="CodeText" Canvas.Left="95" Canvas.Top="46" Text="-"/>
+            <TextBlock Canvas.Top="69" Text="Sales Price:" Style="{StaticResource Caption}"/>
+            <TextBlock x:Name="PriceText" Canvas.Left="95" Canvas.Top="69" Text="0.00"/>
 
-            <TextBlock Grid.Column="2" Text="Barcode :" Style="{StaticResource FieldLabel}"/>
-            <TextBox x:Name="BarcodeBox" Grid.Column="3" Style="{StaticResource EntryTextBox}" Height="21"/>
-            <TextBlock Grid.Row="1" Grid.Column="2" Text="Item Name :" Style="{StaticResource FieldLabel}"/>
-            <TextBox x:Name="ItemNameBox" Grid.Row="1" Grid.Column="3" Style="{StaticResource EntryTextBox}" Height="21"/>
-            <StackPanel Grid.Row="3" Grid.Column="3" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom">
-                <Button Content="Search" Style="{StaticResource PlainButton}" Height="23" Click="Search_Click"/>
+            <TextBlock Canvas.Left="371" Canvas.Top="46" Text="Barcode :"/>
+            <TextBox x:Name="BarcodeBox" Canvas.Left="430" Canvas.Top="45" Width="304" Height="20" Style="{StaticResource FormBox}"/>
+            <TextBlock Canvas.Left="359" Canvas.Top="69" Text="Item Name :"/>
+            <TextBox x:Name="ItemNameBox" Canvas.Left="430" Canvas.Top="68" Width="278" Height="20" Style="{StaticResource FormBox}"/>
+            <Button Canvas.Left="709" Canvas.Top="68" Content="..." Style="{StaticResource WinButton}" Width="24" Click="PickItem_Click"/>
+            <StackPanel Canvas.Right="8" Canvas.Top="98" Orientation="Horizontal">
+                <TextBox x:Name="SearchBox" Width="121" Height="20" Style="{StaticResource FormBox}" KeyDown="TableSearch_KeyDown"/>
+                <Button Content="Search" Style="{StaticResource WinButton}" Width="64" Margin="5,0,0,0" Click="Search_Click"/>
+                <Button Content="!" Style="{StaticResource WinButton}" Width="20" Margin="3,0,0,0" Click="Clear_Click" ToolTip="Show all (clear the search)"/>
+                <Button Content="-&gt;" Style="{StaticResource WinButton}" Width="21" Margin="3,0,0,0" Click="Next_Click" ToolTip="Next match"/>
             </StackPanel>
-            <TextBlock x:Name="SearchError" Grid.Row="3" Grid.ColumnSpan="3" Foreground="{StaticResource ErrorBrush}"
-                       FontWeight="Bold" VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="0,0,10,4"/>
-        </Grid>
+        </Canvas>
 
-        <DockPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
-            <Button DockPanel.Dock="Right" Content="Close" IsCancel="True" Style="{StaticResource DialogButton}"/>
-            <TextBlock x:Name="RecordsText" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="96,0,0,0"/>
+        <DockPanel DockPanel.Dock="Bottom" Height="72">
+            <Button DockPanel.Dock="Bottom" Content="Close" IsCancel="True" Style="{StaticResource GreenBevelButton}" Width="82" Height="24"
+                    HorizontalAlignment="Right" Margin="0,0,5,4"/>
+            <TextBlock x:Name="RecordsText" HorizontalAlignment="Center" VerticalAlignment="Center"/>
         </DockPanel>
 
-        <DataGrid x:Name="StockGrid" Style="{StaticResource HdGrid}" RowHeight="34" FontSize="16" ColumnHeaderHeight="44">
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="Warehouse Name" Width="*" Binding="{Binding Warehouse}" ElementStyle="{StaticResource TextCell}"/>
-                <DataGridTextColumn Header="Barcode" Width="100" Binding="{Binding Code}"/>
-                <DataGridTextColumn Header="Batch Number" Width="110" Binding="{Binding BatchNo}"/>
-                <DataGridTextColumn Header="Expiry Date" Width="130" Binding="{Binding ExpiryDate, StringFormat=dd/MM/yyyy}"/>
-                <DataGridTextColumn Header="Quantity" Width="100" Binding="{Binding Quantity, StringFormat=N2}" ElementStyle="{StaticResource NumberCell}"/>
-                <DataGridTextColumn Header="Sales Measuring Unit" Width="100" Binding="{Binding Unit}"/>
-            </DataGrid.Columns>
-        </DataGrid>
+        <ContentControl Style="{StaticResource GridFrame}">
+            <DataGrid x:Name="StockGrid" Style="{StaticResource HdListGrid}" BorderThickness="0" CanUserSortColumns="True"/>
+        </ContentControl>
     </DockPanel>
 </v:DialogBase>

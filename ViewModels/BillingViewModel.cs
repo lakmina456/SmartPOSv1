@@ -633,16 +633,11 @@ public sealed class BillingViewModel : ObservableObject
     private void ShowStock()
     {
         // behaviour_map/23: on an empty invoice HDPOS opens Item Stock Details empty, so another item can be looked up.
-        if (!HasLines) { _dialogs.ShowStock(null, StoreName, LookupProduct); RequestEntryFocus(); return; }
+        if (!HasLines) { _dialogs.ShowStock(null, StoreName, _store); RequestEntryFocus(); return; }
         if (RequireSelection("Show Stock", "There is no item to show the stock.") is not { } line) return;
-        _dialogs.ShowStock(line.Product, StoreName, LookupProduct);
+        _dialogs.ShowStock(line.Product, StoreName, _store);
         RequestEntryFocus();
     }
-
-    private Product? LookupProduct(string barcode, string name) =>
-        barcode.Length > 0 ? _catalog.FindByBarcode(barcode)
-        : name.Length > 0 ? _catalog.Search(name).FirstOrDefault()
-        : null;
 
     private void ShowPurchasePrice()
     {
@@ -1076,7 +1071,7 @@ public sealed class BillingViewModel : ObservableObject
             return;
         }
 
-        var held = _dialogs.PickHeldInvoice(_store.HeldInvoices);
+        var held = _dialogs.PickHeldInvoice(_store);
         if (held is not null)
         {
             if (TrySave(() => { _store.RemoveHeldInvoice(held); return held; }) is null) return;

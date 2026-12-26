@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-140.
+Last updated: 2026-12-26, E-141.
 
 - **Remind Database Backup works (E-139):** at the first sign-in of a start, `DatabaseActions.RemindBackup` offers a backup when the last one (`bak.last` in the settings) was made before yesterday. The interval and the text are our own choice. A UI test on a copy meets this box first: set `bak.last` to today, or answer No.
 - **Backup and Restore Database are real (E-138):** `Infrastructure/Data/DatabaseBackup.cs` (SQL Server work) and `Views/DatabaseActions.cs` (boxes). "Backup on Application is Close" is on by default, so closing SmartPOS now writes a dated file to Settings > Backup > Backup Folder (`C:\SmartPOS\Backup`) and keeps the newest 10. A test that closes the app normally does this too: set `bak.folder` on the copy first.
@@ -266,6 +266,16 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-141  2026-12-26  Claude Code (Opus 5.6)  View Ledger, Stock Ledger, Held Invoice and Item Stock Details follow the original (LIVE-G07, part)
+- **References:** `02_Sales_Invoice_Manager/0010`, `live_parity/purchase-return/18`, `Manage_Stock_tile_Stock_Ledger.png`, `17_SetUp_Page2/0151`, `01_Main_Billing_Screen/0024`, `05_Test_Sale_Workflow/0029`, `behaviour_map/23` probe 03.
+- **Ledgers:** both use `AutoGrid`, with the date column fixed at 141 as in the original. The Stock Ledger has its columns: Document Number, Warehouse Name and Company Name instead of Warehouse and Item Name.
+- **Held Invoice (F7):** laid out as the original, with Hold Note, Customer Name, Mobile Number, Billing Mobile Number and Cash Register first, and Search, "!" and "->". The original's further columns are out of sight in the picture, so Held At, Sales Executive, Items and Total after them are our own.
+- **Item Stock Details:** laid out as the original, with "..." for the Item Manager and a search over the list. An unknown item gives a box instead of red text. The window looks items up itself (`StoreData`), so its three callers no longer pass a lookup.
+- **Not changed on purpose:** Invoice Details: the original has fixed widths there and cuts the text with "...".
+- **Checked (verified):** build 0 errors, 0 warnings. On screen on a copy: both ledgers with rows, stock of an item by barcode, unknown barcode, the item picker opens, hold, search without a match, show all, pick. Evidence: `live_parity/LIVE-G07/E141`.
+- **Not checked:** the last width change (Customer Name and Warehouse Name to 120) was built but not photographed. "Force Reload Invoice" is ticked and has no effect, because SmartPOS always loads the bill as held; what it does in the original is not known. Hold Note is always empty: SmartPOS has no hold note yet.
+- **Left over / next:** LIVE-G07: report results and `PickerWindow` lists have no picture to compare with. The hold note (tutorial D661).
 
 ### E-140  2026-12-26  Claude Code (Opus 5.6)  Access Rights: copy a functionality from a button, Paste, Allow / Block Access By Default (D2-037)
 - **Original:** tutorials D393 (Alt + right click copies one functionality, Shift + Alt + right click adds to those copied, Paste on a functionality group) and D048 (Block Access By Default on a functionality).

@@ -745,9 +745,7 @@ public partial class ItemManagerView : UserControl, ISetUpPage
     private void ShowStock_Click(object sender, RoutedEventArgs e)
     {
         if (Selected is not { } item) return;
-        new StockDetailsWindow(item, _context.Register.Location.ShopName,
-            (barcode, name) => barcode.Length > 0 ? Catalog.FindByBarcode(barcode)
-                : name.Length > 0 ? Catalog.Search(name, includeNotForSale: true).FirstOrDefault() : null) { Owner = Owner }.ShowDialog();
+        new StockDetailsWindow(item, _context.Register.Location.ShopName, _context.Store, includeNotForSale: true) { Owner = Owner }.ShowDialog();
         FocusList();
     }
 

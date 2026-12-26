@@ -629,9 +629,7 @@ public partial class GrnWindow : DialogBase
             return;
         }
         var item = Catalog.FindByCode(line.Product.Code) ?? line.Product;
-        new StockDetailsWindow(item, _warehouse,
-            (barcode, name) => barcode.Length > 0 ? Catalog.FindByBarcode(barcode)
-                : name.Length > 0 ? Catalog.Search(name, includeNotForSale: true).FirstOrDefault() : null) { Owner = this }.ShowDialog();
+        new StockDetailsWindow(item, _warehouse, Store, includeNotForSale: true) { Owner = this }.ShowDialog();
     }
 
     /// <summary>Create New Item: the item form (0054); each item created is added to the GRN.</summary>

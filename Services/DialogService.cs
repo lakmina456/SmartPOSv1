@@ -98,14 +98,14 @@ public sealed class DialogService
         return ShowModal(form) == true ? form["qty"].Number : null;
     }
 
-    public HeldInvoice? PickHeldInvoice(IReadOnlyList<HeldInvoice> heldInvoices)
+    public HeldInvoice? PickHeldInvoice(StoreData store)
     {
-        var dialog = new HeldInvoicesWindow(heldInvoices);
+        var dialog = new HeldInvoicesWindow(store);
         return ShowModal(dialog) == true ? dialog.SelectedInvoice : null;
     }
 
-    public void ShowStock(Product? product, string warehouse, Func<string, string, Product?> lookup) =>
-        ShowModal(new StockDetailsWindow(product, warehouse, lookup));
+    public void ShowStock(Product? product, string warehouse, StoreData store) =>
+        ShowModal(new StockDetailsWindow(product, warehouse, store, includeNotForSale: false));
 
     public void ShowItemPrice(InvoiceLine line, IEnumerable<InvoiceLine> lines, decimal invoiceSales) =>
         ShowModal(new ItemPriceWindow(line, lines, invoiceSales));

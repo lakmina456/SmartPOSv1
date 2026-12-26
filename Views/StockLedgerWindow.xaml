@@ -28,11 +28,6 @@
             <Setter Property="TextAlignment" Value="Right"/>
             <Setter Property="Width" Value="90"/>
         </Style>
-        <Style x:Key="LedgerCell" TargetType="TextBlock" BasedOn="{StaticResource WrapCell}">
-            <Setter Property="LineHeight" Value="29"/>
-            <Setter Property="MaxHeight" Value="87"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-        </Style>
     </v:DialogBase.Resources>
 
     <DockPanel>
@@ -83,17 +78,8 @@
         </DockPanel>
         <TextBlock x:Name="RecordsText" DockPanel.Dock="Bottom" HorizontalAlignment="Center" Margin="0,8,0,0"/>
 
-        <DataGrid x:Name="LedgerGrid" Style="{StaticResource HdListGrid}" FontSize="22" ColumnHeaderHeight="40" RowHeight="102"
-                  CanUserResizeColumns="True" HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Auto" Margin="0,0,0,0">
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="Date" Width="141" Binding="{Binding Date, StringFormat='dd/MM/yyyy hh:mm tt'}" ElementStyle="{StaticResource LedgerCell}"/>
-                <DataGridTextColumn Header="Transaction Stock In" Width="175" Binding="{Binding StockIn, StringFormat=0.##}" ElementStyle="{StaticResource LedgerCell}"/>
-                <DataGridTextColumn Header="Transaction Stock Out" Width="179" Binding="{Binding StockOut, StringFormat=0.##}" ElementStyle="{StaticResource LedgerCell}"/>
-                <DataGridTextColumn Header="Narration" Width="226" Binding="{Binding Narration}" ElementStyle="{StaticResource LedgerCell}"/>
-                <DataGridTextColumn Header="Document Type" Width="104" Binding="{Binding DocumentType}" ElementStyle="{StaticResource LedgerCell}"/>
-                <DataGridTextColumn Header="Warehouse" Width="200" Binding="{Binding Warehouse}" ElementStyle="{StaticResource LedgerCell}"/>
-                <DataGridTextColumn Header="Item Name" Width="220" Binding="{Binding ItemName}" ElementStyle="{StaticResource LedgerCell}"/>
-            </DataGrid.Columns>
-        </DataGrid>
+        <ContentControl Style="{StaticResource GridFrame}">
+            <DataGrid x:Name="LedgerGrid" Style="{StaticResource HdListGrid}" BorderThickness="0" CanUserSortColumns="True"/>
+        </ContentControl>
     </DockPanel>
 </v:DialogBase>

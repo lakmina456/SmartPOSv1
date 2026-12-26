@@ -7,7 +7,7 @@ using SmartPOSv1.Services;
 namespace SmartPOSv1.Views;
 
 /// <summary>One row of the stock transaction ledger.</summary>
-public sealed record LedgerRow(DateTime Date, decimal StockIn, decimal StockOut, string Narration, string DocumentType, string Warehouse, string ItemName);
+public sealed record LedgerRow(DateTime Date, decimal StockIn, decimal StockOut, string Narration, string DocumentType, string DocumentNumber, string Warehouse, string Company);
 
 /// <summary>
 /// Manage Stock Transaction Ledger (09_Stock/0070), opened from Manage Stock (the ledger tile, Enter or double-click
@@ -19,7 +19,16 @@ public sealed record LedgerRow(DateTime Date, decimal StockIn, decimal StockOut,
 /// </summary>
 public partial class StockLedgerWindow : DialogBase
 {
+    /// <summary>The original keeps the date column at 141 and sizes the others; the last two share the free room (17_SetUp_Page2/0151, 09_Stock/0070).</summary>
+    private static readonly AutoColumn[] Columns =
+    [
+        new("Date", "Date", "dd/MM/yyyy hh:mm tt", FixedWidth: 141), new("Transaction Stock In", "StockIn", "0.###"), new("Transaction Stock Out", "StockOut", "0.###"),
+        new("Narration", "Narration"), new("Document Type", "DocumentType"), new("Document Number", "DocumentNumber"),
+        new("Warehouse Name", "Warehouse", Fill: true), new("Company Name", "Company", Fill: true),
+    ];
+
     private readonly SetUpContext _context;
+    private readonly AutoGrid _auto;
     private Product? _item;
     private Warehouse? _warehouse;
     private BusinessLocation? _company;
@@ -27,6 +36,7 @@ public partial class StockLedgerWindow : DialogBase
     public StockLedgerWindow(SetUpContext context, Product? item, Warehouse? warehouse)
     {
         InitializeComponent();
+        _auto = new AutoGrid(LedgerGrid);
         _context = context;
         _item = item;
         _warehouse = warehouse is { IsAllRow: false } ? warehouse : null;
@@ -49,10 +59,13 @@ public partial class StockLedgerWindow : DialogBase
 
     private void ShowFilters()
     {
-        CompanyBox.Text = _company is null ? "" : _company.CompanyName.Length > 0 ? _company.CompanyName : _company.ShopName;
+        CompanyBox.Text = CompanyName(_company);
         WarehouseBox.Text = _warehouse?.Name ?? "";
         ItemBox.Text = _item?.Name ?? "";
     }
+
+    private static string CompanyName(BusinessLocation? location) =>
+        location is null ? "" : location.CompanyName.Length > 0 ? location.CompanyName : location.ShopName;
 
     /// <summary>The warehouses whose moves count: the chosen one, else the counting warehouses (of the company).</summary>
     private HashSet<string> Warehouses() =>
@@ -77,11 +90,11 @@ public partial class StockLedgerWindow : DialogBase
                                        || (DumpCheck.IsChecked == true && m.DocumentType == "DUMP STOCK")
                                        || (TransferCheck.IsChecked == true && m.DocumentType == "STOCK TRANSFER"))
             .OrderByDescending(m => m.Date)
-            .Select(m => new LedgerRow(m.Date, m.StockIn, m.StockOut, m.Narration, m.DocumentType, Catalog.WarehouseOf(m),
-                Catalog.FindByCode(m.ItemCode)?.Name ?? m.ItemCode))
+            .Select(m => new LedgerRow(m.Date, m.StockIn, m.StockOut, m.Narration, m.DocumentType, m.DocumentNumber, Catalog.WarehouseOf(m),
+                CompanyName(Store.StockWarehouses.FirstOrDefault(w => w.Name == Catalog.WarehouseOf(m))?.Location)))
             .ToList();
 
-        LedgerGrid.ItemsSource = shown;
+        _auto.Show(Columns, shown, null);
         LedgerGrid.SelectedItem = shown.FirstOrDefault();
         var stockIn = shown.Sum(r => r.StockIn);
         var stockOut = shown.Sum(r => r.StockOut);
