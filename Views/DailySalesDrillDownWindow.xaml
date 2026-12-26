@@ -30,17 +30,11 @@
 
             <StackPanel x:Name="LocationRow" Canvas.Left="264" Canvas.Top="53" Orientation="Horizontal" Height="20"/>
 
-            <CheckBox x:Name="TimeRangeCheck" Canvas.Left="264" Canvas.Top="87" Content="Time Range" Click="TimeRange_Click"/>
+            <CheckBox x:Name="TimeRangeCheck" Canvas.Left="264" Canvas.Top="87" Content="Time Range"/>
             <TextBlock Canvas.Left="356" Canvas.Top="88" Text="From :" FontFamily="{StaticResource MessageFont}"/>
-            <StackPanel Canvas.Left="400" Canvas.Top="85" Orientation="Horizontal" Height="20">
-                <DatePicker x:Name="FromDate" Width="150" Style="{StaticResource HdDatePicker}"/>
-                <TextBox x:Name="FromTime" Width="60" Text="12:00 AM" Style="{StaticResource FormBox}" Visibility="Collapsed" ToolTip="Time (hh:mm AM/PM)"/>
-            </StackPanel>
+            <v:DateTimeBox x:Name="FromDate" Canvas.Left="400" Canvas.Top="85" Width="150" Time="0:0" ShowTime="{Binding IsChecked, ElementName=TimeRangeCheck}" Style="{StaticResource HdDatePicker}"/>
             <TextBlock Canvas.Left="572" Canvas.Top="89" Text="To :" FontFamily="{StaticResource MessageFont}"/>
-            <StackPanel Canvas.Left="604" Canvas.Top="85" Orientation="Horizontal" Height="20">
-                <DatePicker x:Name="ToDate" Width="150" Style="{StaticResource HdDatePicker}"/>
-                <TextBox x:Name="ToTime" Width="60" Text="11:59 PM" Style="{StaticResource FormBox}" Visibility="Collapsed" ToolTip="Time (hh:mm AM/PM)"/>
-            </StackPanel>
+            <v:DateTimeBox x:Name="ToDate" Canvas.Left="604" Canvas.Top="85" Width="150" Time="23:59" ShowTime="{Binding IsChecked, ElementName=TimeRangeCheck}" Style="{StaticResource HdDatePicker}"/>
             <Button Canvas.Left="760" Canvas.Top="84" Content="View Details" Width="90" Height="23" Style="{StaticResource WinButton}" Click="ViewDetails_Click"/>
             <TextBlock Canvas.Left="323" Canvas.Top="115" Text="Total Amount :"/>
             <TextBlock x:Name="TotalText" Canvas.Left="403" Canvas.Top="115" Foreground="{StaticResource GoodBrush}"/>

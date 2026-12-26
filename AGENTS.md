@@ -134,6 +134,7 @@ It was re-measured against `HDPOS_Investigation/screenshots/01_Main_Billing_Scre
   `WindowsButtonTemplate` (its `BorderThickness` is the room round the drawn button). Check boxes and radio buttons get their
   Windows 11 look from the unkeyed styles in the theme, so give them no style of their own; a `DataGridCheckBoxColumn` needs
   `GridCheck` / `GridEditCheck`. Newer small windows have a flat green OK (`GreenOkButton`).
+- A date box that also shows a time (Time Range) is `Views/DateTimeBox.cs`; bind its `ShowTime` to the tick box.
 - Date boxes, scroll bars and the sort arrow get the Windows 11 look of the original from the theme (`HdDatePicker`, the unkeyed `ScrollBar` style,
   `HdGridHeader`), so give them no style of their own. The main billing screen keeps its older scroll bars.
 - Start Cash Register and Currency Denominations use the bevelled green `GreenBevelButton` and the `WinNumberBox` entry box,

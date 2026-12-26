@@ -36,11 +36,11 @@
             <Button Canvas.Left="528" Canvas.Top="77" Style="{StaticResource SmallLookup}" ToolTip="Select Financial Account" Click="NotBuilt_Click"/>
 
             <TextBlock Canvas.Left="0" Canvas.Top="110" Width="181" Style="{StaticResource LedgerLabel}" Text="From :"/>
-            <DatePicker x:Name="FromDate" Canvas.Left="193" Canvas.Top="107" Width="166" Style="{StaticResource HdDatePicker}" SelectedDateFormat="Short"/>
+            <v:DateTimeBox x:Name="FromDate" Canvas.Left="193" Canvas.Top="107" Width="166" Time="0:0" ShowTime="{Binding IsChecked, ElementName=TimeRangeCheck}" Style="{StaticResource HdDatePicker}" SelectedDateFormat="Short"/>
             <TextBlock Canvas.Left="340" Canvas.Top="110" Width="54" Style="{StaticResource LedgerLabel}" Text="To :"/>
-            <DatePicker x:Name="ToDate" Canvas.Left="402" Canvas.Top="107" Width="158" Style="{StaticResource HdDatePicker}" SelectedDateFormat="Short"/>
+            <v:DateTimeBox x:Name="ToDate" Canvas.Left="402" Canvas.Top="107" Width="158" Time="23:59" ShowTime="{Binding IsChecked, ElementName=TimeRangeCheck}" Style="{StaticResource HdDatePicker}" SelectedDateFormat="Short"/>
             <Button Canvas.Left="570" Canvas.Top="107" Width="74" Style="{StaticResource WinButton}" Content="View Details" Click="ViewDetails_Click"/>
-            <CheckBox x:Name="TimeRangeCheck" Canvas.Left="662" Canvas.Top="110" Content="Apply Time Range" Click="TimeRange_Click"/>
+            <CheckBox x:Name="TimeRangeCheck" Canvas.Left="662" Canvas.Top="110" Content="Apply Time Range"/>
 
             <TextBlock Canvas.Left="0" Canvas.Top="140" Width="181" Style="{StaticResource LedgerLabel}" Text="Opening Balance :"/>
             <TextBlock x:Name="OpeningText" Canvas.Left="220" Canvas.Top="140" Style="{StaticResource GreenValue}"/>

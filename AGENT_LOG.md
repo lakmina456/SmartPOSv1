@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-26, E-123.
+Last updated: 2026-12-26, E-124.
 
 - **All trees have the original's classic look (E-119):** `WinTree` with a replaceable `TreeIcon`.
 - **The three drill downs go down to brand and type (E-120):** they share `Views/DrillTree.cs`.
@@ -252,6 +252,17 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-124  2026-12-26  Claude Code (Opus 5.6)  Time inside the date box (LIVE-G08); Apply Time Range in View Ledger
+- **Original:** not started. Read from `live_parity/D2-002/original_time_range.png`. That View Ledger shows its times the same way is assumed.
+- **Done:** new `Views/DateTimeBox.cs`, a date box that shows "10/12/2026 12:00 AM" while its Time Range box is ticked; Up / Down change the part at the caret,
+  Alt+Down opens the calendar, a text that is no date goes back. Used by Daily Sales Drill Down (was a separate time box) and View Ledger, where Apply Time Range
+  was not built. To counts to the end of its minute. `ShowTime` is bound to the tick; a Click handler misses a tick set through UI Automation.
+- **Checked on a database copy:** build 0/0. 25/05/2026: whole day 1,648.00, to 12:00 PM 1,106.00, 12:00 PM to 3:06 PM 542.00, as the invoices say. Ledger of one
+  customer: nothing to 12:44 PM, both rows to 12:45 PM, opening balance 429.00 from 12:46 PM. A wrong text, Up / Down on all six parts, and the tick off again.
+  Copy dropped, connection.json put back. Pictures: `live_parity/LIVE-G08/`.
+- **Not checked:** Alt+Down, a date picked in the calendar while the time shows, typing with a real keyboard. The other Set-Up pages with a Time Range box still
+  filter by whole days (Daily Sales, Profit & Loss, Stock Transactions, FA Transactions).
 
 ### E-123  2026-12-26  Claude Code (Opus 5.6)  Grid headers never break a word; New GRN header and buttons
 - **Original:** not started. Read from `08_GRN_Purchase/0065`, `live_parity/D2-007/original_new_grn.png` and `02_Sales_Invoice_Manager/0008`.

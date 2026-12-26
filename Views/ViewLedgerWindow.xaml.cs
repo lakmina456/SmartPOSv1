@@ -37,14 +37,16 @@ public partial class ViewLedgerWindow : DialogBase
 
     private void ShowDetails()
     {
-        var from = (FromDate.SelectedDate ?? DateTime.Today).Date;
-        var to = (ToDate.SelectedDate ?? DateTime.Today).Date;
+        var from = FromDate.Value;
+        var to = ToDate.Value;
         if (to < from)
         {
             MessageWindow.ShowWarning(this, Title, "The To date is before the From date.");
             return;
         }
-        var rows = _entries.Where(x => x.Date >= from && x.Date < to.AddDays(1)).ToList();
+        // With Apply Time Range up to the end of the To minute, otherwise the whole To day.
+        var end = ToDate.ShowTime ? to.AddMinutes(1) : to.AddDays(1);
+        var rows = _entries.Where(x => x.Date >= from && x.Date < end).ToList();
         var opening = _entries.Where(x => x.Date < from).Sum(x => x.Debit - x.Credit);
         var credit = rows.Sum(x => x.Credit);
         var debit = rows.Sum(x => x.Debit);
@@ -57,12 +59,6 @@ public partial class ViewLedgerWindow : DialogBase
         NetText.Text = Format(debit - credit);
         ClosingText.Text = Format(opening + debit - credit);
         RecordsText.Text = $"Total Records : {rows.Count.ToString(CultureInfo.CurrentCulture)}";
-    }
-
-    private void TimeRange_Click(object sender, RoutedEventArgs e)
-    {
-        TimeRangeCheck.IsChecked = false;
-        MessageWindow.ShowInfo(this, Title, "Apply Time Range is not built yet. The ledger uses whole days.");
     }
 
     private void Print_Click(object sender, RoutedEventArgs e) =>

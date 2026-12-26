@@ -69,33 +69,15 @@ public partial class DailySalesDrillDownWindow : DialogBase
 
     protected override void Accept() => DialogResult = true;
 
-    /// <summary>The From / To bounds; with Time Range the typed times, otherwise whole days.</summary>
-    private (DateTime From, DateTime To)? Range()
-    {
-        var from = (FromDate.SelectedDate ?? DateTime.Today).Date;
-        var to = (ToDate.SelectedDate ?? DateTime.Today).Date;
-        if (TimeRangeCheck.IsChecked != true) return (from, to.AddDays(1).AddTicks(-1));
-        if (!TryTime(FromTime.Text, out var start) || !TryTime(ToTime.Text, out var end))
-        {
-            MessageWindow.ShowInfo(this, "Information", "Enter the time as hh:mm AM/PM.");
-            return null;
-        }
-        return (from + start, to + end.Add(TimeSpan.FromSeconds(59)));
-    }
-
-    private static bool TryTime(string text, out TimeSpan time)
-    {
-        time = default;
-        if (!DateTime.TryParseExact(text.Trim(), ["h:mm tt", "hh:mm tt", "h:mmtt", "HH:mm"], CultureInfo.InvariantCulture, DateTimeStyles.None, out var t)) return false;
-        time = t.TimeOfDay;
-        return true;
-    }
+    /// <summary>The From / To bounds; with Time Range up to the end of the To minute, otherwise whole days.</summary>
+    private (DateTime From, DateTime To) Range() =>
+        (FromDate.Value, (ToDate.ShowTime ? ToDate.Value.AddMinutes(1) : ToDate.Value.AddDays(1)).AddTicks(-1));
 
     private string? LocationFilter => _location.Text.Length > 0 ? _location.Text : null;
 
     private void LoadSales()
     {
-        if (Range() is not { } range) return;
+        var range = Range();
         _sales = _store.ItemSales(range.From, range.To, LocationFilter, withTime: true)
             .Where(r => r.SalesQuantity != 0 || r.ReturnQuantity != 0).ToList();
         BuildTree();
@@ -173,14 +155,6 @@ public partial class DailySalesDrillDownWindow : DialogBase
 
     private void ViewDetails_Click(object sender, RoutedEventArgs e) => LoadSales();
 
-    /// <summary>Time Range: the original shows the time inside the date box; SmartPOS splits the same 150 px into date and time.</summary>
-    private void TimeRange_Click(object sender, RoutedEventArgs e)
-    {
-        var on = TimeRangeCheck.IsChecked == true;
-        FromTime.Visibility = ToTime.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
-        FromDate.Width = ToDate.Width = on ? 90 : 150;
-    }
-
     /// <summary>Radio Checked (mouse, Space or UI Automation). Ignored while the window is still being built.</summary>
     private void Filter_Click(object sender, RoutedEventArgs e)
     {
@@ -248,7 +222,8 @@ public partial class DailySalesDrillDownWindow : DialogBase
 
     private void ShowDocuments(bool returns)
     {
-        if (Selected?.Item is not { } row || Range() is not { } range) return;
+        if (Selected?.Item is not { } row) return;
+        var range = Range();
         var lines = returns
             ? _store.ItemReturnLines(row.Item.Code, range.From, range.To, LocationFilter, withTime: true)
             : _store.ItemInvoiceLines(row.Item.Code, range.From, range.To, LocationFilter, withTime: true);
