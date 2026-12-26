@@ -117,7 +117,8 @@ public sealed class ToolStripButton(string id, string caption, string icon, Syst
     public const string BlankId = "blank";
 
     public string Id { get; } = id;
-    public string Caption { get; } = caption;
+    /// <summary>The tooltip. "Add Spot Discount" reads "Apply Manual Discount" while only manual discounts are used.</summary>
+    public string Caption { get; set; } = caption;
     public string Icon { get; } = icon;
     public System.Windows.Input.ICommand? Command { get; } = command;
     public object? Parameter { get; } = parameter;

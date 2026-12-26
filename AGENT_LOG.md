@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-27, E-158.
+Last updated: 2026-12-27, E-160.
 
 - **Edit Sales Invoice (E-158):** save an edited bill only through `StoreData.ReplaceInvoice`. A new action that saves the screen bill must call `RefusedWhileEditing` or handle `Editing`.
 - **Wave-1 rows:** being checked one by one since E-157; see the entries.
@@ -289,6 +289,34 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-160  2026-12-27  Claude Code (Sonnet 5.6)  Wave-1 rows: manual discount (D2-170)
+- **Goal:** the user asked to build the wave-1 gaps without stopping.
+- **Done:** tutorial D005. With Settings > Invoice > "Use Only Manual Discount" the spot discount tile reads
+  "Apply Manual Discount" and opens `Views/ManualDiscountWindow` for the selected line: amount or percentage, after
+  or before tax (the two boxes are one choice), the worked figures, a reason, and Cancel Discount. The reason is
+  `InvoiceLine.DiscountNote` (migration `0029_manual_discount_note.sql`, column `InvoiceItems.DiscountNote`; also in
+  the stored open bill). Apply Coupon is refused while the setting is on. The employee's "Maximum Spot Discount"
+  limits it too (our choice; the tutorial does not say). No new icon: the spot discount tile art stays.
+- **Checked:** build 0/0. `tools/posting-probe` on a copy ALL PASS (880): the reason survives a held bill and the
+  stored open bill, and an old stored bill without it still reads. On a copy, by UI Automation: the tile tooltip, the
+  window's figures (10.00 of 149.00 = 6.71 %, 8.47 before tax), OK (bill 139.00), reopening shows the amount and the
+  reason, Cancel Discount (149.00); the window compared with the tutorial picture.
+- **NOT checked:** the before-tax box and the percentage mode on screen; a manual discount line saved, returned or
+  printed. The reason is stored but no report or print shows it yet.
+
+### E-159  2026-12-27  Claude Code (Sonnet 5.6)  Wave-1 rows: new customer from a mobile number (D2-175)
+- **Done:** tutorial D063. Enter or Tab in the billing Customer box with a number no customer has asks "Do you want
+  to Create Customer with this Mobile Number ?" (needs Customer - Add). Yes opens Add New Customer with the number
+  filled in; saving without a first name asks "Do you want to keep first name as 'Mobile number' ?". The saved
+  customer goes on the bill. "Keep Focus on Mobile Textbox for Customer" (`gen.focus_mobile`, did nothing before)
+  puts the cursor in Mobile Number (`DetailFormWindow.FocusKey`). First Name lost its `Required` flag, because that
+  check ran before the question; the form's own check still refuses an empty first name. The billing screen's look
+  is unchanged.
+- **Checked:** build 0/0. On a copy, by posted keys and UI Automation: the question and its text, the number in the
+  focused box, the saved row (first name = number, on the bill), a registered number asks again correctly or not at
+  all, No leaves the typed text, Tab asks too, a typed name asks nothing.
+- **NOT checked:** the Add New Customer button for a login without Customer - Add.
 
 ### E-158  2026-12-27  Claude Code (Sonnet 5.6)  Wave-1 rows: Edit Sales Invoice was only a view
 - **Found:** the Edit tile of the Sales Invoice Manager opened the details screen and changed nothing (row D2-202, tutorial D496).

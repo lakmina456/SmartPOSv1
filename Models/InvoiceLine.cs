@@ -63,6 +63,9 @@ public sealed class InvoiceLine : ObservableObject
         set { if (SetProperty(ref _discount, value)) OnAmountsChanged(); }
     }
 
+    /// <summary>Why the manual discount was given (tutorial D005), or empty.</summary>
+    public string DiscountNote { get; set; } = "";
+
     private decimal? _taxRateOverride;
 
     /// <summary>
@@ -111,7 +114,7 @@ public sealed class InvoiceLine : ObservableObject
     }
 
     public InvoiceLine Clone() =>
-        new(Product, Quantity) { UnitPrice = UnitPrice, Mrp = Mrp, Discount = Discount, BatchNo = BatchNo, ExpiryDate = ExpiryDate, CatalogPrice = CatalogPrice, TaxRateOverride = TaxRateOverride, Denominations = Denominations };
+        new(Product, Quantity) { UnitPrice = UnitPrice, Mrp = Mrp, Discount = Discount, BatchNo = BatchNo, ExpiryDate = ExpiryDate, CatalogPrice = CatalogPrice, TaxRateOverride = TaxRateOverride, Denominations = Denominations, DiscountNote = DiscountNote };
 
     private decimal RemoveTax(decimal amountWithTax) => Math.Round(amountWithTax / (1 + TaxRate / 100m), 2);
 

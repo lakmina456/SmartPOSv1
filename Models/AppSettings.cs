@@ -61,7 +61,8 @@ public sealed class AppSettings
     public int MaxItemsRemoved => Math.Max(0, (int)Number("inv.max_items_removed"));
     public bool AskQuantity => Flag("inv.ask_quantity");
     public bool AskPrice => Flag("inv.ask_price");
-    public bool EveryItemOnNewLine => Flag("inv.manual_discount") && Flag("inv.discount_line");
+    public bool ManualDiscount => Flag("inv.manual_discount");
+    public bool EveryItemOnNewLine => ManualDiscount && Flag("inv.discount_line");
     public bool SearchNameByBarcode => Flag("inv.accept_barcode");
     public bool SearchNameByCode => Flag("inv.accept_search_code");
     public bool AllowZeroTotal => Flag("inv.zero_total");

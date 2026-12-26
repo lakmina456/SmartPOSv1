@@ -581,6 +581,14 @@ store.RemoveHeldInvoice(bill);
     Check("Measuring denomination: kept with a held bill", Load().HeldInvoices.Single(h => h.HoldKey == measuredHeld.HoldKey).Lines[0] is { Quantity: 3.8m, Denominations: "1.2x1;1.3x2" });
     store.RemoveHeldInvoice(measuredHeld);
 
+    // Manual discount (tutorial D005): the line's amount and reason are kept with the document (E-160).
+    var notedLine = new InvoiceLine(store.Catalog.FindByCode("T00071")!, 2) { Discount = 3.5m, DiscountNote = "Torn packet" };
+    var notedHeld = store.HoldInvoice([notedLine], "", "", drawer.Name, null);
+    Check("Manual discount: reason kept with a held bill", Load().HeldInvoices.Single(h => h.HoldKey == notedHeld.HoldKey).Lines[0] is { Discount: 3.5m, DiscountNote: "Torn packet" }
+        && SmartPOSv1.Infrastructure.Data.Repositories.InvoiceRepository.ReadOpenBill(store.Catalog, SmartPOSv1.Infrastructure.Data.Repositories.InvoiceRepository.WriteOpenBill(new OpenBill([notedLine], "", "", "", null, null, "", 0))).Lines[0].DiscountNote == "Torn packet"
+        && SmartPOSv1.Infrastructure.Data.Repositories.InvoiceRepository.ReadOpenBill(store.Catalog, SmartPOSv1.Infrastructure.Data.Repositories.InvoiceRepository.WriteOpenBill(new OpenBill([notedLine], "", "", "", null, null, "", 0)).Replace("\"DiscountNote\":\"Torn packet\"", "\"Old\":0")).Lines[0].DiscountNote == "");
+    store.RemoveHeldInvoice(notedHeld);
+
     // Specify Order To Scan From Barcode (tutorial D582) (E-146).
     var order = new AppSettings().ScanOrder;
     Check("Scan order: barcodes by default, not batch numbers", order.SequenceEqual(["Barcode", "CustomFieldBarcode", "AlternateBarcode"]));

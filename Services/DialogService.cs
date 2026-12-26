@@ -116,6 +116,13 @@ public sealed class DialogService
         return ShowModal(dialog) == true ? dialog.Result : null;
     }
 
+    /// <summary>Add Manual Discount for one line. A zero amount takes the discount off; null on Cancel.</summary>
+    public ManualDiscountResult? ManualDiscount(InvoiceLine line, decimal? maxPercent)
+    {
+        var dialog = new ManualDiscountWindow(line, maxPercent);
+        return ShowModal(dialog) == true ? dialog.Result : null;
+    }
+
     /// <summary>Manage Document Note picker (Pick Message); the picked note's text, or null.</summary>
     public string? PickDocumentNote(StoreData store, string noteType)
     {

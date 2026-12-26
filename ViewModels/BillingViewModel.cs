@@ -798,9 +798,31 @@ public sealed class BillingViewModel : ObservableObject
         RequestEntryFocus();
     }
 
+    /// <summary>
+    /// Add Manual Discount for the selected line (tutorial D005). It takes the place of the spot discount while
+    /// Settings > Invoice > Use Only Manual Discount is on.
+    /// </summary>
+    private void AddManualDiscount()
+    {
+        if (SelectedLine is not { } line)
+        {
+            Notify("There is no item to Apply Manual Discount.");
+            return;
+        }
+        if (_dialogs.ManualDiscount(line, LoginService.SpotDiscountLimit(_store, LoginName)) is { } result)
+        {
+            line.Discount = result.Amount;
+            line.DiscountNote = result.Reason;
+            RaiseTotalsChanged();
+            SetStatus(result.Amount > 0 ? $"Manual discount {result.Amount:N2} on {line.Product.Name}." : "Manual discount cancelled.");
+        }
+        RequestEntryFocus();
+    }
+
     private void AddSpotDiscount()
     {
         if (!Allowed("Sales Invoice - Spot Discount")) return;
+        if (_store.Settings.ManualDiscount) { AddManualDiscount(); return; }
         if (!HasLines)
         {
             // HDPOS greys the tile on empty invoice; if invoked, refuse with Information (E-004).
@@ -1178,6 +1200,12 @@ public sealed class BillingViewModel : ObservableObject
             Notify("There is no item to Apply Coupon To Invoice.");
             return;
         }
+        // Tutorial D005: with manual discounts no other discount or offer can be used.
+        if (_store.Settings.ManualDiscount)
+        {
+            Notify("Use Only Manual Discount is on. Other discounts and offers cannot be used.");
+            return;
+        }
         var fields = new List<FormField> { new("Coupon Number", _coupon ?? "", required: true) };
         var form = new FieldFormWindow("Apply Coupon To Invoice", fields,
             validate: f => _store.CheckCoupon(f[0].Value, _customerInfo?.Name ?? Customer) is { Ok: false } c ? c.Message : null);
@@ -1219,6 +1247,7 @@ public sealed class BillingViewModel : ObservableObject
     /// <summary>Rebuilds the tool strip from button ids. Unknown ids are skipped.</summary>
     private void ApplyToolStrip(IEnumerable<string> ids)
     {
+        _toolButtons["spot_discount"].Caption = _store.Settings.ManualDiscount ? "Apply Manual Discount" : "Add Spot Discount";
         ToolStrip.Clear();
         foreach (var id in ids)
         {
@@ -1457,6 +1486,7 @@ public sealed class BillingViewModel : ObservableObject
         var offersBefore = _store.Settings.ShowOfferDetails;
         _dialogs.ShowSetUp(context);
         if (_store.Settings.ShowOfferDetails != offersBefore) ShowOfferDetails = !offersBefore;
+        ApplyToolStrip(ToolStrip.Select(b => b.Id).ToList());   // the settings may rename a button
         OnPropertyChanged(nameof(ShowExpressPay));
         ScreenSettingsChanged?.Invoke(this, EventArgs.Empty);
         OnPropertyChanged(nameof(Products));
