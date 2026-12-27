@@ -281,22 +281,37 @@ def icon_gear():
 
 
 def logo_round():
-    im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    """Header badge: the same outline cart as the app icon, inside the round metal ring.
+
+    The billing header slot is a 62px circle, so the square app tile is not used here.
+    The cart is drawn smaller so the handle and wheels stay inside the red disc.
+    """
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
     for i, c in enumerate(("#5E5E5E", "#C9C9C9", "#8A8A8A")):
         m = S * (0.02 + i * 0.025)
         d.ellipse((m, m, S - m, S - m), fill=rgb(c))
+
+    disc = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    shade = Image.linear_gradient("L").resize((S, S))
+    face = Image.new("RGBA", (S, S))
+    sp, fp = shade.load(), face.load()
+    for y in range(S):
+        colour = _mix((146, 5, 12), (212, 36, 43), sp[0, y] / 255.0)
+        for x in range(S):
+            fp[x, y] = colour
+    mask = Image.new("L", (S, S), 0)
     m = S * 0.10
-    d.ellipse((m, m, S - m, S - m), fill=rgb("#B11F24"))
-    d.ellipse((m + S * 0.04, m + S * 0.04, S - m - S * 0.04, S - m - S * 0.10), fill=rgb("#C4363A"))
-    w, wh = int(S * 0.035), rgb("#FFFFFF")
-    d.line((*P(0.24, 0.32), *P(0.33, 0.32), *P(0.40, 0.62), *P(0.72, 0.62)), fill=wh, width=w, joint="curve")
-    basket = [P(0.35, 0.38), P(0.78, 0.38), P(0.72, 0.56), P(0.39, 0.56)]
-    d.polygon(basket, outline=wh, width=w)
-    for x in (0.46, 0.56, 0.66):
-        d.line((*P(x, 0.38), *P(x - 0.015, 0.56)), fill=wh, width=int(w * 0.6))
-    d.line((*P(0.37, 0.47), *P(0.75, 0.47)), fill=wh, width=int(w * 0.6))
-    for x in (0.45, 0.67):
-        d.ellipse((*P(x - 0.045, 0.66), *P(x + 0.045, 0.75)), fill=wh)
+    ImageDraw.Draw(mask).ellipse((m, m, S - m, S - m), fill=255)
+    disc.paste(face, mask=mask)
+    im = Image.alpha_composite(im, disc)
+
+    # 0.64 keeps the handle tip and both wheels inside the circle at 62px.
+    cart_canvas = int(S * 0.64)
+    cart = _draw_app_cart(cart_canvas, 3)
+    x = (S - cart_canvas) // 2
+    y = (S - cart_canvas) // 2 + int(S * 0.012)
+    im.alpha_composite(cart, (x, y))
     return im
 
 

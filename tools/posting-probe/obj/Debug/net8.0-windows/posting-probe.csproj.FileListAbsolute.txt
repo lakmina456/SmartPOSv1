@@ -64,3 +64,13 @@ F:\work\SaaS\SmartPOSv1\SmartPOSv1\tools\posting-probe\obj\Debug\net8.0-windows\
 F:\work\SaaS\SmartPOSv1\SmartPOSv1\tools\posting-probe\obj\Debug\net8.0-windows\posting-probe.pdb
 F:\work\SaaS\SmartPOSv1\SmartPOSv1\tools\posting-probe\obj\Debug\net8.0-windows\posting-probe.genruntimeconfig.cache
 F:\work\SaaS\SmartPOSv1\SmartPOSv1\tools\posting-probe\obj\Debug\net8.0-windows\ref\posting-probe.dll
+C:\Users\LENOVO\AppData\Local\Temp\claude\s\453930069355\scratchpad\pp\SmartPOSv1.deps.json
+C:\Users\LENOVO\AppData\Local\Temp\claude\s\453930069355\scratchpad\pp\SmartPOSv1.runtimeconfig.json
+C:\Users\LENOVO\AppData\Local\Temp\claude\s\453930069355\scratchpad\pp\SmartPOSv1.runtimeconfig.dev.json
+C:\Users\LENOVO\AppData\Local\Temp\claude\s\453930069355\scratchpad\pp\SmartPOSv1.exe
+C:\Users\LENOVO\AppData\Local\Temp\claude\s\453930069355\scratchpad\pp\posting-probe.exe
+C:\Users\LENOVO\AppData\Local\Temp\claude\s\453930069355\scratchpad\pp\posting-probe.deps.json
+C:\Users\LENOVO\AppData\Local\Temp\claude\s\453930069355\scratchpad\pp\posting-probe.runtimeconfig.json
+C:\Users\LENOVO\AppData\Local\Temp\claude\s\453930069355\scratchpad\pp\posting-probe.runtimeconfig.dev.json
+C:\Users\LENOVO\AppData\Local\Temp\claude\s\453930069355\scratchpad\pp\posting-probe.dll
+C:\Users\LENOVO\AppData\Local\Temp\claude\s\453930069355\scratchpad\pp\posting-probe.pdb
