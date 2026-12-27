@@ -234,6 +234,8 @@ It was re-measured against `HDPOS_Investigation/screenshots/01_Main_Billing_Scre
 - The bill on screen is stored per computer as it changes (`dbo.OpenBills`) and comes back at the next start. A new way to
   save the screen's bill as a document must go through `StoreData.EndOpenBill`, which drops the stored copy in the same
   transaction; a new part of the bill must be added to `OpenBill`, `KeepOpenBillNow` and `RestoreOpenBill` (E-156).
+- Mail goes only through `Services/EmailSender.cs` (the shop's own SMTP server, Settings > Email); a mail that fails
+  never undoes the save (E-175).
 - An unfinished feature keeps its button and reports "not built yet" in the status text. Do not hide it.
 
 ## 7. Verification

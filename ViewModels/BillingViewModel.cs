@@ -1677,6 +1677,7 @@ public sealed class BillingViewModel : ObservableObject
         var change = !asked ? "" : returnable > 0 ? $" Received {received:N2}, change {returnable:N2}." : $" Received {received:N2}.";
         SetStatus($"Invoice {invoice.Number} saved: {invoice.Total:N2} {mode.ToLowerInvariant()}.{change}{(printed ? " Sent to the printer." : "")}");
         InvoiceSaved?.Invoke(this, EventArgs.Empty);
+        EmailInvoice(invoice, invoice.CustomerEmail);
         RequestEntryFocus();
     }
 
@@ -1726,9 +1727,17 @@ public sealed class BillingViewModel : ObservableObject
                 SetStatus($"Invoice {invoice.Number} saved: {invoice.Total:N2} ({invoice.PaymentMode}).{change}" +
                           (printed ? " Sent to the printer." : result.Print ? " It was not printed." : ""));
                 InvoiceSaved?.Invoke(this, EventArgs.Empty);
+                EmailInvoice(invoice, result.EmailTo);
             }
         }
         RequestEntryFocus();
+    }
+
+    /// <summary>Mails the saved invoice if Invoice Settings ask for it; the till goes on while it is sent.</summary>
+    private async void EmailInvoice(SavedInvoice invoice, string customerEmail)
+    {
+        if (await EmailSender.SendInvoiceAsync(_store, invoice, customerEmail) is { } error)
+            _dialogs.Info("Error", $"Invoice {invoice.Number} was saved, but its email was not sent. Check the email settings.\n{error}");
     }
 
     /// <summary>Prints the invoice as many times as Invoice Settings > Number of invoices to print (0169) says.</summary>

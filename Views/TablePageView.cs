@@ -303,6 +303,7 @@ public class TablePageView : RecordManagerView
     private static string ValueOf(SetUpRecord record, TableColumn c) => c.Edit switch
     {
         DetailKind.Check => record.Flag(c.Key).ToString(),
+        DetailKind.Password => "", // never shown back; left empty keeps the one saved
         DetailKind.Date => DetailField.DateText(record.Date(c.Key)),
         DetailKind.Number => record.Raw(c.Key) is null ? "" : record.Number(c.Key).ToString("0.##"),
         _ => record.Text(c.Key),
@@ -313,6 +314,11 @@ public class TablePageView : RecordManagerView
         foreach (var c in Spec.Columns.Where(c => c.Edit is not null && !c.ReadOnly))
         {
             var field = form[c.Key];
+            if (c.Edit == DetailKind.Password)
+            {
+                if (field.Value.Length > 0) EmailSender.SetPassword(target, field.Value);
+                continue;
+            }
             target[c.Key] = c.Edit switch
             {
                 DetailKind.Check => (object)field.IsChecked,

@@ -132,7 +132,7 @@
                 <TextBlock Grid.Row="1" Grid.Column="4" Text="Customer Email :" Style="{StaticResource BoxLabel}"/>
                 <TextBox Grid.Row="1" Grid.Column="5" Style="{StaticResource FormBox}" Text="{Binding CustomerEmail}"/>
                 <CheckBox Grid.Row="1" Grid.Column="6" Grid.ColumnSpan="2" Content="Send email to Customer" VerticalAlignment="Center"
-                          Margin="6,0,0,0" IsChecked="{Binding SendEmail}"/>
+                          Margin="6,0,0,0" IsChecked="{Binding SendEmail}" IsEnabled="{Binding CanSendEmail}"/>
                 <TextBlock Grid.Row="2" Grid.Column="4" Text="Customer Mobile Number :" Style="{StaticResource BoxLabel}"/>
                 <TextBox Grid.Row="2" Grid.Column="5" Style="{StaticResource FormBox}" Text="{Binding CustomerMobile}"/>
                 <CheckBox Grid.Row="2" Grid.Column="6" Grid.ColumnSpan="2" Content="Send sms to Customer" VerticalAlignment="Center"

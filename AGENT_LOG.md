@@ -32,11 +32,12 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-27, E-174.
+Last updated: 2026-12-27, E-175.
 
 - **Edit Sales Invoice (E-158):** save an edited bill only through `StoreData.ReplaceInvoice`. A new action that saves the screen bill must call `RefusedWhileEditing` or handle `Editing`.
 - **Bill of material (E-168):** stock of components moves only through `StoreData.RecordMakeBreak` and `CancelMakeBreak`.
 - **Wave-1 rows:** being checked one by one since E-157; see the entries.
+- **Email (E-175):** invoices are mailed by `Services/EmailSender.cs`; D2-205 is BUILT_UNPROVEN (no real mail provider tried). The user put the other 7 open wave-1 rows aside for now.
 - **Advance Booking (E-174):** change bookings only through `Services/StoreData.Bookings.cs`; a bill with a booking is finished by Pay Now only.
 
 - **Unsaved bill (E-156):** stored per computer and restored at start. Save a screen bill only through `StoreData.EndOpenBill`.
@@ -291,6 +292,26 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-175  2026-12-27  Claude Code (Sonnet 5.6)  Email every invoice (D2-205)
+- **User decisions:** of the 8 open wave-1 rows build only D2-205 now; the others stay open. The original may be
+  started for a read-only comparison (next step, not part of this entry).
+- **Done:** Settings > Email has a third row "Sales Invoice Email" (added on first use). Edit Email Setting: SMTP
+  server, port, SSL, user, password, subject, Cc, Bcc. Send Test Email and Clear now work. With Settings > Invoice >
+  "Email Invoice to Customer" on, a sale saved by Express Pay or Pay Now is mailed with the invoice as a PDF: to the
+  customer (Pay Now's "Send email to Customer", greyed out when the setting is off) and to Cc / Bcc; without a
+  customer only when "Always Send Email" is on. A failed send opens an Error box; the invoice stays saved.
+  New: `Services/EmailSender.cs`, `Services/ImagePdf.cs` (pages drawn as pictures into a PDF, no printer needed).
+  The password is encrypted with DPAPI per computer (`Password.<computer>`), never shown back.
+- **Checked:** build 0 errors / 0 warnings. A scratch program with the in-memory store against a fake SMTP server on
+  127.0.0.1: off, no settings, no customer, two customers, always send, bad address, server down, password not
+  stored in plain text; the PDF read back. In the app on a database copy: edited the row, Send Test Email, an
+  Express Pay sale (mail to Cc), a Pay Now sale with a typed address (mail to customer and Cc). Copy dropped,
+  connection.json back on "SmartPOS".
+- **NOT checked:** a real mail provider (SSL, login, Gmail); the Clear tile; the greyed Pay Now box with the setting
+  off; the Error box after a real sale; returns, bookings and estimates send nothing. Port 465 (implicit SSL) is not
+  supported by .NET's SmtpClient; use 587. Pay Now does not put the cursor in Amount Received when it opens (not
+  compared with the original, not changed).
 
 ### E-174  2026-12-27  Claude Code (Sonnet 5.6)  Advance Booking
 - **Goal:** wave-1 rows D2-193 and D2-200 (tutorials D265, D230, D397, D490).

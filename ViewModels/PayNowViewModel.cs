@@ -14,7 +14,7 @@ public sealed record TaxDetailLine(string Name, decimal Amount)
 /// <summary>What the cashier chose in Pay Now; the billing screen saves the invoice from it.</summary>
 public sealed record PayNowResult(
     IReadOnlyList<InvoicePayment> Tenders, decimal Returnable, bool ReturnableAsAdvance, string Note, bool Delivered, bool Print,
-    SalesCharges Charges);
+    SalesCharges Charges, string EmailTo);
 
 /// <summary>
 /// Pay Now (F8) from the billing screen: 05_Test_Sale_Workflow/0034 (open), 0035-0043 (tabs), 0044 (cash 500 entered).
@@ -45,6 +45,7 @@ public sealed class PayNowViewModel : ObservableObject
         _dialogs = dialogs;
         _customerEmail = billing.CustomerInfo?.Email ?? "";
         _customerMobile = billing.CustomerInfo?.Mobile ?? "";
+        _sendEmail = store.Settings.EmailInvoice && _customerEmail.Length > 0;
         Payment.Customer = billing.CustomerInfo;
         Payment.GiftCardLookup = number => _store.CheckGiftCard(number) is var c ? (c.Ok, c.Message, c.Balance) : default;
         Payment.AvailableCredit = AvailableCreditLimit;
@@ -164,6 +165,8 @@ public sealed class PayNowViewModel : ObservableObject
     public string SalesExecutive { get => _billing.SalesExecutive; set => _billing.SalesExecutive = value; }
     public string CustomerEmail { get => _customerEmail; set => SetProperty(ref _customerEmail, value); }
     public string CustomerMobile { get => _customerMobile; set => SetProperty(ref _customerMobile, value); }
+    /// <summary>Invoice Settings, "Email Invoice to Customer".</summary>
+    public bool CanSendEmail => _store.Settings.EmailInvoice;
     public bool SendEmail { get => _sendEmail; set => SetProperty(ref _sendEmail, value); }
 
     /// <summary>Credit limit less what the customer already owes. 0 for a walk-in customer (0034 shows 0.00).</summary>
@@ -344,7 +347,8 @@ public sealed class PayNowViewModel : ObservableObject
         var tenders = Payment.BuildTenders(DateTime.Now);
         if (BookingPaid > 0) tenders = [.. tenders, new InvoicePayment(DateTime.Now, BookingPaid, StoreData.AdvanceBookingMode)];
         Result = new PayNowResult(tenders, Payment.ReturnableBalance,
-            SaveReturnableAsAdvance && Payment.ReturnableBalance > 0, Note, GoodsDelivered, print, Charges);
+            SaveReturnableAsAdvance && Payment.ReturnableBalance > 0, Note, GoodsDelivered, print, Charges,
+            SendEmail ? CustomerEmail : "");
         return true;
     }
 
@@ -356,6 +360,7 @@ public sealed class PayNowViewModel : ObservableObject
         _billing.ApplyCustomer(picked);
         CustomerEmail = picked.Email;
         CustomerMobile = picked.Mobile;
+        SendEmail = _store.Settings.EmailInvoice && picked.Email.Length > 0;
         Payment.Customer = picked;
         Payment.AvailableCredit = AvailableCreditLimit;
         RefreshTotals();

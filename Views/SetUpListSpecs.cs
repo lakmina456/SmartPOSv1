@@ -553,15 +553,30 @@ public static class SetUpListSpecs
     /// <summary>Email Setting Manager (0187).</summary>
     public static TablePageSpec EmailSettings()
     {
-        var s = new TablePageSpec("email_settings", "Email Setting Manager", "Email Setting");
+        var s = new TablePageSpec("email_settings", "Email Setting Manager", "Email Setting")
+        {
+            Source = store => { EmailSender.InvoiceSetting(store); return store.Table("email_settings"); },
+        };
         s.Tile("sim_edit", "Edit Email Setting", TileAction.Edit, true).Tile("sim_view", "View Email Setting (Enter)", TileAction.View, true).Gap()
-            .Tile("sim_cancel", "Clear Email Setting", needsRow: true, run: (_, r) => { r!["FromEmail"] = ""; r["SmtpServer"] = ""; })
-            .Tile("cu_mail_check", "Send Test Email", needsRow: true, run: (v, r) =>
-                MessageWindow.ShowInfo(v.Owner, "Email Setting", r!.Text("FromEmail").Length == 0 ? "Enter the From Email first." : "Sending email is not built yet."))
+            .Tile("sim_cancel", "Clear Email Setting", needsRow: true, run: (v, r) =>
+            {
+                var cleared = r!.Clone();
+                cleared["FromEmail"] = ""; cleared["SmtpServer"] = ""; cleared["UserName"] = ""; cleared["Cc"] = ""; cleared["Bcc"] = "";
+                EmailSender.SetPassword(cleared, "");
+                v.Save(r, cleared, isNew: false);
+            })
+            .Tile("cu_mail_check", "Send Test Email", needsRow: true, run: async (v, r) =>
+            {
+                var error = await EmailSender.SendTestAsync(r!);
+                MessageWindow.ShowInfo(v.Owner, "Email Setting",
+                    error is null ? $"A test email was sent to {r!.Text("FromEmail")}." : $"The test email was not sent. {error}");
+            })
             .Tile("cu_mail", "Email Templates");
         s.Col("Mail Type", "MailType", readOnly: true).Col("From Email", "FromEmail").Col("From Name", "FromName")
+            .Field("Using Gmail Account", "UseGmail", DetailKind.Check, false)
             .Field("SMTP Server", "SmtpServer").Field("Port", "Port", DetailKind.Number, 587m).Field("Use SSL", "UseSsl", DetailKind.Check, true)
-            .Field("Password", "Password", DetailKind.Password);
+            .Field("User Name", "UserName").Field("Password", "Password", DetailKind.Password)
+            .Field("Subject", "Subject").Field("Email Cc", "Cc").Field("Email Bcc", "Bcc");
         return s;
     }
 
