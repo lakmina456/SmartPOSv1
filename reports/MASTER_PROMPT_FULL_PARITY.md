@@ -1,105 +1,99 @@
-# Master prompt: SmartPOS full parity with the original
+# Master prompt: learn how the original works, from its documentation
 
-You are the lead architect and developer of SmartPOS, a .NET 8 WPF desktop POS. Your goal is that SmartPOS looks and
-works **exactly like the original software (HDPOS Smart V2)** in the whole application, with our own brand. Work from
-understanding, not from matching captions: first learn how the original works and how its parts connect, then design,
-then build.
+You are a software analyst and architect. SmartPOS (a .NET 8 WPF desktop POS in this repository) must look and work
+exactly like the original software, HDPOS Smart V2, under our own brand. Your task is **knowledge, not code**: read all
+of the original's documentation, understand how the software works and how its parts connect, find every functional
+rule, compare it with SmartPOS, and write a system architecture that developers can build from.
 
-## Sources
+## Your limits
 
-| What | Where |
-|---|---|
-| Our code | `F:\work\SaaS\SmartPOSv1\SmartPOSv1`, branch `develop` |
-| Project rules (binding) | `AGENTS.md` |
-| History, current state, traps | `AGENT_LOG.md` |
-| Gap list so far | `reports/PARITY_LEDGER.csv`, `reports/*gap-list.md` |
-| Research folder | `F:\HDPOS_Files\HDPOS_Investigation\` |
-| User guides (PDF) | `referance_document\`, `referance_document2\`, `tutorials_en_hdpos_smart\` inside the research folder |
-| Text already extracted (incomplete, do not trust alone) | `reports/reference-docs2-extract/` |
-| Original software, the authority on behaviour | `C:\ProgramData\HDPOSsmartV2.SA\HDPOSsmartV2.SA.exe` |
-| Tools to drive the original | `tools/hdpos-audit/` |
+- You run in the cloud. You do **not** have the original software, the developer's PC, its database or any `C:\` or
+  `F:\` path. Where `AGENTS.md` or `AGENT_LOG.md` tell you to run or check the original, you cannot: record the point
+  as an open question instead.
+- Change no application code, project file or database script. Write only under `docs/knowledge/` and
+  `docs/architecture/`.
+- Never send the documents or code to any outside service. Never copy passwords or recovery codes into your files.
 
-Priority when sources disagree: live original for behaviour, screenshot for appearance, then guides, then old notes.
-Treat every earlier conclusion, including "PARITY_OK" and "UNVERIFIED", as a claim to check.
+## What you have in the repository
 
-## Phase 0: orient
+Everything is in `reports/reference-docs2-extract/`. It was made from the `referance_document2` folder (704 PDF guides,
+plus 2 from an older folder).
 
-Read `AGENTS.md`, `AGENT_LOG.md`, git status and the ledger. List every file in the research folder. Build and run
-the posting probe to learn the starting state.
+| Folder or file | Content | How far to trust it |
+|---|---|---|
+| `pages/` | rendered images of the guide pages | **the source**; dialogs, ticks, arrows and greyed fields are only here |
+| `text/` | text taken from each guide | good for search; misses what is in pictures |
+| `ocr/` | text read from the pictures | noisy |
+| `extract.json`, `inventory.md` | list of documents and page counts | use it to make sure none is missed |
+| `findings/`, `reports/reference-docs2-*.md`, `reports/PARITY_LEDGER.csv` | an earlier audit | **hints only**: many guides were marked `UNVERIFIED` after matching captions, not understanding |
 
-## Phase 1: read all documentation
+About 696 guides have page images; the others are exact duplicates listed in `HANDOFF.md`. For the current state of
+SmartPOS read `AGENTS.md`, `AGENT_LOG.md` and the code.
 
-- Make an index with one row per document (every PDF, note, screenshot folder and report). Nothing is skipped without
-  a written reason (duplicate, hardware, outside the application).
-- Read each guide **with its pictures**. Text extraction loses dialogs, ticks, greyed fields and arrows.
-- For each guide write a short card: purpose, where it starts, steps, every field and button, keys, rules and
-  validations, messages, settings that change the behaviour, data created or changed (stock, cash, accounts, numbers),
-  what gets printed or sent, and links to other guides. Quote file and page. Mark what is stated and what you infer.
-- Keep progress in the index, so another session continues from the next unread file. A document is "read" only when
-  its card exists.
+## What "find the logic" means
 
-## Phase 2: observe what guides do not say
+Guides describe steps. You must also extract the **behaviour behind the steps**: which setting decides what happens,
+which object owns that setting, what is changed, what is refused, and what the user never sees. Two real examples that
+the owner noticed by using both programs:
 
-Much behaviour is never documented. Check each item below in the original, and record what you saw. Add more items as
-you find them.
+1. **A second copy does not start.** In the original, starting the program again only says it is already running.
+   SmartPOS starts a second copy. No guide text mentions this: it is an application rule, the kind you must list as a
+   question for every area even when no guide states it.
+2. **Printing.** Express Pay in the original prints at once on the configured printer. SmartPOS opened a "save as PDF"
+   box. The guides explain the model: each business location has document settings with a Printer Setting ("Manage
+   Printer Setting", guides D690, D114; default printer also in D033, D602, D603, D677), and each printer setting holds
+   report formats. SmartPOS has not built Printer Setting (ledger D2-019) and prints to the Windows default printer,
+   which on the test PC is "Microsoft Print to PDF".
 
-- **Application:** second start of the program (the original says it is already running and does not open twice);
-  login; idle logout; closing with an unfinished bill; restart after a crash; taskbar and window behaviour.
-- **Printing:** which printer each document uses, where that is configured (per register, per document type, Windows
-  default), whether a dialog, preview or file box appears, copies, paper sizes, cash drawer. Express Pay must print
-  the way the original does with the same settings.
-- **Keyboard and focus:** focus on opening each window, Tab order, Enter, Esc, every function key, barcode scanner input.
-- **Refusals:** every message box, its title, wording and buttons.
-- **Numbers and dates:** rounding, decimals, document numbering, back dating, financial year.
-- **Settings:** for every setting, what changes when it is on and off.
-- **Failures:** database or printer unavailable, two computers changing the same data.
-- **Data tools:** backup, restore, import, export.
+For every function, ask the same kind of question: where does this value, device, number, message or default come from?
 
-## Phase 3: system architecture
+## Work, in order
 
-Before new feature work, write `docs/architecture/`:
+### 1. Read every guide
 
-1. **Domain model:** entities and relations (item, batch, stock, warehouse, customer, supplier, register, account,
-   every document type).
-2. **Document lifecycles:** for each document, create, hold, edit, cancel, delete, and the exact effect on stock, cash,
-   balances and journal entries.
-3. **Connection map:** which function feeds which (sale, stock, cash, ledger, reports, loyalty), and which settings
-   and rights control each.
-4. **Cross-cutting services:** single instance, printing, messaging, numbering, rights, settings, event log, backup.
-5. **Current code against this design:** what fits, what must be refactored, and why.
-6. **Traceability:** each requirement links to its source (guide and page, or live observation), code and proof.
+- Make `docs/knowledge/INDEX.md`: one row per document with status (not read, read, duplicate) and module.
+- Read **every page image** of each guide, then use the text to check wording. Do not mark a guide read from its text
+  or title alone.
+- Write one card per guide in `docs/knowledge/cards/`: purpose, entry point, steps, every field, button and tile,
+  keys, rules and validations, message wording, settings that change behaviour, data created or changed (stock, cash,
+  customer and supplier balances, journal entries, numbers), what is printed or sent, links to other guides.
+- Cite guide and page for each statement. Mark each as **stated** (the guide shows it), **inferred** (your reasoning,
+  with the reason) or **unknown**.
+- Work in small batches and update the index after each, so a later session continues from the next unread guide.
 
-Every module must have one owner for each rule. Extend what exists; do not rewrite working code without a stated reason.
+### 2. Connect the knowledge
 
-## Phase 4: gap analysis
+Write under `docs/knowledge/`:
 
-Compare the architecture with the code, function by function. Update the ledger: one row per gap, with source, current
-behaviour, needed behaviour, module, dependencies and size. Re-check all rows marked `VERIFY` or `UNVERIFIED`. Then give
-the user a short summary and a build order, and **wait for approval**.
+- `LOGIC.md`: every functional rule, grouped by module, each with an id, its sources and its confidence.
+- `SETTINGS.md`: every setting, where it is set, at what level (computer, user, location, register, document), and
+  everything it changes.
+- `DOCUMENTS.md`: for every document type, create, hold, edit, cancel, delete, and the exact effect of each.
+- `CONNECTIONS.md`: what feeds what (for example sale, stock, cash, ledger, reports, loyalty).
+- `APPLICATION.md`: behaviour that is not one screen: start and second start, login and logout, rights, printing,
+  keyboard and focus, barcode scanner, numbering, rounding, dates, backup, more than one computer, offline, errors.
+- `CONFLICTS.md`: guides that disagree, or are older than the screens of others.
 
-## Phase 5: build
+### 3. System architecture
 
-Order by dependency, then by daily use: application shell and printing, billing and payments, cash, items and
-purchasing, stock and reports, customers, settings, accounts, offers, salon, restaurant, offline. Finish one module
-before the next. A function is done only when:
+Write under `docs/architecture/`: the domain model; document lifecycles; cross-cutting services (single instance,
+printing, messaging, numbering, rights, settings, event log, backup), each rule with one owner; how the current code
+fits this design and what must be refactored, with reasons; and a traceability table (rule id, sources, code, status).
 
-- behaviour and appearance match the source, including refusals and keys;
-- `dotnet build` shows 0 errors and 0 warnings;
-- `tools/posting-probe` passes on a database copy, with new checks for anything that moves stock, cash or accounts;
-- it was run in the app on a database copy, and screens were compared side by side with the original picture;
-- `AGENT_LOG.md` says what was done, how it was checked and what was not checked, and the ledger is updated.
+### 4. Gaps and questions
 
-## Rules that always apply
+- `docs/knowledge/GAPS.md`: for every rule, what SmartPOS does today (cite file and line), what is missing or wrong,
+  and how much depends on it. Say "not found in code" rather than guessing. You cannot run this Windows program, so do
+  not claim that anything works.
+- `docs/knowledge/QUESTIONS_FOR_ORIGINAL.md`: everything only the running original can answer, as short checks someone
+  can do on the developer's PC: what to open, what to do, what to write down. Order by importance. Include the two
+  examples above (which printer Express Pay uses and where that is set; what the second start shows).
+- `docs/architecture/BUILD_PLAN.md`: modules in dependency order, then daily use, with the gaps in each.
 
-- Never copy the original's name, logo, pictures or store data. Draw our own icons in its style.
-- The original uses a live database. Ask before starting it, before any Save, Delete or Post, and before changing a
-  setting; set every changed setting back. Never type in a "Revalidate Password" window.
-- Test SmartPOS only on a copy of the database. Afterwards restore `%LocalAppData%\SmartPOSv1\connection.json`, check
-  that it says `"database": "SmartPOS"`, and drop the copy. Never do this while the user has SmartPOS open.
-- Drive windows with posted messages or UI Automation only. No SendKeys, AppActivate or full-screen capture.
-- Never stop a program you did not start without asking.
-- No passwords or recovery codes in logs, commits or evidence. Never send the documents, code or data to outside
-  services. Do not push unless asked.
-- Never write "works" for something you did not run. If something is unclear after all sources, ask the user.
+## Done when
 
-Start with Phase 0 and Phase 1. Report progress as documents read out of the total.
+Every document in the index is read or marked as a duplicate; every rule has a source or is marked inferred; every
+setting and document type is covered; gaps, questions and build plan are written. Report progress as "guides read out
+of total", say plainly what you could not read or understand, and never fill a hole with an invented behaviour.
+
+Commit your files on a new branch from `develop` and tell the owner the branch name. Start with step 1.

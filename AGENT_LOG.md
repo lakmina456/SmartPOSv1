@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-27, E-184.
+Last updated: 2026-12-27, E-185.
 
 - **App icon (E-180, E-181):** regenerate the EXE icon with `python -I Assets/Toolbar/make_icons.py app`. The mark is a
   red tile and a white outline cart, handle on the right. Sizes 16–32 are painted on the pixel grid; 40 and up use the
@@ -305,6 +305,13 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-185  2026-12-27  Claude Code (Sonnet 5.6)  Master prompt rewritten for a cloud AI (knowledge only)
+- `reports/MASTER_PROMPT_FULL_PARITY.md` now asks a cloud AI, with no original app, to read the guides in
+  `reports/reference-docs2-extract/` (696 with page images) and write `docs/knowledge/` and `docs/architecture/`,
+  with no code changes. The earlier version is in commit abcdbc9e.
+- Confirmed in code: `DialogService.PrintInvoice` prints to the Windows default printer and Printer Setting is not
+  built (D2-019). Not checked: how the original picks the Express Pay printer.
 
 ### E-184  2026-12-27  Claude Code (Sonnet 5.6)  Master prompt for full parity
 - Wrote `reports/MASTER_PROMPT_FULL_PARITY.md` at the user's request. No code changed.
