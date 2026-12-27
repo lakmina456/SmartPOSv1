@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-27, E-182.
+Last updated: 2026-12-27, E-183.
 
 - **App icon (E-180, E-181):** regenerate the EXE icon with `python -I Assets/Toolbar/make_icons.py app`. The mark is a
   red tile and a white outline cart, handle on the right. Sizes 16–32 are painted on the pixel grid; 40 and up use the
@@ -305,6 +305,11 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-183  2026-12-27  Claude Code (Sonnet 5.6)  Bank transfer rows read (follow-up to E-182)
+- On the copy, after the on-screen save: SP-TD00001, no to-register, bank 1000234567, cash 1,000.00, card 1,280.50,
+  drawer 4,650.00, 4 account entries 2,280.50 debit = credit, no card slips left. Only the Transfer Cash list and its
+  Delete tile remain unchecked on screen.
 
 ### E-182  2026-12-27  Claude Code (Sonnet 5.6)  Daily screens run; Cash Transfer to a bank built
 - **Run on a database copy:** sale (Pay Now 149), GRN of 5, Composite Sales Return for cash, Manage Stock and Manage
