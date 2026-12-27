@@ -64,3 +64,34 @@ Printer Manager, Format And Printer Setting dialog, Code Format window, File Set
 - The window shows a CP number but the guide says a Cash Transfer is created: which documents and entries are made?
 
 **Q23 Two offers on one item.** Make two offers apply to the same line: which wins, and does preference weightage add them?
+
+## Answers recorded from the live original
+
+Evidence folder: `F:\HDPOS_Files\HDPOS_Investigation\live_parity\STEP0\`. Window-targeted posted messages only (`tools/hdpos-audit`).
+
+**Q1 Second start: ANSWERED in part (2026-12-27, same Windows user, window open at billing).**
+- Starting the exe again does not open a second window and does not bring the first forward. A new process shows a small
+  box with no title text: **"HDPOSsmartV2.SA is already running"** and one **OK** button, then it ends
+  (`Q1_02_second_start_window.png`). The first copy stayed at billing, untouched. Note: no full stop in the text.
+- Not tested: a different Windows user, the first copy minimised to the tray, and whether the lock is per PC, per user or per
+  database. SmartPOS wording "SmartPOS is already running." (owner's choice) keeps the full stop; the original has none.
+
+**Screens captured (read-only, nothing saved):**
+- Business Locations > View: `bl_view.png`; Edit: `bl_edit.png`. Document Settings has Invoice Printer Settings,
+  Printer / SMS / Email / Email Template Setting pickers ("..."), Additional Receipt Settings, Move Stock Setting, File Setting.
+- Additional Receipts Printer Manager (button "Additional Receipt Printers"): `bl_addl_receipt_printers.png`. Filters Active /
+  Inactive / Show All; columns Name, Is Active, Print Format, Printer Name, Print Count, Is Printed With Invoice, Is Printed
+  With Estimate; one tile "View Printer"; empty in the live data.
+- Manage Printer Setting (Printer Setting "..." in Edit Business Location): `bl_printer_setting_picker.png`. Left list: 3
+  settings (two system, Is System = Yes, one for the shop). Right list: Document Type / Report Format per setting, 15 rows
+  per page, "Next Page" link. Tiles left: add, edit, delete, clone, show all locations; right: Edit Report Format, Copy Selected
+  To, Copy All To, Clear Report Format, Reset Selected To Factory, Reset All To Factory.
+- Edit Report Format with a system setting selected: box "You cannot modify report format in System Printer Setting. Do you
+  want to create new setting for current business location ?" Yes / No (I pressed No). With the shop's own setting: small
+  window "Edit Report Format", Document Type (read-only), Report Format with "..." (Report Navigator), Update / Cancel
+  (`bl_edit_report_format_267014.png`).
+- Code Format and the Settings > Printer page were already captured in `screenshots/19_Settings_Deep` (10_Code_Format, 02_Printer).
+- Not found in this pass: a window titled "Format And Printer Setting" (it probably opens from Settings > Invoice or a print
+  action) and the File Setting window (it is the File Setting group inside Edit Business Location, no separate window seen).
+
+**Still open, each needs a save or a sale in the live database (ask the owner first):** Q2 to Q23.

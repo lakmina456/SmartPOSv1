@@ -1,4 +1,4 @@
-# AGENT_LOG.md: shared handoff log for every AI agent
+﻿# AGENT_LOG.md: shared handoff log for every AI agent
 
 This file is the memory of the project. Several AI agents (Claude Code, Cursor, others) work on SmartPOS
 one after another, and none of them remembers the last session. **Read this file before you change anything.
@@ -320,6 +320,20 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-193  2026-12-27  Claude Code (Sonnet 5.6)  Step 0 started: checks on the live original
+- **Done:** started the original (Continue Trial; 13 days left, key ends 08 Jan 2027). Q1: a second start shows a title-less box
+  "HDPOSsmartV2.SA is already running" with OK (no full stop) and ends; the first copy is untouched. Captured, read-only:
+  Set-Up hub pages 1, 3, 4, Settings hub, Business Locations list, View / Edit Business Location, Additional Receipts Printer
+  Manager, Manage Printer Setting, Edit Report Format (system setting refusal box and the editable window).
+  Answers and paths: `docs/knowledge/QUESTIONS_FOR_ORIGINAL.md` (end of file). Created `docs/architecture/BUILD_PROGRESS.md`.
+- **Checked:** live, with posted messages only. A wrong click opened "Enter License Key" once; I closed it with Esc, nothing entered.
+  Nothing was saved: Cancel on Edit Business Location, No on the system-setting box, Cancel on Manage Printer Setting.
+- **NOT checked:** Q1 with another Windows user or a tray copy; Q2 to Q23 (live sale or save needed); "Format And Printer
+  Setting" window; no SmartPOS code changed, no build run. The original is left running at billing (pid 54188).
+  Open window Set-Up > Business Locations was not closed: see next line.
+- **Next:** owner approves which live sales/saves are allowed (start with Q2 Express Pay, Q7 round off, Q11 reorder), then
+  continue Step 0, or says Step 0 is enough and F1 starts.
 
 ### E-192  2026-12-27  Claude Code (Sonnet 5.6)  Build prompt
 - **Done:** `reports/MASTER_PROMPT_BUILD.md` (one part per session); second start shows "SmartPOS is already running."
