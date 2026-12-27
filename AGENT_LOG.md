@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-27, E-183.
+Last updated: 2026-12-27, E-184.
 
 - **App icon (E-180, E-181):** regenerate the EXE icon with `python -I Assets/Toolbar/make_icons.py app`. The mark is a
   red tile and a white outline cart, handle on the right. Sizes 16–32 are painted on the pixel grid; 40 and up use the
@@ -305,6 +305,13 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-184  2026-12-27  Claude Code (Sonnet 5.6)  Master prompt for full parity
+- Wrote `reports/MASTER_PROMPT_FULL_PARITY.md` at the user's request. No code changed.
+- Seen while checking their examples (not tested against the original): SmartPOS lets a second copy start (the mutex
+  in `App.xaml.cs` only decides which copy keeps the unsaved bill); this PC's Windows default printer is "Microsoft
+  Print to PDF", so which printer the original uses for Express Pay still has to be checked. About 263 guides are
+  `UNVERIFIED` in `reference-docs2-full-gap-list.md` and have no ledger row.
 
 ### E-183  2026-12-27  Claude Code (Sonnet 5.6)  Bank transfer rows read (follow-up to E-182)
 - On the copy, after the on-screen save: SP-TD00001, no to-register, bank 1000234567, cash 1,000.00, card 1,280.50,
