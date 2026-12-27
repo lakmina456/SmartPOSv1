@@ -42,7 +42,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-27, E-187.
+Last updated: 2026-12-27, E-188.
+
+- **Two computers on one database lose data (E-188, KNOW-02 / KNOW-03, read in code, not run).** Treat as one computer only until fixed.
 
 - **App icon (E-180, E-181):** regenerate the EXE icon with `python -I Assets/Toolbar/make_icons.py app`. The mark is a
   red tile and a white outline cart, handle on the right. Sizes 16–32 are painted on the pixel grid; 40 and up use the
@@ -316,6 +318,18 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-188  2026-12-27  Claude Code (Sonnet 5.6)  Planning pass 1: ledger joined with the knowledge
+- **Goal:** `reports/MASTER_PROMPT_PLAN.md`, plan only.
+- **Done:** `docs/architecture/CROSSWALK.csv` and `PLAN_PROGRESS.md`; `tools/parity/crosswalk.py` and its map; `ledger.py add`
+  marks KNOW-* rows as source `knowledge`; new and corrected ledger rows (see PLAN_PROGRESS.md). No application code changed.
+- **Found (read in code, NOT run):** `InvoiceRepository.UpsertSalesInvoiceAsync` deletes by number then inserts, and the next
+  number is kept in memory, so a second computer on one database can erase an invoice (KNOW-02). Stock is saved as an
+  absolute value (KNOW-03). Service items move stock (KNOW-04).
+- **Checked:** crosswalk script runs with 0 problems; D366 p5 and D511 p2 page images opened. NOT checked: the title
+  matches against guide pages; no build, no run, original not started.
+- **Left over / next:** Pass 2 (day stories).
+- **Note:** E-187 was written inside the entry template's code block above; it is left where it is.
 
 ### E-186  2026-12-27  Claude Code (Sonnet 5.6)  Knowledge pack about the original
 - Added `docs/knowledge/START_HERE.md` and `SOURCES.csv` (706 guides: 696 with page images, 55 with crops, 650 with a

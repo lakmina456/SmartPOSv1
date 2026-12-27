@@ -15,6 +15,7 @@ Sources (see tools/parity/README.md):
   TILE-*   Set-Up tile names from the behaviour-map deep pass, re-checked against today's source
   OLD-*    "Still different / guessed" bullets of the older reports/*-gap-list.md files
   CODE-*   every "not built" message, NotBuilt click handler and NotBuilt Set-Up tile in today's source
+  KNOW-*   a rule or risk found by joining the knowledge pack with the ledger (added with `add`, see CROSSWALK.csv)
 
 A rebuild keeps what `set` wrote (status, proof, depends_on, notes on rows marked manual = 1).
 A CODE row whose message has left the source becomes BUILT_UNPROVEN; any other row whose source is gone
@@ -412,7 +413,7 @@ def main(argv: list[str]) -> None:
         rid, module, title = argv[2], argv[3], argv[4]
         if rid in rows:
             sys.exit(f"row {rid} exists; use set")
-        r = row(id=rid, source="live", module=module, title=clean(title), status="OPEN")
+        r = row(id=rid, source="knowledge" if rid.startswith("KNOW-") else "live", module=module, title=clean(title), status="OPEN")
         r["manual"] = "1"
         args = argv[5:]
         for flag, col in (("--original", "evidence"), ("--smartpos", "smartpos"), ("--note", "notes"),

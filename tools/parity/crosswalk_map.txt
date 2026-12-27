@@ -1,0 +1,620 @@
+# Hand-made join for ledger rows whose source cites no guide (docs2 rows cite their own). Read by crosswalk.py.
+# Matched by the row title against the guide card titles. NOT checked against the guide page images.
+#
+#   @source:module  MODULE  codefile[,codefile]   default module and code files for a group of rows
+#   rowid           guides | -                     guides (numbers without D) for one row
+#   rowid           note | screen                  not a behaviour | layout only, the screenshot is the source
+
+@docs1:Items                       A_MASTERS
+@docs1:Stock                       E_STOCK
+@docs1:Customers                   A_MASTERS
+@docs1:Offers                      A_MASTERS
+@docs1:Reports                     J_REPORTS
+@docs1:Set-Up                      OTHER         Views/SetUpWindow.xaml.cs
+@docs1:Accounts                    H_ACCOUNTS
+@docs1:Settings-adjacent           I_SETTINGS    Views/SettingsForms.cs
+@docs1:Help                        RIGHTS        Views/LoginWindow.cs
+DOC-044 27,236,250,261
+DOC-052 469,470,638
+DOC-057 49,140
+DOC-058 344,345,346
+DOC-060 420,449,577
+DOC-061 445,447,561
+DOC-065 298,367,49
+DOC-070 160,244,391,379,607,439
+DOC-072 702,698,699
+
+@behaviour_map:                    C_SALE
+BM-1 179
+BM-2 376
+BM-3 376
+BM-4 353
+BM-5 375
+BM-6 637
+BM-7 251
+BM-8 353,593
+BM-9 544
+BM-10 542
+BM-11 373
+BM-12 373,141
+BM-13 530,526
+BM-14 28,161,587
+
+@setup_tiles:Access Requests       RIGHTS        Views/SetUpListSpecs.cs
+@setup_tiles:Access Rights         RIGHTS        Views/AccessRightsView.cs
+@setup_tiles:Balance Sheet         H_ACCOUNTS    Views/SetUpPages34.cs
+@setup_tiles:Bank Accounts         G_MONEY       Views/SetUpListSpecs.cs
+@setup_tiles:Banks                 H_ACCOUNTS    Views/SetUpListSpecs.cs
+@setup_tiles:Barcode Printing      J_REPORTS     Views/BarcodePrintingView.cs
+@setup_tiles:Business Locations    I_SETTINGS    Views/BusinessLocationManagerView.cs
+@setup_tiles:Cash Registers        F_CASH        Views/CashRegisterManagerView.cs
+@setup_tiles:Categories            A_MASTERS     Views/CategoryManagerWindow.xaml.cs
+@setup_tiles:Cheques               G_MONEY       Views/SetUpPages2.cs
+@setup_tiles:Collections           A_MASTERS     Views/SetUpPages34.cs
+@setup_tiles:Companies             APPLICATION   Views/SetUpListSpecs.cs
+@setup_tiles:Credit Card Slips     G_MONEY       Views/SetUpPages2.cs
+@setup_tiles:Credit Note           B_PURCHASE    Views/SetUpListSpecs.cs
+@setup_tiles:Customer Groups       A_MASTERS
+@setup_tiles:Customers             A_MASTERS     Views/CustomerManagerView.cs
+@setup_tiles:Daily Sales           J_REPORTS     Views/SetUpPages34.cs
+@setup_tiles:Databases             DB_OPS        Views/SetUpListSpecs.cs
+@setup_tiles:Deliveries            C_SALE        Views/SetUpListSpecs.cs
+@setup_tiles:Document Notes        C_SALE        Views/SetUpListSpecs.cs
+@setup_tiles:Drill Downs           J_REPORTS     Views/SetUpListSpecs.cs
+@setup_tiles:Employees             A_MASTERS     Views/EmployeeManagerView.cs
+@setup_tiles:Estimates             C_SALE        Views/SetUpListSpecs.cs
+@setup_tiles:Event Logs            APPLICATION   Views/SetUpListSpecs.cs
+@setup_tiles:Financial Accounts    H_ACCOUNTS    Views/SetUpListSpecs.cs
+@setup_tiles:Financial Transactions H_ACCOUNTS   Views/SetUpPages2.cs
+@setup_tiles:GRN                   B_PURCHASE    Views/GrnManagerView.xaml.cs
+@setup_tiles:Graph                 J_REPORTS     Views/SetUpPages34.cs
+@setup_tiles:Item Locations        E_STOCK       Views/SetUpPages2.cs
+@setup_tiles:Items                 A_MASTERS     Views/ItemManagerView.xaml.cs
+@setup_tiles:Make Payments         G_MONEY       Views/MakePaymentsView.cs
+@setup_tiles:Manage Stock          E_STOCK       Views/ManageStockView.cs
+@setup_tiles:Measuring Units       A_MASTERS     Views/SetUpPages2.cs
+@setup_tiles:Offers                A_MASTERS     Views/SetUpListSpecs.cs
+@setup_tiles:Price Lists           A_MASTERS     Views/SetUpPages34.cs
+@setup_tiles:Profit & Loss         H_ACCOUNTS    Views/SetUpPages34.cs
+@setup_tiles:Purchase Orders       B_PURCHASE    Views/SetUpListSpecs.cs
+@setup_tiles:Purchase Returns      B_PURCHASE    Views/PurchaseReturnWindow.xaml.cs
+@setup_tiles:Receive Payments      G_MONEY       Views/ReceivePaymentManagerView.cs
+@setup_tiles:Reorder Management    E_STOCK       Views/SetUpPages2.cs
+@setup_tiles:Reports               J_REPORTS     Views/ReportManagerView.cs
+@setup_tiles:SMS                   CONNECTIONS   Views/SetUpListSpecs.cs
+@setup_tiles:Sales Invoices        C_SALE        Views/SalesInvoiceManagerWindow.xaml.cs
+@setup_tiles:Sales Returns         D_RETURN      Views/SalesReturnManagerWindow.xaml.cs
+@setup_tiles:Schedules             J_REPORTS     Views/SetUpListSpecs.cs
+@setup_tiles:Settings              I_SETTINGS    Views/SettingsForms.cs
+@setup_tiles:Sortings              E_STOCK       Views/SetUpListSpecs.cs
+@setup_tiles:Stock Ledger          E_STOCK       Views/StockLedgerWindow.cs
+@setup_tiles:Stock Transactions    E_STOCK       Views/SetUpPages2.cs
+@setup_tiles:Supplier Cheque       G_MONEY       Views/SetUpListSpecs.cs
+@setup_tiles:Suppliers             B_PURCHASE    Views/SupplierManagerView.cs
+@setup_tiles:Tax Management        A_MASTERS     Views/SetUpPages34.cs
+@setup_tiles:Tax Structures        A_MASTERS     Views/SetUpListSpecs.cs
+@setup_tiles:Time In Time Out      K_HIDDEN      Views/SetUpListSpecs.cs
+@setup_tiles:Time Token            K_HIDDEN      Views/SetUpListSpecs.cs
+@setup_tiles:Transfer Cash         F_CASH        Views/SetUpPages2.cs
+@setup_tiles:Transfer Stock        E_STOCK
+@setup_tiles:Warehouses            E_STOCK       Views/WarehouseManagerView.cs
+TILE-d6993740 372,562
+TILE-63ab3da7 422
+TILE-b4858001 422
+TILE-0a0e2c95 8,197
+TILE-9d3f10ad 61,276
+TILE-1fe603eb 9
+TILE-e4cf7133 -
+TILE-4ce3ce56 114,299
+TILE-1df0ddcb 251
+TILE-51be96e1 94,237
+TILE-076f997c 519,556
+TILE-1f3efc6f 519,214
+TILE-23a78d3d 519
+TILE-69f485a2 519
+TILE-e3697d4c 556
+TILE-317c5850 696
+TILE-51d3d500 696
+TILE-ab52518c 696
+TILE-eea03f54 696
+TILE-ad283473 264,513,438
+TILE-742ccd55 479
+TILE-b2f9c1fa 479
+TILE-e0dab7ce 479
+TILE-9a004f6a 84
+TILE-c2e56694 84
+TILE-2c9ef8a6 239
+TILE-08bff19d 64,196
+TILE-2a2ab1db 668,322
+TILE-3e2b0569 592,478
+TILE-52ec383d 668
+TILE-6a93edff 198
+TILE-72f8ab1a 322,696
+TILE-9d2952f7 235
+TILE-9f2c928f 600,694
+TILE-b0c4cf69 668,237
+TILE-c237cfc6 600,694
+TILE-d25def77 668,237
+TILE-264d0306 23
+TILE-59fd3bab 667
+TILE-6646f547 23
+TILE-9783d3aa 617
+TILE-b843d5b9 617,618
+TILE-c25429ce -
+TILE-d668c33b 410,411,674
+TILE-3998dac2 42
+TILE-81e4827d 671
+TILE-be1678de 671
+TILE-f4468fe8 671
+TILE-a2486520 267
+TILE-b3b7e853 268,245
+TILE-e50f0b6e 108,109
+TILE-5e6f15a6 278
+TILE-7c08516f 298
+TILE-c7ddd89c 50
+TILE-d6c86c5e 278
+TILE-ebb21e12 50
+TILE-f128d7ab 278
+TILE-0c640331 464,516
+TILE-5d636f8b 284
+TILE-7e124026 284
+TILE-cb04578c 284
+TILE-2362fe86 394,399
+TILE-5054259b 394
+TILE-5dd1000a 505
+TILE-69f48f78 258,259
+TILE-23d97960 325
+TILE-944687ab 325
+TILE-f1a95300 325
+TILE-ff00c086 325
+TILE-7b946ee1 98
+TILE-aaea3368 98
+TILE-07e9c931 346,672
+TILE-10e20c1e 193,194
+TILE-20fae753 668
+TILE-25463c9c 668,662
+TILE-39cf01fc 595,462
+TILE-3a93abc0 668,237
+TILE-3ca0a30f 668,237
+TILE-5839bc7b 696,585,294
+TILE-62c961a9 193,194
+TILE-6308d332 672
+TILE-65aaf10c 696,585
+TILE-6cc686d9 666
+TILE-6fcfb7e1 58
+TILE-9c219f06 195
+TILE-9fd8f453 193,194
+TILE-d0b10589 668,237
+TILE-0ee95386 506,218
+TILE-07294c95 249,475
+TILE-07afd510 256
+TILE-30839396 53
+TILE-4fd0f308 681
+TILE-8a8934af 512
+TILE-9ce61028 666
+TILE-b5e8ef1e 567
+TILE-b95cea54 528,144
+TILE-c3181f0a 567
+TILE-c9ecad15 524,469
+TILE-3a92fff1 27,75
+TILE-4c6f7973 27
+TILE-9d00e646 27
+TILE-12952e3f 219
+TILE-7fae9687 219
+TILE-1911bdd1 255,446
+TILE-396a4195 364,656
+TILE-68fddf9e 364
+TILE-f4c6cb11 255
+TILE-28aef09f 203,204
+TILE-0b714cee 247,286
+TILE-698330f2 256
+TILE-1009dcb8 395,401
+TILE-1e8d6480 66
+TILE-4901a605 395,401
+TILE-26eaa238 542
+TILE-84eda39f 542,544
+TILE-2ca6c8ee 356,606
+TILE-d75304dc 356,606
+TILE-b6e76f24 449,452
+TILE-50652da7 608,378
+TILE-77680bf7 421
+TILE-93a1eb53 353
+TILE-cecd0c7b 611
+TILE-db3a6876 611,609
+TILE-4c225c65 -
+TILE-b750a3cc 58
+TILE-f8508e9d 207
+TILE-015af0fa 671
+TILE-19b82ac3 671
+TILE-bc205e7e 671
+TILE-d0d35ecb 671
+TILE-d177b768 671
+TILE-5fee3601 529
+TILE-90996da8 516
+TILE-a97850a2 516
+TILE-cbc5b894 516
+TILE-df80e7bc 519,516
+TILE-eb85c80f 516
+TILE-3d19773d 83,658
+TILE-9555884e -
+TILE-95698b84 66
+TILE-36a4bd91 521
+TILE-c64ee5d5 281,326
+TILE-497f72b2 559
+TILE-526b9146 559
+TILE-952e64c5 559
+TILE-dc1f2819 559
+TILE-06d4708e 308,309
+TILE-37d93d5a 308,601
+TILE-6ce48ec6 308
+TILE-71f5249c 308
+TILE-b8cf93f7 308,291
+TILE-506c7d14 637,634
+TILE-06bf52eb 59
+TILE-285300fa 470
+TILE-9cb467b6 552,632
+TILE-be133314 307
+TILE-c07fbc7a 554
+TILE-71c7e87e 252,638
+
+@screen_lists:barcode-printing           J_REPORTS   Views/BarcodePrintingView.cs,Views/StickerSheetWindow.cs
+@screen_lists:business-location-employees A_MASTERS  Views/BusinessLocationManagerView.cs,Views/EmployeeManagerView.cs
+@screen_lists:cash-registers             F_CASH      Views/CashRegisterManagerView.cs
+@screen_lists:customers                  A_MASTERS   Views/CustomerManagerView.cs
+@screen_lists:dashboard-about            APPLICATION Views/DashboardAboutWindows.cs
+@screen_lists:grn-purchase               B_PURCHASE  Views/GrnManagerView.xaml.cs,Views/GrnWindow.xaml.cs
+@screen_lists:invoice-layout             PRINTING    Services/ReportLayouts.cs,Services/ReportEngine.cs
+@screen_lists:items                      A_MASTERS   Views/ItemManagerView.xaml.cs
+@screen_lists:main-billing               C_SALE      MainWindow.xaml
+@screen_lists:receive-payment            G_MONEY     Views/ReceivePaymentWindow.xaml.cs,ViewModels/ReceivePaymentViewModel.cs
+@screen_lists:reports                    J_REPORTS   Views/ReportManagerView.cs,Services/ReportQueries.cs
+@screen_lists:settings                   I_SETTINGS  Views/SettingsForms.cs,Models/AppSettings.cs
+@screen_lists:setup-hub                  OTHER       Views/SetUpWindow.xaml.cs
+@screen_lists:setup-page2                OTHER       Views/SetUpPages2.cs,Views/SetUpListSpecs.cs
+@screen_lists:setup-page3                OTHER       Views/SetUpPages34.cs,Views/SetUpListSpecs.cs
+@screen_lists:setup-page4                OTHER       Views/SetUpPages34.cs,Views/SetUpListSpecs.cs
+@screen_lists:stock                      E_STOCK     Views/ManageStockView.cs
+@screen_lists:suppliers-payments         B_PURCHASE  Views/SupplierManagerView.cs,Views/MakePaymentsView.cs
+@screen_lists:test-sale-workflow         C_SALE      ViewModels/PayNowViewModel.cs,ViewModels/BillingViewModel.cs
+O:13bd2de1 531,681
+O:398abce4 681
+O:58ff3b9e 120
+O:92539197 120
+O:c57f927f screen
+O:cb7f614b 681
+O:2525854c 267,355
+O:63aa981b 267
+O:913da347 422
+O:b1932841 267,283
+O:c050488e 114,299
+O:ced45a8f 439
+O:f759e707 screen
+O:fcd0c76c 114,117,378,362
+O:1a83f517 631
+O:50d4da02 631
+O:869d38ed screen
+O:932d3f98 408
+O:b410d86c screen
+O:c0bfa2e1 251
+O:4089e1fb screen
+O:52198b13 86,233
+O:97c7d58a screen
+O:1c58f2b7 note
+O:77c32281 screen
+O:89971412 697,210
+O:a823a4f3 screen
+O:072de888 586
+O:15efbc78 588
+O:2ab79cf5 259
+O:38cf9c93 screen
+O:3dc15810 110
+O:424165d3 256,289,451,651
+O:7984ac32 251
+O:7cdcfa98 259
+O:8c0b25ff 399
+O:cf213a08 259,525
+O:5a9aed41 note
+O:93efea32 note
+O:d999a32e note
+O:ed1ca1e9 note
+O:008ba69f 281
+O:065233bf 553
+O:1bac4593 screen
+O:3acc6ae0 320,595,652
+O:67d76246 97,69
+O:73c25b25 94
+O:8cc5369f 644
+O:ce87cf65 281
+O:417a7f9c note
+O:5523700e note
+O:698f7153 note
+O:777a59b4 note
+O:b1193696 note
+O:1b2beada 192
+O:31d2502f 222,221,342
+O:3e5dfab3 542
+O:501941a0 558,543,303
+O:0188773c 452
+O:0f47f051 screen
+O:28ec033a screen
+O:2da956c2 311
+O:54d31b73 602
+O:557dc741 392,452
+O:aa57bc10 602
+O:d16dc583 532,177
+O:d51fa28e screen
+O:eb264b11 577
+O:ed725f06 note
+O:f0dd33af 598
+O:fa1ee9d7 681
+O:1af69eef 160,604
+O:48b4c9e5 screen
+O:4eb8fbf2 screen
+O:6524f8ae 102
+O:8ce783df 180,460
+O:a23d123b 4
+O:ba601c83 20,379
+O:c174053a 608
+O:2e8fa2ad note
+O:e442af90 627,571
+O:e4e72c46 468,561
+O:f0355154 note
+O:89c663f3 98,606
+O:9f39aab7 298
+O:b2f7964a 247,286
+O:bd07a11c screen
+O:bfcb4e2a 58,66
+O:c7398d97 note
+O:1b33cc4b 521
+O:27cba32e 268,18,245
+O:47c29646 521
+O:67bd9c30 23
+O:820f2005 6,337
+O:86031dca 378,372,611
+O:22540c1e 127,255
+O:387de42e 325
+O:7e6432b8 308,516,559
+O:897f6902 325
+O:b0b99282 197
+O:ded6d83c 696,255
+O:1a57c621 639
+O:301604fc 671
+O:aaa1f117 121,549
+O:c30de3fc 253
+O:cb3fa64a 386
+O:e6af16e4 207
+O:f1d2e230 121,512,307
+O:055fddaa screen
+O:334e0505 screen
+O:51482033 365
+O:9d1219bb 218
+O:0edbf321 303
+O:4d863708 303,88
+O:547e9108 268,275
+O:81ba486f note
+O:e41de1db 7
+
+@code:BatchPickerWindow              E_STOCK
+@code:BusinessLocationManagerView    PRINTING
+@code:CashRegisterManagerView        F_CASH
+@code:CashTransferWindow             F_CASH
+@code:CustomerManagerView            A_MASTERS
+@code:DailySalesDrillDownWindow      J_REPORTS
+@code:EmployeeManagerView            A_MASTERS
+@code:GrnWindow                      B_PURCHASE
+@code:HiddenModuleForms              K_HIDDEN
+@code:HiddenModuleSpecs              DB_OPS
+@code:InvoiceDetailsWindow           C_SALE
+@code:ItemFormWindow                 A_MASTERS
+@code:ItemManagerView                A_MASTERS
+@code:MakePaymentsView               G_MONEY
+@code:ManageStockView                E_STOCK
+@code:ManageToolStripWindow          APPLICATION
+@code:PayNowViewModel                C_SALE
+@code:QuantityDrillDownWindow        J_REPORTS
+@code:ReceivePaymentViewModel        G_MONEY
+@code:ReportParameterWindow          J_REPORTS
+@code:SalesReturnViewModel           D_RETURN
+@code:SetUpForms                     B_PURCHASE
+@code:SetUpListSpecs                 OTHER
+@code:SetUpPlaceholderView           OTHER
+@code:SetUpWindow                    DB_OPS
+@code:SettingsDialogs                I_SETTINGS
+@code:SettingsForms                  I_SETTINGS
+@code:StickerSheetWindow             J_REPORTS
+@code:StockDocumentWindow            E_STOCK
+@code:StockDrillDownWindow           E_STOCK
+@code:StockLedgerWindow              E_STOCK
+@code:SupplierManagerView            B_PURCHASE
+@code:TaxManagerWindow               A_MASTERS
+@code:ViewLedgerWindow               H_ACCOUNTS
+@code:BookingSpecs                   K_HIDDEN
+@code:PurchaseReturnWindow           B_PURCHASE
+@code:BillingViewModel               C_SALE
+CODE-c179a0af 590,591
+CODE-1fbdf349 565,690
+CODE-2583d08a 680
+CODE-3ab7e058 362
+CODE-6a5c6992 690,114
+CODE-7c85002d 114
+CODE-852be91d 390,362
+CODE-b59a83ae 602
+CODE-c3e6da92 378,566
+CODE-f7e12824 377
+CODE-f8381115 177,603
+CODE-f06c347d 408
+CODE-ff31cb7e 631
+CODE-dc046916 note
+CODE-7a992ba2 note
+CODE-65eb0105 note
+CODE-a2ab2e1a note
+CODE-b1811a47 note
+CODE-b9d7c95c note
+CODE-ea4c4911 note
+CODE-6380d51d note
+CODE-a10791f2 note
+CODE-ec89938a note
+CODE-24476fbd 244,280
+CODE-2cd5870d 178,237
+CODE-699ef57b 178,237
+CODE-75e55709 178,237
+CODE-e11dd036 283
+CODE-069b1ab7 247,286
+CODE-ef2ed998 465
+CODE-132ed659 -
+CODE-769a8c84 -
+CODE-a0fe4ab6 -
+CODE-baaea150 -
+CODE-61d55b95 592
+CODE-24c39d62 291
+CODE-1d0c89f4 168
+CODE-27784394 174
+CODE-4eb4ddac 353
+CODE-64737bc9 353
+CODE-7f78218e 303
+CODE-85f9dae9 143
+CODE-9960a7cb 539
+CODE-c1d37518 161
+CODE-da69c9b9 12
+CODE-f8cf8a2b 275
+CODE-70b928f2 131,239
+CODE-7d2e3aad 165
+CODE-886d3bf8 271,662
+CODE-a384cf8f 310
+CODE-81b5a830 627
+CODE-3d4cb32d 658
+CODE-6246ccce 558
+CODE-0dc852ee 621
+CODE-50df8402 523
+CODE-587b7d48 120
+CODE-609c3155 528
+CODE-8f6727e9 512
+CODE-94fb1302 66
+CODE-bd01c246 121
+CODE-faa8484d 307
+CODE-6715bfb2 534
+CODE-e0f67b1a 598
+CODE-27a20f35 256
+CODE-798f9c98 553
+CODE-9de479ef 74
+CODE-046d20c7 609,610
+CODE-07969401 362
+CODE-14268c2e 281
+CODE-2c0b60f5 281
+CODE-7e0637bb 281
+CODE-faf9612d 281
+CODE-22bd8c2c 616,617
+CODE-35f25285 421
+CODE-55c07e74 421
+CODE-6031c796 421
+CODE-69fbfcc9 421
+CODE-d1b453f1 421
+CODE-ffd4c99d 421
+CODE-4afe7316 694
+CODE-4c9bf456 268
+CODE-54dfdc41 598
+CODE-5ffcbb0e 425
+CODE-6b3eb1d3 593
+CODE-6fa71857 6,337
+CODE-9623c141 245
+CODE-9ad8bce6 627
+CODE-a0750a6b 268
+CODE-a93f10f1 403
+CODE-ab601a94 425
+CODE-b676357d 378
+CODE-c4baf926 256
+CODE-fa8aa0c3 298
+CODE-fc46094b 298
+CODE-cd955091 571
+CODE-14a01292 455
+CODE-201ade3f 20
+CODE-fc10ccd4 460
+CODE-3be6fdd2 681,256
+CODE-419cb0d7 -
+CODE-44dec36e 621
+CODE-9722b2bb 362
+CODE-afe3c24f 554
+CODE-c52a37a4 73
+CODE-306dfdc7 671
+CODE-ba308746 671
+CODE-51ae7c5e 207
+CODE-188af886 694
+CODE-b83fb9ad 76
+CODE-e29f5efa 362
+CODE-e99f0469 244
+CODE-9b3916a1 281,644
+CODE-a9c3ae10 281,644
+CODE-4b08f8fd 190
+CODE-67b70543 49
+CODE-bd0845aa 49
+CODE-d1c45b64 49
+CODE-f42f46bd 49
+CODE-df5338db -
+CODE-834d5ade -
+CODE-4f122598 -
+CODE-fe480f2b -
+CODE-04b2e985 -
+CODE-9cf9341a -
+CODE-c036f4e4 -
+CODE-0c10b639 -
+CODE-6c12b63e -
+CODE-fe96a58c -
+CODE-c7e9f56c 4
+
+@live:Billing         C_SALE
+@live:Global          APPLICATION
+@live:Settings        I_SETTINGS
+@live:settings        I_SETTINGS
+@live:Theme           APPLICATION
+@live:setup           A_MASTERS
+@live:grn             B_PURCHASE
+@live:cash            F_CASH
+LIVE-B01 -
+LIVE-G01 -
+LIVE-G02 -
+LIVE-G03 -
+LIVE-G04 160
+LIVE-G05 -
+LIVE-G06 -
+LIVE-G07 -
+LIVE-G08 -
+LIVE-G09 -
+LIVE-G10 427
+LIVE-G11 652
+LIVE-G12 409,476
+LIVE-G13 3
+LIVE-G14 271,428
+LIVE-G15 637
+
+# rows added from the knowledge pack (KNOW-*)
+KNOW-01 -
+KNOW-02 015,370,624
+KNOW-03 015,370
+KNOW-04 072
+KNOW-05 366
+KNOW-06 587
+KNOW-07 589,622
+KNOW-08 029
+KNOW-09 126
+KNOW-V01 030,032,033,035,135,158,159,173,297,437,677,701
+KNOW-V02 025,051,054,065,067,080,081,087,106,115,116,122,123,145,149,175,213,228,229,234,248,263,266,315,323,328,329,423,517
+KNOW-V03 129,186,208,287,288,327,348,396,440,467,504,646
+KNOW-V04 225,226
+KNOW-V05 016,041,043,046,047,055,056,090,092,107,119,133,138,142,164,170,182,199,230,242,254,257,262,269,270,272,292,293,305,313,317,336,339,340,350,351,441,480,489,491,493,498,661
+KNOW-V06 019,148,150,184,381,389,444,572,615,629,682,683,688
+KNOW-V07 124,416,418
+KNOW-V08 024,031,104,200,358,550,551,568
+KNOW-V09 010,232,633
+KNOW-V10 125,306,341,371,466,538,541,580,626
+KNOW-V11 189,274,300
+KNOW-V12 162,227,360,361,384,463,535,564,613
+KNOW-V13 036,037,044,211,312,579
+KNOW-V14 334,335,398,400,404,494,502,503,555,584
+KNOW-V15 089,169,187
+KNOW-V16 433,450,700
+KNOW-V17 185
+KNOW-V18 048,082,137,183,223,282,285,296
+CODE-265a0954 -
+CODE-bcce3cf0 237
+CODE-04047c16 66
+CODE-5fb0c707 -
