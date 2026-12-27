@@ -51,3 +51,12 @@ Rebuild on the developer's PC with `python tools/knowledge_pack.py`.
 - About a quarter of the guides were marked `UNVERIFIED` and have no ledger row.
 - Behaviour no guide states (for example what a second start does, or which printer Express Pay uses) is found only in
   the evidence, or not at all. List it in `QUESTIONS_FOR_ORIGINAL.md`.
+
+## Guide knowledge pack
+
+One card for each of the 693 unique guides (in `cards/`, listed in `INDEX.md`). Read next:
+`LOGIC.md` (rules and where each value comes from), `SETTINGS.md`, `DOCUMENTS.md`, `CONNECTIONS.md`, `APPLICATION.md`,
+`CONFLICTS.md`, then `GAPS.md` (SmartPOS against the original, with file:line), `QUESTIONS_FOR_ORIGINAL.md`, and
+`../architecture/ORIGINAL_SYSTEM.md`, `../architecture/SMARTPOS_ARCHITECTURE.md`, `../architecture/BUILD_PLAN.md`.
+Cards from D315 page 2 onward come from the guides' text layer; their pictures were not viewed (D565 excepted).
+Read `VERIFICATION.md` for what was checked and what is still unproven.

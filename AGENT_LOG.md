@@ -23,6 +23,16 @@ Add an entry before you stop.** A human reads it too.
 Entry template:
 
 ```
+### E-187  2026-12-27  Claude Code (Sonnet 5.6)  Guide knowledge pack merged, planning prompt
+
+- Merged `F:\HDPOS_Files\HDPOS_Investigation\knowlege\docs` (another agent's work) into `docs/knowledge/` and
+  `docs/architecture/`. Kept our `SOURCES.csv`; appended its section to `START_HERE.md`.
+- Corrected: 475 of 693 cards are now marked `text only` (the index had said every page image was opened); gaps G4, G8
+  and the card-terminal row were wrong about the code. Details in `docs/knowledge/VERIFICATION.md`.
+- New `reports/MASTER_PROMPT_PLAN.md`: a new session joins the ledger with the knowledge and writes one plan.
+- Checked: cards D004 and D690 against their page images (sample only). NOT checked: the other cards, the rules
+  documents, the diagrams, most gaps. No code changed, no build run. Not pushed.
+
 ### E-NNN  YYYY-MM-DD  <tool / model>  <one-line title>
 - **Goal:** what the user asked for.
 - **Done:** what changed (files) and why.
@@ -32,7 +42,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-27, E-186.
+Last updated: 2026-12-27, E-187.
 
 - **App icon (E-180, E-181):** regenerate the EXE icon with `python -I Assets/Toolbar/make_icons.py app`. The mark is a
   red tile and a white outline cart, handle on the right. Sizes 16–32 are painted on the pixel grid; 40 and up use the
@@ -167,6 +177,7 @@ Last updated: 2026-12-27, E-186.
 
 ## Open work (update this block)
 
+- **One plan (E-187):** run `reports/MASTER_PROMPT_PLAN.md` in a new session: ledger joined with `docs/knowledge/`.
 - **Access Rights (E-137):** not covered by any functionality: held invoices, estimates, Start Cash Register, categories, taxes, settings, purchase orders and the other Set-Up lists. Item saves and deletes are refused by the forms and pages, not by `ProductCatalog`. Copy, Paste and the default rules are built (E-140).
   Then D2-037 (copy a functionality name with Alt + right-click, Paste), Allow / Block Access By Default, and a real Backup Database.
 - **Purchase Returns leftovers (E-109):** not built: Supplier Credit Note, Return Discount (%), Select Item label, the Purchase

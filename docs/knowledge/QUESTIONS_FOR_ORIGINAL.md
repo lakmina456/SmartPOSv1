@@ -1,0 +1,56 @@
+# Questions to check on the original program
+
+The guides cannot answer these. Each needs someone at a PC with HDPOS Smart V2 (this work had no access to it). Order is by
+how much SmartPOS work depends on the answer. Record the answer, the date and a screenshot path next to each question.
+
+## Must answer before building
+
+**Q1 Second start.** With HDPOS running, start it again from the desktop icon.
+- Does a second window open, does a message show (exact text and buttons), or does the first window come forward?
+- Same with a different Windows user on the same PC, and with the first copy minimised to the tray.
+- Is it per PC, per Windows user, or per database / cash register?
+- Why: GAPS G1. No guide mentions it (searched all 693 cards).
+
+**Q2 Express Pay printer.** On a till where the Windows default printer is "Microsoft Print to PDF" and a receipt printer is installed:
+1. Settings > Invoice > Page1: note "Print Invoice In Express Pay", "Ask For Print Format And Printer On Every Print", "Number of invoices to print".
+2. Business Location > Edit > Document Settings > Printer Setting: which profile, and does any screen in it name a physical printer for Sales Invoice?
+3. Make an Express Pay (F5) sale. Which printer receives the job? Does any dialog appear?
+4. Change the Windows default printer and repeat. Does the target follow the Windows default?
+5. Turn on "Ask For Print Format And Printer On Every Print" and repeat: screenshot the "Format And Printer Setting" window and the printer list it offers.
+- Why: GAPS G2-G4. Guides show report formats per document type (D114, D690) and tell users to set a PDF printer as Windows default when no printer exists (D033 p16, D677 p17), which suggests the main invoice uses the Windows default; this must be confirmed.
+
+**Q3 Where settings live.** For a setting from each page (Invoice, General, Printer, Pole Display, Weighing Scale), change it on PC1 of a client-server install: does PC2 see the change? Which ones need a restart (message text)?
+- Why: GAPS G10; SETTINGS.md "not stated".
+
+**Q4 Second and additional receipt printers.** With "Print second receipt on different printer" on and one additional receipt printer active: order of printing, what "Ask" looks like, copies, and whether Express Pay and reprint from the invoice manager also print them.
+- Why: GAPS G5, G6 (D117, D377, D680).
+
+**Q5 Reprint route.** From Sales Invoice Manager, Print Original Invoice: does it open a print dialog or print straight to the same printer as the sale?
+- Why: GAPS G7a.
+
+**Q6 Code Format.** For Sales Invoice and Estimate in two business locations: exact number shapes, whether numbers are per location or shared, and what a register prefix adds in disconnected mode.
+- Why: GAPS G8 (SETTINGS §6, D570).
+
+## Guide conflicts (settle one way, then write tests)
+
+| Q | Conflict | Check |
+|---|---|---|
+| Q7 | C1 round off (D007) | Sale of 101.40 with round off on: total shown and printed |
+| Q8 | C2 loyalty arithmetic (D021, D103, D334, D335) | Points for 1000 with factor 0.01 and bonus 10; behaviour at exactly the band limit |
+| Q9 | C3 GRN edit (D394, D399) | Which fields can be edited on a pending GRN with and without a payment |
+| Q10 | C4 tax index char (D328) | Tax amounts for one item under each base letter |
+| Q11 | C5 reorder formula (D356, D606) | Reorder quantity with stock 3, max 10 |
+| Q12 | C6 FA return sides (D367) | Ledger entries after a sales return and a purchase return |
+| Q13 | C7 fiscal year in Code Format (D089, D564) | Default invoice number template on a new database |
+| Q14 | C8 supplier balance sides (D116) | Cr/Dr shown for a supplier we owe |
+| Q15 | C9 FIFO (D197, D211) | Cost used when selling from two receipts |
+| Q16 | C10 auto vs manual batch (D228, D229, D548, D549, D700) | Which batch is picked with two expiries and two prices |
+| Q17 | C11 cash payment vs JV (D273, D497) | Document type created for an expense paid in cash |
+| Q18 | C12 penalty setting place (D342) | Where the fractional penalty option lives |
+| Q19 | C13 commission base (D442) | Commission on an invoice with additional charges |
+| Q20 | C14 Save Advance Amount (D580) | Whether a return with "Save Advance Amount" pays any cash |
+
+## Screens to capture (pictures not viewed)
+For guides after D315 page 2 the cards come from the text layer only (D565 excepted). Screens that matter most for the
+architecture and should be captured from the original: Manage Printer Setting, Edit Report Format, Additional Receipts
+Printer Manager, Format And Printer Setting dialog, Code Format window, File Setting window.
