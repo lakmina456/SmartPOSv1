@@ -31,3 +31,8 @@
 - Ready: F2 (stored settings) and S3 (cash register day). Needs the owner: F1, S15, S18, S20. Others need the original.
 - Dependencies set in the ledger: printer rows on D2-019, offline rows on KNOW-02/03, offer rows on CODE-6fa71857.
 - `BUILD_PLAN.md` points to it. Questions Q21-Q23 added.
+
+## Owner decisions (2026-12-27)
+
+One computer; offline (no internet); SMS on hold; SQL Server installed by hand. Applied to the ledger and `plan.py`:
+S15 removed, KNOW-10 and KNOW-11 added. Ready slices: F1, F2, S3. Open: is there a scale or display to test (S20)?

@@ -73,11 +73,11 @@ transaction and puts memory back if it fails. Account entries are made by `PostA
 | H-03 | No printer settings, second or additional printers, file save | D2-019, D2-134, D2-018, KNOW-05 | Original: Q2, Q4, Q5 |
 | H-04 | No cash payout (Open Cash Register) | D2-348 | Guide D628 states it; account entries need the original |
 | H-05 | Ending a register moves no money | D2-127 | Guide D408; entries and printed session need the original |
-| H-06 | No installer, and SQL Server must be set up by hand | none (distribution) | **Owner decision** |
+| H-06 | SQL Server is set up by hand | none | Closed: owner installs it by hand (2026-12-27) |
 | H-07 | What a new shop database contains is not known | none | Run SmartPOS on an empty database |
-| H-08 | Two computers overwrite each other | KNOW-02, KNOW-03 | Build. **Owner decision:** how many computers in version 1 |
+| H-08 | Two computers overwrite each other | KNOW-02, KNOW-03 | Decided: one computer (2026-12-27). Build KNOW-10; KNOW-02/03 after release |
 | H-09 | Backup-before-bulk-change not traced | none | Read code, then test |
-| H-10 | No disconnected mode | D2-030, D2-347 | **Owner decision** |
+| H-10 | No disconnected mode | D2-030, D2-347 | Closed for version 1: one computer, local database, no internet needed (2026-12-27) |
 | H-11 | Behaviour of a half-lost save not proven | none | Test with the SQL Server service stopped |
 | H-12 | How the original picks the printer for the main invoice | GAPS G3 | Original: Q2 |
 | H-13 | Second start of the program | KNOW-01 | Original: Q1 |

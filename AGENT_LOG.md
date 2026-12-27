@@ -46,7 +46,7 @@ Last updated: 2026-12-27, E-190.
 
 - **The one plan is `docs/architecture/MASTER_PLAN.md`** (E-190). Change `tools/parity/plan.py`, never the file.
 
-- **Two computers on one database lose data (E-188, KNOW-02 / KNOW-03, read in code, not run).** Treat as one computer only until fixed.
+- **Owner (E-191): one computer, no internet, SMS on hold, SQL Server installed by hand.** Until KNOW-10 is built, nothing stops a second computer, and it can erase invoices (KNOW-02).
 
 - **App icon (E-180, E-181):** regenerate the EXE icon with `python -I Assets/Toolbar/make_icons.py app`. The mark is a
   red tile and a white outline cart, handle on the right. Sizes 16–32 are painted on the pixel grid; 40 and up use the
@@ -320,6 +320,15 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-191  2026-12-27  Claude Code (Sonnet 5.6)  Owner decisions applied to the plan
+- **Goal:** owner: one computer; offline mode yes; SMS service on hold; "this is offline device"; SQL Server installed by hand.
+- **Done:** ledger rows for multi-computer, disconnected mode, SMS, schedules, unbuilt email and online services set
+  POST_RELEASE with a note; KNOW-10 (refuse a second computer) and KNOW-11 (header register switch, D622) added;
+  `plan.py` / `MASTER_PLAN.md` updated, S15 removed; DAY_STORIES holes H-06, H-08, H-10 closed.
+- **Read as:** "offline mode" = the program works with no internet on one computer, not the original's client that syncs
+  to a server. A grep found no network use except the database and the invoice email; NOT tested with the network off.
+- **Left over / next:** build F1, F2, S3 when the owner asks. No application code changed.
 
 ### E-190  2026-12-27  Claude Code (Sonnet 5.6)  Planning passes 3 (part) and 4: master plan
 - **Done:** cards D408, D589, D622, D628 read from page images; `docs/architecture/MASTER_PLAN.md` (from

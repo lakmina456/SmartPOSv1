@@ -28,12 +28,12 @@ D2-026,VERIFY,G_MONEY,D657,D657,reports/reference-docs2-extract/findings/cbatch_
 D2-027,OPEN,G_MONEY,D658,D658,reports/reference-docs2-extract/findings/cbatch_78.md,LOGIC.md §7-8,Views/MakePaymentsView.cs,cited
 D2-028,OPEN,B_PURCHASE,D695,D695,reports/reference-docs2-extract/findings/cbatch_82.md;reports/reference-docs2-extract/findings/cbatch_83.md,LOGIC.md §5,Views/GrnWindow.xaml.cs,cited
 D2-029,OPEN,B_PURCHASE,D672;D676,D672;D676,reports/reference-docs2-extract/findings/cbatch_80.md;reports/reference-docs2-extract/findings/cbatch_81.md,LOGIC.md §5,Views/TaxDefinitionWindow.xaml,cited
-D2-030,OPEN,DB_OPS,D686;D687;D691;D703;D704,D686;D687;D691;D703;D704,reports/reference-docs2-extract/findings/cbatch_82.md;reports/reference-docs2-extract/findings/cbatch_83.md,APPLICATION.md §5,,cited
-D2-031,OPEN,OTHER,D678,D678,reports/reference-docs2-extract/findings/cbatch_81.md,cards only,Views/CreditCardTransactionDetailWindow.cs,cited
-D2-033,OPEN,OTHER,D694,D694,reports/reference-docs2-extract/findings/cbatch_82.md,cards only,Views/SetUpListSpecs.cs,cited
+D2-030,POST_RELEASE,DB_OPS,D686;D687;D691;D703;D704,D686;D687;D691;D703;D704,reports/reference-docs2-extract/findings/cbatch_82.md;reports/reference-docs2-extract/findings/cbatch_83.md,APPLICATION.md §5,,cited
+D2-031,POST_RELEASE,OTHER,D678,D678,reports/reference-docs2-extract/findings/cbatch_81.md,cards only,Views/CreditCardTransactionDetailWindow.cs,cited
+D2-033,POST_RELEASE,OTHER,D694,D694,reports/reference-docs2-extract/findings/cbatch_82.md,cards only,Views/SetUpListSpecs.cs,cited
 D2-034,VERIFY,K_HIDDEN,OLD1,,reports/reference-docs2-extract/findings/cbatch_83.md;reports/reference-docs2-extract/findings/parent_manuals.md,cards only,Views/CustomerManagerView.cs;Views/HiddenModuleForms.cs,cited
 D2-035,OPEN,APPLICATION,D013,,reports/reference-docs2-extract/findings/cbatch_01.md,APPLICATION.md,,cited
-D2-036,OPEN,APPLICATION,D015,,reports/reference-docs2-extract/findings/cbatch_01.md,APPLICATION.md,Themes/Theme.xaml;Models/SetUpModule.cs,cited
+D2-036,POST_RELEASE,APPLICATION,D015,,reports/reference-docs2-extract/findings/cbatch_01.md,APPLICATION.md,Themes/Theme.xaml;Models/SetUpModule.cs,cited
 D2-037,BUILT_UNPROVEN,RIGHTS,D393,D393,reports/reference-docs2-extract/findings/cbatch_16.md;docs/original-evidence/live_parity/D2-037,APPLICATION.md §4,Themes/Theme.xaml;ViewModels/SalesReturnViewModel.cs,cited
 D2-038,BUILT_UNPROVEN,RIGHTS,D422,D422,reports/reference-docs2-extract/findings/cbatch_18.md;docs/original-evidence/live_parity/D2-038,APPLICATION.md §4,Views/AccessRightsView.cs,cited
 D2-039,BUILT_UNPROVEN,OTHER,D468,D468,reports/reference-docs2-extract/findings/cbatch_24.md,cards only,Models/SetUpModule.cs;Models/ToolStripCatalogue.cs,cited
@@ -293,12 +293,12 @@ D2-292,OPEN,A_MASTERS,D364,D364,reports/reference-docs2-extract/findings/cbatch_
 D2-293,OPEN,C_SALE,D403,D403,reports/reference-docs2-extract/findings/cbatch_16.md,LOGIC.md §3,Services/StoreData.SetUp.cs;Views/SetUpListSpecs.cs,cited
 D2-294,OPEN,A_MASTERS,D515,D515,reports/reference-docs2-extract/findings/cbatch_35.md,LOGIC.md §9,Views/SetUpPages34.cs;Views/SetUpForms.cs,cited
 D2-295,OPEN,A_MASTERS,D521,D521,reports/reference-docs2-extract/findings/cbatch_37.md,LOGIC.md §9,Models/SetUpModule.cs;Views/BusinessLocationManagerView.cs,cited
-D2-296,OPEN,OUT_OF_APP_SCOPE,D040,,reports/reference-docs2-extract/findings/cbatch_02.md,cards only,Services/ReportCatalog.cs;Views/ReportManagerView.cs,cited
+D2-296,POST_RELEASE,OUT_OF_APP_SCOPE,D040,,reports/reference-docs2-extract/findings/cbatch_02.md,cards only,Services/ReportCatalog.cs;Views/ReportManagerView.cs,cited
 D2-297,OPEN,PRINTING,D114,,reports/reference-docs2-extract/findings/cbatch_04.md,LOGIC.md §2; DOCUMENTS.md §3,Views/BusinessLocationManagerView.cs;Views/SettingsDialogs.cs,cited
 D2-298,OPEN,J_REPORTS,D231,,reports/reference-docs2-extract/findings/cbatch_08.md,LOGIC.md §10,Models/Reports.cs;Views/ReportManagerView.cs,cited
 D2-299,OPEN,J_REPORTS,D311,,reports/reference-docs2-extract/findings/cbatch_11.md,LOGIC.md §10,Models/Reports.cs;Views/ReportManagerView.cs,cited
 D2-300,OPEN,J_REPORTS,D325,D325,reports/reference-docs2-extract/findings/cbatch_12.md,LOGIC.md §10,Views/ChartControl.cs,cited
-D2-301,OPEN,I_SETTINGS,D378,D378,reports/reference-docs2-extract/findings/cbatch_15.md,SETTINGS.md,Views/SettingsDialogs.cs;Views/SettingsLayouts.cs,cited
+D2-301,POST_RELEASE,I_SETTINGS,D378,D378,reports/reference-docs2-extract/findings/cbatch_15.md,SETTINGS.md,Views/SettingsDialogs.cs;Views/SettingsLayouts.cs,cited
 D2-302,OPEN,J_REPORTS,D392,D392,reports/reference-docs2-extract/findings/cbatch_16.md,LOGIC.md §10,Infrastructure/Data/Repositories/ReportRepository.cs,cited
 D2-303,OPEN,OTHER,D421,D421,reports/reference-docs2-extract/findings/cbatch_18.md,cards only,Views/SalesInvoiceManagerWindow.xaml;Views/HiddenModuleSpecs.cs,cited
 D2-304,OPEN,OTHER,D425,D425,reports/reference-docs2-extract/findings/cbatch_18.md,cards only,Views/SetUpListSpecs.cs;Themes/Theme.xaml,cited
@@ -306,7 +306,7 @@ D2-305,OPEN,OTHER,D426,D426,reports/reference-docs2-extract/findings/cbatch_18.m
 D2-306,OPEN,J_REPORTS,D685,D685,reports/reference-docs2-extract/findings/cbatch_82.md,LOGIC.md §10,Themes/Theme.xaml;Models/SavedInvoice.cs,cited
 D2-307,OPEN,C_SALE,D020,,reports/reference-docs2-extract/findings/cbatch_01.md,LOGIC.md §3,Views/SettingsLayouts.cs;Views/SettingsDialogs.cs,cited
 D2-308,OPEN,APPLICATION,D108,,reports/reference-docs2-extract/findings/cbatch_04.md,APPLICATION.md,Views/SetUpListSpecs.cs,cited
-D2-309,OPEN,I_SETTINGS,D362,D362,reports/reference-docs2-extract/findings/cbatch_14.md,SETTINGS.md,Themes/Theme.xaml;Models/SetUpModule.cs,cited
+D2-309,POST_RELEASE,I_SETTINGS,D362,D362,reports/reference-docs2-extract/findings/cbatch_14.md,SETTINGS.md,Themes/Theme.xaml;Models/SetUpModule.cs,cited
 D2-310,OPEN,OTHER,D443,D443,reports/reference-docs2-extract/findings/cbatch_20.md,cards only,,cited
 D2-311,OPEN,OTHER,D473,D473,reports/reference-docs2-extract/findings/cbatch_25.md,cards only,Views/SettingsDialogs.cs;Views/SettingsLayouts.cs,cited
 D2-312,BUILT_UNPROVEN,OTHER,D474,D474,reports/reference-docs2-extract/findings/cbatch_25.md,cards only,Views/EditDocumentNumberDateWindow.cs;Services/DialogService.cs,cited
@@ -315,36 +315,36 @@ D2-314,OPEN,C_SALE,D520,D520,reports/reference-docs2-extract/findings/cbatch_37.
 D2-315,BUILT_UNPROVEN,DB_OPS,D571,D571,reports/reference-docs2-extract/findings/cbatch_66.md;reports/reference-docs2-extract/findings/cbatch_67.md,APPLICATION.md §5,Views/SetUpWindow.xaml.cs,cited
 D2-316,OPEN,RIGHTS,D574,D574,reports/reference-docs2-extract/findings/cbatch_67.md,APPLICATION.md §4,Views/AccessRightsView.cs;Services/StoreData.Inventory.cs,cited
 D2-317,OPEN,B_PURCHASE,D575,D575,reports/reference-docs2-extract/findings/cbatch_67.md,LOGIC.md §5,Views/GrnWindow.xaml.cs;Views/SetUpListSpecs.cs,cited
-D2-318,OPEN,J_REPORTS,D576,D576,reports/reference-docs2-extract/findings/cbatch_67.md,LOGIC.md §10,Services/ReportCatalog.cs;Views/SetUpPages34.cs,cited
+D2-318,POST_RELEASE,J_REPORTS,D576,D576,reports/reference-docs2-extract/findings/cbatch_67.md,LOGIC.md §10,Services/ReportCatalog.cs;Views/SetUpPages34.cs,cited
 D2-319,OPEN,J_REPORTS,D578,D578,reports/reference-docs2-extract/findings/cbatch_67.md,LOGIC.md §10,Views/ReportManagerView.cs;Services/ReportCatalog.cs,cited
 D2-320,BUILT_UNPROVEN,I_SETTINGS,D582,D582,reports/reference-docs2-extract/findings/cbatch_68.md;reports/reference-docs2-extract/findings/cbatch_71.md;reports/reference-docs2-extract/findings/cbatch_72.md,SETTINGS.md,Views/SettingsDialogs.cs;Views/SettingsLayouts.cs,cited
 D2-321,OPEN,K_HIDDEN,D583,D583,reports/reference-docs2-extract/findings/cbatch_68.md,cards only,Views/SettingsDialogs.cs;Views/SettingsLayouts.cs,cited
 D2-322,OPEN,C_SALE,D587,D587,reports/reference-docs2-extract/findings/cbatch_68.md,LOGIC.md §3,Services/ReportLayouts.cs;Views/ReportParameterWindow.cs,cited
 D2-323,OPEN,K_HIDDEN,D592,D592,reports/reference-docs2-extract/findings/cbatch_69.md,cards only,Views/HiddenModuleSpecs.cs;ViewModels/PaymentDetailViewModel.cs,cited
 D2-324,OPEN,C_SALE,D593,D593,reports/reference-docs2-extract/findings/cbatch_69.md;reports/reference-docs2-extract/findings/cbatch_70.md;reports/reference-docs2-extract/findings/cbatch_72.md,LOGIC.md §3,Views/SettingsDialogs.cs;Views/SettingsLayouts.cs,cited
-D2-325,OPEN,I_SETTINGS,D594,D594,reports/reference-docs2-extract/findings/cbatch_69.md,SETTINGS.md,Views/CustomerManagerView.cs;Services/ReportCatalog.cs,cited
+D2-325,POST_RELEASE,I_SETTINGS,D594,D594,reports/reference-docs2-extract/findings/cbatch_69.md,SETTINGS.md,Views/CustomerManagerView.cs;Services/ReportCatalog.cs,cited
 D2-326,OPEN,I_SETTINGS,D595,D595,reports/reference-docs2-extract/findings/cbatch_69.md,SETTINGS.md,MainWindow.xaml.cs;MainWindow.xaml,cited
 D2-327,OPEN,H_ACCOUNTS,D596,D596,reports/reference-docs2-extract/findings/cbatch_69.md;reports/reference-docs2-extract/findings/cbatch_70.md,LOGIC.md §8,Models/SetUpModule.cs;Views/SetUpListSpecs.cs,cited
 D2-328,OPEN,C_SALE,D597,D597,reports/reference-docs2-extract/findings/cbatch_70.md;reports/reference-docs2-extract/findings/cbatch_71.md,LOGIC.md §3,Views/BusinessLocationManagerView.cs;Views/SetUpListSpecs.cs,cited
-D2-329,OPEN,J_REPORTS,D598,D598,reports/reference-docs2-extract/findings/cbatch_70.md,LOGIC.md §10,Views/ReportParameterWindow.cs;Views/SetUpListSpecs.cs,cited
-D2-330,OPEN,J_REPORTS,D599,D599,reports/reference-docs2-extract/findings/cbatch_70.md;reports/reference-docs2-extract/findings/cbatch_72.md,LOGIC.md §10,Views/SettingsDialogs.cs;Views/SettingsLayouts.cs,cited
-D2-331,OPEN,G_MONEY,D600,D600,reports/reference-docs2-extract/findings/cbatch_70.md;reports/reference-docs2-extract/findings/cbatch_83.md,LOGIC.md §7-8,Views/SetUpListSpecs.cs;Views/CustomerManagerView.cs,cited
+D2-329,POST_RELEASE,J_REPORTS,D598,D598,reports/reference-docs2-extract/findings/cbatch_70.md,LOGIC.md §10,Views/ReportParameterWindow.cs;Views/SetUpListSpecs.cs,cited
+D2-330,POST_RELEASE,J_REPORTS,D599,D599,reports/reference-docs2-extract/findings/cbatch_70.md;reports/reference-docs2-extract/findings/cbatch_72.md,LOGIC.md §10,Views/SettingsDialogs.cs;Views/SettingsLayouts.cs,cited
+D2-331,POST_RELEASE,G_MONEY,D600,D600,reports/reference-docs2-extract/findings/cbatch_70.md;reports/reference-docs2-extract/findings/cbatch_83.md,LOGIC.md §7-8,Views/SetUpListSpecs.cs;Views/CustomerManagerView.cs,cited
 D2-332,POST_RELEASE,K_HIDDEN,D601,D601,reports/reference-docs2-extract/findings/cbatch_70.md,cards only,Views/ReturnableAmountWindow.xaml;Views/ItemFormWindow.xaml,cited
 D2-333,OPEN,J_REPORTS,D602,D602,reports/reference-docs2-extract/findings/cbatch_70.md;reports/reference-docs2-extract/findings/cbatch_71.md,LOGIC.md §10,Views/ReportManagerView.cs;Models/SetUpModule.cs,cited
 D2-334,OPEN,J_REPORTS,D603,D603,reports/reference-docs2-extract/findings/cbatch_71.md,LOGIC.md §10,Views/ReportManagerView.cs;Models/Reports.cs,cited
 D2-335,OPEN,I_SETTINGS,D604,D604,reports/reference-docs2-extract/findings/cbatch_71.md,SETTINGS.md,Views/SettingsLayouts.cs;Views/SettingsDialogs.cs,cited
 D2-336,OPEN,K_HIDDEN,D605,D605,reports/reference-docs2-extract/findings/cbatch_71.md,cards only,Views/HiddenModuleSpecs.cs;Views/HiddenModuleForms.cs,cited
 D2-337,OPEN,E_STOCK,D606,D606,reports/reference-docs2-extract/findings/cbatch_71.md,LOGIC.md §6,Views/SetUpPages2.cs;Models/SetUpModule.cs,cited
-D2-338,OPEN,I_SETTINGS,D608,D608,reports/reference-docs2-extract/findings/cbatch_71.md,SETTINGS.md,Views/SettingsDialogs.cs;Views/SettingsLayouts.cs,cited
-D2-339,OPEN,J_REPORTS,D609,D609,reports/reference-docs2-extract/findings/cbatch_71.md;reports/reference-docs2-extract/findings/cbatch_72.md,LOGIC.md §10,Views/SetUpListSpecs.cs;Views/SetUpForms.cs,cited
-D2-340,OPEN,J_REPORTS,D610,D610,reports/reference-docs2-extract/findings/cbatch_72.md,LOGIC.md §10,Views/SettingsLayouts.cs;Views/SettingsDialogs.cs,cited
-D2-341,OPEN,J_REPORTS,D611,D611,reports/reference-docs2-extract/findings/cbatch_72.md,LOGIC.md §10,Views/HiddenModuleSpecs.cs;Views/SetUpListSpecs.cs,cited
+D2-338,POST_RELEASE,I_SETTINGS,D608,D608,reports/reference-docs2-extract/findings/cbatch_71.md,SETTINGS.md,Views/SettingsDialogs.cs;Views/SettingsLayouts.cs,cited
+D2-339,POST_RELEASE,J_REPORTS,D609,D609,reports/reference-docs2-extract/findings/cbatch_71.md;reports/reference-docs2-extract/findings/cbatch_72.md,LOGIC.md §10,Views/SetUpListSpecs.cs;Views/SetUpForms.cs,cited
+D2-340,POST_RELEASE,J_REPORTS,D610,D610,reports/reference-docs2-extract/findings/cbatch_72.md,LOGIC.md §10,Views/SettingsLayouts.cs;Views/SettingsDialogs.cs,cited
+D2-341,POST_RELEASE,J_REPORTS,D611,D611,reports/reference-docs2-extract/findings/cbatch_72.md,LOGIC.md §10,Views/HiddenModuleSpecs.cs;Views/SetUpListSpecs.cs,cited
 D2-342,OPEN,DB_OPS,D617,D617,reports/reference-docs2-extract/findings/cbatch_73.md,APPLICATION.md §5,,cited
 D2-343,OPEN,DB_OPS,D619,D619,reports/reference-docs2-extract/findings/cbatch_73.md,APPLICATION.md §5,,cited
 D2-344,OPEN,OUT_OF_APP_SCOPE,D620,D620,reports/reference-docs2-extract/findings/cbatch_73.md,cards only,Views/CreditCardTransactionDetailWindow.cs;Views/SettingsDialogs.cs,cited
 D2-345,OPEN,APPLICATION,D621,D621,reports/reference-docs2-extract/findings/cbatch_73.md,APPLICATION.md,Views/SetUpListSpecs.cs;Views/DashboardAboutWindows.cs,cited
 D2-346,OPEN,OUT_OF_APP_SCOPE,D623,D623,reports/reference-docs2-extract/findings/cbatch_73.md,cards only,Views/OnboardWindow.cs;Views/SettingsDialogs.cs,cited
-D2-347,OPEN,DB_OPS,D625,D625,reports/reference-docs2-extract/findings/cbatch_74.md;reports/reference-docs2-extract/findings/cbatch_82.md,APPLICATION.md §5,Views/SettingsLayouts.cs;Views/SettingsDialogs.cs,cited
+D2-347,POST_RELEASE,DB_OPS,D625,D625,reports/reference-docs2-extract/findings/cbatch_74.md;reports/reference-docs2-extract/findings/cbatch_82.md,APPLICATION.md §5,Views/SettingsLayouts.cs;Views/SettingsDialogs.cs,cited
 D2-348,OPEN,F_CASH,D628,,reports/reference-docs2-extract/findings/cbatch_74.md,LOGIC.md §7,MainWindow.xaml.cs;Models/AppSettings.cs,cited
 D2-349,OPEN,K_HIDDEN,D630,D630,reports/reference-docs2-extract/findings/cbatch_74.md,cards only,ViewModels/PaymentDetailViewModel.cs;Services/StoreData.HiddenModules.cs,cited
 D2-350,OPEN,F_CASH,D631,D631,reports/reference-docs2-extract/findings/cbatch_74.md,LOGIC.md §7,Themes/Theme.xaml;Models/SetUpModule.cs,cited
@@ -413,9 +413,9 @@ TILE-52ec383d,VERIFY,A_MASTERS,D668,D668,docs/original-evidence/behaviour_map/25
 TILE-6a93edff,OPEN,A_MASTERS,D198,D198,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §9,Views/CustomerManagerView.cs,matched
 TILE-72f8ab1a,VERIFY,A_MASTERS,D322;D696,D322;D696,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §9,Views/CustomerManagerView.cs,matched
 TILE-9d2952f7,OPEN,A_MASTERS,D235,D235,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §9,Views/CustomerManagerView.cs,matched
-TILE-9f2c928f,OPEN,A_MASTERS,D600;D694,D600;D694,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §9,Views/CustomerManagerView.cs,matched
+TILE-9f2c928f,POST_RELEASE,A_MASTERS,D600;D694,D600;D694,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §9,Views/CustomerManagerView.cs,matched
 TILE-b0c4cf69,VERIFY,A_MASTERS,D668;D237,D668;D237,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §9,Views/CustomerManagerView.cs,matched
-TILE-c237cfc6,OPEN,A_MASTERS,D600;D694,D600;D694,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §9,Views/CustomerManagerView.cs,matched
+TILE-c237cfc6,POST_RELEASE,A_MASTERS,D600;D694,D600;D694,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §9,Views/CustomerManagerView.cs,matched
 TILE-d25def77,VERIFY,A_MASTERS,D668;D237,D668;D237,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §9,Views/CustomerManagerView.cs,matched
 TILE-264d0306,VERIFY,J_REPORTS,D023,,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §10,Views/SetUpPages34.cs,matched
 TILE-59fd3bab,VERIFY,J_REPORTS,D667,D667,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §10,Views/SetUpPages34.cs,matched
@@ -493,10 +493,10 @@ TILE-26eaa238,VERIFY,G_MONEY,D542,D542,docs/original-evidence/behaviour_map/25_S
 TILE-84eda39f,OPEN,G_MONEY,D542;D544,D542;D544,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §7-8,Views/ReceivePaymentManagerView.cs,matched
 TILE-2ca6c8ee,OPEN,E_STOCK,D356;D606,D356;D606,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §6,Views/SetUpPages2.cs,matched
 TILE-d75304dc,OPEN,E_STOCK,D356;D606,D356;D606,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §6,Views/SetUpPages2.cs,matched
-TILE-50652da7,OPEN,CONNECTIONS,D608;D378,D608;D378,docs/original-evidence/behaviour_map/25_Set_Up,CONNECTIONS.md,Views/SetUpListSpecs.cs,matched
+TILE-50652da7,POST_RELEASE,CONNECTIONS,D608;D378,D608;D378,docs/original-evidence/behaviour_map/25_Set_Up,CONNECTIONS.md,Views/SetUpListSpecs.cs,matched
 TILE-77680bf7,OPEN,C_SALE,D421,D421,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §3,Views/SalesInvoiceManagerWindow.xaml.cs,matched
-TILE-cecd0c7b,OPEN,J_REPORTS,D611,D611,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §10,Views/SetUpListSpecs.cs,matched
-TILE-db3a6876,OPEN,J_REPORTS,D611;D609,D611;D609,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §10,Views/SetUpListSpecs.cs,matched
+TILE-cecd0c7b,POST_RELEASE,J_REPORTS,D611,D611,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §10,Views/SetUpListSpecs.cs,matched
+TILE-db3a6876,POST_RELEASE,J_REPORTS,D611;D609,D611;D609,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §10,Views/SetUpListSpecs.cs,matched
 TILE-015af0fa,VERIFY,E_STOCK,D671,D671,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §6,Views/SetUpPages2.cs,matched
 TILE-19b82ac3,VERIFY,E_STOCK,D671,D671,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §6,Views/SetUpPages2.cs,matched
 TILE-bc205e7e,VERIFY,E_STOCK,D671,D671,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §6,Views/SetUpPages2.cs,matched
@@ -606,7 +606,7 @@ OLD-settings-6524f8ae,VERIFY,I_SETTINGS,D102,,reports/settings-gap-list.md;docs/
 OLD-settings-8ce783df,VERIFY,I_SETTINGS,D180;D460,D460,reports/settings-gap-list.md;docs/original-evidence/screenshots/19_Settings_Deep,SETTINGS.md,Views/SettingsForms.cs;Models/AppSettings.cs,matched
 OLD-settings-a23d123b,VERIFY,I_SETTINGS,D004,,reports/settings-gap-list.md;docs/original-evidence/screenshots/19_Settings_Deep,SETTINGS.md,Views/SettingsForms.cs;Models/AppSettings.cs,matched
 OLD-settings-ba601c83,VERIFY,I_SETTINGS,D020;D379,D379,reports/settings-gap-list.md;docs/original-evidence/screenshots/19_Settings_Deep,SETTINGS.md,Views/SettingsForms.cs;Models/AppSettings.cs,matched
-OLD-settings-c174053a,VERIFY,I_SETTINGS,D608,D608,reports/settings-gap-list.md;docs/original-evidence/screenshots/19_Settings_Deep,SETTINGS.md,Views/SettingsForms.cs;Models/AppSettings.cs,matched
+OLD-settings-c174053a,POST_RELEASE,I_SETTINGS,D608,D608,reports/settings-gap-list.md;docs/original-evidence/screenshots/19_Settings_Deep,SETTINGS.md,Views/SettingsForms.cs;Models/AppSettings.cs,matched
 OLD-setup-hub-2e8fa2ad,VERIFY,OTHER,,,reports/setup-hub-gap-list.md;docs/original-evidence/screenshots/06_SetUp_Hub,cards only,Views/SetUpWindow.xaml.cs,note
 OLD-setup-hub-e442af90,VERIFY,OTHER,D627;D571,D627;D571,reports/setup-hub-gap-list.md;docs/original-evidence/screenshots/06_SetUp_Hub,cards only,Views/SetUpWindow.xaml.cs,matched
 OLD-setup-hub-e4e72c46,VERIFY,OTHER,D468;D561,D468;D561,reports/setup-hub-gap-list.md;docs/original-evidence/screenshots/06_SetUp_Hub,cards only,Views/SetUpWindow.xaml.cs,matched
@@ -648,12 +648,12 @@ OLD-test-sale-workflow-e41de1db,VERIFY,C_SALE,D007,,reports/test-sale-workflow-g
 CODE-c179a0af,OPEN,E_STOCK,D590;D591,D590;D591,,LOGIC.md §6,Views/BatchPickerWindow.xaml.cs,matched
 CODE-1fbdf349,OPEN,PRINTING,D565;D690,D690,,LOGIC.md §2; DOCUMENTS.md §3,Views/BusinessLocationManagerView.cs,matched
 CODE-2583d08a,OPEN,PRINTING,D680,D680,,LOGIC.md §2; DOCUMENTS.md §3,Views/BusinessLocationManagerView.cs,matched
-CODE-3ab7e058,OPEN,PRINTING,D362,D362,,LOGIC.md §2; DOCUMENTS.md §3,Views/BusinessLocationManagerView.cs,matched
+CODE-3ab7e058,POST_RELEASE,PRINTING,D362,D362,,LOGIC.md §2; DOCUMENTS.md §3,Views/BusinessLocationManagerView.cs,matched
 CODE-6a5c6992,OPEN,PRINTING,D690;D114,D690,,LOGIC.md §2; DOCUMENTS.md §3,Views/BusinessLocationManagerView.cs,matched
 CODE-7c85002d,OPEN,PRINTING,D114,,,LOGIC.md §2; DOCUMENTS.md §3,Views/BusinessLocationManagerView.cs,matched
-CODE-852be91d,OPEN,PRINTING,D390;D362,D390;D362,,LOGIC.md §2; DOCUMENTS.md §3,Views/BusinessLocationManagerView.cs,matched
+CODE-852be91d,POST_RELEASE,PRINTING,D390;D362,D390;D362,,LOGIC.md §2; DOCUMENTS.md §3,Views/BusinessLocationManagerView.cs,matched
 CODE-b59a83ae,OPEN,PRINTING,D602,D602,,LOGIC.md §2; DOCUMENTS.md §3,Views/BusinessLocationManagerView.cs,matched
-CODE-c3e6da92,OPEN,PRINTING,D378;D566,D378;D566,,LOGIC.md §2; DOCUMENTS.md §3,Views/BusinessLocationManagerView.cs,matched
+CODE-c3e6da92,POST_RELEASE,PRINTING,D378;D566,D378;D566,,LOGIC.md §2; DOCUMENTS.md §3,Views/BusinessLocationManagerView.cs,matched
 CODE-f7e12824,OPEN,PRINTING,D377,D377,,LOGIC.md §2; DOCUMENTS.md §3,Views/BusinessLocationManagerView.cs,matched
 CODE-f8381115,OPEN,PRINTING,D177;D603,D177;D603,,LOGIC.md §2; DOCUMENTS.md §3,Views/BusinessLocationManagerView.cs,matched
 CODE-f06c347d,OPEN,F_CASH,D408,,,LOGIC.md §7,Views/CashRegisterManagerView.cs,matched
@@ -709,20 +709,20 @@ CODE-6715bfb2,OPEN,APPLICATION,D534,D534,,APPLICATION.md,Views/ManageToolStripWi
 CODE-7a992ba2,OPEN,C_SALE,,,,LOGIC.md §3,ViewModels/PayNowViewModel.cs,note
 CODE-699ef57b,BUILT_UNPROVEN,J_REPORTS,D178;D237,D237,,LOGIC.md §10,Views/QuantityDrillDownWindow.xaml.cs,matched
 CODE-65eb0105,OPEN,G_MONEY,,,,LOGIC.md §7-8,ViewModels/ReceivePaymentViewModel.cs,note
-CODE-e0f67b1a,OPEN,J_REPORTS,D598,D598,,LOGIC.md §10,Views/ReportParameterWindow.cs,matched
+CODE-e0f67b1a,POST_RELEASE,J_REPORTS,D598,D598,,LOGIC.md §10,Views/ReportParameterWindow.cs,matched
 CODE-a2ab2e1a,OPEN,D_RETURN,,,,LOGIC.md §4,ViewModels/SalesReturnViewModel.cs,note
 CODE-27a20f35,OPEN,B_PURCHASE,D256,D256,,LOGIC.md §5,Views/SetUpForms.cs,matched
 CODE-798f9c98,OPEN,B_PURCHASE,D553,D553,,LOGIC.md §5,Views/SetUpForms.cs,matched
 CODE-9de479ef,OPEN,B_PURCHASE,D074,,,LOGIC.md §5,Views/SetUpForms.cs,matched
-CODE-046d20c7,OPEN,OTHER,D609;D610,D609;D610,,cards only,Views/SetUpListSpecs.cs,matched
-CODE-07969401,OPEN,OTHER,D362,D362,,cards only,Views/SetUpListSpecs.cs,matched
+CODE-046d20c7,POST_RELEASE,OTHER,D609;D610,D609;D610,,cards only,Views/SetUpListSpecs.cs,matched
+CODE-07969401,POST_RELEASE,OTHER,D362,D362,,cards only,Views/SetUpListSpecs.cs,matched
 CODE-14268c2e,OPEN,OTHER,D281,D281,,cards only,Views/SetUpListSpecs.cs,matched
 CODE-22bd8c2c,OPEN,OTHER,D616;D617,D616;D617,,cards only,Views/SetUpListSpecs.cs,matched
 CODE-2c0b60f5,OPEN,OTHER,D281,D281,,cards only,Views/SetUpListSpecs.cs,matched
 CODE-35f25285,BUILT_UNPROVEN,OTHER,D421,D421,,cards only,Views/SetUpListSpecs.cs,matched
-CODE-4afe7316,OPEN,OTHER,D694,D694,,cards only,Views/SetUpListSpecs.cs,matched
+CODE-4afe7316,POST_RELEASE,OTHER,D694,D694,,cards only,Views/SetUpListSpecs.cs,matched
 CODE-4c9bf456,OPEN,OTHER,D268,,,cards only,Views/SetUpListSpecs.cs,matched
-CODE-54dfdc41,OPEN,OTHER,D598,D598,,cards only,Views/SetUpListSpecs.cs,matched
+CODE-54dfdc41,POST_RELEASE,OTHER,D598,D598,,cards only,Views/SetUpListSpecs.cs,matched
 CODE-55c07e74,OPEN,OTHER,D421,D421,,cards only,Views/SetUpListSpecs.cs,matched
 CODE-5ffcbb0e,OPEN,OTHER,D425,D425,,cards only,Views/SetUpListSpecs.cs,matched
 CODE-6031c796,OPEN,OTHER,D421,D421,,cards only,Views/SetUpListSpecs.cs,matched
@@ -735,8 +735,8 @@ CODE-9ad8bce6,BUILT_UNPROVEN,OTHER,D627,D627,,cards only,Views/SetUpListSpecs.cs
 CODE-a0750a6b,OPEN,OTHER,D268,,,cards only,Views/SetUpListSpecs.cs,matched
 CODE-a93f10f1,OPEN,OTHER,D403,D403,,cards only,Views/SetUpListSpecs.cs,matched
 CODE-ab601a94,OPEN,OTHER,D425,D425,,cards only,Views/SetUpListSpecs.cs,matched
-CODE-b676357d,OPEN,OTHER,D378,D378,,cards only,Views/SetUpListSpecs.cs,matched
-CODE-c4baf926,OPEN,OTHER,D256,D256,,cards only,Views/SetUpListSpecs.cs,matched
+CODE-b676357d,POST_RELEASE,OTHER,D378,D378,,cards only,Views/SetUpListSpecs.cs,matched
+CODE-c4baf926,POST_RELEASE,OTHER,D256,D256,,cards only,Views/SetUpListSpecs.cs,matched
 CODE-d1b453f1,BUILT_UNPROVEN,OTHER,D421,D421,,cards only,Views/SetUpListSpecs.cs,matched
 CODE-fa8aa0c3,OPEN,OTHER,D298,D298,,cards only,Views/SetUpListSpecs.cs,matched
 CODE-faf9612d,OPEN,OTHER,D281,D281,,cards only,Views/SetUpListSpecs.cs,matched
@@ -755,16 +755,16 @@ CODE-b9d7c95c,OPEN,I_SETTINGS,,,,SETTINGS.md,Views/SettingsForms.cs,note
 CODE-3be6fdd2,OPEN,J_REPORTS,D681;D256,D681;D256,,LOGIC.md §10,Views/StickerSheetWindow.cs,matched
 CODE-419cb0d7,OPEN,E_STOCK,,,,LOGIC.md §6,Views/StockDocumentWindow.xaml,code
 CODE-44dec36e,OPEN,E_STOCK,D621,D621,,LOGIC.md §6,Views/StockDocumentWindow.xaml.cs,matched
-CODE-9722b2bb,OPEN,E_STOCK,D362,D362,,LOGIC.md §6,Views/StockDocumentWindow.xaml.cs,matched
+CODE-9722b2bb,POST_RELEASE,E_STOCK,D362,D362,,LOGIC.md §6,Views/StockDocumentWindow.xaml.cs,matched
 CODE-afe3c24f,OPEN,E_STOCK,D554,D554,,LOGIC.md §6,Views/StockDocumentWindow.xaml,matched
 CODE-c52a37a4,OPEN,E_STOCK,D073,,,LOGIC.md §6,Views/StockDocumentWindow.xaml,matched
 CODE-2cd5870d,BUILT_UNPROVEN,E_STOCK,D178;D237,D237,,LOGIC.md §6,Views/StockDrillDownWindow.xaml.cs,matched
 CODE-306dfdc7,OPEN,E_STOCK,D671,D671,,LOGIC.md §6,Views/StockDrillDownWindow.xaml,matched
 CODE-ba308746,OPEN,E_STOCK,D671,D671,,LOGIC.md §6,Views/StockDrillDownWindow.xaml,matched
 CODE-51ae7c5e,OPEN,E_STOCK,D207,D207,,LOGIC.md §6,Views/StockLedgerWindow.xaml.cs,matched
-CODE-188af886,OPEN,B_PURCHASE,D694,D694,,LOGIC.md §5,Views/SupplierManagerView.cs,matched
+CODE-188af886,POST_RELEASE,B_PURCHASE,D694,D694,,LOGIC.md §5,Views/SupplierManagerView.cs,matched
 CODE-b83fb9ad,OPEN,B_PURCHASE,D076,,,LOGIC.md §5,Views/SupplierManagerView.cs,matched
-CODE-e29f5efa,OPEN,B_PURCHASE,D362,D362,,LOGIC.md §5,Views/SupplierManagerView.cs,matched
+CODE-e29f5efa,POST_RELEASE,B_PURCHASE,D362,D362,,LOGIC.md §5,Views/SupplierManagerView.cs,matched
 CODE-e99f0469,OPEN,B_PURCHASE,D244,,,LOGIC.md §5,Views/SupplierManagerView.cs,matched
 CODE-9b3916a1,OPEN,A_MASTERS,D281;D644,D281;D644,,LOGIC.md §9,Views/TaxManagerWindow.xaml,matched
 CODE-a9c3ae10,OPEN,A_MASTERS,D281;D644,D281;D644,,LOGIC.md §9,Views/TaxManagerWindow.xaml,matched
@@ -779,14 +779,16 @@ CODE-5fb0c707,OPEN,OTHER,,,,cards only,Views/PurchaseReturnWindow.xaml,observed
 CODE-bcce3cf0,OPEN,OTHER,D237,D237,,cards only,Views/ItemManagerView.xaml,matched
 CODE-c7e9f56c,OPEN,C_SALE,D004,,,LOGIC.md §3,ViewModels/BillingViewModel.cs,matched
 KNOW-01,OPEN,OTHER,,,,cards only,App.xaml.cs,none
-KNOW-02,OPEN,OTHER,D015;D370;D624,D370;D624,,cards only,Infrastructure/Data/Repositories/InvoiceRepository.cs;.claude/worktrees/friendly-volhard-bbbb07/Services/StoreData.cs,matched
-KNOW-03,OPEN,OTHER,D015;D370,D370,,cards only,.claude/worktrees/friendly-volhard-bbbb07/Services/ProductCatalog.cs;Infrastructure/Data/Repositories/ItemRepository.cs,matched
+KNOW-02,POST_RELEASE,OTHER,D015;D370;D624,D370;D624,,cards only,Infrastructure/Data/Repositories/InvoiceRepository.cs;.claude/worktrees/friendly-volhard-bbbb07/Services/StoreData.cs,matched
+KNOW-03,POST_RELEASE,OTHER,D015;D370,D370,,cards only,.claude/worktrees/friendly-volhard-bbbb07/Services/ProductCatalog.cs;Infrastructure/Data/Repositories/ItemRepository.cs,matched
 KNOW-04,OPEN,OTHER,D072,,,cards only,.claude/worktrees/friendly-volhard-bbbb07/Services/StoreData.Inventory.cs,matched
 KNOW-05,OPEN,OTHER,D366,D366,,cards only,Models/StoreSetup.cs,matched
 KNOW-06,VERIFY,OTHER,D587,D587,,cards only,Views/InvoicePrint.cs,matched
-KNOW-07,OPEN,OTHER,D589;D622,,,cards only,,matched
+KNOW-07,POST_RELEASE,OTHER,D589;D622,,,cards only,,matched
 KNOW-08,OPEN,OTHER,D029,,,cards only,Views/SettingsLayouts.cs,matched
 KNOW-09,OPEN,OTHER,D126,,,cards only,Views/SettingsLayouts.cs,matched
+KNOW-10,OPEN,OTHER,,,,cards only,,none
+KNOW-11,OPEN,OTHER,D622,,,cards only,MainWindow.xaml,matched
 KNOW-V01,VERIFY,OTHER,D030;D032;D033;D035;D135;D158;D159;D173;D297;D437;D677;D701,D173;D437;D677;D701,,cards only,,matched
 KNOW-V02,VERIFY,OTHER,D025;D051;D054;D065;D067;D080;D081;D087;D106;D115;D116;D122;D123;D145;D149;D175;D213;D228;D229;D234;D248;D263;D266;D315;D323;D328;D329;D423;D517,D175;D234;D248;D263;D266;D315;D323;D328;D329;D423;D517,,cards only,,matched
 KNOW-V03,VERIFY,OTHER,D129;D186;D208;D287;D288;D327;D348;D396;D440;D467;D504;D646,D186;D208;D287;D327;D348;D396;D440;D467;D504;D646,,cards only,,matched

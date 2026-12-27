@@ -3,6 +3,13 @@
 Written by `python -I tools/parity/plan.py`. Do not edit by hand. The one plan for parity work;
 `BUILD_PLAN.md` gives more detail for printing.
 
+## Owner decisions (2026-12-27)
+
+- One computer. A second computer is refused; multi-computer rows are after release.
+- Offline: the computer has no internet. With one computer there is no disconnected mode or sync.
+- SMS and schedules are on hold. Online services are out. The invoice email already built stays.
+- SQL Server is installed by hand. No database installer is built.
+
 ## How far to trust this
 
 - Rules are **observed**, **stated** (a guide), **inferred** or **unknown**. Page numbers are given only where the
@@ -17,60 +24,57 @@ Written by `python -I tools/parity/plan.py`. Do not edit by hand. The one plan f
 
 | Slice | What | State | Open rows |
 |---|---|---|---|
-| F1 | Money and data safety on one and two computers | needs the owner's decision | 4 |
+| F1 | One copy, one computer | ready | 2 |
 | F2 | Stored settings and flags that must change behaviour | ready | 5 |
 | P1 | Printing: printer settings, formats, printers, files | needs the original | 19 |
-| S1 | Billing screen: entering items and the bill lines | needs the original | 13 |
-| S2 | Taking payment: Pay Now, Express Pay, tenders, credit | needs the original | 22 |
-| S3 | Cash register day | ready | 34 |
+| S1 | Billing screen: entering items and the bill lines | needs the original | 14 |
+| S2 | Taking payment: Pay Now, Express Pay, tenders, credit | needs the original | 25 |
+| S3 | Cash register day | ready | 35 |
 | S3b | Cash payout from the drawer (Open Cash Register) | needs the original | 3 |
-| S4 | After the sale: hold, estimates, saved invoices, bookings, delivery | needs the original | 37 |
-| S5 | Returns and exchanges | needs the original | 13 |
-| S6 | Offers, tax and price lists | needs the original | 51 |
+| S4 | After the sale: hold, estimates, saved invoices, bookings, delivery | needs the original | 38 |
+| S5 | Returns and exchanges | needs the original | 14 |
+| S6 | Offers, tax and price lists | needs the original | 53 |
 | S7 | Customers, loyalty, store credit | needs the original | 45 |
 | S8 | Items, categories, bulk edit and import | needs the original | 32 |
 | S9 | Purchasing and suppliers | needs the original | 67 |
-| S10 | Stock control | needs the original | 47 |
+| S10 | Stock control | needs the original | 48 |
 | S11 | Receipts, payments, cheques | needs the original | 34 |
 | S12 | Accounts and statements | needs the original | 40 |
 | S13 | Logins, rights and audit | needs the original | 23 |
-| S14 | Reports, barcode printing, graphs | needs the original | 62 |
-| S15 | Email, SMS and schedules | needs the owner's decision | 37 |
+| S14 | Reports, barcode printing, graphs | needs the original | 63 |
 | S16 | Companies, business locations, employees | needs the original | 14 |
-| S17 | Settings, numbering and screen behaviour | needs the original | 38 |
-| S18 | Database care, install and offline | needs the owner's decision | 20 |
+| S17 | Settings, numbering and screen behaviour | needs the original | 39 |
+| S18 | Database care | needs the original | 19 |
 | S19 | Labels, packages, gift cards, BOM and time tokens | needs the original | 82 |
-| S20 | Devices and online services | needs the owner's decision | 15 |
+| S20 | Weighing scale and customer display | needs the owner's decision | 6 |
 | S21 | Everything else | needs the original | 0 |
 
-## F1. Money and data safety on one and two computers
+## F1. One copy, one computer
 
-**needs the owner's decision**
+**ready**
 
 Rules:
 
-- Owner report: a second start must not open a second copy (**stated** by the owner, behaviour **unknown**, Q1).
-- A register in use on another computer: warning Yes/No, then "close the program on that computer" (**stated**, D589 p2). Registers in use are red in Select Cash Register; taking one ends the other session (**stated**, D622 p1).
-- Server data is shared and numbers stay unique (**inferred**).
+- A second start must not open a second copy (**stated** by the owner; what the original does then is **unknown**, Q1).
+- Version 1 runs on one computer (owner, 2026-12-27). A second computer on the same database must be refused, because it can erase invoices (read in code: `InvoiceRepository.UpsertSalesInvoiceAsync`).
 
-Data and migrations: Invoice save must insert, not delete-then-insert, for a new number; take the number from `DocumentNumberSeries` inside the save transaction; change stock by a difference, not an absolute value; register table gains the holding computer. New migration after 0034.
+Data and migrations: No migration expected: hold an exclusive `sp_getapplock` (session owner) on one open connection while the program runs; SQL Server frees it if the program dies. `DbMigrator` already uses `sp_getapplock`.
 
-Code to extend: `.claude/worktrees/friendly-volhard-bbbb07/Services/ProductCatalog.cs`, `.claude/worktrees/friendly-volhard-bbbb07/Services/StoreData.cs`, `App.xaml.cs`, `Infrastructure/Data/Repositories/InvoiceRepository.cs`, `Infrastructure/Data/Repositories/ItemRepository.cs`
+Code to extend: `App.xaml.cs`
 
-Guides (cards in `docs/knowledge/cards/`): D015, D370, D589, D622, D624
+Guides (cards in `docs/knowledge/cards/`): none
 
 Acceptance:
 
-1. Two PCs on one database each save 5 bills at the same time: 10 bills, 10 numbers, stock down by the sum.
-2. PC B picks the register PC A uses: the warning appears; No keeps A working.
-3. Start the program twice on one PC: one window.
+1. Start the program twice: one window; the first comes forward.
+2. Start it on a second computer against the same database: it says the database is in use and closes.
+3. Kill the program in Task Manager and start it again: it opens.
 
 Answer first:
 
-- Owner: how many computers must version 1 serve? If one, block a second computer instead and move KNOW-02/03 after release.
-- Original: Q1 (second start).
+- Original: Q1 (second start); it only changes what the second start shows.
 
-Ledger rows (4): KNOW-01, KNOW-02, KNOW-03, KNOW-07
+Ledger rows (2): KNOW-01, KNOW-10
 
 ## F2. Stored settings and flags that must change behaviour
 
@@ -158,7 +162,7 @@ Answer first:
 
 - Original: Q16 (which batch), pictorial billing details.
 
-Ledger rows (13): BM-1, BM-11, BM-12, CODE-c179a0af, CODE-c7e9f56c, D2-191, D2-192, D2-197, D2-359, OLD-main-billing-417a7f9c, OLD-main-billing-698f7153, OLD-main-billing-777a59b4, OLD-main-billing-b1193696
+Ledger rows (14): BM-1, BM-11, BM-12, CODE-c179a0af, CODE-c7e9f56c, D2-191, D2-192, D2-197, D2-359, OLD-main-billing-417a7f9c, OLD-main-billing-5523700e, OLD-main-billing-698f7153, OLD-main-billing-777a59b4, OLD-main-billing-b1193696
 
 ## S2. Taking payment: Pay Now, Express Pay, tenders, credit
 
@@ -172,9 +176,9 @@ Rules:
 
 Data and migrations: Finance agency and food coupon commission if missing; otherwise none.
 
-Code to extend: `Views/SettingsDialogs.cs`, `ViewModels/PayNowViewModel.cs`, `ViewModels/BillingViewModel.cs`, `Views/SettingsLayouts.cs`, `Themes/Theme.xaml`, `Views/SetUpPages2.cs`, `Models/SetUpModule.cs`, `Models/Customer.cs`
+Code to extend: `Views/SettingsDialogs.cs`, `ViewModels/PayNowViewModel.cs`, `Views/SettingsLayouts.cs`, `ViewModels/BillingViewModel.cs`, `Themes/Theme.xaml`, `Views/SetUpPages2.cs`, `Models/InvoiceLine.cs`, `Models/SetUpModule.cs`
 
-Guides (cards in `docs/knowledge/cards/`): D007, D088, D216, D217, D268, D275, D303, D304, D354, D442, D479, D481, D482, D483, D537, D542, D543, D546, D612, D657
+Guides (cards in `docs/knowledge/cards/`): D007, D088, D093, D216, D217, D268, D275, D303, D304, D354, D442, D479, D481, D482, D483, D537, D542, D543, D546, D593, D612, D657, D663
 
 Acceptance:
 
@@ -184,7 +188,7 @@ Answer first:
 
 - Original: Q7 (round off).
 
-Ledger rows (22): CODE-7a992ba2, D2-026, D2-119, D2-120, D2-130, D2-144, D2-145, D2-148, D2-152, D2-158, D2-162, D2-163, D2-164, D2-205, D2-364, OLD-test-sale-workflow-4d863708, OLD-test-sale-workflow-547e9108, OLD-test-sale-workflow-81ba486f, OLD-test-sale-workflow-e41de1db, TILE-742ccd55, TILE-b2f9c1fa, TILE-e0dab7ce
+Ledger rows (25): CODE-6b3eb1d3, CODE-7a992ba2, D2-026, D2-119, D2-120, D2-130, D2-138, D2-144, D2-145, D2-148, D2-152, D2-158, D2-162, D2-163, D2-164, D2-169, D2-205, D2-364, OLD-test-sale-workflow-4d863708, OLD-test-sale-workflow-547e9108, OLD-test-sale-workflow-81ba486f, OLD-test-sale-workflow-e41de1db, TILE-742ccd55, TILE-b2f9c1fa, TILE-e0dab7ce
 
 ## S3. Cash register day
 
@@ -199,9 +203,9 @@ Rules:
 
 Data and migrations: Cash transfers gain an "Ended CashRegister" mark beside "Started".
 
-Code to extend: `Views/CashRegisterManagerView.cs`, `Themes/Theme.xaml`, `Views/CashTransferWindow.xaml`, `Models/SetUpModule.cs`, `MainWindow.xaml`, `Views/CashTransferWindow.xaml.cs`, `Views/SetUpPages2.cs`, `Models/ToolStripCatalogue.cs`
+Code to extend: `Views/CashRegisterManagerView.cs`, `Themes/Theme.xaml`, `Views/CashTransferWindow.xaml`, `MainWindow.xaml`, `Models/SetUpModule.cs`, `Views/CashTransferWindow.xaml.cs`, `Views/SetUpPages2.cs`, `Models/ToolStripCatalogue.cs`
 
-Guides (cards in `docs/knowledge/cards/`): D009, D010, D034, D110, D112, D136, D174, D212, D232, D251, D277, D353, D407, D408, D487, D514, D544, D558, D631, D633, D636, D637, D659, OLD2
+Guides (cards in `docs/knowledge/cards/`): D009, D010, D034, D110, D112, D136, D174, D212, D232, D251, D277, D353, D407, D408, D487, D514, D544, D558, D622, D631, D633, D636, D637, D659, OLD2
 
 Acceptance:
 
@@ -212,7 +216,7 @@ Answer first:
 
 - Original: what End does when the counted cash differs from the drawer (Q21).
 
-Ledger rows (34): BM-6, BM-7, CODE-27784394, CODE-dc046916, CODE-f06c347d, CODE-ff31cb7e, D2-003, D2-067, D2-076, D2-088, D2-098, D2-115, D2-123, D2-124, D2-125, D2-126, D2-127, D2-129, D2-131, D2-132, D2-133, D2-350, D2-353, D2-354, KNOW-V09, OLD-cash-registers-1a83f517, OLD-cash-registers-50d4da02, OLD-cash-registers-869d38ed, OLD-cash-registers-932d3f98, OLD-cash-registers-b410d86c, OLD-cash-registers-c0bfa2e1, OLD-grn-purchase-3dc15810, OLD-grn-purchase-7984ac32, TILE-1df0ddcb
+Ledger rows (35): BM-6, BM-7, CODE-27784394, CODE-dc046916, CODE-f06c347d, CODE-ff31cb7e, D2-003, D2-067, D2-076, D2-088, D2-098, D2-115, D2-123, D2-124, D2-125, D2-126, D2-127, D2-129, D2-131, D2-132, D2-133, D2-350, D2-353, D2-354, KNOW-11, KNOW-V09, OLD-cash-registers-1a83f517, OLD-cash-registers-50d4da02, OLD-cash-registers-869d38ed, OLD-cash-registers-932d3f98, OLD-cash-registers-b410d86c, OLD-cash-registers-c0bfa2e1, OLD-grn-purchase-3dc15810, OLD-grn-purchase-7984ac32, TILE-1df0ddcb
 
 ## S3b. Cash payout from the drawer (Open Cash Register)
 
@@ -250,9 +254,9 @@ Rules:
 
 Data and migrations: Little: delivery notes and missing-number renumbering.
 
-Code to extend: `Views/InvoiceDetailsWindow.xaml`, `Views/SalesInvoiceManagerWindow.xaml`, `Themes/Theme.xaml`, `Views/SettingsDialogs.cs`, `MainWindow.xaml`, `Views/SetUpListSpecs.cs`, `Views/SettingsLayouts.cs`, `Models/InvoiceLine.cs`
+Code to extend: `Views/InvoiceDetailsWindow.xaml`, `Views/SalesInvoiceManagerWindow.xaml`, `Themes/Theme.xaml`, `Views/SetUpListSpecs.cs`, `Views/SettingsDialogs.cs`, `MainWindow.xaml`, `Views/SetUpPages34.cs`, `Views/SettingsLayouts.cs`
 
-Guides (cards in `docs/knowledge/cards/`): D014, D023, D028, D045, D143, D155, D161, D168, D245, D265, D268, D275, D295, D303, D353, D375, D397, D410, D411, D421, D469, D470, D490, D492, D496, D520, D524, D570, D587, D593, D597, D639, D674
+Guides (cards in `docs/knowledge/cards/`): D014, D018, D023, D028, D045, D143, D155, D161, D168, D245, D265, D268, D275, D295, D303, D353, D375, D397, D410, D411, D421, D469, D470, D490, D492, D496, D520, D524, D570, D587, D593, D597, D639, D674
 
 Acceptance:
 
@@ -262,7 +266,7 @@ Answer first:
 
 - Original: Q5 (reprint), renumbering behaviour.
 
-Ledger rows (37): BM-4, BM-5, CODE-0c10b639, CODE-1d0c89f4, CODE-64737bc9, CODE-7f78218e, CODE-85f9dae9, CODE-a0750a6b, CODE-c036f4e4, CODE-f8cf8a2b, D2-025, D2-082, D2-096, D2-137, D2-141, D2-171, D2-173, D2-183, D2-188, D2-193, D2-195, D2-196, D2-200, D2-201, D2-202, D2-206, D2-314, D2-322, D2-324, D2-328, OLD-settings-4eb8fbf2, OLD-stock-1a57c621, TILE-285300fa, TILE-6646f547, TILE-77680bf7, TILE-b3b7e853, TILE-c9ecad15
+Ledger rows (38): BM-4, BM-5, CODE-0c10b639, CODE-1d0c89f4, CODE-64737bc9, CODE-7f78218e, CODE-85f9dae9, CODE-a0750a6b, CODE-c036f4e4, CODE-f8cf8a2b, D2-025, D2-082, D2-096, D2-137, D2-141, D2-171, D2-173, D2-183, D2-188, D2-193, D2-195, D2-196, D2-200, D2-201, D2-202, D2-206, D2-314, D2-322, D2-324, D2-328, OLD-settings-4eb8fbf2, OLD-setup-page3-27cba32e, OLD-stock-1a57c621, TILE-285300fa, TILE-6646f547, TILE-77680bf7, TILE-b3b7e853, TILE-c9ecad15
 
 ## S5. Returns and exchanges
 
@@ -276,7 +280,7 @@ Data and migrations: Exchange purchase lines if missing.
 
 Code to extend: `Themes/Theme.xaml`, `Models/SalesReturnRecord.cs`, `Models/SetUpModule.cs`, `ViewModels/BillingViewModel.cs`, `ViewModels/SalesReturnViewModel.cs`, `Models/ToolStripCatalogue.cs`, `ViewModels/PayNowViewModel.cs`, `ViewModels/ReceivePaymentViewModel.cs`
 
-Guides (cards in `docs/knowledge/cards/`): D023, D124, D172, D193, D194, D303, D353, D376, D416, D417, D418, D485, D488, D509, D543, D558
+Guides (cards in `docs/knowledge/cards/`): D023, D124, D172, D193, D194, D303, D353, D376, D416, D417, D418, D485, D488, D509, D543, D558, D593
 
 Acceptance:
 
@@ -286,7 +290,7 @@ Answer first:
 
 - Original: Q12 (return sides), Q20.
 
-Ledger rows (13): BM-2, CODE-4eb4ddac, CODE-a2ab2e1a, D2-111, D2-114, D2-153, D2-166, D2-185, KNOW-V07, OLD-receive-payment-501941a0, OLD-test-sale-workflow-0edbf321, TILE-264d0306, TILE-62c961a9
+Ledger rows (14): BM-2, BM-8, CODE-4eb4ddac, CODE-a2ab2e1a, D2-111, D2-114, D2-153, D2-166, D2-185, KNOW-V07, OLD-receive-payment-501941a0, OLD-test-sale-workflow-0edbf321, TILE-264d0306, TILE-62c961a9
 
 ## S6. Offers, tax and price lists
 
@@ -300,9 +304,9 @@ Rules:
 
 Data and migrations: Offer rules are stored; applied offers must be saved on the invoice line.
 
-Code to extend: `Views/SetUpListSpecs.cs`, `Views/SetUpPages34.cs`, `MainWindow.xaml`, `Views/SettingsDialogs.cs`, `Views/SettingsLayouts.cs`, `Services/StoreData.SetUp.cs`, `Views/ItemManagerView.xaml.cs`, `Views/SetUpForms.cs`
+Code to extend: `Views/SetUpListSpecs.cs`, `Views/SetUpPages34.cs`, `Views/SettingsDialogs.cs`, `Views/SettingsLayouts.cs`, `MainWindow.xaml`, `Views/ItemManagerView.xaml.cs`, `Services/StoreData.SetUp.cs`, `Views/SetUpForms.cs`
 
-Guides (cards in `docs/knowledge/cards/`): D006, D052, D127, D171, D181, D188, D219, D255, D281, D316, D318, D319, D324, D326, D330, D337, D338, D344, D345, D346, D347, D364, D403, D406, D446, D508, D515, D521, D602, D642, D643, D644, D656, D672, D676, D696
+Guides (cards in `docs/knowledge/cards/`): D006, D052, D127, D171, D181, D188, D219, D255, D281, D316, D318, D319, D324, D326, D330, D337, D338, D344, D345, D346, D347, D364, D403, D406, D446, D499, D508, D515, D521, D602, D642, D643, D644, D656, D672, D676, D696
 
 Acceptance:
 
@@ -314,7 +318,7 @@ Answer first:
 
 Depends on rows: CODE-6fa71857
 
-Ledger rows (51): CODE-14268c2e, CODE-2c0b60f5, CODE-6fa71857, CODE-7e0637bb, CODE-9b3916a1, CODE-a93f10f1, CODE-a9c3ae10, CODE-faf9612d, D2-009, D2-029, D2-149, D2-150, D2-151, D2-174, D2-176, D2-184, D2-187, D2-194, D2-203, D2-251, D2-281, D2-286, D2-287, D2-288, D2-289, D2-290, D2-291, D2-292, D2-293, D2-294, D2-295, D2-357, D2-358, DOC-058, OLD-items-008ba69f, OLD-items-8cc5369f, OLD-reports-aa57bc10, OLD-setup-page3-1b33cc4b, OLD-setup-page3-47c29646, OLD-setup-page3-820f2005, OLD-setup-page4-22540c1e, OLD-setup-page4-ded6d83c, TILE-07e9c931, TILE-12952e3f, TILE-1911bdd1, TILE-36a4bd91, TILE-396a4195, TILE-68fddf9e, TILE-7fae9687, TILE-c64ee5d5, TILE-f4c6cb11
+Ledger rows (53): CODE-14268c2e, CODE-2c0b60f5, CODE-6fa71857, CODE-7e0637bb, CODE-9b3916a1, CODE-a93f10f1, CODE-a9c3ae10, CODE-faf9612d, D2-009, D2-029, D2-149, D2-150, D2-151, D2-174, D2-176, D2-184, D2-187, D2-194, D2-203, D2-224, D2-251, D2-281, D2-286, D2-287, D2-288, D2-289, D2-290, D2-291, D2-292, D2-293, D2-294, D2-295, D2-357, D2-358, DOC-058, OLD-items-008ba69f, OLD-items-8cc5369f, OLD-items-ce87cf65, OLD-reports-aa57bc10, OLD-setup-page3-1b33cc4b, OLD-setup-page3-47c29646, OLD-setup-page3-820f2005, OLD-setup-page4-22540c1e, OLD-setup-page4-ded6d83c, TILE-07e9c931, TILE-12952e3f, TILE-1911bdd1, TILE-36a4bd91, TILE-396a4195, TILE-68fddf9e, TILE-7fae9687, TILE-c64ee5d5, TILE-f4c6cb11
 
 ## S7. Customers, loyalty, store credit
 
@@ -404,7 +408,7 @@ Data and migrations: Transfer requests, containers, make plan.
 
 Code to extend: `Views/SetUpPages2.cs`, `Views/TransferStockView.cs`, `Models/Inventory.cs`, `Views/BusinessLocationManagerView.cs`, `Views/ManageStockView.xaml`, `Models/SetUpModule.cs`, `Views/EmployeeManagerView.cs`, `Views/SettingsDialogs.cs`
 
-Guides (cards in `docs/knowledge/cards/`): D059, D073, D098, D114, D121, D191, D197, D249, D253, D256, D267, D279, D283, D307, D356, D385, D386, D388, D469, D470, D475, D512, D523, D552, D554, D567, D606, D621, D632, D634, D637, D638, D666, D671
+Guides (cards in `docs/knowledge/cards/`): D059, D073, D098, D114, D121, D191, D197, D249, D253, D256, D267, D279, D283, D307, D356, D385, D386, D388, D469, D470, D475, D512, D523, D549, D552, D554, D567, D606, D621, D632, D634, D637, D638, D666, D671
 
 Acceptance:
 
@@ -414,7 +418,7 @@ Answer first:
 
 - Original: Q11; company-to-company entries.
 
-Ledger rows (47): CODE-0dc852ee, CODE-419cb0d7, CODE-44dec36e, CODE-50df8402, CODE-7c85002d, CODE-8f6727e9, CODE-afe3c24f, CODE-bd01c246, CODE-c52a37a4, CODE-faa8484d, D2-271, D2-272, D2-273, D2-274, D2-275, D2-276, D2-277, D2-278, D2-337, D2-351, DOC-052, OLD-business-location-employees-63aa981b, OLD-business-location-employees-b1932841, OLD-business-location-employees-f759e707, OLD-setup-page2-89c663f3, OLD-setup-page4-b0b99282, OLD-stock-c30de3fc, OLD-stock-cb3fa64a, TILE-015af0fa, TILE-06bf52eb, TILE-07294c95, TILE-07afd510, TILE-19b82ac3, TILE-2ca6c8ee, TILE-506c7d14, TILE-7b946ee1, TILE-8a8934af, TILE-9cb467b6, TILE-9ce61028, TILE-aaea3368, TILE-b5e8ef1e, TILE-be133314, TILE-c07fbc7a, TILE-c3181f0a, TILE-d0d35ecb, TILE-d177b768, TILE-d75304dc
+Ledger rows (48): CODE-0dc852ee, CODE-419cb0d7, CODE-44dec36e, CODE-50df8402, CODE-7c85002d, CODE-8f6727e9, CODE-afe3c24f, CODE-bd01c246, CODE-c52a37a4, CODE-faa8484d, D2-271, D2-272, D2-273, D2-274, D2-275, D2-276, D2-277, D2-278, D2-337, D2-351, DOC-052, OLD-business-location-employees-63aa981b, OLD-business-location-employees-b1932841, OLD-business-location-employees-f759e707, OLD-setup-page2-89c663f3, OLD-setup-page4-b0b99282, OLD-stock-aaa1f117, OLD-stock-c30de3fc, OLD-stock-cb3fa64a, TILE-015af0fa, TILE-06bf52eb, TILE-07294c95, TILE-07afd510, TILE-19b82ac3, TILE-2ca6c8ee, TILE-506c7d14, TILE-7b946ee1, TILE-8a8934af, TILE-9cb467b6, TILE-9ce61028, TILE-aaea3368, TILE-b5e8ef1e, TILE-be133314, TILE-c07fbc7a, TILE-c3181f0a, TILE-d0d35ecb, TILE-d177b768, TILE-d75304dc
 
 ## S11. Receipts, payments, cheques
 
@@ -504,7 +508,7 @@ Data and migrations: Possibly none.
 
 Code to extend: `Views/ReportManagerView.cs`, `Views/SetUpListSpecs.cs`, `Services/ReportQueries.cs`, `Views/SetUpPages34.cs`, `Views/BarcodePrintingView.cs`, `Services/ReportEngine.cs`, `Services/ReportLayouts.cs`, `Views/DashboardAboutWindows.cs`
 
-Guides (cards in `docs/knowledge/cards/`): D036, D037, D039, D040, D044, D120, D178, D197, D210, D211, D231, D237, D311, D312, D325, D392, D421, D424, D452, D531, D576, D578, D579, D582, D602, D603, D665, D667, D671, D681, D685, D697
+Guides (cards in `docs/knowledge/cards/`): D036, D037, D038, D039, D044, D120, D178, D197, D210, D211, D231, D237, D311, D312, D325, D392, D420, D421, D424, D449, D452, D531, D577, D578, D579, D582, D598, D602, D603, D665, D667, D671, D681, D685, D697
 
 Acceptance:
 
@@ -514,32 +518,7 @@ Answer first:
 
 - Original: column sets of the grid reports.
 
-Ledger rows (62): CODE-2cd5870d, CODE-306dfdc7, CODE-35f25285, CODE-55c07e74, CODE-6031c796, CODE-699ef57b, CODE-69fbfcc9, CODE-75e55709, CODE-ba308746, CODE-d1b453f1, CODE-ffd4c99d, D2-014, D2-023, D2-084, D2-167, D2-172, D2-261, D2-296, D2-298, D2-299, D2-300, D2-302, D2-303, D2-306, D2-318, D2-319, D2-320, D2-333, D2-334, D2-361, KNOW-V13, OLD-barcode-printing-13bd2de1, OLD-barcode-printing-58ff3b9e, OLD-barcode-printing-92539197, OLD-barcode-printing-c57f927f, OLD-dashboard-about-77c32281, OLD-dashboard-about-89971412, OLD-dashboard-about-a823a4f3, OLD-invoice-layout-5a9aed41, OLD-invoice-layout-93efea32, OLD-invoice-layout-d999a32e, OLD-invoice-layout-ed1ca1e9, OLD-reports-0188773c, OLD-reports-0f47f051, OLD-reports-28ec033a, OLD-reports-2da956c2, OLD-reports-557dc741, OLD-reports-d51fa28e, OLD-reports-ed725f06, OLD-reports-fa1ee9d7, OLD-setup-page4-897f6902, OLD-stock-301604fc, TILE-23d97960, TILE-4fd0f308, TILE-59fd3bab, TILE-81e4827d, TILE-944687ab, TILE-be1678de, TILE-e4cf7133, TILE-f1a95300, TILE-f4468fe8, TILE-ff00c086
-
-## S15. Email, SMS and schedules
-
-**needs the owner's decision**
-
-Rules:
-
-- SMS and email templates per location and transaction; scheduler sends reports (**stated**, D362, D378, D598, D599, D609-D611).
-- A mail that fails never undoes the save (AGENTS.md §5).
-
-Data and migrations: Templates, gateway settings, schedule table.
-
-Code to extend: `Views/SetUpListSpecs.cs`, `Views/CustomerManagerView.cs`, `Views/SettingsDialogs.cs`, `Views/SettingsLayouts.cs`, `Views/BusinessLocationManagerView.cs`, `Views/ReportParameterWindow.cs`, `Views/SetUpPages34.cs`, `Views/SupplierManagerView.cs`
-
-Guides (cards in `docs/knowledge/cards/`): D018, D121, D245, D256, D268, D353, D362, D372, D378, D390, D420, D449, D549, D566, D577, D593, D594, D598, D599, D600, D608, D609, D610, D611, D694
-
-Acceptance:
-
-1. A saved bill sends one mail; with the server off the bill is still saved.
-
-Answer first:
-
-- Owner: which SMS gateway or dongle, and is a scheduler needed at release?
-
-Ledger rows (37): BM-8, CODE-046d20c7, CODE-07969401, CODE-188af886, CODE-3ab7e058, CODE-4afe7316, CODE-54dfdc41, CODE-6b3eb1d3, CODE-852be91d, CODE-9722b2bb, CODE-b676357d, CODE-c3e6da92, CODE-c4baf926, CODE-e0f67b1a, CODE-e29f5efa, D2-033, D2-301, D2-309, D2-325, D2-329, D2-330, D2-331, D2-338, D2-339, D2-340, D2-341, DOC-060, OLD-dashboard-about-1c58f2b7, OLD-reports-f0dd33af, OLD-setup-page3-27cba32e, OLD-setup-page3-86031dca, OLD-stock-aaa1f117, TILE-50652da7, TILE-9f2c928f, TILE-c237cfc6, TILE-cecd0c7b, TILE-db3a6876
+Ledger rows (63): CODE-2cd5870d, CODE-306dfdc7, CODE-35f25285, CODE-55c07e74, CODE-6031c796, CODE-699ef57b, CODE-69fbfcc9, CODE-75e55709, CODE-ba308746, CODE-d1b453f1, CODE-ffd4c99d, D2-014, D2-023, D2-084, D2-167, D2-172, D2-261, D2-284, D2-298, D2-299, D2-300, D2-302, D2-303, D2-306, D2-319, D2-320, D2-333, D2-334, D2-361, DOC-060, KNOW-V13, OLD-barcode-printing-13bd2de1, OLD-barcode-printing-58ff3b9e, OLD-barcode-printing-92539197, OLD-barcode-printing-c57f927f, OLD-dashboard-about-77c32281, OLD-dashboard-about-89971412, OLD-dashboard-about-a823a4f3, OLD-invoice-layout-5a9aed41, OLD-invoice-layout-93efea32, OLD-invoice-layout-d999a32e, OLD-invoice-layout-ed1ca1e9, OLD-reports-0188773c, OLD-reports-0f47f051, OLD-reports-28ec033a, OLD-reports-2da956c2, OLD-reports-557dc741, OLD-reports-d51fa28e, OLD-reports-ed725f06, OLD-reports-f0dd33af, OLD-reports-fa1ee9d7, OLD-setup-page4-897f6902, OLD-stock-301604fc, TILE-23d97960, TILE-4fd0f308, TILE-59fd3bab, TILE-81e4827d, TILE-944687ab, TILE-be1678de, TILE-e4cf7133, TILE-f1a95300, TILE-f4468fe8, TILE-ff00c086
 
 ## S16. Companies, business locations, employees
 
@@ -571,7 +550,7 @@ Ledger rows (14): CODE-4f122598, CODE-e11dd036, CODE-fe480f2b, D2-073, D2-083, D
 
 Rules:
 
-- Number from Code Format per location and document type, register prefix offline (**stated**, D564, D570; SETTINGS §6).
+- Number from Code Format per location and document type (**stated**, D564, D570; SETTINGS §6).
 - Some settings need a restart (**stated**, SETTINGS §2).
 
 Data and migrations: CodeFormat table.
@@ -588,34 +567,33 @@ Answer first:
 
 - Original: Q3, Q6, Q13.
 
-Ledger rows (38): CODE-14a01292, CODE-4c9bf456, CODE-6380d51d, CODE-9623c141, CODE-a10791f2, CODE-b1811a47, CODE-b9d7c95c, CODE-ea4c4911, CODE-ec89938a, D2-013, D2-039, D2-109, D2-186, D2-190, D2-199, D2-204, D2-256, D2-310, D2-313, D2-335, D2-344, D2-346, D2-355, DOC-061, DOC-070, LIVE-G07, OLD-settings-1af69eef, OLD-settings-6524f8ae, OLD-setup-hub-2e8fa2ad, OLD-setup-hub-e4e72c46, OLD-setup-hub-f0355154, OLD-setup-page2-bd07a11c, OLD-setup-page3-67bd9c30, OLD-setup-page4-387de42e, TILE-497f72b2, TILE-526b9146, TILE-952e64c5, TILE-dc1f2819
+Ledger rows (39): CODE-14a01292, CODE-4c9bf456, CODE-6380d51d, CODE-9623c141, CODE-a10791f2, CODE-b1811a47, CODE-b9d7c95c, CODE-ea4c4911, CODE-ec89938a, D2-013, D2-039, D2-109, D2-186, D2-190, D2-199, D2-204, D2-256, D2-310, D2-313, D2-335, D2-344, D2-346, D2-355, DOC-061, DOC-070, LIVE-G07, OLD-dashboard-about-1c58f2b7, OLD-settings-1af69eef, OLD-settings-6524f8ae, OLD-setup-hub-2e8fa2ad, OLD-setup-hub-e4e72c46, OLD-setup-hub-f0355154, OLD-setup-page2-bd07a11c, OLD-setup-page3-67bd9c30, OLD-setup-page4-387de42e, TILE-497f72b2, TILE-526b9146, TILE-952e64c5, TILE-dc1f2819
 
-## S18. Database care, install and offline
+## S18. Database care
 
-**needs the owner's decision**
+**needs the original**
 
 Rules:
 
 - Backup on close, reminder and before bulk changes (**stated**, D162, D302); restore with two warnings and restart (**stated**, D571).
-- Offline: limited payment modes, no Set-Up, sync both ways (**stated**, D624, D691).
+- The program works with no internet (owner, 2026-12-27). SQL Server is installed by hand, so there is no database installer.
 
-Data and migrations: Offline needs a local store and a sync design; close database needs opening balances.
+Data and migrations: Close database needs opening balances.
 
-Code to extend: `Views/SetUpListSpecs.cs`, `Views/SetUpWindow.xaml.cs`, `Models/SetUpModule.cs`, `Views/SettingsDialogs.cs`, `Themes/Theme.xaml`, `Views/DashboardAboutWindows.cs`, `Views/ItemManagerView.xaml.cs`, `Views/SettingsLayouts.cs`
+Code to extend: `Views/SetUpListSpecs.cs`, `Views/SetUpWindow.xaml.cs`, `Models/AppSettings.cs`, `Models/SetUpModule.cs`, `Views/DashboardAboutWindows.cs`, `Views/ItemManagerView.xaml.cs`, `Views/SetUpPages34.cs`, `Views/SettingsDialogs.cs`
 
-Guides (cards in `docs/knowledge/cards/`): D013, D015, D019, D148, D150, D184, D220, D357, D381, D389, D444, D460, D571, D572, D615, D616, D617, D618, D619, D621, D625, D627, D629, D682, D683, D686, D687, D688, D691, D703, D704
+Guides (cards in `docs/knowledge/cards/`): D013, D019, D148, D150, D180, D184, D220, D357, D372, D378, D381, D389, D444, D460, D571, D572, D611, D615, D616, D617, D618, D619, D621, D627, D629, D682, D683, D688
 
 Acceptance:
 
 1. Back up, change, restore: the earlier figures are back.
+2. With the network unplugged: sell, receive stock, print and back up all work.
 
 Answer first:
 
-- Owner: is offline mode in version 1? Is there an installer, and who installs SQL Server (H-06)?
+- Original: what Close Database carries forward.
 
-Depends on rows: KNOW-02, KNOW-03
-
-Ledger rows (20): CODE-22bd8c2c, CODE-81b5a830, CODE-9ad8bce6, CODE-cd955091, CODE-fc10ccd4, D2-030, D2-035, D2-036, D2-091, D2-106, D2-315, D2-342, D2-343, D2-345, D2-347, KNOW-V06, OLD-setup-hub-e442af90, TILE-9783d3aa, TILE-b843d5b9, TILE-c25429ce
+Ledger rows (19): CODE-22bd8c2c, CODE-81b5a830, CODE-9ad8bce6, CODE-cd955091, CODE-fc10ccd4, D2-035, D2-091, D2-106, D2-315, D2-342, D2-343, D2-345, KNOW-V06, OLD-settings-8ce783df, OLD-setup-hub-e442af90, OLD-setup-page3-86031dca, TILE-9783d3aa, TILE-b843d5b9, TILE-c25429ce
 
 ## S19. Labels, packages, gift cards, BOM and time tokens
 
@@ -641,19 +619,20 @@ Answer first:
 
 Ledger rows (82): CODE-132ed659, CODE-587b7d48, CODE-5fb0c707, CODE-609c3155, CODE-61d55b95, CODE-769a8c84, CODE-a0fe4ab6, CODE-baaea150, CODE-ef2ed998, D2-008, D2-010, D2-011, D2-050, D2-054, D2-057, D2-063, D2-103, D2-110, D2-128, D2-142, D2-154, D2-155, D2-156, D2-157, D2-159, D2-165, D2-180, D2-181, D2-182, D2-189, D2-229, D2-230, D2-231, D2-233, D2-234, D2-235, D2-236, D2-237, D2-238, D2-239, D2-240, D2-241, D2-242, D2-243, D2-244, D2-245, D2-246, D2-247, D2-248, D2-249, D2-250, D2-252, D2-253, D2-254, D2-255, D2-257, D2-258, D2-260, D2-262, D2-263, D2-264, D2-265, D2-266, D2-267, D2-268, D2-269, D2-321, D2-323, D2-349, D2-352, DOC-044, DOC-057, KNOW-V14, OLD-customers-52198b13, OLD-grn-purchase-cf213a08, OLD-items-1bac4593, OLD-items-3acc6ae0, OLD-settings-a23d123b, OLD-setup-page4-7e6432b8, OLD-stock-f1d2e230, TILE-3e2b0569, TILE-b95cea54
 
-## S20. Devices and online services
+## S20. Weighing scale and customer display
 
 **needs the owner's decision**
 
 Rules:
 
 - Scale on COM port 9600/8/None/1 (**stated**, D462, D463, D595); pole display (**stated**, D379).
+- Online services are out: the computer is offline (owner, 2026-12-27).
 
 Data and migrations: Machine-level device settings.
 
-Code to extend: `Views/SettingsDialogs.cs`, `Models/AppSettings.cs`, `Views/SettingsForms.cs`, `Views/SettingsLayouts.cs`, `MainWindow.xaml`, `Views/ItemManagerView.xaml.cs`, `MainWindow.xaml.cs`, `Models/InvoiceLine.cs`
+Code to extend: `Views/SettingsDialogs.cs`, `MainWindow.xaml`, `MainWindow.xaml.cs`, `Models/AppSettings.cs`, `Views/ItemManagerView.xaml.cs`, `Views/SettingsForms.cs`, `Views/SettingsLayouts.cs`
 
-Guides (cards in `docs/knowledge/cards/`): D020, D038, D093, D180, D225, D226, D281, D379, D460, D462, D499, D595, D608, D663, D678
+Guides (cards in `docs/knowledge/cards/`): D020, D225, D226, D379, D462, D595
 
 Acceptance:
 
@@ -661,9 +640,9 @@ Acceptance:
 
 Answer first:
 
-- Owner: which hardware and services, and is one available for testing?
+- Owner: does the shop have a weighing scale or a pole / customer display to test with?
 
-Ledger rows (15): CODE-201ade3f, D2-031, D2-138, D2-169, D2-224, D2-284, D2-307, D2-326, KNOW-V04, OLD-items-ce87cf65, OLD-main-billing-5523700e, OLD-settings-8ce783df, OLD-settings-ba601c83, OLD-settings-c174053a, TILE-39cf01fc
+Ledger rows (6): CODE-201ade3f, D2-307, D2-326, KNOW-V04, OLD-settings-ba601c83, TILE-39cf01fc
 
 ## S21. Everything else
 
@@ -693,7 +672,7 @@ Ledger rows (0):
 
 **PARITY_OK** (26), proven against the original: D2-001, D2-002, D2-004, D2-005, D2-007, D2-015, D2-020, D2-107, D2-207, D2-219, D2-363, LIVE-B01, LIVE-G01, LIVE-G02, LIVE-G03, LIVE-G04, LIVE-G05, LIVE-G06, LIVE-G08, LIVE-G10, LIVE-G12, LIVE-G13, LIVE-G15, TILE-1009dcb8, TILE-1e8d6480, TILE-4901a605
 
-**POST_RELEASE** (39), after release (owner, E-092: retail first): BM-13, BM-14, CODE-24c39d62, CODE-265a0954, CODE-9960a7cb, CODE-da69c9b9, D2-041, D2-042, D2-043, D2-044, D2-045, D2-046, D2-047, D2-048, D2-049, D2-051, D2-052, D2-055, D2-056, D2-058, D2-059, D2-060, D2-061, D2-062, D2-064, D2-079, D2-080, D2-081, D2-102, D2-104, D2-108, D2-122, D2-332, TILE-06d4708e, TILE-08bff19d, TILE-37d93d5a, TILE-6ce48ec6, TILE-71f5249c, TILE-b8cf93f7
+**POST_RELEASE** (78), after release or on hold by the owner (E-092 retail first, E-191); each row's note or module says which: BM-13, BM-14, CODE-046d20c7, CODE-07969401, CODE-188af886, CODE-24c39d62, CODE-265a0954, CODE-3ab7e058, CODE-4afe7316, CODE-54dfdc41, CODE-852be91d, CODE-9722b2bb, CODE-9960a7cb, CODE-b676357d, CODE-c3e6da92, CODE-c4baf926, CODE-da69c9b9, CODE-e0f67b1a, CODE-e29f5efa, D2-030, D2-031, D2-033, D2-036, D2-041, D2-042, D2-043, D2-044, D2-045, D2-046, D2-047, D2-048, D2-049, D2-051, D2-052, D2-055, D2-056, D2-058, D2-059, D2-060, D2-061, D2-062, D2-064, D2-079, D2-080, D2-081, D2-102, D2-104, D2-108, D2-122, D2-296, D2-301, D2-309, D2-318, D2-325, D2-329, D2-330, D2-331, D2-332, D2-338, D2-339, D2-340, D2-341, D2-347, KNOW-02, KNOW-03, KNOW-07, OLD-settings-c174053a, TILE-06d4708e, TILE-08bff19d, TILE-37d93d5a, TILE-50652da7, TILE-6ce48ec6, TILE-71f5249c, TILE-9f2c928f, TILE-b8cf93f7, TILE-c237cfc6, TILE-cecd0c7b, TILE-db3a6876
 
 **OUT_OF_SCOPE** (17), not application behaviour: D2-032, TILE-0a0e2c95, TILE-0ee95386, TILE-28aef09f, TILE-2c9ef8a6, TILE-3998dac2, TILE-4c225c65, TILE-4ce3ce56, TILE-51be96e1, TILE-71c7e87e, TILE-93a1eb53, TILE-9d3f10ad, TILE-b6e76f24, TILE-b750a3cc, TILE-d668c33b, TILE-d6993740, TILE-f8508e9d
 
