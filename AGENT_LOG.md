@@ -32,12 +32,14 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-27, E-180.
+Last updated: 2026-12-27, E-182.
 
-- **App icon (E-180):** regenerate with `python -I Assets/Toolbar/make_icons.py app`. The mark is a red tile and a
-  white outline cart, handle on the right. Sizes 16–32 are painted on the pixel grid; 40 and up use the smooth cart.
-  `logo.png` is the WPF fallback; `NativeAppIcon` sets the multi-size `app.ico` frames on each window.
-  Header badge stays `logo_round.png`.
+- **App icon (E-180, E-181):** regenerate the EXE icon with `python -I Assets/Toolbar/make_icons.py app`. The mark is a
+  red tile and a white outline cart, handle on the right. Sizes 16–32 are painted on the pixel grid; 40 and up use the
+  smooth cart. `logo.png` is the WPF fallback; `NativeAppIcon` sets the multi-size `app.ico` frames on each window.
+  The billing header and the login window use the same cart inside the round badge `Assets/Toolbar/logo_round.png`
+  (62px on the billing header). A store logo still replaces that badge. Rewrite `logo_round.png` from `logo_round()`
+  only; a full `make_icons.py` run also rewrites the toolbar tiles.
 
 - **Edit Sales Invoice (E-158):** save an edited bill only through `StoreData.ReplaceInvoice`. A new action that saves the screen bill must call `RefusedWhileEditing` or handle `Editing`.
 - **Bill of material (E-168):** stock of components moves only through `StoreData.RecordMakeBreak` and `CancelMakeBreak`.
@@ -224,6 +226,7 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 ## Gotchas (learned the hard way)
 
 - **App icon small frames (E-180):** do not downscale the outline cart to 16–32px. The basket fills in and the taskbar shows a white slab. Paint those shells in `_small_mark`. A window search for title text `SmartPOS` also matches the editor window `SmartPOSv1 - Grok Build`; match the process id.
+- **Header badge (E-181):** rewrite `Assets/Toolbar/logo_round.png` from `logo_round()` alone. Running `make_icons.py` with no `app` argument also rewrites the toolbar tiles.
 - UI Automation `Toggle()` on a list filter check box raises no Click, so the list does not reload. Focus it and post Space (E-177).
 
 - **Set-Up Title flip (E-038):** same HWND; Title becomes the module name when a page hosts. Wait out `Initializing` before UIA Invoke on main.
@@ -302,6 +305,38 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-182  2026-12-27  Claude Code (Sonnet 5.6)  Daily screens run; Cash Transfer to a bank built
+- **Run on a database copy:** sale (Pay Now 149), GRN of 5, Composite Sales Return for cash, Manage Stock and Manage
+  Cash Register views, Cash Transfer. Stock 42 -> 41 -> 46 -> 47 and drawer 5650 -> 5799 -> 5650, as expected.
+- **Gap found and built (D2-353, tutorial D636):** Add New Cash Transfer showed To Bank but refused every save with
+  "Please specify 'Adjustment Cash Register'". It now saves to a bank account: `SaveCashTransferToBank`, migration
+  `0034_cash_transfer_bank.sql`, journal Petty Cash / Credit Card A/c to the bank, delete gives cash and card slips
+  (with their dates) back. The bank lists were hard-coded sample names; they now come from Set-Up > Bank Accounts.
+  Without an account it says "Please specify 'Bank Account'." (our wording; the original's was not checked).
+- **Checked:** posting probe 1033 ALL PASS; app build 0/0 into a scratch folder (`bin` was locked by a SmartPOS I did
+  not start); on the copy, through the window: refused without an account, then 1,000.00 cash and 1,280.50 card to
+  account 1000234567.
+- **NOT checked:** the database rows and the Transfer Cash list after that save on screen (the script failed to read
+  them, then another SmartPOS had started on the test copy, so I stopped; the probe covers entries and delete); the
+  window against the original; cheques and food coupons in a transfer (not built); the printed slip.
+- **Test copy left in place:** `SmartPOS_test_E112ui` was not dropped, because a SmartPOS started at 10:56 (not by me)
+  was still connected to it. `connection.json` is back on "SmartPOS". Close that window, then drop the copy.
+- **Not pushed. Not mine, left uncommitted:** `Assets/Toolbar/make_icons.py`, `logo_round.png`, `__pycache__`.
+
+### E-181  2026-12-27  Cursor (Composer)  New cart badge placed on the billing header
+- **Goal:** User asked to place the new logo on the main window as well, fitted to that screen.
+- **Done:**
+  - Redrew `logo_round()` in `Assets/Toolbar/make_icons.py`. Same outline cart as the app icon, handle on the right,
+    inside the existing metal ring and a red disc. Cart is scaled to 64% so the handle and wheels stay inside the circle.
+  - Wrote `Assets/Toolbar/logo_round.png` only. Did not rerun the full tile generator.
+  - `MainWindow.xaml` still shows that file at 62px with "SmartPOS v1" under it. Login window uses the same file.
+    A store logo from Settings still replaces the badge.
+- **Checked:** `dotnet build SmartPOSv1.csproj` 0 errors, 0 warnings (**verified**). PrintWindow of the login window
+  shows the new round badge (**verified**). Signed in and PrintWindow of the billing window shows the same badge in
+  the header, left of the store name (**verified**). Did **not** set a custom store logo. Did **not** capture the
+  About window.
+- **Left over / next:** none for this badge.
 
 ### E-180  2026-12-27  Cursor (Composer)  App icon redrawn to the outline cart the user picked
 - **Goal:** The E-178 filled cart and pixel cart were rejected. The user asked for the third screenshot: a white outline cart with a grid basket on a red tile, readable on the taskbar and in Explorer.

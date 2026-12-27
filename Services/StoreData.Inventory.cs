@@ -380,37 +380,47 @@ public sealed partial class StoreData
     /// Returns the transfer document number.
     /// </summary>
     public string SaveCashTransfer(CashRegisterInfo from, CashRegisterInfo to, decimal cash, IReadOnlyList<CardSlip> slips) =>
-        Post("Cash Register - Cash Transfer", "Could not save the cash transfer.", () => SaveCashTransferCore(from, to, cash, slips, ""));
+        Post("Cash Register - Cash Transfer", "Could not save the cash transfer.", () => SaveCashTransferCore(from, to, "", cash, slips, ""));
+
+    /// <summary>Cash Transfer with "Transfer To Cash Register" off: the money leaves the register for a bank account.</summary>
+    public string SaveCashTransferToBank(CashRegisterInfo from, string bankAccount, decimal cash, IReadOnlyList<CardSlip> slips) =>
+        Post("Cash Register - Cash Transfer", "Could not save the cash transfer.", () =>
+            Table("bank_accounts").Any(a => a.Text("BankAccountNumber") == bankAccount && bankAccount.Length > 0)
+                ? SaveCashTransferCore(from, null, bankAccount, cash, slips, "")
+                : throw new InvalidOperationException("Select the bank account the money goes to."));
 
     /// <summary>
     /// Save of Start Cash Register: the opening balance moves from the master register as a cash transfer that Transfer Cash
     /// marks "Started CashRegister" (live original 26 Dec 2026, ledger D2-020).
     /// </summary>
     public string StartCashRegister(CashRegisterInfo master, CashRegisterInfo register, decimal openingBalance) =>
-        Post("Could not start the cash register.", () => SaveCashTransferCore(master, register, openingBalance, [], CashTransferRecord.Started));
+        Post("Could not start the cash register.", () => SaveCashTransferCore(master, register, "", openingBalance, [], CashTransferRecord.Started));
 
-    private string SaveCashTransferCore(CashRegisterInfo from, CashRegisterInfo to, decimal cash, IReadOnlyList<CardSlip> slips,
-        string startEndRegister)
+    private string SaveCashTransferCore(CashRegisterInfo from, CashRegisterInfo? to, string bankAccount, decimal cash,
+        IReadOnlyList<CardSlip> slips, string startEndRegister)
     {
         if (ReferenceEquals(from, to)) throw new InvalidOperationException("Cash cannot be transferred to the same cash register.");
         if (cash < 0) throw new InvalidOperationException("The cash amount cannot be negative.");
         if (cash > from.Cash) throw new InvalidOperationException($"{from.Name} holds only {from.Cash:N2} in cash.");
         if (cash == 0 && slips.Count == 0) throw new InvalidOperationException("Enter a cash amount or select card slips to transfer.");
         from.Cash -= cash;
-        to.Cash += cash;
+        if (to is not null) to.Cash += cash;
         foreach (var slip in slips.ToList())
         {
             from.CardSlips.Remove(slip);
             slip.IsSelected = false;
-            to.CardSlips.Add(slip);
+            to?.CardSlips.Add(slip);
         }
         var documentNo = TakeTransferNumber(from.Location);
-        var record = new CashTransferRecord(documentNo, DateTime.Now, from.Name, to.Name, cash, startEndRegister);
+        var record = new CashTransferRecord(documentNo, DateTime.Now, from.Name, to?.Name ?? "", cash, startEndRegister)
+        {
+            ToBankAccount = bankAccount, CardAmount = slips.Sum(s => s.Amount),
+        };
         CashTransfers.Add(record);
         PersistCashTransfer(record, slips);
         PostAccounts(EntriesOf(record));
         PersistRegisterState(from);
-        PersistRegisterState(to);
+        if (to is not null) PersistRegisterState(to);
         return documentNo;
     }
 
@@ -425,23 +435,30 @@ public sealed partial class StoreData
     {
         if (transfer.StartEndRegister.Length > 0)
             throw new InvalidOperationException("You can not delete this document.This Document was created in older version.");
-        if (FindRegister(transfer.FromRegister) is not { } from || FindRegister(transfer.ToRegister) is not { } to)
+        var bank = transfer.ToBankAccount.Length > 0;
+        var to = bank ? null : FindRegister(transfer.ToRegister);
+        if (FindRegister(transfer.FromRegister) is not { } from || (!bank && to is null))
             throw new InvalidOperationException($"A cash register of {transfer.Number} does not exist any more.");
-        if (transfer.Amount > to.Cash) throw new InvalidOperationException($"{to.Name} holds only {to.Cash:N2} in cash.");
+        if (to is not null && transfer.Amount > to.Cash) throw new InvalidOperationException($"{to.Name} holds only {to.Cash:N2} in cash.");
         if (!CashTransfers.Remove(transfer)) throw new InvalidOperationException($"{transfer.Number} is deleted already.");
         var slips = DatabaseSession.Current is { } session ? session.Cash.DeleteTransferAsync(transfer.Number).GetAwaiter().GetResult() : [];
-        foreach (var (approval, amount) in slips)
+        foreach (var (approval, amount, date) in slips)
         {
+            if (to is null)
+            {
+                from.CardSlips.Add(new CardSlip(approval, date, amount));
+                continue;
+            }
             var slip = to.CardSlips.FirstOrDefault(s => s.ApprovalNumber == approval && s.Amount == amount)
                 ?? throw new InvalidOperationException($"Card slip {approval} is not in {to.Name} any more.");
             to.CardSlips.Remove(slip);
             from.CardSlips.Add(slip);
         }
-        to.Cash -= transfer.Amount;
+        if (to is not null) to.Cash -= transfer.Amount;
         from.Cash += transfer.Amount;
         RemoveAccounts(transfer.Number);
         PersistRegisterState(from);
-        PersistRegisterState(to);
+        if (to is not null) PersistRegisterState(to);
         ContinueTransferNumbers();
     }
 

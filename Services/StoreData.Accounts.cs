@@ -357,8 +357,19 @@ public sealed partial class StoreData
     /// </summary>
     private EntryList EntriesOf(CashTransferRecord transfer)
     {
-        var (from, to) = (LocationOfRegister(transfer.FromRegister), LocationOfRegister(transfer.ToRegister));
+        var from = LocationOfRegister(transfer.FromRegister);
         var list = new EntryList(transfer.Number, from, transfer.Date);
+        if (transfer.ToBankAccount.Length > 0)
+        {
+            var bank = BankAccountOf(transfer.ToBankAccount, from);
+            var note = $"on cash transfer {transfer.Number}";
+            list.Credit(PettyCash(from), transfer.Amount, "Cash", $"Credited {note}", transfer.FromRegister);
+            list.Debit(bank, transfer.Amount, "Cash", $"Debited {note}");
+            list.Credit(ShopAccount("Credit Card A/c", "Bank Accounts", from), transfer.CardAmount, "Card", $"Credited {note}", transfer.FromRegister);
+            list.Debit(bank, transfer.CardAmount, "Card", $"Debited {note}");
+            return list;
+        }
+        var to = LocationOfRegister(transfer.ToRegister);
         if (from.Equals(to, StringComparison.OrdinalIgnoreCase)) return list;
         list.Credit(PettyCash(from), transfer.Amount, "Cash", $"Credited on cash transfer {transfer.Number}", transfer.FromRegister);
         list.Debit(PettyCash(to), transfer.Amount, "Cash", $"Debited on cash transfer {transfer.Number}", transfer.ToRegister);

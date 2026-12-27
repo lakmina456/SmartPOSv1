@@ -9,7 +9,11 @@ using MouseEventArgs = System.Windows.Input.MouseButtonEventArgs;
 namespace SmartPOSv1.Views;
 
 /// <summary>What the user chose to move out of the current register.</summary>
-public sealed record CashTransfer(CashRegisterInfo To, decimal Cash, IReadOnlyList<CardSlip> Slips, string Note, bool Print);
+/// <summary>What Add New Cash Transfer asks for: a register (<paramref name="To"/>) or else a bank account.</summary>
+public sealed record CashTransfer(CashRegisterInfo? To, string BankAccount, decimal Cash, IReadOnlyList<CardSlip> Slips, string Note, bool Print)
+{
+    public string Destination => To?.Name ?? $"Bank {BankAccount}";
+}
 
 /// <summary>
 /// Add New Cash Transfer (behaviour_map 11): move cash/card slips to another register.
@@ -24,13 +28,6 @@ public partial class CashTransferWindow : DialogBase
         "End of day cash deposit.",
         "Adjustment cash transfer.",
         "Petty cash replenishment.",
-    ];
-
-    private static readonly (string Branch, string[] Accounts)[] BankBranches =
-    [
-        ("HDFC - Koramangala Branch", ["Current Account ****1234", "Savings Account ****5678"]),
-        ("ICICI - Bellandur Branch", ["Current Account ****2345", "OD Account ****6789"]),
-        ("SBI - Sarjapur Road Branch", ["Current Account ****3456", "Savings Account ****7890"]),
     ];
 
     private readonly CashRegisterInfo _from;
@@ -86,16 +83,19 @@ public partial class CashTransferWindow : DialogBase
     protected override void Accept()
     {
         ErrorText.Text = "";
-        if (ToRegisterCheck.IsChecked != true)
-        {
-            // HDPOS empty / no adjustment register destination.
-            MessageWindow.ShowInfo(this, "Information", "Please specify 'Adjustment Cash Register'.");
-            return;
-        }
-        if (ToRegisterCombo.SelectedItem is not CashRegisterInfo to)
+        var toRegister = ToRegisterCheck.IsChecked == true;
+        var to = toRegister ? ToRegisterCombo.SelectedItem as CashRegisterInfo : null;
+        var account = toRegister ? "" : BankAccountBox.Text.Trim();
+        if (toRegister && to is null)
         {
             MessageWindow.ShowInfo(this, "Information", "Please specify 'Adjustment Cash Register'.");
             ToRegisterCombo.Focus();
+            return;
+        }
+        if (!toRegister && account.Length == 0)
+        {
+            MessageWindow.ShowInfo(this, "Information", "Please specify 'Bank Account'.");
+            BankLookup.Focus();
             return;
         }
         if (!TryParseAmount(CashBox.Text, out var cash) || cash < 0)
@@ -118,7 +118,7 @@ public partial class CashTransferWindow : DialogBase
             MessageWindow.ShowInfo(this, "Information", "Enter a cash amount or select card slips to transfer.");
             return;
         }
-        Result = new CashTransfer(to, cash, slips, NoteBox.Text.Trim(), _print);
+        Result = new CashTransfer(to, account, cash, slips, NoteBox.Text.Trim(), _print);
         DialogResult = true;
     }
 
@@ -252,9 +252,13 @@ public partial class CashTransferWindow : DialogBase
             NoteBox.Text = note;
     }
 
+    /// <summary>The shop's bank accounts (Set-Up > Bank Accounts).</summary>
+    private IEnumerable<SetUpRecord> Accounts() =>
+        _store?.Table("bank_accounts").Where(a => a.Text("BankAccountNumber").Length > 0) ?? [];
+
     private void BankLookup_Click(object sender, RoutedEventArgs e)
     {
-        var rows = BankBranches.Select(b => new NameRow(b.Branch)).ToList();
+        var rows = Accounts().Select(a => a.Text("BankName")).Distinct().Order().Select(b => new NameRow(b)).ToList();
         var dialog = new PickerWindow(
             "Select Bank Branch",
             [new ReportColumn("Bank Branch", "Name", 300)],
@@ -273,9 +277,8 @@ public partial class CashTransferWindow : DialogBase
     private void BankAccountLookup_Click(object sender, RoutedEventArgs e)
     {
         if (_selectedBranch is null) return;
-        var accounts = BankBranches.FirstOrDefault(b => b.Branch == _selectedBranch).Accounts
-                       ?? Array.Empty<string>();
-        if (accounts.Length == 0)
+        var accounts = Accounts().Where(a => a.Text("BankName") == _selectedBranch).Select(a => a.Text("BankAccountNumber")).ToList();
+        if (accounts.Count == 0)
         {
             MessageWindow.ShowInfo(this, "Information", "No bank accounts are available for the selected branch.");
             return;

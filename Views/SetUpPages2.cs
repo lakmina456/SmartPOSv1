@@ -412,7 +412,7 @@ public sealed record CashTransferRow(CashTransferRecord Record)
     public DateTime Date => Record.Date;
     public string Creator => "Admin";
     public string FromRegister => Record.FromRegister;
-    public string ToRegister => Record.ToRegister;
+    public string ToRegister => Record.Destination;
     public decimal Amount => Record.Amount;
     public string ReasonToReject => "";
     public string Note => "";
@@ -471,8 +471,10 @@ public sealed class TransferCashView : RecordManagerView
         if (dialog.ShowDialog() != true || dialog.Result is not { } result) return;
         try
         {
-            var number = Store.SaveCashTransfer(from, result.To, result.Cash, result.Slips);
-            Store.LogEvent("CASH_TRANSFER", "Transfer Cash", $"{number}: {result.Cash:N2} from {from.Name} to {result.To.Name}.");
+            var number = result.To is { } register
+                ? Store.SaveCashTransfer(from, register, result.Cash, result.Slips)
+                : Store.SaveCashTransferToBank(from, result.BankAccount, result.Cash, result.Slips);
+            Store.LogEvent("CASH_TRANSFER", "Transfer Cash", $"{number}: {result.Cash:N2} from {from.Name} to {result.Destination}.");
         }
         catch (InvalidOperationException ex) { MessageWindow.ShowWarning(Owner, "Error", ex.Message); }
         Reload();
@@ -500,7 +502,7 @@ public sealed class TransferCashView : RecordManagerView
             MessageWindow.ShowWarning(Owner, "Error", ex.Message);
             return;
         }
-        Store.LogEvent("CASH_TRANSFER_DELETE", "Transfer Cash", $"{transfer.Number}: {transfer.Amount:N2} from {transfer.FromRegister} to {transfer.ToRegister} deleted.");
+        Store.LogEvent("CASH_TRANSFER_DELETE", "Transfer Cash", $"{transfer.Number}: {transfer.Amount:N2} from {transfer.FromRegister} to {transfer.Destination} deleted.");
         Reload();
     }
 }

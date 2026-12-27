@@ -21,7 +21,7 @@ public interface ICashRepository
     Task SaveRegisterStateAsync(CashRegisterInfo register, CancellationToken cancellationToken = default);
     Task ReplaceSlipsForRegisterAsync(string registerName, IEnumerable<CardSlip> slips, CancellationToken cancellationToken = default);
 
-    Task<IReadOnlyList<(string Approval, decimal Amount)>> DeleteTransferAsync(string number, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<(string Approval, decimal Amount, DateTime Date)>> DeleteTransferAsync(string number, CancellationToken cancellationToken = default);
 }
 
 public sealed class CashRepository(IDbConnectionFactory factory) : ICashRepository
@@ -47,7 +47,7 @@ public sealed class CashRepository(IDbConnectionFactory factory) : ICashReposito
         await using (var cmd = connection.CreateCommand())
         {
             cmd.CommandText = """
-                SELECT TransferNumber, TransferDate, FromRegisterName, ToRegisterName, CashAmount, StartEndRegister
+                SELECT TransferNumber, TransferDate, FromRegisterName, ToRegisterName, CashAmount, StartEndRegister, ToBankAccount, CardAmount
                 FROM dbo.CashTransfers ORDER BY TransferDate, TransferNumber
                 """;
             cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
@@ -56,7 +56,8 @@ public sealed class CashRepository(IDbConnectionFactory factory) : ICashReposito
             {
                 transfers.Add(new CashTransferRecord(
                     reader.GetString(0), reader.GetDateTime(1), SqlUtil.Str(reader, 2), SqlUtil.Str(reader, 3),
-                    SqlUtil.Dec(reader, 4), SqlUtil.Str(reader, 5)));
+                    SqlUtil.Dec(reader, 4), SqlUtil.Str(reader, 5))
+                { ToBankAccount = SqlUtil.Str(reader, 6), CardAmount = SqlUtil.Dec(reader, 7) });
             }
         }
 
@@ -100,7 +101,7 @@ public sealed class CashRepository(IDbConnectionFactory factory) : ICashReposito
             if (transferSlipApprovals is not null && transferSlipApprovals.TryGetValue(t.Number, out var approvals))
             {
                 foreach (var approval in approvals)
-                    await InsertTransferSlipAsync(uow, t.Number, approval, 0, cancellationToken).ConfigureAwait(false);
+                    await InsertTransferSlipAsync(uow, t.Number, approval, 0, null, cancellationToken).ConfigureAwait(false);
             }
         }
 
@@ -134,7 +135,7 @@ public sealed class CashRepository(IDbConnectionFactory factory) : ICashReposito
         if (transferredSlips is not null)
         {
             foreach (var slip in transferredSlips)
-                await InsertTransferSlipAsync(uow, transfer.Number, slip.ApprovalNumber, slip.Amount, cancellationToken)
+                await InsertTransferSlipAsync(uow, transfer.Number, slip.ApprovalNumber, slip.Amount, slip.Date, cancellationToken)
                     .ConfigureAwait(false);
         }
         await uow.CommitAsync(cancellationToken).ConfigureAwait(false);
@@ -178,8 +179,8 @@ public sealed class CashRepository(IDbConnectionFactory factory) : ICashReposito
         await using var cmd = uow.Connection.CreateCommand();
         cmd.Transaction = uow.Transaction;
         cmd.CommandText = """
-            INSERT INTO dbo.CashTransfers (TransferNumber, TransferDate, FromRegisterName, ToRegisterName, CashAmount, StartEndRegister)
-            VALUES (@n,@d,@f,@t,@a,@s)
+            INSERT INTO dbo.CashTransfers (TransferNumber, TransferDate, FromRegisterName, ToRegisterName, CashAmount, StartEndRegister, ToBankAccount, CardAmount)
+            VALUES (@n,@d,@f,@t,@a,@s,@b,@c)
             """;
         SqlUtil.Add(cmd, "@n", t.Number);
         SqlUtil.Add(cmd, "@d", t.Date);
@@ -187,20 +188,22 @@ public sealed class CashRepository(IDbConnectionFactory factory) : ICashReposito
         SqlUtil.Add(cmd, "@t", t.ToRegister);
         SqlUtil.Add(cmd, "@a", t.Amount);
         SqlUtil.Add(cmd, "@s", t.StartEndRegister);
+        SqlUtil.Add(cmd, "@b", t.ToBankAccount);
+        SqlUtil.Add(cmd, "@c", t.CardAmount);
         cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
         await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
     }
 
     /// <summary>Deletes a cash transfer and returns the card slips it had moved.</summary>
-    public async Task<IReadOnlyList<(string Approval, decimal Amount)>> DeleteTransferAsync(string number, CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<(string Approval, decimal Amount, DateTime Date)>> DeleteTransferAsync(string number, CancellationToken cancellationToken = default)
     {
         await using var uow = await UnitOfWork.BeginAsync(factory, cancellationToken).ConfigureAwait(false);
-        var slips = new List<(string, decimal)>();
+        var slips = new List<(string, decimal, DateTime)>();
         await using (var cmd = uow.Connection.CreateCommand())
         {
             cmd.Transaction = uow.Transaction;
             cmd.CommandText = """
-                SELECT ApprovalNumber, Amount FROM dbo.CashTransferSlips WHERE TransferNumber = @n;
+                SELECT ApprovalNumber, Amount, SlipDate FROM dbo.CashTransferSlips WHERE TransferNumber = @n;
                 DELETE FROM dbo.CashTransferSlips WHERE TransferNumber = @n;
                 DELETE FROM dbo.CashTransfers WHERE TransferNumber = @n;
                 """;
@@ -208,7 +211,7 @@ public sealed class CashRepository(IDbConnectionFactory factory) : ICashReposito
             cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
             await using var reader = await cmd.ExecuteReaderAsync(cancellationToken).ConfigureAwait(false);
             while (await reader.ReadAsync(cancellationToken).ConfigureAwait(false))
-                slips.Add((reader.GetString(0), SqlUtil.Dec(reader, 1)));
+                slips.Add((reader.GetString(0), SqlUtil.Dec(reader, 1), reader.IsDBNull(2) ? DateTime.Today : reader.GetDateTime(2)));
             // The errors of the DELETE statements arrive only when the reader goes on to them.
             while (await reader.NextResultAsync(cancellationToken).ConfigureAwait(false)) { }
         }
@@ -217,17 +220,18 @@ public sealed class CashRepository(IDbConnectionFactory factory) : ICashReposito
     }
 
     private async Task InsertTransferSlipAsync(UnitOfWork uow, string transferNumber, string approval, decimal amount,
-        CancellationToken cancellationToken)
+        DateTime? date, CancellationToken cancellationToken)
     {
         await using var cmd = uow.Connection.CreateCommand();
         cmd.Transaction = uow.Transaction;
         cmd.CommandText = """
-            INSERT INTO dbo.CashTransferSlips (TransferNumber, ApprovalNumber, Amount)
-            VALUES (@n,@a,@amt)
+            INSERT INTO dbo.CashTransferSlips (TransferNumber, ApprovalNumber, Amount, SlipDate)
+            VALUES (@n,@a,@amt,@d)
             """;
         SqlUtil.Add(cmd, "@n", transferNumber);
         SqlUtil.Add(cmd, "@a", approval);
         SqlUtil.Add(cmd, "@amt", amount);
+        SqlUtil.Add(cmd, "@d", date is { } d ? d : (object)DBNull.Value);
         cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
         await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
     }

@@ -81,7 +81,7 @@ string Memory(StoreData s, bool counters = true)
         lines.AddRange(s.HiddenTable(t).Select(x => $"{t} " + string.Join(";", x.Keys.Order().Select(k => $"{k}={x.Text(k)}"))).Order());
     lines.AddRange(s.Returns.Select(x => $"return {x.Number} {x.ReturnAmount:0.##} {x.RefundMode} {x.InvoiceNumber} {x.Customer} {x.GiftCardNumber}").Order());
     lines.AddRange(s.Receipts.Select(x => $"receipt {x.Number} {x.CustomerName} {x.Amount:0.##} {x.PaymentMode} {x.InvoiceNumbers} {x.Returnable:0.##} {x.CanceledAt is null}").Order());
-    lines.AddRange(s.CashTransfers.Select(x => $"cash transfer {x.Number} {x.FromRegister} {x.ToRegister} {x.Amount:0.##} {x.StartEndRegister}").Order());
+    lines.AddRange(s.CashTransfers.Select(x => $"cash transfer {x.Number} {x.FromRegister} {x.ToRegister} {x.Amount:0.##} {x.StartEndRegister} {x.ToBankAccount} {x.CardAmount:0.##}").Order());
     lines.AddRange(s.StockDocuments.Select(x => $"stock document {x.Number} {x.Type} {x.Status} {x.FromWarehouse} {x.ToWarehouse} {x.DriverName} {x.TotalQuantity:0.###}").Order());
     // Rounded as SQL Server stores it: 21:45:48.999 comes back as 21:45:49.000.
     lines.AddRange(s.FaPostings().Select(e => $"entry {e.DocumentNumber} {e.TransactionType} {e.AccountName} Cr {e.CreditAmount:0.00} Dr {e.DebitAmount:0.00} " +
@@ -830,6 +830,25 @@ store.DeleteCashTransfer(withSlip);
 Check("Delete cash transfer: 12 and the slip are back, the row is gone", drawer.Cash == fromCash + 12 && second.Cash == toCash - 12
     && drawer.CardSlips.Any(x => x.ApprovalNumber == "TRANSFER") && !second.CardSlips.Any(x => x.ApprovalNumber == "TRANSFER") && !store.CashTransfers.Contains(withSlip));
 MatchesRestart("Delete cash transfer", store);
+// To a bank account (tutorial D636): the money leaves the register and the accounts move it to the bank.
+var bankNumber = store.Table("bank_accounts").First().Text("BankAccountNumber");
+drawer.CardSlips.Add(new CardSlip("TOBANK", DateTime.Today.AddDays(-3), 21));
+store.PersistRegisterState(drawer);
+CardSlip BankSlip() => drawer.CardSlips.First(x => x.ApprovalNumber == "TOBANK");
+foreach (var table in new[] { "CashTransfers", "CashTransferSlips", "CashRegisters", "CreditCardSlips", "AccountEntries" })
+    MustRollBack("Cash transfer to a bank", store, table, () => store.SaveCashTransferToBank(drawer, bankNumber, 1, [BankSlip()]));
+var (bankFrom, otherCash) = (drawer.Cash, second.Cash);
+var toBank = store.SaveCashTransferToBank(drawer, bankNumber, 1, [BankSlip()]);
+var posted = store.FaPostings().Where(e => e.DocumentNumber == toBank).ToList();
+Check("Cash transfer to a bank: the register is 1 short and the slip is gone, no other register gains",
+    drawer.Cash == bankFrom - 1 && second.Cash == otherCash && drawer.CardSlips.All(x => x.ApprovalNumber != "TOBANK"));
+Check("Cash transfer to a bank: cash and card are debited to the bank, 22 on each side", posted.Count == 4 && posted.Sum(e => e.DebitAmount) == 22 && posted.Sum(e => e.CreditAmount) == 22
+    && posted.Where(e => e.DebitAmount > 0).All(e => e.AccountName.Contains(bankNumber)));
+MatchesRestart("Cash transfer to a bank", store);
+store.DeleteCashTransfer(store.CashTransfers.Single(t => t.Number == toBank));
+Check("Delete bank transfer: cash and the slip with its date are back, the entries are gone", drawer.Cash == bankFrom
+    && BankSlip().Date.Date == DateTime.Today.AddDays(-3) && store.FaPostings().All(e => e.DocumentNumber != toBank));
+MatchesRestart("Delete bank transfer", store);
 var lastTransfer = store.SaveCashTransfer(drawer, second, 1, []);
 store.DeleteCashTransfer(store.CashTransfers.Single(t => t.Number == lastTransfer));
 Check("Delete cash transfer: the number of the last one is given out again, as in the original", store.PeekTransferNumber(drawer.Location) == lastTransfer);

@@ -1105,14 +1105,19 @@ public sealed class BillingViewModel : ObservableObject
         if (transfer is not null)
         {
             string documentNo;
-            try { documentNo = _store.SaveCashTransfer(_register, transfer.To, transfer.Cash, transfer.Slips); }
+            try
+            {
+                documentNo = transfer.To is { } register
+                    ? _store.SaveCashTransfer(_register, register, transfer.Cash, transfer.Slips)
+                    : _store.SaveCashTransferToBank(_register, transfer.BankAccount, transfer.Cash, transfer.Slips);
+            }
             catch (InvalidOperationException ex)
             {
                 _dialogs.Ask("Cash Transfer", ex.Message, MessageKind.Warning, 0, "OK");
                 RequestEntryFocus();
                 return;
             }
-            var message = $"Cash transfer {documentNo} saved: {transfer.Cash:N2} cash and {transfer.Slips.Count} card slip(s) to {transfer.To.Name}.";
+            var message = $"Cash transfer {documentNo} saved: {transfer.Cash:N2} cash and {transfer.Slips.Count} card slip(s) to {transfer.Destination}.";
             if (transfer.Print && PrintCashTransfer(documentNo, transfer)) message += " Printed.";
             SetStatus(message);
         }
@@ -1170,7 +1175,7 @@ public sealed class BillingViewModel : ObservableObject
     {
         var rows = transfer.Slips.Select(s => (IReadOnlyList<string>)[s.ApprovalNumber, Views.DocumentPrint.Money(s.Amount)]).ToList();
         return _dialogs.PrintSlip("CASH TRANSFER", documentNo, DateTime.Now,
-            [("From", $"{_register.Location.ShopName} / {_register.Name}"), ("To", $"{transfer.To.Location.ShopName} / {transfer.To.Name}")],
+            [("From", $"{_register.Location.ShopName} / {_register.Name}"), ("To", transfer.To is { } to ? $"{to.Location.ShopName} / {to.Name}" : transfer.Destination)],
             rows.Count > 0 ? new Views.DocumentPrint.SlipTable(["Card Slip", ">Amount"], rows) : null,
             [("Cash", Views.DocumentPrint.Money(transfer.Cash)), ("Card Slips", Views.DocumentPrint.Money(transfer.Slips.Sum(s => s.Amount))),
              ("Total", Views.DocumentPrint.Money(transfer.Cash + transfer.Slips.Sum(s => s.Amount)))],

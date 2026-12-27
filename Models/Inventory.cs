@@ -129,6 +129,11 @@ public sealed record CashRegisterTransaction(DateTime Date, string Type, string 
 public sealed record CashTransferRecord(string Number, DateTime Date, string FromRegister, string ToRegister, decimal Amount,
     string StartEndRegister = "")
 {
+    /// <summary>The bank account number the money went to; then <see cref="ToRegister"/> is empty.</summary>
+    public string ToBankAccount { get; init; } = "";
+    /// <summary>The card slips sent with the transfer.</summary>
+    public decimal CardAmount { get; init; }
+    public string Destination => ToBankAccount.Length > 0 ? $"Bank {ToBankAccount}" : ToRegister;
     /// <summary>What Transfer Cash shows under Start /End Cash Register for a transfer made by Start Cash Register.</summary>
     public const string Started = "Started CashRegister";
 }
