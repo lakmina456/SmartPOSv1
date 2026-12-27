@@ -124,7 +124,7 @@ D2-123,OPEN,OUT_OF_APP_SCOPE,D034,,reports/reference-docs2-extract/findings/pare
 D2-124,OPEN,A_MASTERS,D136,,reports/reference-docs2-extract/findings/cbatch_05.md,LOGIC.md §9,Views/CashRegisterManagerView.cs;MainWindow.xaml,cited
 D2-125,OPEN,D_RETURN,D353,D353,reports/reference-docs2-extract/findings/cbatch_13.md,LOGIC.md §4,Models/SalesReturnRecord.cs;ViewModels/SalesReturnViewModel.cs,cited
 D2-126,OPEN,F_CASH,D407,D407,reports/reference-docs2-extract/findings/cbatch_16.md,LOGIC.md §7,Views/CashTransferWindow.xaml;Views/SetUpPages2.cs,cited
-D2-127,OPEN,F_CASH,D408,D408,reports/reference-docs2-extract/findings/cbatch_16.md,LOGIC.md §7,Views/CashTransferWindow.xaml.cs;Views/CashTransferWindow.xaml,cited
+D2-127,OPEN,F_CASH,D408,,reports/reference-docs2-extract/findings/cbatch_16.md,LOGIC.md §7,Views/CashTransferWindow.xaml.cs;Views/CashTransferWindow.xaml,cited
 D2-128,OPEN,K_HIDDEN,D415,D415,reports/reference-docs2-extract/findings/cbatch_17.md,cards only,Models/SetUpModule.cs;Views/HiddenModuleSpecs.cs,cited
 D2-129,OPEN,D_RETURN,D487,D487,reports/reference-docs2-extract/findings/cbatch_30.md,LOGIC.md §4,Views/CashRegisterManagerView.cs;Models/StoreSetup.cs,cited
 D2-130,OPEN,C_SALE,D542,D542,reports/reference-docs2-extract/findings/cbatch_46.md,LOGIC.md §3,Models/SetUpModule.cs;Themes/Theme.xaml,cited
@@ -345,7 +345,7 @@ D2-344,OPEN,OUT_OF_APP_SCOPE,D620,D620,reports/reference-docs2-extract/findings/
 D2-345,OPEN,APPLICATION,D621,D621,reports/reference-docs2-extract/findings/cbatch_73.md,APPLICATION.md,Views/SetUpListSpecs.cs;Views/DashboardAboutWindows.cs,cited
 D2-346,OPEN,OUT_OF_APP_SCOPE,D623,D623,reports/reference-docs2-extract/findings/cbatch_73.md,cards only,Views/OnboardWindow.cs;Views/SettingsDialogs.cs,cited
 D2-347,OPEN,DB_OPS,D625,D625,reports/reference-docs2-extract/findings/cbatch_74.md;reports/reference-docs2-extract/findings/cbatch_82.md,APPLICATION.md §5,Views/SettingsLayouts.cs;Views/SettingsDialogs.cs,cited
-D2-348,OPEN,F_CASH,D628,D628,reports/reference-docs2-extract/findings/cbatch_74.md,LOGIC.md §7,MainWindow.xaml.cs;Models/AppSettings.cs,cited
+D2-348,OPEN,F_CASH,D628,,reports/reference-docs2-extract/findings/cbatch_74.md,LOGIC.md §7,MainWindow.xaml.cs;Models/AppSettings.cs,cited
 D2-349,OPEN,K_HIDDEN,D630,D630,reports/reference-docs2-extract/findings/cbatch_74.md,cards only,ViewModels/PaymentDetailViewModel.cs;Services/StoreData.HiddenModules.cs,cited
 D2-350,OPEN,F_CASH,D631,D631,reports/reference-docs2-extract/findings/cbatch_74.md,LOGIC.md §7,Themes/Theme.xaml;Models/SetUpModule.cs,cited
 D2-351,OPEN,E_STOCK,D632,D632,reports/reference-docs2-extract/findings/cbatch_74.md,LOGIC.md §6,Views/TransferStockView.cs;Views/SettingsDialogs.cs,cited
@@ -545,7 +545,7 @@ OLD-business-location-employees-fcd0c76c,VERIFY,A_MASTERS,D114;D117;D378;D362,D3
 OLD-cash-registers-1a83f517,VERIFY,F_CASH,D631,D631,reports/cash-registers-gap-list.md;docs/original-evidence/screenshots/10_Cash_Registers,LOGIC.md §7,Views/CashRegisterManagerView.cs,matched
 OLD-cash-registers-50d4da02,VERIFY,F_CASH,D631,D631,reports/cash-registers-gap-list.md;docs/original-evidence/screenshots/10_Cash_Registers,LOGIC.md §7,Views/CashRegisterManagerView.cs,matched
 OLD-cash-registers-869d38ed,VERIFY,F_CASH,,,reports/cash-registers-gap-list.md;docs/original-evidence/screenshots/10_Cash_Registers,LOGIC.md §7,Views/CashRegisterManagerView.cs,screen
-OLD-cash-registers-932d3f98,VERIFY,F_CASH,D408,D408,reports/cash-registers-gap-list.md;docs/original-evidence/screenshots/10_Cash_Registers,LOGIC.md §7,Views/CashRegisterManagerView.cs,matched
+OLD-cash-registers-932d3f98,VERIFY,F_CASH,D408,,reports/cash-registers-gap-list.md;docs/original-evidence/screenshots/10_Cash_Registers,LOGIC.md §7,Views/CashRegisterManagerView.cs,matched
 OLD-cash-registers-b410d86c,VERIFY,F_CASH,,,reports/cash-registers-gap-list.md;docs/original-evidence/screenshots/10_Cash_Registers,LOGIC.md §7,Views/CashRegisterManagerView.cs,screen
 OLD-cash-registers-c0bfa2e1,VERIFY,F_CASH,D251,D251,reports/cash-registers-gap-list.md;docs/original-evidence/screenshots/10_Cash_Registers,LOGIC.md §7,Views/CashRegisterManagerView.cs,matched
 OLD-customers-4089e1fb,VERIFY,A_MASTERS,,,reports/customers-gap-list.md;docs/original-evidence/screenshots/11_Customers,LOGIC.md §9,Views/CustomerManagerView.cs,screen
@@ -617,13 +617,13 @@ OLD-setup-page2-b2f7964a,VERIFY,OTHER,D247;D286,D286,reports/setup-page2-gap-lis
 OLD-setup-page2-bd07a11c,VERIFY,OTHER,,,reports/setup-page2-gap-list.md;docs/original-evidence/screenshots/17_SetUp_Page2,cards only,Views/SetUpPages2.cs;Views/SetUpListSpecs.cs,screen
 OLD-setup-page2-bfcb4e2a,VERIFY,OTHER,D058;D066,,reports/setup-page2-gap-list.md;docs/original-evidence/screenshots/17_SetUp_Page2,cards only,Views/SetUpPages2.cs;Views/SetUpListSpecs.cs,matched
 OLD-setup-page2-c7398d97,VERIFY,OTHER,,,reports/setup-page2-gap-list.md;docs/original-evidence/screenshots/17_SetUp_Page2,cards only,Views/SetUpPages2.cs;Views/SetUpListSpecs.cs,note
-OLD-setup-page3-1b33cc4b,VERIFY,OTHER,D521,D521,reports/setup-page3-gap-list.md;docs/original-evidence/screenshots/18_SetUp_Page3,cards only,Views/SetUpPages34.cs;Views/SetUpListSpecs.cs,matched
+OLD-setup-page3-1b33cc4b,BUILT_UNPROVEN,OTHER,D521,D521,reports/setup-page3-gap-list.md;docs/original-evidence/screenshots/18_SetUp_Page3,cards only,.claude/worktrees/friendly-volhard-bbbb07/ViewModels/BillingViewModel.cs;Views/SetUpPages34.cs;Views/SetUpListSpecs.cs,matched
 OLD-setup-page3-27cba32e,VERIFY,OTHER,D268;D018;D245,,reports/setup-page3-gap-list.md;docs/original-evidence/screenshots/18_SetUp_Page3,cards only,Views/SetUpPages34.cs;Views/SetUpListSpecs.cs,matched
 OLD-setup-page3-47c29646,VERIFY,OTHER,D521,D521,reports/setup-page3-gap-list.md;docs/original-evidence/screenshots/18_SetUp_Page3,cards only,Views/SetUpPages34.cs;Views/SetUpListSpecs.cs,matched
 OLD-setup-page3-67bd9c30,VERIFY,OTHER,D023,,reports/setup-page3-gap-list.md;docs/original-evidence/screenshots/18_SetUp_Page3,cards only,Views/SetUpPages34.cs;Views/SetUpListSpecs.cs,matched
 OLD-setup-page3-820f2005,VERIFY,OTHER,D006;D337,D337,reports/setup-page3-gap-list.md;docs/original-evidence/screenshots/18_SetUp_Page3,cards only,Views/SetUpPages34.cs;Views/SetUpListSpecs.cs,matched
 OLD-setup-page3-86031dca,VERIFY,OTHER,D378;D372;D611,D378;D372;D611,reports/setup-page3-gap-list.md;docs/original-evidence/screenshots/18_SetUp_Page3,cards only,Views/SetUpPages34.cs;Views/SetUpListSpecs.cs,matched
-OLD-setup-page4-22540c1e,VERIFY,OTHER,D127;D255,,reports/setup-page4-gap-list.md;docs/original-evidence/screenshots/20_SetUp_Page4,cards only,Views/SetUpPages34.cs;Views/SetUpListSpecs.cs,matched
+OLD-setup-page4-22540c1e,BUILT_UNPROVEN,OTHER,D127;D255,,reports/setup-page4-gap-list.md;docs/original-evidence/screenshots/20_SetUp_Page4,cards only,.claude/worktrees/friendly-volhard-bbbb07/ViewModels/BillingViewModel.cs;Views/SetUpPages34.cs;Views/SetUpListSpecs.cs,matched
 OLD-setup-page4-387de42e,VERIFY,OTHER,D325,D325,reports/setup-page4-gap-list.md;docs/original-evidence/screenshots/20_SetUp_Page4,cards only,Views/SetUpPages34.cs;Views/SetUpListSpecs.cs,matched
 OLD-setup-page4-7e6432b8,VERIFY,OTHER,D308;D516;D559,D516;D559,reports/setup-page4-gap-list.md;docs/original-evidence/screenshots/20_SetUp_Page4,cards only,Views/SetUpPages34.cs;Views/SetUpListSpecs.cs,matched
 OLD-setup-page4-897f6902,VERIFY,OTHER,D325,D325,reports/setup-page4-gap-list.md;docs/original-evidence/screenshots/20_SetUp_Page4,cards only,Views/SetUpPages34.cs;Views/SetUpListSpecs.cs,matched
@@ -656,7 +656,7 @@ CODE-b59a83ae,OPEN,PRINTING,D602,D602,,LOGIC.md §2; DOCUMENTS.md §3,Views/Busi
 CODE-c3e6da92,OPEN,PRINTING,D378;D566,D378;D566,,LOGIC.md §2; DOCUMENTS.md §3,Views/BusinessLocationManagerView.cs,matched
 CODE-f7e12824,OPEN,PRINTING,D377,D377,,LOGIC.md §2; DOCUMENTS.md §3,Views/BusinessLocationManagerView.cs,matched
 CODE-f8381115,OPEN,PRINTING,D177;D603,D177;D603,,LOGIC.md §2; DOCUMENTS.md §3,Views/BusinessLocationManagerView.cs,matched
-CODE-f06c347d,OPEN,F_CASH,D408,D408,,LOGIC.md §7,Views/CashRegisterManagerView.cs,matched
+CODE-f06c347d,OPEN,F_CASH,D408,,,LOGIC.md §7,Views/CashRegisterManagerView.cs,matched
 CODE-ff31cb7e,OPEN,F_CASH,D631,D631,,LOGIC.md §7,Views/CashRegisterManagerView.cs,matched
 CODE-dc046916,OPEN,F_CASH,,,,LOGIC.md §7,Views/CashTransferWindow.xaml.cs,note
 CODE-24476fbd,OPEN,A_MASTERS,D244;D280,D280,,LOGIC.md §9,Views/CustomerManagerView.cs,matched
@@ -784,7 +784,7 @@ KNOW-03,OPEN,OTHER,D015;D370,D370,,cards only,.claude/worktrees/friendly-volhard
 KNOW-04,OPEN,OTHER,D072,,,cards only,.claude/worktrees/friendly-volhard-bbbb07/Services/StoreData.Inventory.cs,matched
 KNOW-05,OPEN,OTHER,D366,D366,,cards only,Models/StoreSetup.cs,matched
 KNOW-06,VERIFY,OTHER,D587,D587,,cards only,Views/InvoicePrint.cs,matched
-KNOW-07,OPEN,OTHER,D589;D622,D589;D622,,cards only,,matched
+KNOW-07,OPEN,OTHER,D589;D622,,,cards only,,matched
 KNOW-08,OPEN,OTHER,D029,,,cards only,Views/SettingsLayouts.cs,matched
 KNOW-09,OPEN,OTHER,D126,,,cards only,Views/SettingsLayouts.cs,matched
 KNOW-V01,VERIFY,OTHER,D030;D032;D033;D035;D135;D158;D159;D173;D297;D437;D677;D701,D173;D437;D677;D701,,cards only,,matched

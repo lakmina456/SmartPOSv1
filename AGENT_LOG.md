@@ -42,7 +42,9 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-27, E-188.
+Last updated: 2026-12-27, E-190.
+
+- **The one plan is `docs/architecture/MASTER_PLAN.md`** (E-190). Change `tools/parity/plan.py`, never the file.
 
 - **Two computers on one database lose data (E-188, KNOW-02 / KNOW-03, read in code, not run).** Treat as one computer only until fixed.
 
@@ -318,6 +320,14 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-190  2026-12-27  Claude Code (Sonnet 5.6)  Planning passes 3 (part) and 4: master plan
+- **Done:** cards D408, D589, D622, D628 read from page images; `docs/architecture/MASTER_PLAN.md` (from
+  `tools/parity/plan.py`); ledger dependencies; questions Q21-Q23; `BUILD_PLAN.md` points to the plan.
+- **Checked:** the plan script asserts every ledger row is in one slice or listed outside. NOT checked: most guide cards
+  behind the slice rules, the placement of each row (by title and file), no build, no run, original not started.
+- **Left over / next:** owner decisions (number of computers, offline, SMS, devices, installer); then build F2 and S3.
+  Deepen a slice's cards before building it.
 
 ### E-189  2026-12-27  Claude Code (Sonnet 5.6)  Planning pass 2: day stories
 - **Done:** `docs/architecture/DAY_STORIES.md` (holes H-01..H-13); two ledger rows set BUILT_UNPROVEN.

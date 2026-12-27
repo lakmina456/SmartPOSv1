@@ -54,3 +54,13 @@ how much SmartPOS work depends on the answer. Record the answer, the date and a 
 For guides after D315 page 2 the cards come from the text layer only (D565 excepted). Screens that matter most for the
 architecture and should be captured from the original: Manage Printer Setting, Edit Report Format, Additional Receipts
 Printer Manager, Format And Printer Setting dialog, Code Format window, File Setting window.
+
+## Added by the planning passes (2026-12-27). Each needs a save in the original: ask the owner first
+
+**Q21 End Cash Register.** End a register with a counted amount that differs from the drawer (guide D408).
+- Which documents and account entries result, what happens to the difference, and is a session report printed?
+
+**Q22 Open Cash Register.** Take cash out to an expense account (guide D628).
+- The window shows a CP number but the guide says a Cash Transfer is created: which documents and entries are made?
+
+**Q23 Two offers on one item.** Make two offers apply to the same line: which wins, and does preference weightage add them?

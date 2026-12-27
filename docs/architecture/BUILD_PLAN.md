@@ -1,5 +1,8 @@
 # Build plan
 
+**The one plan is [MASTER_PLAN.md](MASTER_PLAN.md)** (slices, order, ledger rows). The text below is the detail for its
+slice P1 (printing) and the earlier ideas; where the two differ, MASTER_PLAN.md wins.
+
 Order of work to bring SmartPOS to the original's behaviour. Every step is untested until built and run on Windows, and
 each step needs its open question answered first where one is named. Follow AGENTS.md for each change, add a REVIEW.md entry
 per change, and keep the screen gap lists up to date.

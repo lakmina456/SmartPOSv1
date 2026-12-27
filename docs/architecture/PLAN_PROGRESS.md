@@ -18,4 +18,16 @@
 - `DAY_STORIES.md`: five stories, holes H-01..H-13. SmartPOS behaviour read in code, not run.
 - Two stale rows set BUILT_UNPROVEN (tax override and price lists are applied in billing).
 
-## Pass 3: deepen the cards that open rows depend on. Next
+## Pass 3: deepen. Started (2026-12-27)
+
+- Page images opened and cards corrected to `read`: D408, D589, D622, D628.
+- Left: 452 text-only cards that open rows depend on (CROSSWALK.csv `text_only_guides`). Do them slice by slice, just
+  before building the slice, starting with P1 (D114, D117, D366 other pages, D565, D602, D603, D680) and S3 (D407).
+- No VERIFY row was set to OPEN: no source opened here settles one.
+
+## Pass 4: plan. Done (2026-12-27)
+
+- `MASTER_PLAN.md`, written by `python -I tools/parity/plan.py`: 757 open rows in 25 slices, 146 listed outside.
+- Ready: F2 (stored settings) and S3 (cash register day). Needs the owner: F1, S15, S18, S20. Others need the original.
+- Dependencies set in the ledger: printer rows on D2-019, offline rows on KNOW-02/03, offer rows on CODE-6fa71857.
+- `BUILD_PLAN.md` points to it. Questions Q21-Q23 added.
