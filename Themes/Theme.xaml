@@ -15,8 +15,9 @@
          original (live_parity/D2-363: two strings match to the pixel) -->
     <FontFamily x:Key="MessageFont">Verdana</FontFamily>
     <FontFamily x:Key="IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
-    <!-- Window.Icon must be a PNG: BitmapImage on .ico often picks the 16x16 frame and the
-         taskbar shows a tiny blurry cart. Assets/app.ico stays as ApplicationIcon for the EXE. -->
+    <!-- Window.Icon fallback is a PNG: BitmapImage on .ico often picks the 16x16 frame and the
+         taskbar shows a tiny blurry cart. NativeAppIcon then sets the multi-size Assets/app.ico
+         frames. Assets/app.ico also stays as ApplicationIcon for the EXE. -->
     <BitmapImage x:Key="AppIcon" UriSource="pack://application:,,,/Assets/logo.png"
                  DecodePixelWidth="256" CacheOption="OnLoad"/>
     <BitmapImage x:Key="LogoImage" UriSource="pack://application:,,,/Assets/logo.png"

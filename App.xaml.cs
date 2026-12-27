@@ -1,6 +1,7 @@
 ﻿using System.Threading;
 using System.Windows;
 using System.Windows.Threading;
+using SmartPOSv1.Infrastructure;
 using SmartPOSv1.Infrastructure.Data;
 using SmartPOSv1.Services;
 using SmartPOSv1.Views;
@@ -18,6 +19,7 @@ public partial class App : Application
     private void Application_Startup(object sender, StartupEventArgs e)
     {
         ShutdownMode = ShutdownMode.OnExplicitShutdown;
+        NativeAppIcon.WatchWindows();
         Access.WatchCopy();
         _billScreen = new Mutex(false, "SmartPOSv1.BillingScreen", out var firstOnThisComputer);
 

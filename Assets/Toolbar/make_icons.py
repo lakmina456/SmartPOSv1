@@ -6,8 +6,10 @@ Original artwork in the style of classic retail POS tool strips: a coloured, sli
 tile with a full-colour pictogram. Run with: python -I make_icons.py  (writes PNGs next to this file).
 App / taskbar icons: python -I make_icons.py app
 """
+import io
 import math
 import os
+import struct
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
@@ -298,76 +300,257 @@ def logo_round():
     return im
 
 
-def app_mark(size, *, simple=False):
-    """Full-bleed Windows app mark: red rounded plate + white cart.
+def _mix(a, b, t):
+    return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3)) + (255,)
 
-    Drawn edge-to-edge (tiny margin) so the taskbar / Explorer tile does not look like a
-    padded favicon. ``simple`` thickens the cart for 16–24px sizes.
+
+def _app_detail(size):
+    """How much cart detail a shell size can hold. 0 = 16px, 2 = full grid."""
+    if size <= 16:
+        return 0
+    if size <= 20:
+        return 1
+    return 2
+
+
+def _draw_app_plate(canvas):
+    """Full-bleed red tile. Nearly square, dark at the top and brighter at the bottom."""
+    top = (146, 5, 12)
+    bot = (212, 36, 43)
+    # A 24px shell has square corners. A large shell gets a hair of rounding so Explorer
+    # does not show a raw bitmap edge, without turning the tile into a squircle.
+    radius = 0 if canvas <= 24 * 8 else canvas * 0.045
+    shade = Image.linear_gradient("L").resize((canvas, canvas))
+    face = Image.new("RGBA", (canvas, canvas))
+    sp, fp = shade.load(), face.load()
+    for y in range(canvas):
+        colour = _mix(top, bot, sp[0, y] / 255.0)
+        for x in range(canvas):
+            fp[x, y] = colour
+    if radius <= 0:
+        return face
+    mask = Image.new("L", (canvas, canvas), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, canvas - 1, canvas - 1), radius=radius, fill=255)
+    out = Image.new("RGBA", (canvas, canvas), (0, 0, 0, 0))
+    out.paste(face, mask=mask)
+    return out
+
+
+def _stroke(canvas, detail):
+    """Outline weight in canvas pixels. Small shells keep a stroke of about 1.6–2 px."""
+    if detail == 0:
+        return max(2, int(round(canvas * 0.105)))
+    if detail == 1:
+        return max(2, int(round(canvas * 0.078)))
+    return max(2, int(round(canvas * 0.052)))
+
+
+def _draw_app_cart(canvas, detail):
+    """White outline cart: short handle on the right, grid basket, rail, two solid wheels.
+
+    Drawn to the mark the user picked. The handle sits on the right, the basket opens
+    to the left, and the right wall drops to the rail. Grid and stroke thin out only
+    when a 16px shell cannot hold them.
+    """
+    layer = Image.new("RGBA", (canvas, canvas), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    white = (255, 255, 255, 255)
+    pen = _stroke(canvas, detail)
+    grid = max(2, int(round(pen * (0.72 if detail < 2 else 0.55))))
+
+    def q(x, y):
+        return (x * canvas, y * canvas)
+
+    def cap(pt, radius=None):
+        r = pen * 0.48 if radius is None else radius
+        d.ellipse((pt[0] - r, pt[1] - r, pt[0] + r, pt[1] + r), fill=white)
+
+    # Short handle, up and to the right of the basket.
+    handle = [q(0.80, 0.30), q(0.80, 0.175), q(0.875, 0.145)]
+    d.line(handle, fill=white, width=pen, joint="curve")
+    cap(handle[-1])
+
+    # Basket. Left wall leans in; right wall stays upright and continues to the rail.
+    basket = [q(0.20, 0.30), q(0.76, 0.30), q(0.76, 0.56), q(0.25, 0.56)]
+    d.line(basket + [basket[0]], fill=white, width=pen, joint="curve")
+
+    if detail >= 1:
+        d.line([q(0.22, 0.43), q(0.74, 0.43)], fill=white, width=grid)
+    if detail >= 2:
+        d.line([q(0.23, 0.365), q(0.74, 0.365)], fill=white, width=grid)
+        d.line([q(0.23, 0.495), q(0.74, 0.495)], fill=white, width=grid)
+        for x0, x1 in ((0.36, 0.355), (0.50, 0.495), (0.63, 0.635)):
+            d.line([q(x0, 0.32), q(x1, 0.545)], fill=white, width=grid)
+
+    # Right post and lower rail.
+    d.line([q(0.76, 0.56), q(0.76, 0.68), q(0.28, 0.68)], fill=white, width=pen, joint="curve")
+
+    wheel = canvas * (0.062 if detail == 0 else 0.052)
+    for x in (0.34, 0.64):
+        cx, cy = q(x, 0.80)
+        d.rounded_rectangle((cx - wheel, cy - wheel, cx + wheel, cy + wheel),
+                            radius=wheel * 0.35, fill=white)
+    return layer
+
+
+def _plate_row(size, y):
+    """One plate colour. Top is the dark red of the chosen mark, bottom the bright red."""
+    t = 0 if size <= 1 else y / (size - 1)
+    return _mix((146, 5, 12), (212, 36, 43), t)
+
+
+def _small_mark(size):
+    """16–32px shell drawn on the pixel grid.
+
+    A downscaled outline closes up at these sizes: the basket becomes a white slab.
+    Each shell is drawn here with a 1px or 2px stroke so the grid, rail and wheels stay open.
     """
     im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
+    px = im.load()
+    for y in range(size):
+        colour = _plate_row(size, y)
+        for x in range(size):
+            px[x, y] = colour
 
-    def u(x, y):
-        return (x * size, y * size)
+    white = (255, 255, 255, 255)
 
-    m = size * 0.015
-    radius = size * (0.16 if size >= 48 else 0.14)
-    d.rounded_rectangle((m, m, size - m, size - m), radius=radius, fill=rgb("#B11F24"))
-    # Slight top face so the plate matches logo_round without eating into the cart.
-    inset = size * 0.03
-    d.rounded_rectangle(
-        (m + inset, m + inset, size - m - inset, size - m - size * 0.08),
-        radius=radius * 0.85,
-        fill=rgb("#C4363A"),
-    )
-    wh = rgb("#FFFFFF")
-    stroke = max(2, int(size * (0.10 if simple else 0.07)))
-    thin = max(1, int(stroke * 0.55))
+    def plot(x, y):
+        if 0 <= x < size and 0 <= y < size:
+            px[x, y] = white
 
-    # Handle + basket frame (unit coords keep the cart large on the plate).
-    d.line([u(0.20, 0.30), u(0.30, 0.30), u(0.38, 0.64), u(0.78, 0.64)],
-           fill=wh, width=stroke, joint="curve")
-    basket = [u(0.32, 0.36), u(0.82, 0.36), u(0.76, 0.58), u(0.36, 0.58)]
-    d.polygon(basket, outline=wh, width=stroke)
-    if not simple:
-        for x in (0.44, 0.56, 0.68):
-            d.line([u(x, 0.36), u(x - 0.015, 0.58)], fill=wh, width=thin)
-        d.line([u(0.34, 0.47), u(0.78, 0.47)], fill=wh, width=thin)
-    wheel_r = 0.055 if simple else 0.048
-    for x in (0.44, 0.70):
-        d.ellipse([u(x - wheel_r, 0.68), u(x + wheel_r, 0.68 + 2 * wheel_r)], fill=wh)
+    def hline(x0, x1, y, thick=1):
+        for t in range(thick):
+            for x in range(min(x0, x1), max(x0, x1) + 1):
+                plot(x, y + t)
+
+    def vline(x, y0, y1, thick=1):
+        for t in range(thick):
+            for y in range(min(y0, y1), max(y0, y1) + 1):
+                plot(x + t, y)
+
+    if size <= 16:
+        # Handle, open basket, one shelf, rail, two wheels.
+        plot(12, 2); plot(13, 2); plot(12, 3)
+        hline(3, 11, 4)
+        vline(3, 4, 8)
+        vline(11, 4, 10)
+        hline(4, 11, 8)
+        hline(4, 10, 6)
+        plot(6, 5); plot(8, 5); plot(6, 7); plot(8, 7)
+        hline(4, 11, 10)
+        hline(5, 6, 12); hline(5, 6, 13)
+        hline(9, 10, 12); hline(9, 10, 13)
+        return im
+
+    if size <= 20:
+        plot(15, 2); plot(16, 2); plot(15, 3); plot(14, 4)
+        hline(3, 14, 5)
+        vline(3, 5, 11)
+        vline(14, 5, 13)
+        hline(4, 14, 11)
+        hline(4, 13, 8)
+        for x in (6, 9, 12):
+            vline(x, 6, 10)
+        hline(4, 14, 13)
+        hline(6, 7, 15); hline(6, 7, 16)
+        hline(11, 12, 15); hline(11, 12, 16)
+        return im
+
+    if size <= 24:
+        plot(19, 3); plot(20, 3); plot(19, 4); plot(18, 5)
+        hline(4, 18, 6)
+        vline(4, 6, 10)
+        plot(5, 11); plot(5, 12); plot(5, 13)
+        vline(18, 6, 16)
+        hline(5, 18, 13)
+        hline(5, 17, 8)
+        hline(5, 17, 11)
+        for x in (8, 11, 14):
+            vline(x, 7, 12)
+        hline(6, 18, 16)
+        for y in (18, 19, 20):
+            hline(6, 8, y)
+            hline(14, 16, y)
+        return im
+
+    # 32px taskbar shell: 2px outline, 1px grid.
+    plot(25, 3); plot(26, 3); plot(27, 3)
+    plot(25, 4); plot(26, 4)
+    plot(24, 5); plot(25, 5)
+    hline(5, 24, 7, 2)
+    vline(5, 7, 13, 2)
+    vline(6, 14, 18, 2)
+    vline(23, 7, 22, 2)
+    hline(7, 24, 17, 2)
+    hline(7, 22, 11)
+    hline(7, 22, 14)
+    for x in (10, 14, 18):
+        vline(x, 9, 16)
+    hline(8, 24, 21, 2)
+    for y in range(24, 28):
+        hline(8, 11, y)
+        hline(18, 21, y)
     return im
+
+
+def app_mark(size, *, simple=False):
+    """Full-bleed Windows app mark: red tile and the white outline cart.
+
+    ``simple`` is kept for callers; detail is chosen from ``size``.
+    Shells up to 32px are painted on the pixel grid. Larger shells use the smooth cart.
+    """
+    del simple
+    if size <= 32:
+        return _small_mark(size if size >= 16 else 16)
+    detail = _app_detail(size)
+    scale = 8 if size <= 64 else 4
+    canvas = size * scale
+    plate = _draw_app_plate(canvas)
+    cart = _draw_app_cart(canvas, detail)
+    im = Image.alpha_composite(plate, cart)
+    return im.resize((size, size), Image.Resampling.LANCZOS)
+
+
+def _write_ico(path, frames):
+    """Write a Vista+ ICO with one PNG frame per size. Avoids Pillow's ICO packer."""
+    blobs = []
+    for im in frames:
+        buf = io.BytesIO()
+        im.save(buf, format="PNG")
+        blobs.append((im.size[0], buf.getvalue()))
+    count = len(blobs)
+    offset = 6 + 16 * count
+    entries = bytearray()
+    data = bytearray()
+    for sz, blob in blobs:
+        w = 0 if sz >= 256 else sz
+        entries += struct.pack("<BBBBHHII", w, w, 0, 0, 1, 32, len(blob), offset)
+        data += blob
+        offset += len(blob)
+    with open(path, "wb") as f:
+        f.write(struct.pack("<HHH", 0, 1, count))
+        f.write(entries)
+        f.write(data)
 
 
 def write_app_icons():
     """Write Assets/logo.png (window / WPF Icon) and Assets/app.ico (EXE ApplicationIcon).
 
     WPF BitmapImage on an .ico often picks the 16x16 frame, which makes the taskbar icon tiny
-    and blurry. Window.Icon must use the PNG; the multi-size ICO is for the compiled EXE.
+    and blurry. Window.Icon must use the PNG; the multi-size ICO is for the compiled EXE and
+    for NativeAppIcon, which asks Windows for the DPI-matched frame.
     """
     assets = os.path.normpath(os.path.join(OUT, ".."))
     os.makedirs(assets, exist_ok=True)
-    # Master PNG for Window.Icon / in-app use (sharp at any DPI).
-    logo = app_mark(1024).resize((256, 256), Image.LANCZOS)
+    logo = app_mark(256)
     logo_path = os.path.join(assets, "logo.png")
     logo.save(logo_path, format="PNG")
 
-    # Windows shell sizes (taskbar, Explorer, Alt+Tab, shortcuts).
-    ico_sizes = (16, 20, 24, 32, 40, 48, 64, 128, 256)
-    frames = []
-    for sz in ico_sizes:
-        if sz <= 24:
-            frames.append(app_mark(sz * 8, simple=True).resize((sz, sz), Image.LANCZOS))
-        else:
-            frames.append(app_mark(sz * 4).resize((sz, sz), Image.LANCZOS))
+    # Windows shell sizes: title bar, taskbar at 100–200% DPI, Start, Alt+Tab, Explorer.
+    ico_sizes = (16, 20, 24, 32, 40, 48, 64, 96, 128, 256)
+    frames = [app_mark(sz) for sz in ico_sizes]
     ico_path = os.path.join(assets, "app.ico")
-    # Largest first; Pillow embeds every frame listed in sizes=.
-    frames[-1].save(
-        ico_path,
-        format="ICO",
-        sizes=[(s, s) for s in ico_sizes],
-        append_images=frames[:-1],
-    )
+    _write_ico(ico_path, frames)
     return logo_path, ico_path, ico_sizes
 
 

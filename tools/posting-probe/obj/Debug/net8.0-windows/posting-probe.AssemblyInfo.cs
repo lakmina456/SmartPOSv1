@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("posting-probe")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c7139bbdf629a18db9d2904fdacc5adf5d815709")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5a6780a7a26e5a81bbd26e48dbfc28b3dd3fcb04")]
 [assembly: System.Reflection.AssemblyProductAttribute("posting-probe")]
 [assembly: System.Reflection.AssemblyTitleAttribute("posting-probe")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

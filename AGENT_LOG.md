@@ -32,7 +32,12 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-27, E-179.
+Last updated: 2026-12-27, E-180.
+
+- **App icon (E-180):** regenerate with `python -I Assets/Toolbar/make_icons.py app`. The mark is a red tile and a
+  white outline cart, handle on the right. Sizes 16–32 are painted on the pixel grid; 40 and up use the smooth cart.
+  `logo.png` is the WPF fallback; `NativeAppIcon` sets the multi-size `app.ico` frames on each window.
+  Header badge stays `logo_round.png`.
 
 - **Edit Sales Invoice (E-158):** save an edited bill only through `StoreData.ReplaceInvoice`. A new action that saves the screen bill must call `RefusedWhileEditing` or handle `Editing`.
 - **Bill of material (E-168):** stock of components moves only through `StoreData.RecordMakeBreak` and `CancelMakeBreak`.
@@ -218,6 +223,7 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 ## Gotchas (learned the hard way)
 
+- **App icon small frames (E-180):** do not downscale the outline cart to 16–32px. The basket fills in and the taskbar shows a white slab. Paint those shells in `_small_mark`. A window search for title text `SmartPOS` also matches the editor window `SmartPOSv1 - Grok Build`; match the process id.
 - UI Automation `Toggle()` on a list filter check box raises no Click, so the list does not reload. Focus it and post Space (E-177).
 
 - **Set-Up Title flip (E-038):** same HWND; Title becomes the module name when a page hosts. Wait out `Initializing` before UIA Invoke on main.
@@ -269,8 +275,10 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Add New Cash Transfer:** Esc closes (no Confirm); empty Save → `Please specify 'Adjustment Cash Register'.`;
   Select Denomination → Currency Denominations; To Bank → Select Bank Branch.
 - **WPF Window.Icon + .ico:** `BitmapImage` on an `.ico` often loads the 16×16 frame. Taskbar then shows a tiny
-  blurry cart inside the Win11 button. Use `Assets/logo.png` for `AppIcon` / `Window.Icon`; keep multi-size
-  `Assets/app.ico` only as `ApplicationIcon` in the csproj. Regenerate with `python -I Assets/Toolbar/make_icons.py app`.
+  blurry cart inside the Win11 button. Use `Assets/logo.png` for `AppIcon` / `Window.Icon` as the fallback;
+  `NativeAppIcon` then sets the multi-size `Assets/app.ico` frames. Keep `app.ico` as `ApplicationIcon` in the
+  csproj. Regenerate with `python -I Assets/Toolbar/make_icons.py app`. The 16px outline cart used to collapse
+  into a white blob; small frames now use a filled pixel cart.
 - **Help PDFs with custom fonts (E-072):** 37 files in `referance_document` extract as garbage with PyMuPDF / `ref_text`. Render pages and use Windows OCR; do not classify those PDFs from filenames.
 - **Original SQL DB has 0 FKs** (E-055): relationships live in `tbl_OM_ObjAttributes` (`AttributeRefType=OBJREF`).
   Sales return lines are `InvoiceItem` OBJECTs (`SalesReturns_SalesReturnItems` link), not a separate ReturnItems table.
@@ -295,6 +303,16 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 ## Entries (newest first)
 
+### E-180  2026-12-27  Cursor (Composer)  App icon redrawn to the outline cart the user picked
+- **Goal:** The E-178 filled cart and pixel cart were rejected. The user asked for the third screenshot: a white outline cart with a grid basket on a red tile, readable on the taskbar and in Explorer.
+- **Done:**
+  - Redrew `app_mark` in `Assets/Toolbar/make_icons.py`. Plate is red, about `#92050C` at the top and `#D4242B` at the bottom. Cart is a white outline: short handle on the right, grid basket, lower rail, two solid wheels.
+  - Sizes 16, 20, 24 and 32 are drawn in `_small_mark` on the pixel grid. A downscaled outline closed the basket at those sizes.
+  - Regenerated `Assets/logo.png` and `Assets/app.ico` (PNG frames 16, 20, 24, 32, 40, 48, 64, 96, 128, 256).
+  - Header `logo_round.png` and `MainWindow.xaml` were not changed. The header badge still has the handle on the left.
+- **Checked:** `dotnet build SmartPOSv1.csproj` 0 errors, 0 warnings (**verified**), after the running SmartPOS process was stopped because it locked the EXE. Extracted EXE frames 16, 24, 32, 48 and 256 show the outline cart (**verified**). Login window `SmartPOS v1`: `WM_GETICON` returned small and big handles; PrintWindow of that window shows the new cart on the title bar (**verified**). Did **not** capture the live taskbar, Start menu or Explorer (full-screen capture is forbidden). Did **not** sign in.
+- **Left over / next:** Restart SmartPOS to load the new EXE. If a pinned shortcut still shows the old art, unpin and pin again so Windows drops the icon cache. The previous SmartPOS process was stopped with Stop-Process, so close-backup did not run for that exit.
+
 ### E-179  2026-12-27  Claude Code (Sonnet 5.6)  Booking Edit / Convert / Cancel / Delete run; three tiles drawn
 - **Run in the app on a database copy (advance 10, 20, 30, 40):** Edit booking 1 (one more item, 5 more paid): same
   number, total 298.00, advance 15. Convert booking 2: Pay Now asked for 129.00, invoice SP-I00012, booking closed.
@@ -307,6 +325,24 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Gotcha:** `make_icons.py setup` or `sim` rewrites every tile on this PC (another Pillow rendering). Restore the
   ones you did not mean to change.
 - **Shared tree:** Cursor's E-178 (app icon) is uncommitted in the same files; only this entry's lines were committed.
+
+### E-178  2026-12-27  Cursor (Composer)  App icon redrawn for taskbar, Start and title bar
+- **Goal:** User asked for a more premium, visible app logo that stays intact on the taskbar and Start menu.
+- **Done:**
+  - Redrew `app_mark` in `Assets/Toolbar/make_icons.py`: crimson squircle, filled white cart, dark rim.
+    Sizes 16/20/24/32 use a pixel cart so the mark does not collapse. ICO now holds 16, 20, 24, 32, 40, 48,
+    64, 96, 128 and 256 as PNG frames, written by `_write_ico`.
+  - Regenerated `Assets/logo.png` and `Assets/app.ico`.
+  - Added `Infrastructure/NativeAppIcon.cs`. `App.xaml.cs` watches every window and sets the DPI-matched
+    small/big ICO frames. WPF `Window.Icon` still uses `logo.png` as the fallback.
+  - Header `logo_round.png` and `MainWindow.xaml` were not changed.
+- **Checked:** `dotnet build` 0 errors, 0 warnings (**verified**). Extracted EXE frames 16/24/32/48/256
+  (**verified**): 16px is a cart, not the old white blob. Login window `WM_GETICON` returned 16×16 and 32×32;
+  PrintWindow of that window shows the cart on the title bar (**verified**). Did **not** capture the live
+  taskbar or Start menu (full-screen capture is forbidden). Did **not** sign in. SmartPOS was closed after
+  the login capture.
+- **Left over / next:** If a pinned shortcut still shows the old art, unpin and pin again, or restart Explorer
+  so Windows drops the icon cache.
 
 ### E-177  2026-12-27  Claude Code (Sonnet 5.6)  Advance Booking compared with the original; repeated document numbers
 - **Original (user approved, was idle):** ticked Settings > General > Advance Functionalities > "Enable Advance booking
