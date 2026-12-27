@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-27, E-177.
+Last updated: 2026-12-27, E-179.
 
 - **Edit Sales Invoice (E-158):** save an edited bill only through `StoreData.ReplaceInvoice`. A new action that saves the screen bill must call `RefusedWhileEditing` or handle `Editing`.
 - **Bill of material (E-168):** stock of components moves only through `StoreData.RecordMakeBreak` and `CancelMakeBreak`.
@@ -294,6 +294,19 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-179  2026-12-27  Claude Code (Sonnet 5.6)  Booking Edit / Convert / Cancel / Delete run; three tiles drawn
+- **Run in the app on a database copy (advance 10, 20, 30, 40):** Edit booking 1 (one more item, 5 more paid): same
+  number, total 298.00, advance 15. Convert booking 2: Pay Now asked for 129.00, invoice SP-I00012, booking closed.
+  Cancel booking 3: marked canceled. Delete booking 4: row gone. Delete of the invoiced booking: refused. Drawer cash
+  5650 -> 5750 -> 5755 -> 5884 -> 5854 -> 5814, as expected at each step. Copy dropped, connection.json on "SmartPOS".
+- **Tiles:** new `su_advance_bookings` (calendar, red arrow), `sim_book_invoice`, `sim_book_cancel` after the
+  original's. `sim_clone` / `sim_cancel` are unchanged for the other windows.
+- **NOT checked:** the new tiles inside the running app; the printed booking slip; journal entries on screen (the
+  posting probe covers them); Edit / Cancel with a customer or non-cash money.
+- **Gotcha:** `make_icons.py setup` or `sim` rewrites every tile on this PC (another Pillow rendering). Restore the
+  ones you did not mean to change.
+- **Shared tree:** Cursor's E-178 (app icon) is uncommitted in the same files; only this entry's lines were committed.
 
 ### E-177  2026-12-27  Claude Code (Sonnet 5.6)  Advance Booking compared with the original; repeated document numbers
 - **Original (user approved, was idle):** ticked Settings > General > Advance Functionalities > "Enable Advance booking

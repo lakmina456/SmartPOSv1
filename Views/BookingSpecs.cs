@@ -27,11 +27,11 @@ public static class BookingSpecs
                 $"Delete advance booking {r!.Text("Number")}?" + (v.Store.IsOpenBooking(r) ? $" The advance {r.Number("Amount"):N2} is paid back." : ""),
                 v.Store.DeleteBooking))
             .Gap()
-            .Tile("sim_clone", "Convert Advance Booking to Invoice", TileAction.Custom, needsRow: true, run: (v, r) => ToBilling(context, v, r!, edit: false))
+            .Tile("sim_book_invoice", "Convert Advance Booking to Invoice", TileAction.Custom, needsRow: true, run: (v, r) => ToBilling(context, v, r!, edit: false))
             .Gap()
             .Tile("sim_invoice_kots", "Show ABD KOTs", needsRow: true)
             .Tile("sim_all_kots", "Show All ABD KOTs")
-            .Tile("sim_cancel", "Cancel Advance Booking", TileAction.Custom, needsRow: true, run: (v, r) => Change(v, r!,
+            .Tile("sim_book_cancel", "Cancel Advance Booking", TileAction.Custom, needsRow: true, run: (v, r) => Change(v, r!,
                 $"Cancel advance booking {r!.Text("Number")}? The advance {r.Number("Amount"):N2} is paid back.", v.Store.CancelBooking));
 
         s.Col("Advance Booking Number", "Number", readOnly: true)

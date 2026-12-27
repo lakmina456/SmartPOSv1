@@ -865,11 +865,28 @@ def help_tile():
     return im
 
 
+def t_book_to_invoice():
+    """Advance Booking to invoice: a document with a tick."""
+    im = tile("#C8DE1A"); d = ImageDraw.Draw(im)
+    _doc(d, 0.18, 0.14, 0.68, 0.84, 4, colours=("#555555", "#B8101C"))
+    check_mark(d, 0.42, 0.44, 0.90, 0.84, "#111111", 0.09)
+    return im
+
+
+def t_book_cancel():
+    im = tile("#E5B620"); d = ImageDraw.Draw(im)
+    for x0, x1 in ((0.28, 0.72), (0.72, 0.28)):
+        _L(d, [(x0, 0.28), (x1, 0.72)], WHITE, 0.14)
+    return im
+
+
 def sales_invoice_tiles():
     return {
         # Sales Invoice Manager, in tool bar order
         "sim_view": t_view(),
         "sim_cancel": t_cancel(),
+        "sim_book_invoice": t_book_to_invoice(),
+        "sim_book_cancel": t_book_cancel(),
         "sim_delivered": t_truck("#9FE0D4", "check"),
         "sim_not_delivered": t_truck("#9FE0D4", "cross"),
         "sim_print": t_print("#6E6E6E", WHITE, "#6E6E6E"),
@@ -1609,9 +1626,12 @@ def su_icon(mid):
     elif mid == "transfer_data":
         _A(d, 0.80, 0.36, 0.20, 0.36, "#222222", 0.08)
         _A(d, 0.20, 0.64, 0.80, 0.64, "#222222", 0.08)
-    elif mid == "advance_bookings":
-        _doc(d, 0.22, 0.14, 0.68, 0.80, 4, colours=("#2D7FD8", "#555555"))
-        coin_pile(d, [(0.68, 0.86, 3, 0.17)])
+    elif mid == "advance_bookings":  # a calendar with a red arrow
+        _R(d, 0.18, 0.24, 0.82, 0.82, WHITE, "#111111", 7, 0.05)
+        _R(d, 0.18, 0.24, 0.82, 0.40, "#111111")
+        for x in (0.34, 0.66):
+            _L(d, [(x, 0.15), (x, 0.30)], "#111111", 0.07)
+        _A(d, 0.32, 0.61, 0.72, 0.61, "#B8101C", 0.11)
     elif mid == "round_offs":
         for r, c in ((0.32, "#111111"), (0.24, SU_COLOURS["round_offs"]), (0.18, "#111111"), (0.11, SU_COLOURS["round_offs"]), (0.06, "#111111")):
             _E(d, 0.5 - r, 0.5 - r, 0.5 + r, 0.5 + r, c)
@@ -1653,7 +1673,7 @@ SU_COLOURS = {
     "make_plans": "#A8F0E8", "customer_items": "#94F0FC", "data_movement": "#C6EC48", "gift_cards": "#A2F6E4",
     "make_break": "#64A806", "loyalty_points": "#D8D4D0", "notes": "#FCC40C", "labels": "#CB0D0F",
     "cr_sessions": "#3C403E", "wish_lists": "#A6F2E0", "transfer_data": "#B0EEE8", "round_offs": "#B0E0FA",
-    "advance_bookings": "#A6F6ED",
+    "advance_bookings": "#BFE8F5",
 }
 
 
