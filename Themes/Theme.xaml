@@ -1415,6 +1415,8 @@
         <Setter Property="Foreground" Value="#202020"/>
         <Setter Property="Background" Value="{StaticResource SaveButtonBrush}"/>
         <Setter Property="Cursor" Value="Hand"/>
+        <!-- Inherited, so a caption written as its own TextBlock is centred too, as in the original. -->
+        <Setter Property="TextBlock.TextAlignment" Value="Center"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">

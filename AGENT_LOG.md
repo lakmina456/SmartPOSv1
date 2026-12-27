@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-27, E-175.
+Last updated: 2026-12-27, E-176.
 
 - **Edit Sales Invoice (E-158):** save an edited bill only through `StoreData.ReplaceInvoice`. A new action that saves the screen bill must call `RefusedWhileEditing` or handle `Editing`.
 - **Bill of material (E-168):** stock of components moves only through `StoreData.RecordMakeBreak` and `CancelMakeBreak`.
@@ -292,6 +292,21 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-176  2026-12-27  Claude Code (Sonnet 5.6)  Pay Now compared with the original
+- **Original (read only, user said yes):** signed in as HDAdmin with no password window. Added T00071 to an unsaved
+  bill, opened Pay Now, pressed Cancel, then Cancel Invoice (Yes) to clear the bill. Nothing saved, deleted or posted;
+  no setting changed. It is left running on the billing screen.
+- **Seen:** same fields and buttons as SmartPOS; the cursor starts in Amount Received; two-line button captions are
+  centred. The booking buttons do not show, so Advance Booking is off there.
+- **Fixed:** `TintButton` now centres captions written as their own TextBlock (7 Pay Now buttons, 1 in
+  StockDocumentWindow).
+- **Correction to E-175:** SmartPOS does put the cursor in Amount Received when Pay Now opens (checked by typing
+  straight after opening, on a database copy). The note there came from a test script that moved first.
+- **Checked:** build 0/0; Pay Now window capture on a database copy; copy dropped, connection.json on "SmartPOS".
+- **NOT checked:** the StockDocumentWindow button on screen; the Advance Booking screens against the original (the
+  setting is off there and Set-Up needs real mouse double-clicks); whether the original greys "Send email to Customer"
+  when "Email Invoice to Customer" is off (SmartPOS does; the original's box was enabled, its setting not read).
 
 ### E-175  2026-12-27  Claude Code (Sonnet 5.6)  Email every invoice (D2-205)
 - **User decisions:** of the 8 open wave-1 rows build only D2-205 now; the others stay open. The original may be
