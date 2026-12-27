@@ -319,6 +319,13 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 ## Entries (newest first)
 
+### E-189  2026-12-27  Claude Code (Sonnet 5.6)  Planning pass 2: day stories
+- **Done:** `docs/architecture/DAY_STORIES.md` (holes H-01..H-13); two ledger rows set BUILT_UNPROVEN.
+- **Found (read in code, NOT run):** Open and End Cash Register buttons only open the session list (no money moves);
+  offers are not applied; two computers on one database overwrite each other.
+- **Checked:** code and guide cards read. NOT checked: no build, no run, original not started.
+- **Left over / next:** Pass 3, then Pass 4.
+
 ### E-188  2026-12-27  Claude Code (Sonnet 5.6)  Planning pass 1: ledger joined with the knowledge
 - **Goal:** `reports/MASTER_PROMPT_PLAN.md`, plan only.
 - **Done:** `docs/architecture/CROSSWALK.csv` and `PLAN_PROGRESS.md`; `tools/parity/crosswalk.py` and its map; `ledger.py add`
