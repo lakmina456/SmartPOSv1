@@ -50,6 +50,8 @@ public sealed partial class StoreData
         return $"{prefix}{next:00000}";
     }
 
+    private int? NextValueOf(string table) => _numbers.TryGetValue(table, out var next) ? next : null;
+
     public SetUpRecord AddRow(string table, params (string Key, object? Value)[] values)
     {
         var row = new SetUpRecord(table);
@@ -134,7 +136,7 @@ public sealed partial class StoreData
         if (session is null) return;
         try
         {
-            foreach (var name in names) session.SetupMisc.ReplaceTableAsync(name, Table(name)).GetAwaiter().GetResult();
+            foreach (var name in names) session.SetupMisc.ReplaceTableAsync(name, Table(name), NextValueOf(name)).GetAwaiter().GetResult();
         }
         catch (Exception ex) { throw new InvalidOperationException("Could not save Set-Up data to the database.\n" + ex.Message, ex); }
     }

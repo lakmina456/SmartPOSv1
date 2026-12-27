@@ -51,7 +51,7 @@ public static class SetUpModules
         new("event_logs", "Event Logs"), new("price_lists", "Price Lists"),
         new("time_token", "Time Token"), new("credit_note", "Credit Note"),
         new("supplier_cheque", "Supplier Cheque"), new("graph", "Graph"),
-        new("time_in_out", "Time In Time Out"), new("drill_downs", "Drill Downs"), new("advance_bookings", "Advance Booking"),
+        new("advance_bookings", "Advance Bookings"), new("time_in_out", "Time In Time Out"), new("drill_downs", "Drill Downs"),
         // Hidden by default (0052)
         new("packages", "Packages"), new("exchange_items", "Exchange Items"),
         new("finance_agencies", "Finance Agencies"), new("penalties", "Penalties"),

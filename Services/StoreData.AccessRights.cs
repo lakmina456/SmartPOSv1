@@ -45,7 +45,7 @@ public sealed partial class StoreData
             if (session is not null)
             {
                 session.Users.SaveAccessAsync(LoginGroups, Logins, AccessRights).GetAwaiter().GetResult();
-                session.SetupMisc.ReplaceTableAsync(AccessTable, Table(AccessTable)).GetAwaiter().GetResult();
+                session.SetupMisc.ReplaceTableAsync(AccessTable, Table(AccessTable), null).GetAwaiter().GetResult();
             }
             transaction?.Commit();
             return result;

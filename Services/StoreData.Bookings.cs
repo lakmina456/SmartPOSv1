@@ -68,7 +68,7 @@ public sealed partial class StoreData
                      {
                          ("Customer", customer?.Name ?? bill.Customer), ("SalesExecutive", bill.SalesExecutive), ("Total", total), ("Amount", amount),
                          ("DeliverByDate", delivery.By), ("OnExactDate", delivery.ExactDate), ("DeliveryMode", delivery.Mode),
-                         ("Register", register.Name), ("BusinessLocation", register.Location.ShopName),
+                         ("Register", register.Name), ("BusinessLocation", register.Location.ShopName), ("Login", CurrentLogin),
                          ("Bill", InvoiceRepository.WriteOpenBill(bill)), ("Tenders", JsonSerializer.Serialize(tenders)),
                      })
                 ChangeRow(row, key, value);

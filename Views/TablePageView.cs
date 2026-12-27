@@ -50,6 +50,11 @@ public sealed class TablePageSpec(string table, string title, string singular)
     public List<TableFilter> Filters { get; } = [];
     /// <summary>Key of a date column filtered by From / To with the given check text ("Show In Date Range").</summary>
     public (string Key, string CheckText)? DateRange { get; set; }
+    /// <summary>Put before "From Date :" / "To Date :" ("Creation "), and the From date the page opens with (null: a month back).</summary>
+    public (string Prefix, DateTime? From) DateRangeStyle { get; set; } = ("", null);
+    /// <summary>"Show Deliveries of Date" with "Apply Delivery Date" and "On Exact Date": keys of the due date and of the
+    /// row's exact-date flag. The date rows then come above the other filters, as on Advance Bookings.</summary>
+    public (string DateKey, string ExactKey)? Deliveries { get; set; }
     /// <summary>Auto number: key and prefix ("PONumber", "SP-P").</summary>
     public (string Key, Func<StoreData, string> Prefix)? AutoNumber { get; set; }
     /// <summary>Rows come from here instead of the table (lists worked out from other data).</summary>
@@ -131,7 +136,8 @@ public class TablePageView : RecordManagerView
 {
     private readonly List<(TableFilter Filter, ToggleButtonHolder Box)> _filters = [];
     private DatePicker? _from, _to;
-    private CheckBox? _inRange;
+    private CheckBox? _inRange, _applyDue, _exactDue;
+    private DatePicker? _due;
 
     public TablePageView(StoreData store, TablePageSpec spec, bool isPicker = false) : base(store, isPicker, spec.AutoSize.CellPoints)
     {
@@ -160,28 +166,42 @@ public class TablePageView : RecordManagerView
             AddTile(t.Icon, t.ToolTip, click, t.NeedsRow, strip: t.Strip);
         }
 
-        foreach (var group in spec.Filters.GroupBy(f => f.Row).OrderBy(g => g.Key))
+        void AddFilters()
         {
-            var row = AddFilterRow();
-            var first = true;
-            foreach (var filter in group)
+            foreach (var group in spec.Filters.GroupBy(f => f.Row).OrderBy(g => g.Key))
             {
-                var box = filter.IsRadio
-                    ? new ToggleButtonHolder(AddRadio(row, "show", filter.Text, filter.On, left: first ? 14 : 0))
-                    : new ToggleButtonHolder(AddCheck(row, filter.Text, filter.On, left: first ? 14 : 0));
-                _filters.Add((filter, box));
-                first = false;
+                var row = AddFilterRow();
+                var first = true;
+                foreach (var filter in group)
+                {
+                    var box = filter.IsRadio
+                        ? new ToggleButtonHolder(AddRadio(row, "show", filter.Text, filter.On, left: first ? 14 : 0))
+                        : new ToggleButtonHolder(AddCheck(row, filter.Text, filter.On, left: first ? 14 : 0));
+                    _filters.Add((filter, box));
+                    first = false;
+                }
             }
         }
+        if (spec.Deliveries is null) AddFilters();
         if (spec.DateRange is { } range)
         {
             var row = AddFilterRow();
-            AddLabel(row, "From Date :", left: 14);
-            _from = AddDate(row, DateTime.Today.AddMonths(-1));
-            AddLabel(row, "To Date :", left: 8);
+            var (prefix, from) = spec.DateRangeStyle;
+            AddLabel(row, $"{prefix}From Date :", left: 14);
+            _from = AddDate(row, from ?? DateTime.Today.AddMonths(-1));
+            AddLabel(row, $"{prefix}To Date :", left: 8);
             _to = AddDate(row, DateTime.Today);
             _inRange = AddCheck(row, range.CheckText, left: 8);
         }
+        if (spec.Deliveries is not null)
+        {
+            var row = AddFilterRow();
+            AddLabel(row, "Show Deliveries of Date :", left: 14);
+            _due = AddDate(row, DateTime.Today);
+            _applyDue = AddCheck(row, "Apply Delivery Date", left: 8);
+            _exactDue = AddCheck(row, "On Exact Date", left: 8);
+        }
+        if (spec.Deliveries is not null) AddFilters();
 
         if (spec.Note.Length > 0) AddLabel(AddFilterRow(), spec.Note, left: 6);
 
@@ -235,6 +255,11 @@ public class TablePageView : RecordManagerView
             var to = (_to?.SelectedDate ?? DateTime.MaxValue.Date).AddDays(1);
             rows = rows.Where(r => r.Date(range.Key) is { } d && d >= from && d < to);
         }
+        if (Spec.Deliveries is { } due)
+        {
+            if (_applyDue?.IsChecked == true && _due?.SelectedDate is { } day) rows = rows.Where(r => r.Date(due.DateKey)?.Date == day.Date);
+            if (_exactDue?.IsChecked == true) rows = rows.Where(r => r.Flag(due.ExactKey));
+        }
         return rows;
     }
 
@@ -248,6 +273,8 @@ public class TablePageView : RecordManagerView
     {
         foreach (var (filter, box) in _filters) box.IsChecked = filter.On;
         if (_inRange is not null) _inRange.IsChecked = false;
+        if (_applyDue is not null) _applyDue.IsChecked = false;
+        if (_exactDue is not null) _exactDue.IsChecked = false;
     }
 
     protected override void Add()

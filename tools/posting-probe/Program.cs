@@ -1847,6 +1847,7 @@ Check("Stock value: units no GRN accounts for take the last price", Added() == (
         Declined(() => store.SaveBooking(booking, Order(1), 1, [], abDelivery, drawer, DateTime.Now)).Length > 0);
     Check("Booking edit: liability follows", Liability() - abOwed == abAhead + 5, $"{Liability() - abOwed}");
     MatchesRestart("Booking edit", store);
+    Check("Booking: the next number is kept", Load().NextNumber("advance_bookings", "", take: false) == store.NextNumber("advance_bookings", "", take: false));
 
     var abTotal = Value(abLarger);
     var abAdvance = booking.Number("Amount");

@@ -16,7 +16,8 @@ public interface ISetupMiscRepository
     Task ReplaceAllAsync(SetupMiscSnapshot snapshot, CancellationToken cancellationToken = default);
 
     /// <summary>Rewrites the rows of one Set-Up table.</summary>
-    Task ReplaceTableAsync(string tableName, IReadOnlyList<SetUpRecord> rows, CancellationToken cancellationToken = default);
+    /// <summary>Rewrites one list, with the next number of its documents (null: the list has none).</summary>
+    Task ReplaceTableAsync(string tableName, IReadOnlyList<SetUpRecord> rows, int? nextNumber, CancellationToken cancellationToken = default);
 
     /// <summary>Adds one row at the end of a Set-Up table.</summary>
     Task AppendRowAsync(string tableName, SetUpRecord row, CancellationToken cancellationToken = default);
@@ -285,7 +286,7 @@ public sealed class SetupMiscRepository(IDbConnectionFactory factory) : ISetupMi
         await uow.CommitAsync(cancellationToken).ConfigureAwait(false);
     }
 
-    public async Task ReplaceTableAsync(string tableName, IReadOnlyList<SetUpRecord> rows, CancellationToken cancellationToken = default)
+    public async Task ReplaceTableAsync(string tableName, IReadOnlyList<SetUpRecord> rows, int? nextNumber, CancellationToken cancellationToken = default)
     {
         await using var uow = await UnitOfWork.BeginAsync(factory, cancellationToken).ConfigureAwait(false);
         await using (var del = uow.Connection.CreateCommand())
@@ -297,6 +298,19 @@ public sealed class SetupMiscRepository(IDbConnectionFactory factory) : ISetupMi
             await del.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
         }
         await InsertRowsAsync(uow, tableName, rows, cancellationToken).ConfigureAwait(false);
+        if (nextNumber is { } next)
+        {
+            await using var cmd = uow.Connection.CreateCommand();
+            cmd.Transaction = uow.Transaction;
+            cmd.CommandText = """
+                UPDATE dbo.SetUpNumberSeries SET NextValue = @n WHERE TableName = @t;
+                IF @@ROWCOUNT = 0 INSERT INTO dbo.SetUpNumberSeries (TableName, NextValue) VALUES (@t,@n);
+                """;
+            SqlUtil.Add(cmd, "@t", tableName);
+            SqlUtil.Add(cmd, "@n", next);
+            cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
+            await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+        }
         await uow.CommitAsync(cancellationToken).ConfigureAwait(false);
     }
 

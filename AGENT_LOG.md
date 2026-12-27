@@ -32,7 +32,7 @@ Entry template:
 
 ## Current state (update this block)
 
-Last updated: 2026-12-27, E-176.
+Last updated: 2026-12-27, E-177.
 
 - **Edit Sales Invoice (E-158):** save an edited bill only through `StoreData.ReplaceInvoice`. A new action that saves the screen bill must call `RefusedWhileEditing` or handle `Editing`.
 - **Bill of material (E-168):** stock of components moves only through `StoreData.RecordMakeBreak` and `CancelMakeBreak`.
@@ -218,6 +218,8 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 ## Gotchas (learned the hard way)
 
+- UI Automation `Toggle()` on a list filter check box raises no Click, so the list does not reload. Focus it and post Space (E-177).
+
 - **Set-Up Title flip (E-038):** same HWND; Title becomes the module name when a page hosts. Wait out `Initializing` before UIA Invoke on main.
 - **CardSlip seed (E-038):** do not gate known Find-slip approvals on `CardSlips.Count == 0` — today's Card seed invoice already adds a generated slip.
 - **UIA script quoting (E-044):** write Invoke/SetValue bodies to a temp .ps1 file; outer PowerShell expands $i inside double-quoted here-strings.
@@ -292,6 +294,29 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-177  2026-12-27  Claude Code (Sonnet 5.6)  Advance Booking compared with the original; repeated document numbers
+- **Original (user approved, was idle):** ticked Settings > General > Advance Functionalities > "Enable Advance booking
+  Management", Apply; opened Set-Up > Advance Bookings (page 4) with one real double-click and looked; opened Pay Now
+  on an unsaved bill (F6 / F7 buttons seen, not pressed), cancelled it; unticked the box, Apply. Pay Now then showed no
+  booking buttons again. No booking, sale or other record was saved. It is left running at billing.
+- **SmartPOS brought to match:** window title "Advance Bookings"; "Creation From / To Date" starting today, "Show
+  Deliveries of Date" + "Apply Delivery Date" + "On Exact Date", then "Show only Open Booking Documents" (new
+  `TablePageSpec.DateRangeStyle` and `Deliveries`); the original's 16 columns (tax, item qty, login, mobile, email and
+  the rest; a booking now keeps the login); tiles in its order with its names; the Set-Up tile sits before Time In
+  Time Out. Pay Now's two booking buttons already matched.
+- **Bug fixed (old, not only bookings):** a save through `StoreData.PersistTables` wrote a list's rows but not its
+  number counter, so after a restart the next document repeated a number (seen: two SP-AB00001).
+  `ReplaceTableAsync` now writes the counter in the same transaction. Posting probe got one check for it.
+- **Checked:** build 0/0; posting probe 1009 ALL PASS; on a database copy F6 and F7 saved a booking each, both
+  listed, "On Exact Date" showed only the exact one; copy dropped, connection.json on "SmartPOS". The working
+  database's counters agree with its rows. Pictures: `HDPOS_Investigation/live_parity/E-177_advance_booking/`.
+- **NOT checked:** an original booking row (its list is empty: date format, Yes/No look), the Delivery Details window
+  and printed slip against the original, what its unnamed orange tile does (left out), "Apply Delivery Date" with a
+  different day, Edit / Convert / Cancel / Delete tiles on screen.
+- **Still differs:** our pictures for the Set-Up tile, Convert and Cancel are not drawn like the original's.
+- **Test artefact:** one "DialogResult can be set only after Window is created" in error.log at 10:04 came from the
+  script pressing OK on the batch picker after it had closed.
 
 ### E-176  2026-12-27  Claude Code (Sonnet 5.6)  Pay Now compared with the original
 - **Original (read only, user said yes):** signed in as HDAdmin with no password window. Added T00071 to an unsaved
