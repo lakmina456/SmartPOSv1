@@ -66,13 +66,13 @@ Guides (cards in `docs/knowledge/cards/`): none
 
 Acceptance:
 
-1. Start the program twice: one window; the first comes forward.
+1. Start the program twice: the second shows "SmartPOS is already running." with OK and closes (owner, 2026-12-27).
 2. Start it on a second computer against the same database: it says the database is in use and closes.
 3. Kill the program in Task Manager and start it again: it opens.
 
 Answer first:
 
-- Original: Q1 (second start); it only changes what the second start shows.
+- Nothing: the owner chose the message.
 
 Ledger rows (2): KNOW-01, KNOW-10
 

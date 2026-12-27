@@ -321,6 +321,11 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 ## Entries (newest first)
 
+### E-192  2026-12-27  Claude Code (Sonnet 5.6)  Build prompt
+- **Done:** `reports/MASTER_PROMPT_BUILD.md` (one part per session); second start shows "SmartPOS is already running."
+  (owner's wording of the behaviour) in `plan.py`. The second-computer refusal is kept; the owner did not object.
+- **Checked:** plan regenerated. No application code changed, no build.
+
 ### E-191  2026-12-27  Claude Code (Sonnet 5.6)  Owner decisions applied to the plan
 - **Goal:** owner: one computer; offline mode yes; SMS service on hold; "this is offline device"; SQL Server installed by hand.
 - **Done:** ledger rows for multi-computer, disconnected mode, SMS, schedules, unbuilt email and online services set
