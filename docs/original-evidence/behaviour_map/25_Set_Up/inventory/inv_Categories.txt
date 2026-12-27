@@ -1,0 +1,16 @@
+TITLE=Categories
+BUTTONS:
+!
+->
+1
+2
+3
+4
+About Us
+Backup Database
+DashBoard
+Go Back To Main Screen
+Restore Database
+Search
+Show Images
+NOTE=grid Name/Description/Barcode Prefix/Not For Portal/Display Index; Add Edit View Delete toolbar

@@ -1,0 +1,35 @@
+
+MAIN|5441046
+FIND_CR|True
+TITLES_AFTER_CR|SmartPOS
+CR_DLG|0
+AFTER_12|SmartPOS
+FIND_SIM|True
+TITLES_SIM|SmartPOS
+SIM|0
+AFTER_13|SmartPOS
+FIND_CT|True
+TITLES_CT|SmartPOS
+CT|0
+AFTER_11|SmartPOS
+FIND_SR|True
+TITLES_SR|SmartPOS
+SR|0
+FINAL|SmartPOS
+QA_DONE
+---two_process---
+CR_DLG|788886|Change Cash Register || SmartPOS
+MANAGE|3082146
+---two_process---
+CR_DLG|1706104|Change Cash Register || SmartPOS
+MANAGE|7932288
+
+---computer_use---
+SRM_OPENED|verified
+SRM_ADVANCED_SEARCH|verified (Esc closed)
+CHANGE_REGISTER_OPEN|verified earlier UIA shots
+MANAGE_CR_FROM_DOTS|verified UIA shot 12_manage_cr.png
+CASH_TRANSFER_OPEN|verified
+PICK_MESSAGE_CLICK|attempted; dialog open not confirmed on screen (code wired)
+SIM_ADVANCED_SEARCH|not separately clicked; same AdvancedSearchWindow as SRM
+BUILD|0/0

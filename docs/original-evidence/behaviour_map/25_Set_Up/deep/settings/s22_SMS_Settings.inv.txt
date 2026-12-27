@@ -1,0 +1,43 @@
+NAME=SMS Settings
+TITLE=Send Sms Setting
+BTN|Use http POST call
+BTN|Use SMS gateway for outgoing
+BTN|SMS device is attached to this computer
+BTN|Cancel
+BTN|Apply
+EDITS|0
+STATIC|Gateway Password :
+STATIC|Gateway User Id :
+STATIC|digits
+STATIC|Mobile Number Length :
+STATIC|Transactional SMS
+STATIC|Use [TEXTFORMAT] to specify (Unicode/English)
+STATIC|Use [MSGTEXT]  to specify Text message
+STATIC|Use [TONUMBER]  to specify recipient's Number
+STATIC|Logically break long non-English SMS :
+STATIC|Logically break long English SMS :
+STATIC|Send data as byte stream for unicode :
+STATIC|POST Content Type :
+STATIC|English format :
+STATIC|Unicode format :
+STATIC|Prefix number with country code :
+STATIC|POST data template :
+STATIC|SMS Gateway URL :
+STATIC|digits
+STATIC|Mobile Number Length :
+STATIC|Prefix number with country code :
+STATIC|Seconds
+STATIC|Check for Sms every
+STATIC|&Handshake :
+STATIC|&Stop bits :
+STATIC|&Parity :
+STATIC|&Data bits :
+STATIC|&Bits per second :
+STATIC|Serial port :
+STATIC|Maximum characters in Non-English SMS
+STATIC|Maximum characters in English SMS
+STATIC|Maximum SMS retry count
+STATIC|Day(s)
+STATIC|Outgoing SMS will be deleted in
+STATIC|Day(s)
+STATIC|Incoming SMS will be deleted in

@@ -1,0 +1,200 @@
+[
+    {
+        "Tab":  "Application",
+        "Control":  "Maintain pictures in database",
+        "Before":  "ON",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Application",
+        "Control":  "Maintain pictures as files",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Application",
+        "Control":  "Use Picture Cache ( for better performance )",
+        "Before":  "ON",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+                         "...",
+                         "ImageCache",
+                         "1000",
+                         "30"
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Application",
+        "Control":  "Low Resolution",
+        "Before":  "ON",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Application",
+        "Control":  "Medium Resolution",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Application",
+        "Control":  "High Resolution",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Application",
+        "Control":  "Code 39",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Application",
+        "Control":  "Code 128",
+        "Before":  "ON",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Application",
+        "Control":  "Update stock of invoice in separate thread",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Application",
+        "Control":  "Show stock in stock manager using stock transactions",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Application",
+        "Control":  "Show amount in cash register manager using cash register transactions",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Application",
+        "Control":  "Use cache for collection offers",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Database",
+        "Control":  "Keep Database Log",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Database",
+        "Control":  "Keep Delete Action Log",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Database",
+        "Control":  "Auto Rebuild Index",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+                        "7"
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    }
+]

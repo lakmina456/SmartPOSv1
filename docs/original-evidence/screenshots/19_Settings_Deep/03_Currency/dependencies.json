@@ -1,0 +1,80 @@
+[
+    {
+        "Tab":  "(no tabs)",
+        "Control":  "##,##,##,##0.00",
+        "Before":  "off",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "(no tabs)",
+        "Control":  "###,###,##0.00",
+        "Before":  "off",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "(no tabs)",
+        "Control":  "Left",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "(no tabs)",
+        "Control":  "Right",
+        "Before":  "ON",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "(no tabs)",
+        "Control":  "Left",
+        "Before":  "off",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "(no tabs)",
+        "Control":  "Right",
+        "Before":  "off",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    }
+]

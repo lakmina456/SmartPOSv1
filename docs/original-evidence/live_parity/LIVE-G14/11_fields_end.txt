@@ -1,0 +1,3 @@
+﻿Field Name|Field Type|Display Text|Display Index|Is New Field|Rename Field Name|Current Version|Current Definition Date|Display On Web Page|Use As Filter On Web|Select For One Up|In Hierarchy|New Definition Date
+Brand|Lookup Value|(null)|1|No|(null)|6|05/04/2016 01:07 PM|1|1|0|1|05/04/2016 01:07 PM
+Type|Lookup Value|(null)|2|No|(null)|6|05/04/2016 01:07 PM|1|1|0|1|05/04/2016 01:07 PM

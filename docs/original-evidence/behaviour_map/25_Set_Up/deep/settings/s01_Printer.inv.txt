@@ -1,0 +1,12 @@
+NAME=Printer
+TITLE=Printer Setting 
+BTN|...
+BTN|Apply
+BTN|Cancel
+EDITS|0
+STATIC|Bank Reconciliation :
+STATIC|Store Credit Transaction :
+STATIC|Select printing formats for the following documents :
+STATIC|Combined Ledger :
+STATIC|FA Ledger :
+STATIC|Stock Ledger :

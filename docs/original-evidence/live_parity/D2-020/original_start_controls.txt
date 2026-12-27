@@ -1,0 +1,17 @@
+Window.8|||3,26,454,84|en
+Window.8|||3,26,454,84|en
+Window.8|||3,26,454,84|en
+STATIC||01 - Manager's Drawer|167,37,114,13|en
+STATIC||Select Denomination :|50,84,111,13|en
+STATIC||...|167,84,16,13|en
+STATIC||Add Opening Balance :|44,60,117,13|en
+Window.8|||170,57,98,20|en
+EDIT||0.00|170,57,98,20|en
+Window.8|||265,57,0,20|en
+STATIC|||265,62,0,13|en
+BUTTON|push||1252,31,22,22|en
+STATIC||Cash Register :|82,37,79,13|en
+BUTTON|push||1252,31,22,22|en
+Window.8|||3,110,454,40|en
+BUTTON|push|Cancel|363,117,81,24|en
+BUTTON|push|Save|276,117,81,24|en

@@ -1,0 +1,36 @@
+TITLE=Manage Stock
+TILE|Stock Correction|Dis=False
+TILE|Stock Correction For Dump Items|Dis=False
+TILE|Pick Held Stock Correction|Dis=False
+TILE|Reset Stock Of Selected Items|Dis=True
+TILE|Reset Stock Of All Items|Dis=True
+TILE|Print Barcode Stickers for Stock Items (F12)|Dis=False
+TILE|Show Batch Wise Stock Detail|Dis=False
+TILE|Stock Drill Down|Dis=False
+TILE|Stock Ledger|Dis=False
+TILE|Stock Purchase Value|Dis=False
+TILE|Show Item Manager|Dis=False
+TILE|Edit Label|Dis=False
+TILE|Label Manager|Dis=False
+TILE|Show PO History|Dis=False
+TILE|Show Make Document|Dis=False
+BTN|->
+BTN|!
+BTN|Search
+BTN|Do Not Show Stock Correction Warehouses
+BTN|Show only items to be reordered
+BTN|Show Negative stock only
+BTN|Show Stock Expiring from
+BTN|Do not Show Zero Stock
+BTN|Show Inactive items only
+BTN|Show Images
+BTN|DashBoard
+BTN|Go Back To Main Screen
+BTN|Backup Database
+BTN|Restore Database
+BTN|About Us
+BTN|1
+BTN|2
+BTN|3
+BTN|4
+EDITS|1

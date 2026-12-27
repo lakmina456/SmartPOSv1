@@ -1,0 +1,25 @@
+TITLE=Financial Transactions
+TILE|Add Financial Account Transaction|Dis=False
+TILE|Delete FA Transaction|Dis=False
+TILE|Issue Cheque|Dis=False
+TILE|FATransaction Document|Dis=False
+TILE|Manage Issued Cheques|Dis=False
+BTN|->
+BTN|!
+BTN|Search
+BTN|Show Related Transactions
+BTN|...
+BTN|View Details
+BTN|Apply Time Range
+BTN|Show FA Transaction Documents
+BTN|Show FA Transactions
+BTN|DashBoard
+BTN|Go Back To Main Screen
+BTN|Backup Database
+BTN|Restore Database
+BTN|About Us
+BTN|1
+BTN|2
+BTN|3
+BTN|4
+EDITS|1

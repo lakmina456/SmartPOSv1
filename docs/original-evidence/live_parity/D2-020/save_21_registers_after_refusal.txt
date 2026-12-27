@@ -1,0 +1,3 @@
+﻿Location Name|Register Number|Register Name|Is Main Cash Register|Current Cash Amount|Is In Use|Is Adjustment Cash Register|Prefix|Login|Is Limited Item|Is Master Cash Register
+Hyper Drive Grocery Store|01|Manager's Drawer|Yes|87,17,045.68|Yes|No|MD|(null)|(null)|No
+Hyper Drive Grocery Store|02|Cashier|No|12,56,100.96|Yes|No|CR1|(null)|No|Yes

@@ -1,0 +1,34 @@
+NAME=General
+TITLE=General Settings
+BTN|Never Show
+BTN|Always Show
+BTN|Show When Keyboard is Not Connected
+BTN|Login Only With Password
+BTN|Remind Database Backup
+BTN|Warn to change SQLite Database to SQL Server
+BTN|Warn To Change HDAdmin Password
+BTN|Barcode Includes Prefix
+BTN|Use Max Back Date Period
+BTN|Calendar Date of Month
+BTN|Number of Days
+BTN|Apply date to  existing records
+BTN|Cancel
+BTN|Apply
+EDITS|0
+STATIC|Startup Windows :
+STATIC|Minutes
+STATIC|Idle Time For &Logout :
+STATIC|Presets :
+STATIC|CheckSum Length :
+STATIC|Prefix Length :
+STATIC|12
+STATIC|Total Barcode Length :
+STATIC|Decimal Points in Qty :
+STATIC|Qty Length in Barcode :
+STATIC|Item Barcode Length :
+STATIC|Barcode Prefix :
+STATIC|Day in Month :
+STATIC|Month :
+STATIC|Day :
+STATIC|&Remove Logo
+STATIC|&Change Logo

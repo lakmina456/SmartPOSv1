@@ -1,0 +1,21 @@
+TITLE=Balance Sheet
+BTN|->
+BTN|!
+BTN|Search
+BTN|Use FIFO To Get Stock Value
+BTN|...
+BTN|Trial Balance
+BTN|Time Range
+BTN|View Details
+BTN|Balance Sheet
+BTN|Profit And Loss
+BTN|DashBoard
+BTN|Go Back To Main Screen
+BTN|Backup Database
+BTN|Restore Database
+BTN|About Us
+BTN|1
+BTN|2
+BTN|3
+BTN|4
+EDITS|1

@@ -1,0 +1,2 @@
+﻿button|push|Change (F8)
+button|push|Cancel

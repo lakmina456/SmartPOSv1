@@ -1,0 +1,8 @@
+NAME=Employee Fields
+TITLE=Manage Employee User Field
+BTN|->
+BTN|!
+BTN|Search
+BTN|Close
+EDITS|0
+STATIC|Total Records : 0

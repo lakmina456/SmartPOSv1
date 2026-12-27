@@ -1,0 +1,3 @@
+F8_EMPTY|Information|Invoice Quantity is zero.
+F11_EMPTY|Information|There is no invoice in progress.
+DONE_23|2026-12-13

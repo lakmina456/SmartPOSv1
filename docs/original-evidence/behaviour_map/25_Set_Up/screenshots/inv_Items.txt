@@ -1,0 +1,27 @@
+MODULE=Items|TITLE=
+TILE|Show Filters|Dis=False
+TILE|4|Dis=False
+TILE|Refresh Filters|Dis=False
+TILE|Unselect All|Dis=False
+TILE|Show Categories List|Dis=False
+TILE|Show Filter|Dis=False
+TILE|Show Categories Tree|Dis=False
+TILE|Show Categories by level|Dis=False
+TILE|Show Collection List|Dis=False
+TILE|Send Data to Weighing Scale|Dis=False
+TILE|Item Sort Definition|Dis=True
+TILE|View Purchase Price History|Dis=False
+TILE|View Sales Price History|Dis=False
+TILE|Show Stock|Dis=False
+TILE|Show Batch Detail|Dis=False
+BTN|Show Variants also|en=en
+BTN|Show Purchase Price|en=en
+BTN|Show Inactive Items Only|en=en
+BTN|Show Images|en=en
+BTN|->|en=en
+BTN|!|en=en
+BTN|Search|en=en
+BTN|1|en=en
+BTN|2|en=en
+BTN|3|en=en
+BTN|4|en=en

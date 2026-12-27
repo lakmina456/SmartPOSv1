@@ -1,0 +1,27 @@
+{
+    "Tab":  "(no tabs)",
+    "Control":  "\u0026VFD used while selling",
+    "Before":  "off",
+    "After":  "ON",
+    "Enables":  [
+                    "Welcome.",
+                    "Thank You!",
+                    "None",
+                    "[TotalAmount:FormatString=SysCurrency] ([Price:FormatString=SysCurrency] / [MeasuringUnit])",
+                    "None",
+                    "9600",
+                    "1",
+                    "[Name]",
+                    "[Name]",
+                    "COM3",
+                    "Total",
+                    "8",
+                    "Balance",
+                    "7",
+                    "[Price:FormatString=SysCurrency]"
+                ],
+    "Disables":  [
+
+                 ],
+    "Popup":  ""
+}

@@ -1,0 +1,15 @@
+﻿button|push|->
+button|push|!
+button|push|Search
+button|push|Show Images
+button[DISABLED]|push|Show All
+button[DISABLED]|push|Show Inactive Employees only
+button[DISABLED]|push|Show Active Employees only
+button|push|
+button|push|OK
+button|push|Cancel
+tile|tile|Show Filters
+tile|tile|Delete Employee
+tile|tile|Export Employees
+tile|tile|Send SMS
+tile|tile|Send Email

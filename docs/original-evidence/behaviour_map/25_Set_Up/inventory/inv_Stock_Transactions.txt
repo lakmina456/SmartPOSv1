@@ -1,0 +1,19 @@
+TITLE=Stock Transactions
+BUTTONS:
+!
+->
+1
+2
+3
+4
+About Us
+Backup Database
+DashBoard
+Go Back To Main Screen
+Restore Database
+View Details
+Show Stock Correction Transactions
+Show Dump Stock Transactions
+Show Stock Transfer Transactions
+Apply Time Range
+NOTE=Company/Warehouse/Item/... lookups; From/To dates; grid Name/Barcode/Warehouse/Date/Type/In/Out

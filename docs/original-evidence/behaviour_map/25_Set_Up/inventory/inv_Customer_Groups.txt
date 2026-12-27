@@ -1,0 +1,15 @@
+TITLE=Customer Groups
+BUTTONS:
+!
+->
+1
+2
+3
+4
+About Us
+Backup Database
+DashBoard
+Go Back To Main Screen
+Restore Database
+Search
+NOTE=grid Name/Description; Retail, Wholesale; Total Records 2

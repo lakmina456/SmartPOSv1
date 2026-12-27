@@ -1,0 +1,17 @@
+NAME=Cloud Settings
+TITLE=Synchronize data with online shop server
+BTN|Mark As Synced
+BTN|Sync Image to Online Shop Server now
+BTN|Force Complete Sync Images
+BTN|Sync Data with Online Shop Server now
+BTN|Force Complete Sync Data
+BTN|Change...
+BTN|Close
+EDITS|0
+STATIC|Last Sync DateTime is not available
+STATIC|Last Image Sync was at:
+STATIC|ON
+STATIC|Last Sync DateTime is not available
+STATIC|Last Data Sync was at:
+STATIC|Online Shop URL :
+STATIC|Internet Connection is

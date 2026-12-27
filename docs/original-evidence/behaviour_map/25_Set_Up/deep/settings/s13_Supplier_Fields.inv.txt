@@ -1,0 +1,8 @@
+NAME=Supplier Fields
+TITLE=Manage Supplier User Field
+BTN|->
+BTN|!
+BTN|Search
+BTN|Close
+EDITS|0
+STATIC|Total Records : 0

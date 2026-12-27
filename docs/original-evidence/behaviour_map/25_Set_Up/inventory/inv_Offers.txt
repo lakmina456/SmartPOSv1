@@ -1,0 +1,18 @@
+TITLE=Offers
+BUTTONS:
+!
+->
+1
+2
+3
+4
+About Us
+Backup Database
+DashBoard
+Go Back To Main Screen
+Restore Database
+Search
+Show All
+Show Current 
+Show Expired
+NOTE=Show All/Current/Expired; Apply Offer tile; grid Offer Name/Type/Start/End/Active/Repeated

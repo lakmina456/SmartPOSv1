@@ -1,0 +1,17 @@
+
+OPENED|Sales Invoice Manager
+RECORDS|Showing "12" Records
+BANG|Advanced Search
+ADV_MSG|( Any of the comma separated text may be present in the row ) || ( Search text MUST be present in ALL selected columns ) || ( Search text could be present in ANY of the selected columns ) || Comparison Operator : || Columns to Search : || Clear All || Select All
+ADV_BTNS|OR Comma separated values in search box || Do Not Apply Number Formatting || AND || OR  || Cancel || OK || Clear Search
+TILE_COUNT|19
+TILE|View Invoice|Dis=False
+TILE|Cancel Invoice|Dis=False
+TILE|Mark As Delivered|Dis=True
+TILE|Mark As Not Delivered|Dis=False
+TILE|securedToolStripButton1|Dis=False
+TILE|securedToolStripButton2|Dis=False
+TILE|Clone Invoice|Dis=False
+TILE|Delete Invoice|Dis=False
+AFTER_ESC|HDPOS Smart V2
+DONE_13

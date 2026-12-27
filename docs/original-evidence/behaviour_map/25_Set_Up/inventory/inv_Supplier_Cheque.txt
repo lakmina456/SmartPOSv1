@@ -1,0 +1,17 @@
+TITLE=Supplier Cheque
+BUTTONS:
+!
+->
+1
+2
+3
+4
+About Us
+Apply Cheque Date
+Apply Issue Date
+Backup Database
+DashBoard
+Go Back To Main Screen
+Restore Database
+Search
+NOTE=page4 slot 7

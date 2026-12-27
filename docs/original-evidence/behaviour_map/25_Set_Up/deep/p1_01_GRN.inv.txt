@@ -1,0 +1,25 @@
+TITLE=GRN
+TILE|Add Simple GRN|Dis=False
+TILE|GRN By Template|Dis=False
+TILE|Pick Held GRN|Dis=False
+TILE|Delete GRN|Dis=False
+TILE|Edit GRN|Dis=False
+TILE|Make Payment To Selected Supplier|Dis=False
+TILE|Delete GRN with Matching Search Criteria|Dis=False
+TILE|Complete Edit GRN|Dis=False
+BTN|Show Only Held
+BTN|Show Only Pending
+BTN|->
+BTN|!
+BTN|Search
+BTN|Show In Date Range
+BTN|DashBoard
+BTN|Go Back To Main Screen
+BTN|Backup Database
+BTN|Restore Database
+BTN|About Us
+BTN|1
+BTN|2
+BTN|3
+BTN|4
+EDITS|1

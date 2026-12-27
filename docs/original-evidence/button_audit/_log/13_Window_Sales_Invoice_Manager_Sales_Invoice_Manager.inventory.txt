@@ -1,0 +1,3 @@
+﻿button|push|&Details
+button|push|&Continue
+button|push|&Quit

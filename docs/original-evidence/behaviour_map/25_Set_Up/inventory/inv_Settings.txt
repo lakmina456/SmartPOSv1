@@ -1,0 +1,17 @@
+TITLE=Settings
+BUTTONS:
+1
+2
+3
+4
+About Us
+Backup Database
+DashBoard
+Go Back To Main Screen
+Restore Database
+NOTE=Settings hub: 3x9 right-pane tiles (27)
+TILES_COL1|Invoice|Technical|Backup|Code Format|Customer Fields|Rearrange|User Interface|Category Tree|Additional Licenses
+TILES_COL2|Printer|General|Email|FA Fields|Supplier Fields|Cloud Settings|Online Shop|SMS Settings|Employee Fields
+TILES_COL3|Currency|Date Settings|Weighing Scale|Item Fields|Customer Item Fields|Pole Display|FA Setting|Appointment Fields|Time Token
+CHILD|Invoice Settings|TABS|Page1|Page2|Page3|Customer Display Settings|ACTIONS|Apply|Cancel|NOTE=Page1 has Warnings/Operations/Customer/panels/grid/totals/Payment Settings/Invoice Express Pay Settings; Cancel only; Backup tile not opened
+OPEN_COORDS_PAGE3|155,360|window@0,0|1008x734

@@ -1,0 +1,203 @@
+WINDOW=Set-Up
+CTRL|Window.8||en=en|L=464|T=189|W=990|H=695|
+CTRL|Window.8||en=en|L=660|T=189|W=794|H=644|
+CTRL|STATIC||en=en|L=781|T=529|W=761|H=33|Please select function from the side functions toolbar.
+CTRL|STATIC||en=en|L=909|T=401|W=357|H=42|Welcome to Set-Up
+CTRL|Window.8||en=en|L=660|T=833|W=794|H=51|
+CTRL|BUTTON|push|en=en|L=1172|T=838|W=89|H=42|DashBoard
+CTRL|BUTTON|push|en=en|L=666|T=838|W=32|H=42|
+CTRL|BUTTON|push|en=en|L=1267|T=838|W=89|H=42|Go Back To Main Screen
+CTRL|BUTTON|push|en=en|L=704|T=838|W=89|H=42|Backup Database
+CTRL|BUTTON|push|en=en|L=799|T=838|W=89|H=42|Restore Database
+CTRL|BUTTON|push|en=en|L=1362|T=838|W=89|H=42|About Us
+CTRL|Window.8||en=en|L=464|T=189|W=196|H=695|
+CTRL|Window.8||en=en|L=464|T=265|W=196|H=619|
+CTRL|Window.8||en=en|L=464|T=265|W=808|H=620|
+CTRL|Window.8||en=en|L=467|T=268|W=196|H=620|
+CTRL|Window.8||en=en|L=470|T=271|W=89|H=70|
+CTRL|Window.8||en=en|L=492|T=272|W=49|H=49|
+CTRL|STATIC||en=en|L=474|T=322|W=87|H=16|Items
+CTRL|Window.8||en=en|L=565|T=271|W=89|H=70|
+CTRL|Window.8||en=en|L=587|T=272|W=49|H=49|
+CTRL|STATIC||en=en|L=569|T=322|W=87|H=16|GRN
+CTRL|Window.8||en=en|L=470|T=347|W=89|H=70|
+CTRL|Window.8||en=en|L=492|T=348|W=49|H=49|
+CTRL|STATIC||en=en|L=474|T=398|W=87|H=16|Manage Stock
+CTRL|Window.8||en=en|L=565|T=347|W=89|H=70|
+CTRL|Window.8||en=en|L=587|T=348|W=49|H=49|
+CTRL|STATIC||en=en|L=569|T=398|W=87|H=16|Transfer Stock
+CTRL|Window.8||en=en|L=470|T=423|W=89|H=70|
+CTRL|Window.8||en=en|L=492|T=424|W=49|H=49|
+CTRL|STATIC||en=en|L=474|T=474|W=87|H=16|Cash Registers
+CTRL|Window.8||en=en|L=565|T=423|W=89|H=70|
+CTRL|Window.8||en=en|L=587|T=424|W=49|H=49|
+CTRL|STATIC||en=en|L=569|T=474|W=87|H=16|Sales Invoices
+CTRL|Window.8||en=en|L=470|T=499|W=89|H=70|
+CTRL|Window.8||en=en|L=492|T=500|W=49|H=49|
+CTRL|STATIC||en=en|L=474|T=550|W=87|H=16|Customers
+CTRL|Window.8||en=en|L=565|T=499|W=89|H=70|
+CTRL|Window.8||en=en|L=587|T=500|W=49|H=49|
+CTRL|STATIC||en=en|L=569|T=550|W=87|H=16|Receive Payments
+CTRL|Window.8||en=en|L=470|T=575|W=89|H=70|
+CTRL|Window.8||en=en|L=492|T=576|W=49|H=49|
+CTRL|STATIC||en=en|L=474|T=626|W=87|H=16|Suppliers
+CTRL|Window.8||en=en|L=565|T=575|W=89|H=70|
+CTRL|Window.8||en=en|L=587|T=576|W=49|H=49|
+CTRL|STATIC||en=en|L=569|T=626|W=87|H=16|Make Payments
+CTRL|Window.8||en=en|L=470|T=651|W=89|H=70|
+CTRL|Window.8||en=en|L=492|T=652|W=49|H=49|
+CTRL|STATIC||en=en|L=474|T=702|W=87|H=16|Business Locations
+CTRL|Window.8||en=en|L=565|T=651|W=89|H=70|
+CTRL|Window.8||en=en|L=587|T=652|W=49|H=49|
+CTRL|STATIC||en=en|L=569|T=702|W=87|H=16|Employees
+CTRL|Window.8||en=en|L=470|T=727|W=89|H=70|
+CTRL|Window.8||en=en|L=492|T=728|W=49|H=49|
+CTRL|STATIC||en=en|L=474|T=778|W=87|H=16|Sales Returns
+CTRL|Window.8||en=en|L=565|T=727|W=89|H=70|
+CTRL|Window.8||en=en|L=587|T=728|W=49|H=49|
+CTRL|STATIC||en=en|L=569|T=778|W=87|H=16|Access Rights
+CTRL|Window.8||en=en|L=470|T=803|W=89|H=70|
+CTRL|Window.8||en=en|L=492|T=804|W=49|H=49|
+CTRL|STATIC||en=en|L=474|T=854|W=87|H=16|Reports
+CTRL|Window.8||en=en|L=565|T=803|W=89|H=70|
+CTRL|Window.8||en=en|L=587|T=804|W=49|H=49|
+CTRL|STATIC||en=en|L=569|T=854|W=87|H=16|Barcode Printing
+CTRL|Window.8||en=en|L=669|T=268|W=196|H=620|
+CTRL|Window.8||en=en|L=672|T=271|W=89|H=70|
+CTRL|Window.8||en=en|L=694|T=272|W=49|H=49|
+CTRL|STATIC||en=en|L=676|T=322|W=87|H=16|Warehouses
+CTRL|Window.8||en=en|L=767|T=271|W=89|H=70|
+CTRL|Window.8||en=en|L=789|T=272|W=49|H=49|
+CTRL|STATIC||en=en|L=771|T=322|W=87|H=16|Item Locations
+CTRL|Window.8||en=en|L=672|T=347|W=89|H=70|
+CTRL|Window.8||en=en|L=694|T=348|W=49|H=49|
+CTRL|STATIC||en=en|L=676|T=398|W=87|H=16|Cheques
+CTRL|Window.8||en=en|L=767|T=347|W=89|H=70|
+CTRL|Window.8||en=en|L=789|T=348|W=49|H=49|
+CTRL|STATIC||en=en|L=771|T=398|W=87|H=16|Transfer Cash
+CTRL|Window.8||en=en|L=672|T=423|W=89|H=70|
+CTRL|Window.8||en=en|L=694|T=424|W=49|H=49|
+CTRL|STATIC||en=en|L=676|T=474|W=87|H=16|Financial Accounts
+CTRL|Window.8||en=en|L=767|T=423|W=89|H=70|
+CTRL|Window.8||en=en|L=789|T=424|W=49|H=49|
+CTRL|STATIC||en=en|L=771|T=474|W=87|H=16|Financial Transactions
+CTRL|Window.8||en=en|L=672|T=499|W=89|H=70|
+CTRL|Window.8||en=en|L=694|T=500|W=49|H=49|
+CTRL|STATIC||en=en|L=676|T=550|W=87|H=16|Sortings
+CTRL|Window.8||en=en|L=767|T=499|W=89|H=70|
+CTRL|Window.8||en=en|L=789|T=500|W=49|H=49|
+CTRL|STATIC||en=en|L=771|T=550|W=87|H=16|Categories
+CTRL|Window.8||en=en|L=672|T=575|W=89|H=70|
+CTRL|Window.8||en=en|L=694|T=576|W=49|H=49|
+CTRL|STATIC||en=en|L=676|T=626|W=87|H=16|Reorder Management
+CTRL|Window.8||en=en|L=767|T=575|W=89|H=70|
+CTRL|Window.8||en=en|L=789|T=576|W=49|H=49|
+CTRL|STATIC||en=en|L=771|T=626|W=87|H=16|Stock Transactions
+CTRL|Window.8||en=en|L=672|T=651|W=89|H=70|
+CTRL|Window.8||en=en|L=694|T=652|W=49|H=49|
+CTRL|STATIC||en=en|L=676|T=702|W=87|H=16|Stock Ledger
+CTRL|Window.8||en=en|L=767|T=651|W=89|H=70|
+CTRL|Window.8||en=en|L=789|T=652|W=49|H=49|
+CTRL|STATIC||en=en|L=771|T=702|W=87|H=16|Purchase Orders
+CTRL|Window.8||en=en|L=672|T=727|W=89|H=70|
+CTRL|Window.8||en=en|L=694|T=728|W=49|H=49|
+CTRL|STATIC||en=en|L=676|T=778|W=87|H=16|Purchase Returns
+CTRL|Window.8||en=en|L=767|T=727|W=89|H=70|
+CTRL|Window.8||en=en|L=789|T=728|W=49|H=49|
+CTRL|STATIC||en=en|L=771|T=778|W=87|H=16|Credit Card Slips
+CTRL|Window.8||en=en|L=672|T=803|W=89|H=70|
+CTRL|Window.8||en=en|L=694|T=804|W=49|H=49|
+CTRL|STATIC||en=en|L=676|T=854|W=87|H=16|Measuring Units
+CTRL|Window.8||en=en|L=767|T=803|W=89|H=70|
+CTRL|Window.8||en=en|L=789|T=804|W=49|H=49|
+CTRL|STATIC||en=en|L=771|T=854|W=87|H=16|Customer Groups
+CTRL|Window.8||en=en|L=871|T=268|W=196|H=620|
+CTRL|Window.8||en=en|L=874|T=271|W=89|H=70|
+CTRL|Window.8||en=en|L=896|T=272|W=49|H=49|
+CTRL|STATIC||en=en|L=878|T=322|W=87|H=16|Offers
+CTRL|Window.8||en=en|L=969|T=271|W=89|H=70|
+CTRL|Window.8||en=en|L=991|T=272|W=49|H=49|
+CTRL|STATIC||en=en|L=973|T=322|W=87|H=16|Tax Management
+CTRL|Window.8||en=en|L=874|T=347|W=89|H=70|
+CTRL|Window.8||en=en|L=896|T=348|W=49|H=49|
+CTRL|STATIC||en=en|L=878|T=398|W=87|H=16|Banks
+CTRL|Window.8||en=en|L=969|T=347|W=89|H=70|
+CTRL|Window.8||en=en|L=991|T=348|W=49|H=49|
+CTRL|STATIC||en=en|L=973|T=398|W=87|H=16|Bank Accounts
+CTRL|Window.8||en=en|L=874|T=423|W=89|H=70|
+CTRL|Window.8||en=en|L=896|T=424|W=49|H=49|
+CTRL|STATIC||en=en|L=878|T=474|W=87|H=16|Daily Sales
+CTRL|Window.8||en=en|L=969|T=423|W=89|H=70|
+CTRL|Window.8||en=en|L=991|T=424|W=49|H=49|
+CTRL|STATIC||en=en|L=973|T=474|W=87|H=16|Profit && Loss
+CTRL|Window.8||en=en|L=874|T=499|W=89|H=70|
+CTRL|Window.8||en=en|L=896|T=500|W=49|H=49|
+CTRL|STATIC||en=en|L=878|T=550|W=87|H=16|Document Notes
+CTRL|Window.8||en=en|L=969|T=499|W=89|H=70|
+CTRL|Window.8||en=en|L=991|T=500|W=49|H=49|
+CTRL|STATIC||en=en|L=973|T=550|W=87|H=16|Settings
+CTRL|Window.8||en=en|L=874|T=575|W=89|H=70|
+CTRL|Window.8||en=en|L=896|T=576|W=49|H=49|
+CTRL|STATIC||en=en|L=878|T=626|W=87|H=16|Estimates
+CTRL|Window.8||en=en|L=969|T=575|W=89|H=70|
+CTRL|Window.8||en=en|L=991|T=576|W=49|H=49|
+CTRL|STATIC||en=en|L=973|T=626|W=87|H=16|Deliveries
+CTRL|Window.8||en=en|L=874|T=651|W=89|H=70|
+CTRL|Window.8||en=en|L=896|T=652|W=49|H=49|
+CTRL|STATIC||en=en|L=878|T=702|W=87|H=16|SMS
+CTRL|Window.8||en=en|L=969|T=651|W=89|H=70|
+CTRL|Window.8||en=en|L=991|T=652|W=49|H=49|
+CTRL|STATIC||en=en|L=973|T=702|W=87|H=16|Databases
+CTRL|Window.8||en=en|L=874|T=727|W=89|H=70|
+CTRL|Window.8||en=en|L=896|T=728|W=49|H=49|
+CTRL|STATIC||en=en|L=878|T=778|W=87|H=16|Access Requests
+CTRL|Window.8||en=en|L=969|T=727|W=89|H=70|
+CTRL|Window.8||en=en|L=991|T=728|W=49|H=49|
+CTRL|STATIC||en=en|L=973|T=778|W=87|H=16|Schedules
+CTRL|Window.8||en=en|L=874|T=803|W=89|H=70|
+CTRL|Window.8||en=en|L=896|T=804|W=49|H=49|
+CTRL|STATIC||en=en|L=878|T=854|W=87|H=16|Tax Structures
+CTRL|Window.8||en=en|L=969|T=803|W=89|H=70|
+CTRL|Window.8||en=en|L=991|T=804|W=49|H=49|
+CTRL|STATIC||en=en|L=973|T=854|W=87|H=16|Companies
+CTRL|Window.8||en=en|L=1073|T=268|W=196|H=620|
+CTRL|Window.8||en=en|L=1076|T=271|W=89|H=70|
+CTRL|Window.8||en=en|L=1098|T=272|W=49|H=49|
+CTRL|STATIC||en=en|L=1080|T=322|W=87|H=16|Balance Sheet
+CTRL|Window.8||en=en|L=1171|T=271|W=89|H=70|
+CTRL|Window.8||en=en|L=1193|T=272|W=49|H=49|
+CTRL|STATIC||en=en|L=1175|T=322|W=87|H=16|Collections
+CTRL|Window.8||en=en|L=1076|T=347|W=89|H=70|
+CTRL|Window.8||en=en|L=1098|T=348|W=49|H=49|
+CTRL|STATIC||en=en|L=1080|T=398|W=87|H=16|Event Logs
+CTRL|Window.8||en=en|L=1171|T=347|W=89|H=70|
+CTRL|Window.8||en=en|L=1193|T=348|W=49|H=49|
+CTRL|STATIC||en=en|L=1175|T=398|W=87|H=16|Price Lists
+CTRL|Window.8||en=en|L=1076|T=423|W=89|H=70|
+CTRL|Window.8||en=en|L=1098|T=424|W=49|H=49|
+CTRL|STATIC||en=en|L=1080|T=474|W=87|H=16|Time Token
+CTRL|Window.8||en=en|L=1171|T=423|W=89|H=70|
+CTRL|Window.8||en=en|L=1193|T=424|W=49|H=49|
+CTRL|STATIC||en=en|L=1175|T=474|W=87|H=16|Credit Note
+CTRL|Window.8||en=en|L=1076|T=499|W=89|H=70|
+CTRL|Window.8||en=en|L=1098|T=500|W=49|H=49|
+CTRL|STATIC||en=en|L=1080|T=550|W=87|H=16|Supplier Cheque
+CTRL|Window.8||en=en|L=1171|T=499|W=89|H=70|
+CTRL|Window.8||en=en|L=1193|T=500|W=49|H=49|
+CTRL|STATIC||en=en|L=1175|T=550|W=87|H=16|Graph
+CTRL|Window.8||en=en|L=1076|T=575|W=89|H=70|
+CTRL|Window.8||en=en|L=1098|T=576|W=49|H=49|
+CTRL|STATIC||en=en|L=1080|T=626|W=87|H=16|Time In Time Out
+CTRL|Window.8||en=en|L=1171|T=575|W=89|H=70|
+CTRL|Window.8||en=en|L=1193|T=576|W=49|H=49|
+CTRL|STATIC||en=en|L=1175|T=626|W=87|H=16|Drill Downs
+CTRL|Window.8||en=en|L=464|T=215|W=196|H=50|
+CTRL|Window.8||en=en|L=464|T=215|W=196|H=50|
+CTRL|Window.8||en=en|L=486|T=224|W=152|H=32|
+CTRL|BUTTON|push|en=en|L=489|T=227|W=32|H=30|1
+CTRL|BUTTON|push|en=en|L=527|T=227|W=32|H=30|2
+CTRL|BUTTON|push|en=en|L=565|T=227|W=32|H=30|3
+CTRL|BUTTON|push|en=en|L=603|T=227|W=32|H=30|4
+CTRL|Window.8||en=en|L=464|T=189|W=196|H=26|
+CTRL|BUTTON|push|en=en|L=603|T=191|W=23|H=23|
+CTRL|BUTTON|push|en=en|L=633|T=190|W=23|H=23|

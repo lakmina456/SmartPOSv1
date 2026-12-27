@@ -1,0 +1,5 @@
+NAME=Time Token
+TITLE=Manage TimeToken User Field
+BTN|Close
+BTN|Search
+STATIC|Total Records : 0

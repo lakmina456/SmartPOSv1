@@ -1,0 +1,58 @@
+NAME=Invoice
+TITLE=Invoice Settings
+BTN|Use Attachment in Sales Invoice
+BTN|Close Returnable Amount Popup After Printing Invoice From PayNow
+BTN|Is Use Finance Agency
+BTN|Show Returnable Amount PopUp
+BTN|...
+BTN|Apply Additional Charges
+BTN|Apply Additional Tax
+BTN|Accept Alternative Barcode in Item Name
+BTN|Accept Barcode in Item Name
+BTN|Warn when item not found on POS Main
+BTN|Mark price down by % by default
+BTN|Accept Search Code in Item Name
+BTN|Ask For Hold Note
+BTN|Ask For Print Format And  Printer On Every Print.   Ask For Email Template On Every Send Email to Customer.
+BTN|Always ask for price change once item is added to the invoice
+BTN|Always ask for quantity once item is added to the invoice
+BTN|Change Price On Enter Key
+BTN|Show Basic Amount While Billing
+BTN|Show Invoice Total Before Discount
+BTN|Add all quantity in invoice for total quantity
+BTN|Allow Advance Booking Document With Zero Booking Amount
+BTN|Allow Invoice OR Advance Booking with Zero Grand Total
+BTN|Show Offer Details
+BTN|Show Hold Note Panel
+BTN|Show Dining Table Panel
+BTN|Mark Table as Available On Invoice Complete
+BTN|Show MRP Column
+BTN|Show Item Description In Column
+BTN|Show Measuring Unit Column
+BTN|Show Item Images in Main Invoice Screen
+BTN|Is Customer Mandatory
+BTN|Collect Credit Card and Food Coupon Commission Expense From Customer
+BTN|Always Send Email
+BTN|Use Customer Group Price
+BTN|SMS Invoice To Customer
+BTN|Email Invoice to Customer
+BTN|Show warning for negative stock
+BTN|Show warning when item expiration date is earlier than today
+BTN|Show warning when sales price is less than purchase price
+BTN|Show Express Pay Returnable Amount PopUp
+BTN|Ask for payment mode in Express Pay
+BTN|Show Invoice Express Pay Warning
+BTN|Print Invoice In Express Pay
+BTN|Show Express Pay Button
+BTN|Cancel
+BTN|Apply
+EDITS|0
+STATIC|Default Additional Tax :
+STATIC|Round off Invoice amount to nearest :
+STATIC|Default payment mode :
+STATIC|Number of invoices to print :
+STATIC|Search with Stock Settings
+STATIC|Number of Customer Receipts to Print :
+STATIC|Default Credit Card Comission Percent :
+STATIC|For Selected Cash Register
+STATIC|Default payment mode of Express Pay :

@@ -1,0 +1,35 @@
+TITLE=Reports
+TILE|New Report|Dis=False
+TILE|Modify Report|Dis=False
+TILE|Delete Report|Dis=False
+TILE|Clone Report|Dis=False
+TILE|Run|Dis=False
+TILE|Export|Dis=False
+TILE|Import|Dis=False
+TILE|New Group|Dis=False
+TILE|Modify Group|Dis=False
+TILE|Remove Group|Dis=False
+TILE|Remove Reports From Group|Dis=True
+TILE|Activate Report|Dis=False
+TILE|Deactivate Report|Dis=False
+TILE|New Script Report|Dis=False
+TILE|Reload System Reports|Dis=False
+TILE|Linked Folders|Dis=False
+BTN|Show Images
+BTN|Show Only Laser Printer Reports
+BTN|Show Only Text Reports
+BTN|Show Inactive Reports Also
+BTN|Show All Reports Under report group
+BTN|->
+BTN|!
+BTN|Search
+BTN|DashBoard
+BTN|Go Back To Main Screen
+BTN|Backup Database
+BTN|Restore Database
+BTN|About Us
+BTN|1
+BTN|2
+BTN|3
+BTN|4
+EDITS|1

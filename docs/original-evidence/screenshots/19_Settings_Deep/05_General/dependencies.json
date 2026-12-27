@@ -1,0 +1,906 @@
+[
+    {
+        "Tab":  "Application",
+        "Control":  "Warn To Change HDAdmin Password",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Application",
+        "Control":  "Warn to change SQLite Database to SQL Server",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Application",
+        "Control":  "Remind Database Backup",
+        "Before":  "ON",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Application",
+        "Control":  "Login Only With Password",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Application",
+        "Control":  "Use Max Back Date Period",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Application",
+        "Control":  "Number of Days",
+        "Before":  "off",
+        "After":  "off",
+        "Enables":  [
+                        "[EDIT@449,333]"
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Application",
+        "Control":  "Show When Keyboard is Not Connected",
+        "Before":  "off",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Application",
+        "Control":  "Calendar Date of Month",
+        "Before":  "off",
+        "After":  "off",
+        "Enables":  [
+                        "[EDIT@448,375]"
+                    ],
+        "Disables":  [
+                         "[EDIT@449,333]"
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Application",
+        "Control":  "Always Show",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Application",
+        "Control":  "Never Show",
+        "Before":  "off",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Application",
+        "Control":  "Barcode Includes Prefix",
+        "Before":  "ON",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Advance Functionalities",
+        "Control":  "Show Image with Selection Box",
+        "Before":  "ON",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Advance Functionalities",
+        "Control":  "Use Right To Left Layout",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Advance Functionalities",
+        "Control":  "Support Advance Tax Structure",
+        "Before":  "ON",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Advance Functionalities",
+        "Control":  "Enable AMC Management",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Advance Functionalities",
+        "Control":  "Collect All Untranslated Text",
+        "Before":  "off",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+                         "Collect All Application Text"
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Advance Functionalities",
+        "Control":  "Enable Advance booking Management",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Advance Functionalities",
+        "Control":  "Collect All Application Text",
+        "Before":  "off",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Advance Functionalities",
+        "Control":  "Use Container Stock Transfer",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Advance Functionalities",
+        "Control":  "Use Multiple Credit Card Terminals",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Advance Functionalities",
+        "Control":  "Use Multiple Types of Credit Cards",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Advance Functionalities",
+        "Control":  "Use Multiple Types of Food Coupons",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Advance Functionalities",
+        "Control":  "Enforce Advance Checkbox while Receiving Advance",
+        "Before":  "ON",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Advance Functionalities",
+        "Control":  "Enable JioMoney Interface",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Advance Functionalities",
+        "Control":  "Enable Paytm Interface",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Advance Functionalities",
+        "Control":  "Allow Cash Transfer to Only Master Cash Register",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Advance Functionalities",
+        "Control":  "Use India GST",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Advance Functionalities",
+        "Control":  "Use Loading Document",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Advance Functionalities",
+        "Control":  "Enable Card Connect Bolt Device",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Advance Functionalities",
+        "Control":  "Enable Pine Labs Device",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Advance Functionalities",
+        "Control":  "Generate GSTR1 JSON",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Advance Functionalities",
+        "Control":  "Enable WooCommerce",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Advance Functionalities",
+        "Control":  "Select Employee By AutoComplete",
+        "Before":  "ON",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Advance Functionalities",
+        "Control":  "Enable E-Invoice Uploading",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Advance Functionalities",
+        "Control":  "Enable Pine Labs Device For QR Code and Card",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Advance Functionalities",
+        "Control":  "Allow Duplicate Supplier Invoice Number in GRN",
+        "Before":  "ON",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Item Definition",
+        "Control":  "Allow Zero MRP",
+        "Before":  "ON",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Item Definition",
+        "Control":  "Use Alternate Barcode In Items",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Item Definition",
+        "Control":  "Use Category Barcode Prefix",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Item Definition",
+        "Control":  "Allow Parent Child Relationship In Item Fields",
+        "Before":  "off",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  "Question: By activating this functionality, you will be strongly limiting your ability to remap your data    in future and you will lose data flexibility.    We strongly suggest that you do not activate this functionality.  Please call our Support Line to discuss this feature.    Do you still want to use this functionality?"
+    },
+    {
+        "Tab":  "Item Definition",
+        "Control":  "Use Secondary Measuring Unit",
+        "Before":  "off",
+        "After":  "off",
+        "Enables":  [
+                        "...",
+                        "Qty",
+                        "Qty",
+                        "[Window.8@644,565]",
+                        "[Window.8@547,538]",
+                        "[Window.8@547,565]",
+                        "...",
+                        "[Window.8@644,538]"
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "All Documents",
+        "Control":  "Show Purchase Return Warning For Wrong Supplier",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "All Documents",
+        "Control":  "Show Warning of Negative Stock While Doing Stock Transfer",
+        "Before":  "ON",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "All Documents",
+        "Control":  "Show Returnable Amount PopUp",
+        "Before":  "ON",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "All Documents",
+        "Control":  "Made By Is Compulsory In Make \u0026\u0026 Break",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "All Documents",
+        "Control":  "Customer Is Compulsory For Exchange",
+        "Before":  "ON",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "All Documents",
+        "Control":  "Allow Negative Stock In Purchase Return",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "All Documents",
+        "Control":  "Keep Focus on Mobile Textbox for Customer",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "All Documents",
+        "Control":  "Allow To Associate Customer With Warehouse",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "All Documents",
+        "Control":  "Consider Penalty in Credit Limit",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "All Documents",
+        "Control":  "Consider Fractional Days In Penalty Calculation",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "All Documents",
+        "Control":  "Remember Last Selected Customer Group",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "All Documents",
+        "Control":  "Issued Checks are Cleared Manually",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "All Documents",
+        "Control":  "Allow to Add Discount in GRN with No Effect on Purchase Price",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "All Documents",
+        "Control":  "Allow to Pay Additional Charges in GRN to Supplier",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "All Documents",
+        "Control":  "Show Combined Loyalty Points From All Companies",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "All Documents",
+        "Control":  "Show Combined Store Credit From All Companies",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "All Documents",
+        "Control":  "Enforce OTP for Loyalty Points Redemption",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "All Documents",
+        "Control":  "In case of Round off difference, give preference to Item Price Before Tax",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "All Documents",
+        "Control":  "Using Fiscal Printer",
+        "Before":  "off",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  "Confirm: This setting is used for specialized printer issued by government in Kenya, Serbia and Bulgaria.  Are you sure, you want to turn the fiscal printer setting on?"
+    },
+    {
+        "Tab":  "All Documents",
+        "Control":  "Use Attached Camera",
+        "Before":  "ON",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "All Documents",
+        "Control":  "Enable ZATCA E-Invoice Uploading",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Label",
+        "Control":  "Ask for Labels in Stock Transfer",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+                        "Item label is compulsory at the time of Stock Transfer"
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Label",
+        "Control":  "Scanning with Label Allow only From Current Warehouse",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Label",
+        "Control":  "Item label is compulsory at the time of Sales Invoice and Sales Return.",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Label",
+        "Control":  "Allow to search label using partial match.",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Stock Transfer",
+        "Control":  "Allow To Keep Stock In Transit",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+                        "Receive Stock in Transit of Current Location"
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Stock Transfer",
+        "Control":  "Allow Stock Transactions Between Companies",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Customer Item",
+        "Control":  "New Customer Item must be created on every Customer Receipt",
+        "Before":  "ON",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    }
+]

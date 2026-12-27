@@ -1,0 +1,39 @@
+TITLE=Sales Invoices
+TILE|View Invoice|Dis=False
+TILE|Cancel Invoice|Dis=False
+TILE|Mark As Delivered|Dis=True
+TILE|Mark As Not Delivered|Dis=False
+TILE|securedToolStripButton1|Dis=False
+TILE|securedToolStripButton2|Dis=False
+TILE|Clone Invoice|Dis=False
+TILE|Delete Invoice|Dis=False
+TILE|Missing Sales Invoice Numbers|Dis=False
+TILE|securedToolStripButton1|Dis=False
+TILE|Complete Export Item|Dis=False
+TILE|Receive Payment For Selected Customer|Dis=False
+TILE|Delete Sales Invoice With Matching Condition|Dis=False
+TILE|Clear Old Shopping Cart|Dis=False
+TILE|Change Customer|Dis=False
+TILE|Show Invoice KOTs|Dis=False
+TILE|Show All KOTs|Dis=False
+TILE|Mark In Progress Invoice As Held|Dis=False
+TILE|Download Pdf|Dis=False
+BTN|Web Order
+BTN|Not Delivered
+BTN|Delivered
+BTN|Pending
+BTN|Cleared
+BTN|->
+BTN|!
+BTN|Search
+BTN|Apply Date
+BTN|DashBoard
+BTN|Go Back To Main Screen
+BTN|Backup Database
+BTN|Restore Database
+BTN|About Us
+BTN|1
+BTN|2
+BTN|3
+BTN|4
+EDITS|1

@@ -1,0 +1,7 @@
+CHILD=Error
+CTRL|Window.8||en=en|
+CTRL|BUTTON|push|en=en|&OK
+CTRL|Window.8||en=en|
+CTRL|Window.8||en=en|
+CTRL|STATIC||en=en|Please select invoice to export item.
+CTRL|Window.8||en=en|

@@ -1,0 +1,18 @@
+TITLE=Receive Payments
+TILE|toolStripButton1|Dis=False
+TILE|Delete Receive Payment|Dis=False
+TILE|Cancel Receive Payment|Dis=False
+BTN|Show In Date Range
+BTN|->
+BTN|!
+BTN|Search
+BTN|DashBoard
+BTN|Go Back To Main Screen
+BTN|Backup Database
+BTN|Restore Database
+BTN|About Us
+BTN|1
+BTN|2
+BTN|3
+BTN|4
+EDITS|1

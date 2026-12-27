@@ -1,0 +1,315 @@
+
+PAGE|1
+PAGE_1|ICON_COUNT|1
+PAGE|1
+CLICK_ICON|page=1|idx=0|label=Items|cx=412|cy=417|rect=464,265,808,620
+ICON|Items|STAY_SETUP|RIGHT|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing || Warehouses || Item Locations || Cheques || Transfer Cash || Financial Accounts || Financial Transactions || Sortings
+ICON|Items|RIGHT_BUTTONS|DashBoard | Go Back To Main Screen | Backup Database | Restore Database | About Us
+PAGE|2
+PAGE_2|ICON_COUNT|1
+PAGE|2
+CLICK_ICON|page=2|idx=0|label=Warehouses|cx=210|cy=417|rect=262,265,808,620
+ICON|Warehouses|STAY_SETUP|RIGHT|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing || Warehouses || Item Locations || Cheques || Transfer Cash || Financial Accounts || Financial Transactions || Sortings
+ICON|Warehouses|RIGHT_BUTTONS|DashBoard | Go Back To Main Screen | Backup Database | Restore Database | About Us
+PAGE|3
+PAGE_3|ICON_COUNT|1
+PAGE|3
+CLICK_ICON|page=3|idx=0|label=Offers|cx=8|cy=417|rect=60,265,808,620
+ICON|Offers|STAY_SETUP|RIGHT|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing || Warehouses || Item Locations || Cheques || Transfer Cash || Financial Accounts || Financial Transactions || Sortings
+ICON|Offers|RIGHT_BUTTONS|DashBoard | Go Back To Main Screen | Backup Database | Restore Database | About Us
+PAGE|4
+PAGE_4|ICON_COUNT|1
+PAGE|4
+CLICK_ICON|page=4|idx=0|label=Balance Sheet|cx=-194|cy=417|rect=-142,265,808,620
+ICON|Balance Sheet|STAY_SETUP|RIGHT|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing || Warehouses || Item Locations || Cheques || Transfer Cash || Financial Accounts || Financial Transactions || Sortings
+ICON|Balance Sheet|RIGHT_BUTTONS|DashBoard | Go Back To Main Screen | Backup Database | Restore Database | About Us
+FOOTER|About Us|OPENS|About Us|MSG|Warning: This computer program is protected by copyright law and international treaties. Unauthorized reproduction or distribution of this program, or any portion of it, may result in severe civil and criminal penalties, and will be prosecuted to the maximum extent possible under the law. || 9WDG9K3TX || Computer Id : || 4.0.3.1064 || Hyper Drive Solutions Inc || http://www.HyperDriveSolutions.com || Support@HyperDriveSolutions.com || Email : || Product Version : || Website : || Please Request new functionality to improve our system : || http://www.HyperDriveSolutions.com || Via Web : || Support@HyperDriveSolutions.com || Via Email :
+MISSING_FOOTER|DashBoard
+MISSING_FOOTER|Backup Database
+MISSING_FOOTER|Restore Database
+SETUP_WALK_DONE
+LABEL_COUNT|0
+FOOTER|DashBoard|OPENS|Error
+FOOTER|Backup Database|OPENS|Save Database backup file as|MSG||CANCEL
+FOOTER|Restore Database|OPENS|Database Restore Warning|MSG|You will lose all current data after "Restoring the database". The application will work according to the data in the file you are restoring from.   You should take a backup of your current database before restoring if you have not done so already.    Are you sure to Proceed?|CANCEL
+HEADER|1|@603,191|OPENS|Set-Up
+HEADER|2|@633,190|OPENS|Setup Button Reorder Manager
+DONE_MODULES
+FINAL|HDPOS Smart V2
+UNIQUE_LABELS|58
+L|Items|474,322
+L|GRN|569,322
+L|Warehouses|676,322
+L|Item Locations|771,322
+L|Offers|878,322
+L|Tax Management|973,322
+L|Balance Sheet|1080,322
+L|Collections|1175,322
+L|Manage Stock|474,398
+L|Transfer Stock|569,398
+L|Cheques|676,398
+L|Transfer Cash|771,398
+L|Banks|878,398
+L|Bank Accounts|973,398
+L|Event Logs|1080,398
+L|Price Lists|1175,398
+L|Cash Registers|474,474
+L|Sales Invoices|569,474
+L|Financial Accounts|676,474
+L|Financial Transactions|771,474
+L|Daily Sales|878,474
+L|Profit && Loss|973,474
+L|Time Token|1080,474
+L|Credit Note|1175,474
+L|Customers|474,550
+L|Receive Payments|569,550
+L|Sortings|676,550
+L|Categories|771,550
+L|Document Notes|878,550
+L|Settings|973,550
+L|Supplier Cheque|1080,550
+L|Graph|1175,550
+L|Suppliers|474,626
+L|Make Payments|569,626
+L|Reorder Management|676,626
+L|Stock Transactions|771,626
+L|Estimates|878,626
+L|Deliveries|973,626
+L|Time In Time Out|1080,626
+L|Drill Downs|1175,626
+L|Business Locations|474,702
+L|Employees|569,702
+L|Stock Ledger|676,702
+L|Purchase Orders|771,702
+L|SMS|878,702
+L|Databases|973,702
+L|Sales Returns|474,778
+L|Access Rights|569,778
+L|Purchase Returns|676,778
+L|Credit Card Slips|771,778
+L|Access Requests|878,778
+L|Schedules|973,778
+L|Reports|474,854
+L|Barcode Printing|569,854
+L|Measuring Units|676,854
+L|Customer Groups|771,854
+L|Tax Structures|878,854
+L|Companies|973,854
+CLICK|Items|client=62,126
+MOD|Items|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|GRN|client=156,126
+MOD|GRN|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Warehouses|client=264,126
+MOD|Warehouses|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Item Locations|client=358,126
+MOD|Item Locations|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Offers|client=466,126
+MOD|Offers|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Tax Management|client=560,126
+MOD|Tax Management|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Balance Sheet|client=668,126
+MOD|Balance Sheet|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Collections|client=762,126
+MOD|Collections|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Manage Stock|client=62,202
+MOD|Manage Stock|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Transfer Stock|client=156,202
+MOD|Transfer Stock|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Cheques|client=264,202
+MOD|Cheques|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Transfer Cash|client=358,202
+MOD|Transfer Cash|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Banks|client=466,202
+MOD|Banks|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Bank Accounts|client=560,202
+MOD|Bank Accounts|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Event Logs|client=668,202
+MOD|Event Logs|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Price Lists|client=762,202
+MOD|Price Lists|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Cash Registers|client=62,278
+MOD|Cash Registers|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Sales Invoices|client=156,278
+MOD|Sales Invoices|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Financial Accounts|client=264,278
+MOD|Financial Accounts|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Financial Transactions|client=358,278
+MOD|Financial Transactions|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Daily Sales|client=466,278
+MOD|Daily Sales|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Profit && Loss|client=560,278
+MOD|Profit && Loss|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Time Token|client=668,278
+MOD|Time Token|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Credit Note|client=762,278
+MOD|Credit Note|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Customers|client=62,354
+MOD|Customers|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Receive Payments|client=156,354
+MOD|Receive Payments|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Sortings|client=264,354
+MOD|Sortings|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Categories|client=358,354
+MOD|Categories|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Document Notes|client=466,354
+MOD|Document Notes|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Settings|client=560,354
+MOD|Settings|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Supplier Cheque|client=668,354
+MOD|Supplier Cheque|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Graph|client=762,354
+MOD|Graph|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Suppliers|client=62,430
+MOD|Suppliers|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Make Payments|client=156,430
+MOD|Make Payments|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Reorder Management|client=264,430
+MOD|Reorder Management|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Stock Transactions|client=358,430
+MOD|Stock Transactions|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Estimates|client=466,430
+MOD|Estimates|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Deliveries|client=560,430
+MOD|Deliveries|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Time In Time Out|client=668,430
+MOD|Time In Time Out|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Drill Downs|client=762,430
+MOD|Drill Downs|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Business Locations|client=62,506
+MOD|Business Locations|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Employees|client=156,506
+MOD|Employees|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Stock Ledger|client=264,506
+MOD|Stock Ledger|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Purchase Orders|client=358,506
+MOD|Purchase Orders|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|SMS|client=466,506
+MOD|SMS|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Databases|client=560,506
+MOD|Databases|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Sales Returns|client=62,582
+MOD|Sales Returns|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Access Rights|client=156,582
+MOD|Access Rights|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Purchase Returns|client=264,582
+MOD|Purchase Returns|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Credit Card Slips|client=358,582
+MOD|Credit Card Slips|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Access Requests|client=466,582
+MOD|Access Requests|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Schedules|client=560,582
+MOD|Schedules|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Reports|client=62,658
+MOD|Reports|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Barcode Printing|client=156,658
+MOD|Barcode Printing|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Measuring Units|client=264,658
+MOD|Measuring Units|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Customer Groups|client=358,658
+MOD|Customer Groups|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Tax Structures|client=466,658
+MOD|Tax Structures|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+CLICK|Companies|client=560,658
+MOD|Companies|STAY|MSG|Please select function from the side functions toolbar. || Welcome to Set-Up || Items || GRN || Manage Stock || Transfer Stock || Cash Registers || Sales Invoices || Customers || Receive Payments || Suppliers || Make Payments || Business Locations || Employees || Sales Returns || Access Rights || Reports || Barcode Printing
+MODULES_DONE|58
+DASHBOARD|Error|Could not fill the object list for object "Item"  Error while executing database command
+REORDER|Setup Button Reorder Manager
+FINAL|HDPOS Smart V2
+TEST_DBLCLICK_Items
+TEST_DBLCLICK_STATIC_Items
+POSTED_DBL_FAILED_TRY_PARENT
+REALCLICK|Cash Registers|517,434
+MOD|Cash Registers|TITLE|Cash Registers
+MOD|Cash Registers|TILES|Add Cash Register, Edit Cash Register, View Cash Register, Delete Cash Register, Cash Register Amount Details, View Cash Register Transaction, Transfer Cash, Mark as Not In Use, Cash Registers Sales invoices, Cash Registers Sales Returns, Cash Registers Estimates, Cash Registers Advance Booking, Cash Register Receive Payment, Cash Register Purchases, Cash Register Purchases Returns, Cash Register Payment To Supplier
+MOD|Cash Registers|BUTTONS|Show All | Show Adjusted Cash Register | Show General Cash Register | -> | ! | Search | 1 | 2 | 3 | 4
+MOD|Cash Registers|RIGHT_STATIC|Tax Management || Bank Accounts || Profit && Loss || Settings || Deliveries || Databases || Schedules || Companies || Balance Sheet || Collections || Event Logs || Price Lists
+REALCLICK|Barcode Printing|612,814
+MOD|Barcode Printing|TITLE|Barcode Printing
+MOD|Barcode Printing|TILES|Rate Card Mapping
+MOD|Barcode Printing|BUTTONS|-> | ! | Search | 1 | 2 | 3 | 4
+MOD|Barcode Printing|RIGHT_STATIC|Tax Management || Bank Accounts || Profit && Loss || Settings || Deliveries || Databases || Schedules || Companies || Balance Sheet || Collections || Event Logs || Price Lists
+REALCLICK|Employees|612,662
+MOD|Employees|TITLE|Employees
+MOD|Employees|TILES|Show Filters, Delete Employee, Export Employees, Send SMS, Send Email
+MOD|Employees|BUTTONS|-> | ! | Search | Show Images | Show All | Show Inactive Employees only | Show Active Employees only | 1 | 2 | 3 | 4
+MOD|Employees|RIGHT_STATIC|Tax Management || Bank Accounts || Profit && Loss || Settings || Deliveries || Databases || Schedules || Companies || Balance Sheet || Collections || Event Logs || Price Lists
+REALCLICK|Reports|517,814
+MOD|Reports|TITLE|Reports
+MOD|Reports|TILES|New Report, Modify Report, Delete Report, Clone Report, Run, Export, Import, New Group, Modify Group, Remove Group, Remove Reports From Group, Activate Report, Deactivate Report, New Script Report
+MOD|Reports|BUTTONS|Show Images | Show Only Laser Printer Reports | Show Only Text Reports | Show Inactive Reports Also | Show All Reports Under report group | -> | ! | Search | 1 | 2 | 3 | 4
+MOD|Reports|RIGHT_STATIC|Next Page || Showing "17" Records || Tax Management || Bank Accounts || Profit && Loss || Settings || Deliveries || Databases || Schedules || Companies || Balance Sheet || Collections
+REALCLICK|GRN|612,282
+MOD|GRN|TITLE|GRN
+MOD|GRN|TILES|Add Simple GRN, GRN By Template, Pick Held GRN, Delete GRN, Edit GRN, Make Payment To Selected Supplier, Delete GRN with Matching Search Criteria, Complete Edit GRN
+MOD|GRN|BUTTONS|Show Only Held | Show Only Pending | -> | ! | Search | Show In Date Range | 1 | 2 | 3 | 4
+MOD|GRN|RIGHT_STATIC|Tax Management || Bank Accounts || Profit && Loss || Settings || Deliveries || Databases || Schedules || Companies || Balance Sheet || Collections || Event Logs || Price Lists
+REALCLICK|Access Rights|612,738
+MOD|Access Rights|TITLE|Access Rights
+MOD|Access Rights|TILES|Export Access Rights Template, Reset and Import Access Rights Template,  Import  Access Rights Template , Export Access Rights Data, Import Access Rights Data,  Import and Add Access Rights Data
+MOD|Access Rights|BUTTONS|-> | ! | Search | 1 | 2 | 3 | 4
+MOD|Access Rights|RIGHT_STATIC|Functionality Groups || Functionalities || Password || Tax Management || Bank Accounts || Profit && Loss || Settings || Deliveries || Databases || Schedules || Companies || Balance Sheet
+REALCLICK|Transfer Stock|612,358
+MOD|Transfer Stock|TITLE|Transfer Stock
+MOD|Transfer Stock|TILES|Add Stock Transfer, View Stock Transfer, Stock Transfer, Delete Stock Transfer, Add Stock Transfer Request, Complete Stock Transfer Request, Pick Held Stock Transfer, Create Excel Template, Export Item, Complete Export Item, View Transit Documents
+MOD|Transfer Stock|BUTTONS|Show Only Stock Transfer Request | Show Only Dump Stock Correction | Show Only Stock Transfer | Show Only Stock Correction | -> | ! | Search | 1 | 2 | 3 | 4
+MOD|Transfer Stock|RIGHT_STATIC|Tax Management || Bank Accounts || Profit && Loss || Settings || Deliveries || Databases || Schedules || Companies || Balance Sheet || Collections || Event Logs || Price Lists
+REALCLICK|Items|517,282
+MOD|Items|TITLE|
+MOD|Items|TILES|Show Filters, 4, Refresh Filters, Unselect All, Show Categories List, Show Filter, Show Categories Tree, Show Categories by level, Show Collection List, Send Data to Weighing Scale, Item Sort Definition, View Purchase Price History, View Sales Price History, Show Stock, Show Batch Detail
+MOD|Items|BUTTONS|Show Variants also | Show Purchase Price | Show Inactive Items Only | Show Images | -> | ! | Search | 1 | 2 | 3 | 4
+MOD|Items|RIGHT_STATIC|Next Page || Showing "16" Records || Items || Tax Management || Bank Accounts || Profit && Loss || Settings || Deliveries || Databases || Schedules || Companies || Balance Sheet
+REALCLICK|Receive Payments|612,510
+MOD|Receive Payments|TITLE|Receive Payments
+MOD|Receive Payments|TILES|toolStripButton1, Delete Receive Payment, Cancel Receive Payment
+MOD|Receive Payments|BUTTONS|Show In Date Range | -> | ! | Search | 1 | 2 | 3 | 4
+MOD|Receive Payments|RIGHT_STATIC|Tax Management || Bank Accounts || Profit && Loss || Settings || Deliveries || Databases || Schedules || Companies || Balance Sheet || Collections || Event Logs || Price Lists
+REALCLICK|Business Locations|517,662
+MOD|Business Locations|TITLE|Business Locations
+MOD|Business Locations|TILES|
+MOD|Business Locations|BUTTONS|-> | ! | Search | 1 | 2 | 3 | 4
+MOD|Business Locations|RIGHT_STATIC|Tax Management || Bank Accounts || Profit && Loss || Settings || Deliveries || Databases || Schedules || Companies || Balance Sheet || Collections || Event Logs || Price Lists
+REALCLICK|Suppliers|517,586
+MOD|Suppliers|TITLE|Suppliers
+MOD|Suppliers|TILES|Show Filters, View Ledger, Export Suppliers, Send SMS, Send Email, View GRN, View Purchase Returns, View Credit Notes
+MOD|Suppliers|BUTTONS|-> | ! | Search | Show Active | Show All | Show Inactive | Show Supplier have Pending Payment within | Show Images | 1 | 2 | 3 | 4
+MOD|Suppliers|RIGHT_STATIC|Days  || Tax Management || Bank Accounts || Profit && Loss || Settings || Deliveries || Databases || Schedules || Companies || Balance Sheet || Collections || Event Logs
+REALCLICK|Sales Returns|517,738
+MOD|Sales Returns|TITLE|Sales Returns
+MOD|Sales Returns|TILES|Delete Sales Return
+MOD|Sales Returns|BUTTONS|Show In Date Range | -> | ! | Search | 1 | 2 | 3 | 4
+MOD|Sales Returns|RIGHT_STATIC|Tax Management || Bank Accounts || Profit && Loss || Settings || Deliveries || Databases || Schedules || Companies || Balance Sheet || Collections || Event Logs || Price Lists
+REALCLICK|Customers|517,510
+MOD|Customers|TITLE|Customers
+MOD|Customers|TILES|Show Filters, Show Categories List, Show Filter, Show Categories Tree, Show Categories by level, Show Collection List, Bulk Edit
+MOD|Customers|BUTTONS|-> | ! | Search | Show Active | Also Show InActive | Show Inactive | Show Only Customer With Pending Payment | Show Images | -> | ! | Search | 1 | 2 | 3 | 4
+MOD|Customers|RIGHT_STATIC|Total Records : 10 || Days || Tax Management || Bank Accounts || Profit && Loss || Settings || Deliveries || Databases || Schedules || Companies || Balance Sheet || Collections
+REALCLICK|Make Payments|612,586
+MOD|Make Payments|TITLE|Make Payments
+MOD|Make Payments|TILES|Delete Supplier Payment
+MOD|Make Payments|BUTTONS|Show In Date Range | -> | ! | Search | 1 | 2 | 3 | 4
+MOD|Make Payments|RIGHT_STATIC|Tax Management || Bank Accounts || Profit && Loss || Settings || Deliveries || Databases || Schedules || Companies || Balance Sheet || Collections || Event Logs || Price Lists
+REALCLICK|Sales Invoices|612,434
+MOD|Sales Invoices|TITLE|Sales Invoices
+MOD|Sales Invoices|TILES|View Invoice, Cancel Invoice, Mark As Delivered, Mark As Not Delivered, securedToolStripButton1, securedToolStripButton2, Clone Invoice, Delete Invoice, Missing Sales Invoice Numbers, securedToolStripButton1, Complete Export Item, Receive Payment For Selected Customer, Delete Sales Invoice With Matching Condition
+MOD|Sales Invoices|BUTTONS|Web Order | Not Delivered | Delivered | Pending | Cleared | -> | ! | Search | Apply Date | 1 | 2 | 3 | 4
+MOD|Sales Invoices|RIGHT_STATIC|Next Page || Showing "16" Records || Tax Management || Bank Accounts || Profit && Loss || Settings || Deliveries || Databases || Schedules || Companies || Balance Sheet || Collections
+REALCLICK|Manage Stock|517,358
+MOD|Manage Stock|TITLE|Manage Stock
+MOD|Manage Stock|TILES|Stock Correction, Stock Correction For Dump Items, Pick Held Stock Correction, Reset Stock Of Selected Items, Reset Stock Of All Items, Print Barcode Stickers for Stock Items (F12), Show Batch Wise Stock Detail, Stock Drill Down, Stock Ledger, Stock Purchase Value
+MOD|Manage Stock|BUTTONS|-> | ! | Search | Do Not Show Stock Correction Warehouses | Show only items to be reordered | Show Negative stock only | Show Stock Expiring from | Do not Show Zero Stock | Show Inactive items only | Show Images | -> | ! | Search | 1 | 2 | 3 | 4
+MOD|Manage Stock|RIGHT_STATIC|Next Page || Showing "16" Records || Days || Warehouse Wise Item Stock || Tax Management || Bank Accounts || Profit && Loss || Settings || Deliveries || Databases || Schedules || Companies
+PAGE|2
+PAGE2_LABELS|0|
+PAGE|3
+PAGE3_LABELS|0|
+PAGE|4
+PAGE4_LABELS|0|
+FINAL|HDPOS Smart V2
+PAGE_2_VISIBLE|0|
+PAGE_3_VISIBLE|0|
+PAGE_4_VISIBLE|0|
+
+SETTINGS_OPEN|coords=155,360|page=3|TITLE|Settings
+SETTINGS_TILES|Invoice|Technical|Backup|Code Format|Customer Fields|Rearrange|User Interface|Category Tree|Additional Licenses|Printer|General|Email|FA Fields|Supplier Fields|Cloud Settings|Online Shop|SMS Settings|Employee Fields|Currency|Date Settings|Weighing Scale|Item Fields|Customer Item Fields|Pole Display|FA Setting|Appointment Fields|Time Token
+CHILD|Invoice Settings|TAB|Page1|CANCEL|ExpressPay|Show Express Pay Button=on|Show Invoice Express Pay Warning=off|Print Invoice In Express Pay=on|Default mode=Cash|Show Express Pay Returnable Amount PopUp=on|Show Returnable Amount PopUp=on
+DOCS|24_Express_Pay/README.md|25_Set_Up/README.md|2026-12-12

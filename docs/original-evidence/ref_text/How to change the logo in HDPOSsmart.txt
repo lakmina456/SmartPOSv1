@@ -1,0 +1,67 @@
+How to change the logo in HDPOS smart?
+                                                                                    HDPOS smartV2 Tutorials
+   Following are the steps to change the logo in HDPOS smart:
+
+   1. Run HDPOS smart and click on Set-Up button.
+
+
+
+
+   2. From the 4th page of Set-Up, click on Settings button.
+
+
+
+
+                                         Hyper Drive Information Technologies Private Limited   | Page 1 of 6
+                                                                          HDPOS smartV2 Tutorials
+
+
+
+
+3. Click on General setting.
+
+
+
+
+                               Hyper Drive Information Technologies Private Limited   | Page 2 of 6
+                                                                               HDPOS smartV2 Tutorials
+
+
+
+
+4. Now go to Application and click on Change Logo.
+
+
+
+
+                                    Hyper Drive Information Technologies Private Limited   | Page 3 of 6
+                                                                                HDPOS smartV2 Tutorials
+
+
+
+
+5. Select the logo that you want to add.
+
+
+
+
+                                     Hyper Drive Information Technologies Private Limited   | Page 4 of 6
+                                                                              HDPOS smartV2 Tutorials
+6. Click on Apply.
+
+
+
+
+7. Now go to the Main screen to view the changed Logo.
+
+
+
+
+                                   Hyper Drive Information Technologies Private Limited   | Page 5 of 6
+                                           HDPOS smartV2 Tutorials
+
+
+
+
+Hyper Drive Information Technologies Private Limited   | Page 6 of 6
+

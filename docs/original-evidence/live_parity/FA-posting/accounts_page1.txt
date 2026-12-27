@@ -1,0 +1,19 @@
+﻿Account Name|Search Code|Account Type|Description|Is Auto Generated
+535587 (B-SBI) A/c|(null)|Balance Sheet|financial account for account number 535587 at SBI|Yes
+Advance Booking A/c (Hyper Drive Grocery Store)|(null)|Balance Sheet|Auto Generated Advance Booking Account|Yes
+Allen Brothers Wholesalers[S-S00002] A/c|(null)|Balance Sheet|Auto generated supplier account.|Yes
+CcCommissionCollection (Hyper Drive Grocery Store)|(null)|Profit And Loss|Auto generated CcCommissionCollection account.|Yes
+CcCommissionExpense (Hyper Drive Grocery Store)|(null)|Profit And Loss|Auto generated CcCommissionExpense account.|Yes
+CGST@2.5 - Purchase A/c|(null)|Balance Sheet|Auto generated purchase Tax account.|Yes
+CGST@2.5 - Sales A/c|(null)|Balance Sheet|Auto generated Tax account.|Yes
+CGST@9 - Purchase A/c|(null)|Balance Sheet|Auto generated purchase Tax account.|Yes
+CGST@9 - Sales A/c|(null)|Balance Sheet|Auto generated Tax account.|Yes
+Credit Card A/c (Hyper Drive Grocery Store)|(null)|Balance Sheet|Auto Generated Credit Card Account|Yes
+Discount A/c (Hyper Drive Grocery Store)|(null)|Profit And Loss|Auto Generated Discount Account|Yes
+Exchange A/c (Hyper Drive Grocery Store)|(null)|Balance Sheet|Auto Generated Exchange Account|Yes
+FcCommissionCollection (Hyper Drive Grocery Store)|(null)|Profit And Loss|Auto generated FcCommissionCollection account.|Yes
+FcCommissionExpense (Hyper Drive Grocery Store)|(null)|Profit And Loss|Auto generated FcCommissionExpense account.|Yes
+Food Coupon A/c (Hyper Drive Grocery Store)|(null)|Balance Sheet|Auto Generated Food Coupon Account|Yes
+Gift Card A/c (Hyper Drive Grocery Store)|(null)|Balance Sheet|Auto Generated Gift Card Account|Yes
+Gift Card SurCharge A/c ( Hyper Drive Grocery Store)|(null)|Balance Sheet|Auto Generated Gift Card SurCharge Account|Yes
+Grocery Bazaar[S-S00001] A/c|(null)|Balance Sheet|Auto generated supplier account.|Yes

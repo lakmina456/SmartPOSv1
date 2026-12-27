@@ -1,0 +1,14 @@
+NAME=Weighing Scale
+TITLE= Weighing Scale Setting
+BTN|Allow to Change Weight
+BTN|Needs 2 Way Communication to Get Weight
+BTN|&Weighing scale used while selling
+BTN|Cancel
+BTN|Apply
+EDITS|0
+STATIC|&Handshake :
+STATIC|&Stop bits :
+STATIC|&Parity :
+STATIC|&Data bits :
+STATIC|&Bits per second :
+STATIC|Serial Port :

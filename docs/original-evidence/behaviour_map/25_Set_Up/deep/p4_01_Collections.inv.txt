@@ -1,0 +1,22 @@
+TITLE=Collections
+TILE|Add Collection|Dis=False
+TILE|Edit Collection|Dis=False
+TILE|View Collection|Dis=False
+TILE|Delete Collection|Dis=False
+TILE|Clone Collection|Dis=False
+TILE|Export Selected Collection|Dis=False
+TILE|Export All Collection|Dis=False
+TILE|Import Collection|Dis=False
+BTN|->
+BTN|!
+BTN|Search
+BTN|DashBoard
+BTN|Go Back To Main Screen
+BTN|Backup Database
+BTN|Restore Database
+BTN|About Us
+BTN|1
+BTN|2
+BTN|3
+BTN|4
+EDITS|1

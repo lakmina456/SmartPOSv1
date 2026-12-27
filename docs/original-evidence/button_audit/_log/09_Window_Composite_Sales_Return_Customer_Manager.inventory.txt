@@ -1,0 +1,33 @@
+﻿button|push|->
+button|push|!
+button|push|Search
+button|push|Show Active
+button|push|Also Show InActive
+button|push|Show Inactive
+button|push|Show Only Customer With Pending Payment
+button|push|Show Images
+button|push|->
+button|push|!
+button|push|Search
+button|push|Show All
+button|push|
+button|push|OK
+button|push|Cancel
+tile|tile|Show Filters
+tile|tile|Show Categories List
+tile|tile|Show Filter
+tile|tile|Show Categories Tree
+tile|tile|Show Categories by level
+tile|tile|Show Collection List
+tile|tile|Bulk Edit
+tile|tile|Export Customer
+tile|tile|Convert Store Credit To Cash
+tile|tile|Send SMS
+tile|tile|Send Email
+tile|tile|Send SMS To All Customers With Matching Search Condition
+tile|tile|Send SMS To Selected Customers With Matching Search Condition
+tile|tile|Appointment History
+tile|tile|Invoice History
+tile|tile|Sales Return History
+tile|tile|Item Sales History
+tile|tile|Sold Package History

@@ -1,0 +1,25 @@
+TITLE=Time Token
+TILE|Add Time Token|Dis=False
+TILE|Edit Time Token|Dis=False
+TILE|View Time Token|Dis=False
+TILE|Delete Time Token|Dis=False
+TILE|toolStripButton1|Dis=True
+TILE|Mark As Completed|Dis=False
+TILE|toolStripButton2|Dis=True
+TILE|Make Invoice|Dis=False
+BTN|Show Only Invoiced
+BTN|Show Only Not Invoiced
+BTN|->
+BTN|!
+BTN|Search
+BTN|Apply Date
+BTN|DashBoard
+BTN|Go Back To Main Screen
+BTN|Backup Database
+BTN|Restore Database
+BTN|About Us
+BTN|1
+BTN|2
+BTN|3
+BTN|4
+EDITS|1

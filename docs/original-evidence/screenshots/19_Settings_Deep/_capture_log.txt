@@ -1,0 +1,152 @@
+﻿12:30:13|START tiles 1..1
+12:30:13|TILE 1 Invoice
+12:30:22|DONE Invoice shots=7 tabs=4 controls=185
+12:30:23|END
+12:30:47|START tiles 1..27
+12:30:47|TILE 1 Invoice
+12:30:57|DONE Invoice shots=7 tabs=4 controls=185
+12:30:58|TILE 2 Printer
+12:30:59|DONE Printer shots=1 tabs=1 controls=30
+12:31:00|TILE 3 Currency
+12:31:01|DONE Currency shots=1 tabs=1 controls=45
+12:31:02|TILE 4 Technical
+12:31:06|DONE Technical shots=2 tabs=2 controls=76
+12:31:07|TILE 5 General
+12:31:27|DONE General shots=15 tabs=8 controls=251
+12:31:28|TILE 6 Date Settings
+12:31:32|DONE Date Settings shots=3 tabs=1 controls=12
+12:31:33|TILE 7 Backup
+12:31:34|DONE Backup shots=1 tabs=1 controls=10
+12:31:35|TILE 8 Email
+12:31:36|DONE Email shots=1 tabs=1 controls=20
+12:31:37|TILE 9 Weighing Scale
+12:31:48|DONE Weighing Scale shots=7 tabs=1 controls=22
+12:31:49|TILE 10 Code Format
+12:31:53|DONE Code Format shots=3 tabs=1 controls=34
+12:31:54|TILE 11 FA Fields
+12:31:55|DONE FA Fields shots=1 tabs=1 controls=21
+12:31:56|TILE 12 Item Fields
+12:31:58|DONE Item Fields shots=1 tabs=1 controls=21
+12:31:59|TILE 13 Customer Fields
+12:32:00|DONE Customer Fields shots=1 tabs=1 controls=21
+12:32:01|TILE 14 Supplier Fields
+12:32:02|DONE Supplier Fields shots=1 tabs=1 controls=21
+12:32:03|TILE 15 Customer Item Fields
+12:32:04|DONE Customer Item Fields shots=1 tabs=1 controls=21
+12:32:05|TILE 16 Rearrange
+12:32:07|DONE Rearrange shots=1 tabs=1 controls=335
+12:32:08|TILE 17 Cloud Settings
+12:32:09|DONE Cloud Settings shots=1 tabs=1 controls=19
+12:32:10|TILE 18 Pole Display
+12:32:21|DONE Pole Display shots=7 tabs=1 controls=41
+12:32:22|TILE 19 User Interface
+12:32:23|DONE User Interface shots=1 tabs=1 controls=43
+12:32:24|TILE 20 Online Shop
+12:32:30|DONE Online Shop shots=4 tabs=3 controls=128
+12:32:31|TILE 21 FA Setting
+12:32:32|DONE FA Setting shots=1 tabs=1 controls=18
+12:32:33|TILE 22 Category Tree
+12:32:34|DONE Category Tree shots=1 tabs=1 controls=35
+12:32:35|TILE 23 SMS Settings
+12:32:57|DONE SMS Settings shots=14 tabs=2 controls=156
+12:32:58|TILE 24 Appointment Fields
+12:32:59|DONE Appointment Fields shots=1 tabs=1 controls=21
+12:33:00|TILE 25 Additional Licenses
+12:33:01|DONE Additional Licenses shots=1 tabs=1 controls=10
+12:33:06|WARN after close front='Additional Licenses'
+12:33:10|FAIL lost hub before tile 26
+12:33:10|END
+12:33:32|START tiles 26..27
+12:33:32|TILE 26 Employee Fields
+12:33:34|DONE Employee Fields shots=1 tabs=1 controls=19
+12:33:35|TILE 27 Time Token
+12:33:36|DONE Time Token shots=1 tabs=1 controls=19
+12:33:37|END
+12:33:37|START tiles 1..1
+12:33:37|TILE 1 Invoice
+12:33:47|DONE Invoice shots=7 tabs=4 controls=185
+12:33:47|END
+12:35:42|CHILDREN START 3..3
+12:35:45|CHILD Currency / Change &Font -> Font controls=21
+12:35:47|CHILDREN END
+12:35:52|CHILDREN START 1..27
+12:35:56|CHILD Invoice / Search with Stock Settings -> Search with Stock Settings controls=25
+12:36:02|CHILD Invoice / ... -> Select Tax Definition controls=17
+12:36:12|CHILD none Invoice / Change Font
+12:36:16|CHILD Printer / ... -> Report Navigator controls=31
+12:36:20|CHILD Currency / Change &Font -> Font controls=21
+12:36:33|CHILD none General / Manage Translations...
+12:36:37|CHILD Backup / Change... -> Browse For Folder controls=7
+12:36:41|CHILD Code Format / ... -> Business Location Manager controls=23
+12:36:46|CHILD Code Format / Change -> Change Fiscal Year controls=5
+12:36:50|CHILD FA Fields / Add FA User Field -> Add New FA User Field controls=11
+12:36:55|CHILD FA Fields / View FA User Field -> No Selection controls=5
+12:37:00|CHILD Item Fields / Add Item User Field -> Add New Item User Field controls=13
+12:37:05|CHILD Item Fields / View Item User Field -> View Item User Field controls=16
+12:37:09|CHILD Item Fields / Item Unique name Template -> Item Unique name Template controls=27
+12:37:14|CHILD Customer Fields / Add Customer User Field -> Add New Customer User Field controls=12
+12:37:18|CHILD Customer Fields / View Customer User Field -> No Selection controls=5
+12:37:23|CHILD Supplier Fields / Add Supplier User Field -> Add New Supplier User Field controls=11
+12:37:28|CHILD Supplier Fields / View Supplier User Field -> No Selection controls=5
+12:37:33|CHILD Customer Item Fields / Add Customer Item User Field -> Add New Customer Item User Field controls=12
+12:37:37|CHILD Customer Item Fields / View Customer Item User Field -> No Selection controls=5
+12:37:43|CHILD Cloud Settings / Change... -> Online Shop Server URL controls=5
+12:37:47|CHILD Pole Display / Advance Settings... -> Pole Display Advanced Settings controls=38
+12:37:51|CHILD User Interface / Change  Col Header Font -> Font controls=21
+12:37:56|CHILD User Interface / Change Cell Font -> Font controls=21
+12:38:01|CHILD Online Shop / Manage Featured Item -> Manage Feature Item controls=21
+12:38:07|CHILD Online Shop / &Manage Category Display Index -> Manage Category Display Index controls=4
+12:38:12|CHILD Online Shop / &Banner/ Advertisement Settings -> Banner Settings controls=61
+12:38:18|CHILD Online Shop / Online Shop Logo Setting -> Online Shop Logo Setting controls=15
+12:38:23|CHILD Online Shop / Manage Fields For Item Search -> Manage Fields For Item Search controls=8
+12:38:30|CHILD Online Shop / Configure Payment Gateway -> Payment Gateway Settings controls=12
+12:38:36|CHILD Online Shop / Manage Payment Gateway Transactions -> Gateway Transaction Manager controls=21
+12:38:46|CHILD none Online Shop / Manages Delivery Pincode Setting
+12:38:49|CHILD FA Setting / Change... -> Confirm controls=7
+12:38:54|CHILD Appointment Fields / Add Appointment User Field -> Add New Appointment User Field controls=12
+12:38:58|CHILD Appointment Fields / View Appointment User Field -> No Selection controls=5
+12:39:03|CHILD Employee Fields / Add Employee User Field -> Add New Employee User Field controls=11
+12:39:08|CHILD Employee Fields / View Employee User Field -> No Selection controls=5
+12:39:13|CHILD Time Token / Add TimeToken User Field -> Add New TimeToken User Field controls=11
+12:39:18|CHILD Time Token / View TimeToken User Field -> No Selection controls=5
+12:39:20|CHILDREN END
+12:40:35|DEPENDENCIES START 1..27
+12:41:59|DEP Invoice toggled=55
+12:42:00|DEPENDENCIES END
+12:42:12|DEPENDENCIES START 1..27
+12:43:42|DEP Invoice toggled=57
+12:43:45|DEP Printer toggled=0
+12:43:53|DEP Currency toggled=6
+12:44:18|DEP Technical toggled=15
+12:46:03|DEP General toggled=69
+12:46:06|DEP Date Settings toggled=0
+12:46:09|DEP Backup toggled=1
+12:46:11|DEP Email toggled=0
+12:46:16|DEP Weighing Scale toggled=2
+12:46:19|DEP Code Format toggled=0
+12:46:21|DEP FA Fields toggled=0
+12:46:23|DEP Item Fields toggled=0
+12:46:26|DEP Customer Fields toggled=0
+12:46:28|DEP Supplier Fields toggled=0
+12:46:30|DEP Customer Item Fields toggled=0
+12:46:40|DEP Rearrange toggled=4
+12:46:43|DEP Cloud Settings toggled=0
+12:46:46|DEP Pole Display toggled=1
+12:46:50|DEP User Interface toggled=2
+12:47:03|DEP Online Shop toggled=6
+12:47:06|DEP FA Setting toggled=0
+12:47:08|DEP Category Tree toggled=0
+12:47:18|DEP SMS Settings toggled=4
+12:47:20|DEP Appointment Fields toggled=0
+12:47:22|DEP Additional Licenses toggled=0
+12:47:25|DEP Employee Fields toggled=0
+12:47:27|DEP Time Token toggled=0
+12:47:28|DEPENDENCIES END
+12:47:45|START tiles 1..1
+12:47:45|TILE 1 Invoice
+12:47:56|DONE Invoice shots=7 tabs=4 controls=185
+12:47:56|END
+12:47:56|START tiles 5..5
+12:47:56|TILE 5 General
+12:48:16|DONE General shots=15 tabs=8 controls=251
+12:48:17|END

@@ -1,0 +1,22 @@
+TITLE=Balance Sheet
+BUTTONS:
+!
+...
+->
+1
+2
+3
+4
+About Us
+Backup Database
+Balance Sheet
+DashBoard
+Go Back To Main Screen
+Profit And Loss
+Restore Database
+Search
+Time Range
+Trial Balance
+Use FIFO To Get Stock Value
+View Details
+NOTE=page4 slot 1

@@ -1,0 +1,29 @@
+
+TILE|Dis=False|Cx=177|Cy=23
+OPENED|Change Cash Register
+CTRL|Window.8||en=en|L=877|T=583|W=291|H=36|
+CTRL|BUTTON|push|en=en|L=1087|T=589|W=75|H=23|Cancel
+CTRL|BUTTON|push|en=en|L=1007|T=589|W=75|H=23|OK
+CTRL|Window.8||en=en|L=877|T=436|W=291|H=183|
+CTRL|Window.8||en=en|L=880|T=503|W=283|H=74|
+CTRL|EDIT||en=DIS|L=880|T=503|W=283|H=74|Site#167, Hyper Drive lane  Sobha Apartment Road, Sarjapur ORR, Bellandur  Karnataka  Bangalore  
+CTRL|Window.8||en=en|L=880|T=477|W=283|H=23|
+CTRL|EDIT||en=en|L=880|T=477|W=257|H=20|01 - Manager's Drawer
+CTRL|Window.8||en=en|L=1137|T=477|W=26|H=23|
+CTRL|BUTTON|push|en=en|L=1137|T=477|W=26|H=20|...
+CTRL|Window.8||en=DIS|L=880|T=450|W=283|H=23|
+CTRL|EDIT||en=DIS|L=880|T=450|W=257|H=20|Hyper Drive Grocery Store
+CTRL|Window.8||en=DIS|L=1137|T=450|W=26|H=23|
+CTRL|BUTTON|push|en=DIS|L=1137|T=450|W=26|H=20|...
+CTRL|Window.8||en=en|L=751|T=436|W=126|H=183|
+CTRL|STATIC||en=en|L=820|T=504|W=51|H=13|Address :
+CTRL|STATIC||en=en|L=784|T=452|W=87|H=13|Select Location :
+CTRL|STATIC||en=en|L=759|T=479|W=112|H=13|Select Cash Register :
+ENABLED_DOTS_COUNT|1
+REGISTER_LOOKUP|Manage Cash Register
+LOOKUP_MSG|Total Records : 2 || Show All || Show Adjusted Cash Register || Show General Cash Register
+AFTER_LOOKUP_CANCEL|Change Cash Register
+AFTER_ESC|HDPOS Smart V2
+AFTER_CANCEL|HDPOS Smart V2
+MAIN_EDIT_COUNT|0
+DONE

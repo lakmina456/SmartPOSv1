@@ -1,0 +1,9 @@
+TITLE=Advanced Search
+BUTTONS:
+AND
+Cancel
+Clear Search
+Do Not Apply Number Formatting
+OK
+OR 
+OR Comma separated values in search box

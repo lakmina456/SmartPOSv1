@@ -1,0 +1,11 @@
+NAME=Category Tree
+TITLE=Category Tree Manager
+BTN|->
+BTN|!
+BTN|Search
+BTN|Save
+BTN|Close
+EDITS|0
+STATIC|Total Records : 1
+STATIC|Available Fields :
+STATIC|Selected Order :

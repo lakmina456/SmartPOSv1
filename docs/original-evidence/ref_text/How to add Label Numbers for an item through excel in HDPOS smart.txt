@@ -1,0 +1,55 @@
+ How to add Label Numbers for an item through
+
+                             excel in HDPOS smart?
+
+
+
+To add label numbers for an item through excel le, follow the steps given below.
+
+1. Run HDPOS smart.
+
+2. From Main Invoice Screen, select Set-up.
+
+
+
+
+3. From the 3rd page of Set-Up, select Label.
+4. Click on Add Label toolbar button.
+5. Create excel template for the item.
+a. Company Name: Enter the Company name here. Every label that is created in HDPOS smart is associated with
+a company.
+
+b. Warehouse Name: Enter the Warehouse Name in which items are placed for which you want to add label
+numbers.
+
+c. Item Name: Enter the Item Name for which you want to add label numbers. If Item has no label headings then
+only one column Label Number is shown in the grid. If Item has label headings let say “Serial No”, then the
+column Serial No is shown in the grid.
+
+d. Current Stock: This will display the current stock of the selected Item.
+
+e. Quantity: The number of labels required to be created is displayed. You can enter a di erent number if
+required.
+
+f. Click on Create Excel Template.
+
+6. A template excel le will get created and a message box with the le’s location is displayed. Click on OK.
+Note: This template excel le will have columns for barcode of item along with label headings of that item.
+
+7. Enter Barcode and label numbers.
+
+
+
+
+8. Save and close the excel le.
+
+9. Click on Upload Label Numbers toolbar button.
+10. Select the le and click on Open.
+11. Click on Close.
+
+
+
+
+12. Click on OK to save the label numbers.
+13. The label numbers created are displayed in the Manage Label window.
+

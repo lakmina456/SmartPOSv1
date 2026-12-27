@@ -1,0 +1,8 @@
+﻿button|push|Show Images
+button|push|->
+button|push|!
+button|push|Search
+button|push|OK (F8)
+button|push|Cancel
+tile|tile|tsbShowHierarchyFilter
+tile|tile|Show Filters

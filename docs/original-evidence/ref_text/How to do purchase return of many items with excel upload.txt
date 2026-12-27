@@ -1,0 +1,39 @@
+ How to do purchase return of many items with
+
+                                        excel upload?
+
+
+
+To do purchase return of many items with excel upload, follow the steps below.
+
+1. Run HDPOS smart. From the Main Invoice Screen, select Set-Up.
+
+
+
+
+2. From the 2nd page of Set-Up, select Purchase Return. From Purchase Return Manager screen click on
+Create Purchase Returns Details button.
+3. You will see Purchase Return Details screen.
+
+a. Check the checkbox Allow to return without GRN Number.
+
+b. Select the Warehouse in which items’ stock is there.
+
+c. Select the supplier.
+
+d. Click on Create Template button to create an excel template.
+4. You will see a message box as shown below which gives you the location details of the excel template le that
+was created. Click on OK.
+
+
+
+
+5. The excel template le will be opened with 3 columns in it- BARCODE, QUANTITY, RETURNFREEQUANTITY.
+Enter the details of items that are to be returned and save the excel le and close it.
+6. Now go back to the purchase return details page and click “Upload Items” button. You will see Open dialog
+box, where you need to select the excel le that got created in above step. Click on Open button.
+7. All the items from excel le will be added into Purchase Return grid as shown below. Click on Save button.
+8. If there are pending amount that needs to be cleared for the supplier, you will see the following screen, where it
+will show all pending GRN's and associated amount. Check the GRN that are pending and click on OK.
+9. Click on Save and you can see the Purchase Return Entry created as shown below.
+

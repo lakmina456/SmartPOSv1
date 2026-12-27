@@ -1,0 +1,23 @@
+﻿button|push|Show All
+button|push|Show Adjusted Cash Register
+button|push|Show General Cash Register
+button|push|->
+button|push|!
+button|push|Search
+button|push|Cancel
+button|push|OK
+tile|tile|Add Cash Register
+tile|tile|Edit Cash Register
+tile|tile|View Cash Register
+tile|tile|Delete Cash Register
+tile|tile|Cash Register Amount Details
+tile|tile|View Cash Register Transaction
+tile|tile|Transfer Cash
+tile|tile|Cash Registers Sales invoices
+tile|tile|Cash Registers Sales Returns
+tile|tile|Cash Registers Estimates
+tile|tile|Cash Registers Advance Booking
+tile|tile|Cash Register Receive Payment
+tile|tile|Cash Register Purchases
+tile|tile|Cash Register Purchases Returns
+tile|tile|Cash Register Payment To Supplier

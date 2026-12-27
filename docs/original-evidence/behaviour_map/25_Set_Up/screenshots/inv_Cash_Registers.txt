@@ -1,0 +1,27 @@
+MODULE=Cash Registers|TITLE=Cash Registers
+TILE|Add Cash Register|Dis=False
+TILE|Edit Cash Register|Dis=False
+TILE|View Cash Register|Dis=False
+TILE|Delete Cash Register|Dis=False
+TILE|Cash Register Amount Details|Dis=False
+TILE|View Cash Register Transaction|Dis=False
+TILE|Transfer Cash|Dis=False
+TILE|Mark as Not In Use|Dis=False
+TILE|Cash Registers Sales invoices|Dis=False
+TILE|Cash Registers Sales Returns|Dis=False
+TILE|Cash Registers Estimates|Dis=False
+TILE|Cash Registers Advance Booking|Dis=False
+TILE|Cash Register Receive Payment|Dis=False
+TILE|Cash Register Purchases|Dis=False
+TILE|Cash Register Purchases Returns|Dis=False
+TILE|Cash Register Payment To Supplier|Dis=False
+BTN|Show All|en=en
+BTN|Show Adjusted Cash Register|en=en
+BTN|Show General Cash Register|en=en
+BTN|->|en=en
+BTN|!|en=en
+BTN|Search|en=en
+BTN|1|en=en
+BTN|2|en=en
+BTN|3|en=en
+BTN|4|en=en

@@ -1,0 +1,90 @@
+NAME=Rearrange
+TITLE=Setup Button Reorder Manager
+BTN|Grouping (Ctrl)
+BTN|Interchange (Alt)
+BTN|Insert (Shift)
+BTN|Show Hidden Buttons
+BTN|Reset to Factory Defaults
+BTN|Copy
+BTN|Save
+BTN|Cancel
+EDITS|0
+STATIC|Items
+STATIC|GRN
+STATIC|Manage Stock
+STATIC|Transfer Stock
+STATIC|Cash Registers
+STATIC|Sales Invoices
+STATIC|Customers
+STATIC|Receive Payments
+STATIC|Suppliers
+STATIC|Make Payments
+STATIC|Business Locations
+STATIC|Employees
+STATIC|Sales Returns
+STATIC|Access Rights
+STATIC|Reports
+STATIC|Barcode Printing
+STATIC|Warehouses
+STATIC|Item Locations
+STATIC|Cheques
+STATIC|Transfer Cash
+STATIC|Financial Accounts
+STATIC|Financial Transactions
+STATIC|Sortings
+STATIC|Categories
+STATIC|Reorder Management
+STATIC|Stock Transactions
+STATIC|Stock Ledger
+STATIC|Purchase Orders
+STATIC|Purchase Returns
+STATIC|Credit Card Slips
+STATIC|Measuring Units
+STATIC|Customer Groups
+STATIC|Offers
+STATIC|Tax Management
+STATIC|Banks
+STATIC|Bank Accounts
+STATIC|Daily Sales
+STATIC|Profit && Loss
+STATIC|Document Notes
+STATIC|Settings
+STATIC|Estimates
+STATIC|Deliveries
+STATIC|SMS
+STATIC|Databases
+STATIC|Access Requests
+STATIC|Schedules
+STATIC|Tax Structures
+STATIC|Companies
+STATIC|Balance Sheet
+STATIC|Collections
+STATIC|Event Logs
+STATIC|Price Lists
+STATIC|Time Token
+STATIC|Credit Note
+STATIC|Supplier Cheque
+STATIC|Graph
+STATIC|Time In Time Out
+STATIC|Drill Downs
+STATIC|Packages
+STATIC|Finance Agencies
+STATIC|Penalties
+STATIC|Appointments
+STATIC|Dining Tables
+STATIC|Customer Receipts
+STATIC|Make Plans
+STATIC|Customer Items
+STATIC|Data Movement
+STATIC|Make && Break
+STATIC|Notes
+STATIC|Labels
+STATIC|Wish Lists
+STATIC|Transfer Data
+STATIC|Round Offs
+STATIC|CR Sessions
+STATIC|Loyalty Points
+STATIC|Gift Cards
+STATIC|Coupons
+STATIC|Exchange Items
+STATIC|Copy setup layout from "login" :

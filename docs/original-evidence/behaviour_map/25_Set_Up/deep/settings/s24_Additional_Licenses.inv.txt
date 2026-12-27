@@ -1,0 +1,7 @@
+NAME=Additional Licenses
+TITLE=Additional Licenses
+BTN|Apply
+EDITS|0
+STATIC|Your Computer Id is :
+STATIC|HDPayroll Component:
+STATIC|HDCRM Component:

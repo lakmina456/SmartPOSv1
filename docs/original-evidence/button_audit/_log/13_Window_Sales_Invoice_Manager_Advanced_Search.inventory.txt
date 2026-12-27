@@ -1,0 +1,7 @@
+﻿button|push|OR Comma separated values in search box
+button|push|Do Not Apply Number Formatting
+button|push|AND
+button|push|OR
+button|push|Cancel
+button|push|OK
+button|push|Clear Search

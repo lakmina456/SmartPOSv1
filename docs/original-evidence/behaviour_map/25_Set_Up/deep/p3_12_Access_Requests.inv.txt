@@ -1,0 +1,23 @@
+TITLE=Access Requests
+TILE|Process Request|Dis=True
+TILE|View Request|Dis=True
+TILE|Delete Request|Dis=False
+BTN|Invalid
+BTN|All
+BTN|Cancelled
+BTN|Rejected
+BTN|Approved
+BTN|Pending
+BTN|->
+BTN|!
+BTN|Search
+BTN|DashBoard
+BTN|Go Back To Main Screen
+BTN|Backup Database
+BTN|Restore Database
+BTN|About Us
+BTN|1
+BTN|2
+BTN|3
+BTN|4
+EDITS|1

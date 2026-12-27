@@ -1,0 +1,4 @@
+﻿SNo|Barcode|Item Name|Return Paid Qty/Weight|Return Free Qty/Weight|Available Stock|Maximum Return Paid Qty/Weight|Maximum Return Free Qty/Weight|Total Return Qty/Weight|Measuring Unit|Unit Price After Discount|Sub Total Before Tax|Tax Name|Tax Percent|Total Tax Amount|Unit Price After Tax|Sub Total After Tax
+1|T00061|Parachute Jasmine Coconut Hair Oil|15|0|55|15|0|15|Qty|94.79|1,421.85|VAT|5.50|78.20|100.00|1,500.05
+2|T00047|Prestige Omega Deluxe Granite Kadai, 240mm|15|0|59|15|0|15|Qty|853.08|12,796.20|VAT|5.50|703.79|900.00|13,499.99
+3|T00017|Sunfeast Snacky Chilli Twist Crackers|15|0|58|15|0|15|Qty|4.74|71.10|VAT|5.50|3.91|5.00|75.01

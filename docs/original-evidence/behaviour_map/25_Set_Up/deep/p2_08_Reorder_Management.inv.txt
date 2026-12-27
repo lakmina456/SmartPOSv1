@@ -1,0 +1,18 @@
+TITLE=Reorder Management
+TILE|Import Assign Reorder Quantity|Dis=False
+TILE|Export Assign Reorder Quantity|Dis=False
+BTN|Show items without Reorder Quantity
+BTN|Show items with Reorder Quantity
+BTN|->
+BTN|!
+BTN|Search
+BTN|DashBoard
+BTN|Go Back To Main Screen
+BTN|Backup Database
+BTN|Restore Database
+BTN|About Us
+BTN|1
+BTN|2
+BTN|3
+BTN|4
+EDITS|1

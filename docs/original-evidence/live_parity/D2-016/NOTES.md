@@ -1,0 +1,5 @@
+# D2-016 Item Unique name Template (2026-12-25)
+- Original, live: Settings > Item Fields (Manage Item User Field) > tile Item Unique name Template. Window 568 x 562, buttons Apply to all Items / Apply / Close (no keys). Double-click on a field puts it at the start while the whole text is selected, without replacing it; the next field follows it. Apply to all Items asks "This will change all the existing item's unique name. Are you sure, you want to continue ?" (Confirm, Yes / No). Answered No; Close; reopened with the template unchanged ([ufBrand] [Name]).
+- SmartPOS: same window, every measured text box 0 px off (one 1 px wider), `side_by_side_template.png`. Field insertion tested with Enter (same method as the double-click). No keeps the saved template.
+- Not proven: Yes in the original (renames every live item), so its Change Item Name With Template window is known from tutorial D675 p3 only.
+- Seen, not changed: SmartPOS lists no Brand / Type rows in Manage Item User Field; the original lists both (LIVE-G14).

@@ -1,0 +1,27 @@
+NAME=User Interface
+TITLE=User Interface Setting
+BTN|Remember Column Sizes and Order After Application Close
+BTN|Allow To Resize and Reorder Columns in Search Grids
+BTN|Change  Col Header Font
+BTN|Change Cell Font
+BTN|Factory Reset
+BTN|Cancel
+BTN|Apply
+EDITS|0
+STATIC|( 75 )
+STATIC|( 50 )
+STATIC|( 25 )
+STATIC|Toolbar Button Size :
+STATIC|Normal Row Text Color :
+STATIC|Normal Row Back Color :
+STATIC|Verdana, 12, style=Bold
+STATIC|Column Header Font :
+STATIC|Verdana, 18, style=Bold
+STATIC|Cell Font :
+STATIC|Background Color For Empty Grid :
+STATIC|Alternate Row Text Color :
+STATIC|Alternate Row Back Color :
+STATIC|Column Header Back Color :
+STATIC|Column Header Text Color :
+STATIC|Selected Text Color :
+STATIC|Selected Row Back Color :

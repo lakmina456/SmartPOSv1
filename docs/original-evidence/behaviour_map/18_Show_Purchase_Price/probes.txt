@@ -1,0 +1,4 @@
+
+TILE_STATE|Disabled=True|Cx=510|Cy=23
+DISABLED_ON_MAIN|Show Purchase Price
+WITH_ITEM_OPENS|Invoice Item Price|MSG|14.00 || Difference in Invoice Total Selling Price and Invoice Total Purchase price : || 14.00 || Difference in Item's Total Selling Price and Item's Total Purchase price : || 14.00 || Difference in Item's Unit Sales Price and Item's Unit Purchase Price : || 149.00 || 149.00 || Total Sales Price : || Unit Sale Price : || 135.00 || 1.00 || 135.00 || T00071 || 24 Letter Mantra Organic Corn Flakes

@@ -1,0 +1,23 @@
+TITLE=Employees
+TILE|Show Filters|Dis=False
+TILE|Delete Employee|Dis=False
+TILE|Export Employees|Dis=False
+TILE|Send SMS|Dis=False
+TILE|Send Email|Dis=False
+BTN|->
+BTN|!
+BTN|Search
+BTN|Show Images
+BTN|Show All
+BTN|Show Inactive Employees only
+BTN|Show Active Employees only
+BTN|DashBoard
+BTN|Go Back To Main Screen
+BTN|Backup Database
+BTN|Restore Database
+BTN|About Us
+BTN|1
+BTN|2
+BTN|3
+BTN|4
+EDITS|1

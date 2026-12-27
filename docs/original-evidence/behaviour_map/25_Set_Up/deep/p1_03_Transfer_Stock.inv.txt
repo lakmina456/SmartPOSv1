@@ -1,0 +1,29 @@
+TITLE=Transfer Stock
+TILE|Add Stock Transfer|Dis=False
+TILE|View Stock Transfer|Dis=False
+TILE|Stock Transfer|Dis=False
+TILE|Delete Stock Transfer|Dis=False
+TILE|Add Stock Transfer Request|Dis=False
+TILE|Complete Stock Transfer Request|Dis=True
+TILE|Pick Held Stock Transfer|Dis=False
+TILE|Create Excel Template|Dis=False
+TILE|Export Item|Dis=False
+TILE|Complete Export Item|Dis=False
+TILE|View Transit Documents|Dis=False
+BTN|Show Only Stock Transfer Request
+BTN|Show Only Dump Stock Correction
+BTN|Show Only Stock Transfer
+BTN|Show Only Stock Correction
+BTN|->
+BTN|!
+BTN|Search
+BTN|DashBoard
+BTN|Go Back To Main Screen
+BTN|Backup Database
+BTN|Restore Database
+BTN|About Us
+BTN|1
+BTN|2
+BTN|3
+BTN|4
+EDITS|1

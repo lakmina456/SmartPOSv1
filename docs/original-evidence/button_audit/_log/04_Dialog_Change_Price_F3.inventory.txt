@@ -1,0 +1,8 @@
+﻿button|push|
+button|push|Apply Change Permanently
+button|push|Cancel
+button|push|Change (F8)
+button|push|
+button|push|New &Base Price :
+button|push|% &Increase By
+button|push|% &Decrease By

@@ -1,0 +1,14 @@
+1 Composite Sales Return
+3 Current Cash Register Amount
+4 Cash Register Transfer Document
+5 Change Cash Register
+7 Sales Invoice
+8 Sales Return
+9 Receive Payments
+11 Change Item Price (F3)
+12 Change Business Location
+14 Show Purchase Price
+15 Add Spot Discount
+16 Cancel Spot Discount
+18 Pictorial Billing
+20 Switch User

@@ -1,0 +1,4 @@
+TILE|Dis=False|Cx=443
+OPENED|Change Business Location|Address : || Select Location : || Select Cash Register :
+AFTER_ESC|HDPOS Smart V2
+DONE_17|2026-12-13

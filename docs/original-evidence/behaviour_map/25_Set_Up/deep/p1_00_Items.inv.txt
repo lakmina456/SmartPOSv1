@@ -1,0 +1,44 @@
+TITLE=Items
+TILE|Show Filters|Dis=False
+TILE|4|Dis=False
+TILE|Refresh Filters|Dis=False
+TILE|Unselect All|Dis=False
+TILE|Show Categories List|Dis=False
+TILE|Show Filter|Dis=False
+TILE|Show Categories Tree|Dis=False
+TILE|Show Categories by level|Dis=False
+TILE|Show Collection List|Dis=False
+TILE|Send Data to Weighing Scale|Dis=False
+TILE|Item Sort Definition|Dis=True
+TILE|View Purchase Price History|Dis=False
+TILE|View Sales Price History|Dis=False
+TILE|Show Stock|Dis=False
+TILE|Show Batch Detail|Dis=False
+TILE|Change Price|Dis=False
+TILE|Item Sales History|Dis=False
+TILE|Item Sales Return History|Dis=False
+TILE|Item Purchase Return History|Dis=False
+TILE|Bulk Update|Dis=False
+TILE| Label Manager|Dis=False
+TILE|View Ledger|Dis=False
+TILE|Create Collection|Dis=False
+TILE|View Sales Tax Structure|Dis=False
+TILE|View Purchase Tax Structure|Dis=False
+TILE|Item Customer Sales History|Dis=False
+BTN|Show Variants also
+BTN|Show Purchase Price
+BTN|Show Inactive Items Only
+BTN|Show Images
+BTN|->
+BTN|!
+BTN|Search
+BTN|DashBoard
+BTN|Go Back To Main Screen
+BTN|Backup Database
+BTN|Restore Database
+BTN|About Us
+BTN|1
+BTN|2
+BTN|3
+BTN|4
+EDITS|1

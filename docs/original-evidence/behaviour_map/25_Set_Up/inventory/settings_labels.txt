@@ -1,0 +1,70 @@
+->
+About Us
+Access Requests
+Access Rights
+Backup Database
+Balance Sheet
+Bank Accounts
+Banks
+Barcode Printing
+Business Locations
+Cash Registers
+Categories
+Cheques
+Collections
+Companies
+Credit Card Slips
+Credit Note
+Customer Groups
+Customers
+Daily Sales
+DashBoard
+Databases
+Deliveries
+Document Notes
+Drill Downs
+Employees
+Estimates
+Event Logs
+Financial Accounts
+Financial Transactions
+Go Back To Main Screen
+Graph
+Graph Def Group
+GRN
+Item Locations
+Items
+Make Payments
+Manage Stock
+Measuring Units
+Offers
+Price Lists
+Profit && Loss
+Purchase Orders
+Purchase Returns
+Receive Payments
+Reorder Management
+Reports
+Restore Database
+Sales Invoices
+Sales Returns
+Schedules
+Search
+Settings
+Show All Graphs Under Graph Group
+Show Inactive Graphs Also
+SMS
+Sortings
+Stock Ledger
+Stock Transactions
+Supplier Cheque
+Suppliers
+Tax Management
+Tax Structures
+Time In Time Out
+Time Token
+toolStrip1
+Total Records : 6
+Transfer Cash
+Transfer Stock
+Warehouses

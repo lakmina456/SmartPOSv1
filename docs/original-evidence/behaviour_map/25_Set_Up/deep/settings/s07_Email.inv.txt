@@ -1,0 +1,9 @@
+NAME=Email
+TITLE=Email Setting Manager
+BTN|->
+BTN|!
+BTN|Search
+BTN|OK
+BTN|Cancel
+EDITS|0
+STATIC|Total Records : 2

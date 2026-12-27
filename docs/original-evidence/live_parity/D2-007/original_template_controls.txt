@@ -1,0 +1,10 @@
+﻿Window.8  x=0 y=243 w=501 h=33 
+BUTTON push x=408 y=246 w=81 h=24 OK
+Window.8  x=0 y=0 w=501 h=276 
+STATIC  x=42 y=174 w=452 h=58 [Category, ItemName, Barcode, 
+BUTTON push x=13 y=155 w=166 h=17 Advanced Item Template
+STATIC  x=42 y=108 w=452 h=44 [Category, ItemName, Barcode, 
+STATIC  x=42 y=56 w=452 h=34 [Category, ItemName, Barcode, 
+STATIC  x=16 y=15 w=351 h=13 Please Select the Item Templat
+BUTTON push x=13 y=90 w=165 h=17 ItemTemplate with Batch
+BUTTON push x=13 y=37 w=146 h=17 Simple Item Template

@@ -1,0 +1,54 @@
+How to add customers in bulk using an excel file in
+
+                                       HDPOS smart?
+
+
+
+ To do bulk upload customers using an excel le, please follow the steps below.
+
+ 1. Run HDPOS smart. From the main invoice screen, click on Set-Up.
+
+
+
+
+ 2. From the 1st page, click on Customer.
+3. From Manage Customer screen, click on Upload Customers button.
+4. A warning message will be displayed for you to take the back up of database.
+
+
+
+
+5. Click on Yes to take a back up of your database.
+
+a. A screen will be shown to you to save this back up le. Choose a folder and enter any name for back up le.
+Click on Save.
+b. A message will be shown to you as database back up gets completed. Click on OK.
+
+
+
+
+6. Import Data for Items screen will get opened. Click on button according to the version of excel you have in
+your computer.
+7. A message will be shown with the location of the excel le that gets created to enter details of customers. Click
+on OK.
+
+
+
+
+8. In the excel le that got opened, enter all details of customers for your business.
+
+a. Mandatory Field in this excel le is First Name.
+
+b. If you don’t enter any Customer Code, it will be generated automatically by the HDPOS.
+9. After entering all details of customers. Save and close the excel le.
+
+10. Go back to HDPOS smart. In Import Data for Customers screen, select the saved excel le of items by
+clicking on beside Select File eld. Click on Start Import button.
+11. All details will be validated and a message will be shown to you. Click on OK.
+
+
+
+
+12. You can see all customer details are added into screen.
+13. Close the above screen and you can see all customer details got uploaded into HDPOS smart.
+

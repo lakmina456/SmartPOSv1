@@ -1,0 +1,204 @@
+
+=== DEEP 09 2026-12-12T23:41:17.7197555+05:30 FRONT=Composite Sales Return ===
+--- HEADER STATICS/LINKS ---
+
+--- SR/DATE CANDIDATES ---
+
+Text        En Kind Class     L   T   W  H
+----        -- ---- -----     -   -   -  -
+12/12/2026  en      STATIC 1063 254 137 17
+Hyp-SR00005 en      STATIC  611 254 286 17
+CLICK SR text='Hyp-SR00005' @611,254 class=STATIC
+AFTER_SR front= Edit Document Number And Date msg=Number : | Prefix : | ...... | Sample Code:
+CLICK DATE text='12/12/2026' @1063,254
+AFTER_DATE front= Edit Document Number And Date msg=Number : | Prefix : | ...... | Sample Code:
+ACCEPT btn='Accept (F8)' en=en
+CLICK empty Accept (validation probe)
+AFTER_ACCEPT front=Information msg=Please Select at least one item
+RESTORED front=Composite Sales Return
+SKIP Accept && Print (print risk)
+STILL_ON=Composite Sales Return
+
+Text                            En     L   T
+----                            --     -   -
+Cancel                          en  1361 851
+...                             en  1126 781
+Accept (F8)                     en  1274 851
+Pick Message                    en  1063 821
+Accept && Print (F5)            en  1156 850
+  Change Price  F3              en   549 806
+  Sales Tax Detail              DIS  549 733
+  View Sales Invoice            en   474 733
+  Show/Hide Taxes  F11          en   701 805
+  Change Quantity  F2           en   474 806
+  Remove Item  F4               en   624 806
+Send SMS                        DIS 1361 385
+Send email                      en   785 385
+                                en  1427 222
+&Issue StoreCredit              en   855 419
+ &Return Cash                   en   960 419
+Issue &GiftCard                 DIS 1047 419
+Issue &Cheque                   DIS 1138 419
+&BankTransfer                   DIS 1228 419
+Save &Advance Amount            DIS 1317 419
+...                             DIS  864 228
+...                             DIS  743 319
+...                             DIS  743 345
+By Item Name                    en  1216 346
+...                             en  1337 293
+...                             en  1337 319
+Add All Items from Invoice      DIS 1367 294
+Allow to Return Without Invoice en  1027 229
+...                             en  1040 340
+...                             en  1040 277
+=== DEEP ROUND 2 ===
+ON=Composite Sales Return
+DOC_EDIT front= Edit Document Number And Date
+
+Text                En  Kind Class                L   T   W  H
+----                --  ---- -----                -   -   -  -
+Number :            en       STATIC             929 461  50 13
+Prefix :            en       STATIC             828 461  39 13
+                    en  push BUTTON             800 480  24 21
+Change Date         en  push BUTTON            1022 509  89 17
+......              en       STATIC             873 530  25 13
+Cancel              en  push BUTTON            1040 570  75 23
+OK                  DIS push BUTTON             959 570  75 23
+12/12/2026 11:40 PM DIS      SysDateTimePick32  800 505 212 20
+Change Number       en  push BUTTON            1022 483 103 17
+Sample Code:        en       STATIC             798 529  73 13
+5                   DIS      EDIT               932 481  80 20
+Hyp-SR              en       COMBOBOX           831 480  95 21
+Hyp-SR              en       Edit               834 483  72 15
+BACK=Composite Sales Return
+VIEW_INV en=en text='  View Sales Invoice  '
+AFTER_VIEW front=Composite Sales Return msg= Sales Executive : | 0.00 | Additional Tax Amount : | Subsidy Amount : | Customer Pending Amount : | 0.00 | Grand Total : | Total Amount : | Round Off Amount : | N&otes | Freight Charge : | Packing Charge : | Customer Mobile Number : | Customer Email : | Date : | 12/12/2026 | Hyp-SR00005 | Sales Return Number : | Select Business Location : | 0.00 | Outstanding Balance : | &Barcode : |  Item &Name : | &Search Code : | &Invoice Number : | &Reference Number : | &Customer : | Warehouse :
+--- INVOICE/REF EDITS ---
+
+Text En    L   T   W  H
+---- --    -   -   -  -
+     en 1199 293 138 20
+     en 1199 319 138 20
+DOTS_COUNT=2
+
+En    L   T
+--    -   -
+en 1337 293
+en 1337 319
+CLICK INV ... @1337,293
+INV_FRONT=Sales Invoice Manager
+CLICK REF ... @1337,319
+REF_FRONT=Sales Invoice Manager
+TOGGLE ALLOW on
+--- AFTER ALLOW ON enablement ---
+
+Text                       En  Class     L   T
+----                       --  -----     -   -
+...                        en  BUTTON 1126 781
+Accept (F8)                en  BUTTON 1274 851
+                           en  EDIT    899 821
+Accept && Print (F5)       en  BUTTON 1156 850
+  View Sales Invoice       en  BUTTON  474 733
+                           en  EDIT    571 383
+Hyper Drive Grocery Store  DIS EDIT    611 228
+...                        DIS BUTTON  864 228
+                           en  EDIT    571 319
+...                        en  BUTTON  743 319
+                           en  EDIT    571 293
+                           en  EDIT    571 345
+...                        en  BUTTON  743 345
+By Item Name               DIS BUTTON 1216 346
+...                        DIS BUTTON 1337 293
+...                        DIS BUTTON 1337 319
+Add All Items from Invoice DIS BUTTON 1367 294
+Hyper Drive Grocery Store  en  EDIT    866 340
+...                        en  BUTTON 1040 340
+                           en  EDIT    866 277
+...                        en  BUTTON 1040 277
+ITEM_DOTS=2
+CLICK ITEM ... @743,319
+ITEM_FRONT=Select Item
+
+Text   En
+----   --
+->     en
+!      en
+Search en
+Cancel en
+OK     en
+CLICK OK on Select Item (adds line in-memory)
+AFTER_ITEM_OK front=Composite Sales Return msg= Sales Executive : | 0.00 | Additional Tax Amount : | Subsidy Amount : | Customer Pending Amount : | 0.00 | Grand Total : | Total Amount : | Round Off Amount : | N&otes | Freight Charge : | Packing Charge : | Customer Mobile Number : | Customer Email : | Date : | 12/12/2026 | Hyp-SR00005 | Sales Return Number : | Select Business Location : | 0.00 | Outstanding Balance : | &Barcode : |  Item &Name : | &Search Code : | &Invoice Number : | &Reference Number : | &Customer : | Warehouse :
+--- WITH/WITHOUT LINE refund+charges ---
+
+Text                    En  Class     L   T
+----                    --  -----     -   -
+Additional Tax Amount : en  STATIC  898 708
+                        en  EDIT   1023 781
+0.00                    DIS EDIT   1023 756
+0.00                    DIS EDIT   1315 777
+0.00                    DIS EDIT   1315 800
+50.00                   DIS EDIT   1315 754
+50.00                   DIS EDIT   1315 707
+                        en  EDIT    899 821
+0.00                    DIS EDIT   1023 731
+Freight Charge :        en  STATIC  935 733
+Packing Charge :        en  STATIC  928 758
+Send SMS                DIS BUTTON 1361 385
+Issue &GiftCard         DIS BUTTON 1047 419
+Issue &Cheque           DIS BUTTON 1138 419
+&BankTransfer           DIS BUTTON 1228 419
+Save &Advance Amount    DIS BUTTON 1317 419
+AFTER_ALLOW_TOGGLE AddAll=en Allow front OK
+FINAL_FRONT=Composite Sales Return
+
+Text                  
+----                  
+Composite Sales Return
+HDPOS Smart V2
+=== DEEP ROUND 3 doc-edit + line state + close ===
+SalesTaxDetail=en ViewInv=DIS
+
+Text En     L   T
+---- --     -   -
+0.00 DIS 1315 777
+0.00 DIS 1315 800
+0.00 DIS 1315 754
+0.00 DIS 1315 707
+CLICK Change Number
+AFTER Change Number:
+
+Text                En  Class                L   T
+----                --  -----                -   -
+                    en  BUTTON             800 480
+Change Date         en  BUTTON            1022 509
+Cancel              en  BUTTON            1040 570
+OK                  en  BUTTON             959 570
+12/12/2026 11:40 PM DIS SysDateTimePick32  800 505
+Change Number       en  BUTTON            1022 483
+5                   en  EDIT               932 481
+Hyp-SR              en  COMBOBOX           831 480
+Hyp-SR              en  Edit               834 483
+CLICK Change Date
+AFTER Change Date:
+
+Text                En  Class                L   T
+----                --  -----                -   -
+                    en  BUTTON             800 480
+Change Date         en  BUTTON            1022 509
+Cancel              en  BUTTON            1040 570
+OK                  en  BUTTON             959 570
+12/12/2026 11:40 PM en  SysDateTimePick32  800 505
+Change Number       en  BUTTON            1022 483
+5                   DIS EDIT               932 481
+Hyp-SR              en  COMBOBOX           831 480
+Hyp-SR              en  Edit               834 483
+BACK=Composite Sales Return
+BizLoc... en=DIS
+CSR Cancel @1361,851
+CONFIRM front=HDPOS Smart V2
+CONFIRM msg=0.00 | Quantity Total : | 0 | Total : | Discount Amount  : | 0.00 | &Customer : |  &Sales Executive : | Alt+T | Date : | 12/12/2026 | Hyp-I00026 | Invoice # : | Search with S&tock : | Search C&ode : | Alt+I | &Item Name : | Alt+B | &Barcode : | 01 - Manager's Drawer | Cash Register :  | HDAdmin | Login :  | Site#167, Hyper Drive lane, Sobha Apartment Road, Sarjapur ORR, Bellandur, Bangalore, Karnataka  +91-80-4271 7700 | Hyper Drive Grocery Store
+AFTER_YES front=HDPOS Smart V2
+
+Text          
+----          
+HDPOS Smart V2

@@ -1,0 +1,33 @@
+TITLE=Cash Registers
+TILE|Add Cash Register|Dis=False
+TILE|Edit Cash Register|Dis=False
+TILE|View Cash Register|Dis=False
+TILE|Delete Cash Register|Dis=False
+TILE|Cash Register Amount Details|Dis=False
+TILE|View Cash Register Transaction|Dis=False
+TILE|Transfer Cash|Dis=False
+TILE|Mark as Not In Use|Dis=False
+TILE|Cash Registers Sales invoices|Dis=False
+TILE|Cash Registers Sales Returns|Dis=False
+TILE|Cash Registers Estimates|Dis=False
+TILE|Cash Registers Advance Booking|Dis=False
+TILE|Cash Register Receive Payment|Dis=False
+TILE|Cash Register Purchases|Dis=False
+TILE|Cash Register Purchases Returns|Dis=False
+TILE|Cash Register Payment To Supplier|Dis=False
+BTN|Show All
+BTN|Show Adjusted Cash Register
+BTN|Show General Cash Register
+BTN|->
+BTN|!
+BTN|Search
+BTN|DashBoard
+BTN|Go Back To Main Screen
+BTN|Backup Database
+BTN|Restore Database
+BTN|About Us
+BTN|1
+BTN|2
+BTN|3
+BTN|4
+EDITS|1

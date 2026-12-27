@@ -1,0 +1,10 @@
+PASS  Category tree Default: Category, Brand, Type
+PASS  Restart: category tree order
+PASS  Restart: price list prices
+PASS  Restart: collection members
+PASS  Restart: purchase order lines
+PASS  Restart: document lines
+PASS  Restart: loyalty ranges
+PASS  Restart: a list lost by an older version is empty
+PASS  A list with no stored form is refused, not written as text
+ALL PASS

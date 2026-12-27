@@ -1,0 +1,7 @@
+
+TILE_STATE|Disabled=False|Cx=399|Cy=23
+OPENED|Information
+SKIP_DESTRUCTIVE|&OK
+FINAL|HDPOS Smart V2
+EMPTY_MSG|There is no item to Change the Price.
+WITH_ITEM_OPENS|Change Price

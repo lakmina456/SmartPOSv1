@@ -1,0 +1,20 @@
+doc,scenario,customer,total,cash_in_01,other_payment,notes
+Hyp-TD00002,Open day,,2000.00,-2000.00,,float 01->02
+Hyp-I00014,B1,Walk-in,199.00,199.00,,cash 200 change 1
+Hyp-I00015,B2,Walk-in,290.00,290.00,,qty F2 price F3 remove F4
+Hyp-I00016,B3/B14,Walk-in,40.00,40.00,,batch butter cash 50 change 10
+Hyp-I00017,B3/B6/B10,TEST_Walkin Retail,200.00,500.00,advance +300,rice 2.5kg recalled from hold; loyalty earn
+Hyp-I00018,B5/B6/B8/B10,TEST_Walkin Retail,1150.00,350.00,advance -300; card 500 TEST-0001,rice 15kg offer -50
+Hyp-I00019,B12/B11,Walk-in,189.00,0,bank transfer 189 TEST-BT-001,from estimate Hyp-EI00001; item spot disc 10
+Hyp-I00020,B9/B15,TEST_Credit Customer,900.00,0,credit pending 900,rice 10kg + service; exec Srikar
+Hyp-I00021,B11,Walk-in,500.00,500.00,,gift card sold (GST18 incl)
+Hyp-I00022,B11,Walk-in,199.00,0,gift card NYUTE9TH8K 199,redeem
+Hyp-I00023,B7,Lakshman Rao,272.67,272.67 (cash 300 change 27.33),,wholesale price list auto-applied; cheque blocked because customer credit limit 0.00
+Hyp-RP00003,B19,TEST_Credit Customer,400,cash +400 to reg 01,,partial settlement of Hyp-I00020
+Hyp-RP00004,B19,TEST_Credit Customer,500,cash +500 to reg 01,,final settlement of Hyp-I00020
+Hyp-SR00003,B18,Lakshman Rao,-136.34,cash -136.34 from reg 01,,partial return of corn flakes x1 vs Hyp-I00023
+Hyp-SR00004,B18,TEST_Walkin Retail,-149.00,none (store credit issued),,return without invoice corn flakes x1
+Hyp-I00024,B13,walk-in,275.00,275.00 cash exact,,pictorial billing: aata 235 + butter 40
+RECON,cash 01,,87,17,644.45,expected 87,14,454.12+3190.33=87,17,644.45 MATCH,,
+REPORT,Cash Register Wise Daily Collection 01,,87,17,644.45,balance matches register popup; cash sale 2336.21 card 500; supplier pay 800.10,,
+RECON,register 01 transactions,,debit 2936.44 = 2000+800.10+136.34 MATCH; credit 3536.21; closing 87,17,644.45,,

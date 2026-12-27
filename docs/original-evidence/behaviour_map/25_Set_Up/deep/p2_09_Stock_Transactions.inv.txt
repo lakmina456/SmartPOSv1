@@ -1,0 +1,27 @@
+TITLE=Stock Transactions
+TILE|Show Filters|Dis=False
+TILE|Show Categories List|Dis=False
+TILE|Show Filter|Dis=False
+TILE|Show Categories Tree|Dis=False
+TILE|Show Categories by level|Dis=False
+TILE|Show Collection List|Dis=False
+BTN|->
+BTN|!
+BTN|Search
+BTN|Apply
+BTN|...
+BTN|View Details
+BTN|Apply Time Range
+BTN|Show Stock Transfer Transactions
+BTN|Show Dump Stock Transactions
+BTN|Show Stock Correction Transactions
+BTN|DashBoard
+BTN|Go Back To Main Screen
+BTN|Backup Database
+BTN|Restore Database
+BTN|About Us
+BTN|1
+BTN|2
+BTN|3
+BTN|4
+EDITS|1

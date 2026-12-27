@@ -1,0 +1,82 @@
+﻿12:27:33|START|wave3_settings|start=0|count=3
+12:28:45|FAIL|Settings
+12:31:24|START|wave3_settings|start=0|count=27
+12:38:46|FAIL|Settings
+12:42:30|START|children_only
+12:42:30|BEGIN|0|Invoice|423,90
+12:42:31|OPEN|Invoice|FRONT=Invoice Settings|btns=46|checks=0|tabs=0|edits=0
+12:42:32|DONE|Invoice|back=Settings
+12:42:32|BEGIN|1|Printer|632,90
+12:42:33|OPEN|Printer|FRONT=Printer Setting |btns=3|checks=0|tabs=0|edits=0
+12:42:34|DONE|Printer|back=Settings
+12:42:34|BEGIN|2|Currency|841,90
+12:42:35|OPEN|Currency|FRONT=Currency Setting|btns=7|checks=0|tabs=0|edits=0
+12:42:35|DONE|Currency|back=Settings
+12:42:35|BEGIN|3|Technical|423,146
+12:42:36|OPEN|Technical|FRONT=Technical Settings|btns=19|checks=0|tabs=0|edits=0
+12:42:37|DONE|Technical|back=Settings
+12:42:37|BEGIN|4|General|632,146
+12:42:38|OPEN|General|FRONT=General Settings|btns=14|checks=0|tabs=0|edits=0
+12:42:39|DONE|General|back=Settings
+12:42:39|BEGIN|5|Date Settings|841,146
+12:42:40|OPEN|Date Settings|FRONT=Date Format Setting|btns=2|checks=0|tabs=0|edits=0
+12:42:41|DONE|Date Settings|back=Settings
+12:42:41|BEGIN|6|Backup|423,204
+12:42:42|OPEN|Backup|FRONT=Backup Setting|btns=4|checks=0|tabs=0|edits=0
+12:42:42|DONE|Backup|back=Settings
+12:42:42|BEGIN|7|Email|632,204
+12:42:43|OPEN|Email|FRONT=Email Setting Manager|btns=5|checks=0|tabs=0|edits=0
+12:42:44|DONE|Email|back=Settings
+12:42:44|BEGIN|8|Weighing Scale|841,204
+12:42:45|OPEN|Weighing Scale|FRONT= Weighing Scale Setting|btns=5|checks=0|tabs=0|edits=0
+12:42:46|DONE|Weighing Scale|back=Settings
+12:42:46|BEGIN|9|Code Format|423,260
+12:42:47|OPEN|Code Format|FRONT=Code Format|btns=4|checks=0|tabs=0|edits=0
+12:42:48|DONE|Code Format|back=Settings
+12:42:48|BEGIN|10|FA Fields|632,260
+12:42:49|OPEN|FA Fields|FRONT=Manage FA User Field|btns=4|checks=0|tabs=0|edits=0
+12:42:49|DONE|FA Fields|back=Settings
+12:42:49|BEGIN|11|Item Fields|841,260
+12:42:50|OPEN|Item Fields|FRONT=Manage Item User Field|btns=4|checks=0|tabs=0|edits=0
+12:42:51|DONE|Item Fields|back=Settings
+12:42:51|BEGIN|12|Customer Fields|423,318
+12:42:52|OPEN|Customer Fields|FRONT=Manage Customer User Field|btns=4|checks=0|tabs=0|edits=0
+12:42:53|DONE|Customer Fields|back=Settings
+12:42:53|BEGIN|13|Supplier Fields|632,318
+12:42:54|OPEN|Supplier Fields|FRONT=Manage Supplier User Field|btns=4|checks=0|tabs=0|edits=0
+12:42:55|DONE|Supplier Fields|back=Settings
+12:42:55|BEGIN|14|Customer Item Fields|841,318
+12:42:56|OPEN|Customer Item Fields|FRONT=Manage Customer Item User Field|btns=4|checks=0|tabs=0|edits=0
+12:42:56|DONE|Customer Item Fields|back=Settings
+12:42:56|BEGIN|15|Rearrange|423,374
+12:42:58|OPEN|Rearrange|FRONT=Setup Button Reorder Manager|btns=8|checks=0|tabs=0|edits=0
+12:42:58|DONE|Rearrange|back=Settings
+12:42:58|BEGIN|16|Cloud Settings|632,374
+12:42:59|OPEN|Cloud Settings|FRONT=Synchronize data with online shop server|btns=7|checks=0|tabs=0|edits=0
+12:43:00|DONE|Cloud Settings|back=Settings
+12:43:00|BEGIN|17|Pole Display|841,374
+12:43:01|OPEN|Pole Display|FRONT=Pole Display Setting|btns=4|checks=0|tabs=0|edits=0
+12:43:02|DONE|Pole Display|back=Settings
+12:43:02|BEGIN|18|User Interface|423,432
+12:43:03|OPEN|User Interface|FRONT=User Interface Setting|btns=7|checks=0|tabs=0|edits=0
+12:43:04|DONE|User Interface|back=Settings
+12:43:04|BEGIN|19|Online Shop|632,432
+12:43:05|OPEN|Online Shop|FRONT=Online Shop Settings|btns=11|checks=0|tabs=0|edits=0
+12:43:05|DONE|Online Shop|back=Settings
+12:43:05|BEGIN|20|FA Setting|841,432
+12:43:06|OPEN|FA Setting|FRONT=Financial Account Settings|btns=2|checks=0|tabs=0|edits=0
+12:43:07|DONE|FA Setting|back=Settings
+12:43:07|BEGIN|21|Category Tree|423,488
+12:43:08|OPEN|Category Tree|FRONT=Category Tree Manager|btns=5|checks=0|tabs=0|edits=0
+12:43:09|DONE|Category Tree|back=Settings
+12:43:09|BEGIN|22|SMS Settings|632,488
+12:43:10|OPEN|SMS Settings|FRONT=Send Sms Setting|btns=5|checks=0|tabs=0|edits=0
+12:43:11|DONE|SMS Settings|back=Settings
+12:43:11|BEGIN|23|Appointment Fields|841,488
+12:43:12|OPEN|Appointment Fields|FRONT=Manage Appointment User Field|btns=4|checks=0|tabs=0|edits=0
+12:43:12|DONE|Appointment Fields|back=Settings
+12:43:13|BEGIN|24|Additional Licenses|423,546
+12:43:13|OPEN|Additional Licenses|FRONT=Additional Licenses|btns=1|checks=0|tabs=0|edits=0
+12:43:19|DONE|Additional Licenses|back=Additional Licenses
+12:43:19|LOST|25|front=Additional Licenses
+12:43:19|BATCH_DONE

@@ -1,0 +1,23 @@
+NAME=Online Shop
+TITLE=Online Shop Settings
+BTN|Show Left Stock
+BTN|Allow Item Search From Starting Character of the Field
+BTN|Manage Featured Item
+BTN|&Manage Category Display Index
+BTN|&Banner/ Advertisement Settings
+BTN|Online Shop Logo Setting
+BTN|Manage Fields For Item Search
+BTN|Do not show out of stock item on eShop
+BTN|Cancel
+BTN|Apply
+BTN|...
+EDITS|0
+STATIC|&No. of categories to be   displayed in Main Screen :
+STATIC|eShop Item Sort Order :
+STATIC|&No. of categories to be    displayed in top menu :
+STATIC|eShop Customer Code Prefix :
+STATIC|eShop Customer Code Start Number :
+STATIC|eShop Product Enquiry Email :
+STATIC|&This Setting is applicable for the customers who have subscribed for eShop, if you would like to know more about   eShop, please contact our support team.
+STATIC|eShop &Cash Register :
+STATIC|eShop &Business Location :

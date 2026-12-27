@@ -1,0 +1,7 @@
+
+TILE_STATE|Disabled=False|Cx=177|Cy=23
+OPENED|Change Cash Register
+SKIP_DESTRUCTIVE|OK
+CLICK|...|OPENS|Manage Cash Register|MSG|Total Records : 2
+EXIT|Cancel|NOW|HDPOS Smart V2
+FINAL|HDPOS Smart V2

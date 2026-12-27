@@ -1,0 +1,80 @@
+[
+    {
+        "Tab":  "UI Setting",
+        "Control":  "Do not show out of stock item on eShop",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "UI Setting",
+        "Control":  "Allow Item Search From Starting Character of the Field",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "UI Setting",
+        "Control":  "Show Left Stock",
+        "Before":  "ON",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Payment Related",
+        "Control":  "Disable E-Commerce",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Payment Related",
+        "Control":  "Create estimate on sales complete",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Delivery Setting",
+        "Control":  "Enable Delivery Charges Setting",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+                        "Manages Delivery Pincode Setting"
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    }
+]

@@ -1,0 +1,4 @@
+SETTING CHANGES (run2): Set-Up layout: unhid Gift Cards, Loyalty Points, CR Sessions, Exchange Items, Coupons (were hidden)
+Loyalty Redemption Setting: created (100 pts = 1 store credit, min 1000) - did not exist before
+RESTORED (end of run2): Set-Up layout - re-hid Gift Cards, Loyalty Points, CR Sessions, Exchange Items, Coupons (saved via Setup Button Reorder Manager).
+NOT RESTORED: Loyalty Redemption Setting (100 pts = 1 store credit, min 1000) remains - cannot be deleted without risk; harmless.

@@ -1,0 +1,8 @@
+PASS  Company: two locations to split
+PASS  Company: stock value of each
+PASS  Company: account balances add up
+PASS  Company: Trial Balances add up
+PASS  Company: Profit And Loss add up
+PASS  Company: the split is real
+PASS  Company without locations: empty statements
+ALL PASS

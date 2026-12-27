@@ -1,0 +1,4 @@
+
+TILE_STATE|Disabled=True|Cx=554|Cy=23
+DISABLED_ON_MAIN|Add Spot Discount
+WITH_ITEM_OPENS|Spot Discount Details|MSG|Reason for Discount : || 149.00 || Current Item Sales Price : || % || 141.90 || Current Item Basic Price : || 0.00 || Discount Percentage : || 149.00 || 0.00 || 149.00 || 0.00 || Total Item Sales Price After Tax : || 1.00 || Current Item Quantity :

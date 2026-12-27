@@ -1,0 +1,11 @@
+﻿Bank Accounts sel=Row 0 [2] : 535587 (B-SBI) A/c ; Credit Card A/c (SHOP)
+Cash-in-hand sel=Row 1 [2] : Petty Cash A/c (SHOP) ; Petty Cash Adjustment A/c (SHOP)
+Current Liabilities sel=Row 2 [10] : Advance Booking A/c (SHOP) ; Exchange A/c (SHOP) ; Food Coupon A/c (SHOP) ; Gift Card A/c (SHOP) ; Gift Card SurCharge A/c ( SHOP) ; Srihari Vemula[E-E00001] A/c ; Srikar Alvala[E-E00002] A/c ; Store Credit A/c (SHOP) ; VAT 5.5 Payable A/c ; VAT Payable A/c
+Direct Expenses sel=Row 3 [5] : CcCommissionExpense (SHOP) ; FcCommissionExpense (SHOP) ; VAT - CreditAccumulatedInPurchase A/c ; VAT 5.5 Expense A/c ; VAT Expense A/c
+Duties &amp; Taxes sel=Row 4 [12] : CGST@2.5 - Purchase A/c ; CGST@2.5 - Sales A/c ; CGST@9 - Purchase A/c ; CGST@9 - Sales A/c ; SGST@2.5 - Purchase A/c ; SGST@2.5 - Sales A/c ; SGST@9 - Purchase A/c ; SGST@9 - Sales A/c ; VAT - CreditClaimedAgainstPurchase A/c ; VAT - Purchase A/c ; VAT - Sales A/c ; VAT 5.5 - Sales A/c
+Indirect Expenses sel=Row 5 [1] : Discount A/c (SHOP)
+Indirect Incomes sel=Row 6 [2] : CcCommissionCollection (SHOP) ; FcCommissionCollection (SHOP)
+Purchase Accounts sel=Row 7 [1] : Purchase A/c
+Sales Accounts sel=Row 8 [1] : Sales A/c
+Sundry Creditors sel=Row 9 [2] : Allen Brothers Wholesalers[S-S00002] A/c ; Grocery Bazaar[S-S00001] A/c
+Sundry Debtors sel=Row 10 [2] : Mahesh Bhat[C-C00006] A/c ; Sindhura Gowda[C-C00003] A/c

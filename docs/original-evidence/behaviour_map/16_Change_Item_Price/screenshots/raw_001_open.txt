@@ -1,0 +1,7 @@
+WINDOW=Information
+CTRL|Window.8||en=en|L=813|T=540|W=293|H=35|
+CTRL|BUTTON|push|en=en|L=928|T=543|W=64|H=23|&OK
+CTRL|Window.8||en=en|L=813|T=497|W=293|H=43|
+CTRL|Window.8||en=en|L=855|T=497|W=251|H=43|
+CTRL|STATIC||en=en|L=860|T=506|W=221|H=13|There is no item to Change the Price.
+CTRL|Window.8||en=en|L=813|T=497|W=42|H=43|

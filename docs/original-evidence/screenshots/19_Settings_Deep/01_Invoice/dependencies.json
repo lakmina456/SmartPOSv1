@@ -1,0 +1,760 @@
+[
+    {
+        "Tab":  "Page1",
+        "Control":  "Show warning for negative stock",
+        "Before":  "ON",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "Show Measuring Unit Column",
+        "Before":  "ON",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "Show warning when sales price is less than purchase price",
+        "Before":  "ON",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "Show Item Description In Column",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "Show warning when item expiration date is earlier than today",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "Show MRP Column",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "Show Item Images in Main Invoice Screen",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "Always ask for quantity once item is added to the invoice",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "Always ask for price change once item is added to the invoice",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+                        "Mark price down by % by default"
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "Show Invoice Total Before Discount",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "Show Basic Amount While Billing",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "Add all quantity in invoice for total quantity",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "Allow Invoice OR Advance Booking with Zero Grand Total",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "Ask For Hold Note",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "Allow Advance Booking Document With Zero Booking Amount",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "Accept Search Code in Item Name",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "Accept Barcode in Item Name",
+        "Before":  "ON",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "Accept Alternative Barcode in Item Name",
+        "Before":  "ON",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "Show Returnable Amount PopUp",
+        "Before":  "ON",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "Warn when item not found on POS Main",
+        "Before":  "ON",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "Is Customer Mandatory",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+                        "[BUTTON@499,491]"
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "Use Customer Group Price",
+        "Before":  "ON",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "Is Use Finance Agency",
+        "Before":  "ON",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "Email Invoice to Customer",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "Always Send Email",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "SMS Invoice To Customer",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "Show Express Pay Button",
+        "Before":  "ON",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "Collect Credit Card and Food Coupon Commission Expense From Customer",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+                        "0"
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "Show Invoice Express Pay Warning",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "Print Invoice In Express Pay",
+        "Before":  "ON",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "Show Offer Details",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "Ask for payment mode in Express Pay",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "Show Hold Note Panel",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "Show Express Pay Returnable Amount PopUp",
+        "Before":  "ON",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "Show Dining Table Panel",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "Mark Table as Available On Invoice Complete",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page1",
+        "Control":  "Use Attachment in Sales Invoice",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page2",
+        "Control":  "Is Sales Executive Mandatory",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page2",
+        "Control":  "Show Invoice Item Level Sales Executive Panel",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+                        "Show Invoice Level Sales Executive Also"
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page2",
+        "Control":  "Ask For Invoice Delivery Information",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page2",
+        "Control":  "Print Token on Hold  Invoice",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page2",
+        "Control":  "Print Token for Removed Items",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page2",
+        "Control":  "Is item label Compulsory at the time of Sales Invoice and Sales Return.",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page2",
+        "Control":  "Allow to Scan or Search Item",
+        "Before":  "ON",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page2",
+        "Control":  "Offer Subsidy",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page2",
+        "Control":  "Use Only Manual Discount",
+        "Before":  "off",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  "Information: You have activated system defined offers.  In order to use manual discount, all system defined offers will have to be deactivated."
+    },
+    {
+        "Tab":  "Page2",
+        "Control":  "Use UPI Payment Mode",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page2",
+        "Control":  "Use Cash Register",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+                        "Open Cash Register when Printing Receipts"
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page2",
+        "Control":  "Show Denomination Detail in Cash Register Amount Details Window",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page2",
+        "Control":  "Cash Register Start is required to make Invoice",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page2",
+        "Control":  "Ask for denomination for cash payment at the time of invoice",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page2",
+        "Control":  "Do not apply Tax for out of Country",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page2",
+        "Control":  "Use M-Pesa Payment Mode",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page2",
+        "Control":  "Show HSN Code While Billing",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page3",
+        "Control":  "Use WhatsApp Message",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Page3",
+        "Control":  "Enable ZATCA E-Invoice Uploading",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "Customer Display Settings",
+        "Control":  "Enable Customer Facing Display",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+                        "Show Welcome Message",
+                        "Change Font",
+                        "Refresh Preview",
+                        "[Window.8@849,203]",
+                        "Welcome",
+                        "[Window.8@547,385]",
+                        "[Window.8@849,332]",
+                        "Welcome Message :",
+                        "Take Picture with Attached Camera",
+                        "[Window.8@849,203]",
+                        "[Window.8@849,226]",
+                        "Show Shop Information",
+                        "[EDIT@576,388]",
+                        "[SysTabControl32@339,178]",
+                        "[Window.8@849,226]",
+                        "Idle",
+                        "[Window.8@849,203]",
+                        "Text Color:"
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    }
+]

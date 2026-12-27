@@ -1,0 +1,20 @@
+TITLE=Access Rights
+TILE|Export Access Rights Template|Dis=False
+TILE|Reset and Import Access Rights Template|Dis=False
+TILE| Import  Access Rights Template |Dis=False
+TILE|Export Access Rights Data|Dis=False
+TILE|Import Access Rights Data|Dis=False
+TILE| Import and Add Access Rights Data|Dis=False
+BTN|->
+BTN|!
+BTN|Search
+BTN|DashBoard
+BTN|Go Back To Main Screen
+BTN|Backup Database
+BTN|Restore Database
+BTN|About Us
+BTN|1
+BTN|2
+BTN|3
+BTN|4
+EDITS|1

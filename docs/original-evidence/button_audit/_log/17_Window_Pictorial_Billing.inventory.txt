@@ -1,0 +1,22 @@
+﻿button|push|Search
+button|push|...
+button|push|...
+button|push|...
+button|push|Cancel Invoice F10
+button|push|Change Price F3
+button|push|Pick Held Invoice F7
+button|push|Hold Invoice F6
+button|push|Remove Item F4
+button|push|Change Quantity F2
+button|push|Keep this window open for next bill
+button|push|
+button|push|Save && Print Estimate (Alt F11)
+button|push|Estimate (F11)
+button|push|Pay Now (F8)
+button|push|Express Pay (F5)
+tile|tile|tsbShowHierarchyFilter
+tile|tile|Show Categories by level
+tile|tile|Sales Invoice
+tile|tile|Invoice Estimate
+tile|tile|Print Invoice As Token
+tile|tile|Sales Return

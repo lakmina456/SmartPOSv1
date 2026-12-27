@@ -1,0 +1,17 @@
+TITLE=Purchase Returns
+BUTTONS:
+!
+->
+1
+2
+3
+4
+About Us
+Backup Database
+DashBoard
+Go Back To Main Screen
+Restore Database
+Search
+Show In Date Range
+Show Only Draft
+NOTE=Show Only Draft; From/To dates; grid Business Location/PR#/Date/Created By/Name

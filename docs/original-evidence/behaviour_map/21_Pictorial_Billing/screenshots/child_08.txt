@@ -1,0 +1,7 @@
+CHILD=Information
+CTRL|Window.8||en=en|
+CTRL|BUTTON|push|en=en|&OK
+CTRL|Window.8||en=en|
+CTRL|Window.8||en=en|
+CTRL|STATIC||en=en|There is no item to Change the Price.
+CTRL|Window.8||en=en|

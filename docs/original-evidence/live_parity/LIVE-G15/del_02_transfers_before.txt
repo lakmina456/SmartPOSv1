@@ -1,0 +1,4 @@
+﻿Transfer Number|Status|Date|Creator|From Cash Register|To Cash Register|Reason To Reject|Note|Is Deletable|Start /End Cash Register
+Hyp-TD00003|Approved|26/12/2026 10:07 AM|HDAdmin|01 - Manager's Drawer|02 - Cashier|(null)|(null)|Yes|(null)
+Hyp-TD00002|Approved|26/12/2026 09:52 AM|HDAdmin|02 - Cashier|01 - Manager's Drawer|(null)|(null)|No|Started CashRegister
+Hyp-TD00001|Approved|06/04/2016 04:58 PM|HDAdmin|01 - Manager's Drawer|02 - Cashier|(null)|(null)|Yes|(null)

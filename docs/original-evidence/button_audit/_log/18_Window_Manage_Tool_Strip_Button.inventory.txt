@@ -1,0 +1,32 @@
+﻿button|push|Cancel
+button|push|...
+button|push|Accept (F8)
+button|push|Pick Message
+button|push|Accept && Print (F5)
+button|push|Change Price F3
+button[DISABLED]|push|Sales Tax Detail
+button|push|View Sales Invoice
+button|push|Show/Hide Taxes F11
+button|push|Change Quantity F2
+button|push|Remove Item F4
+button[DISABLED]|push|Send SMS
+button|push|Send email
+button|push|
+button|push|&Issue StoreCredit
+button|push|&Return Cash
+button[DISABLED]|push|Issue &GiftCard
+button[DISABLED]|push|Issue &Cheque
+button[DISABLED]|push|&BankTransfer
+button[DISABLED]|push|Save &Advance Amount
+button[DISABLED]|push|...
+button[DISABLED]|push|...
+button[DISABLED]|push|...
+button|push|By Item Name
+button|push|...
+button|push|...
+button[DISABLED]|push|Add All Items from Invoice
+button|push|Allow to Return Without Invoice
+button|push|...
+button|push|...
+tile|tile|Edit Sales Return Tax
+tile|tile|Change Sales Return Tax

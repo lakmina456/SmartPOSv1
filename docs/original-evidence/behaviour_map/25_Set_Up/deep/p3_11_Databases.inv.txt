@@ -1,0 +1,17 @@
+TITLE=Databases
+TILE|Switch to selected Database|Dis=False
+TILE|Switch to current Database|Dis=True
+TILE|Delete selected Database|Dis=False
+BTN|->
+BTN|!
+BTN|Search
+BTN|DashBoard
+BTN|Go Back To Main Screen
+BTN|Backup Database
+BTN|Restore Database
+BTN|About Us
+BTN|1
+BTN|2
+BTN|3
+BTN|4
+EDITS|1

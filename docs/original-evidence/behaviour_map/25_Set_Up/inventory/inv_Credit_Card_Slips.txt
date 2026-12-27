@@ -1,0 +1,15 @@
+TITLE=Credit Card Slips
+BUTTONS:
+!
+->
+1
+2
+3
+4
+About Us
+Backup Database
+DashBoard
+Go Back To Main Screen
+Restore Database
+Search
+NOTE=grid Card Holder Name/Approval Number/Bank Name/Date/Amount/Status; Total Records 5; toolbar Search/Print/Edit/Delete/Refresh/?

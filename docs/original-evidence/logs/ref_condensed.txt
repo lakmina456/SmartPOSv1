@@ -1,0 +1,2429 @@
+### Balance Sheet Financial Statement
+### Bank Reconciliation in HDPOS Smart
+1. From setup, go to Banks module or enter ‘Banks’ in the search field and click on search icon.
+2. Click on Bank Reconciliation button in ‘Bank Branch Manager’ window.
+3. Click on Create Bank Reconciliation button.
+4. Bank Reconciliation window appears :
+ Select the Company
+ Select the Bank Account Ledger you want to reconcile
+ Select ‘As on Date’ and click on view details: This populates all the transactions of
+the selected bank account as on date selected.
+ Selected bank account details such as Bank A/C closing balance, reconciled opening
+Note: The debit side of bank statement should be checked with the credit side of system bank account
+Note: Uncleared transactions will carry forwarded for next bank reconciliation.
+ Click on Save to complete bank reconciliation or Click on Save & Print to print Bank
+Note: Once you reconcile the bank statement, you are not allowed to Edit or Delete transactional
+### Clone or copy an existing sales Invoice
+1. Run HDPOS smart.
+2. From Main Invoice screen select Set-Up.
+3. From 1 st page of Set-Up select Sales Invoice.
+4. From ‘Manage Sales Invoice’ screen select the invoice which you want to Clone and click on ‘Clone Invoice’
+5. This will open the selected invoice in the Main Invoice screen.
+6. You can now make changes to the quantity/price or add/ remove any items as you would do in a normal
+7. Click on Express Pay (F5) to complete your sale.
+Note: The cloned invoice will be treated just like a new invoice and will have a new invoice number.
+### Customer Facing Display in  HDPOS Smart
+1. Go to settings.
+2. Select ‘Invoice’ from System settings.
+3. In Invoice Settings, select ‘Customer Display Settings’ tab, then check the box next to
+4. The first setting you'll see is the Welcome Message box. When your CDS is idle, text entered
+CDS - Welcome Screen (Idle) Setup
+Change Font Click to change the text font
+Text Color: Click to font color
+Click on button to add image to Customer
+5. Next, select ‘In Progress’ tab for Customer display screen organization for In Progress
+Note: You can either set customer display screen
+Click on button to add image to Customer
+6. Next, select ‘Complete’ tab for Customer display screen organization after the completion of
+CDS – Invoice Completion Screen Setup
+Change Font Click to change the text font
+Text Color: Click to font color
+Click on button to add image to Customer
+7. After customizing the customer display screen settings, click on Apply. You will be prompted
+to restart the application click on Yes to restart the application.
+### Define loyalty program on item collection
+1. Run HDPOS smart & click on Set-Up button
+2. Type Loyalty in search field and click on search icon
+3. From the search result, select Loyalty Points.
+4. If you are defining loyalty points settings for the first time, you will see the below
+message box. Click on Yes to continue.
+5. You will see the loyalty redemption settings screen as shown below. You can change the
+Click on Create button.
+6. You will see the following message. Click on Yes.
+7. This will bring the below screen of Add New Loyalty Settings. Or click on 'Add New
+selected loyalty setting inactive.
+Use for Item Collection: Select the item collection for which loyalty program is
+8. Loyalty Points Invoice Range: In this section define how the loyalty points should apply
+1.00 in Invoice amount= Conversion Factor * Loyalty Points
+Example 1: If you want to give 1 loyalty point on the selected item collection if invoice
+0.2 for invoice amount exceeding 5000.
+0.2
+9. Loyalty Point Flat Range: This is the additional points the customer will get,if the invoice
+10. Click on Save button.
+### Define primary and secondary measuring unit of an item
+1. Run HDPOS smart. Click on Set-Up button on the main invoice screen.
+2. From the 4 th page of Set-Up, click on Settings. Click on General.
+Select the secondary measuring unit that you want to use.
+Click on Apply.
+4. A Restart message will be shown to you as below. Click on Yes. The application will be restarted and you will see
+5. Go to Item Manager; de ne an item for which you want to have 2 measuring units check the checkbox ‘Has
+Unit’. Click on Update.
+Click on Add Receive Item Entry. Select the Item name.
+You will see the following screen. Enter the quantity you have received and click on OK.
+You will see the entered quantity values as shown below. Click on Save.
+7. Make a sales invoice for this item by selecting it.
+When it is selected you will see the following screen.
+Change the quantities as required and click on OK.
+You will see the invoice as shown below. Click on Pay Now.
+Enter the amount to be paid and click on Save.
+### Edit a sales invoice
+1. Run HDPOS smart.
+2. From Main Invoice screen select Set-Up.
+3. From 1st page of Set-Up select Sales Invoice.
+4. From ‘Manage Sales Invoice’ screen select the invoice you want to edit and click on ‘Edit Sales Invoice’
+5. The selected invoice will open in the “Main Invoice Screen” with all its existing details.
+6. You can now add or remove items, change the quantity, price or even change the customer name and click on
+7. Enter all the required details in Pay Now screen that opens and click on Save.
+### How can I make my first sales invoice in HDPOS smart
+application. Creation of invoice requires items to be created. You can also select customer and the
+Note: Please make sure you have items available for selection before creating invoice. Items would
+1. Run HDPOSsmart
+2. Select Items using item name or barcode
+3. Selected items get added to the invoice grid
+4. Add more items as required.
+5. Select Customer and Sales Executive
+6. Click on Pay Now (F8)
+7. Enter the amount received from the customer
+8. Click on Save Invoice (F8)
+Note: You can click on Save and Print Invoice (F5) if you also want to print the invoice.
+9. Click on Sales Invoice toolbar button to view the invoice created
+10. Check the invoice created
+### How can I view Customer Ledger
+1. Run HDPOS smart.
+2. From Main Invoice screen, select Set-Up.
+3. From 1st page of Set-Up select Customer.
+4. From Manage Customer screen that opens select the Customer and click on View Ledger option in tool
+5. You will see View Ledger screen with selected customer’s nancial transaction details (By default you will see
+the ledger balances for the current date, you can select the required date range and click on View Details
+### How can I view multiple Account Ledger
+1. Run HDPOS smart.
+2. From Main Invoice screen, select Set-Up.
+3. From 2nd page of Set-Up select Financial Accounts.
+5. From Manage Financial Accounts tool strip select Show Filters option (This will display an additional panel
+6. You can now select any of the Account Group to show you a list of accounts belonging to that group.
+7. Multi select the accounts for which you want to see the combined ledger by holding the Shift / Ctrl key and
+click on View Combined Ledger option from the toolstrip.
+selected accounts (you can also change the date range if required).
+### How do I Print My First Bill in HDPOS smart
+application. Creation of invoice requires items to be created. You can also select customer and the
+Note: Please make sure you have items available for selection before creating invoice. Although
+1. Run HDPOSsmart
+2. Select Items using item name or barcode
+3. Selected items get added to the invoice grid
+4. Add more items as required.
+5. Select Customer and Sales Executive
+6. Click on Pay Now (F8)
+7. Enter the amount received from the customer against relevant payment modes
+8. Click on Save and Print Invoice (F5)
+9. The invoice will be printed as shown below.
+### How do I apply sales tax on invoice level for In State and Out State sales
+1. Run HDPOS smart.
+2. Click on Set-Up.
+3. From 4th page of setup, click on Settings.
+4. Click on General.
+Note 1: In order to maintain separate tax for Out State (Inter-State) for each item, you need to turn ON Use India
+Note 2: GST tab will be available only when Use India GST setting is ON.
+5. From General settings window, click on GST.
+State for each Item’ check box and click on Apply button.
+7. This will ask you to restart HDPOS smart, Click on Yes.
+8. On application restart you will be additional elds (In State and Out State) as shown below.
+9. With Use Invoice Level Tax ON, HDPOS smart provides you the ability to change the sales tax on invoice level
+10. If the supply of goods or services is within the state, select In State radio button or if the supply of goods or
+service is Out of state select Out State radio button.
+11. In the Invoice Level Tax drop down menu select the tax that is applicable for the current invoice or click on the
+three dotted button and select the tax from the list and click on Apply To Complete Sales Invoice.
+Note:
+the radio button you selected on main invoice screen. 2) You are not allowed select the items/products without
+selecting the invoice level tax.
+12. Select the items/Products for sales invoice by selecting item name or by item barcode.
+13. Invoice level tax that you selected will now be applicable to all the items/products you add to the sales invoice.
+14. Select the customer for sales invoice. If you have speci ed the customer’s place of supply, HDPOS smart will
+Note 1: If you have not speci ed customer’s place of supply, you can select the place of supply from billing screen
+as required. Make sure you select the right place of supply as per the nature of supply.
+Note 2: If selected place of supply is di erent than business location’s place of supply, you will see the
+information as shown below. You can continue save invoice by clicking on Yes.
+### How do I create Employee User Name and Password
+1. Run HDPOS smart.
+2. From main screen, select Set-Up.
+3. From 1st page of Set-Up, select Employee.
+4. In Manage Employee screen, click on Add Employee button to create a new employee or Edit for an existing
+b. Click on Check ID to con rm if the selected user name is available or not.
+c. Click on Save or Update.
+7. You can login into HDPOS with this Employee’s User Name and Password also.
+### How do I record my Additional Expenses in HDPOS smart
+1. Run HDPOSsmart.
+2. From the Main screen select Setup.
+3. From the 2nd page of Setup select Financial Accounts.
+4. Click on Add Financial Account option from the tool strip.
+5. Enter the Account Name and Select the Account type and Account group as required (all other elds are
+optional) and click on Save.
+1. Run HDPOSsmart
+2. From the Main screen select Setup.
+3. From the 2nd page of Setup select FA Transaction.
+4. Click on Add Financial Transaction button in the tool strip.
+5. In the screen that opens enter the Transaction Amount and select the required Accounts to record the
+6. Click on Save to Save the transaction.
+### How to Convert Loyalty Points into Store Credit
+1. Run HDPOS smart & click on Set-Up button on the main screen.
+2. From 1st page of Set-Up, select Customer.
+3. From Manage Customer screen, Select the customer and Click on Redeem Loyalty Point button.
+4. This will bring the below screen of Redeem Loyalty Points.
+ Select Business Location: Select the business location to redeem loyalty points.
+ Customer Name: Select the Customer’s name whose loyalty points are to be converted into
+ Current Loyalty Points: This tells you current available loyalty points of the selected customer.
+5. Click on Convert button.
+6. To view this entry in store credit transaction, click on View Store Credit Transaction tool strip
+Notes:
+### How to Create Cash Register Sessions for your employee to manage their shift_
+7.84578 9 487468 46.
+### How to Create My own Financial Account_
+### How to Determine the Label Number of Missing Item
+1. Run HDPOS smart.
+2. Click on Set-Up.
+3. From the 3rd page of Set-Up, select Labels.
+4. Click on Missing Label Numbers toolbar button.
+5. Select company and item.
+7. Continue scanning labels for all the available physical stock of the selected item. All the scanned labels are
+8. Click on Show Missing Labels.
+i. Click on Mark Selected Label as Missing or Mark All Label As Missing toolbar buttons as required.
+ii. Click on Yes.
+### How to End Cash Register in HDPOS Smart
+Note: Master Cash Register is required to Start and End Cash Register, to learn how set Master
+1. Login to HDPOS Smart.
+2. Click End Cash Register button.
+3. You will be prompted to enter how much cash you have in your Cash Register.
+4. Enter the cash you have in the cash register.
+5. Enter a note for the Closing Cash Register in the Note field. A note is helpful for tracking
+6. Click on Save button to end the cash register. You will be prompted with success
+Note: A Cash Transfer document will be created with both the description you entered and the
+### How to Import items in Purchase Order
+1. Run HDPOS smart.
+2. From main screen click on Set-Up button.
+3. From 2nd Page of Set-Up click on Purchase order.
+4. From PO Manager screen click on Create PO tool strip button.
+a. Click on ‘Create Template for PO’ option from the tool strip.
+c. Click on OK.
+g. Click on ‘Import Items from Excel’ option from the tool strip.
+h. Select the le that you saved.
+j. Once you items get added you can now select the supplier and delivery location and save or Save and
+### How to Receive partial payment against pending invoices
+### How to Set reorder level for an item
+### How to Transfer money from one cash register to another
+### How to activate .NET 3.5 in Windows 7, Windows 8 and Windows 10
+1. Open Control Panel in your computer.
+2. Click on Programs.
+3. Click on Turn Windows features on or off.
+4. Check the .NET Framework 3.5 (includes .NET 2.0 and 3.0) checkbox.(In Windows 8, 8.1 and
+Note: In Windows 7, check the Microsoft .NET Framework 3.5.1 checkbox.
+5. Click on OK.
+6. Wait for Windows to complete the operation, as it downloads and installs .NET Framework
+3.5. If it asks you to connect to Windows Update to download required files, click on Yes.
+7. The required files will be downloaded and .NET 3.5 will be activated.
+### How to add Item HSN SAC code in HDPOSsmart
+1. Run HDPOS smart and click on Set-Up.
+2. From the 1st page of Set-Up click on Items.
+3. From Manage Items screen, click on Add Item. To update the existing items with HSN/SAC code
+click on Edit Item tool strip button from Manage Items.
+4. In the Add New Item screen enter the HSN/SAC code in HSN/SAC filed as shown below.
+5. The HSN/SAC code can be entered through excel sheet too.
+6. From the Manage item screen click on export item List to Excel.
+7. Save As screen will pop-up. Save the file in the preferred location. Click on Save.
+8. Success screen will pop-up if the file is successfully saved in the desired path. Click on OK.
+9. Enter the HSN code for the items/products in HSN column in Excel sheet and click on Save.
+10. In HDPOS smart, from the Mange Items screen Click on Upload Items.
+11. Warning screen will pop-up, asking if you want to back up your database.
+12. Import Data for Items screen will display click on 3 dotted button to select the file.
+13. Select the excel file and click on Open
+14. Click on Start Import.
+15. Validating Data screen will pop-up. It will validate if there are any error in the excel sheet.
+16. After validating it will show the Import pop-up screen for the successful completion. Click on
+### How to add Label Numbers for an Item without any Label Heading
+1. Run HDPOS smart.
+2. From Main Invoice Screen, select Set-up.
+3. From the 1st page of Set-Up, click on Items.
+4. Click on Add Item toolbar button.
+c. Click on Has Label check box.
+e. Click on Create.
+6. From the 3rd page of Set-Up, select Label.
+7. Click on Add Label toolbar button.
+d. Current Stock: This will display the current stock of the selected Item.
+e. Quantity: Enter the quantity for de ne the Label numbers and click on Change Quantity.
+f. Click on Create Label button.
+9. Enter the label numbers.
+10. Click on OK.
+11. You can see the labels that were added as below.
+### How to add Label Numbers for an item through excel in HDPOS smart
+1. Run HDPOS smart.
+2. From Main Invoice Screen, select Set-up.
+3. From the 3rd page of Set-Up, select Label.
+4. Click on Add Label toolbar button.
+d. Current Stock: This will display the current stock of the selected Item.
+f. Click on Create Excel Template.
+6. A template excel le will get created and a message box with the le’s location is displayed. Click on OK.
+Note: This template excel le will have columns for barcode of item along with label headings of that item.
+7. Enter Barcode and label numbers.
+8. Save and close the excel le.
+9. Click on Upload Label Numbers toolbar button.
+10. Select the le and click on Open.
+11. Click on Close.
+12. Click on OK to save the label numbers.
+### How to add Label numbers for an Item while making a GRN in HDPOS smart
+1. Run HDPOS smart and click on Set-Up button.
+2. From the 1st page of Set-Up, click on GRN.
+3. From GRN Manager screen, click on Add Simple GRN.
+4. Select the Label item (Item having ‘Has Label’ attribute ticked ON) and add Quantity.
+5. Click on Add Labels toolbar button, or press CTRL+L.
+6. Specify label numbers in the Add Item Label screen and click on Save.
+7. Repeat steps (4) to (6) to add more label items.
+8. Select Supplier and Warehouse and then click on Save.
+### How to add Loyalty Points Settings in HDPOS smart
+1. Run HDPOS smart & click on Set-Up button on the main screen.
+2. From 3rd page of Set-Up select Loyalty Points.
+3. If you are doing loyalty points settings for the rst time, you will see the below message box. Click on Yes.
+4. You will see the loyalty redemption settings screen as shown below. You can change the following values :
+e. Click on Create button.
+5. You will see the following message. Click on Yes.
+6. This will bring the below screen of Add New Loyalty Settings.
+c. Is Active: This option will be checked by default. Unchecking this will make the selected loyalty setting inactive.
+i. If the invoice amount is anything above 100 and less than 1000, then the
+ii. If the invoice amount is above 1000, then the customer will get loyalty points
+7. Click on Save button.
+### How to add a customer only by providing mobile number
+1. Run HDPOS smart.
+2. Enter few digits of the customer’s mobile number in customer eld on billing screen.
+3. You will see a message box as “Do you want to create customer with this Mobile Number?” .Click on Yes.
+A message box will be shown to you as below. Click on Yes.
+Click on Save.
+Note:
+Go to 4th page of Set-Up, click on Settings.
+Click on General Setting button and go to the tab of All Documents.
+Click on Apply.
+### How to add a purchase return entry
+1. Run HDPOS smart. From main screen click on Set-Up button.
+2. From 2nd page of Set-Up click on click on Purchase Return.
+3. From Purchase Return Manager screen click on Create Purchase Returns Details button.
+a. Select Business Location: Select the Business Location from which you want to create a Purchase Return. By
+Note: You can change the purchase return number and Date by double clicking on
+d. Select GRN: Select the GRN Number for which you want to make a return.
+i. After selecting the GRN, the Warehouse and Supplier details will be shown to you automatically.
+ii. You will also see Outstanding Balance of the Supplier.
+iii. Select the items that you want to return by scanning its Barcode or Selecting its name from Item Name eld
+iv. You can click on Add All Items button to add all items if you want to return every item in the selected GRN.
+You can change the quantity of item to the quantity how many you want to return by clicking on Change
+Click on Save button.
+5. You can see the Purchase Return Entry created as shown below.
+### How to add additional charges to the total pending amount payable to supplier
+1. Run HDPOS smart. From main screen, click on Set-Up.
+2. Go to Settings and select General Settings.
+3. From General Setting screen, click on All Documents tab. Under GRN section,
+1. Check this checkbox “Allow to Pay Additional Charges in GRN to Supplier”. Click on Apply
+1. Go to GRN module. Click on Add Simple GRN option in the tool strip.
+2. In Add Simple GRN screen:
+a. Select Items, Supplier and Warehouse as required.
+c. Select Apply to Supplier Payment checkbox.
+3. Click on Save button.
+4. Go to FA Transaction module, you will notice:
+### How to add additional images for an Item
+1. Run HDPOS smart.
+2. From Main Invoice screen, click on Set-Up.
+3. From 1st page of Set-Up select Items.
+4. From Items select the item for which you want to add additional images and click on Edit Item from Items
+Note: The Add Additional Image option will only be visible in the Edit Item screen.
+5. Edit Item screen will be opened. Click on Add Additional Image button above the item image.
+6. From the Additional Images screen, click on Add Additional Image for Item button.
+7. Browse Additional Image For item screen will be opened. Enter the name of the Image. Click on Add Image
+8. Browse for the image and select the image which you want to add. Click on Open.
+9. Image will be added. Click on Apply.
+10. To add more images, repeat Step 6, 7, 8 and 9.
+### How to add an employee in HDPOS smart
+1. Run HDPOS smart. Click on the Set-Up button in the main screen.
+2. Go to Employee module. From Manage Employee screen, Click on Add Employee button.
+General Details: Click on the general details tab and you can see the employee screen as shown below.
+User Fields: Click on the User Fields tab to see the user elds information. Here is the tutorial link for “How to
+Quali cation: Click on the quali cation tab to add employee’s education details.
+Click on Add Quali cation button to add all details. Click on Save button to save the details as shown below.
+Attachments: Click on Attachments tab to add any documents copies of your employee such as PAN Card or any
+Attachments can be added once you create an item. Select the employee and click on Edit Employee to add
+4. After adding all details click on Save button.
+### How to add an image to your existing Sales Invoice Report
+1. From the Main invoice screen Click on Setup.
+2. From the 1st page of Setup select Reports module.
+3. In the search text box enter the name of the invoice you want to edit and click on search. Example. sales
+4. Select the invoice you want to edit and rst make a clone as shown below.
+a. From Reports Menu select option Clone.
+5. Select the cloned report and click on Modify Report option from the tool strip.
+6. In the Modify Report screen that opens click on De ne Report Layout Butt
+8. Maximize the screen before you proceed with any editing.
+Selected Fields
+1. From Fixed Fields select Image.
+2. Drag and Drop Image to your Composite Header Section.
+3. Place it in the required position and resize it as required.
+4. Once the image is added go to properties section on the bottom right of your screen.
+5. You will notice a tab, Image (which is the properties of the image being added) .
+6. In the Image tab click on Image eld to bring up the Select Image File to use screen.
+7. Select the required image, click on Open. Re-adjust the size if required.
+8. Click on Save to save the report.
+9. To preview the report, double click on the report name, enter a sales invoice number and click on Preview.
+### How to add an item in HDPOS smart
+1. Run HDPOS smart.
+2. Click on Set-Up button.
+3. From the 1st page of setup, select Items.
+4. From Manage Items screen, click on Add Item button.
+5. Enter the Item details for creating the item.
+i. Barcode: Enter the barcode manually for the item by clicking on
+ii. Name: Enter the Name of the Item.
+iii. Name in Regional Language: If you intend to provide the name
+iv. Search Code: Enter the unique search code of the item if required,
+for selecting items easily.
+v. Category: Select the Category for the item.
+vi. Item Attributes: By default, The Is Active, Is Purchased and Need
+To Print Barcode Sticker attributes are selected.
+vii. Tax detail: A selection of the taxes paid while purchasing and
+a) Tax Paid While Purchasing: Select the purchase Tax.
+b) Tax Paid While Selling: Select the sales tax for the item.
+viii. Pricing: The pricing details of the item are to be entered in this
+a) Last Purchase Unit Price: Enter the purchase price of the
+b) Sales Price before Tax: This will be automatically updated
+c) Sales Price (My MRP): Enter the sales price of the item.
+d) MRP (Printed MRP): Enter the MRP of the item.
+ix. Packaging: Enter the packaging details of the item in this section.
+a) Purchase Measuring Unit: Select the measuring unit of the
+‘Qty’ is selected by default.
+b) Sales Measuring Unit: Select the measuring unit used for
+‘Qty’ is selected.
+c) 1 Purchase Unit is equal to: Enter the conversion factor for
+x. Opening stock: Enter the opening stock of the item being created,
+xi. Keywords: Enter the keywords for the item if required.
+xii. Item Description: Enter the item description if required.
+xiii. Item Image: Click on Add Image button on the top left corner of
+xiv. Preferred Supplier: Select the Supplier name for the item.
+6. Click on Create to create the item.
+### How to add an item with different purchase and sales measuring units
+1. Run HDPOS smart. Click on the Set-Up button in the main screen.
+2. Click on Items.
+3. From Items screen, click on Add Item button.
+5. In the Packaging section, enter the purchase measuring unit and sales measuring unit. Example :
+Note: When a conversion value is entered then stock purchased will always be converted to Sales Measuring Unit
+6. Enter the sales price of the item accordingly. In this example 1 Kg Corn Flakes Sales Price is 500. As you want to
+7. Click on Create.
+8. Go back to main screen and add this item to invoice.
+9. Click on Change Quantity button and change the quantity to required value. For Example, I changed to 500
+11. Click on Pay Now button to complete the sales invoice.
+12. Enter the amount to be paid and click on Save.
+### How to add attachment in GRN
+1. Run HDPOSsmart.
+2. From main screen click on Set-Up button.
+3. From 1st page of Set-Up click on GRN.
+5. Select any GRN in which you want to add attachment and click on Edit GRN button on tool strip.
+6. From Edit GRN screen click on Attachments button over there.
+7. In Manage Attachments screen click on Add Attachments button over there.
+8. You will get the screen of Select Attachment. You can select the attachment over there. Click on Open.
+9. You can see that attachment has been added on Manage Attachment screen.
+10. If you want to see that attachment le then double click on that attachment le or select that attachment and
+click on View attachment tool strip button.
+### How to add credit note received from supplier in HDPOS smart
+1. Run HDPOS smart. Click on Set-up button from Main Screen.
+2. Go to 5th Page, select Credit Notes icon. From Manage Supplier Credit Note click on Add button.
+3. In Add Supplier Credit Note window ll the required details:
+Business Location: You can select Business location by clicking 3 dotted buttons.
+Number: This is a running serial number that you maintain based on business location selected.
+Supplier: Select supplier for credit note.
+ Notes: You add notes for saving credit note if required.
+4. Click on Save.
+Note: When you add credit note for Supplier, Credit Note Account (SCN) is created against the selected supplier.
+### How to add customers in bulk using an excel file in HDPOS smart
+1. Run HDPOS smart. From the main invoice screen, click on Set-Up.
+2. From the 1st page, click on Customer.
+3. From Manage Customer screen, click on Upload Customers button.
+5. Click on Yes to take a back up of your database.
+Click on Save.
+b. A message will be shown to you as database back up gets completed. Click on OK.
+6. Import Data for Items screen will get opened. Click on button according to the version of excel you have in
+7. A message will be shown with the location of the excel le that gets created to enter details of customers. Click
+8. In the excel le that got opened, enter all details of customers for your business.
+10. Go back to HDPOS smart. In Import Data for Customers screen, select the saved excel le of items by
+clicking on beside Select File eld. Click on Start Import button.
+11. All details will be validated and a message will be shown to you. Click on OK.
+12. You can see all customer details are added into screen.
+### How to add item category
+1. Run HDPOS smart. Click on the Set-Up button from the Main screen.
+2. From the 2nd page of Set-Up, click on Category button.
+3. From Categories screen, click on Add Category button from the tool strip.
+4. You will see the following screen of Add New Category. Enter the required details.
+Note: By default this field is disabled. To enable this go to 4th page--> Settings--> General--> Click
+• Add Photo: Click on Add Photo. Select an image and click on Open.
+• Click on Create button.
+5. You can see the added category as shown below.
+### How to add item images
+1. Run HDPOS smart.
+2. Click on Set-up button from Main Screen.
+3. Click on Items button.
+4. From Items screen, click on Add Item button.
+5. In the Add New item screen, click on Add Image button to add an item image.
+6. Select Item Photo screen will appear as shown below. Select the image and click on Open button to add the
+and click on Create button to save the item with the image.
+### How to add license key for HDPOS smart
+1. Run HDPOS smart.
+2. You would see the registration screen as shown below.
+3. Click on the button I already have a key.
+4. Enter the license key Details in this box.(Email Address Associated with License Key and License Key)
+5. Click on Request Activation Code Button.
+6. You will see a message as shown below. Click on OK.
+7. Enter Activation Code and Click on Activate License.
+8. You will see below message and click on OK.
+9. You will see the login screen. Login with your id or HDAdmin.
+### How to add new Supplier quickly while creating GRN
+1. Run HDPOS smart.
+2. From main screen click on Set-Up button.
+3. From 1st page of Set-Up click on GRN.
+4. From GRN Manager screen click on Add Simple GRN tool strip button.
+Click on Save button.
+### How to add one or more Label headings for an Item
+1. Run HDPOS smart.
+2. Click on Set-up.
+3. From the 1st page of Set-Up, click on Items.
+4. Click on Add Item toolbar button.
+c. Click on Has Label check box. On checking, a Label Headings text box will be displayed beside it.
+f. Click on Create.
+Note: Once a Label Heading is added to an Item, label numbers can be added from Main screen of HDPOS
+6. From the 3rd page of Set-Up, select Label.
+7. Click on Add Label toolbar button.
+d. Current Stock: This will display the current stock of the selected Item.
+f. Click on Create Label button.
+10. Click on OK.
+11. You can see the labels that were added as below.
+### How to add opening balance in cash register
+1. From Main Screen click on Set-Up.
+2. From 2nd page of Set-Up, select Financial Accounting.
+3. Select Petty Cash Account of your business location and click on Edit Financial Account from Manage
+4. Enter the opening balance amount and click on the drop down next to the Opening Balance eld and
+select Db.
+5. Select the cash register in which you want to add opening balance and click on Update to record the
+a. Go to Cash Register from the 1st page of Set-Up. b.Select the cash register for which you have added
+c.Click on View Cash Register Transaction from Manage Cash Register tool strip.
+Note: Closing Balance of today’s date will be opening balance of next day.
+### How to add opening balance of loyalty points in HDPOS Smart
+1. Run HDPOS Smart, click Set-up on Main Screen.
+2. Go to 1st Page, select Customer Manager, and then click on Export Customer and save that le in a
+Note: To add Loyalty Opening Balance you need to do loyalty settings before exporting le. For this you can refer
+4. Import Customers in HDPOS Smart. Then Select File and click Start Import. This will import your Customer
+### How to add previous or opening balance for a Supplier
+1. Run HDPOS smart.
+2. From the Main Screen select Set-Up.
+3. From the 1st page of Set-Up, select Supplier.
+4. From Manage Supplier screen, Select Add Supplier (if you are defining new supplier)/Edit
+5. In Add New Supplier screen, enter the Supplier details as required. In the Financial Account section
+click on Change button next to Opening Balance.
+6. In the Manage Opening Balance Screen that pops up enter the opening Balance that you want to
+a. Click on the drop down next to the Opening Balance field and select Cr/ Db and click on
+b. Select Transaction Date & Time for Opening Balance.
+d. If you have any advance amount of that supplier, select Cr.
+select Cr.
+f. E.g. I have selected Db.
+g. Click on Save.
+7. In the Edit Supplier screen, you can see the added opening balance as shown below. Click on
+### How to add supplier place of supply in HDPOSsmart
+Note: You can specify your business location place of supply only if you have activated Use India GST
+To activate the GST settings go to –> Set-Up -> Settings -> select General --> check Use India GST.
+1. Run HDPOS smart.
+2. Click on Set-Up button from the main screen.
+3. From the 1st page of the Set-Up click on Suppliers.
+4. From the Manage Suppler screen, click on Add Supplier/Edit Supplier.
+5. From the Add New Supplier, fill the required details and click on 3 dotted button to add
+6. From the State Manager, select the state and click on OK.
+7. Here I have selected the Place of Supply as Karnataka.
+8. Click on Save.
+### How to apply a Price List for a customer Group
+1. Create a Customer Group. 2. Assign Customer to a Customer Group. 3. Enable Customer Group Price
+From the Main Invoice Screen select Setup.
+From the 3rd page of Setup select Customer Groups.
+From Manage Customer Group Tool Strip select Add button.
+ In the Add Customer Group screen enter a Group Name & click on Create.
+From set up go to Customer Manager.
+Click on Edit option from the tool strip.
+In the Edit Customer screen that opens go to Customer Group Section and select the Customer
+ Click on Update to Save the changes.
+From the 4th page of setup select Setting – Invoice setting.
+In Invoice Settings ensure that Customer Group Price Checkbox is checked and click on Apply.
+From the 3rd page of Setup select Manage Price list.
+Click on Add option from the tool strip.
+In Select Customer Group section select option Applicable Only For Selected Customer Group &
+select the customer group to which the price list will be applicable.
+Click on OK button to Create the Price List which will appear as below (Price list name to the left and list of
+add the new price list Sales price and MRP click on Add item price option from the tool strip.
+and MRP and click on OK.
+To use Price list associated to a customer group ensure that you rst select the customer name in
+the invoice screen so that prices get applied based on the customer group selected.
+Select the Customer not related to Regular Customer Price List then observe the price of item so that
+prices not applied based on that selected customer.
+Select the items required and notice that price re ecting is the price de ned in the price list.
+### How to apply discount on selected item when making GRN in HDPOS smart
+How to apply discount on selected item when making
+purchased. This tutorial will show us how to select multiple items at a time and apply a discount.
+1. Run HDPOS Smart, click on Set-Up from the main screen.
+2. From Set-Up screen, go to 1st page and click on GRN.
+3. From GRN Manager screen, click on Add Simple GRN.
+4. You will get a screen of New GRN.
+ Add items to New GRN screen. Select the Supplier and Warehouse.
+ Select the items for which you want to give a discount and click on Apply Discount
+Note: You can multi-select items not in a sequence by holding the Ctrl key
+5. This should bring up the Apply discount On Selected Items screen.
+Note: The Flat discount or discount percentage entered will get applied to each of the
+selected items.
+ Click on OK button.
+ You can also give a discount for items by clicking in the column Item Level Discount
+ You can see the 10% discount entered got applied to all the items selected.
+ Click on Save.
+### How to apply discount on total purchase without affecting your purchase price
+1. Run HDPOS smart.
+2. From main screen, click on Set-Up.
+3. From 4th page of Set-Up, click on Settings.
+4. From System Setting Screen, click on General.
+5. From General Setting screen,Go to All Documents tab. In GRN section ,
+Select checkbox Allow to add discount in GRN with No E ect on purchase price. (If this checkbox is
+selected you will see Discount Amount option in GRN screen).
+Click on Apply.
+1. From 1st page of GRN Manager, Click on Add Simple GRN button.
+2. In the New GRN screen that opens select items, Supplier and Warehouse as required.
+3. At the bottom of the screen you will see a Discount Amount eld which appears only if you have selected
+To give a discount percentage double click on Discount Amount eld.
+5. Click on Save to save your GRN.
+6. Saving you GRN will pass the below FA transaction in the back end where
+### How to apply salary rule to a employee
+1. Run HDPOS smart and click on Set-Up.
+2. Go to 1st page and select Employee. Click on Add Employee.
+3. Enter the details of the employee and click on De ne Employee Salary.
+4. De ne Salary screen will be displayed. Click on Modify Salary.
+5. Now in De ne Salary window enter the Gross Salary, select the Salary Rule and click on Apply Rule.
+6. You will see Salary Parts and Salary Deductions that are included in that Salary Rule. Click on Calculate
+7. Click on Apply to apply the salary the rule.
+Note: Here Basic Salary = Gross Salary – Salary Parts
+### How to assign Credit Limit to a Customer
+1. Run HDPOSsmart.
+2. From the Main Screen select Setup.
+3. Go to Customers Module.
+4. From ‘Manage Customer’ tool strip select ‘Add Customer’.
+5. In the Add Customer screen that opens enter the required details and go to the Credit Limit / FA
+6. Click on Save to save the Customer with the given credit limit.
+### How to assign a login to a cash register
+1. Run HDPOS smart. From main screen select Set-Up.
+2. From 1 st page of Set-Up, select Cash Register.
+3. From Manage Cash Register screen you will see all the cash registers that are created. Select the cash register
+and click on Edit Cash Register option from tool strip.
+From For Login checkbox, select the login which you to want to associate with login.
+Click on Update.
+Note: Once you associate an employee Login to a speci c Cash register the user will not be able to change his
+### How to assign item level sales employee commission for a sales invoice
+Run HDPOS smart. From the Main screen, select Set-Up.
+From the 1st page, click on Employee icon.
+Click on Add Button from Manage Employee tool strip.
+Percent box and click on Save.
+Note: The value in Commission Quick Position is used to create a position for this employee in the sales
+Go to 4th page. Click on Settings icon.
+From the System Settings screen, click on Invoice Settings button.
+ From the Invoice Settings screen,go to Page 2 tab, check the following check boxes from Sales
+i. Show Invoice Item Level Sales Executive Panel checkbox.
+ii. Show Invoice Level Sales Executive Also checkbox. When this checkbox
+iii.Click on Apply.
+1. In the Main Invoice Screen, select the items to sell.
+2. Select the rst item and select the employee name for that item. Select the employee name from the sales
+3. Select the second item and select the employee name for that item. Select the employee name from the sales
+4. Select the customer and click on Pay Now and complete the payment for invoice.
+1. From the rst page of Set-Up, click on Sales Invoice button.
+2. From the Manage Sales Invoice screen, select the sales invoice that is created above, and click on View Sales
+### How to assign preferred supplier to Items
+The steps to select preferred supplier for items are as shown below :
+1. Run HDPOS smart, and click on Set-Up.
+2. Click on Items.
+3. Select the item for which you intend to select the preferred supplier, and click on Edit Item.
+4. Select the Preferred Supplier for the item.
+5. Click on Update.
+1. From Items window, click on Bulk Update.
+2. Select the preferred supplier and check the preferred supplier checkbox.
+3. Click on Apply to selected item/Apply to all with search condition as required.
+### How to break an invoice item in HDPOS smart
+1. Run HDPOS Smart. Select Set-up from Main Screen.
+2. Go to 1 st Page, select Items icon from Set-up. Click on Add Item button from Manage Items.
+3. Enter the details of the Main item (e.g. Jewelry Box) and Select check box Has BOM. Click on BOM button.
+4. In BOM Management window, select item as BOM item and change the Quantity if required. Click on OK.
+5. Click on Create in Add New Item Window.
+6. Go to 1 st Page, select GRN icon from Set-up. Click on Add GRN button from GRN Manager.
+7. In ADD GRN Screen, select the Supplier, Main item (Jewelry Box) & enter the required Quantity and click on
+8. You can now go to the 1 st Page of Setup and select Manage Stock icon and see that the stock of the Jewelry
+9. Go to Main Screen. Select the Main Item i.e. Jewelry Box. Change Quantity by clicking F2 as per requirement.
+Click on Pay Now and create Invoice.
+10. You can go to the 1 st Page of Setup and select Manage Stock icon and see that the stock of the Jewelry Box
+11. If you don’t want a particular item (e.g. Earring) from the main item i.e. Jewelry Box, then click on Break
+Here uncheck the checkbox of Earring you don’t want in Jewelry Box. Click on OK.
+Price is also getting changed. It should be of individual item only. You change Quantity of the items by clicking F2.
+Click on Pay Now to create invoice for those items.
+14. You can now go to the 1 st Page of Setup and select Manage Stock icon and see that the stock of the Jewelry
+### How to buy an item as a pack and sell it as a pack or individual piece- For Retail Store
+a) Define your main item (Pen – packet of 5) and mark item as Is Auto Make and Is Auto Break.
+b) Define Pen as a separate item so it can be sold individually.
+1. Run HDPOS smart.
+2. Go to Items module.
+3. Click on Add Item button.
+4. Enter the details of the Main item (eg. Reynolds Pen – packet of 5) and Select check box Is Auto
+5. Enter all other required details and click on create.
+6. Create another item Pen that can be sold individually. Ensure that you do not check the checkbox Is
+1. Go to Items module.
+2. Select the main item (Pen – packet of 5) that you created in previous steps and click on Edit option
+3. In the Edit Item Screen that opens click on BOM.
+4. In the BOM Management screen that opens select Pen as the BOM Item and enter the quantity as 5
+5. Click on OK to close the BOM Management screen.
+6. Click on Update to close the Edit Item Screen.
+1. Go to GRN module.
+2. Click on Add GRN button.
+3. In the New GRN Screen that opens, select the Supplier, Main item (Pen – packet of 5) & enter the
+4. You can now go to the 1st page of Setup and select Stock option & see that the stock of the Pen has
+1. In the main invoice screen, select the Main item (Item created in first step)
+2. Enter quantity as 1 and complete the sales invoice.
+Note: a. At this time the stock of the child items will reduce by quantity 5 as in the backend it will
+3. You can now go to the 1 st page of Setup and select Stock option & see that the stock of the Pen has
+1. In the main invoice screen, select pen.
+2. Enter quantity as 2 and click on Express pay
+Note: At this time the stock of pen will reduce by quantity 2 as we are selling 2 individual pens.
+### How to change BOM(raw material) quantity at the time of manual make
+### How to change currency and number format
+1. Run HDPOS smart.
+2. Click on Set-Up button.
+3. From the 4th page of setup, select Settings.
+4. Click on Currency.
+5. You will see the screen of Currency Setting.
+i. Number Format: Select the appropriate number format in this section, and enter the
+ii. Unit Price Format: Enter the number of decimal places for the unit price. The default
+iii. Currency: The currency symbol settings, you can choose a normal font or a specialized
+a) Currency symbol with Normal font: You can select custom symbols here. This
+b) Symbol Position: This determines the position of the currency symbol with
+respect to the amount. You can select either right or left.
+c) Currency symbol with specialized font: you can select a specialized font by
+clicking on the Change Font button. To use a new font, the font must first be
+6. Click on Apply.
+### How to change the logo in HDPOSsmart
+1. Run HDPOS smart and click on Set-Up button.
+2. From the 4th page of Set-Up, click on Settings button.
+3. Click on General setting.
+4. Now go to Application and click on Change Logo.
+5. Select the logo that you want to add.
+6. Click on Apply.
+7. Now go to the Main screen to view the changed Logo.
+### How to check Profit & Loss Financial Statement
+### How to check Trial Balance Financial Statement
+### How to check a Ledger Account Balance_
+### How to check raw material stock availability of an item
+1. Run HDPOS smart.
+2. Click on Set-Up button.
+3. Go to Make Plan module
+4. Click on Add New Make Plan button.
+• Select the Warehouse to check stock.
+• Select the item you want to make.
+• Current Stock of that item in the selected warehouse will be shown in Current Quantity.
+click on Enter.
+• Click on the Show Raw Stock Availability button.
+a. Current Quantity: This will show you the current stock in the selected warehouse.
+Purchase Price for Required Stock” radio button is clicked.
+Price for Short Stock” radio button is clicked.
+Note: Total Purchase Price should be zero if item have Required Quantity less than zero.
+### How to choose the correct field type for user fields
+1. Text: This holds text data in the form of strings (set of characters). This accepts all data such
+2. Numbers: This type of field accepts only positive numbers without decimal points (whole
+3. Fractional Numbers: This accepts positive fractional numbers.
+4. Date Time: Here, you can select any date from the calendar.
+5. Lookup Value: Lookup-values are predefined values. You can create a list of possible values
+for a custom-field of the type Lookup-value. Later, whenever a selection is to be made, a
+selection can be done from the available list of values.
+6. Checkbox: This creates a simple checkbox- a two states button which can be either checked
+7. Alternate Barcodes: The rules for the fields of this type are the same as that of Barcodes.
+### How to clear Other Pending Amount of a supplier_
+5.6&".&7))&7&8/99:*$%;8&9%$<*./8&9$()*(+&7-./("&78&.9$(*(+&=7:7(>$
+### How to clear supplier pending payments through our bank account or any other account
+1. Run HDPOS smart. Click on the Set-Up button on main screen.
+2. Select Pay Supplier from the 1st page of Set-Up.
+3. From Manage Payment to Supplier screen tool strip, click on Add button
+4. You will see the Make Payment to Supplier screen.
+a. Select the supplier whose payment you want to clear.
+c. Select the invoices which you want to clear.
+d. In the Payment Detail section click on Financial Account Tab.
+f. Select account name in Credit Financial Account (this will show you all the Financial
+Note: The Selected financial account will get a Credit and the Supplier account will get a debit
+g. Click on Save.
+### How to convert an existing Report to an Excel Report
+1. Run HDPOS smart.
+2. Click on Set-Up button in the Main Screen.
+3. Select Report option from the 1st page of Set-Up.
+4. Select a report that you want to see in excel (E.g. Let’s look for the report Item’s sales report
+and convert the same to excel)Select the 1st report Item Sales Report(Basic Value) and from the
+tool Strip Reports menu select Clone option (This is to make a copy of the report so the
+5. You should see a copy of the report as shown below. Select the same and click on Modify
+6. You will see Modify Report Screen. In this screen,
+ Enter hot key as Ctrl + E (For this you have to click on Ctrl and E buttons.)
+ Click on Define Report Layout button.
+7. This will bring up the Report Layout Designer Form where you need to click on Remove Layout
+ Click on Remove Layout will display a warning message as shown below. Click on Yes &
+click on Save in Report Layout Designer Form to save the changes.
+8. Click on Update in Modify Report screen.
+9. Press Ctrl + E to run the report or double click on the report name to run it.
+10. In the screen that opens select the date range and click on Preview Report button.
+11. You should see a report as shown below with a Save button. Click on Save to save the report in
+12. In the Save As dialog box that opens select the location to save the excel report.
+13. This will display a success message to confirm that the file has been saved and will open the report in
+### How to create FA Transaction Document in HDPOS smart_
+### How to create GRN against Purchase Order in HDPOS smart_
+### How to create GRN for different GST in HDPOS smart_
+### How to create GRN for which you are liable for reverse charge in HDPOS smart
+Note: Consult your CA or visit official GST portal to know more about Reverse Charges.
+1. Run HDPOS smart and click on Set-Up button.
+2. From 1st page of Set-Up, select GRN.
+3. From GRN Manager, click on Add Simple GRN.
+4. Select the items for purchase and check the checkbox “Liable For Reverse Charge”.
+5. You will see the below message.
+6. Click OK to continue.
+7. Enter your Received Paid qty/Weight, Purchase Price etc as required and click on Save.
+8. HDPOS smart provides you details of Liable For Reverse Charges via reports in the system. You can
+### How to create Stock Transfer Request_
+### How to create a Auto Batch item
+1. Run HDPOS smart. From main invoice screen, click on Set-Up.
+2. Go to Items module.
+3. From Item Manager screen, click on Add New Item button from the tool strip.
+4. From Add New Item screen, enter the item details as required.
+clicking on Define my own button. ( mandatory field)
+f. Tax Details: Select the taxes applicable for purchase and sales.
+5. Click on Create.
+### How to create a Make Plan document in HDPOS smart_
+### How to create a customer group and add customers in group
+### How to create a customer in HDPOS smart_
+### How to create a gift card and make an invoice for it_
+### How to create a manual batch item
+1. Run HDPOS smart. From main invoice screen, click on Set-Up.
+2. Go to Items module.
+3. From Item Manager screen, click on Add New Item button from the tool strip.
+4. From Add New Item screen, enter the item details as required.
+clicking on Define my own button. ( mandatory field)
+f. Tax Details: Select the taxes applicable for purchase and sales.
+5. Click on Create.
+### How to create a new Cash Register_
+### How to create a pending invoice for a customer_
+### How to create a simple GRN (Purchase Entry) in HDPOS smart_
+### How to create a weighing scale item in HDPOS smart
+1. Create an item that needs to be weighed.
+2. Setup weighing scale interface.
+3. Use the item for billing.
+1. Run HDPOS smart.
+2. Click on Set-Up button.
+3. From the first page of Set-Up, click on Items.
+4. Click on Add Item button.
+5. Enter the item details and check ‘Weighing Scale Used while selling’ checkbox. Click on Create.
+Step 2: Setup the weighing scale interface.
+1. From the 4th page of Set-Up, click on Settings.
+2. From System Setting screen, click on Weighing Scale.
+3. Check Weighing Scale used while selling checkbox.
+4. Select the appropriate port for Serial Port, and enter the port setting details. Click on Apply.
+Note: Refer the weighing scale’s user manual for details on port settings.
+Step 3: Select the Item for Billing.
+1. Select the item for billing in the main invoice screen.
+2. In the Get Weight window that opens, the weight of the item is displayed along with its
+price. Click on Get Weight button to get the weight. Click on OK.
+3. Verify the quantity of the item that has been added to the invoice and continue billing.
+### How to create an item user field of look up type and define values for it_
+### How to create customer user fields_
+### How to create default India GST tax structure in HDPOS Smart_
+### How to create employee user fields_
+### How to create item quick collection in HDPOS smart_
+### How to create login group and assign functionality to it
+1. Run HDPOS smart. From the main screen, click on Set-Up.
+2. Go to Access Rights module.
+3. In the Login Groups section, right click on any blank space and select Create Login Group
+4. Enter a Name for the group and click on Save button to add the group.
+5. In the Logins section, all the logins of your employees along with default login (HDAdmin)will
+6. Select a login that you want to add to login group and drag it on to the login group name and drop
+7. Repeat Step 6 to add as many logins as you want to the login group. For e.g. I have created a
+8. Select a functionality which you want to add to login group. Drag it on to the login group and
+drop it. For Example, I have selected a functionality POS Main-Set-Up and assigned it to Sales
+9. The functionality will be added in the botton section of Access Rights window and by default the
+10. Right click here and you will see 2 options
+### How to customize Sales Invoice report to show Terms and Conditions in HDPOS smart
+1. Run HDPOS smart.
+2. From main screen, click on Set-Up
+3. From the 1st page of Set-Up, click on Business Location module. Select business location and
+then click on Edit Business Location toolstrip.
+4. In Edit Business Location window, enter the Terms and Conditions of your business location
+and click on Update button.
+Note: Do not press Enter key while entering Terms and Condition details as this will create space
+1. From 1st page of Set-Up, click on Reports module.
+2. Select Sales Invoice group and select the report and click on Modify Report toolstrip button.
+3. You will see Modify Report window as shown below. You will see SalesInvoice as an object
+4. Click on + beside Sales Invoice object. This will expand and show you various fields that are
+5. Now press Ctrl+F to search. Search for BusinessLocation and click on Find Next button.
+6. Now again click on + beside Business Location and expand it.
+7. Now search for TermandCondition by pressing Ctrl+F.
+8. Select the TermandCondition field, drag and drop it on Select Columns present on the right
+section as shown below. You will see the field in Select Columns section once you drop it.
+Now click on Define Report Layout button to set the position of this field in the report
+9. This will take you to Report Layout Designer Form as shown below. On the left section you
+10. Click on the message field from composite footer and press down arrow key to move the
+11. Click on Plain Text option from Fixed Fields section on the right side of the window. Select
+12. Now double click on Plain Text from composite footer and rename it to Terms and
+Conditions. This is just a hard-coded text that is to be displayed in the report. Click on OK
+13. Search for TermAndCondition field from Selected Fields section on the right side of the
+window. Select that field, drag and drop it in composite footer next to the hard-coded text.
+14. Next step is to align the fields added according to the layout. Select TermAndCondition field
+first, press Ctrl key and then select any of the field available in Composite Header.
+15. Now right click on the field selected in composite header and then select Align Right.
+16. This will align the position of the field towards the right side.
+17. Similarly select hard-coded text first and then select any of the field available on the left side
+18. Now right click on the field selected in composite footer and then select Align Left.
+19. Now the two fields are positioned in left and right. Now select TermAndCondition field and
+Note: Do not change the size of the field from right side as it is already aligned right.
+20. Adjust the field size according to the data length that is entered in Terms and Conditions. If
+21. Next step is to align the text position. Select TermAndCondition field and then click on Align
+option from Text Element under Properties section. Select Left, this will make your data to
+22. Select the same field again and then click on VAlign (Vertical Align) option from Text
+Element under Properties section. Select Top, this will make your data to start from top left
+23. Once the fields are aligned correctly, click on Save button to save the changes.
+24. Click on Update button.
+25. Now click on Run toolstrip button.
+26. Select the sales invoice number, printer and then click on Preview report button.
+27. You will see Terms and Conditions being shown in footer as per the alignment in the layout.
+### How to define BOM(Bill of Material) for an item_
+### How to define Graph in HDPOS Smart_
+### How to define In State Out State Tax for Sales and Purchase at Item level in HDPOSsmart
+1. Run HDPOS smart.
+2. Click on Set-up button from Main Screen.
+3. From 4th page of Set-Up, click on Settings.
+4. Click on General.
+Note1: In order to maintain separate tax for Out State (Inter-State) for each item, you need
+Note2: GST tab will be available only when Use India GST setting is ON.
+5. From General settings window, click on GST.
+6. In Invoice Tax section of GST tab, check ‘Use Invoice Level Tax’ and ‘Maintain separate Tax
+for out of State for each Item’ check box and click on Apply button.
+7. You will be asked to restart the application for the settings to get applied. Click on Yes.
+1. Once the application is restarted, click on Set-Up button.
+2. From the 1st page of Set-Up, go-to Items and click on Add Item tool strip button as shown
+3. In Add New Item window, enter the required details. Click on Specify Out of State Tax
+4. Click on the 3 dotted button to select out state tax for your purchases and sales. The Tax
+5. Once the taxes are selected, click on OK button.
+6. Click on Create button the save the Item details.
+### How to define an offer - Free Item on Invoice Amount
+### How to define an offer that gives discount on category_
+### How to define an offer- Discount on Invoice Amount
+1. Run HDPOS smart. Click on Set-up button from Main Screen.
+2. Go to 3rd Page. Click on Offers. From Offer Manager window, click on Add New Offer
+3. In Add New Offer window enter the required details.
+ Offer Type: Select the offer type Discount on Invoice Amount from available offer
+ Select Offer Start Date and End Date.
+enabled. Select the days for which you want to apply offer by checking the
+checkboxes. You can also select the time period during which the offer will be
+ Under Select Business Location section: You can select all business locations or
+i. To select all business locations, mark the radio button “Applicable to all
+ii. To select some of the business locations, mark the radio button “Applicable
+Only for Selected Business Locations”. Then check the Business Location
+ Under Select Customer Groups section: You can select all customer groups or some
+i. To select all customer groups, mark the radio button “Applicable to all
+ii. To select some of the customer group, mark the radio button “Applicable
+Only for Selected Customer Groups”. Then check the customer group name
+iii. To select customer collections, mark the radio button “Applicable Only for
+Selected Customer Collections”. Then check the customer collection name
+ Enter the Invoice Amount of what you want to apply offer, and accordingly select
+ Click on Save.
+4. You can see the offer created as shown below.
+### How to define collections for customers_
+### How to define free item offer using Item collections in HDPOS smart
+1. Run HDPOS smart.
+2. Click on Set-up button from Main Screen.
+3. Go to 3rd Page, click on Offers icon. From Offer Manager window, click on Add New Offer
+4. Add New Offer window will open and you need to fill required details.
+ Offer Type: Select ‘Discount on Collection Item’.
+of the week. When you check this checkbox, Repeated Days box is enabled. Select
+select the time period during which the offer will be applied.
+ Select Business Location for which you want to set this offer.
+ Select Customer Group for which you want to set this offer.
+ Item Collection: Select the item collection for which you want this offer.
+ Select radio button Apply On Quantity. Enter number of Items in Item quantity
+5. Click on Save.
+Note: In this type of offer, always the free item(s) will be considered as the lowest sales price item(s)
+### How to define label numbers of your choice in HDPOS smart
+1. Run HDPOS smart.
+2. From Main Invoice Screen, select Set-up.
+3. From the 3rd page of Set-Up, select Label.
+4. Click on Add Label toolbar button
+5. Select the item and number of labels to be created.
+d. Current Stock: This will display the current stock of the selected Item.
+e. Quantity: Enter the quantity for define the Label numbers and click on Change
+f. Click on Create Label button.
+6. Enter label numbers using one or more of the following methods
+b. Suggest Label Number : Clicking on this button will suggest a label number based
+c. Copy Same : Enter a number and click on this button to copy the same to all the
+d. Auto Increment : Enter a number and click on this button to fill the subsequent
+For e.g. if you enter ‘00A6441’ and click on this button, the next row will have
+i. Click the button
+ii. Enter the length, or the number of digits of the label number.
+iii. Click on OK
+7. Click on OK
+8. The labels created are displayed in Manage Labels window
+### How to define offer - Buy X get Y Free
+1. Run HDPOS smart. Click on Set-up button from Main Screen.
+2. Go to 3rd Page. Click on O ers. From O er Manager window, click on Add New O er button.
+O er Type: Select the o er type Buy X get Y Free from available o er types.
+Select O er Start Date and End Date.
+week. When you check this checkbox, Repeated Days box is enabled. Select the days for which you want
+to apply o er by checking the check-boxes. You can also select the time period during which the o er will
+Under Select Business Location section: You can select all business locations or some business locations
+i. To select all business locations, mark the radio button “Applicable to all
+ii. To select some of the business locations, mark the radio button “Applicable
+Only for Selected Business Locations”. Then check the Business Location
+Under Select Customer Groups section: You can select all customer groups or some customer groups
+i. To select all customer groups, mark the radio button “Applicable to all
+ii. To select some of the customer group, mark the radio button “Applicable
+Only for Selected Customer Groups”. Then check the customer group name
+iii. To select customer collections, mark the radio button “Applicable Only for
+Selected Customer Collections”. Then check the customer collection name
+Select item as Buy Item which customer is going to purchase. Enter the Item Quantity. Select free item
+Click on Save.
+4. You can see the o er created as shown below.
+### How to define offer on item collections
+1. Run HDPOS smart.
+2. Click on Set-up button from Main Screen.
+3. Go to 3rd Page, click on O ers icon. From O er Manager window, click on Add New O er button.
+O er Type: Select ‘Discount On Collection Item’.
+you check this checkbox, Repeated Days box is enabled. Select the days for which you want to apply o er
+by checking the check-boxes. You can also select the time period during which the o er will be applied.
+Select Business Location for which you want to set this o er.
+Select Customer Group for which you want to set this o er.
+Item Collection: Select the item collection for which you want this o er.
+Select radio button Apply On Quantity if you want to apply o er according to quantity. You can give
+Select radio button Apply On Amount if you want to apply o er according to total invoice amount. You
+5. Click on Save.
+### How to define salary deductions in HDPOSsmart
+1. Run HDPOS smart and Click on Set-Up button.
+2. Go to 5th page and click on Salary Rules.
+3. Click on Create new button.
+4. Add New Salary Rule screen will be displayed. Enter the salary rule.
+5. In the Add New Salary Rule screen select Salary Deductions and Click on Add Salary
+6. Click on the 3 dotted button besides Salary Deduction Name.
+7. From Manage Salary Deduction Definition screen, click on Add Salary Deduction Definition.
+8. Add New Salary Deduction Definition screen will be displayed, click on 3 dotted button
+9. Click on Add Salary Deduction .Enter the deduction name in Add Salary Deductions screen
+and click on OK.
+10. Similarly enter other salary deductions.
+11. Manage Salary Deductions; screen displays all deductions names that you have defined.
+Select the salary deduction name to set the deduction rule and click on OK.
+12. Select the Salary Deduction Printable Name.
+13. In Add New Salary Deduction Definition enter all the details and click on Create.
+Note: If you not specified the maximum calculation base to calculate the
+ Employee Payable A/c: Select Employee Payable A/c as required.
+parts. Click on to create subparts.
+ Employer Payable A/c: Select employer Payable A/c.
+ Employer Expense A/c: Select the employer expense A/c.
+month. Unchecking the checkbox, you can select the month for which deduction
+ Rounding Type: Select the rounding option and enter the value in Round Amount to
+14. Similarly define other deduction rules.
+15. From Manage Salary deduction definition, select the deduction name to associate with
+salary rule and click on OK.
+16. This will display the employee and employer’s contribution details as shown below. Enter
+17. To add other deductions to the salary rule, click on Add Salary Deduction and select the
+### How to define tax structure on MRP
+1. Run HDPOS smart. From main invoice screen, click on Set-Up.
+2. From 4th page, click on Settings. Click on General.
+3. In General Settings screen, click on the Advance Functionalities tab.
+4. From Advance Functionalities section, check the Support Advance Tax Structure checkbox.
+5. Click on Apply.
+6. Go to 3rd page. Click on Tax Management.
+7. From Tax Management screen, click on Add Tax to add all taxes that will be applied to item.
+b. Click on Add.
+8. With Tax Structure you can de ne a combination of simple taxes that are applied on item. These simple taxes
+9. From the 4th page, click on Tax Structure.
+10. From Tax Structures screen that got opened, click on Add Tax Structure tool strip button.
+12. Click on Add Tax Structure Element button. You will see the Tax Structure Element Detail screen.
+a. Select the tax that you want to apply from Select Tax eld.
+b. The selected tax’s percentage value will be displayed in Tax Value eld.
+d. So the tax gets calculated as Z x VAT 5.5%= Z x 5.5/100 which is copied to B. Click on OK.
+14. Click on Add Tax Structure Element and select another tax that should be applied.
+a. Select the Tax that you want to apply.
+i. If you enter Z, the selected tax will be applied on MRP of an item.
+ii. If you enter B, the selected tax will be applied on B = MRP + VAT 5.5% amount on Z.
+iii. If you enter Z+B, the selected tax will be applied on Z (MRP) + B (MRP + VAT 5.5% amount on Z).
+c. Here I have entered Z in Calculation Base eld which means, the selected tax [VAT 14%] gets applied on the
+15. You can repeat the above step (step-14) to create tax structure elements if you want add more taxes. After
+entering all tax elements, click on save.
+16. You can see from the following screen that I have added 2 taxes that are getting applied on MRP of the item.
+17. From 1st page, click on Items. Click on Add Item or Edit Item. In the Tax Details Section, select the tax
+Note: When you select this tax structure for sales tax, you can either enter MRP or sales price before tax.
+### How to define tax structure using Basic Price after discount
+1. Run HDPOS smart. From main invoice screen, click on Set-Up.
+2. From 4th page, click on Settings. Click on General.
+3. In General Settings screen, click on the Advance Functionalities tab.
+4. From Advance Functionalities section, check the Support Advance Tax Structure checkbox.
+5. Click on Apply.
+6. Go to 3rd page. Click on Tax Management.
+7. From Tax Management screen, click on Add Tax to add all taxes that will be applied to item.
+b. Click on Add.
+8. With Tax Structure you can de ne a combination of simple taxes that are applied on item. These simple taxes
+9. From the 4th page, click on Tax Structure.
+10. From Tax Structures screen that got opened, click on Add Tax Structure tool strip button.
+12. Click on Add Tax Structure Element button. You will see the Tax Structure Element Detail screen.
+a. Select the tax that you want to apply from Select Tax eld.
+b. The selected tax’s percentage value will be displayed in Tax Value eld.
+d. So the tax gets calculated as A x VAT 5.5%= A x 5.5/100 which is copied to B. Click on OK.
+14. Click on Add Tax Structure Element and select another tax that should be applied.
+a. Select the Tax that you want to apply.
+i. If you enter A, the selected tax will be applied on Basic Price after Discount of an item.
+ii. If you enter B, the selected tax will be applied on A = Basic Price after Discount + VAT 5.5% amount on A.
+iii. If you enter A+B, the selected tax will be applied on A (Basic Price after Discount) + B (Basic Price after
+c. Here I have entered A in calculation Base eld which means, the selected tax [VAT 14%] gets applied on the
+15. You can repeat the above step (step-14) to create tax structure elements if you want add more taxes. After
+entering all tax elements, click on save.
+16. You can see from the following screen that I have added 2 taxes that are getting applied on Basic Price after
+17. From 1st page, click on Items. Click on Add Item or Edit Item. In the Tax Details Section, select the tax
+18. Go back to main screen, select the items for invoice.
+c. Click on Express Pay or Pay Now to enter the payment details.
+19. Click on Save Invoice button to complete the sales invoice.
+### How to define tax structure using Basic Price before discount
+1. Run HDPOS smart. From main invoice screen, click on Set-Up.
+2. From 4th page, click on Settings. Click on General.
+3. In General Settings screen, click on the Advance Functionalities tab.
+4. From Advance Functionalities section, check the Support Advance Tax Structure checkbox.
+5. Click on Apply.
+6. Go to 3rd page. Click on Tax Management.
+7. From Tax Management screen, click on Add Tax to add all taxes that will be applied to item.
+b. Click on Add.
+8. With Tax Structure you can de ne a combination of simple taxes that are applied on item. These simple taxes
+9. From the 4th page, click on Tax Structure.
+10. From Tax Structures screen that got opened, click on Add Tax Structure tool strip button.
+12. Click on Add Tax Structure Element button. You will see the Add Tax Structure Element Detail screen.
+a. Select the tax that you want to apply from Select Tax eld.
+b. The selected tax’s percentage value will be displayed in Tax Value eld.
+d. So the tax gets calculated as Y x VAT 5.5%= Y x 5.5/100 which is copied to B. Click on OK.
+14. Click on Add Tax Structure Element and select another tax that should be applied.
+a. Select the Tax that you want to apply.
+If you enter Y, the selected tax will be applied on Basic Price before Discount of an item.
+If you enter B, the selected tax will be applied on Y = Basic Price before Discount + VAT 5.5% amount
+If you enter Y+B, the selected tax will be applied on Y (Basic Price before Discount) +B (Basic Price
+c. Here I have entered Y in calculation Base eld which means, the selected tax [VAT 14%] gets applied on the
+15. You can repeat the above step (step-14) to create tax structure elements if you want add more taxes. After
+entering all tax elements, click on save.
+16. You can see from the following screen that I have added 2 taxes that are getting applied on Basic Price
+17. From 1st page, click on Items. Click on Add Item or Edit Item. In the Tax Details Section, select the tax
+Note: When you select this tax structure for sales tax, you will only be able to enter sales price before tax.
+### How to define the offer - Discount on Item
+1. Run HDPOS smart. Click on the Set-Up button in the main screen.
+2. From the Set-Up screen, go to 3rd page. Click on O er.
+3. You will see O er Manager screen. Click on Add New O er button from the tool strip.
+a. Select the o er type as ‘Discount on Item’.
+b. Select the o er Start Date and End Date.
+When you check this checkbox, Repeated Days box is enabled. Select the days for which you want to apply o er
+by checking the checkboxes. You can also select the time period during which the o er will be applied.
+e. Under Select Business Location section: You can select all business locations or some business locations
+i. To select all business locations, mark the radio button “Applicable to all
+ii. To select some of the business locations, mark the radio button “Applicable
+Only for Selected Business Locations”. Then check the Business Location
+f. Under Select Customer Groups section: You can select all customer groups or some customer groups for
+i. To select all customer groups, mark the radio button “Applicable to all
+ii. To select some of the business locations, mark the radio button “Applicable
+Only for Selected Customer Group”. Then check the Customer Group name
+iii. If Customer collections are de ned, then mark “Applicable Only for
+Selected Customer Collections”. Then check the Customer collection name for
+i. Select the item by entering its Barcode /Item Name/ Search Code. (Or)
+ii. If you want to add more items then click on create template to create an excel
+iv. Click on Import Items button to bring all the items to o er grid.
+i. Check “Repeat Discount on Quantity” checkbox if you want the o er to get
+ii. Select radio button “Apply Discount on Basic Price” if you want the o er
+iii. Select radio button “Apply Discount After Tax” if you want the o er
+i. Click on Save.
+the main invoice screen. Click on Pay Now.
+7. Enter the amount to be paid and click on Save Invoice button.
+### How to delete a held GRN in HDPOS smart
+1. Run HDPOS smart, click on Set-Up.
+2. From 1st page of Set-Up, click on GRN.
+3. Select the ‘Held’ status GRN.
+4. Click on Delete GRN toolbar button.
+5. You will see a message asking to confirm to delete the selected GRN. Click on Yes.
+6. An Information window will open asking if you want to delete the associated purchase return,
+click on Yes.
+7. An information message is displayed informing you about successful deletion of selected GRN.
+Click on OK.
+### How to do Financial Account Settings
+1. Run HDPOS smart. Click on the Set-Up button in the main screen.
+2. From Set-Up screen, go to 4th page. Click on Settings.
+3. From System Setting page, click on FA Settings button.
+Note: These settings will be applied to all business locations in your HDPOS smart which means whenever there
+is a sale or purchase the selected Purchase Account or Sales Account will get the required Debit or Credit.
+4. You will see the Financial Account Settings screen as shown below.
+6. If you want to change these default accounts:
+Click on the Change button beside the account name as shown below:
+You will see a Con rm message as shown below. Click on Yes.
+You will see Manage Financial Account screen. Select the account as required and click on OK.
+You will see the selected account here and click on OK.
+### How to do Offline Setting in HDPOS smart-CS(Client Server)
+1. Run HDPOSsmart client application
+2. Click on Additional Licenses toolbar button
+NOTE: If the button is not available in the toolbar, add the button manually. You can click
+3. Enter the ‘HDPOS Synchronization Service’ key and click on Apply
+4. Click on OK
+5. Close the window, and restart the application
+6. Four new toolbar buttons will be added upon restarting.
+a. Sync data to Server : Clicking on this button will perform a ‘sync’ operation. Here,
+c. Work as Disconnected Client : Clicking on this button will perform a sync and then
+d. Reset local data and Switch to Disconnected Mode : Clicking on this button will
+7. Click on the Reset local data and switch to Disconnected Mode toolbar button to
+create a local database for the first time and go to disconnected mode.
+NOTE: Since clicking on the Reset local data and switch to Disconnected Mode
+8. Click on Yes
+9. Click on Yes again
+10. Wait while the data is synced and disconnected mode initialised
+11. The application is opened in Disconnected mode
+12. Click on Additional Licenses toolbar button
+13. Enter the HDPOS Synchronization Service key for the client, and click on Apply
+14. Click on OK
+15. Close the window and restart the application
+16. Three new toolbar buttons are added
+a. Sync data to Server : You can click on this button at any time to perform a ‘sync ‘
+b. Advance Disconnected Sync : Clicking this button will erase all the data created in
+c. Work as Online Client : Clicking on this button will perform a sync followed by
+17. Click on Work as Online Client toolbar button to go to online mode.
+### How to do Stock Correction in HDPOS smart
+1. Run HDPOS smart. From Main screen, click on Set-Up.
+2. From 1st page of Set-Up, click on Manage Stock.
+3. From Manage Stock screen, you can see all the stock of items in the all warehouses. Select a
+Warehouse for which you want to do stock correction, click on Stock Correction button.
+4. After clicking on Stock Correction button, you will see a message asking you if you want to
+correct the stock of selected item. Click on No.
+5. From the Stock Correction screen that opens, enter the required details.
+ Select Business Location: By default it will be the default business location name.
+ You can select the Item through Barcode/Item Name/Search Code.
+ Warehouse: The selected warehouse will be displayed here.
+ Stock Correction Warehouse: Select warehouse into which you want to move the
+ Change Quantity: You can change the quantity of actual stock by clicking on this
+ Remove Item: You can select any one item and click on this button to remove it
+ Click on Save.
+6. The Stock will be corrected to values as given in Actual Stock.
+### How to do Weighing Scale Barcode Sticker settings in HDPOS smart
+1. Run HDPOS smart.
+2. Click on Set-Up.
+3. Click on Settings from 4th page of Set-Up.
+4. From System Setting screen, click on General.
+5. In General Setting window, in Application tab, you will see ‘Weighing Scale Barcode Sticker
+b. Item Barcode Length: Select the length of the Item barcode from the dropdown. It can take
+c. Checksum Length: If your weighing scale uses a checksum, then select the appropriate value
+6. Under Presets section, you will see the option of selecting Phoenix Scales and EAN 13 format.
+1. Dept Code (Machine code): Indicates which machine or dept the barcode sticker was generated.
+2. Product Code (Actual Barcode): Actual Barcode of the item (5 or 6 digits) typically.
+3. Weight (without a decimal point): The weight of the item without the decimal point. The
+4. Checksum Digit (1 digit): This digit is generated based on EAN 13 encoding standards.
+“Weighing Scale used while selling” attributes. Click on Create button.
+you will see the Item gets added with desired weight as per the settings. Click on Pay Now.
+3) Enter the received amount and click on Save & Print Invoice.
+### How to do bulk edit of customers details
+1. Run HDPOS smart.
+2. Click on Set-Up button.
+3. From the rst page of setup, click on Customer.
+4. Select a customer and click on View Customer toolbar button.
+6. Click on Close.
+7. You can select multiple customers here by pressing Ctrl +Mouse left click or by searching with a condition. Click
+i. Apply Customer Group: Checking this checkbox will apply the value selected in Customer group section.
+ Customer group: Select the customer group value to be applied. The value selected is not saved unless
+ii. Apply Credit Limit: Checking this checkbox will save the changes done to credit limit
+iii. User elds section: You can provide desired values for all the user elds here. Checking the checkbox on the
+9. Apply changes by clicking on Apply to Selected or Apply to All Matching Condition.
+i. Apply To Selected: Changes are saved only for the selected customers.
+ii. Apply to all Matching Condition: Changes are applied to all the customers displayed in the grid.
+10. Verify that the changes have been applied to customers by opening the customer in View mode.
+### How to do bulk upload of employees in HDPOS smart
+1. Run HDPOS smart. Click on Set-Up.
+2. From 1st page, click on Employee.
+3. From Manage Employee screen, click on Upload Employee button.
+4. A warning message will be displayed as shown below. Click on Yes.
+Click on Save.
+b. A message will be shown to you as database back up gets completed. Click on OK.
+5. Import Data for Employees screen will get opened. Click on button according to the version of excel you
+6. A message will be shown with the location of the excel le that gets created to enter details of employees. Click
+7. In the excel le that got opened, enter all details of employees of your business.
+9. Go back to HDPOS smart. In Import Data for Employees screen, select the saved excel le of items by
+clicking on beside Select File eld. Click on Start Import button.
+10. All details will be validated and a message will be shown to you. Click on OK.
+11. You can see all employees details are added into screen.
+### How to do bulk upload of item’s reorder quantity
+1. Run HDPOS smart. Click on the Set-Up button in the main screen.
+2. From 2nd page of Set-up screen, click on Reorder Manager.
+3. You will see the Reorder Management screen with the Business Location and godown names on
+4. Select a business location and you will see all the items in your database in the right hand side.
+5. Click on Export Assign Reorder Quantity button.
+6. You will see a screen to save the excel file to where all items are exported. Save the file in a
+7. You will see the saved location of this excel file as shown below. Click on OK.
+8. The excel file will be opened for you to enter the values of reorder quantity. Fill up all the values
+selected. If no value is entered it will take zero as the minimum quantity.
+9. From Reorder Manager screen, click on Import Assign Reorder Quantity button. You will see a
+warning message asking you to take the database back up. Click on Yes.
+10. Save the database back up in a location.
+11. You will see the following success message. Click on OK.
+12. You will see the following Import Data for Reorder Level screen. Select the excel file where you
+entered the values for reorder quantity and click on Start Import.
+13. All the reorder level quantities will be uploaded into your HDPOS smart.
+14. Close this screen and you can see all the assigned reorder level quantities.
+### How to do data entry in HDPOS smart in Hindi language
+ The below screen will open with Microsoft Indic Language Input Tool displayed on it. Select
+ Click on Install Desktop Version.
+supported by the selected language.
+ Click on Install Now Button displayed in the above Screen to download the font and install
+ Double click on Marathi.exe file and follow the given instructions to install the font.
+Step-2: Select the Regional language in Control Panel – Regional and Language
+Once you have installed the font you will need to select the Regional Language in Control Panel –
+ Go to Start button in your Computer & click on Control Panel.
+ From the Control Panel options select Regional and Language Option.
+ In the Regional and Language Options screen that opens, go to Languages tab and
+select the Install files for complex script and right-to-left language (including Thai)
+languages section, click on Details button.
+ After clicking on Details button, you will see Text Services and Input Languages window
+ Select Advanced tab. From the Compatibility Configuration section, check the checkbox
+“Extend support of advanced text services to all programs”. Click on OK.
+ You will see the below message. Click on OK
+ Click on Apply button in Regional and Language option screen.
+Note: If your operating system is Windows XP you may be prompted for the Windows
+Step-3 – Select the Regional Language in which you want to type
+ Click on the language bar to view the different languages installed.
+ Select the Hindi language in which you want to type in.
+ From Set-Up go to Item Manager.
+ Click on add item option in the tool strip.
+ When entering the item name ensure Hindi language is selected and enter your item name.
+ Click on Create to save the item with the name in regional language
+### How to do excel upload of Suppliers into HDPOS smart
+1. Run HDPOS smart.
+2. From the main invoice screen, click on Set-Up.
+3. From 1st page of Set-Up, click on Supplier.
+4. From Manage Supplier screen, click on Upload Suppliers button.
+6. Click on Yes to take a back up of your database.
+Click on Save.
+7. A message will be shown to you as database back up gets completed. Click on OK.
+8. Click on No, You will get the screen of Import data for Suppliers.
+9. Click on Excel Template image button according to the version of Excel you have installed at your computer.
+11. Click on OK.
+12. In the excel le that got opened, enter all the details of Suppliers for your business.
+a) Mandatory Field in this excel le is First Name.
+b) If you don’t enter any Supplier Code, it will be generated automatically by the HDPOS.
+14. Go back to HDPOSsmart. In Import Data for Suppliers screen, select the saved excel le of items by
+clicking on 3 dotted button beside on Select File eld.
+15. Click on Start Import button.
+16. All details will be validated and a message will be shown to you. Click on OK.
+17. You can see all Supplier details have been added onto the screen.
+### How to do purchase return of many items with excel upload
+1. Run HDPOS smart. From the Main Invoice Screen, select Set-Up.
+2. From the 2nd page of Set-Up, select Purchase Return. From Purchase Return Manager screen click on
+b. Select the Warehouse in which items’ stock is there.
+c. Select the supplier.
+d. Click on Create Template button to create an excel template.
+was created. Click on OK.
+5. The excel template le will be opened with 3 columns in it- BARCODE, QUANTITY, RETURNFREEQUANTITY.
+6. Now go back to the purchase return details page and click “Upload Items” button. You will see Open dialog
+box, where you need to select the excel le that got created in above step. Click on Open button.
+7. All the items from excel le will be added into Purchase Return grid as shown below. Click on Save button.
+will show all pending GRN's and associated amount. Check the GRN that are pending and click on OK.
+9. Click on Save and you can see the Purchase Return Entry created as shown below.
+### How to do settings for pole display or customer display in HDPOS smart
+1. Run HDPOS smart. From the main screen, click on Set-Up button.
+2. From the Set-Up screen, go to 4th page. Click on Settings.
+3. From System Settings screen, click on Pole Display.
+4. You will see a screen of Pole Display Setting as shown below.
+ Serial Port: All serial ports in your computer are listed here. Select the port number in which the
+display devise is connected to the computer by clicking on the dropdown.
+5. When all settings are done, then the Pole Display screen looks like as given below. Click on Apply.
+### How to do stock correction through excel upload
+1. Run HDPOS smart. Click on Set-Up.
+2. From 1st page, click on Stock.
+3. From Manage Stock screen,
+a. Select the godown for which you want to do stock correction.
+b. Click on Stock Correction button.
+4. After clicking on Stock Correction button, you will see a message asking you if you want to correct
+the stock of selected item. Click on No.
+5. Stock Correction screen will be opened.
+a. Select the Stock Correction Godown.
+b. Click on Create Excel Template button.
+6. An excel file will be saved and it’s location will be shown to you in the following message box.
+7. Click on OK to open that excel file.
+8. Save this excel file and close it.
+9. From Stock Correction screen, click on Import Items button. Select the saved excel file as
+shown below, and click on Open.
+10. All items will be added with their actual stock and message will be shown to you as below. Click on
+11. You can see SYSTEM STOCK, ACTUAL STOCK and MISSING STOCK details from stock correction
+12. If you are sure with all items’ missing stock details, click on Save. You can see all items’ stock got
+### How to easily select the functionality to assign access rights
+To select the functionality easily in HDPOS smart, follow the steps below.
+1. Run HDPOS smart.
+2. You can select any functionality name to assign access rights in two ways :
+A. while holding down the Alt key, mouse right click on the functionality ( to copy functionality
+B. While holding down the Shift and Alt key, mouse right click on the functionality (to copy
+For Example: I have selected the Composite Sales Return button on the POS main screen.
+3. Now go to Access Rights module.
+4. In Manage Access Rights screen, under the functionality section, right click to create a functionality
+group. Enter a name for the group and click on Save.
+5. Select the group and right click on the mouse. You will see a menu as shown below. Click on Paste
+6. The functionality that you selected in Step2 will be copied here.
+### How to edit GRN in HDPOS smart
+1. Run HDPOS smart and click on Set-Up button.
+2. From 1st page of Set-Up, select GRN.
+3. From GRN Manager screen, click on Add Simple GRN.
+4. This will open New GRN window, add the items that you have received and ll all the required details. Click on
+5. From GRN Manager window, select the GRN entry which you want to edit i.e. GRN Entry with payment status
+as Pending. Click on the toolbar button of Complete Edit GRN.
+6. This will open Edit GRN window, you can make the required changes you want and click on Save.
+### How to edit a GRN
+1. Run HDPOS smart.
+2. From Main Invoice screen click on Set-Up.
+3. From 1st page of Set-Up select GRN.
+5. Edit a Cleared (Paid in CASH) GRN: As you can see from below image, I created a GRN that is paid in cash.
+Select the cleared GRN as shown below. Click on Edit GRN button.
+1. Add/ remove items.
+2. Edit the price and item quantity.
+3. Edit the date and time of GRN.
+4. Edit the supplier invoice date.
+Click on Save.
+6. Edit a Pending (NOT Paid in CASH) GRN: As you can see from below image, I created a GRN that is not paid
+Select the cleared GRN as shown below. Click on Edit GRN button.
+Click on Save.
+### How to edit purchase returns
+1. Run HDPOS smart and click on Set-Up button.
+2. Go to 2nd page of Set-Up and click on Purchase Return button to see a purchase return entry which you
+3. You can see the nancial transaction that is recorded for the above selected Purchase Return Entry is as shown
+4. Click on Purchase Return button.
+5. From the Purchase Return Manager screen, select the Purchase Return (that you want to edit) and convert
+it into draft by clicking on Covert to Draft button.
+Note: Purchase return editing is possible only when purchase return is saved as a draft. So if it’s not saved as
+6. When a purchase return entry is converted to draft; it will delete the original purchase return entry. You will see
+the following information box. Click on Yes.
+7. You will see a message as shown below. Click on OK.
+8. Now Click on Edit button to edit the existing purchase return.
+9. Clicking edit button will brings you on Purchase Return Details screen where you can edit details according
+to your requirement. Click on Save when you are done with the editing.
+### How to enter Subscription License key in HDPOS smart CS(Client Server)
+1. Once you have get the subscription, click on Enter License Key for HDPOS smart Client.
+2. Please enter your license key details window will open.
+3. Email Addess Associated with License Key: Enter the email address which is associated with
+4. License Key: enter the license key which will be sent to your email address once you have
+5. Request Activation Code: Click on Request Activation Code button to generate the OTP(one
+6. Send Activation Code by SMS: if you check this check box, the Activation code will the sent
+Note: HDPOS Client and HDPOS Server have to be first registered with the same email address that is
+7. After you have clicked Request Activation Code, you will see information box, click on OK.
+8. Activation Code: enter the Activation code received on your email.
+9. Activate license: click on Activate License button to activate your subscription license key.
+10. Success window will pop up, click on OK.
+11. Message window will open, your license key is activated successfully, click on OK.
+12. Registration window will be displayed for the HDPOS smart Server, enter the details and
+click on Register.
+13. Once clicked on Register, Email Registration Form will be displayed. Click on Cancel.
+14. Click on I already have a Key…
+15. Enter the Email address associated and the License Key for the server, (License Key for
+16. Click on Request Activation Code (it is an 6 digit OTP sent to your registered email address)
+17. After you have clicked Request Activation Code, you will see information box, click on OK.
+18. Enter the 6 digit Activation Code and click on Activate License.
+19. Your License Key has been activated, click on OK.
+### How to enter Subscription License key in HDPOS smart(SA)
+1. Once you have get the subscription, click on Enter license Key.
+2. Please enter your license key details window will open.
+3. Email Address Associated with License Key: Enter the email address which is associated
+4. License Key: enter the license key which will be sent to your email address once you have
+5. Request Activation Code: Click on Request Activation Code button to generate the OTP(one
+6. Send Activation Code by SMS: if you check this check box, the Activation code will the sent
+Note: HDPOS Stand alone has to be first registered with the same email address that is associated
+7. After you have clicked Request Activation Code, you will see information box, click on OK.
+8. Activation Code: enter the Activation code received on your phone by email or SMS.
+9. Activate license: click on Activate license to use your application HDPOSsmart.
+10. Success window will pop up, click on OK.
+11. Message window will open, your license key is activated successfully, click on OK.
+### How to enter license key for HDPOS smart.CS
+1. Run HDPOSsmart.
+2. You would see the Client Registration screen as shown below.
+3. Click on the button “I already have a key...”.
+4. Enter the license key that you have received and click on OK button.
+5. Click on OK button.
+6. In the Server Registration Required window, click on OK button.
+7. You would see the Server Registration screen as shown below.
+8. Click on the “I already have a key...” button
+9. Enter the license key that you have received and click on Ok button.
+### How to export a report from HDPOS smart
+1. Run HDPOS smart. Click on Set-Up button on main screen.
+2. Go to 1st page. Click on Reports.
+3. You will see the Manage Reports screen as shown below. Select a report you want to export and
+click on Export button on tool strip.
+4. You will see Browse for Folder screen. Select a folder in which you want to save the report. Click on
+5. You will see the following success message as the report got exported successfully.
+6. Go to the selected folder and see the report there.
+Note: When you export a report the report still remains in your HDPOS smart. Only a copy of report
+### How to generate a Purchase Order for stock below reorder level
+1. Run HDPOS smart. Click on Set-Up button on main screen.
+2. From 1st page of Set-Up, click on Manage Stock.
+5. Click on Generate PO or Generate PO for all Items buttons to generate purchase order.
+a. Generate PO will generate purchase order for selected item and
+6. Select Supplier for PO window is displayed.
+i. Select Business Location for creating purchase order.
+ii. Select supplier for creating PO.
+a. Last Supplier: The supplier from whom the item was purchased last time will be selected for PO generation. If
+c. No Supplier: No supplier for PO is selected, so that once all the items are added to the Purchase order
+window, you can select any of the suppliers manually, before saving.
+made for the item, and the supplier who had provided the item at the least price is selected for the item’s
+purchase order creation. On selecting this option, Consider purchases since date section is enabled, where
+you can provide a date, and only the purchases made since that date are considered for selecting the supplier.
+iii. Select the Delivery Location for the purchase order.
+iv. Click on OK.
+NOTE: When Last Supplier, Preferred Supplier, or Last least-price supplier is selected, the purchase order is
+automatically created. But when No Supplier is selected, the New Auto Generate General PO window is
+opened with all the selected items, where you have to select the supplier before saving.
+7. Go to Purchase Orders from 2nd page of Setup to view the purchase orders created.
+### How to generate salary statement in HDPOSsmart
+1. Run HDPOS smart and select Set-Up button.
+2. From Set-Up screen, Search for Salary statement from the search field and click on Search
+3. In the Manage Salary Statement Sheet, Select Business location for whose employees you
+want to create salary statement and Select Month then click on Create New Salary
+4. Create Salary Statement Sheet screen will load all employees’ list for the selected business
+5. In Create Salary Statement Sheet enter the worked days, Leaves (if used any). Click on
+Note: To view the complete salary calculations, double click on the Employee Name. This
+ Click on Close to back to Create Salary Statement Sheet.
+6. Click on Save in Create Salary Statement Sheet.
+7. Confirm FA Effect Screen will display asking for confirmation to apply FA effects with this
+salary sheet for payslip, click Yes to continue.
+Note: If any necessary Financial Accounts are not assigned, you will see the below error
+message. Click on Close to close the error message.
+Next you will see a Confirm message as shown below, click on Yes to select the salary
+From Manage Salary FA Settings, select the Business Location and other financial accounts
+as required. Click on OK to save the changes.
+statement in HDPOS smart, click on the below link
+8. You can see the salary statement of the employees for the selected month August in the
+### How to give access rights to employees in HDPOS smart
+1. Run HDPOS smart and click on Set-Up.
+2. From the 1st page of Set-Up, click Access Rights.
+3. In Manage Access Rights window all the Employee logins and the functionalities are listed.
+4. You can also import and export Access Rights:
+5. Select the functionality which you want to restrict to the employee and drag it over the
+employee login.(here I am restricting Access to Set-Up button to the employee)
+Note: You cannot restrict access of any functionality to HDAdmin login as it is a Super User.
+6. This will add the selected functionality to that employee login and it will be displayed at the
+7. Right click on the selected functionality and click on Do Not Allow Access (This will make
+8. Now when that employee logs into HDPOS smart with their user ID and password, they
+Note: When you set the access rights, the changes will only apply after you restart the application.
+### How to give sales commission to employee on total sales invoice amount that includes additional charges
+1. Run HDPOS smart. Click on Set-Up in the main screen.
+2. Go to 4th page, click on Settings.
+3. From System Settings screen, click on Invoice Settings.
+4. From Invoice Settings screen, click on Page 1 tab, under Payment Settings section, check the checkbox
+5. From Invoice Settings screen, click on Page 2 tab, under Sales Executive section, check the checkbox
+6. Click on Apply.
+7. Go back to main screen and add items for the invoice. Select the Sales Executive Name. Open in Edit
+Mode.Make sure sales commission percentage is de ned for the sales executive and click on Update.
+8. Click on Pay Now button.
+10. Enter the amount to be paid and click on Save Invoice.
+11. Click on Set-Up button and from 1st page, click on Sales Invoice.
+12. Select the sales invoice made above and click on View Invoice button.
+### How to go to help in HDPOS smart
+How to go to help documents in HDPOS smart?
+1. Click on the Help button at the top right corner of the window, or press F1
+2. The tutorials section of our website is displayed in your default browser
+3. Search for required tutorials/topic and click on it.
+4. The selected tutorials is opened
+### How to group icons in Set-Up window of HDPOS smart
+How to Group Icons in Set-Up Window of HDPOS smart?
+HDPOS smart allows you to group icons in Set-Up window for your convenience. You can group icons
+To group the icons in Setup window of HDPOS smart, please follow the steps given below:
+1. Run HDPOS smart.
+2. From main invoice screen click on Set-Up button.
+3. From the Setup window, click on Setup Button Reorder Manager button.
+4. In Setup Button Reorder Manager window, click on Grouping (Ctrl) Radio button on the right side of
+5. Drag an icon and drop it on another icon with which you want to group it, to create a group.
+6. A new group is created as shown below:
+7. Drag and drop other icons as required to make them a part of this group.
+8. To rename the group, click on the Group Name and enter the new name of the group.
+9. Click on OK in the Rename Group window to save the new name for the group.
+10. To create more groups, repeat steps 5 to 9.
+11. Click on Save to save changes.
+### How to hide the buttons in Set-Up screen in HDPOS smart
+How to hide the buttons in Set-Up screen in HDPOS
+To hide the buttons in Set-Up screen in HDPOS smart, please follow the below steps:
+1. Run HDPOS smart. From main invoice screen click on Set-Up button.
+2. From Set-Up screen click on Setup Button Reorder Manager button.
+3. You can see the Setup Button Reorder Manager screen with all buttons of Set-Up screen.
+4. On the right hand side of the screen, you will see the following options to reorder the buttons of the
+Set-Up screen.
+5. To hide the buttons, click on the mark beside the button.
+6. The mark will be changed to and the button will be hidden from the Set-Up screen.
+7. The background of the button will be changed to grey color and the buttons will be shifted to the
+Eg: I want to hide the Wish List and Table Manager buttons on 5th page. Click on the mark
+beside the respective button, and you can see them as shown below on the Setup Button Reorder
+8. Show Hidden Buttons checkbox: Check this check box if you want to see the hidden buttons.
+In the above example, if you uncheck this checkbox, the Setup Button Reorder Manager screen will
+9. Click on Save.
+10. Go back to 5th page, and you will not see the Table Manager and Wish List buttons.
+### How to import a report to HDPOS smart
+1. Download the attached report files from email to a separate folder on your computer.
+2. Run HDPOS smart. Click on Set-Up button on main screen.
+3. Go to 1st page. Click on Reports.
+4. You will see the Manage Reports screen as shown below. Click on Import button on tool strip.
+5. Choose the folder where you have downloaded the reports. Select the report and click on Open
+6. The report will be added to HDPOS smart. You will see the following message as the report
+added successfully. Click on OK.
+7. Select the report and run it to see.
+### How to increase the toolbar buttons’ size and change color of rows in HDPOS smart
+1. Run HDPOSsmart and click on Set-Up button
+2. Click on Settings from the fourth page of setup
+3. Click on User Interface
+4. Enter a numeric value for the size of the toolbar buttons in Toolbar Button Size edit-box
+5. Change the colors for background, text, and rows as required
+a. Click on the color you intend to change
+b. Select a color from the color palette
+c. Click on OK
+6. Make changes as required and click on Apply
+7. Restart the application to let the changes take effect in the main invoice screen
+8. The button sizes, and colors are displayed according to the settings done
+### How to install HDPOS smart CS(Client Server)
+1. Click on http://www.hyperdrivesolutions.com/hdpos-smart/download into your browser, and
+click on Download HDPOS CS under Download HDPOS Smart Billing POS System Software
+2. Click on the Start button and type ‘cmd’.
+3. Right-click on cmd.exe and click on Run as administrator.
+4. Type cd\ and click on enter key to go to root folder.
+5. You would now need to go to the location where you have saved the msi that you
+6. Click on Next.
+7. The installation directory id displayed. Click on Next.
+8. Click on Next to confirm installation.
+9. Click on Yes if prompted by windows.
+10. Wait till the installation is completed.
+11. Click on Close after installation to close the window and run the HDPOSsmart application.
+12. Click on the Start button and type ‘iis’ and click on the Internet Information Services(IIS)
+13. Click on Application Pools under connections, then click on DefaultAppPool and select
+14. Select .NET CLR Version and drop down and select v4.0, click on OK.
+15. For Windows 7, and higher versions:
+• Go to Control Panel Click on Programs.
+• Click on Turn Windows features on or off.
+• Select ‘Internet Information Service’ & expand it Select ‘Web Management Tools’
+& expand it Select ‘IIS6 Management Compatibility’ & expand it Check the ‘IIS
+• Select ‘World Wide Web Services’ and expand.
+• Select ‘Application Development Features’.
+• Select ‘ASP.net’ and ‘.NET Extensibility’ if not selected.
+16. Open a web browser such as Google Chrome or Mozilla Firefox, and navigate to the client
+17. Click on Download HDPOS.
+18. Double-click on the downloaded file.
+19. Enter the server’s address as ‘http://<your server’s ip address>/HDPOSServer/’
+20. Click on OK.
+21. Enter details for registration of the Client application and click on Register.
+22. Enter the key received on your mail.
+23. Enter details for registration of Server application and click on Register.
+24. Enter the key received on your mail.
+25. You can now use the application in trial mode.
+### How to install HDPOS smart SA(Stand alone)
+1. Click on http://www.hyperdrivesolutions.com/hdpos-smart/download into your browser, and
+click on Download HDPOS SA under Download HDPOS Smart Billing POS System Software
+2. Double-click on the downloaded file to install.
+3. Click on Next.
+4. The default installation folder is selected, and click on Next.
+5. Click on Next to confirm installation.
+6. Click on Yes if prompted by windows.
+7. Wait till the installation is completed.
+8. Click on Close after installation to close the window and run the HDPOSsmart application.
+### How to keep my GRN on hold in HDPOS smart
+1. Run HDPOS smart and click on the Set-Up button.
+2. From the 1st page of Set-Up, click on GRN.
+3. From GRN Manager screen, click on Add Simple GRN.
+4. From New GRN screen:
+ Select the items purchased by Barcode/Item Name (drop down)/Search Code.
+ Select the Supplier and Warehouse.
+ Click on Hold button.
+5. You can see the GRN entry will be listed in the GRN Manager grid with the Status as Held
+Note: When you keep a GRN on Hold, stock transaction will not happen for the Items added
+6. To pick the Held GRN entry click on Pick Held GRN .
+### How to keep stock correction on hold
+1. Run HDPOS smart. Click on Set-Up button in the main screen.
+2. From Set-Up screen’s 1st page, click on Manage Stock.
+3. In the Manage Stock screen, select the items for which you want to do stock correction and click on Stock
+4. You will see the following message box. Click on Yes.
+5. You will see the Stock Correction screen as shown below. Enter the actual stock for items. Click on Hold
+Note: In Stock Correction duplication of number is not allowed.
+### How to keep stock transfer on hold
+1. Run HDPOS smart. Click on Set-Up button in the main screen.
+2. From Set-Up screen’s 1st page, click on Transfer Stock. In Transfer Stock screen, click on Add Stock Transfer
+3. In the Warehouse to Warehouse Stock Transfer screen, select the items for which you want to do stock
+4. You can see the number of Stock Transfer as HD-ST00012.
+5. Click on Hold button.
+Note: In Stock Transfer duplication of number is not allowed.
+### How to know how many loyalty points a customer has
+1. Run HDPOS smart. Click on Set-Up button.
+2. Go to Customers module.
+3. From Customer Manager Screen, select a customer to view loyalty points and click on View
+4. In View Loyalty Transaction screen you can see the Current Loyalty Points of the customer.
+5. You can also check loyalty points from main screen of HDPOS smart as shown below. On the
+main screen, select a customer in the Customer field.
+6. Click on the Customer link button, you will see all the details of customer.
+### How to lock POS screen during cash register session
+1. Click on Manage Tool Strip button.
+2. Select Lock Screen feature from the list.
+3. Click Up Arrow button and click on Apply to enable lock screen feature.
+1. Login to your session.
+2. Click Lock Screen option from the tool strip. E.g. If you leave the counter during the session.
+3. This will lock the POS screen during the session and restricts the unauthorized users from
+4. User needs to enter the password to unlock the POS screen and resume the cash register session.
+### How to make a BOM item manually in HDPOS smart
+1. Define BOM for an item
+1. Run HDPOS smart and click on Set-Up button.
+2. From the 1st page of Set-Up, select Items and click on Add Item button.
+3. Fill all the required details.
+4. Check the BOM check box.
+5. Now click on this button.
+6. Clicking on BOM button will bring you on the BOM Manager screen.
+7. Click on the 3 dotted button to add the Items in BOM.
+a. From Item Manager screen that opens, select one or more items that you want to add as
+b. If they are not defined, click on Add Item to add these items.
+c. After selecting all items, click on OK.
+Note: To select multiple items, press down Ctrl and click on item name.
+f. Click on OK.
+8. After filling all the details click on Save.
+2. Manual Make of BOM item
+9. Go to make and break module from the second page of the Setup and click on Add New Make.
+10. Select BOM item you want to make.
+11. New window will pop up i.e. Add BOM item.
+ Enter the total quantity to make and click on Apply.
+ Click on OK.
+12. Item will be successfully added to the new make window click on Ok to save changes.
+13. In manage stock you can see the quantity of this BOM item is increased and the ingredients used in
+this item get reduced by the defined quantity from the godown selected for making the BOM Item.
+### How to make a sales invoice using multiple credit cards (by collecting commission from customer)
+1. Run HDPOS smart. Click on the Set-Up button on main screen.
+2. From Set-Up screen, go to 4th page, click on Settings.
+3. From System Settings screen, click on General Settings.
+4. From General Settings screen, check the checkbox “Use Multiple Types of Card”. Click on Apply.
+Expense from Customer”. Click on Apply.
+6. Click on Pay Now button.
+7. You will see the Pay Now screen with all details of payable amount. Under the Payment Details section, click
+on the Card tab. Click on Add button.
+h. Click on OK.
+9. Repeat the Step 8 to add another card and its amount details.
+10. You can see the Pay Now screen as shown below with Card Amount and Commission Amount in that
+invoice. Click on Save.
+Note: As you are taking commission from customer, the Commission Amount is shown separately from the
+### How to make a sales invoice with multiple food coupons
+1. Run HDPOS smart.
+2. In the main Invoice screen, Click on the Set-Up button.
+3. From Set-Up go to 4th page, click on Settings.
+4. From System Setting screen, select General setting.
+5. In General Setting go to Application and check the check box Use Multiple Types of Food
+6. Click on Apply.
+7. Go back to main screen and select items for the invoice.
+8. Click on Pay Now.
+9. This will bring up “Pay Now” screen with all details of invoice amount.
+10. Under the Payment Details section, click on the Food Coupon tab.
+11. Click on Add button
+12. Add Food Coupon for Payment screen will be opened as shown below. Select the coupon
+13. Enter the Amount Received against the coupon. Click on OK(F8)
+14. Follow Step 9 and 10 to add more coupons.
+Note: You can remove a coupon from the transaction by clicking on Remove button.
+15. The coupons you have selected for the payment will displayed in the invoice grid along with
+16. Click on Save (F8) or Save&Print(F8) to complete the sales invoice.
+### How to make a sales invoice with multiple food coupons_ with commission
+ From Main Invoice screen, select Set-Up.
+ From 4th page of Set-Up select SettingGeneral.
+ Clicking on Invoice will bring up the General Setting window.
+ Go back to main screen and select items for the invoice. Click on Pay Now.
+ Under the Payment Details section, click on the Food Coupon tab. Click on Add button.
+ Click on […] beside Food Coupon field, to see “Food Coupon Manager” screen
+ Click on add to add a new food coupon. You will see Add Food Coupon screen.
+ Select a Food Coupon Name or click on the button next to it to add a Food Coupon
+ Enter the Commission Percent and click on OK.
+Step 2: Select Food Coupon:
+ Select any of food coupons that were created from Step1 and enter the amount that
+has to be paid through that food coupon. Click on OK.
+ Click on “Add” button to select another food coupon.
+ Click on Save.
+### How to make bulk changes to items in HDPOS smart
+1. Run HDPOS smart. Click on Set-Up.
+2. From 1st page of Set-Up, click on Items.
+b. Click on Export Item List to Excel button.
+Note: If you want make changes to particular category items then uncheck the Show All checkbox and select that
+category. Click on Export Item List to Excel button.
+4. On clicking Export Item List to Excel button -
+c. Choose a folder and enter a name for excel le. Click on Save.
+6. Click on OK.
+7. The excel le will open. Make all changes as required.
+8. From Items screen, click on Upload Items button.
+9. A warning message will be shown to you as below.
+10. Click on Yes to take a back up of your database.
+b. Choose a folder and enter any name for back up le. Click on Save.
+c. A message will be shown to you as database back up gets completed. Click on OK.
+11. Import Data for Items screen will open. Select the saved excel le of items by clicking on three dotted
+button beside Select File eld. Then click on Start Import button.
+13. You can see all the items got updated successfully with all changes what you made in excel le.
+15. You can see all items with updated data.
+### How to make payment to selected supplier from GRN Manager
+How to make payment to selected supplier from
+To make payment to selected supplier from GRN Manager, follow the steps below.
+1. Run HDPOS smart. Click on the Set-Up button in the main screen.
+2. In Set-Up screen, click on 1st page. Select GRN.
+4. Select a GRN Entry for which you want to make payment and click on the “Make Payment to Selected
+a. Note that the selected GRN's supplier is selected here.
+c. The selected GRN's checkbox is checked by default.
+d. You can also select any other GRN also to clear its pending amount.
+e. Select the mode of payment and enter the amount to be paid.
+f. Click on Save button.
+### How to make payment to supplier through cheque
+1. Run HDPOS smart. Click on Set-Up button from Main Screen.
+2. Go to 1st page. Click on Make Payments icon to open the Manage Payment to Supplier screen. Click on
+a. Select the supplier for payment.
+b. You will see all pending GRNs of selected supplier in the grid below.
+c. Select the GRNs for which you want to clear the pending payment by checking the check boxes beside them.
+d. From the Payment Detail section, click on Cheque.
+i. Enter the Amount.
+ii. Enter the Cheque Number.
+iii. Enter the Bank Branch.
+v. Enter the Bank Account.
+v. Select the Cheque Date.
+vi. If you want to print cheque then check the checkbox Print Cheque and
+vii. Select Cheque Printer.
+f. Click on Save.
+### How to manage BOM of items for Garment store in HDPOS smart
+1. Run HDPOS smart and click on Set-Up button.
+2. From the 1st page of Set-Up, select Items and click on Add Item button.
+3. From the Add New Item screen, enter the Item Name and select the Category.
+4. From the Item Attributes section, check the checkbox HasBOM.
+5. Once HasBOM checkbox is checked, BOM button will be enabled. Click on BOM button.
+6. From BOM Management screen, select item by Item Name/Barcode/Search code for BOM.
+7. The items will be listed in the grid and enter the quantity required for the BOM.
+8. After filling all the details in the Add item screen, click on Create.
+Note: Here the Item for which Item attribute ‘HasBOM’ is checked will be the parent item and the items
+9. From the 1st page of the Set-Up, select GRN and click on Add Simple GRN.
+10. From New GRN window:
+ Select the item and enter the Received paid Qty/Weight.
+ Select Supplier and Warehouse.
+ Click on Save.
+11. You can see the stock of the item in the Manage Stock module.
+ From the 1st page of Set-Up, select Manage Stock.
+12. From the 2nd page of the Set-Up, select Make and break.
+13. From Make and Break Manager, click on Add New Break.
+14. Select the item with BOM by Item Name/Barcode/Search code. The item will list in the grid.
+15. Click on quantity and Change Item Quantity window will appear.
+16. Enter the Quantity and click on Change.
+17. Click on OK button from New Break window.
+18. Now if you check Stock, the quantity will be increased for the BOM items and the Parent
+Note: In case if in your business you receive items of Parent Item having child items of
+19. From the 1st page of the Set-Up, click on the items and from Item manager select the item
+20. From the Edit Item screen, click on the BOM from Attribute section and the BOM manager
+21. Click on OK.
+22. Click on Update from Edit Item screen.
+23. Go to 2nd page of Set-Up, click on Make and Break and click on Add New Break.
+24. From New Break screen, select the item and change the quantity as required. Click on OK.
+25. Now the stock will be managed accordingly.
+### How to manage dump stock (wastage)
+1. Run HDPOS Smart.
+2. From the Main screen, select Setup.
+3. From the 1st page of setup, select Stock option.
+4. Select the Item(s) for which you want to create dump stock, and click on Stock correction for
+Dump items option from the Manage Stock tool strip. You can multi select items by
+5. You will see the below confirmation message. Click on Yes.
+6. In the Stock Correction for Dump Items screen, enter the dump stock quantity for the
+selected item in the Dump Stock column. Note: You can add more items in this screen by
+7. Click on Save. Note: By default the dump stock will be moved to the Stock correction
+8. To View the entry of stock transfer to Dump stock
+a. From the 1st page of Setup and select Stock Transfer
+b. Click on View option from the tool strip to view the selected dump stock entry
+### How to manage logins for multiple companies
+1.Run HDPOS smart.
+2.Go to Companies module. From manage Companies screen select the company for which you want to give
+access to your employee then, click on Manage Logins button.
+3. From Manage Login for Company screen, click on the add login button as shown below.
+4.Current login list will appear in front of you, select the employee's name to whom you want to give the company
+access to, then click on OK.
+5. You will be able to see the login added in the Manage Login For Company list.
+7. When you login with HDAdmin. You will have access of 2 companies. You can select any one company or all the
+companies and click on OK and continue with HDPOS smart.
+8. When you login with one of the employee’s login (For Ex: Login as John) as shown below.
+9. As this employee has access to 1 company only he will directly get logged in to that particular company, and will
+not have the option to select between the companies.
+Note:
+When an employee has access to multiple companies then only they will be able to see Select Company
+When creating invoice against a sold package, if the selected ‘sold package’ belongs to a di erent company,
+### How to manage mismatch amount in my cash register
+1. Run HDPOS Smart. From main screen, click on Set-Up.
+2. From 2nd page of Setup Screen, Click on Transfer Cash.
+3. Click on Add cash Transfer tool strip from Cash Transfer Manager.
+4. You will see Add New Cash Transfer screen as shown below.
+a) Select From Cash Register and To Cash Register.
+b) Check ‘Empty Cash Register’ check box.
+c) Select Adjustment Cash Register to adjust the missing amount.
+d) Cash details: Here you will see the total amount of cash in ‘From cash register’.
+i. Enter the amount you are transferring in the ‘Cash amount’ edit box.
+ii. The rest of the amount is shown as Missing Cash Amount and will be
+transferred to the selected adjustment cash drawer.
+e) Card Details: Here you will see the amount that is received through cards along with
+i. Check the checkbox against the credit card slips which you want to transfer
+to selected ’To Cash Register’.
+ii. Unchecked credit card slip amount is shown as ‘Missing Card Amount’ and
+will be transferred to select ‘Adjustment Cash Register’.
+f) Food Coupon Details: Here food coupon details are shown.
+i. Enter the food coupon amount that you want to transfer in Submitted Food
+ii. The rest of the amount is shown as Missing Food Coupon Amount and will
+be transferred to the selected ‘Adjustment cash drawer’.
+g) Cheque Details: Here you will see the details of the cheques received.
+i. Check the checkbox against the cheque which you want to transfer to the
+selected ‘To cash Register’.
+ii. The rest of the amount is displayed as ‘Missing cheque amount’ and the
+5. Click on Save.
+### How to manage supplier cheque(s) in HDPOS smart
+1. Run HDPOS smart. Click on Set-Up from Main Screen.
+2. Go to 4th Page, select Settings icon. Click on General button in System Setting window.
+3. In General Settings window, click on All Documents tab and check the checkbox Issued Checks are
+Cleared Manually. Click on Apply.
+4. Go to 1st Page, select Make Payments icon. Click on Add Make Payment button from Manage Payment
+a. Select the supplier for payment.
+c. Select the GRNs for which you want to clear the pending payment by checking the check boxes beside them.
+d. From the Payment Detail section, click on Cheque.
+1. Enter the Amount.
+2. Enter the Cheque Number.
+3. Enter the Bank Branch.
+4. Enter the Bank Account and
+5. Select the Cheque Date.
+f. Click on Save.
+6. When you want to issue cheque to other pending payments to supplier, then again click on Add Make
+checkbox of GRNs to clear the pending payments. Click on Save.
+7. Go to 5th Page, select Supplier Cheque icon. You can see the payment entry of the cheque Issued and
+a. View GRN : You can view GRN associated with selected cheque.
+d. Print Selected Cheque : You can print selected cheque.
+i. Select Issued cheque and click on Mark As Cleared button from tool strip buttons.
+ii. Supplier Pending Invoices window will open. It automatically checks the checkbox of the selected issued
+cheque. And that is shown by Green color. Click on Save.
+iii. When you click on save Success window will open and click on OK.
+9. This way you can manage supplier issued cheque.
+### How to perform company-to-company stock transfer
+1. Enable settings to allow stock transaction between companies -
+1. Run HDPOS smart.
+2. Click on Set-Up.
+3. Click on Settings in the 4th page of set-up.
+4. Click on General.
+5. Click on Stock Transfer tab.
+6. Check the Allow Stock Transactions Between Companies checkbox and click on apply.
+1. Click on Transfer Stock from the 1st page of set-up.
+2. Click on Stock Transfer Between Companies toolbar button as shown in below image.
+3. Select company and warehouse for stock transfer.
+A. Select From Company: Select the company from which stock needs to be transferred
+B. Select From Business Location: Select the business location/shop from which the stock needs to be
+C. Select To Company: Select the company to which the stock needs to be received.
+D. Select To Business Location: Select the business location to which the stock needs to be received.
+E. From Warehouse: Select the warehouse from where the stock is being transferred
+F. To Warehouse: Select the warehouse to which the stock needs to be received.
+G. Received by: select employee receiving the stock.
+4. Add items using barcode/item name/search code, and enter the quantities.
+5. Click on save, the stock has been successfully transferred.
+### How to pick a held stock correction entry
+1. Run HDPOS smart. Click on the Set-Up button in the main screen.
+2. From 1st page of Set-Up, click on Manage Stock.
+3. From Manage Stock screen, click on “Pick Held Stock Correction” button in the tool strip.
+Select an entry and click on OK.
+### How to print Labels from label manager_
+### How to print supplier cheque in HDPOS smart_
+1. Run HDPOS smart.
+2. From main screen, select Set-Up.
+3. From the 3rd page of setup, click on Bank Accounts.
+4. From Bank Account Manager, Click on Edit Account.
+5. Select the cheque printing format by clicking 3 dotted button.
+6. Click on Update to save the changes.
+7. From 1st page of Set-Up click on Make Payments.
+8. From Manage Payment To Supplier window, Click on Add Make Payment.
+ Select Business Location: Select the business location for supplier payment.
+Select The Supplier: Select the supplier for payment.
+Select For Payment: Select the receive item entry (RIE) which you want to clear.
+Payment Mode: Select payment mode as Cheque.
+Select Bank Branch: Select the bank branch for the payment.
+Select Bank Account: Select the bank account for the payment.
+Cheque Printer: Select the printer for printing the cheque from the list.
+10. Click on Save to print the cheque and to save payment document. If you want to print payment document
+along with cheque click on Save&Print.
+### How to rearrange buttons on main screen tool strip_
+### How to receive stock for a Auto Batch item
+1. Run HDPOS smart
+2. From main invoice screen, click on Set-Up.
+3. Go to GRN module.
+4. From GRN module , click on Add Simple GRN button from the tool strip
+5. From the New GRN screen,
+a. Select the manual batch item by scanning its barcode or selecting it from item name field.
+i. Once you enter the item, you will see the ‘Specify Batch Wise Quantity’ screen as shown
+ii. Click on Batch Number field, you will see ‘Select Batch’ screen to enter the batch batch
+• Click on OK.
+Note: Repeat this step to add multiple batches details of which you are receiving stock.
+iii. You will see the ‘Specify Batch wise Quantity’ screen changed as below. It will have the
+Click on OK.
+a. Select the supplier name from who m the stock is being received.
+b. Select the warehouse into which the stock will be added.
+e. Click on Save.
+6. You can see the stock of that item as below from Manage Stock screen,
+### How to receive stock for a manual batch item
+1. From main invoice screen, click on Set-Up.
+2. Go to GRN module.
+3. From GRN module , click on Add Simple GRN button from the tool strip
+4. From the New GRN screen,
+a. Select the manual batch item by scanning its barcode or selecting it from item name field.
+i. Once you enter the item, you will see the ‘Specify Batch Wise Quantity’ screen as shown
+ii. Click on Batch Number field, you will see ‘Select Batch’ screen to enter the batch batch
+• Click on OK.
+Note: Repeat this step to add multiple batches details of which you are receiving stock.
+iii. You will see the ‘Specify Batch wise Quantity’ screen changed as below. It will have the
+Click on OK.
+a. Select the supplier name from who m the stock is being received.
+b. Select the warehouse into which the stock will be added.
+e. Click on Save.
+5. You can see the stock of that item as below from Manage Stock screen,
+### How to receive stock from transit
+### How to reorder the buttons in Set-Up screen
+How to reorder the buttons in Set-Up screen?
+To reorder the buttons in Set-Up screen in HDPOS smart, please follow the below steps:
+1. Run HDPOS smart.
+2. From main invoice screen click on Set-Up button.
+3. From Set-Up screen click on Setup Button Reorder Manager button.
+4. You can see the Setup Button Reorder Manager screen with all buttons of Set-Up screen.
+5. On the right hand side of the screen, you will see the following options to reorder the buttons of the
+Set-Up screen.
+6. Move Action:
+7. Interchange (Alt): It is used to interchange the buttons from one position to another position.
+ If you are using some buttons frequently, you can keep them in 1st page of Set-Up for easy
+ Select Interchange radio button from Move Action section. Or by pressing the Alt button
+8. Insert (Shift): It is used to insert a button in between any other two buttons.
+ Select Insert radio button from Move Action section. Or by pressing the Shift button also
+9. In Setup Button Reorder Manager screen after making the changes as you require, click on Save
+### How to save report in pdf format in HDPOSsmart
+1. Run HDPOSsmart.
+2. From main screen click on Set-Up button.
+3. From 1st page of Set-Up, click on Report button.
+4. From Manage Report screen, select “Report Name” as required.
+5. Double click on that report name.
+6. You will get Set Parameter Values screen; in that click on 3-dotted button beside on Sales invoice
+number and select the Invoice number as required and click on PDF button.
+7. Once you click on PDF button it will ask you to where you want to save this report then select the
+### How to scan Batch Number from Barcode field in HDPOS smart
+1. Enable settings to allow to scan by Batch Number
+1. Run HDPOS smart.
+2. From main screen, click on Set-Up.
+3. From the 4th page of setup, click on Settings.
+4. In System Setting window, click on General.
+5. In General Setting window, click on All Documents tab. From here you click on Specify Order To
+6. From left section of ‘Specify Order to Scan from Barcode Settings‘ window, select Batch
+Number and click on the right arrow button to move ‘Batch Number’ on the right section.
+7. Click on the batch number and shift its position by clicking on Up arrow to specify the order of
+8. Below you will see that the batch number is now come above and then click on Save to apply
+9. Click on apply to save changes.
+2. Select items by scanning batch number
+10. Now go to the main Billing screen, scan batch number of the item in the barcode field. You will
+see the item gets added in the grid picking the scanned batch number. To change the Click on
+11. Enter the received amount and click on Save Invoice.
+### How to scan Label Number from Barcode field_ (1)
+the label is selected for invoicing.
+1. Run HDPOS smart.
+2. Click on Set-Up.
+3. From the 4th page of setup, click on Settings.
+4. In Settings window, click on General.
+5. In Label tab, click on “Allow Label To Scan From Barcode” link.
+6. You will see the following Specify Order to Scan from Barcode Settings window.
+a. Select Label Number from left side of the screen.
+b. Click on arrow to shift right button to add label number in the order to scan from barcode eld.
+c. You can change this order by selecting a eld and clicking on shift up arrow or shift down arrow button.
+d. Click on Save (F8).
+7. Click on Apply.
+8. Go back to the main screen and scan the Label Number from barcode eld.
+Note: You can click on Add Label toolbar button or (CTRL + L) to verify the label number added to the invoice.
+9. Continue adding more items as required, or proceed with billing.
+### How to sell a Auto Batch item
+1. Run HDPOS smart.
+2. Scan or select the batch item.
+3. In case of auto batch item, system will auto select the batch which as has earlier expiry date.
+4. The item will get added to the main screen grid.
+5. Complete the sale by clicking on Pay Now.
+Note: You will be prompted with ‘Select Item with Batch’ screen to select the batch of an item that you
+• Select the batch you want to sell and click on OK.
+• Complete the sale by clicking on Pay Now.
+### How to sell a manual batch item
+1. Run HDPOS smart.
+2. Scan or select the batch item.
+3. You will be prompted with ‘Select Item with Batch’ screen to select the batch of an item that you
+4. Select the batch you want to sell and click on OK.
+5. The item will get added to the main screen grid.
+6. Complete the sale by clicking on Pay Now.
+### How to send Financial Account Transaction data to Tally
+### How to send data from HDPOS smart to Weighing scale_
+1. Run HDPOSsmart.
+2. Click on Set-Up.
+3. Click on Items.
+4. Click on Send Data to Weighing Scale toolbar button.
+Note: Enable "Use Phoenix Weighing Scale" checkbox for weighing Scale Items then only you will be able to
+see the list of items when you click on Send Data to Weighing Scale button.
+5. The available list of all items that could be sent to weighing scale are displayed.
+6. Select the mode of transfer.
+If you are sending data through serial port, select this radio button.
+i. Select the serial port from the available list.
+ii. Select the Baud Rate as prescribed by the weighing scale.
+Select this radio button if you are sending data through TCP-IP. You would need to add the IP address of the
+i. Click on Add.
+ii. Enter the IP address of the weighing scale in TCP Address, and an optional friendly name if required.
+iii. Click on Add.
+iv. Enter the Port number and Read Timeout in milliseconds values. This setting is applied for all the
+machines selected.
+7. Select the items to be transferred, by specifying the range of serial numbers to be sent to weighing scale.
+8. You can change the delay in milliseconds. The default value is 300.
+9. Click on Send.
+10. As the data is being transferred, the same is displayed on the right side of the window. Wait for it to
+11. Once the transfer is complete, a message is displayed informing the same. Click on OK.
+### How to send reports through Email or SMS
+1. Run HDPOS smart. On the main invoice screen, click on Set-Up.
+2. From the Set-Up screen, click on 1st page. Select Reports.
+3. Select a report that you wish to send through Email or SMS.
+4. Run the report by double clicking on it or clicking on the Run button.
+5. You will see a screen of ‘Set Parameter Values’. Enter all required parameters detail.
+Note:
+6. Laser Report:
+ If the selected report is a laser report, then to send the report through email, click on the
+ When you click on this button, the report will be generated and you will see the following
+ Click on Send button, the report will be sent as PDF attachment in the email.
+7. Text Report:
+ If the selected report is a text report, then to send the report through email, click on the
+ When you click on this button, the text report that you have selected will be generated and
+ When you click on Send, the report will be sent as PDF attachment in the email.
+8. Select a text report and click on the button, Send text report as SMS . The report will be
+ Select the type of SMS as Transactional SMS.
+ Adjust the text in the SMS Body and click on Send.
+### How to set Loyalty Redemption Settings in HDPOS smart
+1. Run HDPOS smart & Click on Set-Up button on the main screen.
+2. From 3st page of Set-Up select Loyalty.
+3. From Loyalty Setting screen, select a loyalty program and click on Set Loyalty Redemption Setting
+4. This will bring the below screen of Loyalty Redemption Setting.
+e. Click on Create button.
+### How to set a customized sales invoice report as a default report in HDPOSsmart_
+### How to set same credit limit for all customers in HDPOS smart
+1. Run HDPOS smart and from main invoice screen, click on Set-Up.
+2. From Set-Up screen, go to 4th page, click on Settings.
+3. From System Settings screen, click on General setting.
+4. From General setting Screen
+ Click on All Documents.
+ Click on Apply.
+5. The same credit limit will be applied as default credit limit to all the new customers created.
+### How to submit an error in HDPOS smart
+1. Error is displayed with appropriate message
+2. Click on Send Error to Support Team... button
+3. Enter name, company name, contact details, and a brief explanation about the error in the
+4. Click on Submit Error to Support
+### How to switch Cash Register from POS main -Billing Screen
+1. Run HDPOS smart. From Main Invoice screen, Click on Set-Up.
+2. Click on Cash Register (Text) to switch the cash register.
+3. You will be prompted Select Cash Register screen as shown below.
+4. Select the cash register to which you want to change.
+Note: Cash Register currently in use will be displayed in Red color. Selecting Cash Register that is
+Note: Cash Register associated with logins will not be available for selection.
+5. Now you can see that in Main Invoice screen, Cash Register has been changed.
+### How to take cash out of Cash Register
+1. Click Open Cash Register button.
+2. You are prompted to select payable account and enter the cash you are taking out from
+3. For Example if you are paying towards electricity bill payment, select the account and
+Note: You can only select the Financial Accounts that are allowed to make transactions from
+billing screen. If your account is not populated in the list, go to Financial Accounts→ Edit
+Account→ Select Allow Transactions from Billing Screen.
+4. Enter a note for the payout in the Note field. A note is helpful for tracking the purpose of
+5. Click Save to complete the transaction.
+Note: A Cash Transfer document will be created with both the description you entered and the total
+### How to take payment for a sales invoice through Gift Card
+1. Run HDPOS Smart.
+2. From main invoice screen
+a. Select items for the invoice.
+c. Click on Pay Now.
+3. In the Pay Now screen- under Payment Detail section, select Gift Card. Click
+4. In the Add Gift Card For Payment screen that opens,
+b. Click on Refresh.
+e. Click on OK.
+5. You will see the Gift Card details as shown below. Click on Save to complete the
+### How to track the stock that is in transit_ (2)
+1. Run HDPOS smart and click on Set-Up button.
+2. Got o 4th page of Set-Up, and click on Settings.
+3. From System Settings screen, click on General Settings. To make a stock transfer marked as stock in
+4. Click on Apply.
+5. Click on Transfer Stock button from the 1st page of Set-Up and then click on Add Stock Transfer button.
+Select Business Location: Add your business location.
+7. Click on Save.
+8. In Transfer Stock screen you can see the status of your stock transfer, it’s In Transit.
+### How to transfer labels from one warehouse to another warehouse_
+1. Run HDPOS Smart and click on Set-Up button.
+2. From the 3rd page of Set-Up, select Labels.
+3. From the Manage Labels screen, click on Move Labels.
+4. Select label numbers to move to another warehouse.
+b. From Warehouse: Select the Warehouse from which the label number has to be moved.
+c. To Warehouse: Select the Warehouse to which the label number has to be moved.
+d. Item Name: Select the Item.
+e. Label Number: Scan the label numbers or type it manually and click on Add button.
+Note: If there is any label heading for label, then you have to type it manually. For e.g. if the label number is
+If the selected label is associated with an invoice, it cannot be transferred to another warehouse.
+5. After adding all the label numbers to be moved, click on OK.
+6. Click on Close.
+### How to transfer money from Cash Register to Bank Account in HDPOS smart
+1. Run HDPOS smart.
+2. Click on Set-Up.
+3. Click on Banks from 3 page of setup and select Add Bank Branch.
+4. Enter the details of Bank Branch and click on Save.
+5. Go the Bank Accounts module and select Add new Account.
+6. Here create a Bank account for the Bank Branch. Click on Save button.
+7. Go to the Transfer Cash module from the 2nd page of Set-Up and click on Add Cash Transfer.
+8. Fill all the required information in Add New Cash Transfer module.
+You can click on the number to change the document number.
+b. Date: This is the document’s date. The system’s date is selected by default. You can click
+c. Select the Cash Register from which money needs to be transferred.
+d. Uncheck the check box “Transfer To Cash Register”. This will enable Bank option. Select
+ Select All : By clicking on this button select all card entries for transfer.
+ Unselect All : By clicking on this button, unselect all the card entries that are
+selected for transfer.
+ Invert Selection : By clicking this button, invert the selection of card entries.
+Note: Once the credit card slips are transferred to Bank, its status changes to Transferred and they
+ Select All : By clicking on this button select all cheque entries for transfer.
+ Unselect All : By clicking on this button, unselect all the cheque entries that
+are selected for transfer.
+ Invert Selection : By clicking this button, invert the selection of cheque
+Note: Once Cheques are transferred to Bank, its status gets changed to Deposited to Bank and they
+9. Click on Save or Save and Print as required.
+### How to transfer stock from one Warehouse to another Warehouse in HDPOS smart
+1. Run HDPOS smart and click on Set-Up button.
+2. From the 1st page of Set-Up, click on Transfer Stock.
+3. Click on Add Stock Transfer from Stock Transfer tool strip.
+4. Warehouse to Warehouse Stock Transfer screen will be opened:
+ From Warehouse: Select the Warehouse from where you are transferring the stock.
+ To Warehouse: Select the destination Warehouse.
+ Received By: Select the employee’s name who is receiving the stock.
+ Click on Save.
+5. You can see the stock transfer entry created as shown below.
+### How to translate any text displayed in HDPOS using Translation feature_
+### How to upgrade HDPOS smart.CS
+b. From Main Invoice screen, Click on Set-Up.
+c. From the Set-Up screen, click on Backup Database. In the screen that opens, give a name for
+Click on http://hdpos.in/DownLoad.aspx.
+Go to Download HDPOS smart for Multiple Cash Registers and click on the button Free
+b. This will download the Set-Up files for HDPOS smart .CS.
+c. Double click the HDPOSsmart-Server-Setup.msi file that gets downloaded. (There is NO need to
+d. In the screen that opens select Next.
+e. This screen displays the installation location. Click on Next again.
+f. Click on Next in the Confirm Installation screen.
+b. Click on Start Button. Type cmd in search box; Right-click on the command prompt,
+select Run as Administrator. This will open the command prompt.
+c. Type the location of the set-up folder where the set-up file got downloaded and click on
+### How to upgrade your HDPOS smart (Stand Alone) version
+1. Click here to go to the download page
+2. Click on Download HDPOS SA in the ‘Download HDPOS smart for Single Cash Register’
+3. Double-click on the downloaded file to install
+4. Click on Next
+5. The default installation folder is selected. Change the folder if required, and click on Next
+6. Click on Next to confirm installation
+7. Click on Yes if prompted by windows
+8. Wait till the installation is completed
+9. Click on Close after installation to close the window and run the HDPOSsmart application
+### How to upload items into GRN through excel
+1. Run HDPOS smart. Click on the Set-Up button in the main screen.
+2. From Set-Up screen, go to 1st page and click on GRN.
+3. From GRN Manager screen, click on Add Simple GRN button.
+4. From New GRN screen:
+a. Select the supplier name.
+b. Select the Warehouse name.
+c. Click on the Create Excel Template for GRN button on the tool bar.
+b. Click on OK.
+6. You will see following information message box showing you the location of excel
+template that got created. Click on OK to open it.
+8. Come back to HDPOS smart and the New GRN.
+9. Click on Upload Items for GRN button on the tool bar.
+b. Select the excel -le that you saved in Step 7.
+c. Click on Open button.
+Click on Close.
+11. You can see all items and their details are added into GRN. Click on Save
+12. From GRN Manager you can see the saved GRN as shown below.
+### How to upload items through excel in HDPOS smart_ (1)
+1. Run HDPOS smart. Click on the Set-Up button in the main screen.
+2. From Set-Up screen, click on 1st page and select Items.
+3. From Items screen, click on Upload Items button in the tool bar.
+4. You will see a warning message to take a backup of the database.
+a. Click on Yes to take a back up of your database. A screen will be shown to you to save this back up le.
+Choose a folder and enter any name for back up le. Click on Save.
+5. Import Data for Items screen will open. Click on Excel button according to the version of excel you have in
+7. Depending on what all details you want to provide for items, select any one of the templates.
+8. Below are some of the required details, rest of the elds are optional.
+9. You will see a message as shown below with the location of le where it got saved. Click on OK.
+11. Go back to HDPOS smart. In Import Data for Items screen, select the saved excel le of items by clicking
+on three dotted button beside Select File eld. Click on Start Import button.
+13. You can see all the items getting updated successfully that you added in excel le.
+### How to upload labels in bulk for all the Items in HDPOS smart
+1. Run HDPOS smart.
+2. Click on the Set-Up button from the main billing screen.
+3. Go-to 3rd page from Set-Up and click on Labels button.
+4. From Manage Label window, click on Upload Labels toolstrip button.
+5. You will see a warning message suggesting you to take your database backup.
+6. From Import Data for Item Label List window, click on excel le icon to
+7. You will see a message showing the path of the excel le saved.
+8. In the excel sheet, you will see 4 columns Barcode, Label Number,
+Note:
+i) If you have di8erent label headings for di8erent Items, then you will have to
+10. After saving the excel le. Click on the 3 dotted button to select the le.
+11. Select the excel le from its saved location and click on Open.
+12. After selecting the le, click on Start Import button to upload the labels.
+### How to use Credit notes to make payment to supplier in HDPOS smart
+1. Run HDPOS smart. Click on Set-up button from the main screen.
+2. Go to 1st Page, click on Make Payments icon. From Manage Payment
+Supplier screen, click on Add Make Payment button.
+3. Select Supplier from Make Payment to Supplier window. Then check the
+checkbox to select GRN for Payment.
+4. Select the Credit Notes as payment mode and click on Add.
+5. From Supplier Credit Note Manager Window select the credit note you want
+to apply for payment and click OK.
+6. The Credit Note amount is used as shown below.
+7. Adjust the pending amount if not paid yet and click on Save.
+Note: When you use credit notes to make payment then in FA transactions
+### How to use a customer store credit to make a Sales invoice
+1. Run HDPOS smart.
+2. On the main invoice screen, select items to make an invoice.
+3. Select Customer name and click on Pay Now button.
+Note: To use customer’s store credit you must select that customer name while
+4. Now to use store credit of customer click on Store Credit tab in Payment
+5. You will see store credit amount of customer, enter the amount which you want
+6. On the right side of ‘Pay Now’ screen you will see pending amount of invoice.
+7. Now do the payment of pending amount through other mode of payment and
+then click on Save or Save & Print button at the bottom of ‘Pay Now’ screen.
+### How to use gift card with expiry date in HDPOS smart
+1. Run HDPOS smart.
+2. From main Invoice screen click on Set-Up button.
+3. From 1st page of Set-Up click on Item manager.
+4. In Manage Items window, click on Add Item tool strip button.
+5. You will get the screen of Add New Item.
+ Enter Item name and select the Category as required.
+ Click on Create.
+6. Once the gift card is created, it can be sold from the main invoice screen.
+i. Select the gift card in the main invoice screen and click on Pay Now.
+ii. Enter the payment details and click on Save Invoice / Save & Print Invoice.
+iii. Click on Get Code to generate a code in the Gift Card Number window, and click on OK.
+7. You can now use the gift card to make payments against invoices till the gift card is expired.
+8. Once the gift card expires, the following message is displayed when you try to use it for any sales
+9. To check the expiry date and other details of the gift card, go to Gift Card in the 3rd page of Set-Up.
+### How to use same EAN code for multiple items_
+1. Run HDPOS smart. From Main Invoice screen, select Set-Up.
+2. From 4th page of Set-Up select Settings -->Item Fields.
+3. Click on Add Item User Field option from Manage Item User Field screen that opens.
+4. Enter the Field Name which will refer to EAN number (For e.g. EAN) and select the eld type as Alternate
+5. Click on Create.
+6. While closing the window you will get a message to restart the application, click on Yes.
+1. From 1st page of Set-Up select Items.
+2. Click on Add Item from Items tool strip.
+3. Enter the item name and other required details and give EAN code under User Field List section.
+4. Click on Create.
+6. While clicking on Create you will get a warning message, click on Yes to save the item with same EAN
+Note: You can scan EAN code from the Barcode eld in all screens of HDPOS smart like Sales Invoice, GRN,
+1. From Main Invoice screen enter/scan EAN barcode in Barcode eld.
+2. You will get a screen with all items that have same entered EAN barcode.
+3. Now select the item with which you want to continue and click on OK. Then click on Pay Now.
+4. Enter amount and other detail in Pay Now screen that opens and click on Save Invoice.
+### How to view batch details of any particular item
+1. Run HDPOS smart. Click on the Set-Up button in the main screen.
+2. In 1st page of Set-Up, click on Item.
+3. From Manage Items screen,
+ Select an item for which you want to batch details.
+ Click on Show Batch Detail button from the tool strip.
+4. You will see Item Batch Manager screen as shown below.
+5. In the screen , you can see the buttons for
+you can do it by clicking on this button.
+ View Item Batch Detail: By clicking on this button, you can simply view the batch details of
+the selected batch.
+ Delete Item Batch Detail: You can delete item batch details by clicking on this button. Once
+ Item Batch Sales History: Click on this button to see Sales Invoice Manager screen that
+shows all the invoices in which the selected batch item is sold.
+ Item Batch Sales Return History: Click on this button to see Return Item Manager screen
+that shows all the invoices in which the selected batch item is returned.
+ Item Batch Purchase History: Click on this button to see Receive Item Manager screen that
+shows all the invoices in which the selected batch item is purchased.
+ Item Batch Purchase Return History: Click on this button to see Purchase Return Manager
+screen that shows all the invoices in which the selected batch item is returned back to the
+### How to view stock drill down in HDPOS smart
+the selected category tree.
+1. Run HDPOS smart. From main screen, click on Set-Up.
+2. Go to 1st page of Set-Up and click on Manage Stock.
+4. In Manage Stock screen, click on Stock Drill Down button from tool strip.
+5. You will see the Stock Drill Down screen as shown below that will show your
+• Warehouse: Select the Warehouse for which you want to see the stock drill
+• Select the Category Tree: To view the drill down, a category tree must be
+selected. Automatically, the default category tree is selected.
+• If you have more than one category tree, you can select the other ones by
+clicking on the button as shown below and click on Apply.
+• Click on the "+" button, to see all user *elds de*ned in your HDPOS smart.
+For e.g. when I clicked on the category Biscuits & Cookies, you can see the
+• Every time you click on the category or item *elds, a box will be shown to
+1. The level is shown for you.
+2. Stock quantity will be shown to you.
+3. Total Sales Price, Total Purchase Price and Diﬀerence between these
+• Show Items under selected group radio button: When this button is
+1. You can see all items related to the selected group.
+2. You can see the tool strip buttons.
+• Stock Correction : Click on the button as shown in below if you want to do
+• Stock Correction for Dump Items : Click on the button as shown in
+• Show Stock : Click on the below button if you want to see the stock details
+• Manage Items : Click on the button as shown in below if you want to see
+• Edit Item : Clicking on the button as shown in below opens the selected
+• View Item : Clicking on the button as shown in below opens the item in
+### Starting Cash Register at start of day
+Note: Master Cash Register is required to Start and End Cash Register, to learn how set Master
+1. Login to HDPOS Smart.
+2. Click on Tool Strip manger button.
+3. From Tool Strip manager, select Start Cash Register and click UP Arrow button to add
+4. Repeat step 3 to add other available buttons (Open Cash Register and Close Cash
+5. Click Apply button.
+6. To start cash register, click Start Cash Register button.
+7. You will be prompted to enter how much of each cash denomination you are starting with
+8. Enter the cash register opening balance.
+9. Click Save to start the register with the starting amount entered.
+Note: Added opening balance appears in the cash transfer history (Cash Transfer Module). This
+### What is Computer ID and where do I find it
+going to Set-Up window and clicking on About Us button.
+### What is the difference between Auto Batch and Manual Batch
+While defining an item in HDPOS you can select it as Auto Batch or Manual Batch.
+1. Typically you want to use this when you want to sale your goods in first-in-first-out basis or sale-
+2. If you use Auto Batch for an item, HDPOS will try to sale an item in the order of earliest expiry
+3. When on the rack, you have items with mixed expiry dates (boundary conditions), and if the
+“Manual batch” mode during this period, so that, the sales man will have to select the correct
+4. One thing to note that, if there are different sales prices between two batches of an item,
+HDPOS will always ask the Sales person to select the batch of the item being sold. Expiry date is
+5. Once the old batch items with older price are no longer in stock, and when you have only one
+1. This is much simpler compared to Auto Batch. While making the sale, the salesman
+(counterman) will always have to select the batch of the item he/she is selling.
+2. You could print additional barcode stickers for batch for quick selection or you can choose
+### What to do when you forget the password of HDPOS smart
+1. Enter the username as HDAdmin
+2. Enter the guessed password, or simply enter a random password, and click on OK
+3. An error message is displayed informing you that it was an invalid password. Click on Close
+NOTE: You can click on Send Error to Support Team button to send your error and contact
+4. Repeat steps (2) and (3)
+5. Click on Yes
+6. Enter the license key and click on Reset HDAdmin Password button
+7. A success message is displayed confirming that the password for ‘HDAdmin’ has been reset.
+Click on OK
+8. You can now login to the application using the default login credentials.
+### how to issue gift card to a customer
+1. Run HDPOS smart.
+2. From Main Invoice Screen, select Set-Up.
+3. From 3rd page of Set-Up, select Gift Card.
+4. From the Manage Gift Card tool strip, select Issue Gift Card button.
+5. Issue Gift Card screen will be opened.
+Gift Card Price: It is a read only field that will get populated automatically when you select
+already issued or for the card that is new. You can click on Get code button (for a new gift
+Click on OK
+6. Now you can see the issued gift card as shown below.
+### how to recharge a gift card
+1. Run HDPOS smart. From Main Invoice Screen, select Set-up.
+2. From the 3rd page of Set-Up, select Gift Card.
+3. In the Manage Gift Card screen, you can see all the issued gift cards as shown below.
+4. Click on Recharge Gift Card button.
+5. Recharge Gift Card screen will be opened as shown below.
+6. Check the Recharge Existing Gift Card checkbox.
+Gift Card Number: Selected gift card’s number will be displayed here.
+Gift Card Balance: Balance of the selected giftcard is displayed here.
+Select Cash Register: Select the cash register into which you want to transfer the
+selected by default.
+Select Payment Type: Select the payment type through which you are receiving
+o Cash: If you are receiving payment from customer through cash, then select this
+o Card: If you are receiving payment from customer through card, then select this
+then select this option and enter amount and select the Bank Name, Bank Account
+Click on Save.
+7. You will see a message as shown below. Click on Yes to recharge the gift card.
+8. You will see message as shown below. Click on OK.
+9. You can see the Recharged Gift Card amount from the Manage Gift Card Screen.

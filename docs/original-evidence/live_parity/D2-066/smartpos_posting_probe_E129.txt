@@ -1,0 +1,749 @@
+PASS  Loading the store again writes nothing
+PASS  Every document already there has account entries
+PASS  Every document already there has equal debits and credits
+PASS  Start: same after a restart
+PASS  Start: every document has equal debits and credits
+PASS  Start: drawers, customers and suppliers agree with their accounts
+PASS  Save cash GRN [StockTransactions fails]: the user gets an error
+PASS  Save cash GRN [StockTransactions fails]: tables unchanged
+PASS  Save cash GRN [StockTransactions fails]: memory unchanged
+PASS  Save cash GRN [Items fails]: the user gets an error
+PASS  Save cash GRN [Items fails]: tables unchanged
+PASS  Save cash GRN [Items fails]: memory unchanged
+PASS  Save cash GRN [ItemBatchs fails]: the user gets an error
+PASS  Save cash GRN [ItemBatchs fails]: tables unchanged
+PASS  Save cash GRN [ItemBatchs fails]: memory unchanged
+PASS  Save cash GRN [Grns fails]: the user gets an error
+PASS  Save cash GRN [Grns fails]: tables unchanged
+PASS  Save cash GRN [Grns fails]: memory unchanged
+PASS  Save cash GRN [GrnItems fails]: the user gets an error
+PASS  Save cash GRN [GrnItems fails]: tables unchanged
+PASS  Save cash GRN [GrnItems fails]: memory unchanged
+PASS  Save cash GRN [Suppliers fails]: the user gets an error
+PASS  Save cash GRN [Suppliers fails]: tables unchanged
+PASS  Save cash GRN [Suppliers fails]: memory unchanged
+PASS  Save cash GRN [SupplierPayments fails]: the user gets an error
+PASS  Save cash GRN [SupplierPayments fails]: tables unchanged
+PASS  Save cash GRN [SupplierPayments fails]: memory unchanged
+PASS  Save cash GRN [CashRegisters fails]: the user gets an error
+PASS  Save cash GRN [CashRegisters fails]: tables unchanged
+PASS  Save cash GRN [CashRegisters fails]: memory unchanged
+PASS  Save cash GRN: stock up 5, cash down by the total
+PASS  Save cash GRN: same after a restart
+PASS  Save cash GRN: every document has equal debits and credits
+PASS  Save cash GRN: drawers, customers and suppliers agree with their accounts
+PASS  After a restart: the next GRN gets a new number
+PASS  Hold GRN: same after a restart
+PASS  Hold GRN: every document has equal debits and credits
+PASS  Hold GRN: drawers, customers and suppliers agree with their accounts
+PASS  Save the held GRN [GrnItems fails]: the user gets an error
+PASS  Save the held GRN [GrnItems fails]: tables unchanged
+PASS  Save the held GRN [GrnItems fails]: memory unchanged
+PASS  Delete the held GRN: same after a restart
+PASS  Delete the held GRN: every document has equal debits and credits
+PASS  Delete the held GRN: drawers, customers and suppliers agree with their accounts
+PASS  Pay supplier [CashRegisters fails]: the user gets an error
+PASS  Pay supplier [CashRegisters fails]: tables unchanged
+PASS  Pay supplier [CashRegisters fails]: memory unchanged
+PASS  Pay supplier: same after a restart
+PASS  Pay supplier: every document has equal debits and credits
+PASS  Pay supplier: drawers, customers and suppliers agree with their accounts
+PASS  Delete GRN [CashRegisters fails]: the user gets an error
+PASS  Delete GRN [CashRegisters fails]: tables unchanged
+PASS  Delete GRN [CashRegisters fails]: memory unchanged
+PASS  Delete GRN [Items fails]: the user gets an error
+PASS  Delete GRN [Items fails]: tables unchanged
+PASS  Delete GRN [Items fails]: memory unchanged
+PASS  Delete GRN: cash back in the register that paid
+PASS  Delete GRN: same after a restart
+PASS  Delete GRN: every document has equal debits and credits
+PASS  Delete GRN: drawers, customers and suppliers agree with their accounts
+PASS  Edit GRN: cash given back is known before the save
+PASS  Edit GRN [SupplierPayments fails]: the user gets an error
+PASS  Edit GRN [SupplierPayments fails]: tables unchanged
+PASS  Edit GRN [SupplierPayments fails]: memory unchanged
+PASS  Edit GRN refused: the old GRN is still there
+PASS  Edit GRN: stock and cash moved by the difference
+PASS  Edit GRN: same after a restart
+PASS  Edit GRN: every document has equal debits and credits
+PASS  Edit GRN: drawers, customers and suppliers agree with their accounts
+PASS  Make payment [SupplierPaymentAllocations fails]: the user gets an error
+PASS  Make payment [SupplierPaymentAllocations fails]: tables unchanged
+PASS  Make payment [SupplierPaymentAllocations fails]: memory unchanged
+PASS  Make payment: same after a restart
+PASS  Make payment: every document has equal debits and credits
+PASS  Make payment: drawers, customers and suppliers agree with their accounts
+PASS  Delete payment [Suppliers fails]: the user gets an error
+PASS  Delete payment [Suppliers fails]: tables unchanged
+PASS  Delete payment [Suppliers fails]: memory unchanged
+PASS  Delete GRN with a shared payment: its part is an advance now
+PASS  Delete GRN with a shared payment: same after a restart
+PASS  Delete GRN with a shared payment: every document has equal debits and credits
+PASS  Delete GRN with a shared payment: drawers, customers and suppliers agree with their accounts
+PASS  Delete payment: same after a restart
+PASS  Delete payment: every document has equal debits and credits
+PASS  Delete payment: drawers, customers and suppliers agree with their accounts
+PASS  Sales invoice: a new number after a restart
+PASS  Sales invoice: both documents are kept
+PASS  Estimate: a new number after a restart
+PASS  Estimate: both documents are kept
+PASS  Cash transfer: a new number after a restart
+PASS  Cash transfer: both documents are kept
+PASS  After a restart: same next number
+PASS  Sales start: same after a restart
+PASS  Sales start: every document has equal debits and credits
+PASS  Sales start: drawers, customers and suppliers agree with their accounts
+PASS  Express Pay [SalesInvoices fails]: the user gets an error
+PASS  Express Pay [SalesInvoices fails]: tables unchanged
+PASS  Express Pay [SalesInvoices fails]: memory unchanged
+PASS  Express Pay [InvoiceItems fails]: the user gets an error
+PASS  Express Pay [InvoiceItems fails]: tables unchanged
+PASS  Express Pay [InvoiceItems fails]: memory unchanged
+PASS  Express Pay [InvoicePayments fails]: the user gets an error
+PASS  Express Pay [InvoicePayments fails]: tables unchanged
+PASS  Express Pay [InvoicePayments fails]: memory unchanged
+PASS  Express Pay [StockTransactions fails]: the user gets an error
+PASS  Express Pay [StockTransactions fails]: tables unchanged
+PASS  Express Pay [StockTransactions fails]: memory unchanged
+PASS  Express Pay [Items fails]: the user gets an error
+PASS  Express Pay [Items fails]: tables unchanged
+PASS  Express Pay [Items fails]: memory unchanged
+PASS  Express Pay [ItemBatchs fails]: the user gets an error
+PASS  Express Pay [ItemBatchs fails]: tables unchanged
+PASS  Express Pay [ItemBatchs fails]: memory unchanged
+PASS  Express Pay [CashRegisters fails]: the user gets an error
+PASS  Express Pay [CashRegisters fails]: tables unchanged
+PASS  Express Pay [CashRegisters fails]: memory unchanged
+PASS  Pay Now [SalesInvoices fails]: the user gets an error
+PASS  Pay Now [SalesInvoices fails]: tables unchanged
+PASS  Pay Now [SalesInvoices fails]: memory unchanged
+PASS  Pay Now [InvoicePayments fails]: the user gets an error
+PASS  Pay Now [InvoicePayments fails]: tables unchanged
+PASS  Pay Now [InvoicePayments fails]: memory unchanged
+PASS  Pay Now [StockTransactions fails]: the user gets an error
+PASS  Pay Now [StockTransactions fails]: tables unchanged
+PASS  Pay Now [StockTransactions fails]: memory unchanged
+PASS  Pay Now [CashRegisters fails]: the user gets an error
+PASS  Pay Now [CashRegisters fails]: tables unchanged
+PASS  Pay Now [CashRegisters fails]: memory unchanged
+PASS  Pay Now [CreditCardSlips fails]: the user gets an error
+PASS  Pay Now [CreditCardSlips fails]: tables unchanged
+PASS  Pay Now [CreditCardSlips fails]: memory unchanged
+PASS  Pay Now [Customers fails]: the user gets an error
+PASS  Pay Now [Customers fails]: tables unchanged
+PASS  Pay Now [Customers fails]: memory unchanged
+PASS  Express Pay: stock down 5, cash up by the total
+PASS  Express Pay: same after a restart
+PASS  Express Pay: every document has equal debits and credits
+PASS  Express Pay: drawers, customers and suppliers agree with their accounts
+PASS  Pay Now: paid in full
+PASS  Pay Now: gift card pays 30
+PASS  Pay Now: same after a restart
+PASS  Pay Now: every document has equal debits and credits
+PASS  Pay Now: drawers, customers and suppliers agree with their accounts
+PASS  Cancel invoice [CashRegisters fails]: the user gets an error
+PASS  Cancel invoice [CashRegisters fails]: tables unchanged
+PASS  Cancel invoice [CashRegisters fails]: memory unchanged
+PASS  Cancel invoice [SalesInvoices fails]: the user gets an error
+PASS  Cancel invoice [SalesInvoices fails]: tables unchanged
+PASS  Cancel invoice [SalesInvoices fails]: memory unchanged
+PASS  Cancel invoice: gift card has its money back
+PASS  Cancel invoice: same after a restart
+PASS  Cancel invoice: every document has equal debits and credits
+PASS  Cancel invoice: drawers, customers and suppliers agree with their accounts
+PASS  Delete invoice [CashRegisters fails]: the user gets an error
+PASS  Delete invoice [CashRegisters fails]: tables unchanged
+PASS  Delete invoice [CashRegisters fails]: memory unchanged
+PASS  Delete invoice: stock and cash as before the sale
+PASS  Delete invoice: same after a restart
+PASS  Delete invoice: every document has equal debits and credits
+PASS  Delete invoice: drawers, customers and suppliers agree with their accounts
+PASS  Delete the last invoice: its number is not given out again after a restart
+PASS  Receive pending amount [CashRegisters fails]: the user gets an error
+PASS  Receive pending amount [CashRegisters fails]: tables unchanged
+PASS  Receive pending amount [CashRegisters fails]: memory unchanged
+PASS  Receive pending amount: same after a restart
+PASS  Receive pending amount: every document has equal debits and credits
+PASS  Receive pending amount: drawers, customers and suppliers agree with their accounts
+PASS  Receive all pending: nothing left
+PASS  Mark as not delivered [SalesInvoices fails]: the user gets an error
+PASS  Mark as not delivered [SalesInvoices fails]: tables unchanged
+PASS  Mark as not delivered [SalesInvoices fails]: memory unchanged
+PASS  Mark as not delivered: same after a restart
+PASS  Mark as not delivered: every document has equal debits and credits
+PASS  Mark as not delivered: drawers, customers and suppliers agree with their accounts
+PASS  Change customer [SalesInvoices fails]: the user gets an error
+PASS  Change customer [SalesInvoices fails]: tables unchanged
+PASS  Change customer [SalesInvoices fails]: memory unchanged
+PASS  Change customer: same after a restart
+PASS  Change customer: every document has equal debits and credits
+PASS  Change customer: drawers, customers and suppliers agree with their accounts
+PASS  Sale with a coupon [SetUpTableRows fails]: the user gets an error
+PASS  Sale with a coupon [SetUpTableRows fails]: tables unchanged
+PASS  Sale with a coupon [SetUpTableRows fails]: memory unchanged
+PASS  Sale with a coupon [CashRegisters fails]: the user gets an error
+PASS  Sale with a coupon [CashRegisters fails]: tables unchanged
+PASS  Sale with a coupon [CashRegisters fails]: memory unchanged
+PASS  Sale with a coupon [DocumentNumberSeries fails]: the user gets an error
+PASS  Sale with a coupon [DocumentNumberSeries fails]: tables unchanged
+PASS  Sale with a coupon [DocumentNumberSeries fails]: memory unchanged
+PASS  Sale with a coupon: one use counted
+PASS  Sale with a coupon: same after a restart
+PASS  Sale with a coupon: every document has equal debits and credits
+PASS  Sale with a coupon: drawers, customers and suppliers agree with their accounts
+PASS  Pay Now [SetUpTableRows fails]: the user gets an error
+PASS  Pay Now [SetUpTableRows fails]: tables unchanged
+PASS  Pay Now [SetUpTableRows fails]: memory unchanged
+PASS  Hold invoice: same after a restart
+PASS  Hold invoice: every document has equal debits and credits
+PASS  Hold invoice: drawers, customers and suppliers agree with their accounts
+PASS  Hold invoice [InvoiceItems fails]: the user gets an error
+PASS  Hold invoice [InvoiceItems fails]: tables unchanged
+PASS  Hold invoice [InvoiceItems fails]: memory unchanged
+PASS  Pick held invoice: same after a restart
+PASS  Pick held invoice: every document has equal debits and credits
+PASS  Pick held invoice: drawers, customers and suppliers agree with their accounts
+PASS  Save estimate [InvoiceItems fails]: the user gets an error
+PASS  Save estimate [InvoiceItems fails]: tables unchanged
+PASS  Save estimate [InvoiceItems fails]: memory unchanged
+PASS  Save estimate: same after a restart
+PASS  Save estimate: every document has equal debits and credits
+PASS  Save estimate: drawers, customers and suppliers agree with their accounts
+PASS  Convert estimate [StockTransactions fails]: the user gets an error
+PASS  Convert estimate [StockTransactions fails]: tables unchanged
+PASS  Convert estimate [StockTransactions fails]: memory unchanged
+PASS  Convert estimate: the estimate is gone
+PASS  Convert estimate: same after a restart
+PASS  Convert estimate: every document has equal debits and credits
+PASS  Convert estimate: drawers, customers and suppliers agree with their accounts
+      a sale of 3 lines takes 8.6 ms
+PASS  20 sales: same after a restart
+PASS  20 sales: every document has equal debits and credits
+PASS  20 sales: drawers, customers and suppliers agree with their accounts
+PASS  Sales return [SalesReturns fails]: the user gets an error
+PASS  Sales return [SalesReturns fails]: tables unchanged
+PASS  Sales return [SalesReturns fails]: memory unchanged
+PASS  Sales return [SalesReturnItems fails]: the user gets an error
+PASS  Sales return [SalesReturnItems fails]: tables unchanged
+PASS  Sales return [SalesReturnItems fails]: memory unchanged
+PASS  Sales return [StockTransactions fails]: the user gets an error
+PASS  Sales return [StockTransactions fails]: tables unchanged
+PASS  Sales return [StockTransactions fails]: memory unchanged
+PASS  Sales return [InvoiceItems fails]: the user gets an error
+PASS  Sales return [InvoiceItems fails]: tables unchanged
+PASS  Sales return [InvoiceItems fails]: memory unchanged
+PASS  Sales return [Customers fails]: the user gets an error
+PASS  Sales return [Customers fails]: tables unchanged
+PASS  Sales return [Customers fails]: memory unchanged
+PASS  Sales return [CashRegisters fails]: the user gets an error
+PASS  Sales return [CashRegisters fails]: tables unchanged
+PASS  Sales return [CashRegisters fails]: memory unchanged
+PASS  Sales return on a gift card [CashRegisters fails]: the user gets an error
+PASS  Sales return on a gift card [CashRegisters fails]: tables unchanged
+PASS  Sales return on a gift card [CashRegisters fails]: memory unchanged
+PASS  Sales return: stock up 1, cash down by the refund
+PASS  Sales return: same after a restart
+PASS  Sales return: every document has equal debits and credits
+PASS  Sales return: drawers, customers and suppliers agree with their accounts
+PASS  Delete sales return [CashRegisters fails]: the user gets an error
+PASS  Delete sales return [CashRegisters fails]: tables unchanged
+PASS  Delete sales return [CashRegisters fails]: memory unchanged
+PASS  Sales return, Issue StoreCredit: same after a restart
+PASS  Sales return, Issue StoreCredit: every document has equal debits and credits
+PASS  Sales return, Issue StoreCredit: drawers, customers and suppliers agree with their accounts
+PASS  Delete sales return, Issue StoreCredit [StockTransactions fails]: the user gets an error
+PASS  Delete sales return, Issue StoreCredit [StockTransactions fails]: tables unchanged
+PASS  Delete sales return, Issue StoreCredit [StockTransactions fails]: memory unchanged
+PASS  Delete sales return, Issue StoreCredit: same after a restart
+PASS  Delete sales return, Issue StoreCredit: every document has equal debits and credits
+PASS  Delete sales return, Issue StoreCredit: drawers, customers and suppliers agree with their accounts
+PASS  Sales return, Save Advance Amount: same after a restart
+PASS  Sales return, Save Advance Amount: every document has equal debits and credits
+PASS  Sales return, Save Advance Amount: drawers, customers and suppliers agree with their accounts
+PASS  Delete sales return, Save Advance Amount [StockTransactions fails]: the user gets an error
+PASS  Delete sales return, Save Advance Amount [StockTransactions fails]: tables unchanged
+PASS  Delete sales return, Save Advance Amount [StockTransactions fails]: memory unchanged
+PASS  Delete sales return, Save Advance Amount: same after a restart
+PASS  Delete sales return, Save Advance Amount: every document has equal debits and credits
+PASS  Delete sales return, Save Advance Amount: drawers, customers and suppliers agree with their accounts
+PASS  Sales return, Issue GiftCard: same after a restart
+PASS  Sales return, Issue GiftCard: every document has equal debits and credits
+PASS  Sales return, Issue GiftCard: drawers, customers and suppliers agree with their accounts
+PASS  Delete sales return, Issue GiftCard [StockTransactions fails]: the user gets an error
+PASS  Delete sales return, Issue GiftCard [StockTransactions fails]: tables unchanged
+PASS  Delete sales return, Issue GiftCard [StockTransactions fails]: memory unchanged
+PASS  Delete sales return, Issue GiftCard: same after a restart
+PASS  Delete sales return, Issue GiftCard: every document has equal debits and credits
+PASS  Delete sales return, Issue GiftCard: drawers, customers and suppliers agree with their accounts
+PASS  Delete sales return: stock and cash as before
+PASS  Delete sales return: same after a restart
+PASS  Delete sales return: every document has equal debits and credits
+PASS  Delete sales return: drawers, customers and suppliers agree with their accounts
+PASS  Delete the last sales return: its number is not given out again after a restart
+PASS  Receive payment [ReceivedPayments fails]: the user gets an error
+PASS  Receive payment [ReceivedPayments fails]: tables unchanged
+PASS  Receive payment [ReceivedPayments fails]: memory unchanged
+PASS  Receive payment [ReceivedPaymentTenders fails]: the user gets an error
+PASS  Receive payment [ReceivedPaymentTenders fails]: tables unchanged
+PASS  Receive payment [ReceivedPaymentTenders fails]: memory unchanged
+PASS  Receive payment [ReceivedPaymentAllocations fails]: the user gets an error
+PASS  Receive payment [ReceivedPaymentAllocations fails]: tables unchanged
+PASS  Receive payment [ReceivedPaymentAllocations fails]: memory unchanged
+PASS  Receive payment [InvoicePayments fails]: the user gets an error
+PASS  Receive payment [InvoicePayments fails]: tables unchanged
+PASS  Receive payment [InvoicePayments fails]: memory unchanged
+PASS  Receive payment [SetUpTableRows fails]: the user gets an error
+PASS  Receive payment [SetUpTableRows fails]: tables unchanged
+PASS  Receive payment [SetUpTableRows fails]: memory unchanged
+PASS  Receive payment [CashRegisters fails]: the user gets an error
+PASS  Receive payment [CashRegisters fails]: tables unchanged
+PASS  Receive payment [CashRegisters fails]: memory unchanged
+PASS  Receive payment [CreditCardSlips fails]: the user gets an error
+PASS  Receive payment [CreditCardSlips fails]: tables unchanged
+PASS  Receive payment [CreditCardSlips fails]: memory unchanged
+PASS  Receive payment [Customers fails]: the user gets an error
+PASS  Receive payment [Customers fails]: tables unchanged
+PASS  Receive payment [Customers fails]: memory unchanged
+PASS  Receive payment: first invoice paid, 50 on the second
+PASS  Receive payment: same after a restart
+PASS  Receive payment: every document has equal debits and credits
+PASS  Receive payment: drawers, customers and suppliers agree with their accounts
+PASS  Cancel receive payment [Customers fails]: the user gets an error
+PASS  Cancel receive payment [Customers fails]: tables unchanged
+PASS  Cancel receive payment [Customers fails]: memory unchanged
+PASS  Cancel receive payment [ReceivedPayments fails]: the user gets an error
+PASS  Cancel receive payment [ReceivedPayments fails]: tables unchanged
+PASS  Cancel receive payment [ReceivedPayments fails]: memory unchanged
+PASS  Cancel receive payment: invoices pending, cash and gift card as before
+PASS  Cancel receive payment: same after a restart
+PASS  Cancel receive payment: every document has equal debits and credits
+PASS  Cancel receive payment: drawers, customers and suppliers agree with their accounts
+PASS  Delete receive payment [CashRegisters fails]: the user gets an error
+PASS  Delete receive payment [CashRegisters fails]: tables unchanged
+PASS  Delete receive payment [CashRegisters fails]: memory unchanged
+PASS  Delete receive payment: same after a restart
+PASS  Delete receive payment: every document has equal debits and credits
+PASS  Delete receive payment: drawers, customers and suppliers agree with their accounts
+PASS  Delete the last receive payment: its number is not given out again after a restart
+PASS  Cash transfer [CashTransfers fails]: the user gets an error
+PASS  Cash transfer [CashTransfers fails]: tables unchanged
+PASS  Cash transfer [CashTransfers fails]: memory unchanged
+PASS  Cash transfer [CashTransferSlips fails]: the user gets an error
+PASS  Cash transfer [CashTransferSlips fails]: tables unchanged
+PASS  Cash transfer [CashTransferSlips fails]: memory unchanged
+PASS  Cash transfer [CashRegisters fails]: the user gets an error
+PASS  Cash transfer [CashRegisters fails]: tables unchanged
+PASS  Cash transfer [CashRegisters fails]: memory unchanged
+PASS  Cash transfer [CreditCardSlips fails]: the user gets an error
+PASS  Cash transfer [CreditCardSlips fails]: tables unchanged
+PASS  Cash transfer [CreditCardSlips fails]: memory unchanged
+PASS  Cash transfer: 12 and the slip moved
+PASS  Cash transfer: same after a restart
+PASS  Cash transfer: every document has equal debits and credits
+PASS  Cash transfer: drawers, customers and suppliers agree with their accounts
+PASS  Start cash register [CashTransfers fails]: the user gets an error
+PASS  Start cash register [CashTransfers fails]: tables unchanged
+PASS  Start cash register [CashTransfers fails]: memory unchanged
+PASS  Start cash register [CashRegisters fails]: the user gets an error
+PASS  Start cash register [CashRegisters fails]: tables unchanged
+PASS  Start cash register [CashRegisters fails]: memory unchanged
+PASS  Start cash register: 1 moved from the master to the started register
+PASS  Start cash register: the transfer is marked, an ordinary one is not
+PASS  Cash transfers inside one shop post no account entries, as in the original
+PASS  Start cash register: same after a restart
+PASS  Start cash register: every document has equal debits and credits
+PASS  Start cash register: drawers, customers and suppliers agree with their accounts
+PASS  Delete cash transfer [CashRegisters fails]: the user gets an error
+PASS  Delete cash transfer [CashRegisters fails]: tables unchanged
+PASS  Delete cash transfer [CashRegisters fails]: memory unchanged
+PASS  Delete cash transfer [CreditCardSlips fails]: the user gets an error
+PASS  Delete cash transfer [CreditCardSlips fails]: tables unchanged
+PASS  Delete cash transfer [CreditCardSlips fails]: memory unchanged
+PASS  Delete cash transfer: 12 and the slip are back, the row is gone
+PASS  Delete cash transfer: same after a restart
+PASS  Delete cash transfer: every document has equal debits and credits
+PASS  Delete cash transfer: drawers, customers and suppliers agree with their accounts
+PASS  Delete cash transfer: the number of the last one is given out again, as in the original
+PASS  Delete cash transfer: a started register's transfer is refused and stays
+PASS  The shop has a stock correction warehouse
+PASS  Stock transfer [StockDocuments fails]: the user gets an error
+PASS  Stock transfer [StockDocuments fails]: tables unchanged
+PASS  Stock transfer [StockDocuments fails]: memory unchanged
+PASS  Stock transfer [StockDocumentItems fails]: the user gets an error
+PASS  Stock transfer [StockDocumentItems fails]: tables unchanged
+PASS  Stock transfer [StockDocumentItems fails]: memory unchanged
+PASS  Stock transfer [StockTransactions fails]: the user gets an error
+PASS  Stock transfer [StockTransactions fails]: tables unchanged
+PASS  Stock transfer [StockTransactions fails]: memory unchanged
+PASS  Stock transfer: 2 more in the other warehouse
+PASS  Stock transfer: same after a restart
+PASS  Stock transfer: every document has equal debits and credits
+PASS  Stock transfer: drawers, customers and suppliers agree with their accounts
+PASS  Hold stock transfer: same after a restart
+PASS  Hold stock transfer: every document has equal debits and credits
+PASS  Hold stock transfer: drawers, customers and suppliers agree with their accounts
+PASS  Save the held stock transfer [StockTransactions fails]: the user gets an error
+PASS  Save the held stock transfer [StockTransactions fails]: tables unchanged
+PASS  Save the held stock transfer [StockTransactions fails]: memory unchanged
+PASS  Save the held stock transfer: same after a restart
+PASS  Save the held stock transfer: every document has equal debits and credits
+PASS  Save the held stock transfer: drawers, customers and suppliers agree with their accounts
+PASS  Container transfer [StockDocuments fails]: the user gets an error
+PASS  Container transfer [StockDocuments fails]: tables unchanged
+PASS  Container transfer [StockDocuments fails]: memory unchanged
+PASS  Container transfer: same after a restart
+PASS  Container transfer: every document has equal debits and credits
+PASS  Container transfer: drawers, customers and suppliers agree with their accounts
+PASS  Delete held stock transfer: same after a restart
+PASS  Delete held stock transfer: every document has equal debits and credits
+PASS  Delete held stock transfer: drawers, customers and suppliers agree with their accounts
+PASS  Delete the last stock transfer: its number is not given out again after a restart
+PASS  Stock correction [StockDocuments fails]: the user gets an error
+PASS  Stock correction [StockDocuments fails]: tables unchanged
+PASS  Stock correction [StockDocuments fails]: memory unchanged
+PASS  Stock correction [StockTransactions fails]: the user gets an error
+PASS  Stock correction [StockTransactions fails]: tables unchanged
+PASS  Stock correction [StockTransactions fails]: memory unchanged
+PASS  Stock correction [Items fails]: the user gets an error
+PASS  Stock correction [Items fails]: tables unchanged
+PASS  Stock correction [Items fails]: memory unchanged
+PASS  Stock correction: 7 counted, 7 in stock
+PASS  Stock correction: same after a restart
+PASS  Stock correction: every document has equal debits and credits
+PASS  Stock correction: drawers, customers and suppliers agree with their accounts
+PASS  Express Pay [AccountEntries fails]: the user gets an error
+PASS  Express Pay [AccountEntries fails]: tables unchanged
+PASS  Express Pay [AccountEntries fails]: memory unchanged
+PASS  Pay Now [AccountEntries fails]: the user gets an error
+PASS  Pay Now [AccountEntries fails]: tables unchanged
+PASS  Pay Now [AccountEntries fails]: memory unchanged
+PASS  Save cash GRN [AccountEntries fails]: the user gets an error
+PASS  Save cash GRN [AccountEntries fails]: tables unchanged
+PASS  Save cash GRN [AccountEntries fails]: memory unchanged
+PASS  Sales return [AccountEntries fails]: the user gets an error
+PASS  Sales return [AccountEntries fails]: tables unchanged
+PASS  Sales return [AccountEntries fails]: memory unchanged
+PASS  Cash transfer to another shop [AccountEntries fails]: the user gets an error
+PASS  Cash transfer to another shop [AccountEntries fails]: tables unchanged
+PASS  Cash transfer to another shop [AccountEntries fails]: memory unchanged
+--- cash transfer to another shop SP-TD00005
+Cash | Petty Cash A/c (Probe Shop) | Dr 5.00
+Cash | Petty Cash A/c (SmartPOS Demo Store) | Cr 5.00
+PASS  Cash transfer to another shop: one credit and one debit of Petty Cash
+PASS  Cash transfer to another shop: same after a restart
+PASS  Cash transfer to another shop: every document has equal debits and credits
+PASS  Cash transfer to another shop: drawers, customers and suppliers agree with their accounts
+PASS  Delete cash transfer to another shop: its account entries are gone
+PASS  Delete cash transfer to another shop: same after a restart
+PASS  Delete cash transfer to another shop: every document has equal debits and credits
+PASS  Delete cash transfer to another shop: drawers, customers and suppliers agree with their accounts
+PASS  Receive payment [AccountEntries fails]: the user gets an error
+PASS  Receive payment [AccountEntries fails]: tables unchanged
+PASS  Receive payment [AccountEntries fails]: memory unchanged
+--- cash sale SP-I00043
+Cash | CGST@9 - Sales A/c | Cr 112.88
+Cash | Petty Cash A/c (SmartPOS Demo Store) | Dr 1728.00
+Cash | Sales A/c | Cr 1502.24
+Cash | SGST@9 - Sales A/c | Cr 112.88
+--- credit sale SP-I00042
+Credit | CGST@9 - Sales A/c | Cr 112.88
+Credit | Nimal Perera[C-C00001] A/c | Dr 1728.00
+Credit | Sales A/c | Cr 1502.24
+Credit | SGST@9 - Sales A/c | Cr 112.88
+--- sale with every tender SP-I00044
+Advance Amount | Nimal Perera[C-C00001] A/c | Dr 25.00
+Card | Credit Card A/c (SmartPOS Demo Store) | Dr 20.00
+Cash | Petty Cash A/c (SmartPOS Demo Store) | Dr 1623.00
+Cheque | Nimal Perera[C-C00001] A/c | Dr 10.00
+Food Coupon | Food Coupon A/c (SmartPOS Demo Store) | Dr 5.00
+Gift Card | Gift Card A/c (SmartPOS Demo Store) | Dr 30.00
+Multiple | CGST@9 - Sales A/c | Cr 112.88
+Multiple | Sales A/c | Cr 1502.24
+Multiple | SGST@9 - Sales A/c | Cr 112.88
+Store Credit | Store Credit A/c (SmartPOS Demo Store) | Dr 15.00
+--- cash GRN SP-R00013
+Cash | Lanka Wholesale Traders[S-S00001] A/c | Cr 473.06
+Cash | Purchase A/c | Dr 403.98
+Purchase | CGST@6 - Purchase A/c | Dr 3.64
+Purchase | CGST@9 - Purchase A/c | Dr 30.90
+Purchase | SGST@6 - Purchase A/c | Dr 3.64
+Purchase | SGST@9 - Purchase A/c | Dr 30.90
+--- its payment SP-SP00010
+Cash | Lanka Wholesale Traders[S-S00001] A/c | Dr 473.06
+Cash | Petty Cash A/c (SmartPOS Demo Store) | Cr 473.06
+--- cash return SP-SR00007
+Cash | CGST@9 - Sales A/c | Dr 11.36
+Cash | Petty Cash A/c (SmartPOS Demo Store) | Cr 149.00
+Cash | Sales A/c | Dr 126.27
+Cash | SGST@9 - Sales A/c | Dr 11.37
+PASS  Accounts of each document: same after a restart
+PASS  Accounts of each document: every document has equal debits and credits
+PASS  Accounts of each document: drawers, customers and suppliers agree with their accounts
+PASS  Cancel a sale paid with 15 store credit and 25 advance: both are back
+PASS  Cancel a sale with every tender: same after a restart
+PASS  Cancel a sale with every tender: every document has equal debits and credits
+PASS  Cancel a sale with every tender: drawers, customers and suppliers agree with their accounts
+--- cash sale, 40 change kept as advance SP-I00045
+Cash | CGST@9 - Sales A/c | Cr 112.88
+Cash | Nimal Perera[C-C00001] A/c | Cr 40.00
+Cash | Petty Cash A/c (SmartPOS Demo Store) | Dr 1728.00
+Cash | Petty Cash A/c (SmartPOS Demo Store) | Dr 40.00
+Cash | Sales A/c | Cr 1502.24
+Cash | SGST@9 - Sales A/c | Cr 112.88
+PASS  Sale with the change kept as advance: same after a restart
+PASS  Sale with the change kept as advance: every document has equal debits and credits
+PASS  Sale with the change kept as advance: drawers, customers and suppliers agree with their accounts
+PASS  Cancel the sale with the change kept as advance: same after a restart
+PASS  Cancel the sale with the change kept as advance: every document has equal debits and credits
+PASS  Cancel the sale with the change kept as advance: drawers, customers and suppliers agree with their accounts
+--- receipt SP-RP00003
+Cash | Nimal Perera[C-C00001] A/c | Cr 50.00
+Cash | Petty Cash A/c (SmartPOS Demo Store) | Dr 50.00
+--- its invoice canceled SP-I00046
+Cash | Nimal Perera[C-C00001] A/c | Dr 50.00
+Cash | Petty Cash A/c (SmartPOS Demo Store) | Cr 50.00
+PASS  Cancel an invoice that a receipt paid: same after a restart
+PASS  Cancel an invoice that a receipt paid: every document has equal debits and credits
+PASS  Cancel an invoice that a receipt paid: drawers, customers and suppliers agree with their accounts
+PASS  Delete invoice [Customers fails]: the user gets an error
+PASS  Delete invoice [Customers fails]: tables unchanged
+PASS  Delete invoice [Customers fails]: memory unchanged
+--- cheque sale SP-I00047
+Cheque | CGST@9 - Sales A/c | Cr 112.88
+Cheque | Nimal Perera[C-C00001] A/c | Dr 1728.00
+Cheque | Sales A/c | Cr 1502.24
+Cheque | SGST@9 - Sales A/c | Cr 112.88
+PASS  Clear cheque [AccountEntries fails]: the user gets an error
+PASS  Clear cheque [AccountEntries fails]: tables unchanged
+PASS  Clear cheque [AccountEntries fails]: memory unchanged
+--- cleared cheque
+Cheque | 1000234567 (B-COMB) A/c | Dr 1728.00
+Cheque | Nimal Perera[C-C00001] A/c | Cr 1728.00
+PASS  Clear cheque: same after a restart
+PASS  Clear cheque: equal debits and credits
+PASS  Sales return: a new number after a restart
+PASS  Sales return: both documents are kept
+PASS  Receive payment: a new number after a restart
+PASS  Receive payment: both documents are kept
+PASS  Stock transfer: a new number after a restart
+PASS  Stock transfer: both documents are kept
+PASS  Payment with 20 advance: 10 left the drawer
+PASS  Delete it after a restart: 10 back in the drawer, 20 back as advance
+PASS  Rename customer: the entries follow
+PASS  Rename customer: same after a restart
+PASS  Return start: same after a restart
+PASS  Return start: every document has equal debits and credits
+PASS  Return start: drawers, customers and suppliers agree with their accounts
+PASS  Return more than was received: refused
+PASS  Return more than was received: tables unchanged
+PASS  Return more than was received: memory unchanged
+PASS  Return more free than was received: refused
+PASS  Return more free than was received: tables unchanged
+PASS  Return more free than was received: memory unchanged
+PASS  Return with a quantity of 0: refused
+PASS  Return with a quantity of 0: tables unchanged
+PASS  Return with a quantity of 0: memory unchanged
+PASS  Clear more than the return is worth: refused
+PASS  Clear more than the return is worth: tables unchanged
+PASS  Clear more than the return is worth: memory unchanged
+PASS  Save return draft [SupplierReturnItems fails]: the user gets an error
+PASS  Save return draft [SupplierReturnItems fails]: tables unchanged
+PASS  Save return draft [SupplierReturnItems fails]: memory unchanged
+PASS  Return draft: takes the next number, moves no stock, posts nothing
+PASS  Return draft: same after a restart
+PASS  Return draft: every document has equal debits and credits
+PASS  Return draft: drawers, customers and suppliers agree with their accounts
+PASS  Save purchase return [SupplierReturns fails]: the user gets an error
+PASS  Save purchase return [SupplierReturns fails]: tables unchanged
+PASS  Save purchase return [SupplierReturns fails]: memory unchanged
+PASS  Save purchase return [SupplierReturnAllocations fails]: the user gets an error
+PASS  Save purchase return [SupplierReturnAllocations fails]: tables unchanged
+PASS  Save purchase return [SupplierReturnAllocations fails]: memory unchanged
+PASS  Save purchase return [StockTransactions fails]: the user gets an error
+PASS  Save purchase return [StockTransactions fails]: tables unchanged
+PASS  Save purchase return [StockTransactions fails]: memory unchanged
+PASS  Save purchase return [Items fails]: the user gets an error
+PASS  Save purchase return [Items fails]: tables unchanged
+PASS  Save purchase return [Items fails]: memory unchanged
+PASS  Save purchase return [ItemBatchs fails]: the user gets an error
+PASS  Save purchase return [ItemBatchs fails]: tables unchanged
+PASS  Save purchase return [ItemBatchs fails]: memory unchanged
+PASS  Save purchase return [Grns fails]: the user gets an error
+PASS  Save purchase return [Grns fails]: tables unchanged
+PASS  Save purchase return [Grns fails]: memory unchanged
+PASS  Save purchase return [Suppliers fails]: the user gets an error
+PASS  Save purchase return [Suppliers fails]: tables unchanged
+PASS  Save purchase return [Suppliers fails]: memory unchanged
+PASS  Save purchase return [AccountEntries fails]: the user gets an error
+PASS  Save purchase return [AccountEntries fails]: tables unchanged
+PASS  Save purchase return [AccountEntries fails]: memory unchanged
+PASS  Save purchase return [DocumentNumberSeries fails]: the user gets an error
+PASS  Save purchase return [DocumentNumberSeries fails]: tables unchanged
+PASS  Save purchase return [DocumentNumberSeries fails]: memory unchanged
+--- purchase return of the whole credit GRN SP-R00015 (2614.66)
+Purchase Return | CGST@6 - Purchase A/c | Cr 10.94
+Purchase Return | CGST@9 - Purchase A/c | Cr 184.74
+Purchase Return | Lanka Wholesale Traders[S-S00001] A/c | Dr 2614.66
+Purchase Return | Purchase A/c | Cr 2222.90
+Purchase Return | Round Off A/c (SmartPOS Demo Store) | Cr 0.40
+Purchase Return | SGST@6 - Purchase A/c | Cr 10.94
+Purchase Return | SGST@9 - Purchase A/c | Cr 184.74
+PASS  Purchase return: a saved draft keeps its number
+PASS  Purchase return of a whole GRN: the same total as the GRN
+PASS  Purchase return: paid and free goods left the warehouse
+PASS  Purchase return: the GRN's own batch is empty
+PASS  Purchase return: 20 cleared the ticked GRN, the rest is advance, the drawer is the same
+PASS  Purchase return: same after a restart
+PASS  Purchase return: every document has equal debits and credits
+PASS  Purchase return: drawers, customers and suppliers agree with their accounts
+PASS  Return the GRN again: refused
+PASS  Return the GRN again: tables unchanged
+PASS  Return the GRN again: memory unchanged
+PASS  Delete a GRN that has a return: refused
+PASS  Delete a GRN that has a return: tables unchanged
+PASS  Delete a GRN that has a return: memory unchanged
+PASS  Delete a GRN that a return cleared: refused
+PASS  Delete a GRN that a return cleared: tables unchanged
+PASS  Delete a GRN that a return cleared: memory unchanged
+PASS  Edit a GRN that has a return: refused
+PASS  Edit a GRN that has a return: tables unchanged
+PASS  Edit a GRN that has a return: memory unchanged
+PASS  Delete a return whose advance was used: refused
+PASS  Delete a return whose advance was used: tables unchanged
+PASS  Delete a return whose advance was used: memory unchanged
+PASS  Convert return to draft [SupplierReturns fails]: the user gets an error
+PASS  Convert return to draft [SupplierReturns fails]: tables unchanged
+PASS  Convert return to draft [SupplierReturns fails]: memory unchanged
+PASS  Convert return to draft [Items fails]: the user gets an error
+PASS  Convert return to draft [Items fails]: tables unchanged
+PASS  Convert return to draft [Items fails]: memory unchanged
+PASS  Convert return to draft [Grns fails]: the user gets an error
+PASS  Convert return to draft [Grns fails]: tables unchanged
+PASS  Convert return to draft [Grns fails]: memory unchanged
+PASS  Convert return to draft [Suppliers fails]: the user gets an error
+PASS  Convert return to draft [Suppliers fails]: tables unchanged
+PASS  Convert return to draft [Suppliers fails]: memory unchanged
+PASS  Convert return to draft [StockTransactions fails]: the user gets an error
+PASS  Convert return to draft [StockTransactions fails]: tables unchanged
+PASS  Convert return to draft [StockTransactions fails]: memory unchanged
+PASS  Convert to draft: goods, pending amount and advance are back
+PASS  Convert to draft: same after a restart
+PASS  Convert to draft: every document has equal debits and credits
+PASS  Convert to draft: drawers, customers and suppliers agree with their accounts
+PASS  Delete the draft: everything as before the return
+PASS  Delete return draft: same after a restart
+PASS  Delete return draft: every document has equal debits and credits
+PASS  Delete return draft: drawers, customers and suppliers agree with their accounts
+--- purchase return of a cash GRN
+Purchase Return | CGST@9 - Purchase A/c | Cr 20.60
+Purchase Return | Lanka Wholesale Traders[S-S00001] A/c | Dr 270.03
+Purchase Return | Purchase A/c | Cr 228.84
+Purchase Return | SGST@9 - Purchase A/c | Cr 20.59
+PASS  Return of a cash GRN: type Purchase Return without a register, all of it advance
+--- purchase return without a GRN
+Purchase Return | CGST@9 - Purchase A/c | Cr 30.74
+Purchase Return | Lanka Wholesale Traders[S-S00001] A/c | Dr 403.02
+Purchase Return | Purchase A/c | Cr 341.54
+Purchase Return | SGST@9 - Purchase A/c | Cr 30.74
+PASS  Return of a cash GRN, and one without a GRN: same after a restart
+PASS  Return of a cash GRN, and one without a GRN: every document has equal debits and credits
+PASS  Return of a cash GRN, and one without a GRN: drawers, customers and suppliers agree with their accounts
+PASS  Return more than the stock without a GRN: refused
+PASS  Return more than the stock without a GRN: tables unchanged
+PASS  Return more than the stock without a GRN: memory unchanged
+PASS  Delete returns and their GRN: same after a restart
+PASS  Delete returns and their GRN: every document has equal debits and credits
+PASS  Delete returns and their GRN: drawers, customers and suppliers agree with their accounts
+PASS  Rename warehouse: its GRNs can still be returned
+PASS  Rename warehouse: same after a restart
+PASS  Purchase return: a new number after a restart
+PASS  Purchase return: both documents are kept
+PASS  Books after all purchase returns
+PASS  Merge start: same after a restart
+PASS  Merge start: every document has equal debits and credits
+PASS  Merge start: drawers, customers and suppliers agree with their accounts
+PASS  Merge a supplier into itself: refused
+PASS  Merge a supplier into itself: tables unchanged
+PASS  Merge a supplier into itself: memory unchanged
+PASS  Merge suppliers [Grns fails]: the user gets an error
+PASS  Merge suppliers [Grns fails]: tables unchanged
+PASS  Merge suppliers [Grns fails]: memory unchanged
+PASS  Merge suppliers [SupplierPayments fails]: the user gets an error
+PASS  Merge suppliers [SupplierPayments fails]: tables unchanged
+PASS  Merge suppliers [SupplierPayments fails]: memory unchanged
+PASS  Merge suppliers [SupplierReturns fails]: the user gets an error
+PASS  Merge suppliers [SupplierReturns fails]: tables unchanged
+PASS  Merge suppliers [SupplierReturns fails]: memory unchanged
+PASS  Merge suppliers [Suppliers fails]: the user gets an error
+PASS  Merge suppliers [Suppliers fails]: tables unchanged
+PASS  Merge suppliers [Suppliers fails]: memory unchanged
+PASS  Merge suppliers [AccountEntries fails]: the user gets an error
+PASS  Merge suppliers [AccountEntries fails]: tables unchanged
+PASS  Merge suppliers [AccountEntries fails]: memory unchanged
+PASS  Merge suppliers [Items fails]: the user gets an error
+PASS  Merge suppliers [Items fails]: tables unchanged
+PASS  Merge suppliers [Items fails]: memory unchanged
+PASS  Merge suppliers [SetUpTableRows fails]: the user gets an error
+PASS  Merge suppliers [SetUpTableRows fails]: tables unchanged
+PASS  Merge suppliers [SetUpTableRows fails]: memory unchanged
+PASS  Merge: the first supplier is gone and the balances are added
+PASS  Merge: every GRN, payment and return belongs to the second
+PASS  Merge: one account with both balances
+PASS  Merge: the books add up
+PASS  Merge: items, orders, cheques, credit notes and journal lines name the second
+PASS  Merge suppliers: same after a restart
+PASS  Merge suppliers: every document has equal debits and credits
+PASS  Merge suppliers: drawers, customers and suppliers agree with their accounts
+PASS  Save a GRN of a supplier that was merged away: refused
+PASS  Save a GRN of a supplier that was merged away: tables unchanged
+PASS  Save a GRN of a supplier that was merged away: memory unchanged
+PASS  Merge into a supplier without an account: the account takes its name
+PASS  Merge into a new supplier: same after a restart
+PASS  Merge into a new supplier: every document has equal debits and credits
+PASS  Merge into a new supplier: drawers, customers and suppliers agree with their accounts
+PASS  Profit And Loss from 01/01/0001: opening stock is the stock before plus what was entered
+PASS  Trial Balance from 01/01/0001: the difference is the opening stock entered
+PASS  Balance Sheet from 01/01/0001: the difference is the opening stock entered
+PASS  Balance Sheet from 01/01/0001: Closing Stock is the change of the stock
+PASS  Balance Sheet from 01/01/0001: profit left, loss right
+PASS  Profit And Loss from 01/01/0001, FIFO: opening stock is the stock before plus what was entered
+PASS  Balance Sheet from 01/01/0001, FIFO: the difference is the opening stock entered
+PASS  Balance Sheet from 01/01/0001, FIFO: Closing Stock is the change of the stock
+PASS  Balance Sheet from 01/01/0001, FIFO: profit left, loss right
+PASS  Profit And Loss from 01/06/2026: opening stock is the stock before plus what was entered
+PASS  Trial Balance from 01/06/2026: the difference is the opening stock entered
+PASS  Balance Sheet from 01/06/2026: the difference is the opening stock entered
+PASS  Balance Sheet from 01/06/2026: Closing Stock is the change of the stock
+PASS  Balance Sheet from 01/06/2026: profit left, loss right
+PASS  Profit And Loss from 01/06/2026, FIFO: opening stock is the stock before plus what was entered
+PASS  Balance Sheet from 01/06/2026, FIFO: the difference is the opening stock entered
+PASS  Balance Sheet from 01/06/2026, FIFO: Closing Stock is the change of the stock
+PASS  Balance Sheet from 01/06/2026, FIFO: profit left, loss right
+PASS  Profit And Loss from 01/12/2026: opening stock is the stock before plus what was entered
+PASS  Trial Balance from 01/12/2026: the difference is the opening stock entered
+PASS  Balance Sheet from 01/12/2026: the difference is the opening stock entered
+PASS  Balance Sheet from 01/12/2026: Closing Stock is the change of the stock
+PASS  Balance Sheet from 01/12/2026: profit left, loss right
+PASS  Profit And Loss from 01/12/2026, FIFO: opening stock is the stock before plus what was entered
+PASS  Balance Sheet from 01/12/2026, FIFO: the difference is the opening stock entered
+PASS  Balance Sheet from 01/12/2026, FIFO: Closing Stock is the change of the stock
+PASS  Balance Sheet from 01/12/2026, FIFO: profit left, loss right
+PASS  Profit And Loss from 26/12/2026: opening stock is the stock before plus what was entered
+PASS  Trial Balance from 26/12/2026: the difference is the opening stock entered
+PASS  Balance Sheet from 26/12/2026: the difference is the opening stock entered
+PASS  Balance Sheet from 26/12/2026: Closing Stock is the change of the stock
+PASS  Balance Sheet from 26/12/2026: profit left, loss right
+PASS  Profit And Loss from 26/12/2026, FIFO: opening stock is the stock before plus what was entered
+PASS  Balance Sheet from 26/12/2026, FIFO: the difference is the opening stock entered
+PASS  Balance Sheet from 26/12/2026, FIFO: Closing Stock is the change of the stock
+PASS  Balance Sheet from 26/12/2026, FIFO: profit left, loss right
+PASS  Accounts of Current Assets add up to the line
+PASS  Accounts of Indirect Expenses add up to the line
+PASS  Accounts of Purchase Accounts add up to the line
+PASS  Accounts of Current Liabilities add up to the line
+PASS  Accounts of Sales Accounts add up to the line
+PASS  Accounts of a stock line: none
+PASS  Stock value: 330 at the last price, 310 with FIFO
+PASS  Stock value: one sold, the oldest leaves first
+PASS  Stock value: units no GRN accounts for take the last price
+ALL PASS

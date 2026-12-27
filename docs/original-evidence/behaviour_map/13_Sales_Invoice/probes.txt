@@ -1,0 +1,30 @@
+
+TILE_STATE|Disabled=False|Cx=244|Cy=23
+OPENED|Sales Invoice Manager
+CLICK|Web Order|STAY|Sales Invoice Manager
+CLICK|Not Delivered|STAY|Sales Invoice Manager
+CLICK|Delivered|STAY|Sales Invoice Manager
+CLICK|Pending|STAY|Sales Invoice Manager
+CLICK|Cleared|STAY|Sales Invoice Manager
+SKIP_DESTRUCTIVE|->
+CLICK|!|OPENS|Advanced Search|MSG|( Any of the comma separated text may be present in the row ) || ( Search text MUST be present in ALL selected columns ) || ( Search text could be present in ANY of the selected columns ) || Comparison Operator : || Columns to Search : || Clear All || Select All
+CLICK|Search|STAY|Sales Invoice Manager
+CLICK|Apply Date|STAY|Sales Invoice Manager
+CLICK||STAY|Sales Invoice Manager
+TILE|View Invoice|OPENS|Information|MSG|Please Select Record to View
+TILE|Cancel Invoice|OPENS|Information|MSG|Please Select Record to Cancel
+TILE|Mark As Not Delivered|OPENS|Information|MSG|Please Select Record to Mark as Not Delivered.
+EXCEPTION|Unhandled exception has occurred in your application. If you click Continue, the application will ignore this error and attempt to continue. If you click Quit, the application will close immediately.    Object reference not set to an instance of an object.
+TILE|securedToolStripButton1|EXCEPTION_NRE_NO_SELECTION
+EXCEPTION|Unhandled exception has occurred in your application. If you click Continue, the application will ignore this error and attempt to continue. If you click Quit, the application will close immediately.    Object reference not set to an instance of an object.
+TILE|securedToolStripButton2|EXCEPTION_NRE_NO_SELECTION
+TILE|Clone Invoice|OPENS|Information|MSG|Please Select Invoice to Clone
+SKIP_TILE|Delete Invoice
+TILE|Missing Sales Invoice Numbers|OPENS|Missing Sales Invoice Numbers|MSG|Prefix : || To : || From :
+TILE|securedToolStripButton1|OPENS|Error|MSG|Please select invoice to export item.
+TILE|Complete Export Item|OPENS|Error|MSG|Please select invoice to export item.
+TILE|Receive Payment For Selected Customer|OPENS|Sales Invoice Manager|MSG|Total Records : 0 || Show Invoices Only : || To Date : || From Date :
+SKIP_TILE|Delete Sales Invoice With Matching Condition
+TILE|Clear Old Shopping Cart|OPENS|Information|MSG|Please Select Invoice to Clone
+TILE|Change Customer|OPENS|Information|MSG|Please Select Invoice to Clone
+FINAL|HDPOS Smart V2

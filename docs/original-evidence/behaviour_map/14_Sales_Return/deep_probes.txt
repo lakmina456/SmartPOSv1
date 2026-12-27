@@ -1,0 +1,17 @@
+
+OPENED|Sales Return Manager
+CTRL||en=en|Total Records : 4
+CTRL||en=en|To Date :
+CTRL||en=en|From Date :
+CTRL|push|en=en|Show In Date Range
+CTRL|push|en=en|->
+CTRL|push|en=en|!
+CTRL|push|en=en|Search
+CTRL|push|en=en|
+CTRL|push|en=en|
+TILE|Delete Sales Return|Dis=False|Idx=3
+BANG|Advanced Search
+ADV_MSG|( Any of the comma separated text may be present in the row ) || ( Search text MUST be present in ALL selected columns ) || ( Search text could be present in ANY of the selected columns ) || Comparison Operator : || Columns to Search : || Clear All || Select All
+DATE_RANGE_STAY|Sales Return Manager|RECS|Total Records : 0
+AFTER_ESC|HDPOS Smart V2
+DONE_14

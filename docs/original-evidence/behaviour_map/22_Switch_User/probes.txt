@@ -1,0 +1,6 @@
+
+TILE_STATE|Disabled=False|Cx=732|Cy=23
+OPENED|Confirm?
+CLICK|&No|OPENS|HDPOS Smart V2|MSG|0.00 || Quantity Total : || 0 || Total : || Discount Amount  : || 0.00 || &Customer : || &Sales Executive : || Alt+T || Date :
+FINAL|HDPOS Smart V2
+CONFIRM_MSG|Are you sure, you want to switch the user ?

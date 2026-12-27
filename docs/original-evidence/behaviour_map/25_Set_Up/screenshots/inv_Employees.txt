@@ -1,0 +1,17 @@
+MODULE=Employees|TITLE=Employees
+TILE|Show Filters|Dis=False
+TILE|Delete Employee|Dis=False
+TILE|Export Employees|Dis=False
+TILE|Send SMS|Dis=False
+TILE|Send Email|Dis=False
+BTN|->|en=en
+BTN|!|en=en
+BTN|Search|en=en
+BTN|Show Images|en=en
+BTN|Show All|en=en
+BTN|Show Inactive Employees only|en=en
+BTN|Show Active Employees only|en=en
+BTN|1|en=en
+BTN|2|en=en
+BTN|3|en=en
+BTN|4|en=en

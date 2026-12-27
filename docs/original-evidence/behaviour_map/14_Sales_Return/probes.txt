@@ -1,0 +1,11 @@
+
+TILE_STATE|Disabled=False|Cx=288|Cy=23
+OPENED|Sales Return Manager
+CLICK|Show In Date Range|STAY|Sales Return Manager
+SKIP_DESTRUCTIVE|->
+CLICK|!|OPENS|Advanced Search|MSG|( Any of the comma separated text may be present in the row ) || ( Search text MUST be present in ALL selected columns ) || ( Search text could be present in ANY of the selected columns ) || Comparison Operator : || Columns to Search : || Clear All || Select All
+CLICK|Search|STAY|Sales Return Manager
+CLICK||STAY|Sales Return Manager
+CLICK||STAY|Sales Return Manager
+SKIP_TILE|Delete Sales Return
+FINAL|HDPOS Smart V2

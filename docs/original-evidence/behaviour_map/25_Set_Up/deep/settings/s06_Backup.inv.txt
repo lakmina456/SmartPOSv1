@@ -1,0 +1,10 @@
+NAME=Backup
+TITLE=Backup Setting
+BTN|Change...
+BTN|Cancel
+BTN|Apply
+BTN|Backup on Application is Close
+EDITS|0
+STATIC|C:\ProgramData\HDPOSsmartV2.SA\BackUp
+STATIC|Backup Folder :
+STATIC|Number of Backups  to Keep :

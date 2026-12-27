@@ -1,0 +1,21 @@
+TITLE=Access Requests
+BUTTONS:
+!
+->
+1
+2
+3
+4
+About Us
+All
+Approved
+Backup Database
+Cancelled
+DashBoard
+Go Back To Main Screen
+Invalid
+Pending
+Rejected
+Restore Database
+Search
+NOTE=Access Requests

@@ -1,0 +1,37 @@
+TITLE=Customers
+TILE|Show Filters|Dis=False
+TILE|Show Categories List|Dis=False
+TILE|Show Filter|Dis=False
+TILE|Show Categories Tree|Dis=False
+TILE|Show Categories by level|Dis=False
+TILE|Show Collection List|Dis=False
+TILE|Bulk Edit|Dis=False
+TILE|Export Customer|Dis=False
+TILE|Convert Store Credit To Cash|Dis=False
+TILE|Send SMS|Dis=False
+TILE|Send Email|Dis=False
+TILE|Send SMS To All Customers With Matching Search Condition|Dis=False
+TILE|Send SMS To Selected Customers With Matching Search Condition|Dis=False
+TILE|Appointment History|Dis=False
+TILE|Invoice History|Dis=False
+TILE|Sales Return History|Dis=False
+TILE|Item Sales History|Dis=False
+TILE|Sold Package History|Dis=False
+BTN|->
+BTN|!
+BTN|Search
+BTN|Show Active
+BTN|Also Show InActive
+BTN|Show Inactive
+BTN|Show Only Customer With Pending Payment
+BTN|Show Images
+BTN|DashBoard
+BTN|Go Back To Main Screen
+BTN|Backup Database
+BTN|Restore Database
+BTN|About Us
+BTN|1
+BTN|2
+BTN|3
+BTN|4
+EDITS|1

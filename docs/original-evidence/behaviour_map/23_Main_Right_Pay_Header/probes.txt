@@ -1,0 +1,18 @@
+
+CLICK|Change     Quantity   F2  |OPENS|Information|MSG|There is no item to Change the Quantity.
+CLICK|Remove    Item    F4|OPENS|Information|MSG|There is no item to remove.
+CLICK|Show Stock|OPENS|Item Stock Details|MSG|0.00 || - || - || Sales Price: || Barcode: || Item Name: || &Barcode : || &Item Name :
+CLICK|Hold     Invoice  F6|OPENS|Information|MSG|There is no invoice in progress.
+CLICK|Pick Held Invoice  F7|OPENS|Error|MSG|There are no held invoices.
+CLICK|Cancel Invoice  F10|OPENS|HDPOS Smart V2|MSG|0.00 || Quantity Total : || 0 || Total : || Discount Amount  : || 0.00 || &Customer : || &Sales Executive :
+CLICK|Show Tax Details|OPENS|HDPOS Smart V2|MSG|0.00 || Quantity Total : || 0 || Total : || Discount Amount  : || 0.00 || &Customer : || &Sales Executive :
+CLICK|Show Offer Details  F12|OPENS|HDPOS Smart V2|MSG|0.00 || Quantity Total : || 0 || Total : || Discount Amount  : || 0.00 || &Customer : || &Sales Executive :
+CLICK|Set-Up|OPENS|Initializing|MSG|0.00 || Quantity Total : || 0 || Total : || Discount Amount  : || 0.00 || &Customer : || &Sales Executive :
+CLICK|Pay Now  (F8)|OPENS|Information|MSG|Invoice Quantity is zero.
+CLICK|Estimate  (F11)|OPENS|Information|MSG|There is no invoice in progress.
+SKIP|Express Pay (F5)|may save immediately
+SKIP|Save && Print Estimate|persist
+LOOKUP_DOT|1888,873|OPENS|Customer Manager
+LOOKUP_DOT|1888,901|OPENS|Employee Manager
+LOOKUP_DOT|1642,98|OPENS|Item Manager
+LOOKUP_DOT|1854,74|OPENS|

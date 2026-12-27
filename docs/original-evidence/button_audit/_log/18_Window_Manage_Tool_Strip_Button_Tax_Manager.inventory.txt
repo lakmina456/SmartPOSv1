@@ -1,0 +1,8 @@
+﻿button|push|->
+button|push|!
+button|push|Search
+button|push|
+button|push|OK
+button|push|Cancel
+tile|tile|Add Advance Tax Structure
+tile|tile|toolStripButton1

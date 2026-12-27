@@ -1,0 +1,28 @@
+[
+    {
+        "Tab":  "(no tabs)",
+        "Control":  "Allow To Resize and Reorder Columns in Search Grids",
+        "Before":  "off",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "(no tabs)",
+        "Control":  "Remember Column Sizes and Order After Application Close",
+        "Before":  "off",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    }
+]

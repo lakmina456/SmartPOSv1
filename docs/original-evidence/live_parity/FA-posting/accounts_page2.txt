@@ -1,0 +1,19 @@
+﻿Account Name|Search Code|Account Type|Description|Is Auto Generated
+Mahesh Bhat[C-C00006] A/c|(null)|Balance Sheet|Auto generated customer account.|Yes
+Petty Cash A/c (Hyper Drive Grocery Store)|(null)|Balance Sheet|Auto Generated Petty Cash Account|Yes
+Petty Cash Adjustment A/c (Hyper Drive Grocery Store)|(null)|Balance Sheet|Auto Generated Petty Cash Adjustment Account|Yes
+Purchase A/c|(null)|Profit and Loss|Auto Generated Purchase Account|Yes
+Sales A/c|(null)|Profit and Loss|Auto Generated Sales Account|Yes
+SGST@2.5 - Purchase A/c|(null)|Balance Sheet|Auto generated purchase Tax account.|Yes
+SGST@2.5 - Sales A/c|(null)|Balance Sheet|Auto generated Tax account.|Yes
+SGST@9 - Purchase A/c|(null)|Balance Sheet|Auto generated purchase Tax account.|Yes
+SGST@9 - Sales A/c|(null)|Balance Sheet|Auto generated Tax account.|Yes
+Sindhura Gowda[C-C00003] A/c|(null)|Balance Sheet|Auto generated customer account.|Yes
+Srihari Vemula[E-E00001] A/c|(null)|Balance Sheet|Auto generated employee account.|Yes
+Srikar Alvala[E-E00002] A/c|(null)|Balance Sheet|Auto generated employee account.|Yes
+Store Credit A/c (Hyper Drive Grocery Store)|(null)|Balance Sheet|Auto Generated Store Credit Account|Yes
+VAT - CreditAccumulatedInPurchase A/c|(null)|Profit And Loss|Auto generated creadit accumulated purchase Tax account.|Yes
+VAT - CreditClaimedAgainstPurchase A/c|(null)|Balance Sheet|Auto generated credit clamed against purchase Tax account.|Yes
+VAT - Purchase A/c|(null)|Balance Sheet|Auto generated purchase Tax account.|Yes
+VAT - Sales A/c|(null)|Balance Sheet|Auto generated Tax account.|Yes
+VAT 5.5 - Sales A/c|(null)|Balance Sheet|Auto generated Tax account.|Yes

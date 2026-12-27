@@ -1,0 +1,12 @@
+﻿button|push|OK (F8)
+button|push|Cancel
+button|push|Add Spot Discount for Selected Item
+button[DISABLED]|push|Apply Discount After Tax
+button[DISABLED]|push|Apply Discount Before Tax
+button[DISABLED]|push|Discount Amount
+button[DISABLED]|push|Discount Percentage (%)
+button|push|Add Spot Discount for Total Invoice Bill amount
+button|push|Apply Discount After Tax
+button|push|Apply Discount Before Tax
+button|push|Discount Amount
+button|push|Discount Percentage (%)

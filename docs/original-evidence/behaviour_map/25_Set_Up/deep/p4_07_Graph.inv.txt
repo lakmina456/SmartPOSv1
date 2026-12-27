@@ -1,0 +1,27 @@
+TITLE=Graph
+TILE|New Graph|Dis=False
+TILE|Modify Graph|Dis=False
+TILE|Delete Graph|Dis=False
+TILE|Clone Graph|Dis=False
+TILE|Run|Dis=False
+TILE|New Graph Group|Dis=False
+TILE|Modify Group|Dis=False
+TILE|Remove Group|Dis=False
+TILE|Remove Graphs From Group|Dis=True
+TILE|Activate Graph|Dis=False
+TILE|Deactivate Graph|Dis=False
+BTN|Show All Graphs Under Graph Group
+BTN|Show Inactive Graphs Also
+BTN|->
+BTN|!
+BTN|Search
+BTN|DashBoard
+BTN|Go Back To Main Screen
+BTN|Backup Database
+BTN|Restore Database
+BTN|About Us
+BTN|1
+BTN|2
+BTN|3
+BTN|4
+EDITS|1

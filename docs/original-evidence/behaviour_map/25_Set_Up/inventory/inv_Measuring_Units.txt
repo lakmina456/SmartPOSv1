@@ -1,0 +1,16 @@
+TITLE=Measuring Units
+BUTTONS:
+!
+->
+1
+2
+3
+4
+About Us
+Backup Database
+DashBoard
+Go Back To Main Screen
+Restore Database
+Search
+Show Images
+NOTE=grid Name/Sort Index/Color; units Gram/Kg/litre/meter/Pc/Qty

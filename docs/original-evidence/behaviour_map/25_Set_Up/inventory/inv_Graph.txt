@@ -1,0 +1,17 @@
+TITLE=Graph
+BUTTONS:
+!
+->
+1
+2
+3
+4
+About Us
+Backup Database
+DashBoard
+Go Back To Main Screen
+Restore Database
+Search
+Show All Graphs Under Graph Group
+Show Inactive Graphs Also
+NOTE=page4 slot 8

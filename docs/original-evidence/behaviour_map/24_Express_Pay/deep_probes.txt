@@ -1,0 +1,2 @@
+F5_EMPTY|Information|Invoice amount is zero.
+DONE_24|2026-12-13 empty only (with-item deferred Wave 2)

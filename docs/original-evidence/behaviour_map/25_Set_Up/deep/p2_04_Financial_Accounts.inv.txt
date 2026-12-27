@@ -1,0 +1,22 @@
+TITLE=Financial Accounts
+TILE|Show Filters|Dis=False
+TILE|Show Categories List|Dis=False
+TILE|Show Filter|Dis=False
+TILE|Show Categories Tree|Dis=False
+TILE|Show Categories by level|Dis=False
+TILE|View Combined  Ledger|Dis=False
+TILE|View Combined Ledger of all Accounts|Dis=False
+BTN|->
+BTN|!
+BTN|Search
+BTN|Show All
+BTN|DashBoard
+BTN|Go Back To Main Screen
+BTN|Backup Database
+BTN|Restore Database
+BTN|About Us
+BTN|1
+BTN|2
+BTN|3
+BTN|4
+EDITS|1

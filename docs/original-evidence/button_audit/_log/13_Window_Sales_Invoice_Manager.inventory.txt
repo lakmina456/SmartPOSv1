@@ -1,0 +1,29 @@
+﻿button|push|Web Order
+button|push|Not Delivered
+button|push|Delivered
+button|push|Pending
+button|push|Cleared
+button|push|->
+button|push|!
+button|push|Search
+button|push|Apply Date
+button|push|
+tile|tile|View Invoice
+tile|tile|Cancel Invoice
+tile[DISABLED]|tile|Mark As Delivered
+tile|tile|Mark As Not Delivered
+tile|tile|securedToolStripButton1
+tile|tile|securedToolStripButton2
+tile|tile|Clone Invoice
+tile|tile|Delete Invoice
+tile|tile|Missing Sales Invoice Numbers
+tile|tile|securedToolStripButton1
+tile|tile|Complete Export Item
+tile|tile|Receive Payment For Selected Customer
+tile|tile|Delete Sales Invoice With Matching Condition
+tile|tile|Clear Old Shopping Cart
+tile|tile|Change Customer
+tile|tile|Show Invoice KOTs
+tile|tile|Show All KOTs
+tile|tile|Mark In Progress Invoice As Held
+tile|tile|Download Pdf

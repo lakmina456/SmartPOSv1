@@ -1,0 +1,23 @@
+NAME=Pole Display
+TITLE=Pole Display Setting
+BTN|Advance Settings...
+BTN|&VFD used while selling
+BTN|Cancel
+BTN|Apply
+EDITS|0
+STATIC|Template For First Line :
+STATIC|Template For Second Line :
+STATIC|Template For First Line :
+STATIC|Template For Second Line :
+STATIC|Wait after invoice complete :
+STATIC|Seconds
+STATIC|Balance Text :
+STATIC|Total Text :
+STATIC|Thank you Text :
+STATIC|Welcome Text :
+STATIC|&Handshake :
+STATIC|&Stop bits :
+STATIC|&Parity :
+STATIC|&Data bits :
+STATIC|&Bits per second :
+STATIC|Serial Port :

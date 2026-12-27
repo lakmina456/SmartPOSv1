@@ -1,0 +1,8 @@
+WINDOW=Confirm?
+CTRL|Window.8||en=en|L=796|T=531|W=328|H=35|
+CTRL|BUTTON|push|en=en|L=963|T=534|W=64|H=23|&No
+CTRL|BUTTON|push|en=en|L=894|T=534|W=64|H=23|&Yes
+CTRL|Window.8||en=en|L=796|T=488|W=328|H=43|
+CTRL|Window.8||en=en|L=838|T=488|W=286|H=43|
+CTRL|STATIC||en=en|L=843|T=497|W=256|H=13|Are you sure, you want to switch the user ?
+CTRL|Window.8||en=en|L=796|T=488|W=42|H=43|

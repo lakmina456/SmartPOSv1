@@ -1,0 +1,21 @@
+TITLE=Drill Downs
+TILE|New Drill Down|Dis=False
+TILE|Modify Drill Down|Dis=False
+TILE|Delete Drill Down|Dis=False
+TILE|Clone Drill Down|Dis=False
+TILE|Run|Dis=False
+TILE|Export|Dis=False
+TILE|Import|Dis=False
+BTN|->
+BTN|!
+BTN|Search
+BTN|DashBoard
+BTN|Go Back To Main Screen
+BTN|Backup Database
+BTN|Restore Database
+BTN|About Us
+BTN|1
+BTN|2
+BTN|3
+BTN|4
+EDITS|1

@@ -1,0 +1,20 @@
+TITLE=Purchase Orders
+BUTTONS:
+!
+->
+1
+2
+3
+4
+About Us
+Auto Generated
+Backup Database
+DashBoard
+Go Back To Main Screen
+Restore Database
+Search
+Show Active
+Show All
+Show Complete
+Show Pending
+NOTE=filters Show All/Active/Pending/Complete/Auto Generated; grid PO#/Status/Type/Date/Supplier

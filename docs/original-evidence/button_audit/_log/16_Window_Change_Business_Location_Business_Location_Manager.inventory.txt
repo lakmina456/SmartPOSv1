@@ -1,0 +1,6 @@
+﻿button|push|->
+button|push|!
+button|push|Search
+button|push|
+button[DISABLED]|push|OK
+button|push|Cancel

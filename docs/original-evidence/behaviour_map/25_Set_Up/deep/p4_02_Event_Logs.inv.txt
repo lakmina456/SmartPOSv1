@@ -1,0 +1,19 @@
+TITLE=Event Logs
+TILE|Delete|Dis=False
+TILE|Delete All|Dis=False
+TILE|Export|Dis=False
+TILE|Event Setting|Dis=False
+BTN|->
+BTN|!
+BTN|Search
+BTN|Apply Date Range
+BTN|DashBoard
+BTN|Go Back To Main Screen
+BTN|Backup Database
+BTN|Restore Database
+BTN|About Us
+BTN|1
+BTN|2
+BTN|3
+BTN|4
+EDITS|1

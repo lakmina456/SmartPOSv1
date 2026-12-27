@@ -1,0 +1,8 @@
+
+EMPTY|OPENS|Information|MSG|Invoice amount is zero.
+WITH_ITEM|OPENS|Returnable Amount|MSG|136.34 || 0.00 || Received  Amount  : || Ctrl+P || Returnable Balance : || Final Total : || Roundoff Amount  : || 0.00 || Total  Before roundoff : || 136.34 || Hyp-I00025 || Number :
+INVOICE_BEFORE|Hyp-I00025|AFTER|Hyp-I00025
+RETURNABLE_OK|OPENS|Error|MSG|Received amount cannot be less than final invoice total.
+FINAL_INVOICE|Hyp-I00025
+EP_COMPLETE|FRONT|Save Print Output As|MSG|0.00 || Quantity Total : || 3 || Total : || Discount Amount  : || 409.01 || &Customer : || &Sales Executive : || Alt+T || Date : || 12/12/2026 || Hyp-I00025 || Invoice # : || Search with S&tock : || Search C&ode : || Alt+I || &Item Name : || Alt+B || &Barcode : || 01 - Manager's Drawer|RECV|409.01
+FINAL|inv=Hyp-I00026|qty=0

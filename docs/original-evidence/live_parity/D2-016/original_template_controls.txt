@@ -1,0 +1,27 @@
+﻿3411640|Window.8||3,26,562,496|en
+2623222|STATIC|and  you have defined the following Custom Fields:|17,269,296,13|en
+1837868|STATIC|"Cotton Shirt"|136,252,95,14|en
+3475194|STATIC|If your item Name is|17,252,119,13|en
+787032|STATIC|DOUBLE CLICK the field name from the below list box to add into the template|15,98,374,13|en
+1050058|LISTBOX||15,121,287,108|en
+852594|STATIC|Item Name 3 : |17,500,76,13|en
+2821186|STATIC|Item Name 2 : |17,451,76,13|en
+4000208|STATIC|Item Name 1 : |17,403,76,13|en
+655846|STATIC|Template 3 : |24,481,69,13|en
+2165136|STATIC|Template 2 : |24,432,69,13|en
+2755222|STATIC|Template 1 : |24,382,69,13|en
+1771020|STATIC|Cotton Shirt-XXL_Designer Shirts, Color: Red(144567)|88,498,399,16|en
+1051146|STATIC|[Name]-[Size]_[Type], Color: [Color] ([Code])|89,479,339,16|en
+1182392|STATIC|Cotton Shirt (Designed Shirts) (144567) (C- Red)_XXL|89,450,400,16|en
+14550470|STATIC|[Name] ([Type]) ([Code]) (C- [Color])_[Size]|89,430,333,16|en
+2887522|STATIC|Cotton Shirt - Red - XXL - Designer Shirts - 144567|89,400,373,16|en
+1967508|STATIC|[Name] - [Color] - [Size] - [Type] - [Code]|89,380,309,16|en
+3083824|STATIC|Below are the Sample Templates and unique Item Names :|12,357,337,13|en
+2164450|STATIC|Color =  "Red"  Size =  "XXL"   Type = "Designer Shirts"  Code = "144567"|17,288,161,56|en
+5638930|STATIC|Example:|17,232,58,13|en
+3411062|EDIT|[ufBrand] [Name]|16,69,539,22|en
+3345314|STATIC|Specify the Item Unique name Template below:|15,44,230,13|en
+1116568|Window.8||3,522,562,37|en
+7014860|BUTTON|Apply to all Items|15,530,109,23|en
+1182420|BUTTON|Close|480,530,75,23|en
+3476142|BUTTON|Apply|401,530,75,23|en

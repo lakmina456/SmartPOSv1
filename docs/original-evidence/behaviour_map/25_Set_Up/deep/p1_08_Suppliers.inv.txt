@@ -1,0 +1,27 @@
+TITLE=Suppliers
+TILE|Show Filters|Dis=False
+TILE|View Ledger|Dis=False
+TILE|Export Suppliers|Dis=False
+TILE|Send SMS|Dis=False
+TILE|Send Email|Dis=False
+TILE|View GRN|Dis=False
+TILE|View Purchase Returns|Dis=False
+TILE|View Credit Notes|Dis=False
+BTN|->
+BTN|!
+BTN|Search
+BTN|Show Active
+BTN|Show All
+BTN|Show Inactive
+BTN|Show Supplier have Pending Payment within
+BTN|Show Images
+BTN|DashBoard
+BTN|Go Back To Main Screen
+BTN|Backup Database
+BTN|Restore Database
+BTN|About Us
+BTN|1
+BTN|2
+BTN|3
+BTN|4
+EDITS|1

@@ -1,0 +1,25 @@
+TITLE=Cheques
+TILE|Mark As Received|Dis=False
+TILE|Deposit To Bank|Dis=False
+TILE|Mark As Cleared|Dis=False
+TILE|Return To Customer|Dis=False
+TILE|Mark As Bounced|Dis=False
+BTN|Deposited To Bank
+BTN|Returned To Customer
+BTN|Lost
+BTN|Cleared
+BTN|Bounced
+BTN|Received
+BTN|->
+BTN|!
+BTN|Search
+BTN|DashBoard
+BTN|Go Back To Main Screen
+BTN|Backup Database
+BTN|Restore Database
+BTN|About Us
+BTN|1
+BTN|2
+BTN|3
+BTN|4
+EDITS|1

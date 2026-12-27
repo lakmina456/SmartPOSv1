@@ -1,0 +1,17 @@
+TITLE=Financial Transactions
+BUTTONS:
+!
+->
+1
+2
+3
+4
+About Us
+Backup Database
+DashBoard
+Go Back To Main Screen
+Restore Database
+Search
+Show FA Transaction Documents
+Show FA Transactions
+NOTE=date From/To; Select Company; Select Business Location; Select Financial Account; grid Business Location/Transaction Type/Account Name/Transaction Date/Credit Amount

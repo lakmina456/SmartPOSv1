@@ -1,0 +1,711 @@
+﻿
+17:37:43|START|page=1|start=0|count=2
+17:37:46|MODULE_BEGIN|1|0|Items
+17:37:49|MODULE_OPEN|Items|FRONT=MOUSE L @16,15 Items
+17:40:22|PROBE|Items|MOUSE L @22,23
+17:40:22|PROBE|Items|MOUSE L @66,23
+17:40:22|PROBE|Items|MOUSE L @12,12
+17:40:22|PROBE|Items|MOUSE L @35,12
+17:40:22|PROBE|Items|MOUSE L @22,23
+17:40:22|PROBE|Items|MOUSE L @66,23
+17:40:22|PROBE|Items|MOUSE L @110,23
+17:40:22|PROBE|Items|MOUSE L @154,23
+17:40:22|PROBE|Items|MOUSE L @198,23
+17:40:22|PROBE|Items|MOUSE L @420,23
+17:40:22|PROBE|Items|MOUSE L @40,12
+17:40:22|PROBE|Items|MOUSE L @464,23
+17:40:22|PROBE|Items|MOUSE L @40,12
+17:40:22|PROBE|Items|MOUSE L @642,23
+17:40:22|PROBE|Items|MOUSE L @40,12
+17:40:22|PROBE|Items|CLICK|Show Filters|FRONT=Items|MSG=
+17:40:22|PROBE|Items|CLICK|4|FRONT=Items|MSG=
+17:40:22|PROBE|Items|CLICK|Refresh Filters|FRONT=Items|MSG=
+17:40:22|PROBE|Items|CLICK|Unselect All|FRONT=Items|MSG=
+17:40:22|PROBE|Items|CLICK|Show Categories List|FRONT=Items|MSG=
+17:40:22|PROBE|Items|CLICK|Show Filter|FRONT=Items|MSG=
+17:40:22|PROBE|Items|CLICK|Show Categories Tree|FRONT=Items|MSG=
+17:40:22|PROBE|Items|CLICK|Show Categories by level|FRONT=Items|MSG=
+17:40:22|PROBE|Items|CLICK|Show Collection List|FRONT=Items|MSG=
+17:40:22|PROBE|Items|SKIP|Send Data to Weighing Scale|reason=destructive_or_persist
+17:40:22|PROBE|Items|DIS|Item Sort Definition
+17:40:22|PROBE|Items|OPEN|View Purchase Price History|WIN=Item Purchase Price History|TILES=|BTNS=-> | ! | Search | Close
+17:40:22|PROBE|Items|OPEN|View Sales Price History|WIN=Item Sales Price History|TILES=|BTNS=-> | ! | Search | Close
+17:40:22|PROBE|Items|OPEN|Show Stock|WIN=Item Stock|TILES=Stock Correction, Stock Transaction Ledger, Show Batch Wise Stock Detail, toolStripButton1, Edit Label, View Item Label |BTNS=-> | ! | Search | ... | Close
+17:40:22|PROBE|Items|CAP|remaining_tiles_not_probed
+17:40:22|MODULE_DONE|Items|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p1_00_Items.md
+17:40:22|MODULE_BEGIN|1|1|GRN
+17:40:25|MODULE_OPEN|GRN|FRONT=MOUSE L @16,15 GRN
+17:42:08|PROBE|GRN|MOUSE L @110,23
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @221,23
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @309,23
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|MOUSE L @32,11
+17:42:08|PROBE|GRN|MOUSE L @40,12
+17:42:08|PROBE|GRN|SKIP|Add Simple GRN|reason=destructive_or_persist
+17:42:08|PROBE|GRN|OPEN|GRN By Template|WIN=Item Entry By Template|TILES=Import Item from excel, Create EXCEL Template , Remove Item F4|BTNS=Pick Message | ... | Apply Discount | Discount Percent | Discount Flat | Pay In &Cash | Clone | Hold | Cancel | Save (F8) | Always Create New Item | Entry By Template | After Tax | Basic Price
+17:42:08|PROBE|GRN|OPEN|Pick Held GRN|WIN=Item Entry By Template|TILES=Import Item from excel, Create EXCEL Template , Remove Item F4|BTNS=Pick Message | ... | Apply Discount | Discount Percent | Discount Flat | Pay In &Cash | Clone | Hold | Cancel | Save (F8) | Always Create New Item | Entry By Template | After Tax | Basic Price
+17:42:08|PROBE|GRN|SKIP|Delete GRN|reason=destructive_or_persist
+17:42:08|PROBE|GRN|OPEN|Edit GRN|WIN=Edit GRN|TILES=Remove Item F4, Show Payment History F6, Return Selected Item F10, Show Purchase Return F7, Show Purchase Price History F11, Print Barcode Stickers For Selected Items  F12 , Change Quantity F2,  , Show Stock, Calculator, Upload Item For GRN, Create EXCEL Template For GRN, Add New Item, View Batch Quantity, Add Labels Ctrl+L or Alt+L, Apply Discount On Items, Attachments, Change Purchase Tax, Calculate Purchase/Sales  Price From MRP|BTNS=Auto Save in Draft Every 2 Minutes | ... | Receive Items with existing &Purchase Order | Add All Items | Show Images | Item Entry By Template | Create Item If not Exist | Keep Focus on Last Added Item | By Template (F10) | Pick Message | Edit | Apply For Effective Price | Apply Discount | Discount Percent | Discount Flat | Close | Save && Print (F5) | Save (F8)
+17:42:08|PROBE|GRN|SKIP|Make Payment To Selected Supplier|reason=destructive_or_persist
+17:42:08|PROBE|GRN|SKIP|Delete GRN with Matching Search Criteria|reason=destructive_or_persist
+17:42:08|PROBE|GRN|SKIP|Complete Edit GRN|reason=destructive_or_persist
+17:42:08|MODULE_DONE|GRN|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p1_01_GRN.md
+17:42:08|BATCH_DONE|page=1
+17:42:41|START|page=1|start=2|count=4
+17:43:13|MODULE_BEGIN|1|2|Manage Stock
+17:43:47|MODULE_OPEN|Manage Stock|FRONT=MOUSE L @32,11 Edit GRN
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|MOUSE L @32,11
+17:45:40|PROBE|Manage Stock|SKIP|Remove Item F4|reason=destructive_or_persist
+17:45:40|PROBE|Manage Stock|DIS|Show Payment History F6
+17:45:40|PROBE|Manage Stock|DIS|Return Selected Item F10
+17:45:40|PROBE|Manage Stock|DIS|Show Purchase Return F7
+17:45:40|PROBE|Manage Stock|OPEN|Show Purchase Price History F11|WIN=Item Purchase Price History|TILES=|BTNS=-> | ! | Search | Close
+17:45:40|PROBE|Manage Stock|SKIP|Print Barcode Stickers For Selected Items  F12 |reason=destructive_or_persist
+17:45:40|PROBE|Manage Stock|DIS|Change Quantity F2
+17:45:40|PROBE|Manage Stock|DIS| 
+17:45:40|PROBE|Manage Stock|OPEN|Show Stock|WIN=Edit GRN|TILES=Remove Item F4, Show Payment History F6, Return Selected Item F10, Show Purchase Return F7, Show Purchase Price History F11, Print Barcode Stickers For Selected Items  F12 , Change Quantity F2,  , Show Stock, Calculator, Upload Item For GRN, Create EXCEL Template For GRN, Add New Item, View Batch Quantity, Add Labels Ctrl+L or Alt+L, Apply Discount On Items, Attachments, Change Purchase Tax, Calculate Purchase/Sales  Price From MRP|BTNS=Auto Save in Draft Every 2 Minutes | ... | Receive Items with existing &Purchase Order | Add All Items | Show Images | Item Entry By Template | Create Item If not Exist | Keep Focus on Last Added Item | By Template (F10) | Pick Message | Edit | Apply For Effective Price | Apply Discount | Discount Percent | Discount Flat | Close | Save && Print (F5) | Save (F8)
+17:45:40|PROBE|Manage Stock|OPEN|Calculator|WIN=Edit GRN|TILES=Remove Item F4, Show Payment History F6, Return Selected Item F10, Show Purchase Return F7, Show Purchase Price History F11, Print Barcode Stickers For Selected Items  F12 , Change Quantity F2,  , Show Stock, Calculator, Upload Item For GRN, Create EXCEL Template For GRN, Add New Item, View Batch Quantity, Add Labels Ctrl+L or Alt+L, Apply Discount On Items, Attachments, Change Purchase Tax, Calculate Purchase/Sales  Price From MRP|BTNS=Auto Save in Draft Every 2 Minutes | ... | Receive Items with existing &Purchase Order | Add All Items | Show Images | Item Entry By Template | Create Item If not Exist | Keep Focus on Last Added Item | By Template (F10) | Pick Message | Edit | Apply For Effective Price | Apply Discount | Discount Percent | Discount Flat | Close | Save && Print (F5) | Save (F8)
+17:45:40|PROBE|Manage Stock|DIS|Upload Item For GRN
+17:45:40|PROBE|Manage Stock|SKIP|Create EXCEL Template For GRN|reason=destructive_or_persist
+17:45:40|PROBE|Manage Stock|SKIP|Add New Item|reason=destructive_or_persist
+17:45:40|PROBE|Manage Stock|DIS|View Batch Quantity
+17:45:40|PROBE|Manage Stock|SKIP|Add Labels Ctrl+L or Alt+L|reason=destructive_or_persist
+17:45:40|PROBE|Manage Stock|SKIP|Apply Discount On Items|reason=destructive_or_persist
+17:45:40|PROBE|Manage Stock|OPEN|Attachments|WIN=Manage Attachments|TILES=Add Attachment, View Attachment, Delete Attachment, Download Attachment|BTNS=-> | ! | Search | Close
+17:45:40|PROBE|Manage Stock|DIS|Change Purchase Tax
+17:45:40|PROBE|Manage Stock|OPEN|Calculate Purchase/Sales  Price From MRP|WIN=Edit GRN|TILES=Remove Item F4, Show Payment History F6, Return Selected Item F10, Show Purchase Return F7, Show Purchase Price History F11, Print Barcode Stickers For Selected Items  F12 , Change Quantity F2,  , Show Stock, Calculator, Upload Item For GRN, Create EXCEL Template For GRN, Add New Item, View Batch Quantity, Add Labels Ctrl+L or Alt+L, Apply Discount On Items, Attachments, Change Purchase Tax, Calculate Purchase/Sales  Price From MRP|BTNS=Auto Save in Draft Every 2 Minutes | ... | Receive Items with existing &Purchase Order | Add All Items | Show Images | Item Entry By Template | Create Item If not Exist | Keep Focus on Last Added Item | By Template (F10) | Pick Message | Edit | Apply For Effective Price | Apply Discount | Discount Percent | Discount Flat | Close | Save && Print (F5) | Save (F8)
+17:45:41|MODULE_DONE|Manage Stock|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p1_02_Manage_Stock.md
+17:45:41|MODULE_BEGIN|1|3|Transfer Stock
+17:45:54|MODULE_OPEN|Transfer Stock|FRONT=MOUSE L @16,15 Transfer Stock
+17:46:44|PROBE|Transfer Stock|MOUSE L @12,11
+17:46:44|PROBE|Transfer Stock|SKIP|Add Stock Transfer|reason=destructive_or_persist
+17:46:44|PROBE|Transfer Stock|CLICK|View Stock Transfer|FRONT=Transfer Stock|MSG=
+17:46:44|PROBE|Transfer Stock|CLICK|Stock Transfer|FRONT=Warning|MSG=This functionality makes bulk changes to your data.    We suggest that you backup your database before making bulk changes to your data. Do you want to backup your database now?
+17:46:44|PROBE|Transfer Stock|SKIP|Delete Stock Transfer|reason=destructive_or_persist
+17:46:44|PROBE|Transfer Stock|SKIP|Add Stock Transfer Request|reason=destructive_or_persist
+17:46:44|PROBE|Transfer Stock|SKIP|Complete Stock Transfer Request|reason=destructive_or_persist
+17:46:44|PROBE|Transfer Stock|CLICK|Pick Held Stock Transfer|FRONT=Transfer Stock|MSG=
+17:46:44|PROBE|Transfer Stock|SKIP|Create Excel Template|reason=destructive_or_persist
+17:46:44|PROBE|Transfer Stock|SKIP|Export Item|reason=destructive_or_persist
+17:46:44|PROBE|Transfer Stock|SKIP|Complete Export Item|reason=destructive_or_persist
+17:46:44|PROBE|Transfer Stock|OPEN|View Transit Documents|WIN=Stock Transit Documents|TILES=Add Stock Transfer, View Stock Transfer, Stock Transfer, Delete Stock Transfer, Add Stock Transfer Request, Complete Stock Transfer Request, Pick Held Stock Transfer, Create Excel Template, Export Item, Complete Export Item|BTNS=Close | ... | -> | ! | Search
+17:46:44|PROBE|Transfer Stock|OPEN|!|WIN=Advanced Search
+17:46:44|MODULE_DONE|Transfer Stock|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p1_03_Transfer_Stock.md
+17:46:44|MODULE_BEGIN|1|4|Cash Registers
+17:46:46|MODULE_OPEN|Cash Registers|FRONT=MOUSE L @16,15 Cash Registers
+17:50:54|START|page=1|start=2|count=14
+17:50:57|MODULE_BEGIN|1|2|Manage Stock
+17:51:00|MODULE_OPEN|Manage Stock|FRONT=MOUSE L @16,15 Manage Stock
+17:52:33|PROBE|Manage Stock|MOUSE L @32,11
+17:52:33|PROBE|Manage Stock|MOUSE L @12,11
+17:52:33|PROBE|Manage Stock|SKIP|Stock Correction|reason=not_safe_open_use_inventory_only
+17:52:33|PROBE|Manage Stock|SKIP|Stock Correction For Dump Items|reason=not_safe_open_use_inventory_only
+17:52:33|PROBE|Manage Stock|OPEN|Pick Held Stock Correction|WIN=Held Stock Correction|TILES=|BTNS=OK | Cancel | Show Also In Progress Stock Correction Document | -> | ! | Search
+17:52:33|PROBE|Manage Stock|DIS|Reset Stock Of Selected Items
+17:52:33|PROBE|Manage Stock|DIS|Reset Stock Of All Items
+17:52:33|PROBE|Manage Stock|SKIP|Print Barcode Stickers for Stock Items (F12)|reason=not_safe_open_use_inventory_only
+17:52:33|PROBE|Manage Stock|CLICK|Show Batch Wise Stock Detail|FRONT=Manage Stock|MSG=
+17:52:33|PROBE|Manage Stock|SKIP|Stock Drill Down|reason=not_safe_open_use_inventory_only
+17:52:33|PROBE|Manage Stock|OPEN|Stock Ledger|WIN=Manage Stock Transaction Ledger|TILES=|BTNS=-> | ! | Search | Show Only Stock Transfer Transactions | Show Only Dump Stock Transactions | Show Only Stock Correction Transactions | ... | View Details | Print (F5)
+17:52:33|PROBE|Manage Stock|SKIP|Stock Purchase Value|reason=not_safe_open_use_inventory_only
+17:52:33|PROBE|Manage Stock|OPEN|Show Item Manager|WIN=Print Barcode Stickers For Stock Items|TILES=Remove Item (F4), Select GRN (F6), Change Quantity (F2) , Change Packaging Date, Change Batch Number, Create Excel Template, Import Items, Rate Card Mapping|BTNS=Fill Field1 With Rate Card Text | Print each page as a separate Print Job | Ask for batch when adding the item | ... | Save (F8) | Cancel | Print | Print Preview (F5)
+17:52:33|PROBE|Manage Stock|SKIP|Edit Label|reason=not_safe_open_use_inventory_only
+17:52:33|PROBE|Manage Stock|OPEN|Label Manager|WIN=Print Barcode Stickers For Stock Items|TILES=Remove Item (F4), Select GRN (F6), Change Quantity (F2) , Change Packaging Date, Change Batch Number, Create Excel Template, Import Items, Rate Card Mapping|BTNS=Fill Field1 With Rate Card Text | Print each page as a separate Print Job | Ask for batch when adding the item | ... | Save (F8) | Cancel | Print | Print Preview (F5)
+17:52:33|PROBE|Manage Stock|OPEN|Show PO History|WIN=Print Barcode Stickers For Stock Items|TILES=Remove Item (F4), Select GRN (F6), Change Quantity (F2) , Change Packaging Date, Change Batch Number, Create Excel Template, Import Items, Rate Card Mapping|BTNS=Fill Field1 With Rate Card Text | Print each page as a separate Print Job | Ask for batch when adding the item | ... | Save (F8) | Cancel | Print | Print Preview (F5)
+17:52:33|PROBE|Manage Stock|OPEN|Show Make Document|WIN=Print Barcode Stickers For Stock Items|TILES=Remove Item (F4), Select GRN (F6), Change Quantity (F2) , Change Packaging Date, Change Batch Number, Create Excel Template, Import Items, Rate Card Mapping|BTNS=Fill Field1 With Rate Card Text | Print each page as a separate Print Job | Ask for batch when adding the item | ... | Save (F8) | Cancel | Print | Print Preview (F5)
+17:52:33|PROBE|Manage Stock|OPEN|!|WIN=Advanced Search
+17:52:33|MODULE_DONE|Manage Stock|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p1_02_Manage_Stock.md
+17:52:33|MODULE_BEGIN|1|3|Transfer Stock
+17:52:36|MODULE_OPEN|Transfer Stock|FRONT=MOUSE L @16,15 Transfer Stock
+17:53:16|PROBE|Transfer Stock|MOUSE L @40,12
+17:53:16|PROBE|Transfer Stock|MOUSE L @12,11
+17:53:16|PROBE|Transfer Stock|SKIP|Add Stock Transfer|reason=not_safe_open_use_inventory_only
+17:53:16|PROBE|Transfer Stock|CLICK|View Stock Transfer|FRONT=Transfer Stock|MSG=
+17:53:16|PROBE|Transfer Stock|SKIP|Stock Transfer|reason=not_safe_open_use_inventory_only
+17:53:16|PROBE|Transfer Stock|SKIP|Delete Stock Transfer|reason=not_safe_open_use_inventory_only
+17:53:16|PROBE|Transfer Stock|SKIP|Add Stock Transfer Request|reason=not_safe_open_use_inventory_only
+17:53:16|PROBE|Transfer Stock|DIS|Complete Stock Transfer Request
+17:53:16|PROBE|Transfer Stock|OPEN|Pick Held Stock Transfer|WIN=Held Stock Transfer|TILES=|BTNS=OK | Cancel | Show Also In Progress Stock Transfer Document | -> | ! | Search
+17:53:16|PROBE|Transfer Stock|SKIP|Create Excel Template|reason=not_safe_open_use_inventory_only
+17:53:16|PROBE|Transfer Stock|SKIP|Export Item|reason=not_safe_open_use_inventory_only
+17:53:16|PROBE|Transfer Stock|SKIP|Complete Export Item|reason=not_safe_open_use_inventory_only
+17:53:16|PROBE|Transfer Stock|OPEN|View Transit Documents|WIN=Stock Transit Documents|TILES=Add Stock Transfer, View Stock Transfer, Stock Transfer, Delete Stock Transfer, Add Stock Transfer Request, Complete Stock Transfer Request, Pick Held Stock Transfer, Create Excel Template, Export Item, Complete Export Item|BTNS=Close | ... | -> | ! | Search
+17:53:16|PROBE|Transfer Stock|OPEN|!|WIN=Advanced Search
+17:53:16|MODULE_DONE|Transfer Stock|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p1_03_Transfer_Stock.md
+17:53:16|MODULE_BEGIN|1|4|Cash Registers
+17:53:18|MODULE_OPEN|Cash Registers|FRONT=MOUSE L @16,15 Cash Registers
+17:53:59|PROBE|Cash Registers|MOUSE L @37,11
+17:53:59|PROBE|Cash Registers|MOUSE L @12,11
+17:53:59|PROBE|Cash Registers|SKIP|Add Cash Register|reason=not_safe_open_use_inventory_only
+17:53:59|PROBE|Cash Registers|SKIP|Edit Cash Register|reason=not_safe_open_use_inventory_only
+17:53:59|PROBE|Cash Registers|CLICK|View Cash Register|FRONT=Cash Registers|MSG=
+17:53:59|PROBE|Cash Registers|SKIP|Delete Cash Register|reason=not_safe_open_use_inventory_only
+17:53:59|PROBE|Cash Registers|OPEN|Cash Register Amount Details|WIN=Cash Register Amount Details|TILES=|BTNS=Print (F5) | Close
+17:53:59|PROBE|Cash Registers|OPEN|View Cash Register Transaction|WIN=Cash Register Transaction|TILES=|BTNS=-> | ! | Search | Close | ... | View Details
+17:53:59|PROBE|Cash Registers|SKIP|Transfer Cash|reason=not_safe_open_use_inventory_only
+17:53:59|PROBE|Cash Registers|SKIP|Mark as Not In Use|reason=not_safe_open_use_inventory_only
+17:53:59|PROBE|Cash Registers|SKIP|Cash Registers Sales invoices|reason=not_safe_open_use_inventory_only
+17:53:59|PROBE|Cash Registers|SKIP|Cash Registers Sales Returns|reason=not_safe_open_use_inventory_only
+17:53:59|PROBE|Cash Registers|SKIP|Cash Registers Estimates|reason=not_safe_open_use_inventory_only
+17:53:59|PROBE|Cash Registers|SKIP|Cash Registers Advance Booking|reason=not_safe_open_use_inventory_only
+17:53:59|PROBE|Cash Registers|SKIP|Cash Register Receive Payment|reason=not_safe_open_use_inventory_only
+17:53:59|PROBE|Cash Registers|SKIP|Cash Register Purchases|reason=not_safe_open_use_inventory_only
+17:53:59|PROBE|Cash Registers|SKIP|Cash Register Purchases Returns|reason=not_safe_open_use_inventory_only
+17:53:59|PROBE|Cash Registers|SKIP|Cash Register Payment To Supplier|reason=not_safe_open_use_inventory_only
+17:53:59|PROBE|Cash Registers|OPEN|!|WIN=Advanced Search
+17:53:59|MODULE_DONE|Cash Registers|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p1_04_Cash_Registers.md
+17:53:59|MODULE_BEGIN|1|5|Sales Invoices
+17:54:01|MODULE_OPEN|Sales Invoices|FRONT=MOUSE L @16,15 Sales Invoices
+17:54:18|PROBE|Sales Invoices|OPEN|View Invoice|WIN=Sales Invoice Details|TILES=Sales Return Details, Add Selected Item Label, Show Measuring Denomination , Invoice Delivery Details, Export Invoice Item For GRN, Complete Export Item, Return Selected Item, View Composite Sales Return, View Batch Quantity, Show Item Manager, Change Customer, View Package Definition, toolStripButton2, Show KOTs, View Related time Token, toolStripButton2, View Customer Item|BTNS=... | Send | Print Delivery Challan (F7) | Print as Original Invoice (F8) | Cancel
+17:54:18|PROBE|Sales Invoices|SKIP|Cancel Invoice|reason=not_safe_open_use_inventory_only
+17:54:18|PROBE|Sales Invoices|DIS|Mark As Delivered
+17:54:18|PROBE|Sales Invoices|SKIP|Mark As Not Delivered|reason=not_safe_open_use_inventory_only
+17:54:18|PROBE|Sales Invoices|SKIP|securedToolStripButton1|reason=not_safe_open_use_inventory_only
+17:54:18|PROBE|Sales Invoices|SKIP|securedToolStripButton2|reason=not_safe_open_use_inventory_only
+17:54:18|PROBE|Sales Invoices|SKIP|Clone Invoice|reason=not_safe_open_use_inventory_only
+17:54:18|PROBE|Sales Invoices|SKIP|Delete Invoice|reason=not_safe_open_use_inventory_only
+17:54:18|PROBE|Sales Invoices|SKIP|Missing Sales Invoice Numbers|reason=not_safe_open_use_inventory_only
+17:54:18|PROBE|Sales Invoices|SKIP|securedToolStripButton1|reason=not_safe_open_use_inventory_only
+17:54:18|PROBE|Sales Invoices|SKIP|Complete Export Item|reason=not_safe_open_use_inventory_only
+17:54:18|PROBE|Sales Invoices|SKIP|Receive Payment For Selected Customer|reason=not_safe_open_use_inventory_only
+17:54:18|PROBE|Sales Invoices|SKIP|Delete Sales Invoice With Matching Condition|reason=not_safe_open_use_inventory_only
+17:54:18|PROBE|Sales Invoices|SKIP|Clear Old Shopping Cart|reason=not_safe_open_use_inventory_only
+17:54:18|PROBE|Sales Invoices|SKIP|Change Customer|reason=not_safe_open_use_inventory_only
+17:54:18|PROBE|Sales Invoices|OPEN|Show Invoice KOTs|WIN=HDPOS Smart V2|TILES=Composite Sales Return, Current Cash Register Amount, Cash Register Transfer Document, Change Cash Register, Sales Invoice, Sales Return, Receive Payments, Change Item Price (F3), Change Business Location, Show Purchase Price, Add Spot Discount, Cancel Spot Discount, Pictorial Billing, Switch User|BTNS=... | Pay Now  (F8) | Save && Print  Estimate  (Alt F11) | Estimate  (F11) | Express  Pay  (F5) | Show Stock | Hold     Invoice  F6 | Remove    Item    F4 | Set-Up | Show Offer Details  F12 | Hide Tax Details | Cancel Invoice  F10 | Pick Held Invoice  F7 | Change     Quantity   F2
+17:54:18|PROBE|Sales Invoices|CLICK|Show All KOTs|FRONT=HDPOS Smart V2|MSG=
+17:54:19|PROBE|Sales Invoices|SKIP|Mark In Progress Invoice As Held|reason=not_safe_open_use_inventory_only
+17:54:19|PROBE|Sales Invoices|SKIP|Download Pdf|reason=not_safe_open_use_inventory_only
+17:54:19|MODULE_DONE|Sales Invoices|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p1_05_Sales_Invoices.md
+17:54:19|MODULE_BEGIN|1|6|Customers
+17:54:23|MODULE_OPEN|Customers|FRONT=MOUSE L @16,15 Customers
+17:55:48|PROBE|Customers|MOUSE L @12,11
+17:55:48|PROBE|Customers|CLICK|Show Filters|FRONT=Customers|MSG=
+17:55:48|PROBE|Customers|CLICK|Show Categories List|FRONT=Customers|MSG=
+17:55:48|PROBE|Customers|CLICK|Show Filter|FRONT=Customers|MSG=
+17:55:48|PROBE|Customers|CLICK|Show Categories Tree|FRONT=Customers|MSG=
+17:55:48|PROBE|Customers|CLICK|Show Categories by level|FRONT=Customers|MSG=
+17:55:48|PROBE|Customers|CLICK|Show Collection List|FRONT=Customers|MSG=
+17:55:48|PROBE|Customers|SKIP|Bulk Edit|reason=not_safe_open_use_inventory_only
+17:55:48|PROBE|Customers|SKIP|Export Customer|reason=not_safe_open_use_inventory_only
+17:55:48|PROBE|Customers|SKIP|Convert Store Credit To Cash|reason=not_safe_open_use_inventory_only
+17:55:48|PROBE|Customers|SKIP|Send SMS|reason=not_safe_open_use_inventory_only
+17:55:48|PROBE|Customers|SKIP|Send Email|reason=not_safe_open_use_inventory_only
+17:55:48|PROBE|Customers|SKIP|Send SMS To All Customers With Matching Search Condition|reason=not_safe_open_use_inventory_only
+17:55:48|PROBE|Customers|SKIP|Send SMS To Selected Customers With Matching Search Condition|reason=not_safe_open_use_inventory_only
+17:55:48|PROBE|Customers|CLICK|Appointment History|FRONT=Customers|MSG=
+17:55:48|PROBE|Customers|CLICK|Invoice History|FRONT=Customers|MSG=
+17:55:48|PROBE|Customers|CLICK|Sales Return History|FRONT=Customers|MSG=
+17:55:48|PROBE|Customers|CLICK|Item Sales History|FRONT=Customers|MSG=
+17:55:48|PROBE|Customers|CLICK|Sold Package History|FRONT=Customers|MSG=
+17:55:48|PROBE|Customers|OPEN|!|WIN=Advanced Search
+17:55:48|MODULE_DONE|Customers|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p1_06_Customers.md
+17:55:48|MODULE_BEGIN|1|7|Receive Payments
+17:55:51|MODULE_OPEN|Receive Payments|FRONT=MOUSE L @16,15 Receive Payments
+17:55:58|PROBE|Receive Payments|MOUSE L @12,11
+17:55:58|PROBE|Receive Payments|SKIP|toolStripButton1|reason=not_safe_open_use_inventory_only
+17:55:58|PROBE|Receive Payments|SKIP|Delete Receive Payment|reason=not_safe_open_use_inventory_only
+17:55:58|PROBE|Receive Payments|SKIP|Cancel Receive Payment|reason=not_safe_open_use_inventory_only
+17:55:58|PROBE|Receive Payments|OPEN|!|WIN=Advanced Search
+17:55:58|MODULE_DONE|Receive Payments|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p1_07_Receive_Payments.md
+17:55:58|MODULE_BEGIN|1|8|Suppliers
+17:56:01|MODULE_OPEN|Suppliers|FRONT=MOUSE L @16,15 Suppliers
+17:59:02|PROBE|Suppliers|MOUSE L @34,12
+17:59:02|PROBE|Suppliers|CLICK|Show Filters|FRONT=Suppliers|MSG=
+17:59:02|PROBE|Suppliers|CLICK|View Ledger|FRONT=Suppliers|MSG=
+17:59:02|PROBE|Suppliers|SKIP|Export Suppliers|reason=not_safe_open_use_inventory_only
+17:59:02|PROBE|Suppliers|SKIP|Send SMS|reason=not_safe_open_use_inventory_only
+17:59:02|PROBE|Suppliers|SKIP|Send Email|reason=not_safe_open_use_inventory_only
+17:59:02|PROBE|Suppliers|OPEN|View GRN|WIN=View GRN|TILES=|BTNS=-> | ! | Search
+17:59:02|PROBE|Suppliers|OPEN|View Purchase Returns|WIN=View Purchase Return Entries|TILES=|BTNS=-> | ! | Search
+17:59:02|PROBE|Suppliers|CLICK|View Credit Notes|FRONT=HDPOS Smart V2|MSG=
+17:59:02|MODULE_DONE|Suppliers|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p1_08_Suppliers.md
+17:59:02|MODULE_BEGIN|1|9|Make Payments
+17:59:06|MODULE_OPEN|Make Payments|FRONT=MOUSE L @16,15 Make Payments
+17:59:13|PROBE|Make Payments|MOUSE L @12,11
+17:59:13|PROBE|Make Payments|SKIP|Delete Supplier Payment|reason=not_safe_open_use_inventory_only
+17:59:13|PROBE|Make Payments|OPEN|!|WIN=Advanced Search
+17:59:13|MODULE_DONE|Make Payments|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p1_09_Make_Payments.md
+17:59:13|MODULE_BEGIN|1|10|Business Locations
+17:59:16|MODULE_OPEN|Business Locations|FRONT=MOUSE L @16,15 Business Locations
+17:59:23|PROBE|Business Locations|MOUSE L @12,11
+17:59:23|PROBE|Business Locations|OPEN|!|WIN=Advanced Search
+17:59:23|MODULE_DONE|Business Locations|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p1_10_Business_Locations.md
+17:59:23|MODULE_BEGIN|1|11|Employees
+17:59:26|MODULE_OPEN|Employees|FRONT=MOUSE L @16,15 Employees
+17:59:39|PROBE|Employees|MOUSE L @12,11
+17:59:39|PROBE|Employees|CLICK|Show Filters|FRONT=Employees|MSG=
+17:59:39|PROBE|Employees|SKIP|Delete Employee|reason=not_safe_open_use_inventory_only
+17:59:39|PROBE|Employees|SKIP|Export Employees|reason=not_safe_open_use_inventory_only
+17:59:39|PROBE|Employees|SKIP|Send SMS|reason=not_safe_open_use_inventory_only
+17:59:39|PROBE|Employees|SKIP|Send Email|reason=not_safe_open_use_inventory_only
+17:59:39|PROBE|Employees|OPEN|!|WIN=Advanced Search
+17:59:39|MODULE_DONE|Employees|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p1_11_Employees.md
+17:59:39|MODULE_BEGIN|1|12|Sales Returns
+17:59:43|MODULE_OPEN|Sales Returns|FRONT=MOUSE L @16,15 HDPOS Smart V2
+17:59:45|PROBE|Sales Returns|SKIP|Composite Sales Return|reason=not_safe_open_use_inventory_only
+17:59:45|PROBE|Sales Returns|SKIP|Current Cash Register Amount|reason=not_safe_open_use_inventory_only
+17:59:45|PROBE|Sales Returns|SKIP|Cash Register Transfer Document|reason=not_safe_open_use_inventory_only
+17:59:45|PROBE|Sales Returns|SKIP|Change Cash Register|reason=not_safe_open_use_inventory_only
+17:59:45|PROBE|Sales Returns|SKIP|Sales Invoice|reason=not_safe_open_use_inventory_only
+17:59:45|PROBE|Sales Returns|SKIP|Sales Return|reason=not_safe_open_use_inventory_only
+17:59:45|PROBE|Sales Returns|SKIP|Receive Payments|reason=not_safe_open_use_inventory_only
+17:59:45|PROBE|Sales Returns|SKIP|Change Item Price (F3)|reason=not_safe_open_use_inventory_only
+17:59:45|PROBE|Sales Returns|SKIP|Change Business Location|reason=not_safe_open_use_inventory_only
+17:59:45|PROBE|Sales Returns|OPEN|Show Purchase Price|WIN=Invoice Item Price|TILES=|BTNS=Close
+17:59:45|PROBE|Sales Returns|SKIP|Add Spot Discount|reason=not_safe_open_use_inventory_only
+17:59:45|PROBE|Sales Returns|DIS|Cancel Spot Discount
+17:59:45|PROBE|Sales Returns|SKIP|Pictorial Billing|reason=not_safe_open_use_inventory_only
+17:59:45|PROBE|Sales Returns|SKIP|Switch User|reason=not_safe_open_use_inventory_only
+17:59:45|MODULE_DONE|Sales Returns|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p1_12_Sales_Returns.md
+17:59:45|MODULE_BEGIN|1|13|Access Rights
+17:59:50|MODULE_OPEN|Access Rights|FRONT=MOUSE L @16,15 Access Rights
+17:59:51|START|page=1|start=10|count=6
+17:59:51|PROBE|Access Rights|MOUSE L @12,11
+17:59:51|PROBE|Access Rights|SKIP|Export Access Rights Template|reason=not_safe_open_use_inventory_only
+17:59:51|PROBE|Access Rights|SKIP|Reset and Import Access Rights Template|reason=not_safe_open_use_inventory_only
+17:59:51|PROBE|Access Rights|SKIP| Import  Access Rights Template |reason=not_safe_open_use_inventory_only
+17:59:51|PROBE|Access Rights|SKIP|Export Access Rights Data|reason=not_safe_open_use_inventory_only
+17:59:51|PROBE|Access Rights|SKIP|Import Access Rights Data|reason=not_safe_open_use_inventory_only
+17:59:51|PROBE|Access Rights|SKIP| Import and Add Access Rights Data|reason=not_safe_open_use_inventory_only
+17:59:51|PROBE|Access Rights|CLICK|!
+17:59:51|MODULE_DONE|Access Rights|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p1_13_Access_Rights.md
+17:59:51|MODULE_BEGIN|1|14|Reports
+17:59:53|MODULE_BEGIN|1|10|Business Locations
+17:59:54|MODULE_OPEN|Reports|FRONT=MOUSE L @16,15 Reports
+17:59:57|MODULE_OPEN|Business Locations|FRONT=MOUSE L @16,15 Business Locations
+17:59:58|MODULE_DONE|Business Locations|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p1_10_Business_Locations.md|tiles=0|btns=12
+17:59:58|MODULE_BEGIN|1|11|Employees
+18:00:00|MODULE_OPEN|Employees|FRONT=MOUSE L @16,15 Employees
+18:00:01|PROBE|Reports|MOUSE L @12,11
+18:00:01|PROBE|Reports|SKIP|New Report|reason=not_safe_open_use_inventory_only
+18:00:01|PROBE|Reports|SKIP|Modify Report|reason=not_safe_open_use_inventory_only
+18:00:01|PROBE|Reports|SKIP|Delete Report|reason=not_safe_open_use_inventory_only
+18:00:01|PROBE|Reports|SKIP|Clone Report|reason=not_safe_open_use_inventory_only
+18:00:01|PROBE|Reports|SKIP|Run|reason=not_safe_open_use_inventory_only
+18:00:01|PROBE|Reports|SKIP|Export|reason=not_safe_open_use_inventory_only
+18:00:01|PROBE|Reports|SKIP|Import|reason=not_safe_open_use_inventory_only
+18:00:01|PROBE|Reports|SKIP|New Group|reason=not_safe_open_use_inventory_only
+18:00:01|PROBE|Reports|SKIP|Modify Group|reason=not_safe_open_use_inventory_only
+18:00:01|PROBE|Reports|SKIP|Remove Group|reason=not_safe_open_use_inventory_only
+18:00:01|PROBE|Reports|DIS|Remove Reports From Group
+18:00:01|PROBE|Reports|SKIP|Activate Report|reason=not_safe_open_use_inventory_only
+18:00:01|PROBE|Reports|SKIP|Deactivate Report|reason=not_safe_open_use_inventory_only
+18:00:01|PROBE|Reports|SKIP|New Script Report|reason=not_safe_open_use_inventory_only
+18:00:01|PROBE|Reports|SKIP|Reload System Reports|reason=not_safe_open_use_inventory_only
+18:00:01|PROBE|Reports|SKIP|Linked Folders|reason=not_safe_open_use_inventory_only
+18:00:01|PROBE|Reports|OPEN|!|WIN=Advanced Search
+18:00:01|MODULE_DONE|Reports|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p1_14_Reports.md
+18:00:01|MODULE_BEGIN|1|15|Barcode Printing
+18:00:01|MODULE_DONE|Employees|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p1_11_Employees.md|tiles=5|btns=16
+18:00:01|MODULE_BEGIN|1|12|Sales Returns
+18:00:04|MODULE_OPEN|Barcode Printing|FRONT=MOUSE L @16,15 Sales Returns
+18:00:05|MODULE_OPEN|Sales Returns|FRONT=MOUSE L @16,15 Sales Returns
+18:00:05|MODULE_DONE|Sales Returns|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p1_12_Sales_Returns.md|tiles=1|btns=13
+18:00:05|MODULE_BEGIN|1|13|Access Rights
+18:00:06|PROBE|Barcode Printing|MOUSE L @12,11
+18:00:06|PROBE|Barcode Printing|SKIP|Delete Sales Return|reason=not_safe_open_use_inventory_only
+18:00:06|PROBE|Barcode Printing|CLICK|!
+18:00:06|MODULE_DONE|Barcode Printing|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p1_15_Barcode_Printing.md
+18:00:06|BATCH_DONE|page=1
+18:00:09|MODULE_OPEN|Access Rights|FRONT=MOUSE L @16,15 Access Rights
+18:00:10|MODULE_DONE|Access Rights|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p1_13_Access_Rights.md|tiles=6|btns=12
+18:00:10|MODULE_BEGIN|1|14|Reports
+18:00:12|MODULE_OPEN|Reports|FRONT=MOUSE L @16,15 Reports
+18:00:13|MODULE_DONE|Reports|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p1_14_Reports.md|tiles=16|btns=17
+18:00:13|MODULE_BEGIN|1|15|Barcode Printing
+18:00:16|MODULE_OPEN|Barcode Printing|FRONT=MOUSE L @16,15 Barcode Printing
+18:00:16|MODULE_DONE|Barcode Printing|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p1_15_Barcode_Printing.md|tiles=1|btns=12
+18:00:16|BATCH_DONE|page=1
+18:00:25|START|page=2|start=0|count=16
+18:00:27|MODULE_BEGIN|2|0|Warehouses
+18:00:29|MODULE_OPEN|Warehouses|FRONT=MOUSE L @16,15 Warehouses
+18:00:30|MODULE_DONE|Warehouses|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p2_00_Warehouses.md|tiles=0|btns=16
+18:00:30|MODULE_BEGIN|2|1|Item Locations
+18:00:33|MODULE_OPEN|Item Locations|FRONT=MOUSE L @16,15 Item Locations
+18:00:34|MODULE_DONE|Item Locations|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p2_01_Item_Locations.md|tiles=2|btns=14
+18:00:34|MODULE_BEGIN|2|2|Cheques
+18:00:36|MODULE_OPEN|Cheques|FRONT=MOUSE L @16,15 Cheques
+18:00:37|MODULE_DONE|Cheques|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p2_02_Cheques.md|tiles=5|btns=18
+18:00:37|MODULE_BEGIN|2|3|Transfer Cash
+18:00:39|MODULE_OPEN|Transfer Cash|FRONT=MOUSE L @16,15 Transfer Cash
+18:00:40|MODULE_DONE|Transfer Cash|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p2_03_Transfer_Cash.md|tiles=1|btns=15
+18:00:40|MODULE_BEGIN|2|4|Financial Accounts
+18:00:43|MODULE_OPEN|Financial Accounts|FRONT=MOUSE L @16,15 Financial Accounts
+18:00:43|MODULE_DONE|Financial Accounts|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p2_04_Financial_Accounts.md|tiles=7|btns=13
+18:00:43|MODULE_BEGIN|2|5|Financial Transactions
+18:00:46|MODULE_OPEN|Financial Transactions|FRONT=MOUSE L @16,15 Financial Transactions
+18:00:47|MODULE_DONE|Financial Transactions|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p2_05_Financial_Transactions.md|tiles=5|btns=18
+18:00:47|MODULE_BEGIN|2|6|Sortings
+18:00:49|MODULE_OPEN|Sortings|FRONT=MOUSE L @16,15 Sortings
+18:00:50|MODULE_DONE|Sortings|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p2_06_Sortings.md|tiles=0|btns=12
+18:00:50|MODULE_BEGIN|2|7|Categories
+18:00:52|MODULE_OPEN|Categories|FRONT=MOUSE L @16,15 Categories
+18:00:53|MODULE_DONE|Categories|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p2_07_Categories.md|tiles=0|btns=13
+18:00:53|MODULE_BEGIN|2|8|Reorder Management
+18:00:55|MODULE_OPEN|Reorder Management|FRONT=MOUSE L @16,15 Reorder Management
+18:00:56|MODULE_DONE|Reorder Management|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p2_08_Reorder_Management.md|tiles=2|btns=14
+18:00:56|MODULE_BEGIN|2|9|Stock Transactions
+18:00:59|MODULE_OPEN|Stock Transactions|FRONT=MOUSE L @16,15 Stock Transactions
+18:01:00|MODULE_DONE|Stock Transactions|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p2_09_Stock_Transactions.md|tiles=6|btns=19
+18:01:00|MODULE_BEGIN|2|10|Stock Ledger
+18:01:02|MODULE_OPEN|Stock Ledger|FRONT=MOUSE L @16,15 Stock Ledger
+18:01:03|MODULE_DONE|Stock Ledger|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p2_10_Stock_Ledger.md|tiles=0|btns=18
+18:01:03|MODULE_BEGIN|2|11|Purchase Orders
+18:01:06|MODULE_OPEN|Purchase Orders|FRONT=MOUSE L @16,15 Purchase Orders
+18:01:06|MODULE_DONE|Purchase Orders|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p2_11_Purchase_Orders.md|tiles=3|btns=17
+18:01:06|MODULE_BEGIN|2|12|Purchase Returns
+18:01:09|MODULE_OPEN|Purchase Returns|FRONT=MOUSE L @16,15 Purchase Returns
+18:01:10|MODULE_DONE|Purchase Returns|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p2_12_Purchase_Returns.md|tiles=3|btns=14
+18:01:10|MODULE_BEGIN|2|13|Credit Card Slips
+18:01:12|MODULE_OPEN|Credit Card Slips|FRONT=MOUSE L @16,15 Credit Card Slips
+18:01:13|MODULE_DONE|Credit Card Slips|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p2_13_Credit_Card_Slips.md|tiles=5|btns=12
+18:01:13|MODULE_BEGIN|2|14|Measuring Units
+18:01:16|MODULE_OPEN|Measuring Units|FRONT=MOUSE L @16,15 Measuring Units
+18:01:16|MODULE_DONE|Measuring Units|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p2_14_Measuring_Units.md|tiles=6|btns=13
+18:01:16|MODULE_BEGIN|2|15|Customer Groups
+18:01:19|MODULE_OPEN|Customer Groups|FRONT=MOUSE L @16,15 Customer Groups
+18:01:20|MODULE_DONE|Customer Groups|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p2_15_Customer_Groups.md|tiles=0|btns=12
+18:01:20|BATCH_DONE|page=2
+18:01:28|START|page=3|start=0|count=16
+18:01:29|MODULE_BEGIN|3|0|Offers
+18:01:32|MODULE_OPEN|Offers|FRONT=MOUSE L @16,15 Offers
+18:01:33|MODULE_DONE|Offers|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p3_00_Offers.md|tiles=3|btns=15
+18:01:33|MODULE_BEGIN|3|1|Tax Management
+18:01:35|MODULE_OPEN|Tax Management|FRONT=MOUSE L @16,15 Tax Management
+18:01:36|MODULE_DONE|Tax Management|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p3_01_Tax_Management.md|tiles=1|btns=12
+18:01:36|MODULE_BEGIN|3|2|Banks
+18:01:39|MODULE_OPEN|Banks|FRONT=MOUSE L @16,15 Banks
+18:01:39|MODULE_DONE|Banks|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p3_02_Banks.md|tiles=1|btns=12
+18:01:39|MODULE_BEGIN|3|3|Bank Accounts
+18:01:42|MODULE_OPEN|Bank Accounts|FRONT=MOUSE L @16,15 Bank Accounts
+18:01:43|MODULE_DONE|Bank Accounts|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p3_03_Bank_Accounts.md|tiles=0|btns=12
+18:01:43|MODULE_BEGIN|3|4|Daily Sales
+18:01:45|MODULE_OPEN|Daily Sales|FRONT=MOUSE L @16,15 Daily Sales
+18:01:46|MODULE_DONE|Daily Sales|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p3_04_Daily_Sales.md|tiles=3|btns=15
+18:01:46|MODULE_BEGIN|3|5|Profit & Loss
+18:01:50|MODULE_OPEN|Profit & Loss|FRONT=MOUSE L @16,15 Profit && Loss
+18:01:51|MODULE_DONE|Profit & Loss|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p3_05_Profit_Loss.md|tiles=0|btns=14
+18:01:51|MODULE_BEGIN|3|6|Document Notes
+18:02:10|MODULE_OPEN|Document Notes|FRONT=MOUSE L @16,15 Document Notes
+18:02:10|MODULE_DONE|Document Notes|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p3_06_Document_Notes.md|tiles=0|btns=12
+18:02:10|MODULE_BEGIN|3|7|Settings
+18:02:13|MODULE_OPEN|Settings|FRONT=MOUSE L @16,15 Settings
+18:02:14|MODULE_DONE|Settings|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p3_07_Settings.md|tiles=0|btns=9
+18:02:14|MODULE_BEGIN|3|8|Estimates
+18:02:16|MODULE_OPEN|Estimates|FRONT=MOUSE L @16,15 Estimates
+18:02:17|MODULE_DONE|Estimates|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p3_08_Estimates.md|tiles=6|btns=13
+18:02:17|MODULE_BEGIN|3|9|Deliveries
+18:02:20|MODULE_OPEN|Deliveries|FRONT=MOUSE L @16,15 Deliveries
+18:02:21|MODULE_DONE|Deliveries|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p3_09_Deliveries.md|tiles=0|btns=12
+18:02:21|MODULE_BEGIN|3|10|SMS
+18:02:23|MODULE_OPEN|SMS|FRONT=MOUSE L @16,15 SMS
+18:02:24|MODULE_DONE|SMS|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p3_10_SMS.md|tiles=5|btns=15
+18:02:24|MODULE_BEGIN|3|11|Databases
+18:02:26|MODULE_OPEN|Databases|FRONT=MOUSE L @16,15 Databases
+18:02:27|MODULE_DONE|Databases|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p3_11_Databases.md|tiles=3|btns=12
+18:02:27|MODULE_BEGIN|3|12|Access Requests
+18:02:30|MODULE_OPEN|Access Requests|FRONT=MOUSE L @16,15 Access Requests
+18:02:30|MODULE_DONE|Access Requests|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p3_12_Access_Requests.md|tiles=3|btns=18
+18:02:30|MODULE_BEGIN|3|13|Schedules
+18:02:33|MODULE_OPEN|Schedules|FRONT=MOUSE L @16,15 Schedules
+18:02:34|MODULE_DONE|Schedules|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p3_13_Schedules.md|tiles=6|btns=12
+18:02:34|MODULE_BEGIN|3|14|Tax Structures
+18:02:36|MODULE_OPEN|Tax Structures|FRONT=MOUSE L @16,15 Tax Structures
+18:02:37|MODULE_DONE|Tax Structures|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p3_14_Tax_Structures.md|tiles=3|btns=12
+18:02:37|MODULE_BEGIN|3|15|Companies
+18:02:39|MODULE_OPEN|Companies|FRONT=MOUSE L @16,15 Companies
+18:02:40|MODULE_DONE|Companies|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p3_15_Companies.md|tiles=1|btns=12
+18:02:40|BATCH_DONE|page=3
+18:02:42|START|page=4|start=0|count=10
+18:02:43|MODULE_BEGIN|4|0|Balance Sheet
+18:02:46|MODULE_OPEN|Balance Sheet|FRONT=MOUSE L @16,15 Balance Sheet
+18:02:47|MODULE_DONE|Balance Sheet|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p4_00_Balance_Sheet.md|tiles=0|btns=19
+18:02:47|MODULE_BEGIN|4|1|Collections
+18:02:49|MODULE_OPEN|Collections|FRONT=MOUSE L @16,15 Collections
+18:02:50|MODULE_DONE|Collections|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p4_01_Collections.md|tiles=8|btns=12
+18:02:50|MODULE_BEGIN|4|2|Event Logs
+18:02:53|MODULE_OPEN|Event Logs|FRONT=MOUSE L @16,15 Event Logs
+18:02:54|MODULE_DONE|Event Logs|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p4_02_Event_Logs.md|tiles=4|btns=13
+18:02:54|MODULE_BEGIN|4|3|Price Lists
+18:02:56|MODULE_OPEN|Price Lists|FRONT=MOUSE L @16,15 Price Lists
+18:02:57|MODULE_DONE|Price Lists|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p4_03_Price_Lists.md|tiles=4|btns=12
+18:02:57|MODULE_BEGIN|4|4|Time Token
+18:03:00|MODULE_OPEN|Time Token|FRONT=MOUSE L @16,15 Time Token
+18:03:00|MODULE_DONE|Time Token|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p4_04_Time_Token.md|tiles=8|btns=15
+18:03:00|MODULE_BEGIN|4|5|Credit Note
+18:03:03|MODULE_OPEN|Credit Note|FRONT=MOUSE L @16,15 Credit Note
+18:03:04|MODULE_DONE|Credit Note|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p4_05_Credit_Note.md|tiles=3|btns=12
+18:03:04|MODULE_BEGIN|4|6|Supplier Cheque
+18:03:06|MODULE_OPEN|Supplier Cheque|FRONT=MOUSE L @16,15 Supplier Cheque
+18:03:07|MODULE_DONE|Supplier Cheque|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p4_06_Supplier_Cheque.md|tiles=6|btns=14
+18:03:07|MODULE_BEGIN|4|7|Graph
+18:03:09|MODULE_OPEN|Graph|FRONT=MOUSE L @16,15 Graph
+18:03:10|MODULE_DONE|Graph|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p4_07_Graph.md|tiles=11|btns=14
+18:03:10|MODULE_BEGIN|4|8|Time In Time Out
+18:03:13|MODULE_OPEN|Time In Time Out|FRONT=MOUSE L @16,15 Time In Time Out
+18:03:13|MODULE_DONE|Time In Time Out|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p4_08_Time_In_Time_Out.md|tiles=4|btns=12
+18:03:13|MODULE_BEGIN|4|9|Drill Downs
+18:03:16|MODULE_OPEN|Drill Downs|FRONT=MOUSE L @16,15 Drill Downs
+18:03:17|MODULE_DONE|Drill Downs|md=F:\HDPOS_Files\HDPOS_Investigation\behaviour_map\25_Set_Up\deep\p4_09_Drill_Downs.md|tiles=7|btns=12
+18:03:17|BATCH_DONE|page=4

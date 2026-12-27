@@ -1,0 +1,5 @@
+﻿button|push|->
+button|push|!
+button|push|Search
+button|push|OK
+button|push|Close

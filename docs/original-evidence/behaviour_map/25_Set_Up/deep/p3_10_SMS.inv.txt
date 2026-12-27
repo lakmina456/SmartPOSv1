@@ -1,0 +1,22 @@
+TITLE=SMS
+TILE|View|Dis=False
+TILE|Delete|Dis=False
+TILE|Reply|Dis=False
+TILE|Send Sms|Dis=False
+TILE|Delete All|Dis=False
+BTN|In Sms History
+BTN|Sms Error History
+BTN|Out Sms Queue
+BTN|->
+BTN|!
+BTN|Search
+BTN|DashBoard
+BTN|Go Back To Main Screen
+BTN|Backup Database
+BTN|Restore Database
+BTN|About Us
+BTN|1
+BTN|2
+BTN|3
+BTN|4
+EDITS|1

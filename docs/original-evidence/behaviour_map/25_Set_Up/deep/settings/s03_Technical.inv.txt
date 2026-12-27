@@ -1,0 +1,27 @@
+NAME=Technical
+TITLE=Technical Settings
+BTN|High Resolution
+BTN|Medium Resolution
+BTN|Low Resolution
+BTN|Update all picture location as per current setting
+BTN|Maintain pictures as files
+BTN|Maintain pictures in database
+BTN|Delete All Cache
+BTN|...
+BTN|Use Picture Cache ( for better performance )
+BTN|Maintain Input Output Tax
+BTN|Code 128
+BTN|Code 39
+BTN|Use cache for collection offers
+BTN|Send Invoice SMS and Email on Separate Thread
+BTN|Show amount in cash register manager using cash register transactions
+BTN|Show stock in stock manager using stock transactions
+BTN|Update stock of invoice in separate thread
+BTN|Cancel
+BTN|Apply
+EDITS|0
+STATIC|days [0 for never]
+STATIC|files. [0 for no limit]
+STATIC|Refresh Cache After :
+STATIC|Max Cache Size :
+STATIC|Picture Cache Folder :

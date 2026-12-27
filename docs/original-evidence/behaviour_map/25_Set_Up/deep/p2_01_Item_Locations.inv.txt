@@ -1,0 +1,18 @@
+TITLE=Item Locations
+TILE|Import Item Location|Dis=False
+TILE|Export Item Location|Dis=False
+BTN|Show Items Without Location
+BTN|Show Items With Location
+BTN|->
+BTN|!
+BTN|Search
+BTN|DashBoard
+BTN|Go Back To Main Screen
+BTN|Backup Database
+BTN|Restore Database
+BTN|About Us
+BTN|1
+BTN|2
+BTN|3
+BTN|4
+EDITS|1

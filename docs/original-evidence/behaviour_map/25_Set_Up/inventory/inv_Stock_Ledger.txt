@@ -1,0 +1,21 @@
+TITLE=Stock Ledger
+BUTTONS:
+!
+...
+->
+1
+2
+3
+4
+About Us
+Backup Database
+DashBoard
+Go Back To Main Screen
+Print (F5)
+Restore Database
+Search
+Show Only Dump Stock Transactions
+Show Only Stock Correction Transactions
+Show Only Stock Transfer Transactions
+View Details
+NOTE=Company/Warehouse/Item lookups; From/To; Stock In/Out/Total summary; Advanced Search dialog with AND/OR; empty grid until View Details

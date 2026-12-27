@@ -1,0 +1,18 @@
+﻿button|push|Pick Message
+button[DISABLED]|push|
+button[DISABLED]|push|
+button|push|Save && Print (F5)
+button|push|Save (F8)
+button|push|Cancel
+button|push|
+button[DISABLED]|push|...
+button[DISABLED]|push|Show Customer Pending Cheque
+button[DISABLED]|push|Send SMS to Customer
+button[DISABLED]|push|
+button|push|...
+button|push|Send email to Customer
+tile|tile|Show Penalty Calculation
+tile|tile|View Sales Invoice
+tile|tile|Select All Invoice
+tile|tile|Unselect All Invoice
+tile|tile|Invert Invoice Selection

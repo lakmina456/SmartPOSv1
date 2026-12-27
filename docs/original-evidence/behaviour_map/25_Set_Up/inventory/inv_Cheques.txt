@@ -1,0 +1,21 @@
+TITLE=Cheques
+BUTTONS:
+! 
+-> 
+1
+2
+3
+4
+About Us
+Backup Database
+DashBoard
+Go Back To Main Screen
+Restore Database
+Search
+Deposited To Bank
+Returned To Customer
+Received
+Cleared
+Bounced
+Lost
+NOTE=filters from live screenshot; toolbar present

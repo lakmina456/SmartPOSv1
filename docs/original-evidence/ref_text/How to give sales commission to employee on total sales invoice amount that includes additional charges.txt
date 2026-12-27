@@ -1,0 +1,40 @@
+   How to give sales commission to employee on
+
+total sales invoice amount that includes additional
+
+                                               charges?
+
+
+
+ When additional charges are included in the sales invoice, sales commission for the employee can be calculated
+ on the total invoice amount or not.
+
+ To give sales commission to employee on total sales invoice amount that includes additional charges, follow the
+ steps below:
+
+ 1. Run HDPOS smart. Click on Set-Up in the main screen.
+2. Go to 4th page, click on Settings.
+3. From System Settings screen, click on Invoice Settings.
+4. From Invoice Settings screen, click on Page 1 tab, under Payment Settings section, check the checkbox
+“Apply Additional Charges”.
+5. From Invoice Settings screen, click on Page 2 tab, under Sales Executive section, check the checkbox
+“Calculate Sales Executive Commission on Grand Total with Additional Charges”.
+
+6. Click on Apply.
+7. Go back to main screen and add items for the invoice. Select the Sales Executive Name. Open in Edit
+Mode.Make sure sales commission percentage is de ned for the sales executive and click on Update.
+8. Click on Pay Now button.
+9. In the Pay Now screen, enter the additional charges that are applied for the invoice.
+
+10. Enter the amount to be paid and click on Save Invoice.
+11. Click on Set-Up button and from 1st page, click on Sales Invoice.
+
+12. Select the sales invoice made above and click on View Invoice button.
+13. You can see the sales executive commission that is calculated on the total invoice amount.
+
+a. You can see the sales executive commission percentage is 2%.
+
+b. The total invoice amount is 3975(inclusive of additional charges).
+
+c. Commission amount is 577*2% =11.54.
+

@@ -1,0 +1,8 @@
+NAME=FA Fields
+TITLE=Manage FA User Field
+BTN|->
+BTN|!
+BTN|Search
+BTN|Close
+EDITS|0
+STATIC|Total Records : 0

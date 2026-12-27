@@ -1,0 +1,113 @@
+
+=== DEEP 10 2026-12-12T23:57:12.4488752+05:30 ===
+MAIN_EN_BEFORE=True
+TILE Idx=3 Cx=89 Cy=23 Dis=False
+OPENED='Cash Register Amount Details' hwnd=1246634
+MAIN_EN_WHILE_OPEN=False
+--- FULL INVENTORY ---
+
+Text                          En Kind Class       L   T   W  H
+----                          -- ---- -----       -   -   -  -
+                              en      Window.8  717 543 449 39
+                              en      Window.8  883 552 112 13
+0.00                          en      STATIC    883 552 112 13
+                              en      Window.8  992 552   0 13
+                              en      STATIC    992 557   0 13
+Current Food Coupon Amount :  en      STATIC    727 551 153 13
+                              en      Window.8  717 582 449 42
+Total :                       en      STATIC    729 592  47 15
+Print (F5)                    en push BUTTON   1078 591  81 24
+                              en      Window.8  786 592 166 19
+87,36,827.22                  en      STATIC    786 592 166 19
+                              en      Window.8  949 592   0 19
+                              en      STATIC    949 597   0 13
+Close                         en push BUTTON    991 591  81 24
+                              en      Window.8  717 582 449  2
+                              en      Window.8  717 514 449 29
+with amount:                  en      STATIC    948 523  67 13
+Number of credit card slips : en      STATIC    742 522 138 13
+                              en      Window.8 1021 522 124 14
+6,998.76                      en      STATIC   1021 522 124 14
+                              en      Window.8 1142 522   0 14
+                              en      STATIC   1142 527   0 13
+5                             en      STATIC    883 523  14 13
+                              en      Window.8  717 484 449 30
+Number of Cheques :           en      STATIC    773 495 107 13
+1                             en      STATIC    883 496  14 13
+with amount:                  en      STATIC    948 496  67 13
+                              en      Window.8 1021 496 124 13
+11,775.00                     en      STATIC   1021 496 124 13
+                              en      Window.8 1142 496   0 13
+                              en      STATIC   1142 501   0 13
+                              en      Window.8  717 398 449 86
+Cash Register Number :        en      STATIC    760 440 119 13
+01 - Manager's Drawer         en      STATIC    880 440 114 13
+                              en      Window.8  883 466 112 13
+87,18,053.46                  en      STATIC    883 466 112 13
+                              en      Window.8  992 466   0 13
+                              en      STATIC    992 471   0 13
+Hyper Drive Grocery Store     en      STATIC    880 411 131 13
+Business Location:            en      STATIC    783 411  96 13
+Current Cash :                en      STATIC    805 465  74 13
+--- STATICS ORDERED ---
+STATIC L=783 T=411 'Business Location:'
+STATIC L=880 T=411 'Hyper Drive Grocery Store'
+STATIC L=760 T=440 'Cash Register Number :'
+STATIC L=880 T=440 '01 - Manager's Drawer'
+STATIC L=805 T=465 'Current Cash :'
+STATIC L=883 T=466 '87,18,053.46'
+STATIC L=992 T=471 ''
+STATIC L=773 T=495 'Number of Cheques :'
+STATIC L=883 T=496 '1'
+STATIC L=948 T=496 'with amount:'
+STATIC L=1021 T=496 '11,775.00'
+STATIC L=1142 T=501 ''
+STATIC L=742 T=522 'Number of credit card slips :'
+STATIC L=1021 T=522 '6,998.76'
+STATIC L=883 T=523 '5'
+STATIC L=948 T=523 'with amount:'
+STATIC L=1142 T=527 ''
+STATIC L=727 T=551 'Current Food Coupon Amount :'
+STATIC L=883 T=552 '0.00'
+STATIC L=992 T=557 ''
+STATIC L=729 T=592 'Total :'
+STATIC L=786 T=592 '87,36,827.22'
+STATIC L=949 T=597 ''
+--- BUTTONS ---
+BTN 'Print (F5)' en=en @1078,591
+BTN 'Close' en=en @991,591
+ESC test
+AFTER_ESC front='HDPOS Smart V2'
+CLICK amount static '0.00'
+AFTER_AMT_CLICK front='HDPOS Smart V2'
+SKIP Print (F5) — print/spooler risk
+CLOSE btn hwnd= en=
+AFTER_BMCLOSE front='HDPOS Smart V2'
+MAIN_EN_AFTER=True
+
+Text          
+----          
+HDPOS Smart V2
+=== ESC RECHECK === OPEN='Cash Register Amount Details' hwnd=663140
+FOCUS=0 MAIN_EN=False
+AFTER_ESC1 front='HDPOS Smart V2' tops=HDPOS Smart V2
+Esc CLOSED dialog (contradicts first CLOSED note)
+REOPEN='Cash Register Amount Details'
+Close en=en L=991
+AFTER_MOUSE_CLOSE front='HDPOS Smart V2'
+ARITH cash+chq+card+food=8736827.22 expectedTotal=8736827.22 match=True
+LABELS verbatim:
+  Business Location:
+  Cash Register Number :
+  Current Cash :
+  Number of Cheques :
+  Number of credit card slips :
+  Current Food Coupon Amount :
+  Total :
+  with amount:
+  Print (F5)
+  Close
+
+Text          
+----          
+HDPOS Smart V2

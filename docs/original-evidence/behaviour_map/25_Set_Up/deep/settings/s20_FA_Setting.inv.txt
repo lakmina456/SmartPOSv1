@@ -1,0 +1,10 @@
+NAME=FA Setting
+TITLE=Financial Account Settings
+BTN|OK
+BTN|Change...
+EDITS|0
+STATIC|All your Exchange will be debited under the account selected here :
+STATIC|All your sales return will be credited under the account selected here :
+STATIC|All your purchase return will be debited under the account selected here :
+STATIC|All your sales will be credited under the account selected here :
+STATIC|All your purchase will be debited under the account selected here :

@@ -1,0 +1,7 @@
+﻿button|push|OK
+button|push|Cancel
+button|push|->
+button|push|!
+button|push|Search
+button|push|...
+button|push|...

@@ -1,0 +1,16 @@
+TITLE=Item Locations
+BUTTONS:
+!
+->
+1
+2
+3
+4
+About Us
+Backup Database
+DashBoard
+Go Back To Main Screen
+Restore Database
+Search
+Show Items With Location
+Show Items Without Location

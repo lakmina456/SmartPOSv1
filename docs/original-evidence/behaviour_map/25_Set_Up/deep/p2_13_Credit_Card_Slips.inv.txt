@@ -1,0 +1,19 @@
+TITLE=Credit Card Slips
+TILE|Mark As Received|Dis=True
+TILE|MarAsReceivedWithMatchingCondition|Dis=False
+TILE|toolStripButton1|Dis=True
+TILE|Mark As Transferred with Matching Condition|Dis=False
+TILE|Show Additional Transaction Detail|Dis=False
+BTN|->
+BTN|!
+BTN|Search
+BTN|DashBoard
+BTN|Go Back To Main Screen
+BTN|Backup Database
+BTN|Restore Database
+BTN|About Us
+BTN|1
+BTN|2
+BTN|3
+BTN|4
+EDITS|1

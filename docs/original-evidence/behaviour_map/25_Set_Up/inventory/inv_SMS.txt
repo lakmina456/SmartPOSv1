@@ -1,0 +1,18 @@
+TITLE=SMS
+BUTTONS:
+!
+->
+1
+2
+3
+4
+About Us
+Backup Database
+DashBoard
+Go Back To Main Screen
+In Sms History
+Out Sms Queue
+Restore Database
+Search
+Sms Error History
+NOTE=SMS

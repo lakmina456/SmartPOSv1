@@ -1,0 +1,41 @@
+﻿0|Top Row|Top Row|696,396,759,42
+0.0|Category|Category|698,396,232,42
+0.1|Sales Quantity|Sales Quantity|930,396,145,42
+0.2|Sales Amount|Sales Amount|1075,396,139,42
+0.3|Return Quantity|Return Quantity|1214,396,159,42
+0.4|Return Amount|Return Amount|1373,396,152,42
+0.5|Total Amount|Total Amount|1525,396,138,42
+0.6|Total Quantity|Total Quantity|1663,396,20,42
+1|Row 0|Biscuits & Cookies;6;290.00;0;0.00;290.00;6|698,438,757,61
+1.0|Category Row 0|Biscuits & Cookies|698,438,232,61
+1.1|Sales Quantity Row 0|6|930,438,145,61
+1.2|Sales Amount Row 0|290.00|1075,438,139,61
+1.3|Return Quantity Row 0|0|1214,438,159,61
+1.4|Return Amount Row 0|0.00|1373,438,152,61
+1.5|Total Amount Row 0|290.00|1525,438,138,61
+1.6|Total Quantity Row 0|6|1663,438,20,61
+2|Row 1|Breakfast & Cereals;10;1,405.02;2;285.34;1,119.69;8|698,499,757,61
+2.0|Category Row 1|Breakfast & Cereals|698,499,232,61
+2.1|Sales Quantity Row 1|10|930,499,145,61
+2.2|Sales Amount Row 1|1,405.02|1075,499,139,61
+2.3|Return Quantity Row 1|2|1214,499,159,61
+2.4|Return Amount Row 1|285.34|1373,499,152,61
+2.5|Total Amount Row 1|1,119.69|1525,499,138,61
+2.6|Total Quantity Row 1|8|1663,499,20,61
+3|Row 2|Milk Products;4;153.20;0;0.00;153.20;4|698,560,757,32
+3.0|Category Row 2|Milk Products|698,560,232,32
+3.1|Sales Quantity Row 2|4|930,560,145,32
+3.2|Sales Amount Row 2|153.20|1075,560,139,32
+3.3|Return Quantity Row 2|0|1214,560,159,32
+3.4|Return Amount Row 2|0.00|1373,560,152,32
+3.5|Total Amount Row 2|153.20|1525,560,138,32
+3.6|Total Quantity Row 2|4|1663,560,20,32
+4|Row 3|Staples;30.5;2,985.00;0;0.00;2,985.00;30.5|698,592,757,32
+4.0|Category Row 3|Staples|698,592,232,32
+4.1|Sales Quantity Row 3|30.5|930,592,145,32
+4.2|Sales Amount Row 3|2,985.00|1075,592,139,32
+4.3|Return Quantity Row 3|0|1214,592,159,32
+4.4|Return Amount Row 3|0.00|1373,592,152,32
+4.5|Total Amount Row 3|2,985.00|1525,592,138,32
+4.6|Total Quantity Row 3|30.5|1663,592,20,32
+5|Horizontal Scroll Bar|0|697,787,758,17

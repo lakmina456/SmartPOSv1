@@ -1,0 +1,9 @@
+﻿button|push|->
+button|push|!
+button|push|Search
+button|push|Close
+button|push|Load Missing Numbers
+tile|tile|Show Previous- Next Invoice
+tile|tile|Shift Numbers To Fill Selected Number
+tile|tile|Shift Numbers To Fill All Numbers
+tile|tile|Make Invoice

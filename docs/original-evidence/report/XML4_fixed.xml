@@ -1,0 +1,60 @@
+<Report Align="Center" RepeatHorizontalCount="1" LineColor="Black" Font="Iskoola Pota, 12.75pt, style=Bold" VerticalColumns="1" NeedTotalNumberOfPages="True" Name="Sales Invoice" SpaceBetweenColumns="0" VAlign="Middle" FontColor="Black" LineStyle="Solid" LineThickness="1" TextMode="False" AutoBreakLineFeeds="True"  >
+     <PageSettings NumberOfLines="0" Landscape="False" LinesOnLastPage="0" LinesOnSinglePage="0" PrintFooterOnLastPage="True" LinesOnFirstPage="0" PageWidth="306" PageHeight="1184"   />
+     <PageHeaderTemplate>
+     </PageHeaderTemplate>
+     <ItemTemplate>
+          <CompositeElement UniqueField="[BillNumber]">
+               <HeaderTemplate>
+                   <RectElement  PositionRect="2,3,256,53" LineStyle="Solid" LineThickness="2"  />
+                   <TextElement  PositionRect="82,39,113,17" Align="Center" Value="Tel : 077 9701760" Font="Microsoft Sans Serif, 9pt"  />
+                   <TextElement  PositionRect="127,23,83,17" Align="Center" Value=",Karandeniya" Font="Microsoft Sans Serif, 9pt"  />
+                   <TextElement  PositionRect="52,23,83,17" Align="Center" Value="Mahaedanda" Font="Microsoft Sans Serif, 9pt"  />
+                   <TextElement  PositionRect="48,86,79,16" Align="Left" Value="JANAKA" Font="Microsoft Sans Serif, 8.25pt"  />
+                   <TextElement  PositionRect="42,7,176,21" Value="JANAKA STORES" Font="Bodoni MT Black, 12pt, style=Bold"  />
+                   <TextElement  PositionRect="112,109,55,17" Align="Center" Value="U.Price" Font="Microsoft Sans Serif, 8.25pt"  />
+                   <TextElement  PositionRect="164,110,53,14" Value="Discount" Font="Microsoft Sans Serif, 8.25pt"  />
+                   <TextElement  PositionRect="0,86,48,16" Align="Left" Value="Cashier:" Font="Microsoft Sans Serif, 8.25pt"  />
+                   <TextElement  PositionRect="204,83,78,16" Align="Left" Value="[InvoiceDate:FormatString=SYSTIME;]" Font="Microsoft Sans Serif, 8.25pt"  />
+                   <TextElement  PositionRect="170,83,35,16" Value="Time:" Font="Microsoft Sans Serif, 8.25pt"  />
+                   <TextElement  PositionRect="171,69,35,16" Value="Date:" Font="Microsoft Sans Serif, 8.25pt"  />
+                   <TextElement  PositionRect="213,109,58,17" Align="Center" Value="Amount" Font="Microsoft Sans Serif, 8.25pt"  />
+                   <TextElement  PositionRect="205,69,74,16" Align="Left" Value="[InvoiceDate:FormatString=SYSDATE;]" Font="Microsoft Sans Serif, 8.25pt"  />
+                   <TextElement  PositionRect="0,108,22,17" Value="No" Font="Microsoft Sans Serif, 8.25pt"  />
+                   <TextElement  PositionRect="0,70,48,16" Align="Left" Value="Bill No:" Font="Microsoft Sans Serif, 8.25pt"  />
+                   <TextElement  PositionRect="48,70,79,16" Align="Left" Value="[BillNumber]" Font="Microsoft Sans Serif, 8.25pt"  />
+                   <TextElement  PositionRect="89,111,25,13" Align="Center" ValueWidth="3" Value="Qty." Font="Microsoft Sans Serif, 8.25pt"  />
+                   <TextElement  PositionRect="22,108,70,17" Align="Left" Value="Description" Font="Microsoft Sans Serif, 8.25pt"  />
+                   <LineElement  PositionRect="0,104,285,10"  />
+                   <LineElement  PositionRect="0,128,285,2"  />
+               </HeaderTemplate>
+               <ItemTemplate Align="Center"  >
+                   <TextElement  PositionRect="17,1,268,19" VAlign="Middle" Align="Left" Value="[ItemName:ValueType=String;MaxWidth=30;]" Font="Microsoft Sans Serif, 9.75pt, style=Bold"  />
+                   <TextElement  PositionRect="0,38,285,6" Value="---------------------------------------------------------------------"  />
+                   <TextElement  PositionRect="0,3,17,14" Align="Left" Value="[S]" Font="Microsoft Sans Serif, 8.25pt, style=Bold"  />
+                   <TextElement  PositionRect="100,23,46,14" Align="Right" Value="රු.[OriginalPrice]" Font="Iskoola Pota, 8.25pt, style=Bold"  />
+                   <TextElement  PositionRect="197,23,66,14" Align="Right" Value="[If([IsOfferItem])(1)   *][ItemTotal:FormatString=SYSCURRENCY;]" Font="Microsoft Sans Serif, 9pt, style=Bold"  />
+                   <TextElement  PositionRect="145,23,62,13" Value="-[ItemLevelDiscAmount]" Font="Microsoft Sans Serif, 8.25pt, style=Bold"  />
+                   <TextElement  PositionRect="49,23,52,14" VAlign="Middle" Align="Center" Value="[QTY][MeasuringUnit]" Font="Microsoft Sans Serif, 8.25pt, style=Bold"  />
+               </ItemTemplate>
+               <FooterTemplate>
+                   <TextElement  PositionRect="0,76,285,6" Align="Left" Value="---------------------------------------------------------------------" Font="Microsoft Sans Serif, 8.25pt"  />
+                   <TextElement  PositionRect="6,84,117,21" Align="Center" Value="[ifnot([DiscountTotal])(0)ඔබේ ලාභය :]" Font="Iskoola Pota, 11.25pt, style=Bold"  />
+                   <TextElement  PositionRect="172,86,89,17" Align="Right" Value="[ifnot([DiscountTotal])(0)[DiscountTotal:FormatString=SYSCURRENCY]]" Font="Microsoft Sans Serif, 12pt, style=Bold"  />
+                   <TextElement  PositionRect="0,107,285,6" Align="Left" Value="---------------------------------------------------------------------" Font="Microsoft Sans Serif, 8.25pt"  />
+                   <TextElement  PositionRect="155,23,110,15" Align="Right" Value="[GrandTotal:FormatString=syscurrency;]" Font="Microsoft Sans Serif, 11.25pt, style=Bold"  />
+                   <TextElement  PositionRect="160,58,100,15" Align="Right" Value="[ChangeDue:FormatString=syscurrency;]" Font="Microsoft Sans Serif, 8.25pt"  />
+                   <TextElement  PositionRect="161,40,103,15" Align="Right" Value="[ReceivedAmount:FormatString=syscurrency;]" Font="Microsoft Sans Serif, 8.25pt"  />
+                   <TextElement  PositionRect="3,57,80,15" Align="Right" Value="Balance:" Font="Microsoft Sans Serif, 8.25pt"  />
+                   <TextElement  PositionRect="3,40,80,15" Align="Right" Value="Receive:" Font="Microsoft Sans Serif, 8.25pt"  />
+                   <TextElement  PositionRect="15,22,58,15" Align="Right" Value="Total :" Font="Microsoft Sans Serif, 11.25pt, style=Bold"  />
+                   <LineElement  PositionRect="0,9,285,6"  />
+                   <TextElement  PositionRect="0,114,285,15" Align="Center" Value="THANK YOU FOR SHOPPING WITH US!" Font="Microsoft Sans Serif, 8.25pt"  />
+               </FooterTemplate>
+               <TotalFields>
+                  <TotalField Name="S" IsRowCount="True" />
+               </TotalFields>
+          </CompositeElement>
+     </ItemTemplate>
+     <PageFooterTemplate>
+     </PageFooterTemplate>
+</Report>

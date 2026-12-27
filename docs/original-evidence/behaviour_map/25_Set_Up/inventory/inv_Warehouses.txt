@@ -1,0 +1,19 @@
+TITLE=Warehouses
+BUTTONS:
+!
+->
+1
+2
+3
+4
+About Us
+Backup Database
+DashBoard
+Go Back To Main Screen
+Restore Database
+Search
+Show Active Warehouse only
+Show All
+Show Inactive Warehouse only
+Show Only Warehouse Associated With Customer
+LABEL_COUNT=0

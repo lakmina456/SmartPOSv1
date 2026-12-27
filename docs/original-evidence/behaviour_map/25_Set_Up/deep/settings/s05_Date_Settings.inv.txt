@@ -1,0 +1,11 @@
+NAME=Date Settings
+TITLE=Date Format Setting
+BTN|Cancel
+BTN|Apply
+EDITS|0
+STATIC|12:42 PM
+STATIC|Sample :
+STATIC|Date Format :
+STATIC|13/12/2026
+STATIC|Sample :
+STATIC|Time Format :

@@ -1,0 +1,34 @@
+[
+    {
+        "Tab":  "(no tabs)",
+        "Control":  "\u0026Weighing scale used while selling",
+        "Before":  "off",
+        "After":  "ON",
+        "Enables":  [
+                        "1",
+                        "2400",
+                        "Needs 2 Way Communication to Get Weight",
+                        "8",
+                        "None",
+                        "COM3",
+                        "None"
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    },
+    {
+        "Tab":  "(no tabs)",
+        "Control":  "Allow to Change Weight",
+        "Before":  "ON",
+        "After":  "off",
+        "Enables":  [
+
+                    ],
+        "Disables":  [
+
+                     ],
+        "Popup":  ""
+    }
+]

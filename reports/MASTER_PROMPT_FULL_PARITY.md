@@ -16,19 +16,13 @@ rule, compare it with SmartPOS, and write a system architecture that developers 
 
 ## What you have in the repository
 
-Everything is in `reports/reference-docs2-extract/`. It was made from the `referance_document2` folder (704 PDF guides,
-plus 2 from an older folder).
+**Read `docs/knowledge/START_HERE.md` first.** It lists every source, how far to trust each, and the reading order. In
+short: page images, text and crops of the guides (`reports/reference-docs2-extract/`); screenshots and behaviour notes
+taken from the running original, and its database schema (`docs/original-evidence/`); an earlier system map
+(`reports/original-system-map/`); and `docs/knowledge/SOURCES.csv`, which connects each guide to its files.
 
-| Folder or file | Content | How far to trust it |
-|---|---|---|
-| `pages/` | rendered images of the guide pages | **the source**; dialogs, ticks, arrows and greyed fields are only here |
-| `text/` | text taken from each guide | good for search; misses what is in pictures |
-| `ocr/` | text read from the pictures | noisy |
-| `extract.json`, `inventory.md` | list of documents and page counts | use it to make sure none is missed |
-| `findings/`, `reports/reference-docs2-*.md`, `reports/PARITY_LEDGER.csv` | an earlier audit | **hints only**: many guides were marked `UNVERIFIED` after matching captions, not understanding |
-
-About 696 guides have page images; the others are exact duplicates listed in `HANDOFF.md`. For the current state of
-SmartPOS read `AGENTS.md`, `AGENT_LOG.md` and the code.
+Do not start again from nothing: check, correct and deepen the earlier system map. For the current state of SmartPOS
+read `AGENTS.md`, `AGENT_LOG.md` and the code.
 
 ## What "find the logic" means
 
@@ -76,7 +70,11 @@ Write under `docs/knowledge/`:
 
 ### 3. System architecture
 
-Write under `docs/architecture/`: the domain model; document lifecycles; cross-cutting services (single instance,
+First `docs/architecture/ORIGINAL_SYSTEM.md`: the architecture of the **original** as a reader can understand it
+without any other file: modules and how they call each other, the data model (from the schema), document lifecycles
+and their effects, settings levels, printing and devices, users and rights. Draw the main flows as Mermaid diagrams.
+
+Then, for SmartPOS, under the same folder: the domain model; document lifecycles; cross-cutting services (single instance,
 printing, messaging, numbering, rights, settings, event log, backup), each rule with one owner; how the current code
 fits this design and what must be refactored, with reasons; and a traceability table (rule id, sources, code, status).
 

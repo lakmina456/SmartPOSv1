@@ -1,0 +1,29 @@
+NAME=Currency
+TITLE=Currency Setting
+BTN|Left
+BTN|Right
+BTN|Change &Font
+BTN|###,###,##0.00
+BTN|##,##,##,##0.00
+BTN|Cancel
+BTN|Apply
+EDITS|0
+STATIC|Number of Decimal Places in Quantity :
+STATIC|Sample :
+STATIC|12,34,56,789.00
+STATIC|Sample :
+STATIC|12,34,56,789.00
+STATIC|Symbol Position :
+STATIC|Currency Symbol  with &Normal Font :
+STATIC|Sample :
+STATIC|12,34,56,789.00
+STATIC|Currency Symbol with &Specialized Font:
+STATIC|Symbol Position :
+STATIC|Currency Symbol Font Setting :
+STATIC|Verdana, 8.25, style=Regular
+STATIC|Number of Decimal Places in Unit Price :
+STATIC|Sample :
+STATIC|12,34,56,789.00
+STATIC|Number of Decimal Places :
+STATIC|Sample :
+STATIC|12,34,56,789.00

@@ -1,0 +1,24 @@
+﻿button|push|->
+button|push|!
+button|push|Search
+button|push|Show Only Stock Transfer Transactions
+button|push|Show Only Dump Stock Transactions
+button|push|Show Only Stock Correction Transactions
+button|push|...
+button|push|...
+button|push|...
+button|push|View Details
+button|push|
+button|push|Print (F5)
+button|push|DashBoard
+button|push|
+button|push|Go Back To Main Screen
+button|push|Backup Database
+button|push|Restore Database
+button|push|About Us
+button|push|1
+button|push|2
+button|push|3
+button|push|4
+button|push|
+button|push|

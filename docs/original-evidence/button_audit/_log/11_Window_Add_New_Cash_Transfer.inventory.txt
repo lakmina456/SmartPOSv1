@@ -1,0 +1,20 @@
+﻿button[DISABLED]|push|...
+button|push|Empty Cash Register
+button|push|
+button[DISABLED]|push|...
+button|push|Transfer To Cash Register
+button[DISABLED]|push|...
+button|push|
+button[DISABLED]|push|...
+button|push|...
+button|push|Save && Print (F5)
+button|push|Cancel
+button|push|Save (F8)
+button|push|Pick Message
+tile|tile|Select All
+tile|tile|Unselect All
+tile|tile|Invert Selection
+tile|tile|Select All 
+tile|tile|Unselect All 
+tile|tile|Invert Selection
+tile|tile|Show Additional Transaction Detail

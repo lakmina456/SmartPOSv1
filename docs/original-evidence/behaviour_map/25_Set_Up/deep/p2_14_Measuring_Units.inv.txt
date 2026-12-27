@@ -1,0 +1,21 @@
+TITLE=Measuring Units
+TILE|Add Measuring Unit|Dis=False
+TILE|Modify Measuring Unit|Dis=False
+TILE|Delete Measuring Unit|Dis=False
+TILE|Toggle|Dis=False
+TILE|Export Measuring Unit|Dis=False
+TILE|Import Measuring Unit|Dis=False
+BTN|Show Images
+BTN|->
+BTN|!
+BTN|Search
+BTN|DashBoard
+BTN|Go Back To Main Screen
+BTN|Backup Database
+BTN|Restore Database
+BTN|About Us
+BTN|1
+BTN|2
+BTN|3
+BTN|4
+EDITS|1

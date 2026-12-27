@@ -1,0 +1,4 @@
+
+TILE_STATE|Disabled=True|Cx=598|Cy=23
+DISABLED_ON_MAIN|Cancel Spot Discount
+WITH_ITEM_DISABLED|True

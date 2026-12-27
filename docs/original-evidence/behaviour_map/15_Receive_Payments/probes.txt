@@ -1,0 +1,16 @@
+
+TILE_STATE|Disabled=False|Cx=332|Cy=23
+OPENED|Receive Payment
+CLICK|Pick Message|OPENS|Manage Document Note|MSG|Total Records : 0
+CLICK|Save && Print (F5)|OPENS|Information|MSG|Please Select 'Customer'.
+CLICK|Save (F8)|OPENS|Information|MSG|Please Select 'Customer'.
+CLICK||STAY|Receive Payment
+CLICK|...|OPENS|Customer Manager|MSG|Next Page || Showing "6" Records || Days || Total Records : 0 || Collections
+CLICK|Send email to Customer|STAY|Receive Payment
+TILE|Show Penalty Calculation|OPENS|Receive Payment|MSG|0.00 || Total Commision  Expense : || Remaining Amount After This Payment : || Remaining Amount After This Payment : || 0.00 || Total Selected Payable Amount  : || 0.00 || Note : || 0.00 || Total Received  Amount  :
+TILE|View Sales Invoice|OPENS|Information|MSG|There is no Invoice in the grid.
+TILE|Select All Invoice|OPENS|Information|MSG|There is no Invoice in the grid.
+TILE|Unselect All Invoice|OPENS|Information|MSG|There is no Invoice in grid.
+TILE|Invert Invoice Selection|OPENS|Information|MSG|There is no Invoice in the grid.
+EXIT|Cancel|NOW|HDPOS Smart V2
+FINAL|HDPOS Smart V2

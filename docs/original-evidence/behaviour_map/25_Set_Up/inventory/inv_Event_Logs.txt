@@ -1,0 +1,16 @@
+TITLE=Event Logs
+BUTTONS:
+!
+->
+1
+2
+3
+4
+About Us
+Apply Date Range
+Backup Database
+DashBoard
+Go Back To Main Screen
+Restore Database
+Search
+NOTE=page4 slot 3

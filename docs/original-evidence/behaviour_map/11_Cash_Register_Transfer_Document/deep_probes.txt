@@ -1,0 +1,202 @@
+
+=== DEEP 11 2026-12-12T23:59:44.5339418+05:30 ===
+TILE Idx=4 Cx=133 Cy=23 Dis=False
+OPENED='Add New Cash Transfer' MAIN_EN=False
+--- PUSH / CHECK / RADIO / EDIT ---
+
+Text                      En  Kind Class     L   T   W  H
+----                      --  ---- -----     -   -   -  -
+Hyper Drive Grocery Store DIS      EDIT    672 216 253 20
+...                       DIS push BUTTON  925 216  26 20
+Empty Cash Register       en  push BUTTON 1263 218 124 17
+                          en  push BUTTON 1361 186  22 22
+87,18,053.46              en       EDIT    649 363  98 20
+                          DIS      EDIT   1095 267 161 20
+...                       DIS push BUTTON 1256 267  26 20
+Transfer To Cash Register en  push BUTTON  674 272 150 17
+                          DIS      EDIT   1095 239 161 20
+...                       DIS push BUTTON 1256 239  26 20
+                          en  push BUTTON 2189 188  22 22
+01 - Manager's Drawer     DIS      EDIT    672 246 253 20
+...                       DIS push BUTTON  925 246  26 20
+                          en       EDIT    672 294 253 20
+...                       en  push BUTTON  925 294  26 20
+Save && Print (F5)        en  push BUTTON 1112 838 112 24
+Cancel                    en  push BUTTON 1317 838  81 24
+Save (F8)                 en  push BUTTON 1230 838  81 24
+                          en       EDIT    587 826 295 37
+Pick Message              en  push BUTTON  882 826  74 37
+--- MODE / DEST ENABLEMENT ON OPEN ---
+
+Text                      En  Kind    L   T
+----                      --  ----    -   -
+Cash Transfer Number :    en        540 194
+...                       DIS push  925 216
+Empty Cash Register       en  push 1263 218
+Select Denomination       en        538 391
+...                       DIS push 1256 267
+Transfer To Cash Register en  push  674 272
+Select Bank Account :     en        977 269
+...                       DIS push 1256 239
+To Bank :                 en       1037 243
+...                       DIS push  925 246
+&To Cash Register :       en        576 297
+...                       en  push  925 294
+Save && Print (F5)        en  push 1112 838
+Cancel                    en  push 1317 838
+Save (F8)                 en  push 1230 838
+Pick Message              en  push  882 826
+NUM='Hyp-TD00003' DATE='12/12/2026'
+AFTER_NUM front=' Edit Document Number And Date' msg=Number : | Prefix : | ...... | Sample Code:
+AFTER_DATE front=' Edit Document Number And Date' msg=Number : | Prefix : | ...... | Sample Code:
+HELP @1361,186 W=22
+AFTER_HELP front='Add New Cash Transfer'
+STILL='Add New Cash Transfer'
+=== DEEP 11 ROUND 2 ===
+ON='Add New Cash Transfer'
+CLICK Empty Cash Register
+--- EMPTY MODE DEST ---
+
+Text                      En     L   T
+----                      --     -   -
+...                       DIS  925 216
+Empty Cash Register       en  1263 218
+...                       DIS 1256 267
+...                       en  1255 293
+Transfer To Cash Register en   674 272
+Select Bank Account :     en   977 269
+...                       DIS 1256 239
+To Bank :                 en  1037 243
+...                       DIS  925 246
+&To Cash Register :       en   576 297
+...                       en   925 294
+BANK_DOT en= @,
+ACCT_DOT before pick en=DIS @1256,267
+ACCT_DOT after bank en=DIS
+DENOM 'Select Denomination' class=STATIC kind= @538,391 W=105 H=13
+AFTER_DENOM front='Currency Denominations' msg=0.00 | 0.50  X | Total | Small Coins | 0.00 | 0.25  X | 0.00 | 0.01  X | 0.00 | 0.00 | 0.10  X | 0.05  X | 0.00 | 200   X | Coins | 0.00 | 2   X | 0.00 | 1   X | 0.00 | 0.00 | 10   X | 5   X | Total | Notes | 0.00 | 2   X | 0.00 | 1   X | 0.00 | 0.00 | 2000   X | 1000   X | 0.00 | 500   X | 0.00 | 100   X | 0.00 | Total - | 0.00 | 0.00 | 0.00 | 0.00 | 50   X | 20   X | 10   X | 5   X | Value | Denominations
+--- TRANSFER MODE DEST ---
+
+Text                      En     L   T
+----                      --     -   -
+Cash Transfer Number :    en   540 194
+...                       DIS  925 216
+Empty Cash Register       en  1263 218
+...                       DIS 1256 267
+...                       en  1255 293
+Transfer To Cash Register en   674 272
+...                       en  1256 239
+To Bank :                 en  1037 243
+...                       DIS  925 246
+&To Cash Register :       en   576 297
+...                       DIS  925 294
+CLICK empty-ish Save (F8) en=en
+AFTER_SAVE front='Information' msg=Please specify 'Adjustment Cash Register'.
+RESTORED='Add New Cash Transfer'
+AFTER_ESC front='HDPOS Smart V2'
+Esc closed transfer (no Confirm)
+REOPEN='Add New Cash Transfer'
+FINAL_ROUND2='Add New Cash Transfer'
+=== DEEP 11 ROUND 3 clean modes === ON='Add New Cash Transfer'
+--- DEST ON_OPEN ---
+  ... en=DIS @925,216
+  ... en=DIS @1256,267
+  ... en=DIS @1256,239
+  ... en=DIS @925,246
+  ... en=en @925,294
+  Empty='Empty Cash Register' Transfer='Transfer To Cash Register'
+--- DEST AFTER_EMPTY ---
+  ... en=DIS @925,216
+  ... en=DIS @1256,267
+  ... en=en @1255,293
+  ... en=DIS @1256,239
+  ... en=DIS @925,246
+  ... en=en @925,294
+  Empty='Empty Cash Register' Transfer='Transfer To Cash Register'
+ENABLED_DOTS=2
+PROBE ... @1255,293
+  opened='Manage Cash Register'
+
+Text                        En
+----                        --
+Show All                    en
+Show Adjusted Cash Register en
+Show General Cash Register  en
+->                          en
+!                           en
+Search                      en
+Cancel                      en
+OK                          en
+PROBE ... @925,294
+  opened='Select To Cash Register'
+
+Text   En
+----   --
+->     en
+!      en
+Search en
+Cancel en
+OK     en
+--- DEST AFTER_TRANSFER ---
+  ... en=DIS @925,216
+  ... en=DIS @1256,267
+  ... en=en @1255,293
+  ... en=en @1256,239
+  ... en=DIS @925,246
+  ... en=DIS @925,294
+  Empty='Empty Cash Register' Transfer='Transfer To Cash Register'
+DENOM front='Currency Denominations'
+
+Text   En Class     L   T
+----   -- -----     -   -
+0      en EDIT   1089 538
+0      en EDIT   1089 625
+0      en EDIT   1089 655
+0      en EDIT   1089 567
+0      en EDIT   1089 597
+0      en EDIT    715 453
+0      en EDIT   1089 424
+0      en EDIT   1089 454
+0      en EDIT   1089 364
+0      en EDIT   1089 394
+0      en EDIT    715 627
+0      en EDIT    715 656
+0      en EDIT    715 366
+0      en EDIT    715 395
+0      en EDIT    715 424
+0      en EDIT    715 482
+0      en EDIT    715 511
+0      en EDIT    715 540
+0      en EDIT    715 569
+0      en EDIT    715 598
+Clear  en BUTTON  570 715
+OK     en BUTTON 1181 715
+Cancel en BUTTON 1268 715
+INNER_TILES=7
+
+Idx Name                               Disabled
+--- ----                               --------
+  1 Select All                            False
+  2 Unselect All                          False
+  3 Invert Selection                      False
+  1 Select All                            False
+  2 Unselect All                          False
+  3 Invert Selection                      False
+  4 Show Additional Transaction Detail    False
+Select All clicked (stay on window)
+AFTER_CANCEL front='HDPOS Smart V2'
+
+Text          
+----          
+HDPOS Smart V2
+=== BANK PICKER === OPEN='Add New Cash Transfer'
+ToBank on open en=DIS
+After Empty ToBank@1256,239 en=DIS
+  ... en=DIS @925,216
+  ... en=DIS @1256,267
+  ... en=en @1255,293
+  ... en=DIS @1256,239
+  ... en=DIS @925,246
+  ... en=en @925,294
+Click ... @1255,293
+FRONT='Manage Cash Register'

@@ -1,0 +1,15 @@
+TITLE=Tax Management
+BUTTONS:
+!
+->
+1
+2
+3
+4
+About Us
+Backup Database
+DashBoard
+Go Back To Main Screen
+Restore Database
+Search
+NOTE=split panes Business Locations (Name/Doc Prefix) + Taxes (Display Name/Default/Override); %+ and % tiles; VAT/CGST/SGST rows

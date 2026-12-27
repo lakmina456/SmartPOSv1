@@ -1,0 +1,22 @@
+NAME=Code Format
+TITLE=Code Format
+BTN|...
+BTN|Change
+BTN|Close
+BTN|Apply
+EDITS|0
+STATIC|Select Business Location :
+STATIC|Select Prefix Template  :
+STATIC|Sample Code :
+STATIC|Hyp-AB00001
+STATIC|Minimum Code Length :
+STATIC|&Select Type :
+STATIC|Current Code Format :
+STATIC|Hyp-AB00001
+STATIC|Sample Barcode Format :
+STATIC|Hyp-AB00001
+STATIC|Hyp
+STATIC|Business Location Prefix :
+STATIC|Current Fiscal Year :
+STATIC|&Code Start Number :
+STATIC|&Document Prefix :

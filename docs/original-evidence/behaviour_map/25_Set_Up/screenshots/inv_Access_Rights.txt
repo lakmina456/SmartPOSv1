@@ -1,0 +1,14 @@
+MODULE=Access Rights|TITLE=Access Rights
+TILE|Export Access Rights Template|Dis=False
+TILE|Reset and Import Access Rights Template|Dis=False
+TILE| Import  Access Rights Template |Dis=False
+TILE|Export Access Rights Data|Dis=False
+TILE|Import Access Rights Data|Dis=False
+TILE| Import and Add Access Rights Data|Dis=False
+BTN|->|en=en
+BTN|!|en=en
+BTN|Search|en=en
+BTN|1|en=en
+BTN|2|en=en
+BTN|3|en=en
+BTN|4|en=en

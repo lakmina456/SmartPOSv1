@@ -1,0 +1,24 @@
+# 02 Main Billing - invoice with 1 item
+
+Records: 16. Screenshots: `screenshots/02_Main_Billing_invoice_with_1_item/`.
+
+## What happens when each control is clicked
+
+| # | Control | Result | Screenshot |
+|---|---|---|---|
+| 001 | Change Quantity F2 | Opens **Change Item Quantity**: Code :; T00071; Name :; 24 Letter Mantra Organic Corn Flakes; field=1; Quantity :; Qty; [Change (F8)]; [Cancel] | ![](02_Main_Billing_invoice_with_1_item/001_Change_Quantity_F2__Change_Item_Quantity.png) |
+| 002 | Tile: Change Item Price (F3) | Opens **Change Price**: Code :; T00071; Name :; 24 Letter Mantra Organic Corn Flakes; Old Price :; 149.00; Old MRP :; 149.00; [% Increase By]; [% Decrease By]; EDIT[disabled]; Pe&rcentage :; field=141.90[disabled]; [New Base Price :] | ![](02_Main_Billing_invoice_with_1_item/002_Tile_Change_Item_Price_F3__Change_Price.png) |
+| 003 | Tile: Show Purchase Price | Opens **Invoice Item Price**: Window.8:'Invoice Item's Price Info.'; Item Name :; 24 Letter Mantra Organic Corn Flakes; Barcode :; T00071; Quantity :; 1.00; 149.00; Effective Unit Purchase Price :; 135.00; Unit Sale Price :; Effective Total Purchase Price :; 149.00; 135.00 | ![](02_Main_Billing_invoice_with_1_item/003_Tile_Show_Purchase_Price__Invoice_Item_Price.png) |
+| 004 | Tile: Add Spot Discount | Opens **Spot Discount Details**: [Add Spot Discount for Total Invoice Bill amount]; Window.8:'Invoice Discount'; field=0.00[disabled]; [Discount Amount]; STATIC[disabled]; EDIT; [Discount Percentage (%)]; [Apply Discount After Tax]; [Apply Discount Before Tax]; Discount Percentage :; %; 0.00; Current Invoice Amount Before Tax :; 141.90 | ![](02_Main_Billing_invoice_with_1_item/004_Tile_Add_Spot_Discount__Spot_Discount_Details.png) |
+| 005 | Tile: Cancel Spot Discount (no spot applied) | No window opened, nothing visible changed. | ![](02_Main_Billing_invoice_with_1_item/005_Tile_Cancel_Spot_Discount_no_spot_applied__main.png) |
+| 006 | Show Stock | Opens **Item Stock Details**: Item Name:; 24 Letter Mantra Organic Corn Flakes; Barcode:; &Barcode :; EDIT; T00071; Sales Price:; 149.00; &Item Name :; EDIT; [...]; [Search]; [!]; [->] | ![](02_Main_Billing_invoice_with_1_item/006_Show_Stock__Item_Stock_Details.png) |
+| 007 | Remove Item F4 (answer No) | Opens **Confirm**: Are you sure, you want to remove "24 Letter Mantra Organic Corn Flakes" from invoice ?; [Yes]; [No] | ![](02_Main_Billing_invoice_with_1_item/007_Remove_Item_F4_answer_No__Confirm.png) |
+| 008 | Show Tax Details (1st click: on) | No window opened, nothing visible changed. | ![](02_Main_Billing_invoice_with_1_item/008_Show_Tax_Details_1st_click_on__main.png) |
+| 009 | Show Tax Details (2nd click: off) | No window opened, nothing visible changed. | ![](02_Main_Billing_invoice_with_1_item/009_Show_Tax_Details_2nd_click_off__main.png) |
+| 010 | Show Offer Details F12 (1st click: on) | No window opened, nothing visible changed. | ![](02_Main_Billing_invoice_with_1_item/010_Show_Offer_Details_F12_1st_click_on__main.png) |
+| 011 | Show Offer Details F12 (2nd click: off) | No window opened, nothing visible changed. | ![](02_Main_Billing_invoice_with_1_item/011_Show_Offer_Details_F12_2nd_click_off__main.png) |
+| 012 | Cancel Invoice F10 (answer No) | Opens **Confirm**: Are you sure, you want to cancel the current invoice ?; [Yes]; [No] | ![](02_Main_Billing_invoice_with_1_item/012_Cancel_Invoice_F10_answer_No__Confirm.png) |
+| 013 | Pick Held Invoice F7 (with invoice in progress) | Opens **Error**: There is already an invoice in progress. Please cancel or hold the current invoice before picking another held invoice.; [OK] | ![](02_Main_Billing_invoice_with_1_item/013_Pick_Held_Invoice_F7_with_invoice_in_progress__Error.png) |
+| 014 | Tile: Change Cash Register (invoice in progress) | Opens **Change Business Location Warning Message**: There is an Invoice in progress.Please cancel or hold current invoice.; [Hold Invoice]; [Cancel Invoice]; [Do Nothing] | ![](02_Main_Billing_invoice_with_1_item/014_Tile_Change_Cash_Register_invoice_in_progress__Change_Business_Location_Warning_Message.png) |
+| 015 | Tile: Change Business Location (invoice in progress) | Opens **Change Business Location Warning Message**: There is an Invoice in progress.Please cancel or hold current invoice.; [Hold Invoice]; [Cancel Invoice]; [Do Nothing] | ![](02_Main_Billing_invoice_with_1_item/015_Tile_Change_Business_Location_invoice_in_progress__Change_Business_Location_Warning_Message.png) |
+| 016 | Set-Up (invoice in progress) | Opens **Set-Up**: BUTTON; BUTTON; [1]; [2]; [3]; [4]; Items; GRN; Warehouses; Item Locations; Offers; Tax Management; Balance Sheet; Collections | ![](02_Main_Billing_invoice_with_1_item/016_Set_Up_invoice_in_progress__Set_Up.png) |

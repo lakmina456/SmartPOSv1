@@ -1,0 +1,20 @@
+TITLE=Offers
+TILE|toolStripButton1|Dis=False
+TILE|Delete Offer|Dis=False
+TILE|Clone offer|Dis=False
+BTN|Show All
+BTN|Show Current
+BTN|Show Expired
+BTN|->
+BTN|!
+BTN|Search
+BTN|DashBoard
+BTN|Go Back To Main Screen
+BTN|Backup Database
+BTN|Restore Database
+BTN|About Us
+BTN|1
+BTN|2
+BTN|3
+BTN|4
+EDITS|1

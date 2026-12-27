@@ -1,0 +1,17 @@
+﻿button|push|Save Estimate (F12)
+button|push|Save && Print Estimate (F11)
+button|push|Save Invoice (F8)
+button|push|Save && Print Invoice (F5)
+button|push|Cancel
+button[DISABLED]|push|Send sms to Customer
+button|push|...
+button|push|...
+button|push|Send email to Customer
+button|push|
+button[DISABLED]|push|
+button|push|Pick Message
+button|push|
+button|push|
+button|push|
+button|push|
+tile[DISABLED]|tile|Edit Item Price Definition

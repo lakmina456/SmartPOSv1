@@ -1,0 +1,1 @@
+﻿Business Location|Transaction Type|Account Name|Transaction Date|Credit Amount|Debit Amount|Narration Text|Cheque Date|Cheque Number|Bank Name|Cash Register Name|GSTIN

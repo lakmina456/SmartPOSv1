@@ -1,0 +1,29 @@
+WINDOW=Sales Return Manager
+CTRL|Window.8||en=en|L=573|T=291|W=773|H=460|
+CTRL|Window.8||en=en|L=573|T=338|W=773|H=413|
+CTRL|Window.8||en=en|L=573|T=376|W=773|H=338|
+CTRL|SCROLLBAR||en=en|L=574|T=696|W=771|H=17|
+CTRL|Window.8||en=en|L=573|T=375|W=773|H=1|
+CTRL|Window.8||en=en|L=573|T=714|W=773|H=37|
+CTRL|Window.8||en=en|L=573|T=714|W=773|H=37|
+CTRL|STATIC||en=en|L=573|T=736|W=773|H=15|Total Records : 4
+CTRL|Window.8||en=en|L=573|T=338|W=773|H=37|
+CTRL|Window.8||en=en|L=573|T=338|W=516|H=37|
+CTRL|Window.8||en=en|L=573|T=338|W=516|H=36|
+CTRL|SysDateTimePick32||en=en|L=833|T=346|W=105|H=20|12/12/2026
+CTRL|STATIC||en=en|L=769|T=349|W=61|H=13|To Date :
+CTRL|SysDateTimePick32||en=en|L=657|T=346|W=105|H=20|12/12/2026
+CTRL|STATIC||en=en|L=580|T=349|W=73|H=13|From Date :
+CTRL|BUTTON|push|en=en|L=957|T=348|W=126|H=17|Show In Date Range
+CTRL|Window.8||en=en|L=1089|T=338|W=257|H=37|
+CTRL|BUTTON|push|en=en|L=1314|T=344|W=24|H=22|->
+CTRL|BUTTON|push|en=en|L=1291|T=344|W=24|H=22|!
+CTRL|BUTTON|push|en=en|L=1224|T=344|W=68|H=22|Search
+CTRL|EDIT||en=en|L=1099|T=345|W=121|H=20|
+CTRL|Window.8||en=en|L=573|T=291|W=773|H=47|
+CTRL|Window.8||en=en|L=573|T=291|W=743|H=47|toolStrip1
+CTRL|Window.8||en=en|L=1316|T=291|W=30|H=47|
+CTRL|BUTTON|push|en=en|L=1321|T=294|W=22|H=22|
+CTRL|BUTTON|push|en=en|L=1319|T=292|W=22|H=22|
+CTRL|Window.8||en=en|L=573|T=751|W=773|H=31|
+TILE|Idx=3|Dis=False|Cx=110|Cy=23|Delete Sales Return
