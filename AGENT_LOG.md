@@ -321,6 +321,21 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 ## Entries (newest first)
 
+### E-196  2026-12-28  Claude Code  Step 0 closed: Q17, Q22, Q23 answered with live saves
+- **Done:** with the owner's approval, made small test saves in the live original. Q17: Financial Transactions makes JV or
+  CP from the chosen accounts; petty cash to expense is saved as "Cash Payment". Q22: Open Cash Register (tool-strip button)
+  makes the same Cash Payment, and its Paying To list shows only accounts with "Allow Transaction from Billing Screen".
+  Q23: a second Discount On Item offer for the same item and quantity is refused at save. Answers are in
+  `docs/knowledge/QUESTIONS_FOR_ORIGINAL.md`; C11 and the new offer row are in `CONFLICTS.md`; Step 0 is marked DONE in BUILD_PROGRESS.
+- **Live data left:** account QA Test Expense (Dr 2.00), Hyp-CP00001 and Hyp-CP00002 (1.00 each), offer "QA Offer A 5 off Amul"
+  (inactive). The tool strip was put back (Open Cash Register added and removed). The test bill with the offer was cancelled, not saved.
+- **Checked:** each result read back from `tbl_DYN_FATransactions` / `tbl_DYN_CashRegisterTransactions` (SELECT) and screenshots
+  `Q17_*`, `Q22_*`, `Q23_*` in `live_parity\STEP0`. No SmartPOS code changed, no build run. Original left at billing.
+- **NOT checked:** Q4 (skipped by the owner); an item offer together with a category or invoice offer on the same line.
+- **Gotchas:** grid cells in the original's offer form need a real double-click to open the cell editor; then WM_SETTEXT on the
+  EDIT that appears, and a click elsewhere to commit. Posted WM_CHAR does not reach the grid. The tile left of the offer item grid is
+  Excel import (it opens a file box).
+
 ### E-195  2026-12-28  Claude Code  Step 0: questions answered from the live original and its database
 - **Done:** Q11 answered with the real mouse (owner allowed it). Q3, Q6, Q8, Q9, Q10, Q12 to Q16, Q18 to Q21 answered in full
   or in part from the original's own SQL Server database (SELECT only) and screens. Knowledge written into

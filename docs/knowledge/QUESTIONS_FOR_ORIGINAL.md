@@ -168,7 +168,13 @@ is on, else the fixed "Item reorder stock" (D356). This settles C5.
 - **Q16 Batch pick: ANSWERED for manual batch.** All batch items in the data are manual batch; F-key / Enter opens "Select
   Item With Batch" (Batch Number, Expiry Date, Sales Price, MRP, Stock; Show Batches With Zero Stock, Do Not Show Expired
   Batches, Show Purchase Price) and the cashier picks. Auto batch untested (no such item).
-- **Q17 Expense paid in cash: NOT ANSWERED.** No expense document in the data.
+- **Q17 Expense paid in cash: ANSWERED (2026-12-28, owner approved the save).** New account "QA Test Expense" (Profit and
+  Loss, Indirect Expenses, "Allow Transaction from Billing Screen" ticked; `Q17_03_account_filled.png`). Financial Transactions >
+  Add New Financial Account Transaction: the number shows **Hyp-JV00001** while the accounts are empty. Picking Petty Cash as the
+  credit account adds "Select Cash Register" and "Cash Register Balance". With an expense as the debit account, the number turns
+  into **Hyp-CP00001** (`Q17_11_ready.png`). So the document type follows the accounts: cash or bank on one side gives Cash
+  Payment, otherwise JV. Saved with no message. Entries: document type "Cash Payment", Petty Cash A/c Cr 1.00, QA Test Expense
+  Dr 1.00, plus a cash register row "Cash Payment" debit 1.00 on 01 - Manager's Drawer. Settles C11.
 - **Q18 Penalty option: ANSWERED.** General Settings, Penalty group: "Consider Penalty in Credit Limit", "Consider Fractional
   Days In Penalty Calculation". No penalty definition exists in the data.
 - **Q19 Commission base: ANSWERED (setting).** Invoice Settings "Calculate Sales Executive Commission on Grand Total with Additional
@@ -185,4 +191,31 @@ is on, else the fixed "Item reorder stock" (D356). This settles C5.
 **Live data changed by these checks:** invoices Hyp-I00013 (40.00), Hyp-I00014 (101.00), Hyp-I00015 (40.00, Pay Now, not
 printed); stock Amul Pasturised Butter 100g -2, 24 Letter Mantra Organic Corn Flakes -1. Invoice settings restored.
 
-**Still open (each needs a new save in the live database or hardware this PC lacks):** Q1 (other Windows user), Q2 step 4 and Q4 (a second printer), Q8 bonus and band limit, Q9 pending GRN, Q16 auto batch, Q17 expense in cash, Q21 difference and report, Q22 cash out to expense, Q23 two offers on one line.
+- **Q22 Open Cash Register: ANSWERED (2026-12-28).** The button is not on the default tool strip. I added it through Manage Tool
+  Strip Button ("Open Cash Register" in Available Buttons), then took it off again and pressed Apply. Window "Open Cash Register":
+  Transaction Number **Hyp-CP00002**, Date, Paying To (...), Cash Amount, Note + Pick Message, Save / Cancel (`Q22_08_ready.png`).
+  The Paying To picker lists **only** accounts with "Allow Transaction from Billing Screen" (only QA Test Expense here).
+  Save closes with no message and prints nothing. It makes the **same Cash Payment document** as Q17: Petty Cash Cr 1.00,
+  expense Dr 1.00, and a register row "Cash Payment" debit 1.00. **No Cash Transfer document is made**, so the note in D628 is wrong
+  and the CP number in its picture is right.
+- **Q23 Two offers on one item: ANSWERED (2026-12-28).** The Add New Offer form shows "Discount On Item": Offer Type, Offer Name,
+  Active, Applicable Only for coupons, Preference Weightage, start / end date, Is Repeated (days and times), business locations,
+  customer groups / collections, item grid (Barcode, Item, Search Code), and Set Discount Level: Repeat Discount on Quantity,
+  Apply Discount on Basic Price / After Tax, grid Item Quantity / Discount Amount / Is Percent. Save without picking Basic or After
+  Tax gives Information "Please select 'Apply Discount on Basic Price' or 'Apply Discount After Tax'.". Offer A (5.00 off one
+  Amul Butter, weightage 1) saved. A second Discount On Item offer for the same item and quantity is **refused at save**: Error
+  "Barcode "T00080" item "Amul Pasturised Butter 100g" quantity "1" already exist in offer "QA Offer A 5 off Amul"" (with "Send
+  Error to Support Team..." and Close; `Q23_12_error_offerB.png`). So two item offers on one line cannot both exist, and
+  weightage never has to add them up. Offer A applies the moment the item is scanned: unit price 35.00, Discount Amount 5.00,
+  Show Offer Details: "This item has received amount 5 discount under "QA Offer A 5 off Amul"." and "Following offers are applied:
+  Received "5.00" off on "Amul Pasturised Butter 10..."" (`Q23_14_offer_details.png`). The bill was cancelled (Confirm "Are you
+  sure, you want to cancel the current invoice ?" Yes), and Offer A was set inactive. Not tested: an item offer together with a
+  category or invoice offer on the same line.
+
+**Test data left in the live original by these checks:** account "QA Test Expense" (balance Dr 2.00), Cash Payments Hyp-CP00001
+and Hyp-CP00002 (1.00 each from 01 - Manager's Drawer), offer "QA Offer A 5 off Amul" (inactive, ends 28/12/2026). The tool
+strip is as it was before.
+
+**Still open (each needs a new save in the live database or hardware this PC lacks):** Q1 (other Windows user), Q2 step 4 and Q4
+(a second printer; the owner chose to skip Q4), Q8 bonus and band limit, Q9 pending GRN, Q16 auto batch, Q21 difference and report,
+Q23 item offer plus category or invoice offer.
