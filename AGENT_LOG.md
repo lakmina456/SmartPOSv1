@@ -321,6 +321,17 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 ## Entries (newest first)
 
+### E-194  2026-12-28  Claude Code  Step 0: Q2, Q5, Q7 answered on the live original
+- **Done:** owner approved live sales for Q2, Q7, Q11. Answers and paths at the end of `docs/knowledge/QUESTIONS_FOR_ORIGINAL.md`.
+  Express Pay and reprint print straight to the Windows default printer, even with "Ask For Print Format..." ON; only Pay Now >
+  Save & Print shows "Format And Printer Setting". Round off step 1: 101.40 becomes 101.00 (round off -0.40), receipt shows 101.00.
+- **Live data changed:** invoices Hyp-I00013, Hyp-I00014, Hyp-I00015; stock Amul Butter -2, Corn Flakes -1. Invoice settings
+  were changed and restored (Ask OFF, round off 0.01). The original was closed and restarted once (Yes on "Do you want to close
+  the application ?").
+- **NOT checked:** Q2 step 4 (only one printer on this PC); Q11: Set-Up tiles stopped opening from posted clicks (page 1 and 2,
+  also via the Set-Up search); cause unknown. No SmartPOS code changed, no build run. Original left running at billing.
+- **Next:** Q11 needs the owner's click or the real mouse; then Step 0 is close to done (rest need more live writes).
+
 ### E-193  2026-12-27  Claude Code (Sonnet 5.6)  Step 0 started: checks on the live original
 - **Done:** started the original (Continue Trial; 13 days left, key ends 08 Jan 2027). Q1: a second start shows a title-less box
   "HDPOSsmartV2.SA is already running" with OK (no full stop) and ends; the first copy is untouched. Captured, read-only:

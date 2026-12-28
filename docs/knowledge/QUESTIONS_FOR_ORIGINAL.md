@@ -94,4 +94,37 @@ Evidence folder: `F:\HDPOS_Files\HDPOS_Investigation\live_parity\STEP0\`. Window
 - Not found in this pass: a window titled "Format And Printer Setting" (it probably opens from Settings > Invoice or a print
   action) and the File Setting window (it is the File Setting group inside Edit Business Location, no separate window seen).
 
-**Still open, each needs a save or a sale in the live database (ask the owner first):** Q2 to Q23.
+**Q2 Express Pay printer: ANSWERED in part (2026-12-28, owner approved the live sales).**
+- PC has one printer only: "Microsoft Print to PDF", Windows default. So step 4 (change the default) was NOT possible.
+- Invoice Settings Page1 live values: Print Invoice In Express Pay ON, Ask For Print Format And Printer On Every Print OFF,
+  Number of invoices to print 1, Round off 0.01, Show Express Pay Returnable Amount PopUp ON (`Q2_01_invoice_settings_p1.png`).
+- Express Pay (F5) on Amul Butter 40.00: the "Returnable Amount" box opens first (Number, Total Before roundoff, Roundoff
+  Amount, Final Total, Received Amount, Returnable Balance; OK (F8) / Cancel). OK with Received empty gives Error
+  "Received amount cannot be less than final invoice total." After 40 and OK, a "Printing" box ("Page 1 of Sales Invoice",
+  Cancel) and the job goes straight to the Windows default printer. No HDPOS printer or format dialog. Invoice Hyp-I00013,
+  receipt `Q2_ExpressPay_Hyp-I00013.pdf` (narrow receipt layout).
+- Step 5, Ask ON: Express Pay still prints straight to the default printer with no dialog (Hyp-I00014). Reprint from Sales
+  Invoice Manager also prints straight, before and after a restart of the program. Only **Pay Now > Save & Print Invoice (F5)**
+  shows the window **"Format And Printer Setting"** (`Q2_15_paynow_print_1.png`): group "Printing Format", three rows of
+  radio + "Select Format :" box (Sales Invoice_Laser) with "..." + "Select Printer :" list (installed printers), a fourth
+  radio "Do not print", Apply (F8) / Cancel. With "Do not print" + Apply the invoice was saved (Hyp-I00015) and nothing printed.
+  Note: the Ask window offers Sales Invoice_Laser while Express Pay printed the narrow receipt layout.
+- Settings restored afterwards: Ask OFF, round off 0.01 (`restore_settings.png`).
+
+**Q5 Reprint route: ANSWERED.** Sales Invoice Manager, first printer tile (Print Original Invoice) on Hyp-I00014 prints straight
+to the Windows default printer with the "Printing" box, no dialog, even with Ask ON (`Q5_reprint_original_Hyp-I00014.pdf`,
+same size as the sale print). Cancel in the Windows save box gives no HDPOS message.
+
+**Q7 Round off: ANSWERED (2026-12-28).** Round off set to 1. Corn Flakes (T00071) price changed for the line to 101.40 (a
+"Change Price Warning": "Sales Price is less than the Purchase Price.   Do you want to continue?" Yes / No; answered Yes,
+not permanent). Main screen Total stays 101.40. Express Pay Returnable Amount: Total Before roundoff 101.40, Roundoff Amount
+-0.40, Final Total 101.00 (`Q7_06_returnable.png`). Receipt prints Grand Total 101.00, line 101.40, no round-off line
+(`Q7_ExpressPay_roundoff_Hyp-I00014.pdf`). So .40 rounds DOWN to the step: follow the picture (CONFLICTS C1).
+
+**Q11 Reorder: NOT ANSWERED.** Set-Up tiles stopped opening from posted clicks (Reorder Management on page 2, via the Set-Up
+search too, and Business Locations which opened the day before). Needs the real mouse or the owner's click.
+
+**Live data changed by these checks:** invoices Hyp-I00013 (40.00), Hyp-I00014 (101.00), Hyp-I00015 (40.00, Pay Now, not
+printed); stock Amul Pasturised Butter 100g -2, 24 Letter Mantra Organic Corn Flakes -1. Invoice settings restored.
+
+**Still open, each needs a save or a sale in the live database (ask the owner first):** Q3, Q4, Q6, Q8 to Q23; Q1 other users.
