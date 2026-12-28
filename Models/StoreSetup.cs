@@ -39,6 +39,7 @@ public sealed class BusinessLocation
     public bool PrintSecondReceipt { get; set; }
     public bool AskToPrintSecondReceipt { get; set; }
     public string SecondReceiptPrinter { get; set; } = "";
+    public const string DefaultPrinterChoice = "Default Printer";
     public string SecondReceiptFormat { get; set; } = "";
     public int SecondReceiptCount { get; set; } = 1;
     public bool MoveStockOfDeletedInvoices { get; set; }

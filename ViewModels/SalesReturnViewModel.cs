@@ -780,6 +780,8 @@ public sealed class SalesReturnViewModel : ObservableObject
         }
         SavedRecord = record;
         var printed = print && PrintReturn(record);
+        if (DocumentFiles.SaveReturn(_store, record, _register.Location, SlipOf(record)) is { } fileError)
+            _dialogs.Ask("Error", $"Sales return {record.Number} was saved, but its file was not written.\n{fileError}", MessageKind.Error, 0, "OK");
         SavedMessage = $"Sales return {record.Number} saved: {GrandTotal:N2} ({refundCaption})." +
                        (record.GiftCardNumber.Length > 0 ? $" Gift card {record.GiftCardNumber} issued." : "") +
                        (printed ? " Printed." : "");
@@ -804,6 +806,12 @@ public sealed class SalesReturnViewModel : ObservableObject
     /// <summary>The sales return slip: number, invoice, customer, items, charges, refund (Views/DocumentPrint).</summary>
     private bool PrintReturn(SalesReturnRecord record)
     {
+        var slip = SlipOf(record);
+        return _dialogs.PrintSlip("SALES RETURN", record.Number, record.Date, slip.Fields, slip.Table, slip.Totals, slip.Footer);
+    }
+
+    private static ReturnSlip SlipOf(SalesReturnRecord record)
+    {
         var rows = record.Items.Select(i => (IReadOnlyList<string>)[i.Line.Product.Name, Views.DocumentPrint.Qty(i.Line.Quantity),
             Views.DocumentPrint.Money(i.Line.LineTotal)]).ToList();
         var totals = new List<(string, string)> { ("Total Amount", Views.DocumentPrint.Money(record.TotalAmount)) };
@@ -812,7 +820,7 @@ public sealed class SalesReturnViewModel : ObservableObject
         totals.Add(("Return Amount", Views.DocumentPrint.Money(record.ReturnAmount)));
         totals.Add(("Refund", record.RefundMode));
         if (record.GiftCardNumber.Length > 0) totals.Add(("Gift Card", record.GiftCardNumber));
-        return _dialogs.PrintSlip("SALES RETURN", record.Number, record.Date,
+        return new ReturnSlip(
             [("Invoice", record.InvoiceNumber), ("Customer", record.Customer), ("Cash Register", record.CashRegister),
              ("Reference", record.ReferenceNumber)],
             new Views.DocumentPrint.SlipTable(["Item", ">Qty", ">Amount"], rows), totals,

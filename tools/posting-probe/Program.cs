@@ -1842,6 +1842,19 @@ Check("Stock value: units no GRN accounts for take the last price", Added() == (
     store.PersistRegisterState(store.FindRegister(drawer.Name)!);
 }
 
+// Business Location: the File Setting and registration fields survive a restart (migration 0036; they were lost before).
+{
+    store = Load();
+    var at = store.Locations[0];
+    (at.SaveInvoiceAsFile, at.InvoiceReportFormat, at.InvoiceFilePathTemplate) = (true, "F1", @"C:\x\Invoice[InvNumber]");
+    (at.SaveSalesReturnAsFile, at.SalesReturnReportFormat, at.SalesReturnFilePathTemplate) = (true, "F2", @"C:\x\Return[InvNumber].xml");
+    (at.EsicNo, at.LbtNo, at.CstNo, at.PtRegistrationNo, at.Fax, at.ServiceTaxNo, at.UdyamRegNo, at.FssaiNo) = ("E", "L", "C", "P", "F", "S", "U", "I");
+    store.PersistLocations();
+    var p1 = Load().Locations[0];
+    Check("Location: File Setting is kept over a restart", p1 is { SaveInvoiceAsFile: true, InvoiceReportFormat: "F1", InvoiceFilePathTemplate: @"C:\x\Invoice[InvNumber]",
+        SaveSalesReturnAsFile: true, SalesReturnReportFormat: "F2", SalesReturnFilePathTemplate: @"C:\x\Return[InvNumber].xml" });
+    Check("Location: registration numbers are kept over a restart", p1 is { EsicNo: "E", LbtNo: "L", CstNo: "C", PtRegistrationNo: "P", Fax: "F", ServiceTaxNo: "S", UdyamRegNo: "U", FssaiNo: "I" });
+}
 // A service item keeps no stock (tutorial D072), and labels of another warehouse (tutorial D126).
 {
     store = Load(); catalog = store.Catalog;

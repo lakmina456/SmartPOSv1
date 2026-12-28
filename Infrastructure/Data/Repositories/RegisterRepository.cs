@@ -38,7 +38,10 @@ public sealed class RegisterRepository(IDbConnectionFactory factory) : IRegister
                 SELECT Id, LocationName, DocumentPrefix, DocumentStartNumber, TinNo, CompanyName, Address1, Address2, City, Phone,
                        State, Country, Pin, Mobile, Email, Website, LocationTinNo, GstNo, DefaultWarehouse, TermsAndConditions,
                        EnableEmail, PrintSecondReceipt, AskToPrintSecondReceipt, SecondReceiptPrinter, SecondReceiptFormat,
-                       SecondReceiptCount, MoveStockOfDeletedInvoices, DeletedInvoiceWarehouse
+                       SecondReceiptCount, MoveStockOfDeletedInvoices, DeletedInvoiceWarehouse,
+                       SaveInvoiceAsFile, InvoiceReportFormat, InvoiceFilePathTemplate, SaveSalesReturnAsFile, SalesReturnReportFormat,
+                       SalesReturnFilePathTemplate, EsicNo, LbtNo, CstNo, PtRegistrationNo,
+                       Fax, ServiceTaxNo, UdyamRegNo, FssaiNo
                 FROM dbo.BusinessLocations ORDER BY SortOrder, LocationName
                 """;
             cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
@@ -75,6 +78,20 @@ public sealed class RegisterRepository(IDbConnectionFactory factory) : IRegister
                     SecondReceiptCount = SqlUtil.Int(reader, 25),
                     MoveStockOfDeletedInvoices = SqlUtil.Bit(reader, 26),
                     DeletedInvoiceWarehouse = SqlUtil.Str(reader, 27),
+                    SaveInvoiceAsFile = SqlUtil.Bit(reader, 28),
+                    InvoiceReportFormat = SqlUtil.Str(reader, 29),
+                    InvoiceFilePathTemplate = SqlUtil.Str(reader, 30),
+                    SaveSalesReturnAsFile = SqlUtil.Bit(reader, 31),
+                    SalesReturnReportFormat = SqlUtil.Str(reader, 32),
+                    SalesReturnFilePathTemplate = SqlUtil.Str(reader, 33),
+                    EsicNo = SqlUtil.Str(reader, 34),
+                    LbtNo = SqlUtil.Str(reader, 35),
+                    CstNo = SqlUtil.Str(reader, 36),
+                    PtRegistrationNo = SqlUtil.Str(reader, 37),
+                    Fax = SqlUtil.Str(reader, 38),
+                    ServiceTaxNo = SqlUtil.Str(reader, 39),
+                    UdyamRegNo = SqlUtil.Str(reader, 40),
+                    FssaiNo = SqlUtil.Str(reader, 41),
                 };
                 locations.Add(loc);
                 locationIds[id] = loc;
@@ -166,11 +183,15 @@ public sealed class RegisterRepository(IDbConnectionFactory factory) : IRegister
                     (LocationName, DocumentPrefix, DocumentStartNumber, TinNo, CompanyName, Address1, Address2, City, Phone,
                      State, Country, Pin, Mobile, Email, Website, LocationTinNo, GstNo, DefaultWarehouse, TermsAndConditions,
                      EnableEmail, PrintSecondReceipt, AskToPrintSecondReceipt, SecondReceiptPrinter, SecondReceiptFormat,
-                     SecondReceiptCount, MoveStockOfDeletedInvoices, DeletedInvoiceWarehouse, SortOrder)
+                     SecondReceiptCount, MoveStockOfDeletedInvoices, DeletedInvoiceWarehouse, SortOrder,
+                     SaveInvoiceAsFile, InvoiceReportFormat, InvoiceFilePathTemplate, SaveSalesReturnAsFile, SalesReturnReportFormat,
+                     SalesReturnFilePathTemplate, EsicNo, LbtNo, CstNo, PtRegistrationNo,
+                     Fax, ServiceTaxNo, UdyamRegNo, FssaiNo)
                     OUTPUT INSERTED.Id
                     VALUES
                     (@name,@pfx,@start,@tin,@co,@a1,@a2,@city,@phone,@state,@country,@pin,@mob,@email,@web,@ltin,@gst,@dw,@terms,
-                     @em,@psr,@ask,@sp,@sf,@sc,@move,@diw,@ord)
+                     @em,@psr,@ask,@sp,@sf,@sc,@move,@diw,@ord,
+                     @f0, @f1, @f2, @f3, @f4, @f5, @f6, @f7, @f8, @f9, @f10, @f11, @f12, @f13)
                     """;
                 SqlUtil.Add(cmd, "@name", loc.ShopName);
                 SqlUtil.Add(cmd, "@pfx", loc.DocumentPrefix);
@@ -200,6 +221,20 @@ public sealed class RegisterRepository(IDbConnectionFactory factory) : IRegister
                 SqlUtil.Add(cmd, "@move", loc.MoveStockOfDeletedInvoices);
                 SqlUtil.Add(cmd, "@diw", loc.DeletedInvoiceWarehouse);
                 SqlUtil.Add(cmd, "@ord", order++);
+                SqlUtil.Add(cmd, "@f0", loc.SaveInvoiceAsFile);
+                SqlUtil.Add(cmd, "@f1", loc.InvoiceReportFormat);
+                SqlUtil.Add(cmd, "@f2", loc.InvoiceFilePathTemplate);
+                SqlUtil.Add(cmd, "@f3", loc.SaveSalesReturnAsFile);
+                SqlUtil.Add(cmd, "@f4", loc.SalesReturnReportFormat);
+                SqlUtil.Add(cmd, "@f5", loc.SalesReturnFilePathTemplate);
+                SqlUtil.Add(cmd, "@f6", loc.EsicNo);
+                SqlUtil.Add(cmd, "@f7", loc.LbtNo);
+                SqlUtil.Add(cmd, "@f8", loc.CstNo);
+                SqlUtil.Add(cmd, "@f9", loc.PtRegistrationNo);
+                SqlUtil.Add(cmd, "@f10", loc.Fax);
+                SqlUtil.Add(cmd, "@f11", loc.ServiceTaxNo);
+                SqlUtil.Add(cmd, "@f12", loc.UdyamRegNo);
+                SqlUtil.Add(cmd, "@f13", loc.FssaiNo);
                 cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
                 id = (Guid)(await cmd.ExecuteScalarAsync(cancellationToken).ConfigureAwait(false))!;
             }

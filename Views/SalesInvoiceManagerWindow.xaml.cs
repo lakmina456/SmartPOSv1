@@ -415,7 +415,7 @@ public partial class SalesInvoiceManagerWindow : DialogBase
     /// <summary>Print Original Invoice: the Set Parameter Values window of the default invoice report with this invoice's number (14_Reports/0101).</summary>
     private void Print_Click(object sender, RoutedEventArgs e)
     {
-        if (SelectedInvoice is { } invoice) ReportRunner.PrintInvoice(this, Store, invoice, _context.Register);
+        if (SelectedInvoice is { } invoice) ReportRunner.PrintInvoice(this, Store, invoice);
     }
 
     /// <summary>Download Pdf: prints the invoice to "Microsoft Print to PDF", which asks where to save the file.</summary>

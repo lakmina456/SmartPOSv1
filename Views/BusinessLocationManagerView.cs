@@ -68,6 +68,15 @@ public sealed class BusinessLocationManagerView : RecordManagerView
         return picker.ShowDialog() == true ? picker.SelectedName : null;
     }
 
+    private string? PickInvoiceFormat(string current)
+    {
+        var formats = Store.Reports.Reports.Where(r => r is { IsActive: true, HasLayout: true, Source: "invoice", IsText: false })
+            .OrderBy(r => r.Name).ToList();
+        var picker = new PickerWindow("Select Format", [new ReportColumn("Name", "Name", 330)], formats,
+            o => ((ReportDefinition)o).Name, current) { Owner = Front };
+        return picker.ShowDialog() == true ? picker.SelectedName : null;
+    }
+
     private string? NotBuiltPick(string what)
     {
         MessageWindow.ShowInfo(Front, what, $"{what} is not built yet.");
@@ -145,9 +154,9 @@ public sealed class BusinessLocationManagerView : RecordManagerView
                 new DetailField("second", "Print second receipt on different printer", (l?.PrintSecondReceipt ?? false).ToString(), DetailKind.Check),
                 new DetailField("askSecond", "Ask to print every time", (l?.AskToPrintSecondReceipt ?? false).ToString(), DetailKind.Check) { EnabledBy = "second" },
                 new DetailField("secondPrinter", "Second Receipt Printer", l?.SecondReceiptPrinter ?? "", DetailKind.Combo)
-                    { BoxWidth = 140, Options = ["Default Printer"], EnabledBy = "second" },
+                    { BoxWidth = 140, Options = [BusinessLocation.DefaultPrinterChoice, .. ReportPrinting.Printers()], EnabledBy = "second" },
                 new DetailField("secondFormat", "Second Receipt Print Format", l?.SecondReceiptFormat ?? "", DetailKind.Lookup)
-                    { BoxWidth = 116, EnabledBy = "second", Pick = _ => NotBuiltPick("Second Receipt Print Format") },
+                    { BoxWidth = 116, EnabledBy = "second", Pick = current => PickInvoiceFormat(current) },
                 new DetailField("secondCount", "Number of second receipts to print", (l?.SecondReceiptCount ?? 1).ToString(), DetailKind.Number)
                 {
                     BoxWidth = 36, EnabledBy = "second", ButtonText = "Additional Receipt Printers",
@@ -160,11 +169,11 @@ public sealed class BusinessLocationManagerView : RecordManagerView
             new("File Setting", 1,
                 new DetailField("saveInvoice", "Save Invoice as File", (l?.SaveInvoiceAsFile ?? false).ToString(), DetailKind.Check),
                 new DetailField("invoiceFormat", "Invoice Report Format", l?.InvoiceReportFormat ?? "", DetailKind.Lookup)
-                    { BoxWidth = 140, EnabledBy = "saveInvoice", Pick = _ => NotBuiltPick("Invoice Report Format") },
+                    { BoxWidth = 140, EnabledBy = "saveInvoice", Pick = current => PickInvoiceFormat(current) },
                 new DetailField("invoicePath", "File Path Template", l?.InvoiceFilePathTemplate ?? "") { BoxWidth = 166, EnabledBy = "saveInvoice" },
                 new DetailField("saveReturn", "Save Sales Return as File", (l?.SaveSalesReturnAsFile ?? false).ToString(), DetailKind.Check),
                 new DetailField("returnFormat", "Invoice Report Format", l?.SalesReturnReportFormat ?? "", DetailKind.Lookup)
-                    { BoxWidth = 140, EnabledBy = "saveReturn", Pick = _ => NotBuiltPick("Sales Return Report Format") },
+                    { BoxWidth = 140, EnabledBy = "saveReturn", Pick = _ => "Sales Return Slip" }, // the only layout a return has
                 new DetailField("returnPath", "File Path Template", l?.SalesReturnFilePathTemplate ?? "") { BoxWidth = 166, EnabledBy = "saveReturn" }),
         };
 
@@ -176,6 +185,9 @@ public sealed class BusinessLocationManagerView : RecordManagerView
             if (f.Text("company").Length == 0) return "Company Name cannot be empty.";
             if (f.Checked("moveStock") && f.Text("deletedWarehouse").Length == 0)
                 return "Pick the warehouse to keep stock of deleted invoices, or untick Move stock of deleted invoices.";
+            foreach (var (tick, path) in new[] { ("saveInvoice", "invoicePath"), ("saveReturn", "returnPath") })
+                if (f.Checked(tick) && !DocumentFiles.NumberTokens.Any(t => f.Text(path).Contains(t, StringComparison.OrdinalIgnoreCase)))
+                    return "File Path Template must contain [InvNumber], for example C:\\Invoices\\Invoice[InvNumber].";
             var count = f["secondCount"].Number;
             if (count < 1 || count != Math.Floor(count)) return "Number of second receipts to print must be a whole number, 1 or more.";
             return null;

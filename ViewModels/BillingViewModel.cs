@@ -1753,6 +1753,7 @@ public sealed class BillingViewModel : ObservableObject
         OnPropertyChanged(nameof(InvoiceNumber));
         ClearInvoice();
         var printed = settings.PrintInExpressPay && PrintCopies(invoice);
+        SaveAsFile(invoice);
         var change = !asked ? "" : returnable > 0 ? $" Received {received:N2}, change {returnable:N2}." : $" Received {received:N2}.";
         SetStatus($"Invoice {invoice.Number} saved: {invoice.Total:N2} {mode.ToLowerInvariant()}.{change}{(printed ? " Sent to the printer." : "")}");
         InvoiceSaved?.Invoke(this, EventArgs.Empty);
@@ -1802,7 +1803,8 @@ public sealed class BillingViewModel : ObservableObject
                     _dialogs.ShowReturnableAmount(invoice.Number, invoice.Total, received, result.Returnable);
                 var change = result.Returnable <= 0 ? ""
                     : result.ReturnableAsAdvance ? $" {result.Returnable:N2} kept as advance." : $" Change {result.Returnable:N2}.";
-                var printed = result.Print && PrintCopies(invoice);
+                var printed = result.Print && PrintCopies(invoice, askFormat: true);
+                SaveAsFile(invoice);
                 SetStatus($"Invoice {invoice.Number} saved: {invoice.Total:N2} ({invoice.PaymentMode}).{change}" +
                           (printed ? " Sent to the printer." : result.Print ? " It was not printed." : ""));
                 InvoiceSaved?.Invoke(this, EventArgs.Empty);
@@ -1820,15 +1822,30 @@ public sealed class BillingViewModel : ObservableObject
     }
 
     /// <summary>Prints the invoice as many times as Invoice Settings > Number of invoices to print (0169) says.</summary>
-    private bool PrintCopies(SavedInvoice invoice)
+    private bool PrintCopies(SavedInvoice invoice, bool askFormat = false)
     {
+        // Only Pay Now's Save & Print asks; Express Pay prints straight away even with the setting on (live original).
+        (string, string)? chosen = null;
+        if (askFormat && _store.Settings.AskPrintFormat)
+        {
+            chosen = _dialogs.AskFormatAndPrinter(_store);
+            if (chosen is null) return false;
+        }
         var printed = false;
         for (var copy = 0; copy < _store.Settings.InvoicesToPrint; copy++)
         {
-            if (!_dialogs.PrintInvoice(_store, invoice)) break;
+            if (!_dialogs.PrintInvoice(_store, invoice, chosen)) break;
             printed = true;
         }
+        if (printed) _dialogs.PrintSecondReceipt(_store, invoice);
         return printed;
+    }
+
+    /// <summary>Business Location > File Setting: the saved invoice as a file too.</summary>
+    private void SaveAsFile(SavedInvoice invoice)
+    {
+        if (DocumentFiles.SaveInvoice(_store, invoice) is { } error)
+            _dialogs.Info("Error", $"Invoice {invoice.Number} was saved, but its file was not written.\n{error}");
     }
 
     /// <summary>Tool strip "Sales Return" (03_Sales_Return/0011).</summary>

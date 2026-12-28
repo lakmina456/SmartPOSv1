@@ -322,6 +322,21 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 ## Entries (newest first)
 
+### E-200  2026-12-28  Claude Code (Sonnet 5.6)  P1a: printing and files
+- **Done:** Pay Now Save & Print shows "Format And Printer Setting" when "Ask For Print Format..." is on (Express Pay never
+  asks); Business Location second receipt prints on its printer and format after a printed sale; File Setting writes each
+  saved invoice and sales return as PDF (page pictures, `Services/PdfFile.cs`, no new package) or XML; report format and
+  printer lists on the location form; reprint from invoice manager / details prints straight to the default printer.
+- **Bug fixed:** 14 Business Location fields (File Setting, ESIC, LBT, CST, PT, Fax, Service Tax, Udyam, FSSAI) were never
+  saved and were lost at each start. Migration 0036. Anything typed in them before this is gone.
+- **Checked:** build 0 errors, 0 warnings. posting-probe on a copy: 1,047 PASS. On a copy: PDF and XML files written and read;
+  bad path reports and keeps the sale; Pay Now shows the window, prints, asks for and prints the second receipt; Express Pay
+  shows no window and writes its file.
+- **NOT checked:** "Do not print"; the location form pickers by hand; reprint on screen; sales return file from the return
+  screen (only through the same method from a harness); a real receipt printer. PDF text is not selectable (owner saw the
+  choice; recommended option taken).
+- **Left (P1b):** Printer Setting profiles and Additional Receipt Printers.
+
 ### E-199  2026-12-28  Claude Code (Sonnet 5.6)  S3: End Cash Register and Empty Cash Register
 - **Done:** tool-strip End Cash Register opens `EndCashRegisterWindow` (Cash Amount, Select Denomination, Note, Pick Message,
   Save / Cancel), moves the counted cash to the location's master register as a transfer marked "Ended CashRegister" and says

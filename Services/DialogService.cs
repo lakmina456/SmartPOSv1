@@ -420,14 +420,37 @@ public sealed class DialogService
     /// Pay Now's Print: prints the saved invoice with the default sales invoice report (Set-Up > Reports) on the default
     /// printer. Gives false when it could not print; the reason has been shown.
     /// </summary>
-    public bool PrintInvoice(StoreData store, SavedInvoice invoice)
+    public bool PrintInvoice(StoreData store, SavedInvoice invoice, (string Format, string Printer)? chosen = null)
     {
         if (Owner is not { } owner) return false;
-        if (ReportRunner.InvoiceReport(store) is not { } report)
+        var report = chosen is { } pick ? store.Reports.Find(pick.Format) : null;
+        if ((report is { HasLayout: true } ? report : ReportRunner.InvoiceReport(store)) is not { } layout)
         {
             MessageWindow.ShowWarning(owner, "Print", "There is no active sales invoice report with a layout. Activate one in Set-Up > Reports.");
             return false;
         }
-        return ReportRunner.Print(owner, store, report, invoice.Number, ReportPrinting.DefaultPrinter());
+        return ReportRunner.Print(owner, store, layout, invoice.Number,
+            chosen is { Printer.Length: > 0 } to ? to.Printer : ReportPrinting.DefaultPrinter());
+    }
+
+    /// <summary>"Format And Printer Setting" of Pay Now > Save &amp; Print. Null when nothing is to be printed.</summary>
+    public (string Format, string Printer)? AskFormatAndPrinter(StoreData store)
+    {
+        var dialog = new FormatPrinterWindow(store, ReportRunner.InvoiceReport(store)?.Name ?? "", ReportPrinting.DefaultPrinter());
+        return ShowModal(dialog) == true ? dialog.Choice : null;
+    }
+
+    /// <summary>
+    /// Business Location > Additional Receipt Settings (tutorial D680): after a sale is printed, the second receipt goes to
+    /// its own printer, as many times as set, asking first when "Ask to print every time" is on.
+    /// </summary>
+    public void PrintSecondReceipt(StoreData store, SavedInvoice invoice)
+    {
+        var location = store.LocationNamed(invoice.BusinessLocation);
+        if (!location.PrintSecondReceipt) return;
+        if (location.AskToPrintSecondReceipt && !Confirm("Confirm", "Do you want to print the second receipt?")) return;
+        var printer = location.SecondReceiptPrinter == BusinessLocation.DefaultPrinterChoice ? "" : location.SecondReceiptPrinter;
+        for (var copy = 0; copy < Math.Max(1, location.SecondReceiptCount); copy++)
+            if (!PrintInvoice(store, invoice, (location.SecondReceiptFormat, printer))) break;
     }
 }

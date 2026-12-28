@@ -28,15 +28,18 @@ public static class ReportRunner
         store.Reports.Find(ReportCatalog.DefaultInvoiceReport) is { IsActive: true, HasLayout: true } report ? report
         : store.Reports.Reports.FirstOrDefault(r => r is { IsActive: true, HasLayout: true, Source: "invoice", IsText: false });
 
-    /// <summary>Print Original Invoice (F8 of the invoice details, the Print tile of Sales Invoices, Pay Now's Print).</summary>
-    public static void PrintInvoice(Window owner, StoreData store, SavedInvoice invoice, CashRegisterInfo? register)
+    /// <summary>
+    /// Print Original Invoice (F8 of the invoice details, the Print tile of Sales Invoices).
+    /// The reprint goes straight to the default printer, as the sale does (live original, 28 Dec 2026, question Q5).
+    /// </summary>
+    public static void PrintInvoice(Window owner, StoreData store, SavedInvoice invoice)
     {
         if (InvoiceReport(store) is not { } report)
         {
             MessageWindow.ShowWarning(owner, "Print", "There is no active sales invoice report with a layout. Activate one in Set-Up > Reports.");
             return;
         }
-        Run(owner, store, report, register, invoice.Number);
+        Print(owner, store, report, invoice.Number, ReportPrinting.DefaultPrinter());
     }
 
     /// <summary>Opens the invoice straight in the Print Preview with the default invoice report (billing's Print option).</summary>

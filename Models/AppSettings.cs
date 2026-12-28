@@ -133,6 +133,7 @@ public sealed class AppSettings
     public bool ShowReturnablePopup => Flag("inv.show_returnable_popup");
     public bool ShowExpressPayWarning => Flag("inv.express_warning");
     public bool PrintInExpressPay => Flag("inv.express_print");
+    public bool AskPrintFormat => Flag("inv.ask_print_format");
     public bool ExpressReturnablePopup => Flag("inv.express_returnable_popup");
     public string ExpressPayMode => Get("inv.express_mode", "Cash");
     public bool AskExpressPayMode => Flag("inv.express_ask_mode");
