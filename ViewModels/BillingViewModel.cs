@@ -544,7 +544,7 @@ public sealed class BillingViewModel : ObservableObject
         // Batch-tracked items ask which batch first (Select Item With Batch, 05_Test_Sale_Workflow/0026).
         if (batch is null && _catalog.IsBatchItem(product))
         {
-            batch = _dialogs.PickBatch(product, _catalog.BatchesOf(product));
+            batch = AutoBatch(product) ?? _dialogs.PickBatch(product, _catalog.BatchesOf(product));
             if (batch is null)
             {
                 SetStatus($"{product.Name} not added: no batch picked.");
@@ -980,6 +980,18 @@ public sealed class BillingViewModel : ObservableObject
     /// The negative stock warning for <paramref name="sold"/> of an item on the bill, or null. An auto-make item is made
     /// from its components when the invoice is saved, so it is short only when they are (tutorial D153).
     /// </summary>
+    /// <summary>
+    /// Has Auto Batch (tutorial D700): the batch that expires first, with stock left, is taken without asking. It asks only when
+    /// the batches in stock have different sales prices. Null means the cashier picks (manual batch, or prices differ).
+    /// </summary>
+    private ProductBatch? AutoBatch(Product product)
+    {
+        if (!product.Flags.HasFlag(ItemFlags.HasAutoBatch) || product.Flags.HasFlag(ItemFlags.HasManualBatch)) return null;
+        var inStock = _catalog.BatchesOf(product).Where(b => b.Stock - SoldOnBill(product, b.BatchNo) > 0).ToList();
+        if (inStock.Count == 0 || inStock.Select(b => b.SalesPrice).Distinct().Count() > 1) return null;
+        return inStock.OrderBy(b => b.ExpiryDate ?? DateTime.MaxValue).First();
+    }
+
     private decimal SoldOnBill(Product product, string batchNo) =>
         Lines.Where(l => l.Product.Code == product.Code && l.BatchNo == batchNo).Sum(l => l.Quantity);
 

@@ -323,6 +323,13 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 ## Entries (newest first)
 
+### E-202  2026-12-28  Claude Code (Sonnet 5.6)  S1 (part): Has Auto Batch takes the earliest expiry
+- **Done:** `BillingViewModel.AutoBatch`: an item with Has Auto Batch (and not Has Manual Batch) adds the batch that expires first and has stock left
+  without opening Select Item With Batch; it still asks when the batches in stock have different sales prices (tutorial D700, rule [S]).
+- **Checked:** build 0 errors, 0 warnings only.
+- **NOT checked:** no probe, not run on screen, the live original was not tested (its data has no auto-batch item, C10 / Q16). The rest of S1
+  (see MASTER_PLAN S1) is NOT started. Ledger not changed.
+
 ### E-201  2026-12-28  Claude Code (Sonnet 5.6)  P1b: Printer Settings and Additional Receipt Printers
 - **Done:** migration 0037 (own tables `PrinterSetting`, `PrinterSettingFormat`, `AdditionalReceiptPrinter`, column `BusinessLocations.PrinterSettingId`;
   the empty `PrinterSettings` / `AdditionalReceiptses` of migration 0014 are NOT used, a first try with those names failed). `Models/PrinterSetting.cs`
