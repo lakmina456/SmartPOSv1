@@ -36,6 +36,8 @@ public sealed class BusinessLocation
     public string DefaultWarehouse { get; set; } = "";
     public string TermsAndConditions { get; set; } = "Goods once sold are exchanged within 7 days with the bill.";
     public bool EnableEmail { get; set; }
+    /// <summary>The Printer Setting this location prints its documents with (<see cref="PrinterSetting"/>).</summary>
+    public Guid? PrinterSettingId { get; set; }
     public bool PrintSecondReceipt { get; set; }
     public bool AskToPrintSecondReceipt { get; set; }
     public string SecondReceiptPrinter { get; set; } = "";

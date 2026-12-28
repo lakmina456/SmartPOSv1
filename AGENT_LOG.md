@@ -41,6 +41,7 @@ Entry template:
 ```
 
 ## Current state (update this block)
+- **Printer Settings and Additional Receipt Printers are built (E-201):** change them only through `Services/StoreData.Printing.cs`; an invoice picks its report with `ReportRunner.InvoiceReport(store, location)`. Other document types do not use the setting yet. Business Location add / edit / delete are saved now. P1 done; next is S1.
 
 Last updated: 2026-12-27, E-190.
 
@@ -321,6 +322,33 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-201  2026-12-28  Claude Code (Sonnet 5.6)  P1b: Printer Settings and Additional Receipt Printers
+- **Done:** migration 0037 (own tables `PrinterSetting`, `PrinterSettingFormat`, `AdditionalReceiptPrinter`, column `BusinessLocations.PrinterSettingId`;
+  the empty `PrinterSettings` / `AdditionalReceiptses` of migration 0014 are NOT used, a first try with those names failed). `Models/PrinterSetting.cs`
+  holds the two system settings (Default_Laser 38 rows, Default_Text 35 rows, copied from the live original's database, SELECT only).
+  `Services/StoreData.Printing.cs`: every change goes through it and is saved at once. A location with no setting gets "<shop>_Printer Setting"
+  (copy of Default_Laser, Sales Invoice = default invoice report). `Views/PrinterSettingWindows.cs`: Manage Printer Setting (Add, Edit, Delete,
+  Clone, Show All Business Location; Edit Report Format, Copy Selected / All To, Clear, Reset Selected / All; 15 rows a page, Next Page),
+  Edit Report Format, and on a system setting the Yes / No question "You cannot modify report format in System Printer Setting. Do you want
+  to create new setting for current business location ?" (Yes makes a copy for the location and uses it). `Views/AdditionalReceiptWindows.cs`:
+  Additional Receipts Printer Manager (Active / Inactive / Show All, search, Add / Edit / Delete). Edit Business Location: Printer Setting "..." ,
+  "Invoice Printer Settings" and "Additional Receipt Printers" now work. `ReportRunner.InvoiceReport(store, location)` uses the location's
+  Sales Invoice format (print, preview, PDF, mail, file, Format And Printer Setting); active additional printers ticked "with invoice" print
+  their copies after the second receipt. Icons `ps_*` from `python -I Assets/Toolbar/make_icons.py printersetting`.
+- **Also fixed (was lost before):** Add / Delete Business Location and the Edit form were never written to the database (only warehouses and
+  cash register edits were). They call `PersistLocations()` now.
+- **Checked:** build 0 errors, 0 warnings. posting-probe on a copy: 1,063 PASS, 0 FAIL (16 new checks: system settings, per-location setting,
+  refusals on system settings, edit / clear / reset / clone / copy, delete rules, restart persistence, invoice report choice, additional
+  printers, new location). The three windows drawn off screen to PNG and compared by eye with `live_parity/STEP0/bl_*.png`.
+- **NOT checked:** side by side with the live original (ledger stays BUILT_UNPROVEN); a real print to a printer; the windows opened from the
+  running app with the mouse; Copy / Clear / Reset confirm wording (taken from tutorial D565, not the live app); Additional Receipt Add form
+  wording (from tutorial D377); the "token" printers are stored but nothing prints them yet. Estimate, Advance Booking, Cash Register and the other
+  document types still print through built-in slips, not through the setting's report format (no report layouts exist for them).
+- **Gotchas:** never `Show()` a window from a test program (it appears on the user's screen and a hidden hang followed); render offscreen:
+  put the content in a `Border`, Measure / Arrange, `RenderTargetBitmap`. A test program needs `_resourceAssembly` set by reflection so
+  `/Assets/..` pack URIs resolve. The posting-probe refuses the saved database name, so leave `connection.json` alone.
+- **Left over:** `SmartPOS_F1.bak` and `SmartPOS_P1b.bak` in SQL Server's DATA folder (admin rights needed to delete). Copy database dropped.
 
 ### E-200  2026-12-28  Claude Code (Sonnet 5.6)  P1a: printing and files
 - **Done:** Pay Now Save & Print shows "Format And Printer Setting" when "Ask For Print Format..." is on (Express Pay never

@@ -114,6 +114,7 @@ public sealed partial class StoreData
         SeedEmployees();
         SeedStockLedger();
         SeedSetUpData();
+        EnsurePrinterSettings();
         // Billing Estimates page (`EstimateManagerView`) reads `Estimates`, not the TablePage seed rows.
         SaveEstimate($"{drawer.Location.DocumentPrefix}-E{NextEstimateNumber:00000}",
             [new InvoiceLine(catalog.FindByCode("T00071")!, 2), new InvoiceLine(catalog.FindByCode("T00080")!, 1)],

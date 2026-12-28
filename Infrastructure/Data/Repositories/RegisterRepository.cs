@@ -41,7 +41,7 @@ public sealed class RegisterRepository(IDbConnectionFactory factory) : IRegister
                        SecondReceiptCount, MoveStockOfDeletedInvoices, DeletedInvoiceWarehouse,
                        SaveInvoiceAsFile, InvoiceReportFormat, InvoiceFilePathTemplate, SaveSalesReturnAsFile, SalesReturnReportFormat,
                        SalesReturnFilePathTemplate, EsicNo, LbtNo, CstNo, PtRegistrationNo,
-                       Fax, ServiceTaxNo, UdyamRegNo, FssaiNo
+                       Fax, ServiceTaxNo, UdyamRegNo, FssaiNo, PrinterSettingId
                 FROM dbo.BusinessLocations ORDER BY SortOrder, LocationName
                 """;
             cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
@@ -92,6 +92,7 @@ public sealed class RegisterRepository(IDbConnectionFactory factory) : IRegister
                     ServiceTaxNo = SqlUtil.Str(reader, 39),
                     UdyamRegNo = SqlUtil.Str(reader, 40),
                     FssaiNo = SqlUtil.Str(reader, 41),
+                    PrinterSettingId = reader.IsDBNull(42) ? null : reader.GetGuid(42),
                 };
                 locations.Add(loc);
                 locationIds[id] = loc;
@@ -186,12 +187,12 @@ public sealed class RegisterRepository(IDbConnectionFactory factory) : IRegister
                      SecondReceiptCount, MoveStockOfDeletedInvoices, DeletedInvoiceWarehouse, SortOrder,
                      SaveInvoiceAsFile, InvoiceReportFormat, InvoiceFilePathTemplate, SaveSalesReturnAsFile, SalesReturnReportFormat,
                      SalesReturnFilePathTemplate, EsicNo, LbtNo, CstNo, PtRegistrationNo,
-                     Fax, ServiceTaxNo, UdyamRegNo, FssaiNo)
+                     Fax, ServiceTaxNo, UdyamRegNo, FssaiNo, PrinterSettingId)
                     OUTPUT INSERTED.Id
                     VALUES
                     (@name,@pfx,@start,@tin,@co,@a1,@a2,@city,@phone,@state,@country,@pin,@mob,@email,@web,@ltin,@gst,@dw,@terms,
                      @em,@psr,@ask,@sp,@sf,@sc,@move,@diw,@ord,
-                     @f0, @f1, @f2, @f3, @f4, @f5, @f6, @f7, @f8, @f9, @f10, @f11, @f12, @f13)
+                     @f0, @f1, @f2, @f3, @f4, @f5, @f6, @f7, @f8, @f9, @f10, @f11, @f12, @f13, @f14)
                     """;
                 SqlUtil.Add(cmd, "@name", loc.ShopName);
                 SqlUtil.Add(cmd, "@pfx", loc.DocumentPrefix);
@@ -235,6 +236,7 @@ public sealed class RegisterRepository(IDbConnectionFactory factory) : IRegister
                 SqlUtil.Add(cmd, "@f11", loc.ServiceTaxNo);
                 SqlUtil.Add(cmd, "@f12", loc.UdyamRegNo);
                 SqlUtil.Add(cmd, "@f13", loc.FssaiNo);
+                SqlUtil.Add(cmd, "@f14", loc.PrinterSettingId);
                 cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
                 id = (Guid)(await cmd.ExecuteScalarAsync(cancellationToken).ConfigureAwait(false))!;
             }

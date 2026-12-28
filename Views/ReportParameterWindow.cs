@@ -23,9 +23,14 @@ public static class ReportRunner
     public static void Run(Window owner, StoreData store, ReportDefinition report, CashRegisterInfo? register, string? invoiceNumber = null) =>
         new ReportParameterWindow(store, report, register, invoiceNumber) { Owner = owner }.ShowDialog();
 
-    /// <summary>The report the invoice screens print a bill with.</summary>
-    public static ReportDefinition? InvoiceReport(StoreData store) =>
-        store.Reports.Find(ReportCatalog.DefaultInvoiceReport) is { IsActive: true, HasLayout: true } report ? report
+    /// <summary>
+    /// The report the invoice screens print a bill with: the Sales Invoice format of the location's Printer Setting when it
+    /// names an active invoice report with a layout, else the default invoice report.
+    /// </summary>
+    public static ReportDefinition? InvoiceReport(StoreData store, string? location = null) =>
+        location is not null && store.Reports.Find(store.ReportFormatFor(location, PrinterSetting.SalesInvoice))
+            is { IsActive: true, HasLayout: true, Source: "invoice", IsText: false } own ? own
+        : store.Reports.Find(ReportCatalog.DefaultInvoiceReport) is { IsActive: true, HasLayout: true } report ? report
         : store.Reports.Reports.FirstOrDefault(r => r is { IsActive: true, HasLayout: true, Source: "invoice", IsText: false });
 
     /// <summary>
@@ -34,7 +39,7 @@ public static class ReportRunner
     /// </summary>
     public static void PrintInvoice(Window owner, StoreData store, SavedInvoice invoice)
     {
-        if (InvoiceReport(store) is not { } report)
+        if (InvoiceReport(store, invoice.BusinessLocation) is not { } report)
         {
             MessageWindow.ShowWarning(owner, "Print", "There is no active sales invoice report with a layout. Activate one in Set-Up > Reports.");
             return;
@@ -45,7 +50,7 @@ public static class ReportRunner
     /// <summary>Opens the invoice straight in the Print Preview with the default invoice report (billing's Print option).</summary>
     public static void PreviewInvoice(Window owner, StoreData store, SavedInvoice invoice)
     {
-        if (InvoiceReport(store) is not { } report) return;
+        if (InvoiceReport(store, invoice.BusinessLocation) is not { } report) return;
         string printer = ReportPrinting.DefaultPrinter();
         Preview(owner, store, report, invoice.Number, printer);
     }
@@ -53,7 +58,7 @@ public static class ReportRunner
     /// <summary>Download Pdf of Sales Invoices: the default invoice report printed to "Microsoft Print to PDF".</summary>
     public static void PdfInvoice(Window owner, StoreData store, SavedInvoice invoice)
     {
-        if (InvoiceReport(store) is not { } report)
+        if (InvoiceReport(store, invoice.BusinessLocation) is not { } report)
         {
             MessageWindow.ShowWarning(owner, "Download Pdf", "There is no active sales invoice report with a layout. Activate one in Set-Up > Reports.");
             return;

@@ -2452,6 +2452,22 @@ def picker_tiles():
     return t
 
 
+# ---- Manage Printer Setting right-pane tiles (ps_, live original STEP0 bl_printer_setting_picker.png; any OS) ----
+def printer_setting_tiles():
+    t = {}
+    im, d = _tt("#7FE0D0"); _doc(d, 0.22, 0.14, 0.72, 0.86, 3); _L(d, [(0.50, 0.70), (0.80, 0.30)], "#1A4A80", 0.07); t["ps_edit_format"] = im
+    im, d = _tt("#C5DF00"); _doc(d, 0.18, 0.14, 0.62, 0.74, 3); _doc(d, 0.34, 0.28, 0.78, 0.88, 3); _L(d, [(0.50, 0.66), (0.58, 0.76), (0.72, 0.58)], "#1B7A2A", 0.06); t["ps_copy_selected"] = im
+    im, d = _tt("#F5C518"); _doc(d, 0.18, 0.14, 0.62, 0.74, 3); _doc(d, 0.34, 0.28, 0.78, 0.88, 3); t["ps_copy_all"] = im
+    im, d = _tt("#D9D9D9"); _doc(d, 0.24, 0.14, 0.76, 0.86, 3); _L(d, [(0.30, 0.22), (0.70, 0.78)], "#D7262E", 0.07); _L(d, [(0.70, 0.22), (0.30, 0.78)], "#D7262E", 0.07); t["ps_clear"] = im
+    im, d = _tt("#F5C518"); _refresh(d, "#333333", 0.24, 0.08); _R(d, 0.30, 0.78, 0.70, 0.84, "#333333"); t["ps_reset_selected"] = im
+    im, d = _tt("#F5A04A"); _refresh(d, "#333333", 0.28, 0.09); t["ps_reset_all"] = im
+    im, d = _tt("#F5C518"); _G(d, [(0.50, 0.14), (0.88, 0.48), (0.12, 0.48)], "#333333"); _R(d, 0.22, 0.48, 0.78, 0.86, "#333333"); _R(d, 0.42, 0.62, 0.58, 0.86, "#F5C518"); t["ps_locations"] = im
+    for name, img in t.items():
+        finish(img, f"{name}.png")
+        finish(greyed(img), f"{name}_off.png")
+    return t
+
+
 def upload_tiles():
     """Import Data for Items (Set-Up > Items > Upload Items): plain sheet icons on no tile, as in the original window."""
     t = {}
@@ -2484,6 +2500,9 @@ def upload_tiles():
 
 if __name__ == "__main__":
     import sys
+    if "printersetting" in sys.argv[1:]:  # Manage Printer Setting tiles (any OS)
+        print("wrote", len(printer_setting_tiles()) * 2, "printer setting tiles")
+        sys.exit(0)
     if "upload" in sys.argv[1:]:  # Import Data for Items file icons (any OS)
         written = upload_tiles()
         print("wrote", len(written), "upload icons")

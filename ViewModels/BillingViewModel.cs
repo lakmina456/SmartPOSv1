@@ -1828,7 +1828,7 @@ public sealed class BillingViewModel : ObservableObject
         (string, string)? chosen = null;
         if (askFormat && _store.Settings.AskPrintFormat)
         {
-            chosen = _dialogs.AskFormatAndPrinter(_store);
+            chosen = _dialogs.AskFormatAndPrinter(_store, invoice.BusinessLocation);
             if (chosen is null) return false;
         }
         var printed = false;

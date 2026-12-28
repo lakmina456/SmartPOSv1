@@ -1855,6 +1855,73 @@ Check("Stock value: units no GRN accounts for take the last price", Added() == (
         SaveSalesReturnAsFile: true, SalesReturnReportFormat: "F2", SalesReturnFilePathTemplate: @"C:\x\Return[InvNumber].xml" });
     Check("Location: registration numbers are kept over a restart", p1 is { EsicNo: "E", LbtNo: "L", CstNo: "C", PtRegistrationNo: "P", Fax: "F", ServiceTaxNo: "S", UdyamRegNo: "U", FssaiNo: "I" });
 }
+// P1b: Printer Settings and Additional Receipt Printers (migration 0037; tutorials D114, D565, D602, D603, D377).
+{
+    store = Load();
+    var loc = store.Locations[0];
+    var laser = store.PrinterSettings.First(x => x.Name == PrinterSetting.DefaultLaser);
+    var text = store.PrinterSettings.First(x => x.Name == PrinterSetting.DefaultText);
+    string P1bRefused(Action action) { try { action(); return ""; } catch (InvalidOperationException ex) { return ex.Message; } }
+    Check("Printer setting: the two system settings hold the original's 38 and 35 document types",
+        laser is { IsSystem: true } && laser.Formats.Count == 38 && text is { IsSystem: true } && text.Formats.Count == 35
+        && laser.FormatOf("Advance Booking") == "Advance Booking Laser" && text.FormatOf("Estimate") == "Estimate Slip_Text");
+    Check("Printer setting: every location has its own setting, a copy of Default_Laser that prints invoices with the default report",
+        store.Locations.All(l => store.PrinterSettingOf(l) is { IsSystem: false } own && own.Name == StoreData.OwnPrinterSettingName(l)
+            && own.FormatOf(PrinterSetting.SalesInvoice) == ReportCatalog.DefaultInvoiceReport && own.Formats.Count == 38));
+    var own1 = store.PrinterSettingOf(loc)!;
+    Check("Printer setting: a system setting's report format cannot be changed, cleared or reset",
+        P1bRefused(() => store.SetReportFormat(laser, "Estimate", "X")).Length > 0 && P1bRefused(() => store.ClearReportFormats(laser, ["Estimate"])).Length > 0
+        && P1bRefused(() => store.ResetReportFormats(text, ["Estimate"])).Length > 0 && laser.FormatOf("Estimate") == "Estimate Slip_Laser");
+    store.SetReportFormat(own1, "Estimate", "My Estimate");
+    store.ClearReportFormats(own1, ["Cheque"]);
+    var p1bAgain = Load();
+    var ownAgain = p1bAgain.PrinterSettingOf(p1bAgain.Locations[0])!;
+    Check("Printer setting: an edited and a cleared format are kept over a restart",
+        ownAgain.FormatOf("Estimate") == "My Estimate" && ownAgain.Formats.TryGetValue("Cheque", out var cleared) && cleared == "" && p1bAgain.PrinterSettings.Count == store.PrinterSettings.Count);
+    store.ResetReportFormats(own1, ["Estimate", "Cheque"]);
+    Check("Printer setting: Reset to factory brings back the Default_Laser formats",
+        own1.FormatOf("Estimate") == "Estimate Slip_Laser" && own1.FormatOf("Cheque") == laser.FormatOf("Cheque"));
+    var clone = store.ClonePrinterSetting(own1);
+    store.SetReportFormat(clone, "Estimate", "Other Estimate");
+    store.CopyReportFormats(clone, ["Estimate"], own1);
+    Check("Printer setting: clone is a separate copy, and Copy Selected To copies a format to another setting",
+        clone.Name == $"Copy of {own1.Name}" && own1.FormatOf("Estimate") == "Other Estimate" && P1bRefused(() => store.CopyReportFormats(own1, ["Estimate"], laser)).Length > 0);
+    Check("Printer setting: a setting a location uses, and a system setting, cannot be deleted",
+        store.DeletePrinterSetting(own1) is { Length: > 0 } && store.DeletePrinterSetting(laser) is { Length: > 0 });
+    var created = store.CreatePrinterSettingFor(loc);
+    Check("Printer setting: Edit Report Format on a system setting makes a new setting for the location, which then uses it",
+        loc.PrinterSettingId == created.Id && !created.IsSystem && Load().Locations[0].PrinterSettingId == created.Id);
+    Check("Printer setting: the old setting is free to delete now", store.DeletePrinterSetting(own1) is null && Load().PrinterSettings.All(x => x.Id != own1.Id));
+    store.SetReportFormat(created, PrinterSetting.SalesInvoice, "Not An Invoice Report");
+    var picked = SmartPOSv1.Views.ReportRunner.InvoiceReport(store, loc.ShopName);
+    Check("Printer setting: an invoice prints with the Sales Invoice format of the location's setting, else the default report",
+        picked?.Name == ReportCatalog.DefaultInvoiceReport);
+    var altInvoice = store.Reports.Reports.First(r => r is { IsActive: true, HasLayout: true, Source: "invoice", IsText: false } && r.Name != ReportCatalog.DefaultInvoiceReport);
+    store.SetReportFormat(created, PrinterSetting.SalesInvoice, altInvoice.Name);
+    Check("Printer setting: setting the Sales Invoice format changes the report the location prints with", SmartPOSv1.Views.ReportRunner.InvoiceReport(store, loc.ShopName)?.Name == altInvoice.Name);
+    store.SetReportFormat(created, PrinterSetting.SalesInvoice, ReportCatalog.DefaultInvoiceReport);
+
+    var extra = new AdditionalReceiptPrinter { Name = "Kitchen", PrinterName = "P1", PrintFormat = ReportCatalog.DefaultInvoiceReport, PrintCount = 2, IsPrintedWithInvoice = true };
+    Check("Additional receipt printer: a printer without a name, printer or format is refused",
+        store.SaveAdditionalReceiptPrinter(new AdditionalReceiptPrinter { Name = "" }, null) is { Length: > 0 }
+        && store.SaveAdditionalReceiptPrinter(new AdditionalReceiptPrinter { Name = "A", PrintFormat = "F" }, null) is { Length: > 0 });
+    Check("Additional receipt printer: saved, and the name must be unique", store.SaveAdditionalReceiptPrinter(extra, null) is null
+        && store.SaveAdditionalReceiptPrinter(new AdditionalReceiptPrinter { Name = "kitchen", PrinterName = "P", PrintFormat = "F" }, null) is { Length: > 0 });
+    var token = new AdditionalReceiptPrinter { Name = "KOT", PrinterName = "P2", PrintFormat = "F", IsPrintAsToken = true, IsPrintedWithInvoice = true, IsActive = false };
+    store.SaveAdditionalReceiptPrinter(token, null);
+    var p1bReloaded = Load();
+    Check("Additional receipt printer: kept over a restart; Print as Token turns the invoice tick off",
+        p1bReloaded.AdditionalReceiptPrinters.Count == 2 && p1bReloaded.AdditionalReceiptPrinters.First(x => x.Name == "Kitchen") is { PrintCount: 2, IsPrintedWithInvoice: true, IsActive: true, PrinterName: "P1" }
+        && p1bReloaded.AdditionalReceiptPrinters.First(x => x.Name == "KOT") is { IsPrintAsToken: true, IsPrintedWithInvoice: false, IsActive: false });
+    store.DeleteAdditionalReceiptPrinter(token);
+    Check("Additional receipt printer: delete is kept over a restart", Load().AdditionalReceiptPrinters.Count == 1);
+
+    var added = new BusinessLocation { ShopName = "Probe Branch", DocumentPrefix = "PB", DocumentStartNumber = 1, CompanyName = "", Address1 = "", City = "", Phone = "" };
+    store.AddBusinessLocation(added);
+    var addedAgain = Load().Locations.First(l => l.ShopName == "Probe Branch");
+    Check("Printer setting: a new location gets its own setting, kept over a restart",
+        added.PrinterSettingId is not null && addedAgain.PrinterSettingId == added.PrinterSettingId && Load().PrinterSettings.Any(x => x.Name == "Probe Branch_Printer Setting"));
+}
 // A service item keeps no stock (tutorial D072), and labels of another warehouse (tutorial D126).
 {
     store = Load(); catalog = store.Catalog;

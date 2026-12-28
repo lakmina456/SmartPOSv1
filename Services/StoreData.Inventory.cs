@@ -560,6 +560,9 @@ public sealed partial class StoreData
         Warehouses.Add(new Warehouse { Name = location.ShopName + "-Stock Correction", Location = location, IsUsedForStockCorrection = true });
         if (location.DefaultWarehouse.Length == 0) location.DefaultWarehouse = location.ShopName;
         AddCashRegisterCore(location, "01", $"{location.DocumentPrefix} Main Drawer", location.DocumentPrefix, "", isAdjustment: false);
+        EnsurePrinterSettings();
+        PersistLocations();
+        PersistPrinterSettings();
     }
 
     /// <summary>Checks a location before it is added or saved: shop name, prefix and start number.</summary>
@@ -609,6 +612,7 @@ public sealed partial class StoreData
         if (why is not null) throw new InvalidOperationException(why + (Locations.Count == 1 ? "" : " It cannot be deleted."));
         Warehouses.RemoveAll(w => w.Location == location);
         Locations.Remove(location);
+        PersistLocations();
     }
 
     // ================= Employees =================

@@ -26,7 +26,7 @@ Written by `python -I tools/parity/plan.py`. Do not edit by hand. The one plan f
 |---|---|---|---|
 | F1 | One copy at a time | ready | 0 |
 | F2 | Stored settings and flags that must change behaviour | ready | 5 |
-| P1 | Printing: printer settings, formats, printers, files | needs the original | 19 |
+| P1 | Printing: printer settings, formats, printers, files | needs the original | 20 |
 | S1 | Billing screen: entering items and the bill lines | needs the original | 14 |
 | S2 | Taking payment: Pay Now, Express Pay, tenders, credit | needs the original | 25 |
 | S3 | Cash register day | ready | 35 |
@@ -133,7 +133,7 @@ Answer first:
 
 Depends on rows: D2-019
 
-Ledger rows (19): CODE-1fbdf349, CODE-2583d08a, CODE-6a5c6992, CODE-b59a83ae, CODE-f7e12824, CODE-f8381115, D2-018, D2-019, D2-134, D2-146, D2-147, D2-297, KNOW-05, KNOW-06, OLD-business-location-employees-c050488e, OLD-business-location-employees-fcd0c76c, OLD-reports-54d31b73, OLD-reports-d16dc583, OLD-reports-eb264b11
+Ledger rows (20): CODE-1fbdf349, CODE-2583d08a, CODE-6a5c6992, CODE-b59a83ae, CODE-f7e12824, CODE-f8381115, D2-018, D2-019, D2-134, D2-146, D2-147, D2-297, DOC-025, KNOW-05, KNOW-06, OLD-business-location-employees-c050488e, OLD-business-location-employees-fcd0c76c, OLD-reports-54d31b73, OLD-reports-d16dc583, OLD-reports-eb264b11
 
 ## S1. Billing screen: entering items and the bill lines
 
@@ -675,4 +675,4 @@ Ledger rows (0):
 
 **OUT_OF_SCOPE** (17), not application behaviour: D2-032, TILE-0a0e2c95, TILE-0ee95386, TILE-28aef09f, TILE-2c9ef8a6, TILE-3998dac2, TILE-4c225c65, TILE-4ce3ce56, TILE-51be96e1, TILE-71c7e87e, TILE-93a1eb53, TILE-9d3f10ad, TILE-b6e76f24, TILE-b750a3cc, TILE-d668c33b, TILE-d6993740, TILE-f8508e9d
 
-**DUPLICATE** (64), another row covers it: DOC-001, DOC-002, DOC-003, DOC-004, DOC-005, DOC-006, DOC-007, DOC-008, DOC-009, DOC-010, DOC-011, DOC-012, DOC-013, DOC-014, DOC-015, DOC-016, DOC-017, DOC-018, DOC-019, DOC-020, DOC-021, DOC-022, DOC-023, DOC-024, DOC-025, DOC-026, DOC-027, DOC-028, DOC-029, DOC-030, DOC-031, DOC-032, DOC-033, DOC-034, DOC-035, DOC-036, DOC-037, DOC-038, DOC-039, DOC-040, DOC-041, DOC-042, DOC-043, DOC-045, DOC-046, DOC-047, DOC-048, DOC-049, DOC-050, DOC-051, DOC-053, DOC-054, DOC-055, DOC-056, DOC-059, DOC-062, DOC-063, DOC-064, DOC-066, DOC-067, DOC-068, DOC-069, DOC-071, DOC-073
+**DUPLICATE** (63), another row covers it: DOC-001, DOC-002, DOC-003, DOC-004, DOC-005, DOC-006, DOC-007, DOC-008, DOC-009, DOC-010, DOC-011, DOC-012, DOC-013, DOC-014, DOC-015, DOC-016, DOC-017, DOC-018, DOC-019, DOC-020, DOC-021, DOC-022, DOC-023, DOC-024, DOC-026, DOC-027, DOC-028, DOC-029, DOC-030, DOC-031, DOC-032, DOC-033, DOC-034, DOC-035, DOC-036, DOC-037, DOC-038, DOC-039, DOC-040, DOC-041, DOC-042, DOC-043, DOC-045, DOC-046, DOC-047, DOC-048, DOC-049, DOC-050, DOC-051, DOC-053, DOC-054, DOC-055, DOC-056, DOC-059, DOC-062, DOC-063, DOC-064, DOC-066, DOC-067, DOC-068, DOC-069, DOC-071, DOC-073

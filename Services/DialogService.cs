@@ -424,7 +424,7 @@ public sealed class DialogService
     {
         if (Owner is not { } owner) return false;
         var report = chosen is { } pick ? store.Reports.Find(pick.Format) : null;
-        if ((report is { HasLayout: true } ? report : ReportRunner.InvoiceReport(store)) is not { } layout)
+        if ((report is { HasLayout: true } ? report : ReportRunner.InvoiceReport(store, invoice.BusinessLocation)) is not { } layout)
         {
             MessageWindow.ShowWarning(owner, "Print", "There is no active sales invoice report with a layout. Activate one in Set-Up > Reports.");
             return false;
@@ -434,9 +434,9 @@ public sealed class DialogService
     }
 
     /// <summary>"Format And Printer Setting" of Pay Now > Save &amp; Print. Null when nothing is to be printed.</summary>
-    public (string Format, string Printer)? AskFormatAndPrinter(StoreData store)
+    public (string Format, string Printer)? AskFormatAndPrinter(StoreData store, string location)
     {
-        var dialog = new FormatPrinterWindow(store, ReportRunner.InvoiceReport(store)?.Name ?? "", ReportPrinting.DefaultPrinter());
+        var dialog = new FormatPrinterWindow(store, ReportRunner.InvoiceReport(store, location)?.Name ?? "", ReportPrinting.DefaultPrinter());
         return ShowModal(dialog) == true ? dialog.Choice : null;
     }
 
@@ -452,5 +452,17 @@ public sealed class DialogService
         var printer = location.SecondReceiptPrinter == BusinessLocation.DefaultPrinterChoice ? "" : location.SecondReceiptPrinter;
         for (var copy = 0; copy < Math.Max(1, location.SecondReceiptCount); copy++)
             if (!PrintInvoice(store, invoice, (location.SecondReceiptFormat, printer))) break;
+        PrintAdditionalReceipts(store, invoice);
+    }
+
+    /// <summary>
+    /// Additional Receipt Printers (tutorial D377): every active one set to print with the invoice prints its copies on its own
+    /// printer and format. A token printer is for Print Invoice As Token, not for the invoice.
+    /// </summary>
+    private void PrintAdditionalReceipts(StoreData store, SavedInvoice invoice)
+    {
+        foreach (var receipt in store.AdditionalReceiptPrinters.Where(r => r is { IsActive: true, IsPrintedWithInvoice: true, IsPrintAsToken: false }))
+            for (var copy = 0; copy < Math.Max(1, receipt.PrintCount); copy++)
+                if (!PrintInvoice(store, invoice, (receipt.PrintFormat, receipt.PrinterName))) break;
     }
 }

@@ -77,6 +77,20 @@ public sealed class BusinessLocationManagerView : RecordManagerView
         return picker.ShowDialog() == true ? picker.SelectedName : null;
     }
 
+    private string? PickPrinterSetting(BusinessLocation? location, string current)
+    {
+        var picker = new PrinterSettingWindow(Store, location, current) { Owner = Front };
+        return picker.ShowDialog() == true ? picker.SelectedName : null;
+    }
+
+    /// <summary>"Invoice Printer Settings" (D603): Edit Report Format of the Sales Invoice in the location's Printer Setting.</summary>
+    private void InvoicePrinterSettings(DetailFormWindow form, BusinessLocation? location)
+    {
+        var setting = Store.PrinterSettings.FirstOrDefault(s => s.Name == form.Text("printer"))
+            ?? (location is null ? null : Store.PrinterSettingOf(location)) ?? Store.PrinterSettings.First(s => s.Name == PrinterSetting.DefaultLaser);
+        if (PrinterSettingActions.EditFormat(form, Store, setting, PrinterSetting.SalesInvoice, location) is { } now) form.SetValue("printer", now.Name);
+    }
+
     private string? NotBuiltPick(string what)
     {
         MessageWindow.ShowInfo(Front, what, $"{what} is not built yet.");
@@ -139,11 +153,11 @@ public sealed class BusinessLocationManagerView : RecordManagerView
             new(null, 1,
                 new DetailField("picture", "", "/Assets/logo.png", DetailKind.Picture)),
             new("Document Settings", 1,
-                new DetailField("printer", "Printer Setting", setting("Printer"), DetailKind.Lookup)
+                new DetailField("printer", "Printer Setting", l is null ? "" : Store.PrinterSettingOf(l)?.Name ?? "", DetailKind.Lookup)
                 {
                     BoxWidth = 104, ButtonText = "Invoice Printer Settings",
-                    ButtonAction = f => MessageWindow.ShowInfo(f, "Invoice Printer Settings", "Invoice Printer Settings is not built yet."),
-                    Pick = _ => NotBuiltPick("Printer Setting"),
+                    ButtonAction = f => InvoicePrinterSettings(f, l),
+                    Pick = current => PickPrinterSetting(l, current),
                 },
                 new DetailField("sms", "SMS Setting", setting("SMS"), DetailKind.Lookup) { BoxWidth = 104, Pick = _ => NotBuiltPick("SMS Setting") },
                 new DetailField("enableEmail", "Enable Email", (l?.EnableEmail ?? false).ToString(), DetailKind.Check),
@@ -160,7 +174,7 @@ public sealed class BusinessLocationManagerView : RecordManagerView
                 new DetailField("secondCount", "Number of second receipts to print", (l?.SecondReceiptCount ?? 1).ToString(), DetailKind.Number)
                 {
                     BoxWidth = 36, EnabledBy = "second", ButtonText = "Additional Receipt Printers",
-                    ButtonAction = f => MessageWindow.ShowInfo(f, "Additional Receipt Printers", "Additional Receipt Printers is not built yet."),
+                    ButtonAction = f => new AdditionalReceiptManagerWindow(Store) { Owner = f }.ShowDialog(),
                 }),
             new("Move Stock Setting", 1,
                 new DetailField("moveStock", "Move stock of deleted invoices to a specified warehouse.", (l?.MoveStockOfDeletedInvoices ?? false).ToString(), DetailKind.Check),
@@ -202,6 +216,7 @@ public sealed class BusinessLocationManagerView : RecordManagerView
             ShopName = form.Text("shop"), DocumentPrefix = form.Text("prefix"), CompanyName = "", Address1 = "", City = "", Phone = "",
         };
         target.DocumentPrefix = form.Text("prefix");
+        target.PrinterSettingId = Store.PrinterSettings.FirstOrDefault(s => s.Name == form.Text("printer"))?.Id ?? target.PrinterSettingId;
         target.DocumentStartNumber = int.Parse(form.Text("start"));
         target.CompanyName = form.Text("company");
         target.TinNo = form.Text("tin");
@@ -254,6 +269,11 @@ public sealed class BusinessLocationManagerView : RecordManagerView
             }
             MessageWindow.ShowInfo(Owner, title,
                 $"{target.ShopName} is created with its warehouse {target.DefaultWarehouse} and its cash register {target.Registers[0].Name}.");
+        }
+        else
+        {
+            try { Store.PersistLocations(); }
+            catch (InvalidOperationException ex) { MessageWindow.ShowWarning(Owner, title, ex.Message); }
         }
         Reload(target);
     }

@@ -60,7 +60,7 @@ public static class EmailSender
             var to = customerEmail.Trim();
             if (to.Length == 0 && !(store.Settings.AlwaysSendEmail && (setting.Text("Cc") + setting.Text("Bcc")).Trim().Length > 0))
                 return null;
-            if (ReportRunner.InvoiceReport(store) is not { } report)
+            if (ReportRunner.InvoiceReport(store, invoice.BusinessLocation) is not { } report)
                 return "There is no active sales invoice report with a layout. Activate one in Set-Up > Reports.";
             var pdf = ImagePdf.From(ReportRunner.Render(store, report, ReportQueries.InvoiceRecords(store, invoice), null));
 

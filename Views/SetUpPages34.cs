@@ -26,9 +26,9 @@ public sealed class SidePane
     private IList _all = Array.Empty<object>();
     private Func<object, string>? _searchText;
 
-    public SidePane(string header, bool search, bool tiles = false)
+    public SidePane(string header, bool search, bool tiles = false, float cellPoints = GridAutoSize.CellPoints)
     {
-        _auto = new AutoGrid(Grid);
+        _auto = new AutoGrid(Grid, cellPoints);
         Grid.SetResourceReference(FrameworkElement.StyleProperty, "HdListGrid");
         var title = new TextBlock { Text = header, FontWeight = FontWeights.Bold, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 3, 0, 6) };
         DockPanel.SetDock(title, Dock.Top);
@@ -60,11 +60,11 @@ public sealed class SidePane
         Root.Children.Add(Grid);
     }
 
-    /// <summary>A list column, sized to its content; the last one takes the free width.</summary>
-    public void Column(string header, string path)
+    /// <summary>A list column, sized to its content (or <paramref name="fixedWidth"/>); the last one without a fixed width takes the free width.</summary>
+    public void Column(string header, string path, int? fixedWidth = null)
     {
         if (_columns.Count > 0) _columns[^1] = _columns[^1] with { Fill = false };
-        _columns.Add(new(header, path, Fill: true));
+        _columns.Add(new(header, path, FixedWidth: fixedWidth, Fill: fixedWidth is null));
     }
 
     public Button Tile(string icon, string tip, RoutedEventHandler click)

@@ -29,7 +29,7 @@ public static class DocumentFiles
                 return;
             }
             var report = store.Reports.Find(location.InvoiceReportFormat) is { HasLayout: true, IsText: false, Source: "invoice" } chosen
-                ? chosen : ReportRunner.InvoiceReport(store)
+                ? chosen : ReportRunner.InvoiceReport(store, invoice.BusinessLocation)
                     ?? throw new InvalidOperationException("There is no active sales invoice report with a layout.");
             var records = ReportQueries.InvoiceRecords(store, invoice);
             PdfFile.Write(path, ReportRunner.Render(store, report, records, null));

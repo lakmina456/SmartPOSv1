@@ -17,7 +17,7 @@ D2-015,PARITY_OK,A_MASTERS,D662;D668,D662;D668,reports/reference-docs2-extract/f
 D2-016,BUILT_UNPROVEN,A_MASTERS,D675,D675,reports/reference-docs2-extract/findings/cbatch_81.md;docs/original-evidence/live_parity/D2-016,LOGIC.md §9,Views/ItemFormWindow.xaml,cited
 D2-017,OPEN,A_MASTERS,D585;D696,D585;D696,reports/reference-docs2-extract/findings/cbatch_68.md;reports/reference-docs2-extract/findings/cbatch_76.md;reports/reference-docs2-extract/findings/cbatch_83.md,LOGIC.md §9,Views/SetUpPages34.cs,cited
 D2-018,BUILT_UNPROVEN,I_SETTINGS,D680,D680,reports/reference-docs2-extract/findings/cbatch_81.md,SETTINGS.md,Views/BusinessLocationManagerView.cs,cited
-D2-019,OPEN,I_SETTINGS,D690,D690,reports/reference-docs2-extract/findings/cbatch_82.md,SETTINGS.md,Views/BusinessLocationManagerView.cs,cited
+D2-019,BUILT_UNPROVEN,I_SETTINGS,D690,D690,reports/reference-docs2-extract/findings/cbatch_82.md,SETTINGS.md,Views/BusinessLocationManagerView.cs,cited
 D2-020,PARITY_OK,F_CASH,D684,D684,reports/reference-docs2-extract/findings/cbatch_82.md;reports/reference-docs2-extract/findings/cbatch_83.md;docs/original-evidence/live_parity/D2-020,LOGIC.md §7,Views/HiddenModuleForms.cs,cited
 D2-021,BUILT_UNPROVEN,RIGHTS,D698;D699;D702,D698;D699;D702,reports/reference-docs2-extract/findings/cbatch_83.md;docs/original-evidence/live_parity/D2-021,APPLICATION.md §4,Views/LoginWindow.cs;Services/LoginService.cs,cited
 D2-022,OPEN,RIGHTS,D698,D698,reports/reference-docs2-extract/findings/cbatch_83.md,APPLICATION.md §4,Views/AccessRightsView.cs,cited
@@ -363,6 +363,7 @@ D2-362,BUILT_UNPROVEN,RIGHTS,D573,D573,reports/reference-docs2-extract/findings/
 D2-363,PARITY_OK,C_SALE,D581,D581,reports/reference-docs2-extract/findings/cbatch_68.md;docs/original-evidence/live_parity/D2-363;F:/HDPOS_Files/HDPOS_Investigation/live_parity/D2-363,LOGIC.md §3,ViewModels/BillingViewModel.cs,cited
 D2-364,BUILT_UNPROVEN,C_SALE,D612;D657,D612;D657,reports/reference-docs2-extract/findings/cbatch_72.md;reports/reference-docs2-extract/findings/cbatch_78.md;reports/reference-docs2-extract/findings/cbatch_80.md,LOGIC.md §3,Views/SettingsDialogs.cs;Views/PayNowWindow.xaml,cited
 D2-365,BUILT_UNPROVEN,RIGHTS,D698,D698,reports/reference-docs2-extract/findings/cbatch_83.md;docs/original-evidence/live_parity/D2-365,APPLICATION.md §4,Services/LoginService.cs,cited
+DOC-025,BUILT_UNPROVEN,J_REPORTS,,,reports/reference-docs-uiux-gap-list.md,LOGIC.md §10,,none
 DOC-044,VERIFY,A_MASTERS,D027;D236;D250;D261,,reports/reference-docs-uiux-gap-list.md,LOGIC.md §9,,matched
 DOC-052,VERIFY,E_STOCK,D469;D470;D638,D469;D470;D638,reports/reference-docs-uiux-gap-list.md,LOGIC.md §6,,matched
 DOC-057,VERIFY,A_MASTERS,D049;D140,,reports/reference-docs-uiux-gap-list.md,LOGIC.md §9,,matched
@@ -646,15 +647,15 @@ OLD-test-sale-workflow-547e9108,VERIFY,C_SALE,D268;D275,D275,reports/test-sale-w
 OLD-test-sale-workflow-81ba486f,VERIFY,C_SALE,,,reports/test-sale-workflow-gap-list.md;docs/original-evidence/screenshots/05_Test_Sale_Workflow,LOGIC.md §3,ViewModels/PayNowViewModel.cs;ViewModels/BillingViewModel.cs,note
 OLD-test-sale-workflow-e41de1db,VERIFY,C_SALE,D007,,reports/test-sale-workflow-gap-list.md;docs/original-evidence/screenshots/05_Test_Sale_Workflow,LOGIC.md §3,ViewModels/PayNowViewModel.cs;ViewModels/BillingViewModel.cs,matched
 CODE-c179a0af,OPEN,E_STOCK,D590;D591,D590;D591,,LOGIC.md §6,Views/BatchPickerWindow.xaml.cs,matched
-CODE-1fbdf349,OPEN,PRINTING,D565;D690,D690,,LOGIC.md §2; DOCUMENTS.md §3,Views/BusinessLocationManagerView.cs,matched
+CODE-1fbdf349,BUILT_UNPROVEN,PRINTING,D565;D690,D690,,LOGIC.md §2; DOCUMENTS.md §3,Views/BusinessLocationManagerView.cs,matched
 CODE-2583d08a,BUILT_UNPROVEN,PRINTING,D680,D680,,LOGIC.md §2; DOCUMENTS.md §3,Views/BusinessLocationManagerView.cs,matched
 CODE-3ab7e058,POST_RELEASE,PRINTING,D362,D362,,LOGIC.md §2; DOCUMENTS.md §3,Views/BusinessLocationManagerView.cs,matched
-CODE-6a5c6992,OPEN,PRINTING,D690;D114,D690,,LOGIC.md §2; DOCUMENTS.md §3,Views/BusinessLocationManagerView.cs,matched
+CODE-6a5c6992,BUILT_UNPROVEN,PRINTING,D690;D114,D690,,LOGIC.md §2; DOCUMENTS.md §3,Views/BusinessLocationManagerView.cs,matched
 CODE-7c85002d,OPEN,PRINTING,D114,,,LOGIC.md §2; DOCUMENTS.md §3,Views/BusinessLocationManagerView.cs,matched
 CODE-852be91d,POST_RELEASE,PRINTING,D390;D362,D390;D362,,LOGIC.md §2; DOCUMENTS.md §3,Views/BusinessLocationManagerView.cs,matched
 CODE-b59a83ae,BUILT_UNPROVEN,PRINTING,D602,D602,,LOGIC.md §2; DOCUMENTS.md §3,Views/BusinessLocationManagerView.cs,matched
 CODE-c3e6da92,POST_RELEASE,PRINTING,D378;D566,D378;D566,,LOGIC.md §2; DOCUMENTS.md §3,Views/BusinessLocationManagerView.cs,matched
-CODE-f7e12824,OPEN,PRINTING,D377,D377,,LOGIC.md §2; DOCUMENTS.md §3,Views/BusinessLocationManagerView.cs,matched
+CODE-f7e12824,BUILT_UNPROVEN,PRINTING,D377,D377,,LOGIC.md §2; DOCUMENTS.md §3,Views/BusinessLocationManagerView.cs,matched
 CODE-f8381115,BUILT_UNPROVEN,PRINTING,D177;D603,D177;D603,,LOGIC.md §2; DOCUMENTS.md §3,Views/BusinessLocationManagerView.cs,matched
 CODE-f06c347d,OPEN,F_CASH,D408,,,LOGIC.md §7,Views/CashRegisterManagerView.cs,matched
 CODE-ff31cb7e,OPEN,F_CASH,D631,D631,,LOGIC.md §7,Views/CashRegisterManagerView.cs,matched

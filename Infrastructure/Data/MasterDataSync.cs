@@ -183,6 +183,17 @@ public static class MasterDataSync
             ApplyReports(store, groups, defs, stickers);
         }
 
+        var printerSettings = session.PrinterSettings;
+        var printerSettingsStored = await printerSettings.HasAnyAsync(cancellationToken).ConfigureAwait(false);
+        if (printerSettingsStored)
+        {
+            var (settings, additional) = await printerSettings.LoadAllAsync(cancellationToken).ConfigureAwait(false);
+            store.ApplyPrinterSettings(settings, additional);
+        }
+        if (store.EnsurePrinterSettings() || !printerSettingsStored)
+            await printerSettings.ReplaceAllAsync(store.PrinterSettings, store.AdditionalReceiptPrinters, store.PrinterAssignments(),
+                cancellationToken).ConfigureAwait(false);
+
         if (!await setupMisc.HasAnySetupMiscAsync(cancellationToken).ConfigureAwait(false))
         {
             await setupMisc.ReplaceAllAsync(store.CaptureSetupMiscSnapshot(), cancellationToken).ConfigureAwait(false);

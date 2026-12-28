@@ -27,6 +27,7 @@ public sealed class DatabaseSession
     public IStockRepository Stock { get; }
     public IReceivePaymentRepository ReceivedPayments { get; }
     public IReportRepository Reports { get; }
+    public IPrinterSettingRepository PrinterSettings { get; }
     public ISetupMiscRepository SetupMisc { get; }
     public IAccountEntryRepository Accounts { get; }
     public int SchemaVersion { get; private set; }
@@ -49,6 +50,7 @@ public sealed class DatabaseSession
         Stock = new StockRepository(Factory);
         ReceivedPayments = new ReceivePaymentRepository(Factory);
         Reports = new ReportRepository(Factory);
+        PrinterSettings = new PrinterSettingRepository(Factory);
         SetupMisc = new SetupMiscRepository(Factory);
         Accounts = new AccountEntryRepository(Factory);
     }
