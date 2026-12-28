@@ -373,7 +373,7 @@ DOC-061,VERIFY,OTHER,D445;D447;D561,D445;D447;D561,reports/reference-docs-uiux-g
 DOC-065,VERIFY,H_ACCOUNTS,D298;D367;D049,D298;D367,reports/reference-docs-uiux-gap-list.md,LOGIC.md §8,,matched
 DOC-070,VERIFY,I_SETTINGS,D160;D244;D391;D379;D607;D439,D391;D379;D607;D439,reports/reference-docs-uiux-gap-list.md,SETTINGS.md,Views/SettingsForms.cs,matched
 DOC-072,OPEN,RIGHTS,D702;D698;D699,D702;D698;D699,reports/reference-docs-uiux-gap-list.md,APPLICATION.md §4,Views/LoginWindow.cs,matched
-BM-1,BUILT_UNPROVEN,C_SALE,D179,D179,reports/behaviour-map-gap-list.md,LOGIC.md §3,Views/ChangePriceWindow.xaml.cs,matched
+BM-1,VERIFY,C_SALE,D179,D179,reports/behaviour-map-gap-list.md,LOGIC.md §3,Views/ChangePriceWindow.xaml.cs,matched
 BM-2,VERIFY,C_SALE,D376,D376,reports/behaviour-map-gap-list.md,LOGIC.md §3,Views/CompositeSalesReturnWindow.xaml.cs,matched
 BM-3,VERIFY,C_SALE,D376,D376,reports/behaviour-map-gap-list.md,LOGIC.md §3,,matched
 BM-4,VERIFY,C_SALE,D353,D353,reports/behaviour-map-gap-list.md,LOGIC.md §3,,matched

@@ -333,7 +333,7 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **SmartPOS:** barcode merge, the unknown-barcode question and the picture popup already matched. Changed: the Item Name suggestions
   now match the start of the name (`ProductCatalog.Search(nameStartsWith: true)`, only from the Item Name box; pickers and Search with
   Stock still match anywhere, not tested in the original).
-- **Checked:** build 0 / 0; posting-probe on a fresh copy 1,064 PASS, 0 FAIL (new check for the prefix rule). Copy dropped.
+- **Checked:** build 0 / 0; posting-probe on a fresh copy 1,064 PASS, 0 FAIL (new check for the prefix rule). Copy dropped. Ledger: no row changed (BM-1 was set by mistake and put back to VERIFY).
 - **NOT checked:** SmartPOS was not run on screen; weighing items, EAN-13 labels and denominations (rest of S1) not touched; after
   Item Name Enter the original's caret went to Search Code (seen once, maybe a side effect of posted keys) - not copied.
 - **Gotcha:** in the original, a posted Enter can reach a focused toolbar tile: once it opened "Change Business Location Warning
