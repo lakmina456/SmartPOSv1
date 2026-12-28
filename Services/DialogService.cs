@@ -65,6 +65,13 @@ public sealed class DialogService
         return ShowModal(dialog) == true ? dialog.Amount : null;
     }
 
+    /// <summary>End Cash Register: the counted cash and the note, or null when cancelled.</summary>
+    public (decimal Cash, string Note)? EndCashRegister(StoreData store)
+    {
+        var dialog = new EndCashRegisterWindow(store);
+        return ShowModal(dialog) == true ? (dialog.Amount, dialog.Note) : null;
+    }
+
     public void ShowQuantityDrillDown(StoreData store, IReadOnlyList<InvoiceLine> lines) => ShowModal(new QuantityDrillDownWindow(store, lines));
 
     public decimal? EnterQuantity(InvoiceLine line)

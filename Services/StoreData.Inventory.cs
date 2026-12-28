@@ -379,14 +379,16 @@ public sealed partial class StoreData
     /// slips from one register to another and records it, so both registers' transaction lists show it (0082).
     /// Returns the transfer document number.
     /// </summary>
-    public string SaveCashTransfer(CashRegisterInfo from, CashRegisterInfo to, decimal cash, IReadOnlyList<CardSlip> slips) =>
-        Post("Cash Register - Cash Transfer", "Could not save the cash transfer.", () => SaveCashTransferCore(from, to, "", cash, slips, ""));
+    public string SaveCashTransfer(CashRegisterInfo from, CashRegisterInfo to, decimal cash, IReadOnlyList<CardSlip> slips, string note = "",
+        CashRegisterInfo? adjustment = null) =>
+        Post("Cash Register - Cash Transfer", "Could not save the cash transfer.", () => SaveWithMissing(from, to, "", cash, slips, note, adjustment));
 
     /// <summary>Cash Transfer with "Transfer To Cash Register" off: the money leaves the register for a bank account.</summary>
-    public string SaveCashTransferToBank(CashRegisterInfo from, string bankAccount, decimal cash, IReadOnlyList<CardSlip> slips) =>
+    public string SaveCashTransferToBank(CashRegisterInfo from, string bankAccount, decimal cash, IReadOnlyList<CardSlip> slips, string note = "",
+        CashRegisterInfo? adjustment = null) =>
         Post("Cash Register - Cash Transfer", "Could not save the cash transfer.", () =>
             Table("bank_accounts").Any(a => a.Text("BankAccountNumber") == bankAccount && bankAccount.Length > 0)
-                ? SaveCashTransferCore(from, null, bankAccount, cash, slips, "")
+                ? SaveWithMissing(from, null, bankAccount, cash, slips, note, adjustment)
                 : throw new InvalidOperationException("Select the bank account the money goes to."));
 
     /// <summary>
@@ -394,10 +396,41 @@ public sealed partial class StoreData
     /// marks "Started CashRegister" (live original 26 Dec 2026, ledger D2-020).
     /// </summary>
     public string StartCashRegister(CashRegisterInfo master, CashRegisterInfo register, decimal openingBalance) =>
-        Post("Could not start the cash register.", () => SaveCashTransferCore(master, register, "", openingBalance, [], CashTransferRecord.Started));
+        Post("Could not start the cash register.", () => SaveCashTransferCore(master, register, "", openingBalance, [], CashTransferRecord.Started, ""));
+
+    /// <summary>
+    /// Save of End Cash Register (tutorial D408): the counted cash moves to the location's master register as a cash transfer
+    /// that keeps the note and that Transfer Cash marks "Ended CashRegister". What is not counted stays in the register.
+    /// </summary>
+    public string EndCashRegister(CashRegisterInfo register, CashRegisterInfo master, decimal countedCash, string note) =>
+        Post("Could not end the cash register.", () => SaveCashTransferCore(register, master, "", countedCash, [], CashTransferRecord.Ended, note));
+
+    /// <summary>
+    /// Cash Transfer with "Empty Cash Register" (tutorial D407): what is sent goes where it was asked; the cash that was not
+    /// counted in and the card slips that were not ticked are the missing amounts and go to the adjustment register as a second
+    /// cash transfer, so the register ends empty. Without an adjustment register this is an ordinary transfer.
+    /// </summary>
+    private string SaveWithMissing(CashRegisterInfo from, CashRegisterInfo? to, string bankAccount, decimal cash,
+        IReadOnlyList<CardSlip> slips, string note, CashRegisterInfo? adjustment)
+    {
+        if (adjustment is null) return SaveCashTransferCore(from, to, bankAccount, cash, slips, "", note);
+        if (!adjustment.IsAdjustment) throw new InvalidOperationException($"{adjustment.Name} is not an adjustment cash register.");
+        if (ReferenceEquals(adjustment, from)) throw new InvalidOperationException("The adjustment cash register cannot be the register that is emptied.");
+        var sent = cash > 0 || slips.Count > 0;
+        var number = sent ? SaveCashTransferCore(from, to, bankAccount, cash, slips, "", note) : "";
+        var (missingCash, missingSlips) = (from.Cash, from.CardSlips.ToList());
+        if (missingCash > 0 || missingSlips.Count > 0)
+        {
+            var missing = SaveCashTransferCore(from, adjustment, "", missingCash, missingSlips, "",
+                note.Length > 0 ? $"Missing amount. {note}" : "Missing amount.");
+            if (number.Length == 0) number = missing;
+        }
+        if (number.Length == 0) throw new InvalidOperationException("Enter a cash amount or select card slips to transfer.");
+        return number;
+    }
 
     private string SaveCashTransferCore(CashRegisterInfo from, CashRegisterInfo? to, string bankAccount, decimal cash,
-        IReadOnlyList<CardSlip> slips, string startEndRegister)
+        IReadOnlyList<CardSlip> slips, string startEndRegister, string note)
     {
         if (ReferenceEquals(from, to)) throw new InvalidOperationException("Cash cannot be transferred to the same cash register.");
         if (cash < 0) throw new InvalidOperationException("The cash amount cannot be negative.");
@@ -414,7 +447,7 @@ public sealed partial class StoreData
         var documentNo = TakeTransferNumber(from.Location);
         var record = new CashTransferRecord(documentNo, DateTime.Now, from.Name, to?.Name ?? "", cash, startEndRegister)
         {
-            ToBankAccount = bankAccount, CardAmount = slips.Sum(s => s.Amount),
+            ToBankAccount = bankAccount, CardAmount = slips.Sum(s => s.Amount), Note = note.Trim(),
         };
         CashTransfers.Add(record);
         PersistCashTransfer(record, slips);

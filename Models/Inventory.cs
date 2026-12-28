@@ -133,9 +133,13 @@ public sealed record CashTransferRecord(string Number, DateTime Date, string Fro
     public string ToBankAccount { get; init; } = "";
     /// <summary>The card slips sent with the transfer.</summary>
     public decimal CardAmount { get; init; }
+    /// <summary>The note typed on Add New Cash Transfer or End Cash Register (Transfer Cash, Note column).</summary>
+    public string Note { get; init; } = "";
     public string Destination => ToBankAccount.Length > 0 ? $"Bank {ToBankAccount}" : ToRegister;
     /// <summary>What Transfer Cash shows under Start /End Cash Register for a transfer made by Start Cash Register.</summary>
     public const string Started = "Started CashRegister";
+    /// <summary>The same column for a transfer made by End Cash Register (tutorial D408).</summary>
+    public const string Ended = "Ended CashRegister";
 }
 
 /// <summary>An employee (Employees, 13_Business_Location_Employees/0094, 0095).</summary>

@@ -268,8 +268,8 @@ public sealed class CashRegisterManagerView : RecordManagerView
         try
         {
             var number = transfer.To is { } register
-                ? Store.SaveCashTransfer(from, register, transfer.Cash, transfer.Slips)
-                : Store.SaveCashTransferToBank(from, transfer.BankAccount, transfer.Cash, transfer.Slips);
+                ? Store.SaveCashTransfer(from, register, transfer.Cash, transfer.Slips, transfer.Note, transfer.Adjustment)
+                : Store.SaveCashTransferToBank(from, transfer.BankAccount, transfer.Cash, transfer.Slips, transfer.Note, transfer.Adjustment);
             var message = $"Cash transfer {number} saved: {transfer.Cash:N2} cash and {transfer.Slips.Count} card slip(s) to {transfer.Destination}.";
             if (transfer.Print) message += " Printing is not built yet.";
             MessageWindow.ShowInfo(Owner, "Transfer Cash", message);

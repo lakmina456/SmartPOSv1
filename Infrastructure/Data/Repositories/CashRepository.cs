@@ -47,7 +47,7 @@ public sealed class CashRepository(IDbConnectionFactory factory) : ICashReposito
         await using (var cmd = connection.CreateCommand())
         {
             cmd.CommandText = """
-                SELECT TransferNumber, TransferDate, FromRegisterName, ToRegisterName, CashAmount, StartEndRegister, ToBankAccount, CardAmount
+                SELECT TransferNumber, TransferDate, FromRegisterName, ToRegisterName, CashAmount, StartEndRegister, ToBankAccount, CardAmount, Note
                 FROM dbo.CashTransfers ORDER BY TransferDate, TransferNumber
                 """;
             cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
@@ -57,7 +57,7 @@ public sealed class CashRepository(IDbConnectionFactory factory) : ICashReposito
                 transfers.Add(new CashTransferRecord(
                     reader.GetString(0), reader.GetDateTime(1), SqlUtil.Str(reader, 2), SqlUtil.Str(reader, 3),
                     SqlUtil.Dec(reader, 4), SqlUtil.Str(reader, 5))
-                { ToBankAccount = SqlUtil.Str(reader, 6), CardAmount = SqlUtil.Dec(reader, 7) });
+                { ToBankAccount = SqlUtil.Str(reader, 6), CardAmount = SqlUtil.Dec(reader, 7), Note = SqlUtil.Str(reader, 8) });
             }
         }
 
@@ -179,8 +179,8 @@ public sealed class CashRepository(IDbConnectionFactory factory) : ICashReposito
         await using var cmd = uow.Connection.CreateCommand();
         cmd.Transaction = uow.Transaction;
         cmd.CommandText = """
-            INSERT INTO dbo.CashTransfers (TransferNumber, TransferDate, FromRegisterName, ToRegisterName, CashAmount, StartEndRegister, ToBankAccount, CardAmount)
-            VALUES (@n,@d,@f,@t,@a,@s,@b,@c)
+            INSERT INTO dbo.CashTransfers (TransferNumber, TransferDate, FromRegisterName, ToRegisterName, CashAmount, StartEndRegister, ToBankAccount, CardAmount, Note)
+            VALUES (@n,@d,@f,@t,@a,@s,@b,@c,@o)
             """;
         SqlUtil.Add(cmd, "@n", t.Number);
         SqlUtil.Add(cmd, "@d", t.Date);
@@ -190,6 +190,7 @@ public sealed class CashRepository(IDbConnectionFactory factory) : ICashReposito
         SqlUtil.Add(cmd, "@s", t.StartEndRegister);
         SqlUtil.Add(cmd, "@b", t.ToBankAccount);
         SqlUtil.Add(cmd, "@c", t.CardAmount);
+        SqlUtil.Add(cmd, "@o", t.Note);
         cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
         await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
     }

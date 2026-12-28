@@ -10,7 +10,8 @@ namespace SmartPOSv1.Views;
 
 /// <summary>What the user chose to move out of the current register.</summary>
 /// <summary>What Add New Cash Transfer asks for: a register (<paramref name="To"/>) or else a bank account.</summary>
-public sealed record CashTransfer(CashRegisterInfo? To, string BankAccount, decimal Cash, IReadOnlyList<CardSlip> Slips, string Note, bool Print)
+public sealed record CashTransfer(CashRegisterInfo? To, string BankAccount, decimal Cash, IReadOnlyList<CardSlip> Slips, string Note, bool Print,
+    CashRegisterInfo? Adjustment = null)
 {
     public string Destination => To?.Name ?? $"Bank {BankAccount}";
 }
@@ -61,6 +62,7 @@ public partial class CashTransferWindow : DialogBase
         ExpectedTotalText.Text = Format(from.Total);
         SlipGrid.ItemsSource = from.CardSlips;
         ToRegisterCombo.ItemsSource = locations.SelectMany(l => l.Registers).Where(r => r != from).ToList();
+        AdjustmentCombo.ItemsSource = locations.SelectMany(l => l.Registers).Where(r => r != from && r.IsAdjustment).ToList();
         // Allow Cash Transfer to Only Master Cash Register: filled in and locked. Without a master the choice stays free (live
         // original 26 Dec 2026, LIVE-G13). A transfer out of the master itself also stays free, which is our own choice.
         if (_store?.Settings.Flag("gen.master_register_only") == true)
@@ -92,6 +94,13 @@ public partial class CashTransferWindow : DialogBase
             ToRegisterCombo.Focus();
             return;
         }
+        var adjustment = EmptyRegisterCheck.IsChecked == true ? AdjustmentCombo.SelectedItem as CashRegisterInfo : null;
+        if (EmptyRegisterCheck.IsChecked == true && adjustment is null)
+        {
+            MessageWindow.ShowInfo(this, "Information", "Please specify 'Adjustment Cash Register'.");
+            AdjustmentCombo.Focus();
+            return;
+        }
         if (!toRegister && account.Length == 0)
         {
             MessageWindow.ShowInfo(this, "Information", "Please specify 'Bank Account'.");
@@ -113,12 +122,12 @@ public partial class CashTransferWindow : DialogBase
             return;
         }
         var slips = _from.CardSlips.Where(s => s.IsSelected).ToList();
-        if (cash == 0 && slips.Count == 0)
+        if (cash == 0 && slips.Count == 0 && (adjustment is null || (_from.Cash == 0 && _from.CardSlips.Count == 0)))
         {
             MessageWindow.ShowInfo(this, "Information", "Enter a cash amount or select card slips to transfer.");
             return;
         }
-        Result = new CashTransfer(to, account, cash, slips, NoteBox.Text.Trim(), _print);
+        Result = new CashTransfer(to, account, cash, slips, NoteBox.Text.Trim(), _print, adjustment);
         DialogResult = true;
     }
 
@@ -137,17 +146,13 @@ public partial class CashTransferWindow : DialogBase
 
     private void EmptyRegister_Click(object sender, RoutedEventArgs e)
     {
+        // Live original 28 Dec 2026 (live_parity/STEP0/S3_02_empty_mode.png): the Adjustment Cash Register and the Missing
+        // amounts appear; Cash Amount stays editable and Transfer To Cash Register stays ticked. Cash Amount keeps its value.
         var empty = EmptyRegisterCheck.IsChecked == true;
-        if (empty)
-        {
-            // Empty mode: bank / adjustment path; disable transfer-to-register combo (HDPOS deep).
-            ToRegisterCheck.IsChecked = false;
-            CashBox.Text = Format(_from.Cash);
-            SetAllSlips(true);
-        }
-        CashBox.IsReadOnly = empty;
-        SlipGrid.IsEnabled = !empty;
-        UpdateMode();
+        var shown = empty ? Visibility.Visible : Visibility.Collapsed;
+        AdjustmentLabel.Visibility = AdjustmentCombo.Visibility = shown;
+        MissingCashPanel.Visibility = MissingCardPanel.Visibility = MissingTotalPanel.Visibility = shown;
+        UpdateSubmitted();
     }
 
     private void UpdateMode()
@@ -195,6 +200,12 @@ public partial class CashTransferWindow : DialogBase
         SubmittedSlipText.Text = slips.Count.ToString(CultureInfo.CurrentCulture);
         var cash = TryParseAmount(CashBox.Text, out var c) ? c : 0;
         SubmittedTotalText.Text = Format(cash + card);
+        var missingCash = Math.Max(0, _from.Cash - cash);
+        var missingCard = _from.CardAmount - card;
+        MissingCashText.Text = Format(missingCash);
+        MissingCardText.Text = Format(missingCard);
+        MissingSlipText.Text = (_from.CardSlips.Count - slips.Count).ToString("0.00", CultureInfo.CurrentCulture);
+        MissingTotalText.Text = Format(missingCash + missingCard);
     }
 
     private void EditDocument_Click(object sender, MouseEventArgs e)

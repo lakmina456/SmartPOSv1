@@ -112,7 +112,7 @@ D2-111,OPEN,G_MONEY,D485,D485,reports/reference-docs2-extract/findings/cbatch_29
 D2-112,OPEN,H_ACCOUNTS,D497,D497,reports/reference-docs2-extract/findings/cbatch_31.md,LOGIC.md §8,Views/SetUpPages2.cs;Models/SetUpModule.cs,cited
 D2-113,OPEN,G_MONEY,D506,D506,reports/reference-docs2-extract/findings/cbatch_33.md,LOGIC.md §7-8,Views/MakePaymentsView.cs;Themes/Theme.xaml,cited
 D2-114,OPEN,D_RETURN,D509,D509,reports/reference-docs2-extract/findings/cbatch_33.md,LOGIC.md §4,ViewModels/SalesReturnViewModel.cs;Models/SalesReturnRecord.cs,cited
-D2-115,OPEN,F_CASH,D514,D514,reports/reference-docs2-extract/findings/cbatch_35.md,LOGIC.md §7,Models/SetUpModule.cs;Views/CashTransferWindow.xaml,cited
+D2-115,BUILT_UNPROVEN,F_CASH,D514,D514,reports/reference-docs2-extract/findings/cbatch_35.md,LOGIC.md §7,Models/SetUpModule.cs;Views/CashTransferWindow.xaml,cited
 D2-116,OPEN,G_MONEY,D516,D516,reports/reference-docs2-extract/findings/cbatch_35.md,LOGIC.md §7-8,Views/SettingsDialogs.cs;Views/SettingsLayouts.cs,cited
 D2-117,OPEN,G_MONEY,D519,D519,reports/reference-docs2-extract/findings/cbatch_36.md,LOGIC.md §7-8,Views/SetUpListSpecs.cs;Views/SetUpPages2.cs,cited
 D2-118,OPEN,G_MONEY,D529,D529,reports/reference-docs2-extract/findings/cbatch_40.md,LOGIC.md §7-8,Models/SetUpModule.cs;Views/MakePaymentsView.cs,cited
@@ -124,7 +124,7 @@ D2-123,OPEN,OUT_OF_APP_SCOPE,D034,,reports/reference-docs2-extract/findings/pare
 D2-124,OPEN,A_MASTERS,D136,,reports/reference-docs2-extract/findings/cbatch_05.md,LOGIC.md §9,Views/CashRegisterManagerView.cs;MainWindow.xaml,cited
 D2-125,OPEN,D_RETURN,D353,D353,reports/reference-docs2-extract/findings/cbatch_13.md,LOGIC.md §4,Models/SalesReturnRecord.cs;ViewModels/SalesReturnViewModel.cs,cited
 D2-126,OPEN,F_CASH,D407,D407,reports/reference-docs2-extract/findings/cbatch_16.md,LOGIC.md §7,Views/CashTransferWindow.xaml;Views/SetUpPages2.cs,cited
-D2-127,OPEN,F_CASH,D408,,reports/reference-docs2-extract/findings/cbatch_16.md,LOGIC.md §7,Views/CashTransferWindow.xaml.cs;Views/CashTransferWindow.xaml,cited
+D2-127,BUILT_UNPROVEN,F_CASH,D408,,reports/reference-docs2-extract/findings/cbatch_16.md,LOGIC.md §7,Views/CashTransferWindow.xaml.cs;Views/CashTransferWindow.xaml,cited
 D2-128,OPEN,K_HIDDEN,D415,D415,reports/reference-docs2-extract/findings/cbatch_17.md,cards only,Models/SetUpModule.cs;Views/HiddenModuleSpecs.cs,cited
 D2-129,OPEN,D_RETURN,D487,D487,reports/reference-docs2-extract/findings/cbatch_30.md,LOGIC.md §4,Views/CashRegisterManagerView.cs;Models/StoreSetup.cs,cited
 D2-130,OPEN,C_SALE,D542,D542,reports/reference-docs2-extract/findings/cbatch_46.md,LOGIC.md §3,Models/SetUpModule.cs;Themes/Theme.xaml,cited

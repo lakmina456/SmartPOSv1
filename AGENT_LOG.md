@@ -322,6 +322,21 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 ## Entries (newest first)
 
+### E-199  2026-12-28  Claude Code (Sonnet 5.6)  S3: End Cash Register and Empty Cash Register
+- **Done:** tool-strip End Cash Register opens `EndCashRegisterWindow` (Cash Amount, Select Denomination, Note, Pick Message,
+  Save / Cancel), moves the counted cash to the location's master register as a transfer marked "Ended CashRegister" and says
+  "Cash Register Closed Sucessfully." (`StoreData.EndCashRegister`, `BillingViewModel.EndCashRegister`). Add New Cash Transfer
+  with "Empty Cash Register" now shows the Adjustment Cash Register and the Missing Cash / Card / Total amounts (layout from the
+  live original, `live_parity\STEP0\S3_02_empty_mode.png`); the cash and unticked slips left over go to the adjustment register as
+  a second transfer (`StoreData.SaveWithMissing`). Cash transfers now keep their Note (migration 0035, Transfer Cash Note column).
+- **Checked:** build 0 errors, 0 warnings. posting-probe on a copy: 1,045 PASS, 0 FAIL (new checks: End marks and note, same after
+  a restart, no account entries, Empty sends and keeps the missing part, non-adjustment register refused). Both windows rendered
+  to images from a test program and compared with the guide pages and the original's screenshot.
+- **NOT checked:** the windows were not clicked by hand; the End Cash Register tile on the real tool strip; printing; what the
+  original does when the counted cash differs from the drawer (Q21): here the counted cash moves and the rest stays in the register.
+- **Gotchas:** register changes are saved with `PersistLocations()`; in a test, cash put into a drawer by hand breaks the
+  drawer-versus-accounts check unless it is taken out again. Left over: nothing (all test databases dropped).
+
 ### E-198  2026-12-28  Claude Code (Sonnet 5.6)  F2: stored settings and flags now act
 - **Done:** service items keep no stock (`ProductCatalog`, `Product.IsServiceItem`). "Negative Stock Warning Message" asks
   Yes/No before an item goes on the bill and when F2 raises the quantity; without the new right "POSMain - Accept Negative

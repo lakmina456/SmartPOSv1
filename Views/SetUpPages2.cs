@@ -415,7 +415,7 @@ public sealed record CashTransferRow(CashTransferRecord Record)
     public string ToRegister => Record.Destination;
     public decimal Amount => Record.Amount;
     public string ReasonToReject => "";
-    public string Note => "";
+    public string Note => Record.Note;
     public string IsDeletable => Record.StartEndRegister.Length > 0 ? "No" : "Yes";
     public string StartEndRegister => Record.StartEndRegister;
 }
@@ -472,8 +472,8 @@ public sealed class TransferCashView : RecordManagerView
         try
         {
             var number = result.To is { } register
-                ? Store.SaveCashTransfer(from, register, result.Cash, result.Slips)
-                : Store.SaveCashTransferToBank(from, result.BankAccount, result.Cash, result.Slips);
+                ? Store.SaveCashTransfer(from, register, result.Cash, result.Slips, result.Note, result.Adjustment)
+                : Store.SaveCashTransferToBank(from, result.BankAccount, result.Cash, result.Slips, result.Note, result.Adjustment);
             Store.LogEvent("CASH_TRANSFER", "Transfer Cash", $"{number}: {result.Cash:N2} from {from.Name} to {result.Destination}.");
         }
         catch (InvalidOperationException ex) { MessageWindow.ShowWarning(Owner, "Error", ex.Message); }

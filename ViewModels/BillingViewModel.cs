@@ -1142,8 +1142,8 @@ public sealed class BillingViewModel : ObservableObject
             try
             {
                 documentNo = transfer.To is { } register
-                    ? _store.SaveCashTransfer(_register, register, transfer.Cash, transfer.Slips)
-                    : _store.SaveCashTransferToBank(_register, transfer.BankAccount, transfer.Cash, transfer.Slips);
+                    ? _store.SaveCashTransfer(_register, register, transfer.Cash, transfer.Slips, transfer.Note, transfer.Adjustment)
+                    : _store.SaveCashTransferToBank(_register, transfer.BankAccount, transfer.Cash, transfer.Slips, transfer.Note, transfer.Adjustment);
             }
             catch (InvalidOperationException ex)
             {
@@ -1200,6 +1200,45 @@ public sealed class BillingViewModel : ObservableObject
         catch (InvalidOperationException ex)
         {
             _dialogs.Info("Information", ex.Message);
+        }
+        RequestEntryFocus();
+    }
+
+    /// <summary>
+    /// End Cash Register tool-strip button (tutorial D408): asks the cash counted in the drawer and a note, moves that cash to
+    /// the location's master register and says "Cash Register Closed Sucessfully." (the original's spelling).
+    /// </summary>
+    private void EndCashRegister()
+    {
+        if (HasLines)
+        {
+            Notify("Invoice is in progress, you cannot end cash register.");
+            return;
+        }
+        var master = Location.Registers.FirstOrDefault(r => r.IsMaster);
+        if (master is null)
+        {
+            Notify($"You will have to set master cash register for {Location.ShopName}");
+            return;
+        }
+        if (ReferenceEquals(master, _register))
+        {
+            Notify($"{_register.Name} is the master cash register of {Location.ShopName}. End Cash Register sends the cash of another cash register to it.");
+            return;
+        }
+        while (_dialogs.EndCashRegister(_store) is { } ended)
+        {
+            try
+            {
+                var documentNo = _store.EndCashRegister(_register, master, ended.Cash, ended.Note);
+                _dialogs.Info("Information", "Cash Register Closed Sucessfully.");
+                SetStatus($"{_register.Name} ended: {ended.Cash:N2} sent to {master.Name} (cash transfer {documentNo}).");
+                break;
+            }
+            catch (InvalidOperationException ex)
+            {
+                _dialogs.Info("Information", ex.Message);
+            }
         }
         RequestEntryFocus();
     }
@@ -1462,7 +1501,8 @@ public sealed class BillingViewModel : ObservableObject
             "time_in_out" => Page("time_in_out"),
             "stock_transfer" => Page("transfer_stock"),
             "start_register" => new RelayCommand(StartCashRegister),
-            "end_register" or "open_register" => Page("cr_sessions"),
+            "end_register" => new RelayCommand(EndCashRegister),
+            "open_register" => Page("cr_sessions"),
             "add_notes" => Page("notes"),
             "add_label" => new RelayCommand(AddLabels),
             _ => NotBuiltCommand,

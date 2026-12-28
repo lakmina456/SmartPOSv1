@@ -1796,6 +1796,52 @@ Check("Stock value: units no GRN accounts for take the last price", Added() == (
     MatchesRestart("Labels", store);
 }
 
+// End Cash Register (tutorial D408) and Empty Cash Register with an adjustment register (tutorial D407).
+{
+    store = Load();
+    var shopHere = store.Locations[0];
+    decimal DrawerTotal() => store.Locations.SelectMany(l => l.Registers).Sum(r => r.Cash);
+    var drawersAtStart = DrawerTotal();
+    var day = store.FindRegister(second.Name)!;
+    var master = shopHere.Registers.First(r => r.IsMaster || r == shopHere.Registers[0]);
+    var (masterBefore, dayBefore) = (master.Cash, day.Cash);
+    day.Cash += 50;
+    var counted = Math.Min(day.Cash, 30m);
+    var ended = store.EndCashRegister(day, master == day ? store.FindRegister(drawer.Name)! : master, counted, "Submitted for the day");
+    var endRecord = store.CashTransfers.First(t => t.Number == ended);
+    Check("End Cash Register: the counted cash moves and the document is marked", endRecord.StartEndRegister == CashTransferRecord.Ended
+        && endRecord.Amount == counted && endRecord.Note == "Submitted for the day" && day.Cash == dayBefore + 50 - counted);
+    var s3Back = Load();
+    Check("End Cash Register: same after a restart", s3Back.CashTransfers.First(t => t.Number == ended) is { Note: "Submitted for the day", StartEndRegister: CashTransferRecord.Ended });
+    Check("End Cash Register: a transfer inside one shop posts no account entries", !store.FaPostings().Any(e => e.DocumentNumber == ended));
+
+    var adjust = store.AddCashRegister(shopHere, "96", "Probe Adjustment", "PA", "", true);
+    store.PersistLocations();
+    var s3Source = store.FindRegister(second.Name)!;
+    var target = store.FindRegister(drawer.Name)!;
+    var slip = new CardSlip("PROBE-EMPTY-1", DateTime.Today, 25m);
+    var slip2 = new CardSlip("PROBE-EMPTY-2", DateTime.Today, 40m);
+    s3Source.Cash = 100m; s3Source.CardSlips.Add(slip); s3Source.CardSlips.Add(slip2);
+    var (targetCash, adjustCash) = (target.Cash, adjust.Cash);
+    var docs = store.CashTransfers.Count;
+    slip.IsSelected = true;
+    var emptied = store.SaveCashTransfer(s3Source, target, 60m, [slip], "Empty probe", adjust);
+    Check("Empty register: the sent cash and ticked slip go to the target", target.Cash == targetCash + 60 && target.CardSlips.Contains(slip));
+    Check("Empty register: the missing cash and the unticked slip go to the adjustment register",
+        adjust.Cash == adjustCash + 40 && adjust.CardSlips.Contains(slip2) && s3Source.Cash == 0 && s3Source.CardSlips.Count == 0);
+    Check("Empty register: two documents, the second says missing", store.CashTransfers.Count == docs + 2
+        && store.CashTransfers[^1].ToRegister == adjust.Name && store.CashTransfers[^1].Note.StartsWith("Missing amount."));
+    var s3Again = Load();
+    Check("Empty register: same after a restart", s3Again.FindRegister(adjust.Name)!.Cash == adjust.Cash && s3Again.FindRegister(s3Source.Name)!.Cash == 0
+        && s3Again.FindRegister(adjust.Name)!.CardSlips.Any(s => s.ApprovalNumber == "PROBE-EMPTY-2"));
+    string S3Refused(Action action) { try { action(); return ""; } catch (InvalidOperationException ex) { return ex.Message; } }
+    Check("Empty register: a register that is not an adjustment register is refused",
+        S3Refused(() => store.SaveCashTransfer(target, s3Source, 1, [], "", store.FindRegister(drawer.Name)!.Location.Registers.First(r => !r.IsAdjustment && r != target))).Length > 0);
+    // The cash above was put in by hand: take it out again so the drawers agree with the accounts.
+    store.FindRegister(drawer.Name)!.Cash -= DrawerTotal() - drawersAtStart;
+    store.PersistRegisterState(store.FindRegister(drawer.Name)!);
+}
+
 // A service item keeps no stock (tutorial D072), and labels of another warehouse (tutorial D126).
 {
     store = Load(); catalog = store.Catalog;
