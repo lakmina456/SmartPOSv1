@@ -1855,6 +1855,18 @@ Check("Stock value: units no GRN accounts for take the last price", Added() == (
         SaveSalesReturnAsFile: true, SalesReturnReportFormat: "F2", SalesReturnFilePathTemplate: @"C:\x\Return[InvNumber].xml" });
     Check("Location: registration numbers are kept over a restart", p1 is { EsicNo: "E", LbtNo: "L", CstNo: "C", PtRegistrationNo: "P", Fax: "F", ServiceTaxNo: "S", UdyamRegNo: "U", FssaiNo: "I" });
 }
+// S1: the Item Name box suggests names that start with the text only (live original, live_parity/S1).
+{
+    var s1 = Load();
+    var some = s1.Catalog.ForSale().First(p => p.Name.Contains(' '));
+    var word = some.Name[(some.Name.LastIndexOf(' ') + 1)..];
+    var prefix = s1.Catalog.Search(some.Name[..3], byBarcode: false, bySearchCode: false, nameStartsWith: true);
+    var inside = s1.Catalog.Search(word, byBarcode: false, bySearchCode: false, nameStartsWith: true);
+    Check("S1: Item Name suggestions start with the typed text", prefix.Contains(some)
+        && prefix.All(p => p.Name.StartsWith(some.Name[..3], StringComparison.OrdinalIgnoreCase))
+        && inside.All(p => p.Name.StartsWith(word, StringComparison.OrdinalIgnoreCase)));
+}
+
 // P1b: Printer Settings and Additional Receipt Printers (migration 0037; tutorials D114, D565, D602, D603, D377).
 {
     store = Load();

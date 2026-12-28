@@ -499,7 +499,10 @@ public sealed class BillingViewModel : ObservableObject
 
     private void UpdateSuggestions(string query, bool inStockOnly) =>
         ShowSuggestions(inStockOnly ? _catalog.SearchWithStock(query, _store.Settings)
-            : _catalog.Search(query, byBarcode: _store.Settings.SearchNameByBarcode, bySearchCode: _store.Settings.SearchNameByCode), inStockOnly);
+            // The Item Name box suggests names that start with what is typed (live original, live_parity/S1/11, 14: "Bri" lists
+            // the Britannia items, "Bread" lists none although two names hold it).
+            : _catalog.Search(query, byBarcode: _store.Settings.SearchNameByBarcode, bySearchCode: _store.Settings.SearchNameByCode,
+                nameStartsWith: true), inStockOnly);
 
     private void ShowSuggestions(IReadOnlyList<Product> products, bool fromStockSearch)
     {

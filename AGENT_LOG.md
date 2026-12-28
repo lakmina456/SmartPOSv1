@@ -323,6 +323,23 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 ## Entries (newest first)
 
+### E-203  2026-12-28  Claude Code (Sonnet 5.6)  S1: entry boxes checked on the live original
+- **Original (posted messages only, nothing saved; the test bill was cancelled, Hyp-I00016 unused). Pictures in
+  `HDPOS_Investigation/live_parity/S1/`:** a barcode scanned twice gives one line with quantity 2 (01, 02). The Item Name box
+  suggests names that START with the text ("Bri" lists the four Britannia items, "Bread" lists none although two names hold it;
+  11, 13, 14), fills the box with the first one and shows the item picture; Down + Enter adds the second one with quantity 1 (03-05).
+  An unknown barcode asks `Item not found with barcode "ZZ999". Do you want to add this item ?` Yes / No (06). No item in its data
+  has a search code, and none is auto batch, so Search Code and the auto-batch rule were not tested there.
+- **SmartPOS:** barcode merge, the unknown-barcode question and the picture popup already matched. Changed: the Item Name suggestions
+  now match the start of the name (`ProductCatalog.Search(nameStartsWith: true)`, only from the Item Name box; pickers and Search with
+  Stock still match anywhere, not tested in the original).
+- **Checked:** build 0 / 0; posting-probe on a fresh copy 1,064 PASS, 0 FAIL (new check for the prefix rule). Copy dropped.
+- **NOT checked:** SmartPOS was not run on screen; weighing items, EAN-13 labels and denominations (rest of S1) not touched; after
+  Item Name Enter the original's caret went to Search Code (seen once, maybe a side effect of posted keys) - not copied.
+- **Gotcha:** in the original, a posted Enter can reach a focused toolbar tile: once it opened "Change Business Location Warning
+  Message" (closed with Do Nothing). Click the box first or avoid Enter on an empty box.
+- **Left over:** `SmartPOS_S1.bak` in SQL Server's DATA folder.
+
 ### E-202  2026-12-28  Claude Code (Sonnet 5.6)  S1 (part): Has Auto Batch takes the earliest expiry
 - **Done:** `BillingViewModel.AutoBatch`: an item with Has Auto Batch (and not Has Manual Batch) adds the batch that expires first and has stock left
   without opening Select Item With Batch; it still asks when the batches in stock have different sales prices (tutorial D700, rule [S]).
