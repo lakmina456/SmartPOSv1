@@ -371,6 +371,13 @@ public sealed class DialogService
         return ShowModal(dialog) == true ? dialog.Picked : null;
     }
 
+    /// <summary>Get Weight for an item measured at the time of sale; null when it is closed.</summary>
+    public decimal? GetWeight(Product product, decimal unitPrice)
+    {
+        var dialog = new GetWeightWindow(product, unitPrice);
+        return ShowModal(dialog) == true ? dialog.Weight : null;
+    }
+
     /// <summary>Measuring Denomination for a measured item; null when it is closed.</summary>
     public MeasuringDenomination? Measure(string itemName, MeasuringDenomination current)
     {

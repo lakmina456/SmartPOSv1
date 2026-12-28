@@ -9,7 +9,7 @@ One line per part of `reports/MASTER_PROMPT_BUILD.md`. Update it at the end of e
 | F2 Stored settings and flags | DONE | Built and checked on a copy (log E-198). Ledger rows stay BUILT_UNPROVEN. |
 | S3 Cash register day | DONE | End Cash Register and Empty Cash Register built, checked on a copy (log E-199). Ledger rows BUILT_UNPROVEN. |
 | P1 Printing | DONE (invoice only) | P1a (log E-200) and P1b (log E-201): Printer Setting profiles, Edit Report Format, clone / copy / clear / reset, Additional Receipt Printers. Only the Sales Invoice (and its mail, PDF file and second / additional receipts) prints from the location's setting; other document types still print through their built-in slips. Ledger rows BUILT_UNPROVEN. |
-| S1 Billing items | IN PROGRESS | Has Auto Batch (E-202, build only); entry boxes checked on the live original and Item Name made prefix-only (E-203). Left: weighing items, EAN-13 labels, denominations, Search Code (no data in the original). |
+| S1 Billing items | IN PROGRESS | Has Auto Batch (E-202, build only); entry boxes checked on the live original and Item Name made prefix-only (E-203). Get Weight and scale labels built (E-204). Left: Search Code (no data in the original), scale label layout unproven, Quantity Total of weighed lines. |
 | S2, S3b, S4 to S14, S16 to S20 | NOT STARTED | Order is in the build prompt. |
 
 Next session: S1 (see the build prompt for the order).

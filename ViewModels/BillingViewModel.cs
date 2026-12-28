@@ -423,6 +423,12 @@ public sealed class BillingViewModel : ObservableObject
     {
         var text = BarcodeText.Trim();
         if (text.Length == 0) return;
+        if (_catalog.ScaleLabel(text, _store.Settings) is { } label)
+        {
+            BarcodeText = "";
+            AddProduct(label.Item, null, label.Weight);
+            return;
+        }
         var (product, batch, sharedBy) = _catalog.Scan(text, _store.Settings.ScanOrder);
         if (sharedBy > 0)
         {
@@ -587,6 +593,19 @@ public sealed class BillingViewModel : ObservableObject
                 RequestEntryFocus();
                 return;
             }
+        }
+
+        // An item "Is Measured at the time of sale" asks Get Weight unless a scale label gave the weight (live original, S1/20-29).
+        if (quantity is null && measure is null && product.Flags.HasFlag(ItemFlags.MeasuredAtSale))
+        {
+            var weight = _dialogs.GetWeight(product, price);
+            if (weight is null)
+            {
+                SetStatus($"{product.Name} not added: no weight entered.");
+                RequestEntryFocus();
+                return;
+            }
+            quantity = weight;
         }
 
         var sold = SoldOnBill(product, batchNo) + (measure?.Total ?? quantity ?? 1);

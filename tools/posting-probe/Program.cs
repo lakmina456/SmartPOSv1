@@ -1855,6 +1855,26 @@ Check("Stock value: units no GRN accounts for take the last price", Added() == (
         SaveSalesReturnAsFile: true, SalesReturnReportFormat: "F2", SalesReturnFilePathTemplate: @"C:\x\Return[InvNumber].xml" });
     Check("Location: registration numbers are kept over a restart", p1 is { EsicNo: "E", LbtNo: "L", CstNo: "C", PtRegistrationNo: "P", Fax: "F", ServiceTaxNo: "S", UdyamRegNo: "U", FssaiNo: "I" });
 }
+// S1: weighing scale labels (tutorial D391): 2 + 5 + 5 + 1 layout, 3 decimals.
+{
+    var s1 = Load();
+    var cat = s1.Catalog;
+    var baseItem = cat.ForSale().First();
+    var scaled = cat.Add(baseItem with { Code = "PROBE-W", Barcode = "5710120", Name = "Probe Weighed", SearchCode = "",
+        Flags = ItemFlags.Default | ItemFlags.MeasuredAtSale | ItemFlags.WeighingScale }, 5);
+    var plain = cat.Add(baseItem with { Code = "PROBE-P", Barcode = "5710121", Name = "Probe Plain", SearchCode = "", Flags = ItemFlags.Default }, 5);
+    foreach (var (k, v) in new[] { ("gen.scale_prefix_len", "2"), ("gen.scale_item_len", "5"), ("gen.scale_qty_len", "5"), ("gen.scale_qty_decimals", "3"),
+        ("gen.scale_checksum", "1"), ("gen.scale_includes_prefix", "True") }) s1.Settings.Set(k, v);
+    var hit = cat.ScaleLabel("5710120100235", s1.Settings);
+    Check("Scale label: 5710120 + 10023 + check 5 gives the item with 10.023", hit is { Item.Code: "PROBE-W", Weight: 10.023m });
+    Check("Scale label: an item not on the scale, a wrong length and an unknown item are not labels",
+        cat.ScaleLabel("5710121100235", s1.Settings) is null && cat.ScaleLabel("571012010023", s1.Settings) is null && cat.ScaleLabel("5799999100235", s1.Settings) is null);
+    s1.Settings.Set("gen.scale_includes_prefix", "False");
+    scaled = cat.Add(baseItem with { Code = "PROBE-W2", Barcode = "10120", Name = "Probe Weighed 2", SearchCode = "",
+        Flags = ItemFlags.Default | ItemFlags.MeasuredAtSale | ItemFlags.WeighingScale }, 5);
+    Check("Scale label: without the prefix in the item barcode the five digits after the prefix are the item", cat.ScaleLabel("5710120100235", s1.Settings) is { Item.Code: "PROBE-W2", Weight: 10.023m });
+}
+
 // S1: the Item Name box suggests names that start with the text only (live original, live_parity/S1).
 {
     var s1 = Load();

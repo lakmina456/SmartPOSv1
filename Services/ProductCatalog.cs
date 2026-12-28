@@ -237,6 +237,25 @@ public sealed class ProductCatalog
         return (null, null, 0);
     }
 
+    /// <summary>
+    /// A weighing scale label (General Settings > Application > Weighing Scale Barcode Sticker Settings, tutorial D391): prefix, item
+    /// barcode, weight, check digit. It adds the item with that weight when the item is measured at sale and uses the weighing scale.
+    /// Null when the text is not such a label (the barcode is then looked up as it is).
+    /// </summary>
+    public (Product Item, decimal Weight)? ScaleLabel(string text, AppSettings settings)
+    {
+        static int N(AppSettings s, string key) => int.TryParse(s.Get(key), out var n) ? n : 0;
+        int prefixLen = N(settings, "gen.scale_prefix_len"), itemLen = N(settings, "gen.scale_item_len"),
+            qtyLen = N(settings, "gen.scale_qty_len"), decimals = N(settings, "gen.scale_qty_decimals"), check = N(settings, "gen.scale_checksum");
+        var key = text.Trim();
+        if (itemLen == 0 || qtyLen == 0 || key.Length != prefixLen + itemLen + qtyLen + check || !key.All(char.IsLetterOrDigit)) return null;
+        var itemKey = settings.Flag("gen.scale_includes_prefix") ? key[..(prefixLen + itemLen)] : key.Substring(prefixLen, itemLen);
+        var digits = key.Substring(prefixLen + itemLen, qtyLen);
+        if (FindByBarcode(itemKey) is not { } item || !item.Flags.HasFlag(ItemFlags.MeasuredAtSale) || !item.Flags.HasFlag(ItemFlags.WeighingScale)
+            || !long.TryParse(digits, out var raw) || raw <= 0) return null;
+        return (item, raw / (decimal)Math.Pow(10, decimals));
+    }
+
     public Product? FindByCode(string code) =>
         _products.FirstOrDefault(p => p.Code.Equals(code.Trim(), StringComparison.OrdinalIgnoreCase));
 

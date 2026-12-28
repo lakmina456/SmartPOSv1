@@ -323,6 +323,23 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 ## Entries (newest first)
 
+### E-204  2026-12-28  Claude Code (Sonnet 5.6)  S1: Get Weight and weighing scale labels
+- **Original (posted messages, nothing saved, test bill cancelled; pictures `live_parity/S1/20-30`):** scanning an item that is measured at
+  sale (T00001 Zespri Potato, T00003 Zespri Banana) opens **Get Weight**: Code, Name, Unit Price (red), "Enter Weight :" + unit, "Price For
+  Weight :" (right-aligned, bold), OK (disabled until a weight is entered). Weight 2.5 shows price 60.00 (24.00 each); a price shows the
+  weight. Enter adds the line with that weight; the same item scanned again merges (2 Kg + 1 Kg = 3 Kg, total 90.00); Esc adds nothing.
+  Over the stock it asks "Negative Stock Warning Message" first (No leaves the bill empty). "Quantity Total" stayed 1 for 3 Kg of one line.
+- **SmartPOS:** new `Views/GetWeightWindow.cs` + `DialogService.GetWeight`; `BillingViewModel.AddProduct` asks it for items with
+  `MeasuredAtSale` (not Use Measuring denomination). `ProductCatalog.ScaleLabel` reads a scale label by the General Settings values
+  (prefix length, item length, qty length, decimals, checksum length, includes prefix) from D391 and adds the item with that weight when the
+  item is measured at sale AND uses the weighing scale.
+- **Checked:** build 0 / 0; posting-probe on a fresh copy 1,067 PASS, 0 FAIL (3 new scale-label checks); Get Weight drawn off screen and compared by eye.
+- **NOT checked:** the scale label layout is from the guide only (the original has no scale item and no scale barcode setting on); whether
+  "includes prefix" means the item barcode in the item holds the prefix is a guess; no real scale / COM port; SmartPOS not run on screen;
+  "Quantity Total" for weighed lines is not copied (original showed 1); Phoenix scale, price-for-weight typing rules of the original box
+  (posted backspace did not clear its box) not matched.
+- **Left over:** `SmartPOS_S1.bak`.
+
 ### E-203  2026-12-28  Claude Code (Sonnet 5.6)  S1: entry boxes checked on the live original
 - **Original (posted messages only, nothing saved; the test bill was cancelled, Hyp-I00016 unused). Pictures in
   `HDPOS_Investigation/live_parity/S1/`:** a barcode scanned twice gives one line with quantity 2 (01, 02). The Item Name box
