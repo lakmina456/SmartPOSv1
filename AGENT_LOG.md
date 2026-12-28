@@ -44,7 +44,7 @@ Entry template:
 
 Last updated: 2026-12-27, E-190.
 
-- **One copy (E-197):** a second start is refused. No second-computer check (owner). Build parts: see `docs/architecture/BUILD_PROGRESS.md`; next is F2.
+- **One copy (E-197):** a second start is refused. No second-computer check (owner). Build parts: see `docs/architecture/BUILD_PROGRESS.md`; F2 done (E-198); next is S3.
 - **The one plan is `docs/architecture/MASTER_PLAN.md`** (E-190). Change `tools/parity/plan.py`, never the file.
 
 - **Owner (E-191): one computer, no internet, SMS on hold, SQL Server installed by hand.** Until KNOW-10 is built, nothing stops a second computer, and it can erase invoices (KNOW-02).
@@ -321,6 +321,18 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-198  2026-12-28  Claude Code (Sonnet 5.6)  F2: stored settings and flags now act
+- **Done:** service items keep no stock (`ProductCatalog`, `Product.IsServiceItem`). "Negative Stock Warning Message" asks
+  Yes/No before an item goes on the bill and when F2 raises the quantity; without the new right "POSMain - Accept Negative
+  Stock" it has only OK and blocks (`BillingViewModel.StockAllows`). "Scanning with Label Allow only From Current Warehouse"
+  filters and refuses other warehouses' labels. New probe checks in `tools/posting-probe`.
+- **Checked:** build 0 errors, 0 warnings. posting-probe on a copy: 1,037 PASS, 0 FAIL. On screen on a copy: Yes/No box (No, Yes),
+  F2 box, and as kasun with the right denied the OK-only box. Copy dropped, saved connection restored.
+- **NOT checked:** Add Labels window on screen; phone length and spot-discount limit (already built, not re-tested); purchase
+  return of a service item. "POSMain - Accept Expired Batch" not built (no guide).
+- **Limit:** stock is checked when an item goes on the bill, not when a held or cloned bill is picked and saved.
+- **Left over:** `SmartPOS_F1.bak` in SQL Server's DATA folder (no access to delete it).
 
 ### E-197  2026-12-28  Claude Code (Sonnet 5.6)  F1: one copy at a time
 - **Done:** a second start shows "SmartPOS is already running." with OK and closes, before it touches the database

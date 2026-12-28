@@ -77,7 +77,7 @@ public sealed partial class StoreData
             return _catalog.WarehouseOf(sold);
         var location = LocationNamed(invoice.BusinessLocation);
         if (sign > 0 || CustomerWarehouse(invoice.Customer, location) is not { } own) return DefaultWarehouseOf(location).Name;
-        if (invoice.Lines.FirstOrDefault(l => _catalog.StockIn(l.Product.Code, own.Name) <= 0) is { } missing)
+        if (invoice.Lines.FirstOrDefault(l => !l.Product.IsServiceItem && _catalog.StockIn(l.Product.Code, own.Name) <= 0) is { } missing)
             throw new InvalidOperationException($"{missing.Product.Name} has no stock in {own.Name}, the customer's warehouse.");
         return own.Name;
     }

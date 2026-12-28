@@ -215,9 +215,9 @@ public sealed class DialogService
     }
 
     /// <summary>The line's label numbers, or null when cancelled.</summary>
-    public string? Labels(StoreData store, InvoiceLine line, IReadOnlyList<InvoiceLine> bill)
+    public string? Labels(StoreData store, InvoiceLine line, IReadOnlyList<InvoiceLine> bill, string warehouse)
     {
-        var dialog = new LabelsWindow(store, line, bill);
+        var dialog = new LabelsWindow(store, line, bill, warehouse);
         return ShowModal(dialog) == true ? dialog.Labels : null;
     }
 

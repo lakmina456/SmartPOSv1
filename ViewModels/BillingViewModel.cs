@@ -534,7 +534,7 @@ public sealed class BillingViewModel : ObservableObject
             Notify(refusal);
             return;
         }
-        if (_store.CustomerWarehouse(Customer, _register.Location) is { } own && _catalog.StockIn(product.Code, own.Name) <= 0)
+        if (!product.IsServiceItem && _store.CustomerWarehouse(Customer, _register.Location) is { } own && _catalog.StockIn(product.Code, own.Name) <= 0)
         {
             var refusal = $"{product.Name} has no stock in {own.Name}, the customer's warehouse.";
             SetError(refusal);
@@ -586,6 +586,14 @@ public sealed class BillingViewModel : ObservableObject
             }
         }
 
+        var sold = SoldOnBill(product, batchNo) + (measure?.Total ?? quantity ?? 1);
+        if (!StockAllows(product, batch, batch?.Stock ?? product.Stock, sold))
+        {
+            SetStatus($"{product.Name} not added.");
+            RequestEntryFocus();
+            return;
+        }
+
         var line = _store.Settings.EveryItemOnNewLine || measure is not null ? null : Lines.FirstOrDefault(l => l.Product.Code == product.Code && l.BatchNo == batchNo && l.UnitPrice == price && l.Discount == 0);
         if (line is null)
         {
@@ -611,12 +619,8 @@ public sealed class BillingViewModel : ObservableObject
         if (quantity is null && settings.AskQuantity && !product.UsesMeasuringDenomination) ChangeQuantity();
         if (quantity is null && settings.AskPrice && _store.May("Sales Invoice - Change Price")) ChangePrice();
 
-        // The three warnings of Invoice Settings > Warnings (19_Settings/0169).
-        var stock = batch?.Stock ?? product.Stock;
-        var sold = Lines.Where(l => l.Product.Code == product.Code && l.BatchNo == batchNo).Sum(l => l.Quantity);
-        if (settings.WarnNegativeStock && StockWarning(product, batch, stock, sold) is { } shortage)
-            SetError(shortage);
-        else if (settings.WarnPriceBelowPurchase && product.Cost > 0 && line.UnitPrice < product.Cost)
+        // Warnings of Invoice Settings > Warnings (19_Settings/0169); the stock one was asked before the item went on.
+        if (settings.WarnPriceBelowPurchase && product.Cost > 0 && line.UnitPrice < product.Cost)
             SetError($"{product.Name}: sales price {line.UnitPrice:N2} is less than the purchase price {product.Cost:N2}.");
         else if (settings.WarnExpired && line.ExpiryDate is { } expiry && expiry.Date < DateTime.Today)
             SetError($"{product.Name}: expired on {expiry:dd/MM/yyyy}.");
@@ -746,15 +750,23 @@ public sealed class BillingViewModel : ObservableObject
     {
         if (RequireSelection("Change Quantity", "There is no item to Change the Quantity.") is not { } line) return;
         decimal? qty;
+        string? denominations = null;
         if (line.Product.UsesMeasuringDenomination)
         {
             var measure = _dialogs.Measure(line.Product.Name, MeasuringDenomination.Parse(line.Denominations));
-            if (measure is not null) line.Denominations = measure.ToText();
             qty = measure?.Total;
+            denominations = measure?.ToText();
         }
         else qty = _dialogs.EnterQuantity(line);
+        if (qty is { } more && more > line.Quantity)
+        {
+            var item = _catalog.FindByCode(line.Product.Code) ?? line.Product;
+            var batch = _catalog.IsBatchItem(item) ? _catalog.BatchesOf(item).FirstOrDefault(b => b.BatchNo == line.BatchNo) : null;
+            if (!StockAllows(item, batch, batch?.Stock ?? item.Stock, SoldOnBill(item, line.BatchNo) - line.Quantity + more)) qty = null;
+        }
         if (qty is { } value)
         {
+            if (denominations is not null) line.Denominations = denominations;
             line.Quantity = value;
             if (line.Discount > line.GrossAmount) line.Discount = line.GrossAmount;
             SetStatus($"Quantity of {line.Product.Name} set to {value:0.###}.");
@@ -943,7 +955,8 @@ public sealed class BillingViewModel : ObservableObject
             Notify("There is no item to add a label to.");
             return;
         }
-        if (_dialogs.Labels(_store, line, Lines) is { } labels && labels != line.Labels)
+        if (_dialogs.Labels(_store, line, Lines,
+                (_store.CustomerWarehouse(Customer, _register.Location) ?? _store.DefaultWarehouseOf(_register.Location)).Name) is { } labels && labels != line.Labels)
         {
             line.Labels = labels;
             KeepOpenBillSoon();
@@ -967,16 +980,37 @@ public sealed class BillingViewModel : ObservableObject
     /// The negative stock warning for <paramref name="sold"/> of an item on the bill, or null. An auto-make item is made
     /// from its components when the invoice is saved, so it is short only when they are (tutorial D153).
     /// </summary>
-    private string? StockWarning(Product product, ProductBatch? batch, decimal stock, decimal sold)
+    private decimal SoldOnBill(Product product, string batchNo) =>
+        Lines.Where(l => l.Product.Code == product.Code && l.BatchNo == batchNo).Sum(l => l.Quantity);
+
+    /// <summary>
+    /// "Negative Stock Warning Message" (tutorials D033, D574): a login without "Accept Negative Stock" is refused; with it,
+    /// Invoice Settings > "Show warning for negative stock" asks first. True when the quantity may go on the bill.
+    /// </summary>
+    private bool StockAllows(Product product, ProductBatch? batch, decimal stock, decimal sold)
     {
-        if (stock >= sold) return null;
+        if (StockShortage(product, batch, stock, sold) is not { } shortage) return true;
+        const string title = "Negative Stock Warning Message";
+        if (!_store.May("POSMain - Accept Negative Stock"))
+        {
+            _dialogs.Info(title, shortage);
+            return false;
+        }
+        return !_store.Settings.WarnNegativeStock || _dialogs.Confirm(title, shortage + " Do you want to add this item?");
+    }
+
+    private string? StockShortage(Product product, ProductBatch? batch, decimal stock, decimal sold)
+    {
+        if (product.IsServiceItem || stock >= sold) return null;
+        static string Text(Product item, decimal wanted, decimal available) =>
+            $"Entered Item \"{item.Name}\" Quantity/Weight({wanted:0.###} {item.Unit}) is more than the available Quantity/Weight({available:0.###} {item.Unit}).";
         var madeFrom = product.Flags.HasFlag(ItemFlags.IsAutoMake) ? _store.ActiveBom(product.Code).Lines : [];
         if (madeFrom.Count == 0)
-            return $"{product.Name}: only {stock:0.##} {product.Unit} in stock{(batch is null ? "" : $" in batch {batch.BatchNo}")}.";
+            return Text(product, sold, stock);
         var making = sold - Math.Max(0, stock);
         foreach (var part in madeFrom)
-            if (_catalog.FindByCode(part.ComponentCode) is { } component && component.Stock < part.Quantity * making)
-                return $"{component.Name}: only {component.Stock:0.##} {component.Unit} in stock to make {product.Name}.";
+            if (_catalog.FindByCode(part.ComponentCode) is { IsServiceItem: false } component && component.Stock < part.Quantity * making)
+                return Text(component, part.Quantity * making, component.Stock);
         return null;
     }
 

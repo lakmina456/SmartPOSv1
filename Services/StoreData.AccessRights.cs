@@ -397,6 +397,7 @@ public sealed partial class StoreData
         Area("Sales", "Receive Payment", "Add", "View", "Delete");
         Area("Sales", "Held Invoice", "Add", "Pick");
         Area("Sales", "Estimate", "Add", "View", "Delete");
+        Area("Sales", "POSMain", "Accept Negative Stock"); // the original's name (tutorial D574)
         Area("Purchases", "GRN", "Add", "View", "Edit", "Delete");
         Area("Purchases", "Purchase Return", "Add", "View", "Delete");
         Area("Purchases", "Make Payment", "Add", "View", "Delete");

@@ -8,9 +8,17 @@ public sealed partial class StoreData
     public SetUpRecord? FindLabel(string number) =>
         HiddenTable(HiddenTables.Labels).FirstOrDefault(r => r.Text("LabelNumber").Equals(number, StringComparison.OrdinalIgnoreCase));
 
-    /// <summary>The item's labels that can still be sold.</summary>
-    public IReadOnlyList<string> LabelsInStock(string itemName) =>
-        HiddenTable(HiddenTables.Labels).Where(r => r.Text("ItemName") == itemName && r.Text("LabelStatus") != "Sold")
+    /// <summary>
+    /// The warehouse a label is in when that is not <paramref name="warehouse"/> and General Settings "Scanning with Label
+    /// Allow only From Current Warehouse" is on (tutorial D126); otherwise null.
+    /// </summary>
+    public string? LabelElsewhere(SetUpRecord label, string warehouse) =>
+        Settings.Flag("gen.label_current_warehouse") && label.Text("Warehouse") is { Length: > 0 } own && own != warehouse ? own : null;
+
+    /// <summary>The item's labels that can still be sold from <paramref name="warehouse"/>.</summary>
+    public IReadOnlyList<string> LabelsInStock(string itemName, string warehouse) =>
+        HiddenTable(HiddenTables.Labels)
+            .Where(r => r.Text("ItemName") == itemName && r.Text("LabelStatus") != "Sold" && LabelElsewhere(r, warehouse) is null)
             .Select(r => r.Text("LabelNumber")).ToList();
 
     /// <summary>

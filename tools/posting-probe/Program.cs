@@ -1789,11 +1789,42 @@ Check("Stock value: units no GRN accounts for take the last price", Added() == (
     Check("Labels: more numbers than pieces is refused", SaleRefusal(() => Sale(Labelled(1, "IMEI-3\nIMEI-4"))).Contains("label numbers"));
     store.CancelInvoice(labelled);
     Check("Labels: cancel puts them back in stock", store.FindLabel("IMEI-1")?.Text("LabelStatus") == "In Stock"
-        && store.LabelsInStock(labelled.Lines[0].Product.Name).Contains("IMEI-2"));
+        && store.LabelsInStock(labelled.Lines[0].Product.Name, store.DefaultWarehouseOf(store.LocationNamed(labelled.BusinessLocation)).Name).Contains("IMEI-2"));
     var resold = Sale(Labelled(1, "IMEI-1"));
     store.DeleteInvoice(resold);
     Check("Labels: delete puts them back in stock", store.FindLabel("IMEI-1")?.Text("LabelStatus") == "In Stock");
     MatchesRestart("Labels", store);
+}
+
+// A service item keeps no stock (tutorial D072), and labels of another warehouse (tutorial D126).
+{
+    store = Load(); catalog = store.Catalog;
+    drawer = store.FindRegister(drawer.Name)!;
+    var here = store.DefaultWarehouseOf(drawer.Location).Name;
+    var service = catalog.Add(catalog.FindByCode(Bill()[0].Product.Code)! with
+    {
+        Code = "PROBE-SVC", Barcode = "PROBE-SVC", Name = "Probe Service", SearchCode = "", Flags = ItemFlags.IsServiceItem,
+    }, 7);
+    var moves = catalog.StockMoves.Count;
+    SavedInvoice Sale() => store.SaveInvoice(InvoiceNo(), [new InvoiceLine(catalog.FindByCode("PROBE-SVC")!, 3)], 0, "", drawer, "Cash", DateTime.Now);
+    var served = Sale();
+    Check("Service item: no opening stock and none moved by a sale",
+        catalog.FindByCode("PROBE-SVC")!.Stock == 0 && catalog.StockMoves.Count == moves && Load().Catalog.FindByCode("PROBE-SVC")!.Stock == 0);
+    store.CancelInvoice(served);
+    Check("Service item: none moved by a cancel", catalog.FindByCode("PROBE-SVC")!.Stock == 0 && catalog.StockMoves.Count == moves);
+
+    var label = new SetUpRecord(StoreData.HiddenTables.Labels);
+    label["LabelNumber"] = "PROBE-L1";
+    label["ItemName"] = "Probe Service";
+    label["Warehouse"] = "Elsewhere";
+    label["LabelStatus"] = "In Stock";
+    store.HiddenTable(StoreData.HiddenTables.Labels).Add(label);
+    Check("Labels: another warehouse's label is offered while the setting is off", store.LabelsInStock("Probe Service", here).Contains("PROBE-L1"));
+    store.ChangeSettings(new Dictionary<string, string> { ["gen.label_current_warehouse"] = bool.TrueString });
+    Check("Labels: not offered when only the current warehouse is allowed",
+        !store.LabelsInStock("Probe Service", here).Contains("PROBE-L1") && store.LabelElsewhere(label, here) == "Elsewhere"
+        && store.LabelElsewhere(label, "Elsewhere") is null);
+    store.ChangeSettings(new Dictionary<string, string> { ["gen.label_current_warehouse"] = bool.FalseString });
 }
 
 // Allow To Associate Customer With Warehouse (tutorial D139, E-171).

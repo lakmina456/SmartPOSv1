@@ -80,6 +80,8 @@ public sealed record Product(
     public ItemFlags Flags { get; init; } = ItemFlags.Default;
 
     public bool IsActive => Flags.HasFlag(ItemFlags.IsActive);
+    /// <summary>A service item keeps no stock (tutorial D072): nothing moves it and it gives no stock warning.</summary>
+    public bool IsServiceItem => Flags.HasFlag(ItemFlags.IsServiceItem);
     public bool UsesMeasuringDenomination => Flags.HasFlag(ItemFlags.UseMeasuringDenomination);
     public bool NotForSale => Flags.HasFlag(ItemFlags.NotForSale);
 

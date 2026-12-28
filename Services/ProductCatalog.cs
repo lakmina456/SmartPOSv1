@@ -147,6 +147,7 @@ public sealed class ProductCatalog
     {
         var index = _products.FindIndex(p => p.Code == code);
         if (index < 0) throw new InvalidOperationException($"Item {code} is not in the catalog.");
+        if (_products[index].IsServiceItem) return _products[index];
         var move = new StockMove(at, code, quantity, narration)
         {
             Warehouse = warehouse.Length > 0 ? warehouse : DefaultWarehouse,
@@ -280,6 +281,7 @@ public sealed class ProductCatalog
     /// <summary>Adds an item created in Set-Up > Items. It is sellable at once (billing reads the catalog).</summary>
     public Product Add(Product item, decimal openingStock, string? warehouse = null)
     {
+        if (item.IsServiceItem) openingStock = 0;
         var added = item with { Stock = openingStock, CreatedOrder = ++_createdCount, Cost = item.LastPurchasePrice };
         _products.Add(added);
         if (openingStock != 0)
@@ -327,13 +329,18 @@ public sealed class ProductCatalog
         var current = _products[index];
         var updated = current with
         {
-            Stock = current.Stock + salesQty,
+            Stock = current.IsServiceItem ? current.Stock : current.Stock + salesQty,
             Cost = purchasePrice,
             LastPurchasePrice = purchasePrice,
             Price = salesPrice > 0 ? salesPrice : current.Price,
             Mrp = mrp > 0 ? mrp : current.Mrp,
         };
         _products[index] = updated;
+        if (updated.IsServiceItem)
+        {
+            PersistItem(updated);
+            return updated;
+        }
         if (_batches.TryGetValue(item.Code, out var batches))
             batches.Add(new ProductBatch(grnNumber, null, updated.Price, updated.Mrp, salesQty, purchasePrice));
         var purchaseMove = new StockMove(at, item.Code, salesQty, $"PURCHASE based on {grnNumber}")
@@ -350,7 +357,7 @@ public sealed class ProductCatalog
     public void ReverseStock(string code, decimal salesQty, string grnNumber, DateTime at, string warehouse = "")
     {
         var index = _products.FindIndex(p => p.Code == code);
-        if (index < 0) return;
+        if (index < 0 || _products[index].IsServiceItem) return;
         _products[index] = _products[index] with { Stock = _products[index].Stock - salesQty };
         if (_batches.TryGetValue(code, out var batches)) batches.RemoveAll(b => b.BatchNo == grnNumber);
         var reverseMove = new StockMove(at, code, -salesQty, $"PURCHASE DELETED {grnNumber}")

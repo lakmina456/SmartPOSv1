@@ -34,6 +34,8 @@ public sealed partial class StoreData
         if (grn is not null && _catalog.IsBatchItem(product) && _catalog.BatchesOf(product).FirstOrDefault(b => b.BatchNo == grn.Number) is { } batch)
             stock = Math.Min(stock, batch.Stock);
         stock = Math.Max(0, Math.Floor(stock / product.SalesUnitsPerPurchaseUnit * 1000) / 1000);
+        // A service item keeps no stock, so only what the GRN received limits its return.
+        if (product.IsServiceItem && grn is not null) stock = grn.Lines[grnLineIndex].Quantity + grn.Lines[grnLineIndex].FreeQuantity;
         if (grn is null) return (stock, stock, stock);
         var received = grn.Lines[grnLineIndex];
         var returned = PurchaseReturns.Where(r => r.GrnNumber == grn.Number && r.Status == PurchaseReturnStatus.Saved)

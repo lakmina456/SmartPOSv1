@@ -16,14 +16,16 @@ public partial class LabelsWindow : DialogBase
     private readonly StoreData _store;
     private readonly InvoiceLine _line;
     private readonly IReadOnlyList<InvoiceLine> _bill;
+    private readonly string _warehouse;
     private readonly List<Row> _rows;
 
-    public LabelsWindow(StoreData store, InvoiceLine line, IReadOnlyList<InvoiceLine> bill)
+    public LabelsWindow(StoreData store, InvoiceLine line, IReadOnlyList<InvoiceLine> bill, string warehouse)
     {
         InitializeComponent();
         _store = store;
         _line = line;
         _bill = bill;
+        _warehouse = warehouse;
         var current = line.LabelList;
         var count = Math.Max((int)Math.Ceiling(line.Quantity), current.Count);
         _rows = Enumerable.Range(0, count).Select(i => new Row(i + 1, i < current.Count ? current[i] : "")).ToList();
@@ -70,7 +72,7 @@ public partial class LabelsWindow : DialogBase
 
     private void Lookup_Click(object sender, RoutedEventArgs e)
     {
-        var free = _store.LabelsInStock(_line.Product.Name)
+        var free = _store.LabelsInStock(_line.Product.Name, _warehouse)
             .Where(n => !_rows.Any(r => r.Number.Equals(n, StringComparison.OrdinalIgnoreCase))).ToList();
         var picker = new PickerWindow("Select Label", [new ReportColumn("Label Number", nameof(LabelChoice.Number), 260)],
             free.Select(n => new LabelChoice(n)).ToList(), o => ((LabelChoice)o).Number, null) { Owner = this };
@@ -104,6 +106,11 @@ public partial class LabelsWindow : DialogBase
             if (known?.Text("LabelStatus") == "Sold" && !_line.LabelList.Contains(number))
             {
                 MessageWindow.ShowWarning(this, Title, $"Label {number} is already sold.");
+                return;
+            }
+            if (known is not null && !_line.LabelList.Contains(number) && _store.LabelElsewhere(known, _warehouse) is { } own)
+            {
+                MessageWindow.ShowWarning(this, Title, $"Label {number} is in {own}, not in {_warehouse}.");
                 return;
             }
             if (known is null && !_line.LabelList.Contains(number) && !MessageWindow.Confirm(this, "Validate Label Number",
