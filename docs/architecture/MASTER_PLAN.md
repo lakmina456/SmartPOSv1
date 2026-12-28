@@ -5,7 +5,7 @@ Written by `python -I tools/parity/plan.py`. Do not edit by hand. The one plan f
 
 ## Owner decisions (2026-12-27)
 
-- One computer. A second computer is refused; multi-computer rows are after release.
+- One computer. A second computer on the same database is not supported and not checked; multi-computer rows are after release.
 - Offline: the computer has no internet. With one computer there is no disconnected mode or sync.
 - SMS and schedules are on hold. Online services are out. The invoice email already built stays.
 - SQL Server is installed by hand. No database installer is built.
@@ -24,7 +24,7 @@ Written by `python -I tools/parity/plan.py`. Do not edit by hand. The one plan f
 
 | Slice | What | State | Open rows |
 |---|---|---|---|
-| F1 | One copy, one computer | ready | 2 |
+| F1 | One copy at a time | ready | 0 |
 | F2 | Stored settings and flags that must change behaviour | ready | 5 |
 | P1 | Printing: printer settings, formats, printers, files | needs the original | 19 |
 | S1 | Billing screen: entering items and the bill lines | needs the original | 14 |
@@ -49,32 +49,31 @@ Written by `python -I tools/parity/plan.py`. Do not edit by hand. The one plan f
 | S20 | Weighing scale and customer display | needs the owner's decision | 6 |
 | S21 | Everything else | needs the original | 0 |
 
-## F1. One copy, one computer
+## F1. One copy at a time
 
 **ready**
 
 Rules:
 
-- A second start must not open a second copy (**stated** by the owner; what the original does then is **unknown**, Q1).
-- Version 1 runs on one computer (owner, 2026-12-27). A second computer on the same database must be refused, because it can erase invoices (read in code: `InvoiceRepository.UpsertSalesInvoiceAsync`).
+- A second start on the same computer must not open a second copy; it says "SmartPOS is already running." (**observed** in the original, Q1; wording by the owner).
+- No check for a second computer on the same database (owner, 2026-12-28): version 1 is for one computer.
 
-Data and migrations: No migration expected: hold an exclusive `sp_getapplock` (session owner) on one open connection while the program runs; SQL Server frees it if the program dies. `DbMigrator` already uses `sp_getapplock`.
+Data and migrations: No migration: a named Windows mutex.
 
-Code to extend: `App.xaml.cs`
+Code to extend: none named
 
 Guides (cards in `docs/knowledge/cards/`): none
 
 Acceptance:
 
-1. Start the program twice: the second shows "SmartPOS is already running." with OK and closes (owner, 2026-12-27).
-2. Start it on a second computer against the same database: it says the database is in use and closes.
-3. Kill the program in Task Manager and start it again: it opens.
+1. Start the program twice: the second shows "SmartPOS is already running." with OK and closes.
+2. Kill the program in Task Manager and start it again: it opens.
 
 Answer first:
 
-- Nothing: the owner chose the message.
+- Nothing.
 
-Ledger rows (2): KNOW-01, KNOW-10
+Ledger rows (0): 
 
 ## F2. Stored settings and flags that must change behaviour
 
@@ -670,9 +669,9 @@ Ledger rows (0):
 
 ## Rows in no slice
 
-**PARITY_OK** (26), proven against the original: D2-001, D2-002, D2-004, D2-005, D2-007, D2-015, D2-020, D2-107, D2-207, D2-219, D2-363, LIVE-B01, LIVE-G01, LIVE-G02, LIVE-G03, LIVE-G04, LIVE-G05, LIVE-G06, LIVE-G08, LIVE-G10, LIVE-G12, LIVE-G13, LIVE-G15, TILE-1009dcb8, TILE-1e8d6480, TILE-4901a605
+**PARITY_OK** (27), proven against the original: D2-001, D2-002, D2-004, D2-005, D2-007, D2-015, D2-020, D2-107, D2-207, D2-219, D2-363, KNOW-01, LIVE-B01, LIVE-G01, LIVE-G02, LIVE-G03, LIVE-G04, LIVE-G05, LIVE-G06, LIVE-G08, LIVE-G10, LIVE-G12, LIVE-G13, LIVE-G15, TILE-1009dcb8, TILE-1e8d6480, TILE-4901a605
 
-**POST_RELEASE** (78), after release or on hold by the owner (E-092 retail first, E-191); each row's note or module says which: BM-13, BM-14, CODE-046d20c7, CODE-07969401, CODE-188af886, CODE-24c39d62, CODE-265a0954, CODE-3ab7e058, CODE-4afe7316, CODE-54dfdc41, CODE-852be91d, CODE-9722b2bb, CODE-9960a7cb, CODE-b676357d, CODE-c3e6da92, CODE-c4baf926, CODE-da69c9b9, CODE-e0f67b1a, CODE-e29f5efa, D2-030, D2-031, D2-033, D2-036, D2-041, D2-042, D2-043, D2-044, D2-045, D2-046, D2-047, D2-048, D2-049, D2-051, D2-052, D2-055, D2-056, D2-058, D2-059, D2-060, D2-061, D2-062, D2-064, D2-079, D2-080, D2-081, D2-102, D2-104, D2-108, D2-122, D2-296, D2-301, D2-309, D2-318, D2-325, D2-329, D2-330, D2-331, D2-332, D2-338, D2-339, D2-340, D2-341, D2-347, KNOW-02, KNOW-03, KNOW-07, OLD-settings-c174053a, TILE-06d4708e, TILE-08bff19d, TILE-37d93d5a, TILE-50652da7, TILE-6ce48ec6, TILE-71f5249c, TILE-9f2c928f, TILE-b8cf93f7, TILE-c237cfc6, TILE-cecd0c7b, TILE-db3a6876
+**POST_RELEASE** (79), after release or on hold by the owner (E-092 retail first, E-191); each row's note or module says which: BM-13, BM-14, CODE-046d20c7, CODE-07969401, CODE-188af886, CODE-24c39d62, CODE-265a0954, CODE-3ab7e058, CODE-4afe7316, CODE-54dfdc41, CODE-852be91d, CODE-9722b2bb, CODE-9960a7cb, CODE-b676357d, CODE-c3e6da92, CODE-c4baf926, CODE-da69c9b9, CODE-e0f67b1a, CODE-e29f5efa, D2-030, D2-031, D2-033, D2-036, D2-041, D2-042, D2-043, D2-044, D2-045, D2-046, D2-047, D2-048, D2-049, D2-051, D2-052, D2-055, D2-056, D2-058, D2-059, D2-060, D2-061, D2-062, D2-064, D2-079, D2-080, D2-081, D2-102, D2-104, D2-108, D2-122, D2-296, D2-301, D2-309, D2-318, D2-325, D2-329, D2-330, D2-331, D2-332, D2-338, D2-339, D2-340, D2-341, D2-347, KNOW-02, KNOW-03, KNOW-07, KNOW-10, OLD-settings-c174053a, TILE-06d4708e, TILE-08bff19d, TILE-37d93d5a, TILE-50652da7, TILE-6ce48ec6, TILE-71f5249c, TILE-9f2c928f, TILE-b8cf93f7, TILE-c237cfc6, TILE-cecd0c7b, TILE-db3a6876
 
 **OUT_OF_SCOPE** (17), not application behaviour: D2-032, TILE-0a0e2c95, TILE-0ee95386, TILE-28aef09f, TILE-2c9ef8a6, TILE-3998dac2, TILE-4c225c65, TILE-4ce3ce56, TILE-51be96e1, TILE-71c7e87e, TILE-93a1eb53, TILE-9d3f10ad, TILE-b6e76f24, TILE-b750a3cc, TILE-d668c33b, TILE-d6993740, TILE-f8508e9d
 

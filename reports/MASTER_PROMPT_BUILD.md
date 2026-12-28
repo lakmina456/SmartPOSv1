@@ -29,7 +29,7 @@ Delete or Post. Record each answer with a screenshot path.
 
 ## Owner decisions
 - One computer. Opening the program twice shows "SmartPOS is already running." with OK, and the second copy closes.
-  A second computer on the same database is refused.
+  A second computer on the same database is not supported; do not build a check for it (owner, 2026-12-28).
 - The computer has no internet. SMS, schedules and online services are on hold.
 - SQL Server is installed by hand.
 - Restaurant, salon, garments and payroll come after release.

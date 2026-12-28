@@ -778,7 +778,7 @@ CODE-265a0954,POST_RELEASE,OTHER,,,,cards only,Views/BookingSpecs.cs,observed
 CODE-5fb0c707,OPEN,OTHER,,,,cards only,Views/PurchaseReturnWindow.xaml,observed
 CODE-bcce3cf0,OPEN,OTHER,D237,D237,,cards only,Views/ItemManagerView.xaml,matched
 CODE-c7e9f56c,OPEN,C_SALE,D004,,,LOGIC.md §3,ViewModels/BillingViewModel.cs,matched
-KNOW-01,OPEN,OTHER,,,,cards only,App.xaml.cs,none
+KNOW-01,PARITY_OK,OTHER,,,F:/HDPOS_Files/HDPOS_Investigation/live_parity/KNOW-01,cards only,App.xaml.cs,none
 KNOW-02,POST_RELEASE,OTHER,D015;D370;D624,D370;D624,,cards only,Infrastructure/Data/Repositories/InvoiceRepository.cs;.claude/worktrees/friendly-volhard-bbbb07/Services/StoreData.cs,matched
 KNOW-03,POST_RELEASE,OTHER,D015;D370,D370,,cards only,.claude/worktrees/friendly-volhard-bbbb07/Services/ProductCatalog.cs;Infrastructure/Data/Repositories/ItemRepository.cs,matched
 KNOW-04,OPEN,OTHER,D072,,,cards only,.claude/worktrees/friendly-volhard-bbbb07/Services/StoreData.Inventory.cs,matched
@@ -787,7 +787,7 @@ KNOW-06,VERIFY,OTHER,D587,D587,,cards only,Views/InvoicePrint.cs,matched
 KNOW-07,POST_RELEASE,OTHER,D589;D622,,,cards only,,matched
 KNOW-08,OPEN,OTHER,D029,,,cards only,Views/SettingsLayouts.cs,matched
 KNOW-09,OPEN,OTHER,D126,,,cards only,Views/SettingsLayouts.cs,matched
-KNOW-10,OPEN,OTHER,,,,cards only,,none
+KNOW-10,POST_RELEASE,OTHER,,,,cards only,,none
 KNOW-11,OPEN,OTHER,D622,,,cards only,MainWindow.xaml,matched
 KNOW-V01,VERIFY,OTHER,D030;D032;D033;D035;D135;D158;D159;D173;D297;D437;D677;D701,D173;D437;D677;D701,,cards only,,matched
 KNOW-V02,VERIFY,OTHER,D025;D051;D054;D065;D067;D080;D081;D087;D106;D115;D116;D122;D123;D145;D149;D175;D213;D228;D229;D234;D248;D263;D266;D315;D323;D328;D329;D423;D517,D175;D234;D248;D263;D266;D315;D323;D328;D329;D423;D517,,cards only,,matched

@@ -17,19 +17,12 @@ public sealed partial class StoreData
 
     public void LoadOpenBill(string? stored) => _openBill = stored;
 
-    /// <summary>
-    /// False in a second SmartPOS on the same computer. The stored bill is one per computer, so a second billing screen
-    /// must neither bring it back (it could then be saved twice) nor overwrite it.
-    /// </summary>
-    public bool KeepsOpenBill { get; set; } = true;
-
     public OpenBill? OpenBill =>
-        !KeepsOpenBill || _openBill is null ? null : InvoiceRepository.ReadOpenBill(_catalog, _openBill);
+        _openBill is null ? null : InvoiceRepository.ReadOpenBill(_catalog, _openBill);
 
     /// <summary>Stores the bill on the billing screen (null: the screen is empty). Writes only when it changed.</summary>
     public void KeepOpenBill(OpenBill? bill)
     {
-        if (!KeepsOpenBill) return;
         var json = bill is null ? null : InvoiceRepository.WriteOpenBill(bill);
         if (json == _openBill) return;
         try { DatabaseSession.Current?.Invoices.SaveOpenBillAsync(Environment.MachineName, json).GetAwaiter().GetResult(); }

@@ -44,6 +44,7 @@ Entry template:
 
 Last updated: 2026-12-27, E-190.
 
+- **One copy (E-197):** a second start is refused. No second-computer check (owner). Build parts: see `docs/architecture/BUILD_PROGRESS.md`; next is F2.
 - **The one plan is `docs/architecture/MASTER_PLAN.md`** (E-190). Change `tools/parity/plan.py`, never the file.
 
 - **Owner (E-191): one computer, no internet, SMS on hold, SQL Server installed by hand.** Until KNOW-10 is built, nothing stops a second computer, and it can erase invoices (KNOW-02).
@@ -320,6 +321,19 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 - **Shared transaction (E-105):** inside `StoreData.Post`, a read that opens its own connection waits for the rows the transaction holds. Load data before `Post`, not in it.
 
 ## Entries (newest first)
+
+### E-197  2026-12-28  Claude Code (Sonnet 5.6)  F1: one copy at a time
+- **Done:** a second start shows "SmartPOS is already running." with OK and closes, before it touches the database
+  (`App.xaml.cs`, mutex `Global\SmartPOSv1.Running`). The restart after Restore Database releases the mutex first
+  (`App.AllowNextCopy`, `Views/DatabaseActions.cs`). `StoreData.KeepsOpenBill` removed: only one copy can run.
+- **Owner correction:** the planned refusal of a second computer (KNOW-10) was never asked for. It is not built; the row is
+  POST_RELEASE and the plan and build prompt say so. Two computers on one database can still overwrite invoices (KNOW-02).
+- **Checked:** build 0 errors, 0 warnings. On a copy of the database (dropped afterwards, saved connection restored): second
+  start shows the box, first copy stays; the box closed with the window's close command; after a Task Manager kill the next
+  start opens. Box next to the original's: `live_parity\KNOW-01`.
+- **NOT checked:** the restart after Restore Database; a second Windows user; pressing OK with a real click or key.
+- **Left over:** `SmartPOS_F1.bak` in SQL Server's DATA folder (no access to delete it). `bin/` and `obj/` are tracked and
+  show as modified after a build; not committed.
 
 ### E-196  2026-12-28  Claude Code  Step 0 closed: Q17, Q22, Q23 answered with live saves
 - **Done:** with the owner's approval, made small test saves in the live original. Q17: Financial Transactions makes JV or

@@ -75,7 +75,7 @@ transaction and puts memory back if it fails. Account entries are made by `PostA
 | H-05 | Ending a register moves no money | D2-127 | Guide D408; entries and printed session need the original |
 | H-06 | SQL Server is set up by hand | none | Closed: owner installs it by hand (2026-12-27) |
 | H-07 | What a new shop database contains is not known | none | Run SmartPOS on an empty database |
-| H-08 | Two computers overwrite each other | KNOW-02, KNOW-03 | Decided: one computer (2026-12-27). Build KNOW-10; KNOW-02/03 after release |
+| H-08 | Two computers overwrite each other | KNOW-02, KNOW-03 | Decided: one computer (2026-12-27), no second-computer check (2026-12-28); KNOW-02/03 after release |
 | H-09 | Backup-before-bulk-change not traced | none | Read code, then test |
 | H-10 | No disconnected mode | D2-030, D2-347 | Closed for version 1: one computer, local database, no internet needed (2026-12-27) |
 | H-11 | Behaviour of a half-lost save not proven | none | Test with the SQL Server service stopped |

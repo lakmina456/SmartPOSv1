@@ -13,15 +13,35 @@ namespace SmartPOSv1;
 /// </summary>
 public partial class App : Application
 {
-    /// <summary>Held while SmartPOS runs: it marks the one that keeps this computer's unsaved bill.</summary>
-    private Mutex? _billScreen;
+    /// <summary>Held while SmartPOS runs, so a second copy on this computer does not open.</summary>
+    private static Mutex? _running;
+
+    /// <summary>Lets the next copy start. Call it just before SmartPOS starts itself again.</summary>
+    public static void AllowNextCopy()
+    {
+        _running?.Dispose();
+        _running = null;
+    }
 
     private void Application_Startup(object sender, StartupEventArgs e)
     {
         ShutdownMode = ShutdownMode.OnExplicitShutdown;
         NativeAppIcon.WatchWindows();
+        // Global\: also one copy when another Windows user is signed in on this computer. The mutex is never
+        // owned, only its existence counts, and Windows drops it when the program ends for any reason.
+        try
+        {
+            _running = new Mutex(false, @"Global\SmartPOSv1.Running", out var first);
+            if (!first) AllowNextCopy();
+        }
+        catch (UnauthorizedAccessException) { } // the running copy belongs to another Windows user
+        if (_running is null)
+        {
+            new MessageWindow("SmartPOS", "SmartPOS is already running.", MessageKind.Info, ["OK"], 0).ShowDialog();
+            Shutdown();
+            return;
+        }
         Access.WatchCopy();
-        _billScreen = new Mutex(false, "SmartPOSv1.BillingScreen", out var firstOnThisComputer);
 
         DispatcherUnhandledException += (_, args) =>
         {
@@ -60,7 +80,6 @@ public partial class App : Application
                 catalog = new ProductCatalog();
                 store = new StoreData(catalog);
                 DatabaseBootstrap.ApplySettings(session, store.Settings);
-                store.KeepsOpenBill = firstOnThisComputer;
                 DatabaseBootstrap.SyncMasters(session, store);
             });
         }

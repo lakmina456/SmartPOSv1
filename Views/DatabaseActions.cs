@@ -49,6 +49,7 @@ public static class DatabaseActions
         DatabaseSession.Clear(); // what is in memory belongs to the replaced database: nothing may be saved any more
         MessageWindow.ShowInfo(owner, "Restore Success",
             "Database is restored successfully. You will need to now restart the application. Click OK button to close \"SmartPOS\" now.");
+        App.AllowNextCopy();
         if (Environment.ProcessPath is { } app) System.Diagnostics.Process.Start(app);
         Application.Current.Shutdown();
     }
