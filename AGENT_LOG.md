@@ -321,6 +321,24 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 ## Entries (newest first)
 
+### E-195  2026-12-28  Claude Code  Step 0: questions answered from the live original and its database
+- **Done:** Q11 answered with the real mouse (owner allowed it). Q3, Q6, Q8, Q9, Q10, Q12 to Q16, Q18 to Q21 answered in full
+  or in part from the original's own SQL Server database (SELECT only) and screens. Knowledge written into
+  `docs/knowledge/QUESTIONS_FOR_ORIGINAL.md` (answers), `docs/knowledge/CONFLICTS.md` (new "Settled on the live original"
+  table) and `docs/knowledge/SETTINGS.md` (§8 answered, new §9 storage levels).
+- **Key findings:** settings are rows in `tbl_DYN_ConfigSettings`; about 190 per database, 37 per computer (key starts with the
+  computer id, e.g. Ask For Print Format), 26 per login. Invoice cost is the item's purchase price with tax at sale time, not FIFO.
+  Returns post normal double entry. Paid GRN: only supplier invoice number and date can be edited. Default number has no fiscal year.
+- **Checked:** every answer cites a screenshot in `F:\HDPOS_Files\HDPOS_Investigation\live_parity\STEP0\` or a SELECT on the
+  live database. Nothing saved: Assign ReOrder Quantity closed with Cancel, Edit GRN closed with Close + Yes (close without save).
+- **NOT checked:** Q4, Q17, Q22, Q23 and the parts listed under "Still open" (new saves or a second printer needed).
+  I did not decode the base64 setting values; some hold keys.
+  No SmartPOS code changed, no build run. Original left running at billing.
+- **Gotchas:** the original's database is `HDPOSsmartV3` on `localhost\SQLEXPRESS` (see `HD.Settings.Config`), not the
+  `Database.db3` file. Set-Up tiles in the original stop reacting to posted clicks after a while; a real-mouse click works, but
+  only use it with the owner's consent, and check first that the window under the pointer belongs to the HDPOS process.
+  In PowerShell, `$s` and `$S` are the same variable.
+
 ### E-194  2026-12-28  Claude Code  Step 0: Q2, Q5, Q7 answered on the live original
 - **Done:** owner approved live sales for Q2, Q7, Q11. Answers and paths at the end of `docs/knowledge/QUESTIONS_FOR_ORIGINAL.md`.
   Express Pay and reprint print straight to the Windows default printer, even with "Ask For Print Format..." ON; only Pay Now >

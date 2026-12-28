@@ -78,6 +78,32 @@ Tab 3: Customer Display Settings (D004).
 
 ## 8. What is NOT stated anywhere (needs the original)
 
+**Answered on the live original, 2026-12-28 (`QUESTIONS_FOR_ORIGINAL.md` Q1, Q2, Q3, Q5).** The three points below are now
+**observed**:
+- Second start: a box "HDPOSsmartV2.SA is already running" with OK; the new process ends (Q1).
+- Main invoice printer: with Ask off, every print (Express Pay, Pay Now Save & Print, reprint) goes to the **Windows default
+  printer** with a "Printing" progress box. With Ask on, only Pay Now > Save & Print shows "Format And Printer Setting" (Q2, Q5).
+- Storage levels are read from the original's own database (see §9).
+
+## 9. Where settings live, observed in the original's database (2026-12-28)
+
+The original keeps every setting as one row in SQL Server table `tbl_DYN_ConfigSettings` (`SettingName`, `SettingValue`),
+database `HDPOSsmartV3` on `localhost\SQLEXPRESS` (connection string in `C:\ProgramData\HDPOSsmartV2.SA\HD.Settings.Config`;
+the `Database.db3` there is not a plain SQLite file). Read with SELECT only. The name shows the level:
+
+| Level | Name shape | Count in live data | Examples |
+|---|---|---|---|
+| Database (all PCs share it) | plain name | about 190 | `RoundingFactor`, `NumberOfInvoiceToPrint`, `IsPrintInvoiceInExpressPay`, `ShowExpressPayReturnableAmountPopUp`, `IsCustomerMandatory`, `FinancialYearMonth` (04), `FinancialYearDay` (01), `OrderToScanFromBarcode`, `CalculateSalesExecutiveCommissionOnGrandTotalWithAddtionalCharges` (True), `ConsiderFractionalDaysInPenaltyCalcualtion` |
+| Computer | `<ComputerId>_Name` (this PC: `9WDG9K3TX`) | 37 | `IsAskForFormatOnEveryPrint`, `PrintingFormatAndPrinter`, `UseCashRegister`, `CustomerFacingDisplay`, `OpenCashRegisterWhenPrintingReceipts`, `OpenCashRegisterHardwareCommand`, `IsAlwaysAskQuantityEnabled`, `KeepFocusToLastAddedItem`, `ApplyChangePricePermanently`, `NumPadShow`, `LoginWithPin`, `UseAttachedCamera`, `ImageCacheSettings`, card-terminal settings (Pine Labs, Paytm, Bolt, UPI, M-Pesa), `DoNotRunScheduler`, e-invoice upload switches |
+| Login | `<Login>_<grid columns>---<window>` | 26 | column order and widths of each grid, per user |
+
+So "Ask For Print Format And Printer On Every Print" sits on the Invoice Settings page but is stored **per computer**. Old
+computer ids from earlier installs stay in the table as dead rows. Several values are base64 text with ≤ ≈ ⌡ as separators
+(column layouts, image cache, keys); they are not encrypted.
+
+Restart: pressing Apply on Invoice Settings (Ask on, round off 1) showed no message, and both changes worked at once
+without a restart (Q3).
+
 - Whether a second start of the program is blocked, and what message shows (no guide mentions it).
 - Where the physical printer for the **main** invoice print is chosen when "Ask For Print Format And Printer On Every Print" is off (only second/additional receipt printers and report-run printers are named; D677 implies Windows default).
 - Which of the device settings are stored per machine versus in the database (only Loading Document settings are stated per client, D368).

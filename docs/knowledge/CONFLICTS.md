@@ -65,3 +65,26 @@ How to read: guide id links to its card; S = stated in the guide, I = inferred.
 - **[D580](cards/D580.md)** D580 Sales return amount as customer advance (3 pages): Text says Save Advance Amount "returns cash" (wrong) [S p2].
 - **[D598](cards/D598.md)** D598 Send reports by email or SMS (4 pages): Text report by email said to arrive as PDF attachment despite "as Email body" [S p3].
 - **[D633](cards/D633.md)** D633 Cash from register to bank (2 pages; OCR): Save & Print key F5 here; Save (F8) [S].
+
+
+## Settled on the live original (2026-12-28)
+
+Evidence: `QUESTIONS_FOR_ORIGINAL.md` (answers section) and `F:\HDPOS_Files\HDPOS_Investigation\live_parity\STEP0\`.
+"Observed" means seen on screen; "read" means read from the original's own database with SELECT only.
+
+| # | Result | How |
+|---|---|---|
+| C1 | **Settled: rounded.** Round off 1: 101.40 becomes 101.00 (Roundoff Amount -0.40), receipt Grand Total 101.00. The main screen still shows 101.40; the rounding shows in Returnable Amount / Pay Now. | observed (Q7) |
+| C2 | **Partly settled.** Points = conversion factor × invoice grand total, whole points, only from the "Minimum Amount For Loyalty" up (live: minimum 100, factor 1; 11775 gave 11775 points). A sales return takes back the same number of points (839 return gave -839). Bonus and the exact band limit were not tested. | read (Q8) |
+| C3 | **Partly settled.** A paid (Cleared) GRN in Edit GRN: only Supplier Invoice Number and Supplier Invoice Date can be changed; everything else is greyed. "Complete Edit GRN" is a separate tile. The pending case was not tested (no pending GRN in the data). | observed (Q9) |
+| C4 | **Settled.** Each tax structure stores its own letters: A = Basic Price After Discount, Y = Basic Price Before Discount, Z = MRP, and each tax names its base. The live GST@5 / GST@18 structures tax on **A**. Check: 40.00 at GST 18% gives basic 33.898, CGST 3.05 and SGST 3.05. | read (Q10) |
+| C5 | **Settled (fields).** Assign ReOrder Quantity has "Reorder when stock is less than" (minimum), "Maintain Maximum Stock" (on: "Maximum stock to keep" is used and "Item reorder stock" is greyed; off: the other way round), "Item reorder stock" and "Minimum stock required for eShop". Manage Stock > "Show only items to be reordered" lists only items below the minimum (live: 0 items). So reorder quantity = maximum − current stock when Maintain Maximum Stock is on, else the fixed reorder stock. | observed + read (Q11) |
+| C6 | **Settled: normal double entry.** Sales return: Sales A/c Dr, sales tax Dr, Cash Cr. Purchase return: Purchase A/c Cr, purchase tax Cr, Supplier Dr. | read (Q12) |
+| C7 | **Settled.** A new database has no Prefix Template: the number is location prefix + document prefix + number padded to "Minimum Code Length" (Hyp + -I + 00013 gives Hyp-I00013). No fiscal year. Template tokens offered: dd, ddd, MM, MMM, yyyy, CASHREGISTER, FISCAL YEAR; "Change" opens "Change Fiscal Year" (Current / New Fiscal Year). | observed + read (Q13) |
+| C8 | **Settled: credit means we owe.** A GRN credits the supplier ("Credited based on Received Item Entry ..."), a payment or purchase return debits it. | read (Q14) |
+| C9 | **Settled for the invoice: not FIFO.** The cost stored on an invoice line is the item's purchase price at the time of sale, with tax (Hawkins Kadai: 853.08 + 5.5% = 900 in 2016; 853.08 + 18% = 1006.63 after the tax change). The opening-stock layer (cost 0) was never used. FIFO, if any, is only in reports (not checked). | read (Q15) |
+| C10 | **Partly settled.** A manual-batch item opens "Select Item With Batch" for the cashier to pick (observed with one batch). The live data has no auto-batch item, so the auto rule was not tested. | observed (Q16) |
+| C12 | **Settled.** "Consider Fractional Days In Penalty Calculation" is in **General Settings, Penalty group**, beside "Consider Penalty in Credit Limit". | observed (Q18, `19_Settings_Deep/05_General`) |
+| C13 | **Settled (base).** Invoice Settings has "Calculate Sales Executive Commission on Grand Total with Additional Charges", ON in the live data. So the base is the grand total, with additional charges when the box is ticked. | observed + read (Q19) |
+| C14 | **Settled by data shape (inferred).** A sales return stores separate flags: IsReturnMadeByCash, IsAdvanceAmount, IsIssueStoreCredit, IsIssueGiftCard, IsIssueCheque, IsBankTransfer. Save Advance Amount is its own way to refund: it keeps the money as advance and pays no cash. Not run live. | read (Q20) |
+| C11 | **Open.** No expense document exists in the live data. | needs a live write (Q17) |

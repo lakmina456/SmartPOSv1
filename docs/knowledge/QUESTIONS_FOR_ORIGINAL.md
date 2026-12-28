@@ -121,10 +121,68 @@ not permanent). Main screen Total stays 101.40. Express Pay Returnable Amount: T
 -0.40, Final Total 101.00 (`Q7_06_returnable.png`). Receipt prints Grand Total 101.00, line 101.40, no round-off line
 (`Q7_ExpressPay_roundoff_Hyp-I00014.pdf`). So .40 rounds DOWN to the step: follow the picture (CONFLICTS C1).
 
-**Q11 Reorder: NOT ANSWERED.** Set-Up tiles stopped opening from posted clicks (Reorder Management on page 2, via the Set-Up
-search too, and Business Locations which opened the day before). Needs the real mouse or the owner's click.
+**Q11 Reorder: ANSWERED (2026-12-28, real mouse with the owner's consent).** Set-Up tiles in the original do not react to
+posted clicks after a while; a real mouse click opens them (`tools`: click only after checking that the window under the
+pointer belongs to the HDPOS process). Reorder Management: Warehouses list on the left and an Items grid (Name, Barcode, Minimum Quantity,
+Maximum Quantity, Re Order Quantity, Minimum Quantity Required For Web Shop...), filters "Show items with / without
+Reorder Quantity", tiles Assign (+), Remove, Import / Export Assign Reorder Quantity (`Q11_01_reorder_manager.png`).
+Assign ReOrder Quantity window (`Q11_04_assign_reorder.png`, `Q11_05_maintain_max_on.png`): "Reorder when stock is less than",
+"Maintain Maximum Stock" (on: "Maximum stock to keep" is editable and "Item reorder stock" is greyed; off: the other way round),
+"Item reorder stock", "Minimum stock required for eShop"; buttons < Previous, Next >, Update & Continue (F7), OK (F8), Cancel.
+Closed with Cancel. Stored in `tbl_DYN_LowWaterMarks` (LowQuantity 10, ReOrderLevel 50, MaximumQuantity 30, PortalLowWaterMark 20
+for T00071) per item and warehouse. Manage Stock > "Show only items to be reordered" changes the grid to Name, Barcode, Current
+Quantity, Minimum Quantity... and adds "Include quantity from pending PO's"; live result 0 items, because no item is below
+its minimum (`Q11_03_items_to_reorder.png`). The case "stock 3, max 10" was not run (it would need 46 sales of one item), so
+the shown reorder quantity is **inferred**: maximum − current stock (with pending POs when ticked) when Maintain Maximum Stock
+is on, else the fixed "Item reorder stock" (D356). This settles C5.
+
+**Answers from the original's database (2026-12-28, SELECT only; database `HDPOSsmartV3` on `localhost\SQLEXPRESS`).**
+
+- **Q3 Where settings live: ANSWERED from storage.** See `SETTINGS.md` §9: about 190 settings are database-wide (a second PC
+  on the same database sees them), 37 are per computer (key prefixed with the computer id, e.g. "Ask For Print Format..." and
+  the cash drawer and display settings), 26 are per login (grid layouts). This PC has no second computer, so the client-server
+  case itself was not run. Restart: Apply on Invoice Settings showed no message and the changes worked at once.
+- **Q6 Code Format: ANSWERED in part.** Code Format window (`19_Settings_Deep/10_Code_Format`): Select Type (Advance Booking,
+  Appointment, Bank Branch, Bank Payment, ... Invoice, Invoice Reference Number, KOT, ...), Current Code Format, Select Business
+  Location, Business Location Prefix, Select Prefix Template (dd, ddd, MM, MMM, yyyy, CASHREGISTER, FISCAL YEAR), Document Prefix,
+  Minimum Code Length, Code Start Number, Sample Code, Apply / Close, and Change (fiscal year). It is set **per document type and
+  per business location**. Saved documents store Prefix and AbsNumber apart (Hyp-I + 13); the counter follows the prefix.
+  Invoices also store ComputerId and IsCreatedInDisconnectedMode. Not checked: two locations (only one exists), disconnected mode.
+- **Q8 Loyalty: ANSWERED in part.** Live setting: Minimum Amount For Loyalty 100, Conversion Factor 1, Referral 0. Hyp-I00003 11775.00
+  earned 11775 points, Hyp-I00005 3057.00 earned 3057; a return takes the same points back (Hyp-SR00001 839 gave -839);
+  a redeem is a REDEEM row ("Loyalty Transaction added while redeeming 1000 Loyalty Points"). Points = factor × grand total.
+  Not tested: the flat bonus and the exact band limit.
+- **Q9 GRN edit: ANSWERED for a paid GRN.** Edit GRN on Hyp-R00004 (Cleared): only Supplier Invoice Number and Supplier Invoice
+  Date are enabled (`Q9_02_edit_grn_1.png`). Closing gives the Confirm box "Do you want to close this GRN document ?" (answered
+  Yes, nothing saved). All four GRNs in the data are Cleared, so the pending case is untested; "Complete Edit GRN" is its own tile.
+- **Q10 Tax base: ANSWERED.** Structure elements: A = Basic Price After Discount, B = CGST on A, C = SGST on A, Y = Basic Price
+  Before Discount, Z = MRP. 40.00 at GST 18% gives CGST 3.05 and SGST 3.05 on basic 33.898.
+- **Q12 Return entries: ANSWERED.** Hyp-SR00001: Sales A/c Dr 798.60, VAT 5.5 - Sales A/c Dr 40.40, Petty Cash Cr 839.00.
+  Hyp-PR00001: Purchase A/c Cr 21753.45, VAT - Purchase A/c Cr 1196.44, supplier A/c Dr 22949.89.
+- **Q13 Default number: ANSWERED.** No prefix template and no fiscal year by default: Hyp-I00013 = location prefix "Hyp" +
+  document prefix "-I" + 5 digits. Financial year start is stored apart (FinancialYearMonth 04, FinancialYearDay 01).
+- **Q14 Supplier sides: ANSWERED for the ledger.** A GRN credits the supplier A/c, payments and purchase returns debit it.
+  How the Supplier Manager shows the sign was not looked at (every supplier in the data is paid).
+- **Q15 Cost on sale: ANSWERED.** The invoice line keeps UnitPurchasePrice = the item's purchase price with tax at the moment
+  of sale (Hawkins Kadai 900 in 2016, 1006.63 in 2017 after the tax change), not a FIFO layer.
+- **Q16 Batch pick: ANSWERED for manual batch.** All batch items in the data are manual batch; F-key / Enter opens "Select
+  Item With Batch" (Batch Number, Expiry Date, Sales Price, MRP, Stock; Show Batches With Zero Stock, Do Not Show Expired
+  Batches, Show Purchase Price) and the cashier picks. Auto batch untested (no such item).
+- **Q17 Expense paid in cash: NOT ANSWERED.** No expense document in the data.
+- **Q18 Penalty option: ANSWERED.** General Settings, Penalty group: "Consider Penalty in Credit Limit", "Consider Fractional
+  Days In Penalty Calculation". No penalty definition exists in the data.
+- **Q19 Commission base: ANSWERED (setting).** Invoice Settings "Calculate Sales Executive Commission on Grand Total with Additional
+  Charges" (ON in live data); "Apply Commission to Sales Invoice" and "Apply Commission only for Items without Item Level Executive"
+  sit beside it. No commission row exists in the data, so the amount itself was not checked.
+- **Q20 Save Advance Amount: ANSWERED by data shape (inferred).** A sales return stores how it was refunded as separate flags
+  (IsReturnMadeByCash, IsAdvanceAmount, IsIssueStoreCredit, IsIssueGiftCard, IsIssueCheque, IsBankTransfer); advance is one of
+  them, so it pays no cash. Both returns in the data were cash.
+- **Q21 End Cash Register: ANSWERED in part.** Starting a register makes an approved Cash Transfer document with
+  StartEndCashRegister = "Started CashRegister" (Hyp-TD00002, 26 Dec 2026, made by `CompleteCashTransferDocumentAndStartCashRegister`).
+  The same column holds the end mark, so ending makes a transfer document too (matches D408). The difference handling and the
+  session report were not run.
 
 **Live data changed by these checks:** invoices Hyp-I00013 (40.00), Hyp-I00014 (101.00), Hyp-I00015 (40.00, Pay Now, not
 printed); stock Amul Pasturised Butter 100g -2, 24 Letter Mantra Organic Corn Flakes -1. Invoice settings restored.
 
-**Still open, each needs a save or a sale in the live database (ask the owner first):** Q3, Q4, Q6, Q8 to Q23; Q1 other users.
+**Still open (each needs a new save in the live database or hardware this PC lacks):** Q1 (other Windows user), Q2 step 4 and Q4 (a second printer), Q8 bonus and band limit, Q9 pending GRN, Q16 auto batch, Q17 expense in cash, Q21 difference and report, Q22 cash out to expense, Q23 two offers on one line.
