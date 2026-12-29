@@ -62,6 +62,7 @@ internal static class FormBits
             Tag = $"/Assets/Toolbar/{icon}_off.png",
         };
         b.SetResourceReference(FrameworkElement.StyleProperty, "WindowToolTile");
+        System.Windows.Automation.AutomationProperties.SetName(b, tip);
         b.Click += click;
         return b;
     }

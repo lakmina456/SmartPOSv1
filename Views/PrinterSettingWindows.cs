@@ -34,8 +34,10 @@ public sealed class PrinterSettingWindow : DialogBase
         Height = 585;
         SizeToContent = SizeToContent.Manual;
 
-        _left.Column("Name", nameof(PrinterSetting.Name), fixedWidth: 128);
-        _left.Column("Is System", nameof(PrinterSetting.IsSystemText), fixedWidth: 118);
+        // The list sizer takes fixed widths in screen pixels, so scale them (at 150% they came out a third too narrow).
+        var scale = System.Windows.Media.VisualTreeHelper.GetDpi(this).DpiScaleX;
+        _left.Column("Name", nameof(PrinterSetting.Name), fixedWidth: (int)(132 * scale));
+        _left.Column("Is System", nameof(PrinterSetting.IsSystemText), fixedWidth: (int)(122 * scale));
         _left.Grid.SelectionChanged += (_, _) => { _page = 0; ShowFormats(); };
         _left.Tile("im_add", "Add Printer Setting", (_, _) => AddOrEdit(null));
         _left.Tile("sim_edit", "Edit Printer Setting", (_, _) => AddOrEdit(Selected));
@@ -256,9 +258,9 @@ public sealed class EditReportFormatWindow : DialogBase
                 o => ((NameRow)o).Name, _format.Text) { Owner = this };
             if (picker.ShowDialog() == true && picker.SelectedName is { } name) _format.Text = name;
         });
-        var type = FormBits.Label("Document Type :", 90);
+        var type = FormBits.Label("Document Type :", 100);
         var typeValue = new TextBlock { Text = documentType, VerticalAlignment = VerticalAlignment.Center };
-        var formatLabel = FormBits.Label("Report Format :", 90);
+        var formatLabel = FormBits.Label("Report Format :", 100);
         var update = FormBits.Green("Update", 80, Accept_Click);
         var cancel = FormBits.Green("Cancel", 80, (_, _) => { }, cancel: true);
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 14, 0, 0) };
@@ -288,9 +290,12 @@ public static class PrinterSettingActions
     {
         if (setting.IsSystem)
         {
-            if (!MessageWindow.Confirm(owner, "Information",
-                    "You cannot modify report format in System Printer Setting.\nDo you want to create new setting for current business location ?"))
-                return null;
+            // The original shows this Yes / No question with the information icon (STEP0/bl_edit_report_format.png).
+            var ask = new MessageWindow("Information",
+                "You cannot modify report format in System Printer Setting.\nDo you want to create new setting for current business location ?",
+                MessageKind.Info, ["Yes", "No"], 0) { Owner = owner };
+            ask.ShowDialog();
+            if (ask.Choice != 0) return null;
             try
             {
                 setting = location is not null ? store.CreatePrinterSettingFor(location) : store.ClonePrinterSetting(setting);

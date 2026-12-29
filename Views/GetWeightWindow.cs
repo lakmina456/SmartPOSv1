@@ -40,6 +40,12 @@ public sealed class GetWeightWindow : DialogBase
         var ok = new Button { Content = "OK", Width = 62, Height = 23, IsDefault = true, HorizontalAlignment = HorizontalAlignment.Center };
         ok.SetResourceReference(StyleProperty, "GreenOkButton");
         ok.Click += Accept_Click;
+        // Greyed until there is a weight, as in the original (live_parity/S1/20).
+        void Grey() { ok.IsEnabled = Weight > 0; ok.Opacity = ok.IsEnabled ? 1 : 0.45; }
+        _weight.TextChanged += (_, _) => Grey();
+        Grey();
+        // There is no Cancel button, so Esc closes it here (the original adds nothing on Esc).
+        PreviewKeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.Escape) { e.Handled = true; DialogResult = false; } };
         panel.Children.Add(ok);
         Content = panel;
         SizeToContent = SizeToContent.WidthAndHeight;

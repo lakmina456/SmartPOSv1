@@ -323,6 +323,26 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 ## Entries (newest first)
 
+### E-205  2026-12-29  Claude Code (Sonnet 5.6)  Proof pass of P1b and S1 in the running app
+- **Done:** ran SmartPOS on a copy of the database, driven by UI Automation and posted keys (no mouse), signed in as Admin.
+  Six defects found and fixed: Get Weight did not close on Esc; its disabled OK did not look disabled (and was enabled when empty);
+  Quantity Total added the weight of a measured line (the original counts it as 1, `live_parity/S1/27, 29`; only the billing screen
+  number changed, saved documents keep the sum); "Additional Receipt Printers" was greyed until the second receipt box was ticked
+  (the original keeps it enabled, `STEP0/bl_edit.png`); Manage Printer Setting's left list was unreadable at 150% scaling
+  (`GridAutoSize` fixed widths are screen pixels); after "Yes, create new setting" then Cancel, the location form kept the old name, so
+  Update would have undone the new setting. Also: "Document Type :" colon was cut off; the Yes / No box now has the information icon;
+  `FormBits.Tile` buttons have accessible names; the location form's button reads "Update (F8)".
+- **Checked in the running app:** barcode twice = one line qty 2; Item Name "Br" suggests Brown Sugar with picture, "Sugar" suggests
+  nothing; Get Weight 2.5 Kg = 320.00, Esc adds nothing; Manage Printer Setting, the system-setting question, Edit Report Format,
+  Additional Receipts Printer Manager and Add a new printer open and look right. Build 0 / 0; posting-probe on a fresh copy 1,067 PASS.
+- **NOT checked:** Copy / Clear / Reset buttons, saving an additional receipt printer on screen, printing, scale labels on screen.
+  The original's Additional Receipts manager shows one tile (View Printer) where we show Add / Edit / Delete (tutorial D377); left as is.
+  "Is Printed With Estimate" is stored but estimates do not print additional receipts.
+- **Gotchas:** offscreen renders hide DPI and Esc faults; check windows in the running app. In the driver script do not name a
+  function `Sp` (alias of Set-ItemProperty).
+- **Note:** commit `f9c004e3` ("F3: implement End Cash Register feature...") holds only bin/ and obj/ files, no source.
+- **Left over:** `SmartPOS_QA.bak` in SQL Server's DATA folder (with the F1, P1b, S1 ones).
+
 ### E-204  2026-12-28  Claude Code (Sonnet 5.6)  S1: Get Weight and weighing scale labels
 - **Original (posted messages, nothing saved, test bill cancelled; pictures `live_parity/S1/20-30`):** scanning an item that is measured at
   sale (T00001 Zespri Potato, T00003 Zespri Banana) opens **Get Weight**: Code, Name, Unit Price (red), "Enter Weight :" + unit, "Price For

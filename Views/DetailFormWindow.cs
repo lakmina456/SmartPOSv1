@@ -35,6 +35,8 @@ public sealed class DetailField(string key, string label, string value = "", Det
     /// box is ticked (For Login under "Associate Cash Register with this Login", 10_Cash_Registers/0083). "!key" greys
     /// it out while the box is ticked instead.</summary>
     public string? EnabledBy { get; init; }
+    /// <summary>The <see cref="ButtonText"/> button opens something of its own, so <see cref="EnabledBy"/> leaves it usable.</summary>
+    public bool ButtonAlwaysOn { get; init; }
 
     public bool IsChecked => Value == bool.TrueString;
     public decimal Number => decimal.TryParse(Value, NumberStyles.Number, CultureInfo.CurrentCulture, out var n) ? n : 0;
@@ -219,12 +221,14 @@ public sealed class DetailFormWindow : DialogBase
             }
             if (field.Suffix.Length > 0)
                 line.Children.Add(new TextBlock { Text = field.Suffix, Margin = new Thickness(4, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center });
+            Button? ownButton = null;
             if (field.ButtonText is { } buttonText)
             {
                 var b = new Button { Content = buttonText, Height = 20, MinWidth = 50, Margin = new Thickness(4, 0, 0, 0), IsEnabled = !_readOnly };
                 b.SetResourceReference(StyleProperty, "WinButton");
                 b.Click += (_, _) => field.ButtonAction?.Invoke(this);
                 line.Children.Add(b);
+                if (field.ButtonAlwaysOn) ownButton = b;
             }
             if (field.EnabledBy is { } gateKey)
             {
@@ -233,9 +237,12 @@ public sealed class DetailFormWindow : DialogBase
                 var key = invert ? gateKey[1..] : gateKey;
                 if (_fields.FirstOrDefault(f => f.Key == key) is { } owner && _editors[owner] is CheckBox gate)
                 {
-                    line.IsEnabled = (gate.IsChecked == true) != invert;
-                    gate.Checked += (_, _) => line.IsEnabled = !invert;
-                    gate.Unchecked += (_, _) => line.IsEnabled = invert;
+                    var gated = line.Children.OfType<UIElement>().Where(c => c != ownButton).ToList();
+                    void Gate(bool on) { foreach (var child in gated) child.IsEnabled = on && (child is not Control { Tag: false }); }
+                    foreach (var child in gated.OfType<Control>().Where(c => !c.IsEnabled)) child.Tag = false; // stays off (read only)
+                    Gate((gate.IsChecked == true) != invert);
+                    gate.Checked += (_, _) => Gate(!invert);
+                    gate.Unchecked += (_, _) => Gate(invert);
                 }
             }
             Grid.SetRow(line, row);

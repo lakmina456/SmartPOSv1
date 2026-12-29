@@ -214,7 +214,8 @@ public sealed class BillingViewModel : ObservableObject
     public decimal InvoiceDiscountAmount => _invoiceDiscount?.AmountFor(LinesTotal) ?? 0;
     public decimal Total => LinesTotal - InvoiceDiscountAmount;
     public decimal DiscountTotal => Lines.Sum(l => l.Discount) + InvoiceDiscountAmount;
-    public decimal QuantityTotal => Lines.Sum(l => l.Quantity);
+    /// <summary>A line measured at the time of sale counts as 1, whatever its weight (live original, live_parity/S1/27, 29).</summary>
+    public decimal QuantityTotal => Lines.Sum(l => l.Product.Flags.HasFlag(ItemFlags.MeasuredAtSale) ? 1 : l.Quantity);
 
     /// <summary>
     /// Customer box text. Typing a registered customer's name, code or mobile number picks that customer

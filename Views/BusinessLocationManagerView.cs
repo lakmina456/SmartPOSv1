@@ -79,8 +79,12 @@ public sealed class BusinessLocationManagerView : RecordManagerView
 
     private string? PickPrinterSetting(BusinessLocation? location, string current)
     {
+        var before = location?.PrinterSettingId;
         var picker = new PrinterSettingWindow(Store, location, current) { Owner = Front };
-        return picker.ShowDialog() == true ? picker.SelectedName : null;
+        if (picker.ShowDialog() == true) return picker.SelectedName;
+        // "Yes, create a new setting" has already given the location that setting, so the form must show it even after
+        // Cancel; otherwise Update would put the old one back.
+        return location is not null && location.PrinterSettingId != before ? Store.PrinterSettingOf(location)?.Name : null;
     }
 
     /// <summary>"Invoice Printer Settings" (D603): Edit Report Format of the Sales Invoice in the location's Printer Setting.</summary>
@@ -173,7 +177,7 @@ public sealed class BusinessLocationManagerView : RecordManagerView
                     { BoxWidth = 116, EnabledBy = "second", Pick = current => PickInvoiceFormat(current) },
                 new DetailField("secondCount", "Number of second receipts to print", (l?.SecondReceiptCount ?? 1).ToString(), DetailKind.Number)
                 {
-                    BoxWidth = 36, EnabledBy = "second", ButtonText = "Additional Receipt Printers",
+                    BoxWidth = 36, EnabledBy = "second", ButtonText = "Additional Receipt Printers", ButtonAlwaysOn = true,
                     ButtonAction = f => new AdditionalReceiptManagerWindow(Store) { Owner = f }.ShowDialog(),
                 }),
             new("Move Stock Setting", 1,
@@ -205,7 +209,7 @@ public sealed class BusinessLocationManagerView : RecordManagerView
             var count = f["secondCount"].Number;
             if (count < 1 || count != Math.Floor(count)) return "Number of second receipts to print must be a whole number, 1 or more.";
             return null;
-        }, acceptText: isNew ? "Create (F8)" : "Save (F8)", width: 839, height: 794, extraButtons:
+        }, acceptText: isNew ? "Create (F8)" : "Update (F8)", width: 839, height: 794, extraButtons:
         [
             ("Attachments", f => MessageWindow.ShowInfo(f, "Attachments", "Attachments is not built yet.")),
         ]) { Owner = Owner };
