@@ -323,6 +323,12 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 ## Entries (newest first)
 
+### E-212  2026-12-29  Claude Code (Sonnet 5.6)  Behaviour checks on the original with saves (owner approved; no SmartPOS code change)
+- **Answered:** item and invoice offers add up (Q23); preference weightage is unique; reorder quantity = maximum - stock (Q11).
+  Details and the data left behind in `QUESTIONS_FOR_ORIGINAL.md`, last section.
+- **For S6 / S10:** SmartPOS has not been checked against these three rules.
+- **NOT done:** pending GRN edit (Q9) and auto batch pick (Q16): New GRN took no item from posted messages; real mouse not approved.
+
 ### E-211  2026-12-29  Claude Code (Sonnet 5.6)  Capture pass on the original (no saves, no code change)
 - **Done:** exported from HDPOSsmartV3 (SELECT only) the account lines, stock moves, stored rules, object fields and the 875 report
   definitions; screenshotted the Add Offer form of all seven offer types. Folder `live_parity/CAPTURE_1229`; answers in

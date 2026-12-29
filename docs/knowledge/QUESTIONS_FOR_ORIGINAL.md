@@ -256,5 +256,18 @@ trial's sample shop, so these are records made by it, not by a new run.
 - **Offers (S6):** the fields of all seven offer types are in `object_fields.txt` and each Add form is captured. Which of two offers wins (Q23) is still open.
 - **Reports (S14):** the columns, grouping and parameters of all 875 report definitions are in `report_definitions.txt`.
 - **Close Database (S18): NOT answered.** `tbl_OM_Objects.YearEndAction` is empty for every object.
-- Still needing a save in the original: Q9, Q11, Q15, Q16, Q23.
+- Q15 was already answered above, as was Q23 for two item offers.
+
+## Saves made 2026-12-29 (owner approved). Pictures in `live_parity\CAPTURE_1229\saves\`
+
+- **Q23 item offer + invoice offer: ANSWERED.** They add up. Amul Slim milk 65.00 with a 5.00 item offer and a 10.00 offer on bills
+  of 30 or more: line shows 60.00, Total 50.00, Discount Amount 15.00; the panel lists both (`12_both_offers.png`). The bill was cancelled.
+- **Offer preference weightage must be unique:** saving a second offer with a used number is refused: "This Preference Weightage
+  is already exist." (`07_after_save.png`).
+- **Q11 reorder quantity: ANSWERED (observed).** Stock 40, minimum 45, maximum 60: the item is listed under "Show only items to be
+  reordered" for that warehouse (not under All Warehouses, total 49), and Generate PO for Selected Item proposes **20** = maximum -
+  stock (`29_po.png`). The PO was not saved. The Assign ReOrder Quantity form saves a maximum **or** a fixed reorder quantity, never both.
+- **Q9 pending GRN and Q16 auto batch: still open.** New GRN did not accept an item from posted input. No item has auto batch (0 of 77).
+- **Left in the original:** offers "QA Offer C bill 10 off 30" and "QA Offer D milk 5 off" (inactive). T00072 reorder values are now
+  minimum 10, reorder 50, maximum 0 (before: 10 / 50 / 30).
 
