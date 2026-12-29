@@ -49,6 +49,8 @@ public sealed class PayNowViewModel : ObservableObject
         Payment.Customer = billing.CustomerInfo;
         Payment.GiftCardLookup = number => _store.CheckGiftCard(number) is var c ? (c.Ok, c.Message, c.Balance) : default;
         Payment.AvailableCredit = AvailableCreditLimit;
+        Payment.CollectCommission = store.Settings.CollectCommission;
+        Payment.CardCommissionText = store.Settings.Get("inv.card_commission", "0");
         if (billing.Editing is { } original)
         {
             _note = original.Note;

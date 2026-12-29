@@ -223,7 +223,10 @@ public sealed partial class StoreData
         list.Debit(Discount(shop), invoice.DiscountTotal, type, debited);
 
         foreach (var tender in atCounter)
+        {
             list.Debit(TenderAccount(tender, customer, shop), tender.Amount, tender.Mode, debited + CardOrCheque(tender), register, tender);
+            PostCommission(list, tender, TenderAccount(tender, customer, shop), shop, invoice.Number);
+        }
         list.Debit(customer, invoice.Total - atCounter.Sum(p => p.Amount), "Credit", debited);
         foreach (var later in own[true])
         {
@@ -231,6 +234,23 @@ public sealed partial class StoreData
             list.Debit(customer, -later.Amount, "Cash", credited, register, at: later.Date);
         }
         return list;
+    }
+
+    /// <summary>
+    /// Card and food coupon commission (live original, Q24): the company keeps it, so it is an expense taken out of the
+    /// tender's account. When the customer paid it on top, it also comes into that account as income. <paramref name="sign"/>
+    /// -1 reverses it.
+    /// </summary>
+    private static void PostCommission(EntryList list, InvoicePayment tender, FaAccount account, string shop, string number, int sign = 1, DateTime? at = null)
+    {
+        if (tender.CommissionAmount <= 0 || tender.Mode is not ("Card" or "Food Coupon")) return;
+        var (amount, code) = (sign * tender.CommissionAmount, tender.Mode == "Card" ? "Cc" : "Fc");
+        var note = $"{tender.Mode} commission on the Invoice Reference Number.{number}";
+        list.Debit(ShopAccount($"{code}CommissionExpense", "Direct Expenses", shop, profitAndLoss: true), amount, tender.Mode, "Debited " + note, at: at);
+        list.Debit(account, -amount, tender.Mode, "Credited " + note, at: at);
+        if (!tender.CommissionCollected) return;
+        list.Debit(account, amount, tender.Mode, "Debited " + note, at: at);
+        list.Debit(ShopAccount($"{code}CommissionCollection", "Indirect Incomes", shop, profitAndLoss: true), -amount, tender.Mode, "Credited " + note, at: at);
     }
 
     private static string CardOrCheque(InvoicePayment tender) => tender.Mode switch

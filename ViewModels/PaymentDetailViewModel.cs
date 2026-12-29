@@ -142,6 +142,14 @@ public sealed class PaymentDetailViewModel : ObservableObject
     public string CardCommissionText { get => _cardCommissionText; set => SetText(ref _cardCommissionText, value); }
     public decimal CardCommission => Commission(Amount(_cardAmountText), _cardCommissionText);
 
+    /// <summary>
+    /// Invoice Settings > "Collect Credit Card and Food Coupon Commission Expense From Customer": the customer pays the
+    /// commission on top, so only the amount less commission counts towards the bill (live original, Q24). Set by Pay Now.
+    /// </summary>
+    public bool CollectCommission { get; set; }
+    public decimal CardNet => Amount(_cardAmountText) - (CollectCommission ? CardCommission : 0);
+    public decimal FoodCouponNet => Amount(_foodCouponText) - (CollectCommission ? FoodCouponCommission : 0);
+
     // ---- Cheque ----
     public string ChequeAmountText { get => _chequeAmountText; set => SetText(ref _chequeAmountText, value); }
     public string ChequeNumber { get => _chequeNumber; set => SetProperty(ref _chequeNumber, value); }
@@ -221,8 +229,8 @@ public sealed class PaymentDetailViewModel : ObservableObject
 
     /// <summary>Money taken in: every tender except Discount and Approved Pending.</summary>
     public decimal TotalReceived =>
-        Amount(_cashText) + Amount(_cardAmountText) + Amount(_chequeAmountText) + Amount(_storeCreditText) + Amount(_advanceText) +
-        GiftCardTotal + Amount(_bankTransferAmountText) + Amount(_foodCouponText) +
+        Amount(_cashText) + CardNet + Amount(_chequeAmountText) + Amount(_storeCreditText) + Amount(_advanceText) +
+        GiftCardTotal + Amount(_bankTransferAmountText) + FoodCouponNet +
         _salesReturnAmount + _exchangeAmount + Amount(_financialAccountAmountText);
 
     public decimal Discount => Amount(_discountText);
@@ -248,7 +256,8 @@ public sealed class PaymentDetailViewModel : ObservableObject
             if (!TryParse(text, out var value)) return $"Enter a valid amount for {name}.";
             if (value < 0) return $"{name} cannot be less than 0.";
         }
-        if (!TryParse(_cardCommissionText, out _) || !TryParse(_foodCouponCommissionText, out _))
+        if (!TryParse(_cardCommissionText, out var cardPct) || !TryParse(_foodCouponCommissionText, out var couponPct)
+            || cardPct is < 0 or >= 100 || couponPct is < 0 or >= 100)
             return "Enter a valid commission percent.";
         if (GiftCards.Any(g => g.UsedAmount < 0)) return "Gift card used amount cannot be less than 0.";
         if (GiftCards.Any(g => g.UsedAmount > 0 && g.Number.Trim().Length == 0)) return "Enter the gift card number.";
@@ -290,8 +299,10 @@ public sealed class PaymentDetailViewModel : ObservableObject
         }
 
         Add(Amount(_cashText), new InvoicePayment(at, Amount(_cashText), "Cash"));
-        Add(Amount(_cardAmountText), new InvoicePayment(at, Amount(_cardAmountText), "Card")
+        Add(CardNet, new InvoicePayment(at, CardNet, "Card")
         {
+            CommissionAmount = CardCommission,
+            CommissionCollected = CollectCommission,
             CardHolderName = _cardHolderName.Trim(),
             BankName = _cardBankName.Trim(),
             ApprovalNumber = _cardApprovalNumber.Trim(),
@@ -312,7 +323,11 @@ public sealed class PaymentDetailViewModel : ObservableObject
             ApprovalNumber = _bankTransferApproval.Trim(),
             Narration = _bankAccount.Trim().Length > 0 ? $"To account {_bankAccount.Trim()}" : "",
         });
-        Add(Amount(_foodCouponText), new InvoicePayment(at, Amount(_foodCouponText), "Food Coupon"));
+        Add(FoodCouponNet, new InvoicePayment(at, FoodCouponNet, "Food Coupon")
+        {
+            CommissionAmount = FoodCouponCommission,
+            CommissionCollected = CollectCommission,
+        });
         Add(_salesReturnAmount, new InvoicePayment(at, _salesReturnAmount, "Sales Return"));
         Add(_exchangeAmount, new InvoicePayment(at, _exchangeAmount, "Exchange"));
         Add(Amount(_financialAccountAmountText), new InvoicePayment(at, Amount(_financialAccountAmountText), "Financial Account")
@@ -390,9 +405,9 @@ public sealed class PaymentDetailViewModel : ObservableObject
     {
         (string Mode, decimal Amount)[] all =
         [
-            ("Cash", Amount(_cashText)), ("Card", Amount(_cardAmountText)), ("Cheque", Amount(_chequeAmountText)),
+            ("Cash", Amount(_cashText)), ("Card", CardNet), ("Cheque", Amount(_chequeAmountText)),
             ("Store Credit", Amount(_storeCreditText)), ("Advance", Amount(_advanceText)), ("Approved Pending", ApprovedPending),
-            ("Gift Card", GiftCardTotal), ("Bank Transfer", Amount(_bankTransferAmountText)), ("Food Coupon", Amount(_foodCouponText)),
+            ("Gift Card", GiftCardTotal), ("Bank Transfer", Amount(_bankTransferAmountText)), ("Food Coupon", FoodCouponNet),
             ("Sales Return", _salesReturnAmount), ("Exchange", _exchangeAmount),
             ("Financial Account", Amount(_financialAccountAmountText)),
             ("Discount", Discount),
@@ -424,7 +439,7 @@ public sealed class PaymentDetailViewModel : ObservableObject
         foreach (var name in new[]
                  {
                      nameof(TotalReceived), nameof(PendingAmount), nameof(ReturnableBalance), nameof(TotalCommission),
-                     nameof(TenderLines), nameof(CardCommission), nameof(FoodCouponCommission), nameof(GiftCardTotal),
+                     nameof(TenderLines), nameof(CardNet), nameof(FoodCouponNet), nameof(CardCommission), nameof(FoodCouponCommission), nameof(GiftCardTotal),
                      nameof(IsActive), nameof(Discount), nameof(ApprovedPending),
                  })
             OnPropertyChanged(name);

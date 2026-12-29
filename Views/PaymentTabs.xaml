@@ -5,6 +5,7 @@
     <!-- Payment Detail tabs shared by Pay Now (05_Test_Sale_Workflow/0034-0044) and Receive Payment (04_Receive_Payment/0014).
          DataContext = PaymentDetailViewModel. The owner sets Tabs to the tab keys in its own order. -->
     <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="PayVis"/>
         <Style x:Key="AmtBox" TargetType="TextBox" BasedOn="{StaticResource FormBox}">
             <Setter Property="Width" Value="190"/>
             <Setter Property="TextAlignment" Value="Right"/>
@@ -81,12 +82,12 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="24"/>
-                    <RowDefinition Height="24"/>
-                    <RowDefinition Height="24"/>
-                    <RowDefinition Height="24"/>
-                    <RowDefinition Height="24"/>
-                    <RowDefinition Height="24"/>
+                    <RowDefinition Height="22"/>
+                    <RowDefinition Height="22"/>
+                    <RowDefinition Height="22"/>
+                    <RowDefinition Height="22"/>
+                    <RowDefinition Height="22"/>
+                    <RowDefinition Height="22"/>
                 </Grid.RowDefinitions>
                 <TextBlock Text="Amount :" Style="{StaticResource TabLabel}"/>
                 <StackPanel Grid.Column="1" Orientation="Horizontal">
@@ -111,6 +112,11 @@
                     <TextBlock Text="%" VerticalAlignment="Center" Margin="4,0,24,0"/>
                     <TextBlock Text="Amount :" VerticalAlignment="Center"/>
                     <TextBlock Text="{Binding CardCommission, StringFormat=N2}" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                    <StackPanel Orientation="Horizontal" Margin="24,0,0,0"
+                                Visibility="{Binding CollectCommission, Converter={StaticResource PayVis}}">
+                        <TextBlock Text="Final Total :" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding CardNet, StringFormat=N2}" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                    </StackPanel>
                 </StackPanel>
             </Grid>
         </TabItem>
@@ -299,9 +305,14 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="44"/>
+                    <RowDefinition Height="54"/>
+                    <RowDefinition Height="28"/>
                     <RowDefinition Height="28"/>
                 </Grid.RowDefinitions>
+                <TextBlock Grid.Row="2" Text="Final Total :" Style="{StaticResource TabLabel}"
+                           Visibility="{Binding CollectCommission, Converter={StaticResource PayVis}}"/>
+                <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding FoodCouponNet, StringFormat=N2}" VerticalAlignment="Center"
+                           Visibility="{Binding CollectCommission, Converter={StaticResource PayVis}}"/>
                 <TextBlock Text="Amount Received :" Style="{StaticResource TabLabel}"/>
                 <StackPanel Grid.Column="1" Orientation="Horizontal">
                     <TextBox x:Name="FoodCouponBox" Style="{StaticResource AmtBox}" Text="{Binding FoodCouponText, UpdateSourceTrigger=PropertyChanged}"/>

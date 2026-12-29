@@ -284,14 +284,14 @@ public sealed partial class StoreData
                 register.Cash += tender.Amount;
                 return true;
             case "Card":
-                register.CardSlips.Add(new CardSlip(tender.ApprovalNumber, at, tender.Amount));
+                register.CardSlips.Add(new CardSlip(tender.ApprovalNumber, at, tender.Gross));
                 return true;
             case "Cheque":
                 register.ChequeCount++;
                 register.ChequeAmount += tender.Amount;
                 return true;
             case "Food Coupon":
-                register.FoodCouponAmount += tender.Amount;
+                register.FoodCouponAmount += tender.Gross;
                 return true;
             case "Store Credit" when customer is not null:
                 customer.StoreCredit -= tender.Amount;
@@ -860,7 +860,7 @@ public sealed partial class StoreData
                     register.ChequeAmount -= payment.Amount;
                     break;
                 case "Food Coupon":
-                    register.FoodCouponAmount -= payment.Amount;
+                    register.FoodCouponAmount -= payment.Gross;
                     break;
                 default:
                     register.Cash -= payment.Amount;

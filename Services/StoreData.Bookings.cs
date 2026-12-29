@@ -139,12 +139,14 @@ public sealed partial class StoreData
             var account = TenderAccount(tender, owed, shop);
             list.Debit(account, tender.Amount, tender.Mode, $"Debited based on {BookingDocument} {number}", register, tender, tender.Date);
             list.Credit(owed, tender.Amount, tender.Mode, $"Credited based on {BookingDocument} {number}", register);
+            PostCommission(list, tender, account, shop, number, at: tender.Date);
         }
         if (canceled)
             foreach (var tender in tenders)
             {
                 list.Debit(owed, tender.Amount, tender.Mode, $"Debited based on canceled {BookingDocument} {number}", register, at: at);
                 list.Debit(TenderAccount(tender, owed, shop), -tender.Amount, tender.Mode, $"Credited based on canceled {BookingDocument} {number}", register, at: at);
+                PostCommission(list, tender, TenderAccount(tender, owed, shop), shop, number, sign: -1, at: at);
             }
         PostAccounts(list);
     }

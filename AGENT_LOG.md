@@ -323,6 +323,21 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 ## Entries (newest first)
 
+### E-207  2026-12-29  Claude Code (Sonnet 5.6)  S2 (1): card and food coupon commission
+- **Done:** `InvoicePayment.CommissionAmount / CommissionCollected / Gross` (migration 0038). Invoice Settings "Collect Credit Card and Food
+  Coupon Commission Expense From Customer" now acts in Pay Now: on, only amount less commission counts and "Final Total" shows; off, the
+  amount counts in full. The register (card slip, food coupon, transactions) gets the gross. Ledger: Dr Cc/Fc CommissionExpense, Cr the tender
+  account; when collected also Dr the tender account, Cr Cc/Fc CommissionCollection. Cancel / delete post none and take the gross back out.
+  Bookings post the same pairs. "Default Credit Card Commission Percent" fills the card percent. Card tab rows 24 -> 22 (the Commission row
+  was cut off at 175% scaling).
+- **Checked:** build 0 / 0; posting-probe on a fresh copy 1,082 PASS, 0 FAIL (the original's figures: 149 at 2% = 2.98; 156.84 at 5% = 149.00
+  + 7.84). Pay Now on screen on a copy: card 71.58 at 5% counts 68.00; Final Total on the food coupon tab.
+- **NOT checked:** an invoice saved from the screen with commission; a booking with commission; card with the setting on in the original
+  (inferred); what Ctrl+P fills when the customer pays the commission (it fills the amount due, so the commission stays pending).
+  Receive Payment still shows commission only and does not save it (the original's receipts were not measured). Express Pay takes none.
+- **Left (S2):** multiple cards / coupons / terminals; finance agency.
+- **Left over:** `SmartPOS_S2.bak` in SQL Server's DATA folder.
+
 ### E-206  2026-12-29  Claude Code (Sonnet 5.6)  S2: commission and finance agency measured on the live original
 - **Done:** no SmartPOS code. Three test sales in the original (Hyp-I00016 to I00018), agency "QA Test Agency" added, collect-commission
   setting turned on and back off. Findings in `docs/knowledge/QUESTIONS_FOR_ORIGINAL.md` (Q24).

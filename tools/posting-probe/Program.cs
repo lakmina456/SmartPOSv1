@@ -7,6 +7,7 @@ using Microsoft.Data.SqlClient;
 using SmartPOSv1.Infrastructure.Data;
 using SmartPOSv1.Models;
 using SmartPOSv1.Services;
+using SmartPOSv1.ViewModels;
 
 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 var saved = ConnectionConfigStore.Load();
@@ -971,6 +972,45 @@ var reread = Load().Invoices.Single(i => i.Number == charged.Number);
 Check("Charges: kept after a restart", reread.Charges == charges && reread.Total == charged.Total && reread.NetUnitPrice(0) == charged.NetUnitPrice(0));
 MatchesRestart("Sale with charges", store);
 MustRollBack("Sale with charges", store, "AccountEntries", () => Charged(charges));
+// S2: s2Card and food s2Coupon commission, with the figures measured on the original (QUESTIONS_FOR_ORIGINAL Q24).
+{
+    PaymentDetailViewModel S2Pay(bool collect, Action<PaymentDetailViewModel> fill)
+    {
+        var pay = new PaymentDetailViewModel { Payable = 149, CollectCommission = collect };
+        fill(pay);
+        return pay;
+    }
+    var s2Off = S2Pay(false, v => { v.CardAmountText = "149"; v.CardCommissionText = "2"; });
+    Check("Commission off: the card amount counts in full, 2.98 is the expense",
+        s2Off.PendingAmount == 0 && s2Off.CardCommission == 2.98m && s2Off.BuildTenders(DateTime.Now).Single() is { Amount: 149, CommissionAmount: 2.98m, CommissionCollected: false, Gross: 149 });
+    var shortPay = S2Pay(true, v => { v.FoodCouponText = "149"; v.FoodCouponCommissionText = "5"; });
+    Check("Commission on: a 149.00 coupon at 5% counts 141.55 and leaves 7.45 pending", shortPay.FoodCouponNet == 141.55m && shortPay.PendingAmount == 7.45m);
+    var s2Full = S2Pay(true, v => { v.FoodCouponText = "156.84"; v.FoodCouponCommissionText = "5"; });
+    Check("Commission on: 156.84 counts 149.00 with 7.84 commission",
+        s2Full.PendingAmount == 0 && s2Full.BuildTenders(DateTime.Now).Single() is { Amount: 149, CommissionAmount: 7.84m, Gross: 156.84m });
+    Check("Commission: a percent of 100 or more is refused", S2Pay(false, v => { v.CardAmountText = "149"; v.CardCommissionText = "100"; }).Validate() is not null);
+
+    var s2Due = Bill().Sum(l => l.LineTotal);
+    s2Due += store.RoundOffFor(s2Due);
+    SavedInvoice Sold(InvoicePayment t) => store.SavePaidInvoice(InvoiceNo(), Bill(), 0, "", drawer, DateTime.Now, "", [t], 0, false, "", true);
+    decimal Net(SavedInvoice i, string account) => store.FaPostings().Where(e => e.DocumentNumber == i.Number && e.AccountName.StartsWith(account)).Sum(e => e.DebitAmount - e.CreditAmount);
+    var (slips, coupons) = (drawer.CardAmount, drawer.FoodCouponAmount);
+    var s2Card = Sold(new InvoicePayment(DateTime.Now, s2Due, "Card") { ApprovalNumber = "S2-CARD", CommissionAmount = 3 });
+    Check("Commission off: card account keeps the sale less the commission, expense booked, nothing collected",
+        Net(s2Card, "Credit Card A/c") == s2Due - 3 && Net(s2Card, "CcCommissionExpense") == 3 && Net(s2Card, "CcCommissionCollection") == 0, Entries(s2Card.Number));
+    var s2Coupon = Sold(new InvoicePayment(DateTime.Now, s2Due, "Food Coupon") { CommissionAmount = 7.84m, CommissionCollected = true });
+    Check("Commission on: coupon account keeps the sale, expense and collection both booked",
+        Net(s2Coupon, "Food Coupon A/c") == s2Due && Net(s2Coupon, "FcCommissionExpense") == 7.84m && Net(s2Coupon, "FcCommissionCollection") == -7.84m, Entries(s2Coupon.Number));
+    Check("Commission: the register gets what the customer handed over", drawer.CardAmount == slips + s2Due && drawer.FoodCouponAmount == coupons + s2Due + 7.84m);
+    Check("Commission: kept after a restart", Load().Invoices.Single(i => i.Number == s2Coupon.Number).Payments.Single() is { CommissionAmount: 7.84m, CommissionCollected: true });
+    MatchesRestart("Sale with commission", store);
+    store.CancelInvoice(s2Coupon);
+    Check("Commission: a cancel takes the gross back out of the register and posts no commission",
+        drawer.FoodCouponAmount == coupons && Net(s2Coupon, "FcCommissionExpense") == 0, Entries(s2Coupon.Number));
+    MatchesRestart("Cancel with commission", store);
+    store.CancelInvoice(s2Card); // gives the stock back to the checks that follow
+}
+
 var bills = store.Invoices.Count;
 var chargeError = "";
 try { Charged(new SalesCharges(-1, 0, "", 0)); }

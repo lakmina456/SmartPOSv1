@@ -336,12 +336,12 @@ public sealed partial class StoreData
             foreach (var p in invoice.Payments.Where(p => p.InRegister))
             {
                 var type = p.ReceiptNumber.Length > 0 ? "Receive Payment" : p.Narration.Length > 0 ? "Receive Payment" : "Sales";
-                list.Add(new(p.Date, type, CurrencyOf(p.Mode), SubTypeOf(p), p.Amount, 0,
+                list.Add(new(p.Date, type, CurrencyOf(p.Mode), SubTypeOf(p), p.Gross, 0,
                     $"{type} {invoice.Number}", p.ReceiptNumber.Length > 0 ? p.ReceiptNumber : invoice.Number));
             }
             if (invoice.CanceledAt is { } at)
                 foreach (var p in invoice.Payments.Where(p => p.InRegister))
-                    list.Add(new(at, "Sales Cancel", CurrencyOf(p.Mode), SubTypeOf(p), 0, p.Amount,
+                    list.Add(new(at, "Sales Cancel", CurrencyOf(p.Mode), SubTypeOf(p), 0, p.Gross,
                         $"Sales invoice {invoice.Number} canceled", invoice.Number));
         }
         foreach (var r in Returns.Where(r => r.IsCashRefund && r.CashRegister == register.Name))

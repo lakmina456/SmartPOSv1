@@ -104,6 +104,15 @@ public sealed record InvoicePayment(DateTime Date, decimal Amount, string Mode)
     public string ApprovalNumber { get; init; } = "";
     public string ReceiptNumber { get; init; } = "";
 
+    /// <summary>What the card or food coupon company keeps of this payment.</summary>
+    public decimal CommissionAmount { get; init; }
+
+    /// <summary>True when the customer paid the commission on top, so <see cref="Amount"/> is what is left after it.</summary>
+    public bool CommissionCollected { get; init; }
+
+    /// <summary>What was taken from the customer: the card slip or coupon value that goes into the cash register.</summary>
+    public decimal Gross => CommissionCollected ? Amount + CommissionAmount : Amount;
+
     /// <summary>True when the money went into a cash register this session (taken out again on cancel or delete).</summary>
     public bool InRegister { get; init; }
 }
