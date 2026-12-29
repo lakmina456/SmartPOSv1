@@ -323,6 +323,13 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 ## Entries (newest first)
 
+### E-211  2026-12-29  Claude Code (Sonnet 5.6)  Capture pass on the original (no saves, no code change)
+- **Done:** exported from HDPOSsmartV3 (SELECT only) the account lines, stock moves, stored rules, object fields and the 875 report
+  definitions; screenshotted the Add Offer form of all seven offer types. Folder `live_parity/CAPTURE_1229`; answers in
+  `docs/knowledge/QUESTIONS_FOR_ORIGINAL.md` (last section). SmartPOS sales and purchase return postings match those records (read in code).
+- **The original:** started by the agent, posted messages only, one Edit Offer window opened and cancelled, closed again.
+- **NOT checked:** anything that needs a save there (Q9, Q11, Q15, Q16, Q23); return refund windows; Close Database.
+
 ### E-210  2026-12-29  Claude Code (Sonnet 5.6)  S3b: cash payout from the drawer (Open Cash Register)
 - **Done:** tool strip "Open Cash Register" opens its own window (it opened CR Sessions before): Transaction Number ...-CP00001, Date,
   Paying To (only accounts with the new "Allow Transaction from Billing Screen" tick), Cash Amount, Note + Pick Message, Save / Cancel.

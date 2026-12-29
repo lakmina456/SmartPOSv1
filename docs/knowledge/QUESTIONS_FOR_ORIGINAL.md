@@ -241,3 +241,20 @@ Setting "Collect Credit Card and Food Coupon Commission Expense From Customer" (
 - Adding an agency creates "<name> A/c" and "<name> Processing Fee Expense A/c".
 
 Left in the original's data: the three invoices, their stock and the agency "QA Test Agency". The setting was put back to off.
+
+## Capture of stored data (2026-12-29, SELECT only and screenshots, no saves)
+
+Folder: `F:\HDPOS_Files\HDPOS_Investigation\live_parity\CAPTURE_1229\` (its README lists the files). The database is the
+trial's sample shop, so these are records made by it, not by a new run.
+
+- **Q12 return sides: ANSWERED.** Sales return: Dr Sales A/c, Dr each sales tax account; Cr Petty Cash (refund), Cr Discount A/c.
+  Purchase return: Dr supplier; Cr Purchase A/c, Cr each purchase tax account; no cash moves. SmartPOS `EntriesOf` does both the same way.
+- **Q13 / Q6 numbers: ANSWERED in part.** Every document number is prefix + 5 digits without a year (Hyp-I00001, -SR, -PR, -R, -RP,
+  -SP, -CP, -JV ...). One location only, so numbering across two locations is not seen.
+- **Q10 tax index: ANSWERED in part.** Stored elements: Z = MRP, Y = Basic Price Before Discount, A = Basic Price After Discount, then B, C
+  as tax elements on A. The arithmetic with Z or Y as base is not seen.
+- **Offers (S6):** the fields of all seven offer types are in `object_fields.txt` and each Add form is captured. Which of two offers wins (Q23) is still open.
+- **Reports (S14):** the columns, grouping and parameters of all 875 report definitions are in `report_definitions.txt`.
+- **Close Database (S18): NOT answered.** `tbl_OM_Objects.YearEndAction` is empty for every object.
+- Still needing a save in the original: Q9, Q11, Q15, Q16, Q23.
+
