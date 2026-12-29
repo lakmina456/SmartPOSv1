@@ -684,10 +684,27 @@ public sealed class FinancialTransactionsView : RecordManagerView
                 new DetailField("dr", "Debit Account", "", DetailKind.Combo) { Options = accounts, Required = true, BoxWidth = 240 },
                 new DetailField("cr", "Credit Account", "", DetailKind.Combo) { Options = accounts, Required = true, BoxWidth = 240 },
                 new DetailField("amount", "Amount", "", DetailKind.Number) { Required = true },
-                new DetailField("note", "Narration Text", "", DetailKind.Multiline) { BoxWidth = 300 }),
+                new DetailField("note", "Narration Text", "", DetailKind.Multiline) { BoxWidth = 300 },
+                // Crediting petty cash pays out of a drawer, so it asks which one (live original, Q17).
+                new DetailField("register", "Cash Register", Register?.Name ?? "", DetailKind.Combo)
+                    { Options = Store.Locations.SelectMany(l => l.Registers).Where(r => r.IsInUse).Select(r => r.Name).ToList(), BoxWidth = 240 }),
         ], validate: f => f.Text("dr") == f.Text("cr") ? "Debit Account and Credit Account must differ."
-            : f["amount"].Number <= 0 ? "Amount must be more than zero." : null) { Owner = Owner };
+            : f["amount"].Number <= 0 ? "Amount must be more than zero."
+            : StoreData.IsPettyCash(f.Text("cr")) && Store.FindRegister(f.Text("register"))?.Location.ShopName is var shop
+                && (shop is null || !f.Text("cr").EndsWith($"({shop})", StringComparison.Ordinal))
+                ? "Select a Cash Register of the shop whose petty cash pays." : null) { Owner = Owner };
         if (form.ShowDialog() != true) return;
+        if (StoreData.IsPettyCash(form.Text("cr")))
+        {
+            try
+            {
+                Store.SaveCashPayment(Store.FindRegister(form.Text("register"))!, form.Text("dr"), form["amount"].Number, form.Text("note"),
+                    (form["date"].Date ?? DateTime.Today).Add(DateTime.Now.TimeOfDay));
+            }
+            catch (InvalidOperationException ex) { MessageWindow.ShowWarning(Owner, "Add Journal Entry", ex.Message); }
+            Reload();
+            return;
+        }
         var number = Store.NextNumber("fa_manual", "JV");
         var date = (form["date"].Date ?? DateTime.Today).Add(DateTime.Now.TimeOfDay);
         var amount = form["amount"].Number;
@@ -703,6 +720,14 @@ public sealed class FinancialTransactionsView : RecordManagerView
     protected override void Delete(object row)
     {
         var p = (FaPosting)row;
+        if (p.TransactionType == StoreData.CashPaymentType)
+        {
+            if (!MessageWindow.Confirm(Owner, Title, $"Delete cash payment {p.DocumentNumber}? The money goes back into {p.CashRegister}.")) return;
+            try { Store.DeleteCashPayment(p.DocumentNumber); }
+            catch (InvalidOperationException ex) { MessageWindow.ShowWarning(Owner, Title, ex.Message); }
+            Reload();
+            return;
+        }
         if (p.TransactionType != "JOURNAL")
         {
             MessageWindow.ShowWarning(Owner, "Error", $"This transaction was posted by {p.DocumentNumber}; it changes only with that document.");

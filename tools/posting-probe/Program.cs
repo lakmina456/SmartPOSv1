@@ -1082,6 +1082,33 @@ MustRollBack("Sale with charges", store, "AccountEntries", () => Charged(charges
     MatchesRestart("Cancel with two cards", store);
 }
 
+// S3b: Open Cash Register, a cash payment out of the drawer (live original, Q22).
+{
+    store.AddRow("financial_accounts", ("AccountName", "Probe Expense"), ("AccountGroup", "Indirect Expenses"), ("AccountType", "Profit And Loss"), ("AllowFromBilling", true));
+    store.PersistTables("financial_accounts");
+    Check("Cash payment: only accounts ticked for the billing screen are offered",
+        store.BillingPayoutAccounts().Contains("Probe Expense") && store.BillingPayoutAccounts().All(a => a == "Probe Expense"));
+    string PayRefused(Action act) { try { act(); return ""; } catch (InvalidOperationException ex) { return ex.Message; } }
+    var s3bCash = drawer.Cash;
+    Check("Cash payment: more than the drawer holds, a zero amount and an unknown account are refused",
+        PayRefused(() => store.SaveCashPayment(drawer, "Probe Expense", drawer.Cash + 1, "", DateTime.Now)).Length > 0
+        && PayRefused(() => store.SaveCashPayment(drawer, "Probe Expense", 0, "", DateTime.Now)).Length > 0
+        && PayRefused(() => store.SaveCashPayment(drawer, "No Such Account", 5, "", DateTime.Now)).Length > 0 && drawer.Cash == s3bCash);
+    var cp = store.SaveCashPayment(drawer, "Probe Expense", 250, "Internet bill", DateTime.Now);
+    decimal Paid(StoreData s, string account) => s.FaPostings().Where(e => e.DocumentNumber == cp && e.AccountName.StartsWith(account)).Sum(e => e.DebitAmount - e.CreditAmount);
+    Check("Cash payment: CP number, drawer down 250, expense debited, petty cash credited, listed for the register",
+        cp.Contains("-CP") && drawer.Cash == s3bCash - 250 && Paid(store, "Probe Expense") == 250 && Paid(store, "Petty Cash A/c") == -250
+        && store.RegisterTransactions(drawer).Any(t => t.DocumentNumber == cp && t.Debit == 250 && t.Type == "Cash Payment"), cp);
+    var s3bLoaded = Load();
+    Check("Cash payment: kept after a restart", Paid(s3bLoaded, "Probe Expense") == 250 && s3bLoaded.FindRegister(drawer.Name)!.Cash == drawer.Cash
+        && s3bLoaded.PeekCashPaymentNumber(drawer.Location) == store.PeekCashPaymentNumber(drawer.Location));
+    MatchesRestart("Cash payment", store);
+    MustRollBack("Cash payment", store, "SetUpTableRows", () => store.SaveCashPayment(store.FindRegister(drawer.Name)!, "Probe Expense", 5, "", DateTime.Now));
+    store.DeleteCashPayment(cp);
+    Check("Cash payment: delete puts the cash back and removes the entries", store.FindRegister(drawer.Name)!.Cash == s3bCash && !store.FaPostings().Any(e => e.DocumentNumber == cp));
+    MatchesRestart("Cash payment deleted", store);
+}
+
 var bills = store.Invoices.Count;
 var chargeError = "";
 try { Charged(new SalesCharges(-1, 0, "", 0)); }

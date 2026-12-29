@@ -356,6 +356,10 @@ public sealed partial class StoreData
             if (t.ToRegister == register.Name)
                 list.Add(new(t.Date, "Cash Transfer", "Cash", "", t.Amount, 0, $"Cash transfer {t.Number} from {t.FromRegister}", t.Number));
         }
+        foreach (var row in Table("fa_manual").Where(r => r.Text("TransactionType") == CashPaymentType
+                     && r.Text("CashRegister") == register.Name && IsPettyCash(r.Text("AccountName"))))
+            list.Add(new(row.Date("TransactionDate") ?? DateTime.Today, CashPaymentType, "Cash", "", 0, row.Number("CreditAmount"),
+                row.Text("NarrationText"), row.Text("DocumentNumber")));
         return list.OrderBy(t => t.Date).ToList();
     }
 

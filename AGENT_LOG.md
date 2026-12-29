@@ -323,6 +323,19 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 ## Entries (newest first)
 
+### E-210  2026-12-29  Claude Code (Sonnet 5.6)  S3b: cash payout from the drawer (Open Cash Register)
+- **Done:** tool strip "Open Cash Register" opens its own window (it opened CR Sessions before): Transaction Number ...-CP00001, Date,
+  Paying To (only accounts with the new "Allow Transaction from Billing Screen" tick), Cash Amount, Note + Pick Message, Save / Cancel.
+  `Services/StoreData.Payouts.cs`: Dr the account, Cr the shop's petty cash, drawer down, in one transaction; listed in the register's
+  transactions and Financial Transactions, where delete puts the cash back. A Set-Up journal entry that credits petty cash now asks the
+  Cash Register and does the same. Refused: more than the drawer's cash. Right: "Cash Register - Cash Transfer" (none of its own).
+- **Choices not measured on the original:** no "register must be started" rule (guide D628 says so); delete returns the cash; the refusal
+  above the drawer's cash.
+- **Checked:** build 0 / 0; posting-probe on a fresh copy 1,121 PASS, 0 FAIL (acceptance: pay 250, delete, restart, rollback). On a copy
+  the button was put on the tool strip and the window opened in the running app.
+- **NOT checked:** a save from the screen; the "..." picker, Pick Message, the account tick in the Financial Account form, the journal
+  entry's Cash Register box.
+
 ### E-209  2026-12-29  Claude Code (Sonnet 5.6)  S2 (3): several cards, several food coupons, card terminals
 - **Done (from tutorials D479, D481, D483; the original was not driven for these):** General Settings "Use Multiple Types of Credit
   Cards" turns the Card tab into a list with Add / Remove ("Add Card For Payment", approval number required); "Use Multiple Types of

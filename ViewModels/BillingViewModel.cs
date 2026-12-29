@@ -1537,11 +1537,19 @@ public sealed class BillingViewModel : ObservableObject
             "stock_transfer" => Page("transfer_stock"),
             "start_register" => new RelayCommand(StartCashRegister),
             "end_register" => new RelayCommand(EndCashRegister),
-            "open_register" => Page("cr_sessions"),
+            "open_register" => new RelayCommand(OpenCashRegister),
             "add_notes" => Page("notes"),
             "add_label" => new RelayCommand(AddLabels),
             _ => NotBuiltCommand,
         };
+    }
+
+    /// <summary>Tool strip "Open Cash Register": pays an expense out of this register (tutorial D628).</summary>
+    private void OpenCashRegister()
+    {
+        if (!Allowed("Cash Register - Cash Transfer")) return;
+        if (_dialogs.ShowOpenCashRegister(_store, _register) is { } number) SetStatus($"Cash payment {number} saved.");
+        RequestEntryFocus();
     }
 
     /// <summary>Opens one Set-Up page (by module id) in a window of its own, over the bill on screen.</summary>

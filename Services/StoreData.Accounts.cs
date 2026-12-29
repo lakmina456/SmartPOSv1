@@ -28,7 +28,7 @@ public sealed partial class StoreData
     {
         var journal = Table("fa_manual").Select(row => new FaPosting(row.Text("BusinessLocation"), row.Text("TransactionType"),
             row.Text("AccountName"), row.Date("TransactionDate") ?? DateTime.Today, row.Number("CreditAmount"), row.Number("DebitAmount"),
-            row.Text("NarrationText"), row.Text("DocumentNumber")));
+            row.Text("NarrationText"), row.Text("DocumentNumber")) { CashRegister = row.Text("CashRegister") });
         return _accountEntries.Values.SelectMany(e => e).Concat(journal).OrderBy(p => p.TransactionDate).ToList();
     }
 

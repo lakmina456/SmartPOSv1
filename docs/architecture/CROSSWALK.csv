@@ -68,7 +68,7 @@ D2-067,OPEN,H_ACCOUNTS,D009,,reports/reference-docs2-extract/findings/cbatch_01.
 D2-068,OPEN,H_ACCOUNTS,D011,,reports/reference-docs2-extract/findings/cbatch_01.md,LOGIC.md §8,Models/AppSettings.cs;Views/SettingsLayouts.cs,cited
 D2-069,OPEN,H_ACCOUNTS,D022,,reports/reference-docs2-extract/findings/cbatch_01.md,LOGIC.md §8,Themes/Theme.xaml;Models/SetUpModule.cs,cited
 D2-070,OPEN,H_ACCOUNTS,D050,,reports/reference-docs2-extract/findings/cbatch_02.md,LOGIC.md §8,Models/Customer.cs;Views/SetUpListSpecs.cs,cited
-D2-071,OPEN,H_ACCOUNTS,D057,,reports/reference-docs2-extract/findings/cbatch_02.md,LOGIC.md §8,Views/SetUpListSpecs.cs;Views/GrnWindow.xaml.cs,cited
+D2-071,VERIFY,H_ACCOUNTS,D057,,reports/reference-docs2-extract/findings/cbatch_02.md,LOGIC.md §8,Views/SetUpListSpecs.cs;Views/GrnWindow.xaml.cs,cited
 D2-072,BUILT_UNPROVEN,B_PURCHASE,D068,,reports/reference-docs2-extract/findings/cbatch_03.md,LOGIC.md §5,Views/DocumentPrint.cs;Views/SetUpListSpecs.cs,cited
 D2-073,OPEN,A_MASTERS,D070,,reports/reference-docs2-extract/findings/cbatch_03.md,LOGIC.md §9,Views/EmployeeManagerView.cs;Views/DetailFormWindow.cs,cited
 D2-074,OPEN,H_ACCOUNTS,D077,,reports/reference-docs2-extract/findings/cbatch_03.md,LOGIC.md §8,Views/SetUpListSpecs.cs;Views/SupplierManagerView.cs,cited
@@ -118,7 +118,7 @@ D2-117,OPEN,G_MONEY,D519,D519,reports/reference-docs2-extract/findings/cbatch_36
 D2-118,OPEN,G_MONEY,D529,D529,reports/reference-docs2-extract/findings/cbatch_40.md,LOGIC.md §7-8,Models/SetUpModule.cs;Views/MakePaymentsView.cs,cited
 D2-119,OPEN,G_MONEY,D543,D543,reports/reference-docs2-extract/findings/cbatch_47.md,LOGIC.md §7-8,Views/ReceivePaymentWindow.xaml;Themes/Theme.xaml,cited
 D2-120,BUILT_UNPROVEN,G_MONEY,D546,D546,reports/reference-docs2-extract/findings/cbatch_48.md;reports/reference-docs2-extract/findings/cbatch_49.md,LOGIC.md §7-8,Views/SettingsDialogs.cs;Views/SettingsLayouts.cs,cited
-D2-121,OPEN,H_ACCOUNTS,D557,D557,reports/reference-docs2-extract/findings/cbatch_60.md,LOGIC.md §8,Views/SetUpPages2.cs;Views/SetUpListSpecs.cs,cited
+D2-121,VERIFY,H_ACCOUNTS,D557,D557,reports/reference-docs2-extract/findings/cbatch_60.md,LOGIC.md §8,Views/SetUpPages2.cs;Views/SetUpListSpecs.cs,cited
 D2-122,POST_RELEASE,A_MASTERS,D559,D559,reports/reference-docs2-extract/findings/cbatch_62.md,LOGIC.md §9,Models/ToolStripCatalogue.cs;MainWindow.xaml,cited
 D2-123,OPEN,OUT_OF_APP_SCOPE,D034,,reports/reference-docs2-extract/findings/parent_manuals.md,cards only,Themes/Theme.xaml;Views/SettingsDialogs.cs,cited
 D2-124,OPEN,A_MASTERS,D136,,reports/reference-docs2-extract/findings/cbatch_05.md,LOGIC.md §9,Views/CashRegisterManagerView.cs;MainWindow.xaml,cited
@@ -345,7 +345,7 @@ D2-344,OPEN,OUT_OF_APP_SCOPE,D620,D620,reports/reference-docs2-extract/findings/
 D2-345,OPEN,APPLICATION,D621,D621,reports/reference-docs2-extract/findings/cbatch_73.md,APPLICATION.md,Views/SetUpListSpecs.cs;Views/DashboardAboutWindows.cs,cited
 D2-346,OPEN,OUT_OF_APP_SCOPE,D623,D623,reports/reference-docs2-extract/findings/cbatch_73.md,cards only,Views/OnboardWindow.cs;Views/SettingsDialogs.cs,cited
 D2-347,POST_RELEASE,DB_OPS,D625,D625,reports/reference-docs2-extract/findings/cbatch_74.md;reports/reference-docs2-extract/findings/cbatch_82.md,APPLICATION.md §5,Views/SettingsLayouts.cs;Views/SettingsDialogs.cs,cited
-D2-348,OPEN,F_CASH,D628,,reports/reference-docs2-extract/findings/cbatch_74.md,LOGIC.md §7,MainWindow.xaml.cs;Models/AppSettings.cs,cited
+D2-348,BUILT_UNPROVEN,F_CASH,D628,,reports/reference-docs2-extract/findings/cbatch_74.md,LOGIC.md §7,MainWindow.xaml.cs;Models/AppSettings.cs,cited
 D2-349,OPEN,K_HIDDEN,D630,D630,reports/reference-docs2-extract/findings/cbatch_74.md,cards only,ViewModels/PaymentDetailViewModel.cs;Services/StoreData.HiddenModules.cs,cited
 D2-350,OPEN,F_CASH,D631,D631,reports/reference-docs2-extract/findings/cbatch_74.md,LOGIC.md §7,Themes/Theme.xaml;Models/SetUpModule.cs,cited
 D2-351,OPEN,E_STOCK,D632,D632,reports/reference-docs2-extract/findings/cbatch_74.md,LOGIC.md §6,Views/TransferStockView.cs;Views/SettingsDialogs.cs,cited

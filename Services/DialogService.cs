@@ -378,6 +378,13 @@ public sealed class DialogService
         return ShowModal(dialog) == true ? dialog.Weight : null;
     }
 
+    /// <summary>Open Cash Register; gives the saved cash payment's number, or null when cancelled.</summary>
+    public string? ShowOpenCashRegister(StoreData store, CashRegisterInfo register)
+    {
+        var dialog = new OpenCashRegisterWindow(store, register, () => PickDocumentNote(store, "Sales Invoice"));
+        return ShowModal(dialog) == true ? dialog.SavedNumber : null;
+    }
+
     /// <summary>Card tab "..." of Payment Gateway: a card terminal, or null when cancelled.</summary>
     public SetUpRecord? PickCardTerminal(StoreData store, Window? owner = null) => PaymentSpecs.Pick(store, PaymentSpecs.Terminals, owner ?? Owner);
 

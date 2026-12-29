@@ -11,6 +11,7 @@ One line per part of `reports/MASTER_PROMPT_BUILD.md`. Update it at the end of e
 | P1 Printing | DONE (invoice only) | P1a (log E-200) and P1b (log E-201): Printer Setting profiles, Edit Report Format, clone / copy / clear / reset, Additional Receipt Printers. Only the Sales Invoice (and its mail, PDF file and second / additional receipts) prints from the location's setting; other document types still print through their built-in slips. Ledger rows BUILT_UNPROVEN. |
 | S1 Billing items | IN PROGRESS | Has Auto Batch (E-202, build only); entry boxes checked on the live original and Item Name made prefix-only (E-203). Get Weight and scale labels built (E-204). Left: Search Code (no data in the original), scale label layout unproven, Quantity Total of weighed lines. |
 | S2 Payment | DONE (Pay Now) | Original measured (E-206, Q24). Commission (E-207), finance agency (E-208), several cards / coupons / terminals (E-209) built, checked on copies; ledger BUILT_UNPROVEN. Left for later: receipts (commission, coupon list, agency money), item level commission (locked billing screen), India in/out state tax, email, JioMoney. |
-| S3b, S4 to S14, S16 to S20 | NOT STARTED | Order is in the build prompt. |
+| S3b Cash payout | DONE | Open Cash Register built, checked on a copy (log E-210). Ledger BUILT_UNPROVEN. |
+| S4 to S14, S16 to S20 | NOT STARTED | Order is in the build prompt. |
 
-Next session: S3b (see the build prompt for the order).
+Next session: S4 (see the build prompt for the order).
