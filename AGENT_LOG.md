@@ -323,6 +323,16 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 ## Entries (newest first)
 
+### E-206  2026-12-29  Claude Code (Sonnet 5.6)  S2: commission and finance agency measured on the live original
+- **Done:** no SmartPOS code. Three test sales in the original (Hyp-I00016 to I00018), agency "QA Test Agency" added, collect-commission
+  setting turned on and back off. Findings in `docs/knowledge/QUESTIONS_FOR_ORIGINAL.md` (Q24).
+- **SmartPOS today (read in code, not run):** commission is shown but never counted or saved; `inv.card_commission_from_customer`,
+  `gen.card_types`, `gen.card_terminals`, `gen.coupon_types`, `inv.finance_agency` act on nothing; "Use Finance Agency" is greyed.
+- **Next:** build commission (amounts, payment row, two or one ledger pairs, register gets the gross amount), then multiple cards /
+  coupons / terminals, then finance agency. The owner has not yet said to start building.
+- **Gotchas:** original's Set-Up tiles and the Settings buttons need a real click (computer-use full control); everything else takes
+  posted messages. Its Pay Now tabs are clicked with `[HD]::Mouse` on the SysTabControl32.
+
 ### E-205  2026-12-29  Claude Code (Sonnet 5.6)  Proof pass of P1b and S1 in the running app
 - **Done:** ran SmartPOS on a copy of the database, driven by UI Automation and posted keys (no mouse), signed in as Admin.
   Six defects found and fixed: Get Weight did not close on Esc; its disabled OK did not look disabled (and was enabled when empty);

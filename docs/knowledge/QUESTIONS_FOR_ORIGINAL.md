@@ -219,3 +219,25 @@ strip is as it was before.
 **Still open (each needs a new save in the live database or hardware this PC lacks):** Q1 (other Windows user), Q2 step 4 and Q4
 (a second printer; the owner chose to skip Q4), Q8 bonus and band limit, Q9 pending GRN, Q16 auto batch, Q21 difference and report,
 Q23 item offer plus category or invoice offer.
+
+## S2 payment checks on the live original (2026-12-29, owner approved the saves)
+
+**Q24 Card and food coupon commission; finance agency. ANSWERED.** Pictures in `HDPOS_Investigation/live_parity/S2/`.
+Setting "Collect Credit Card and Food Coupon Commission Expense From Customer" (`CollectCommisionFromCustomer`).
+
+- **Off (card, Hyp-I00016, 149.00 at 2%):** the card amount stays 149.00; "Total Commision Expense" shows 2.98 (03).
+  Books: Dr Credit Card A/c 149.00, Cr Sales + tax; Dr CcCommissionExpense 2.98, Cr Credit Card A/c 2.98. Card slip 149.00.
+- **On (food coupon, Hyp-I00017, 5%):** the tab gains "Final Total" = amount less commission, and only that counts as paid:
+  149.00 counts 141.55 and leaves 7.45 pending (15). Entering 156.84 gives commission 7.84 and Final Total 149.00 (16).
+  Payment row: amount 149.00, commission 7.84. Cash register row: 156.84. Books: Dr Food Coupon A/c 149.00, Cr Sales + tax;
+  Dr FcCommisionExpense 7.84, Cr Food Coupon A/c 7.84; Dr Food Coupon A/c 7.84, Cr FcCommisionCollection 7.84.
+  Card with the setting on was not saved; that it works the same way is inferred (card D479).
+- **Finance agency (Hyp-I00018, cash 49 + agency 100):** Pay Now > Approved Pending > Use Finance Agency, Agency Name "...",
+  Finance Agency Pending Amount. Customer Pending Amount is greyed unless "Allow Customer Pending Also" is ticked. A customer
+  is required ("Please select a 'Customer'."). Choosing the customer inside Pay Now was refused with "You cannot select
+  different group customer."; choosing it on the billing screen before the item worked. Books: Dr Petty Cash 49.00, Dr
+  "<agency> A/c" 100.00, Cr Sales + tax; nothing on the customer. Invoice: PendingAmount 100, FinanceAgencyPendingAmount 100,
+  ReceivedAmount 149. Payment rows: Cash 49, Credit 100.
+- Adding an agency creates "<name> A/c" and "<name> Processing Fee Expense A/c".
+
+Left in the original's data: the three invoices, their stock and the agency "QA Test Agency". The setting was put back to off.
