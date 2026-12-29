@@ -199,36 +199,41 @@
 
         <!-- ===== Approved Pending (0039): finance agency fields stay disabled, as in the reference ===== -->
         <TabItem x:Name="ApprovedPendingTab" Header="Approved Pending" Tag="ApprovedPending">
-            <Grid Margin="10,6" HorizontalAlignment="Center" IsEnabled="{Binding IsActive}">
+            <Grid Margin="10,2" HorizontalAlignment="Center" IsEnabled="{Binding IsActive}">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="40"/>
+                    <RowDefinition Height="34"/>
+                    <RowDefinition Height="22"/>
+                    <RowDefinition Height="22"/>
                     <RowDefinition Height="24"/>
-                    <RowDefinition Height="24"/>
-                    <RowDefinition Height="24"/>
-                    <RowDefinition Height="40"/>
+                    <RowDefinition Height="36"/>
                 </Grid.RowDefinitions>
                 <TextBlock Text="Customer Pending Amount :" Style="{StaticResource TabLabel}"/>
-                <TextBox x:Name="ApprovedPendingBox" Grid.Column="1" Style="{StaticResource AmtBox}"
+                <TextBox x:Name="ApprovedPendingBox" Grid.Column="1" Style="{StaticResource AmtBox}" IsEnabled="{Binding CustomerPendingAllowed}"
                          Text="{Binding ApprovedPendingText, UpdateSourceTrigger=PropertyChanged}"/>
-                <ContentPresenter Grid.Column="2" Content="ApprovedPending" ContentTemplate="{StaticResource FillArrow}" Margin="0,4,0,0"/>
-                <TextBlock Grid.Row="1" Text="Use Finance Agency :" Style="{StaticResource TabLabel}"/>
-                <CheckBox Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" IsChecked="{Binding UseFinanceAgency}" IsEnabled="False"/>
-                <CheckBox Grid.Row="2" Grid.Column="1" Content="Allow Customer Pending Also" VerticalAlignment="Center" IsEnabled="False"/>
-                <TextBlock Grid.Row="3" Text="Agency Name :" Style="{StaticResource TabLabel}" Foreground="{StaticResource KeyHintBrush}"/>
-                <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal">
-                    <TextBox Style="{StaticResource WideBox}" Width="166" IsEnabled="False"/>
-                    <Button Style="{StaticResource LookupButton}" Height="20" IsEnabled="False"/>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="10,0,0,0" IsEnabled="{Binding CustomerPendingAllowed}">
+                    <Button Style="{StaticResource FillArrowButton}" Command="{Binding FillCommand}" CommandParameter="ApprovedPending"/>
+                    <TextBlock Text="Ctrl+P" Style="{StaticResource KeyHintText}" VerticalAlignment="Center" Margin="6,0,0,0"/>
                 </StackPanel>
-                <TextBlock Grid.Row="4" Text="Finance Agency Pending Amount :" Style="{StaticResource TabLabel}" Foreground="{StaticResource KeyHintBrush}"/>
-                <TextBox Grid.Row="4" Grid.Column="1" Style="{StaticResource AmtBox}" IsEnabled="False"/>
-                <StackPanel Grid.Row="4" Grid.Column="2" Margin="10,4,0,0" IsEnabled="False">
-                    <Button Style="{StaticResource FillArrowButton}"/>
-                    <TextBlock Text="Ctrl+Q" Style="{StaticResource KeyHintText}" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                <TextBlock Grid.Row="1" Text="Use Finance Agency :" Style="{StaticResource TabLabel}"/>
+                <CheckBox Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" IsChecked="{Binding UseFinanceAgency}" IsEnabled="{Binding FinanceAllowed}"/>
+                <CheckBox Grid.Row="2" Grid.Column="1" Content="Allow Customer Pending Also" VerticalAlignment="Center"
+                          IsChecked="{Binding AllowCustomerPendingAlso}" IsEnabled="{Binding UseFinanceAgency}"/>
+                <TextBlock Grid.Row="3" Text="Agency Name :" Style="{StaticResource TabLabel}"/>
+                <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal" IsEnabled="{Binding UseFinanceAgency}">
+                    <TextBox Style="{StaticResource WideBox}" Width="166" IsReadOnly="True" Text="{Binding AgencyName}"/>
+                    <Button Style="{StaticResource LookupButton}" Height="20" Command="{Binding PickAgencyCommand}"/>
+                </StackPanel>
+                <TextBlock Grid.Row="4" Text="Finance Agency Pending Amount :" Style="{StaticResource TabLabel}"/>
+                <TextBox x:Name="AgencyAmountBox" Grid.Row="4" Grid.Column="1" Style="{StaticResource AmtBox}" IsEnabled="{Binding UseFinanceAgency}"
+                         Text="{Binding AgencyAmountText, UpdateSourceTrigger=PropertyChanged}"/>
+                <StackPanel Grid.Row="4" Grid.Column="2" Orientation="Horizontal" Margin="10,0,0,0" IsEnabled="{Binding UseFinanceAgency}">
+                    <Button Style="{StaticResource FillArrowButton}" Command="{Binding FillCommand}" CommandParameter="Agency"/>
+                    <TextBlock Text="Ctrl+Q" Style="{StaticResource KeyHintText}" VerticalAlignment="Center" Margin="6,0,0,0"/>
                 </StackPanel>
             </Grid>
         </TabItem>

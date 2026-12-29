@@ -100,6 +100,11 @@ public partial class PayNowWindow : DialogBase
             else SalesExecutiveBox.Focus();
             e.Handled = true;
         }
+        else if (mods == ModifierKeys.Control && key == Key.Q)
+        {
+            if (_vm.Payment.UseFinanceAgency && _vm.Payment.FillCommand.CanExecute("Agency")) _vm.Payment.FillCommand.Execute("Agency");
+            e.Handled = true;
+        }
         else if (mods == ModifierKeys.Control && key == Key.P)
         {
             Tabs.FillCurrent();
@@ -112,5 +117,5 @@ public partial class PayNowWindow : DialogBase
             "F8 : Save Invoice\nF5 : Save & Print Invoice\nF11 : Save & Print Estimate\nF12 : Save Estimate\n" +
             "F6 : Save & Print Booking\nF7 : Save Booking\n" +
             "F4 : Save Returnable Amount as Customer Advance\nAlt+A : amount box of the open tab\n" +
-            "Ctrl+P : put the pending amount in the open tab\nAlt+C : pick customer\nAlt+S : sales executive\nEsc : Cancel");
+            "Ctrl+P : put the pending amount in the open tab\nCtrl+Q : put the pending amount on the finance agency\nAlt+C : pick customer\nAlt+S : sales executive\nEsc : Cancel");
 }

@@ -51,6 +51,9 @@ public sealed class PayNowViewModel : ObservableObject
         Payment.AvailableCredit = AvailableCreditLimit;
         Payment.CollectCommission = store.Settings.CollectCommission;
         Payment.CardCommissionText = store.Settings.Get("inv.card_commission", "0");
+        Payment.FinanceAllowed = store.Settings.UseFinanceAgency;
+        Payment.AgencyCheck = store.FinanceAgencyProblem;
+        Payment.PickAgency = current => _dialogs.PickFinanceAgency(_store, current);
         if (billing.Editing is { } original)
         {
             _note = original.Note;
@@ -125,6 +128,7 @@ public sealed class PayNowViewModel : ObservableObject
         Error = "";
         if (!CanSaveBooking) return false;
         if (!_billing.HasLines) Error = "Invoice Quantity is zero.";
+        else if (Payment.UseFinanceAgency) Error = "An advance booking cannot be taken through a finance agency.";
         else if (Payment.Validate() is { } problem) Error = problem;
         else if (Charges != SalesCharges.None) Error = "An advance booking does not keep additional charges or additional tax. Clear them first.";
         else if (SaveReturnableAsAdvance) Error = "An advance booking cannot keep the change as a customer advance.";

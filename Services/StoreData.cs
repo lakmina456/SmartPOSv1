@@ -218,6 +218,8 @@ public sealed partial class StoreData
         string holdNote, SalesCharges charges)
     {
         var known = FindCustomer(customer);
+        if (known is null && tenders.Any(t => t.Mode == FinanceAgencyMode))
+            throw new InvalidOperationException("Please select a 'Customer'.");
         var modes = tenders.Select(t => t.Mode).Distinct().ToList();
         var mode = modes.Count switch { 0 => "Credit", 1 => modes[0], _ => "Multiple" };
         var invoice = new SavedInvoice(number, savedAt, lines, invoiceDiscount, known?.Name ?? customer.Trim(), register.Name, mode)
@@ -274,6 +276,9 @@ public sealed partial class StoreData
         if (coupon is not null && FindCoupon(coupon.Number) is not null)
             RecordCouponUse(coupon.Number, invoice.Number, coupon.Discount, invoice.SavedAt);
     }
+
+    /// <summary>The tender of a finance agency's share of a bill.</summary>
+    public const string FinanceAgencyMode = "Finance Agency";
 
     /// <summary>Puts one tender where it belongs. Returns true when it went into the cash register.</summary>
     private static bool ApplyTender(CashRegisterInfo register, InvoicePayment tender, Customer? customer, DateTime at)

@@ -50,6 +50,9 @@ public sealed class PaymentDetailViewModel : ObservableObject
     private string _advanceText = "";
     private string _approvedPendingText = "";
     private bool _useFinanceAgency;
+    private bool _allowCustomerPending;
+    private string _agencyName = "";
+    private string _agencyAmountText = "";
     private GiftCardRow? _selectedGiftCard;
     private string _bankTransferAmountText = "";
     private string _bankTransferBankName = "";
@@ -69,6 +72,7 @@ public sealed class PaymentDetailViewModel : ObservableObject
     {
         FillCommand = new RelayCommand(p => Fill(p as string ?? "Cash"), _ => IsActive);
         AddGiftCardCommand = new RelayCommand(AddGiftCard, () => IsActive);
+        PickAgencyCommand = new RelayCommand(() => { if (PickAgency?.Invoke(AgencyName) is { } name) AgencyName = name; });
         RemoveGiftCardCommand = new RelayCommand(RemoveGiftCard, () => SelectedGiftCard is not null);
         GiftCards.CollectionChanged += (_, e) =>
         {
@@ -164,7 +168,44 @@ public sealed class PaymentDetailViewModel : ObservableObject
 
     // ---- Approved Pending ----
     public string ApprovedPendingText { get => _approvedPendingText; set => SetText(ref _approvedPendingText, value); }
-    public bool UseFinanceAgency { get => _useFinanceAgency; set => SetProperty(ref _useFinanceAgency, value); }
+
+    // ---- Finance agency (live original, Q24): the agency owes its share; the customer owes the rest only with "Allow
+    // Customer Pending Also". The agency's share counts as received. ----
+    /// <summary>Set by Pay Now: Invoice Settings > "Is Use Finance Agency".</summary>
+    public bool FinanceAllowed { get; set; }
+    /// <summary>Set by Pay Now: the agency picker behind "..."; gets the current name, null when cancelled.</summary>
+    public Func<string, string?>? PickAgency { get; set; }
+    /// <summary>Set by Pay Now: why this agency cannot take this amount, or null.</summary>
+    public Func<string, decimal, string?>? AgencyCheck { get; set; }
+    public bool UseFinanceAgency
+    {
+        get => _useFinanceAgency;
+        set
+        {
+            if (!SetProperty(ref _useFinanceAgency, value)) return;
+            if (value && !AllowCustomerPendingAlso) _approvedPendingText = "";
+            if (!value) { _agencyName = _agencyAmountText = ""; _allowCustomerPending = false; }
+            foreach (var name in new[] { nameof(AgencyName), nameof(AgencyAmountText), nameof(AllowCustomerPendingAlso), nameof(ApprovedPendingText), nameof(CustomerPendingAllowed) })
+                OnPropertyChanged(name);
+            Recalculate();
+        }
+    }
+    public bool AllowCustomerPendingAlso
+    {
+        get => _allowCustomerPending;
+        set
+        {
+            if (!SetProperty(ref _allowCustomerPending, value)) return;
+            if (!value && UseFinanceAgency) _approvedPendingText = "";
+            OnPropertyChanged(nameof(ApprovedPendingText));
+            OnPropertyChanged(nameof(CustomerPendingAllowed));
+            Recalculate();
+        }
+    }
+    public bool CustomerPendingAllowed => !UseFinanceAgency || AllowCustomerPendingAlso;
+    public string AgencyName { get => _agencyName; set => SetProperty(ref _agencyName, value); }
+    public string AgencyAmountText { get => _agencyAmountText; set => SetText(ref _agencyAmountText, value); }
+    public decimal AgencyAmount => UseFinanceAgency ? Amount(_agencyAmountText) : 0;
 
     // ---- Gift Card ----
     public ObservableCollection<GiftCardRow> GiftCards { get; } = [];
@@ -231,7 +272,7 @@ public sealed class PaymentDetailViewModel : ObservableObject
     public decimal TotalReceived =>
         Amount(_cashText) + CardNet + Amount(_chequeAmountText) + Amount(_storeCreditText) + Amount(_advanceText) +
         GiftCardTotal + Amount(_bankTransferAmountText) + FoodCouponNet +
-        _salesReturnAmount + _exchangeAmount + Amount(_financialAccountAmountText);
+        _salesReturnAmount + _exchangeAmount + Amount(_financialAccountAmountText) + AgencyAmount;
 
     public decimal Discount => Amount(_discountText);
     public decimal ApprovedPending => Amount(_approvedPendingText);
@@ -245,6 +286,7 @@ public sealed class PaymentDetailViewModel : ObservableObject
 
     public ICommand FillCommand { get; }
     public ICommand AddGiftCardCommand { get; }
+    public ICommand PickAgencyCommand { get; }
     public ICommand RemoveGiftCardCommand { get; }
 
     /// <summary>Checks the amounts. Returns the problem to show, or null when they can be saved.</summary>
@@ -278,6 +320,12 @@ public sealed class PaymentDetailViewModel : ObservableObject
             return $"Store Credit used cannot be more than the available {StoreCreditAvailable:N2}.";
         if (Amount(_advanceText) > AdvanceAvailable)
             return $"Advance Amount used cannot be more than the available {AdvanceAvailable:N2}.";
+        if (UseFinanceAgency)
+        {
+            if (!TryParse(_agencyAmountText, out _) || AgencyAmount <= 0) return "Enter the Finance Agency Pending Amount.";
+            if (Customer is null) return "Please select a 'Customer'.";
+            if (AgencyCheck?.Invoke(AgencyName, AgencyAmount) is { } agencyProblem) return agencyProblem;
+        }
         if (ApprovedPending > 0 && AvailableCredit is { } credit && ApprovedPending > credit)
             return $"Approved Pending cannot be more than the available credit limit {credit:N2}.";
         if (Amount(_chequeAmountText) > 0 && _chequeNumber.Trim().Length == 0) return "Enter the cheque number.";
@@ -334,6 +382,7 @@ public sealed class PaymentDetailViewModel : ObservableObject
         {
             Narration = _financialAccountName.Trim(),
         });
+        Add(AgencyAmount, new InvoicePayment(at, AgencyAmount, Services.StoreData.FinanceAgencyMode) { FinanceAgency = AgencyName.Trim() });
         Add(Discount, new InvoicePayment(at, Discount, "Discount"));
         return list;
     }
@@ -343,7 +392,8 @@ public sealed class PaymentDetailViewModel : ObservableObject
     {
         _cashText = _cardAmountText = _chequeAmountText = _storeCreditText = _advanceText = "";
         _approvedPendingText = _bankTransferAmountText = _foodCouponText = _discountText = "";
-        _financialAccountAmountText = _financialAccountName = "";
+        _financialAccountAmountText = _financialAccountName = _agencyName = _agencyAmountText = "";
+        _useFinanceAgency = _allowCustomerPending = false;
         _salesReturnAmount = _exchangeAmount = 0;
         GiftCards.Clear();
         OnPropertyChanged(string.Empty);
@@ -362,6 +412,7 @@ public sealed class PaymentDetailViewModel : ObservableObject
             "StoreCredit" => _storeCreditText,
             "Advance" => _advanceText,
             "ApprovedPending" => _approvedPendingText,
+            "Agency" => _agencyAmountText,
             "BankTransfer" => _bankTransferAmountText,
             "FoodCoupon" => _foodCouponText,
             "Discount" => _discountText,
@@ -380,6 +431,7 @@ public sealed class PaymentDetailViewModel : ObservableObject
             case "StoreCredit": StoreCreditText = text; break;
             case "Advance": AdvanceText = text; break;
             case "ApprovedPending": ApprovedPendingText = text; break;
+            case "Agency": AgencyAmountText = text; break;
             case "BankTransfer": BankTransferAmountText = text; break;
             case "FoodCoupon": FoodCouponText = text; break;
             case "Discount": DiscountText = text; break;
@@ -406,7 +458,7 @@ public sealed class PaymentDetailViewModel : ObservableObject
         (string Mode, decimal Amount)[] all =
         [
             ("Cash", Amount(_cashText)), ("Card", CardNet), ("Cheque", Amount(_chequeAmountText)),
-            ("Store Credit", Amount(_storeCreditText)), ("Advance", Amount(_advanceText)), ("Approved Pending", ApprovedPending),
+            ("Store Credit", Amount(_storeCreditText)), ("Advance", Amount(_advanceText)), ("Approved Pending", ApprovedPending + AgencyAmount),
             ("Gift Card", GiftCardTotal), ("Bank Transfer", Amount(_bankTransferAmountText)), ("Food Coupon", FoodCouponNet),
             ("Sales Return", _salesReturnAmount), ("Exchange", _exchangeAmount),
             ("Financial Account", Amount(_financialAccountAmountText)),
@@ -440,7 +492,7 @@ public sealed class PaymentDetailViewModel : ObservableObject
                  {
                      nameof(TotalReceived), nameof(PendingAmount), nameof(ReturnableBalance), nameof(TotalCommission),
                      nameof(TenderLines), nameof(CardNet), nameof(FoodCouponNet), nameof(CardCommission), nameof(FoodCouponCommission), nameof(GiftCardTotal),
-                     nameof(IsActive), nameof(Discount), nameof(ApprovedPending),
+                     nameof(IsActive), nameof(Discount), nameof(ApprovedPending), nameof(AgencyAmount),
                  })
             OnPropertyChanged(name);
         CommandManager.InvalidateRequerySuggested();

@@ -323,6 +323,19 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 ## Entries (newest first)
 
+### E-208  2026-12-29  Claude Code (Sonnet 5.6)  S2 (2): finance agency in Pay Now
+- **Done:** Pay Now > Approved Pending > Use Finance Agency works (live original, Q24): Agency Name picker, Finance Agency Pending Amount
+  (Ctrl+Q), "Allow Customer Pending Also" (else Customer Pending is greyed), customer required, "Consider Credit Limit" of the agency
+  checked against its account. The share is a payment of mode "Finance Agency" (migration 0039, `InvoicePayments.FinanceAgency`): it counts
+  as received, is not owed by the customer, and is debited to "<agency> A/c". Invoice Settings "Is Use Finance Agency" gates it. Bookings
+  refuse it. Approved Pending tab rows tightened and the Ctrl+P / Ctrl+Q hints moved beside the arrows (cut off at 175% scaling).
+- **Differs from the original:** the original keeps the invoice "pending" for the agency (PendingAmount 100); SmartPOS shows it as paid by
+  the agency, so it never appears in the customer's pending invoices. The original's picker is a manager with Add; ours only picks.
+- **Checked:** build 0 / 0; posting-probe on a fresh copy 1,095 PASS, 0 FAIL. Tab drawn in Pay Now on a copy (unticked) and off screen (ticked).
+- **NOT checked:** a sale through an agency saved from the screen; the picker by hand. Receiving the agency's money (processing fee) is not
+  built (receipts part). A sales return of such an invoice refunds as for any sale (the original was not measured).
+- **Left (S2):** multiple cards / food coupons / card terminals.
+
 ### E-207  2026-12-29  Claude Code (Sonnet 5.6)  S2 (1): card and food coupon commission
 - **Done:** `InvoicePayment.CommissionAmount / CommissionCollected / Gross` (migration 0038). Invoice Settings "Collect Credit Card and Food
   Coupon Commission Expense From Customer" now acts in Pay Now: on, only amount less commission counts and "Final Total" shows; off, the

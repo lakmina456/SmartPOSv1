@@ -108,7 +108,7 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
         {
             cmd.CommandText = """
                 SELECT InvoiceNumber, PaymentIndex, PaidAt, Amount, Mode, BankName, ChequeNumber, GiftCardNumber,
-                       Narration, CardHolderName, ApprovalNumber, ReceiptNumber, InRegister, CommissionAmount, CommissionCollected
+                       Narration, CardHolderName, ApprovalNumber, ReceiptNumber, InRegister, CommissionAmount, CommissionCollected, FinanceAgency
                 FROM dbo.InvoicePayments ORDER BY InvoiceNumber, PaymentIndex
                 """;
             cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
@@ -122,7 +122,7 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
                     SqlUtil.Int(reader, 1), reader.GetDateTime(2), SqlUtil.Dec(reader, 3), SqlUtil.Str(reader, 4),
                     SqlUtil.Str(reader, 5), SqlUtil.Str(reader, 6), SqlUtil.Str(reader, 7), SqlUtil.Str(reader, 8),
                     SqlUtil.Str(reader, 9), SqlUtil.Str(reader, 10), SqlUtil.Str(reader, 11), SqlUtil.Bit(reader, 12),
-                    SqlUtil.Dec(reader, 13), SqlUtil.Bit(reader, 14)));
+                    SqlUtil.Dec(reader, 13), SqlUtil.Bit(reader, 14), SqlUtil.Str(reader, 15)));
             }
         }
 
@@ -185,6 +185,7 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
                         InRegister = p.InRegister,
                         CommissionAmount = p.CommissionAmount,
                         CommissionCollected = p.CommissionCollected,
+                        FinanceAgency = p.FinanceAgency,
                     });
                 }
             }
@@ -414,9 +415,9 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
         cmd.CommandText = """
             INSERT INTO dbo.InvoicePayments
             (InvoiceNumber, PaymentIndex, PaidAt, Amount, Mode, BankName, ChequeNumber, GiftCardNumber, Narration,
-             CardHolderName, ApprovalNumber, ReceiptNumber, InRegister, CommissionAmount, CommissionCollected)
+             CardHolderName, ApprovalNumber, ReceiptNumber, InRegister, CommissionAmount, CommissionCollected, FinanceAgency)
             VALUES
-            (@n,@i,@at,@amt,@mode,@bank,@chq,@gc,@nar,@card,@appr,@rcpt,@reg,@com,@comc)
+            (@n,@i,@at,@amt,@mode,@bank,@chq,@gc,@nar,@card,@appr,@rcpt,@reg,@com,@comc,@fa)
             """;
         SqlUtil.Add(cmd, "@n", invoiceNumber);
         SqlUtil.Add(cmd, "@i", index);
@@ -433,6 +434,7 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
         SqlUtil.Add(cmd, "@reg", payment.InRegister);
         SqlUtil.Add(cmd, "@com", payment.CommissionAmount);
         SqlUtil.Add(cmd, "@comc", payment.CommissionCollected);
+        SqlUtil.Add(cmd, "@fa", payment.FinanceAgency);
         cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
         await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
     }
@@ -583,5 +585,6 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
     private sealed record PaymentRow(
         int PaymentIndex, DateTime PaidAt, decimal Amount, string Mode, string BankName, string ChequeNumber,
         string GiftCardNumber, string Narration, string CardHolderName, string ApprovalNumber, string ReceiptNumber,
-        bool InRegister, decimal CommissionAmount, bool CommissionCollected);
+        bool InRegister, decimal CommissionAmount, bool CommissionCollected,
+        string FinanceAgency);
 }

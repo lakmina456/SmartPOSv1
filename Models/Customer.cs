@@ -104,6 +104,9 @@ public sealed record InvoicePayment(DateTime Date, decimal Amount, string Mode)
     public string ApprovalNumber { get; init; } = "";
     public string ReceiptNumber { get; init; } = "";
 
+    /// <summary>For the mode "Finance Agency": the agency that owes this part of the bill instead of the customer.</summary>
+    public string FinanceAgency { get; init; } = "";
+
     /// <summary>What the card or food coupon company keeps of this payment.</summary>
     public decimal CommissionAmount { get; init; }
 

@@ -50,6 +50,23 @@ public sealed partial class StoreData
     private FaAccount PurchaseAccount(string setting = "fa.purchase") =>
         new(Settings.Get(setting, "Purchase A/c"), "Purchase Accounts", true, "Auto Generated Purchase Account");
 
+    /// <summary>"&lt;agency> A/c": what a finance agency owes for the bills it took over (live original, Q24).</summary>
+    private static FaAccount AgencyAccount(string agency) => new($"{agency} A/c", "Sundry Debtors", false, "Auto generated finance agency account.");
+
+    /// <summary>
+    /// Why this agency cannot take over <paramref name="amount"/> more, or null when it can: it must be a saved agency, and with
+    /// "Consider Credit Limit" its account may not go above the limit (tutorial D088).
+    /// </summary>
+    public string? FinanceAgencyProblem(string name, decimal amount)
+    {
+        if (Table(HiddenTables.FinanceAgencies).FirstOrDefault(a => a.Text("Name").Equals(name.Trim(), StringComparison.OrdinalIgnoreCase)) is not { } agency)
+            return "Select the finance agency.";
+        if (!agency.Flag("IsConsiderCreditLimit")) return null;
+        var owes = AccountBalances(DateTime.MinValue, DateTime.MaxValue.Date).GetValueOrDefault(AgencyAccount(agency.Text("Name")).Name);
+        var left = Math.Max(0, agency.Number("CreditLimit") - owes);
+        return amount > left ? $"{agency.Text("Name")} can take only {left:N2} more (credit limit)." : null;
+    }
+
     private static FaAccount PurchaseFreight() => new("Purchase Freight A/c", "Direct Expenses", true, "Auto Generated Purchase Freight Account");
 
     // Invoice lines name the parts of a GST "CGST 2.5"; the Tax Manager and the accounts name them "CGST@2.5".
@@ -96,6 +113,7 @@ public sealed partial class StoreData
         "Gift Card" => GiftCard(shop),
         "Store Credit" => StoreCredit(shop),
         "Discount" => Discount(shop),
+        FinanceAgencyMode => AgencyAccount(tender.FinanceAgency),
         "Bank Transfer" => BankAccountOf(tender.BankName, shop),
         _ => ShopAccount($"{tender.Mode} A/c", "Bank Accounts", shop),
     };

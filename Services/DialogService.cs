@@ -378,6 +378,14 @@ public sealed class DialogService
         return ShowModal(dialog) == true ? dialog.Weight : null;
     }
 
+    /// <summary>Pay Now > Approved Pending > Agency Name "...": one of the finance agencies; null when cancelled.</summary>
+    public string? PickFinanceAgency(StoreData store, string current)
+    {
+        var rows = store.Table(StoreData.HiddenTables.FinanceAgencies).Select(a => new NameRow(a.Text("Name"))).OrderBy(r => r.Name).ToList();
+        var picker = new PickerWindow("Finance Agency Manager", [new ReportColumn("Agency Name", "Name", 300)], rows, o => ((NameRow)o).Name, current);
+        return ShowModal(picker) == true ? picker.SelectedName : null;
+    }
+
     /// <summary>Measuring Denomination for a measured item; null when it is closed.</summary>
     public MeasuringDenomination? Measure(string itemName, MeasuringDenomination current)
     {

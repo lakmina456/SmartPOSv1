@@ -44,6 +44,7 @@ public sealed class AppSettings
     public bool CustomerWarehouses => Flag("gen.customer_warehouse");
     public bool IsCustomerMandatory => Flag("inv.customer_mandatory");
     public bool CollectCommission => Flag("inv.card_commission_from_customer");
+    public bool UseFinanceAgency => Flag("inv.finance_agency");
     public bool EmailInvoice => Flag("inv.email_customer");
     public bool AlwaysSendEmail => Flag("inv.always_email");
     public int InvoicesToPrint => Math.Max(1, (int)Number("inv.invoices_to_print"));

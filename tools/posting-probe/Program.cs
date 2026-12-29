@@ -1011,6 +1011,41 @@ MustRollBack("Sale with charges", store, "AccountEntries", () => Charged(charges
     store.CancelInvoice(s2Card); // gives the stock back to the checks that follow
 }
 
+// S2: finance agency (live original, Q24: cash 49 + agency 100 on a bill of 149).
+{
+    store.AddRow(StoreData.HiddenTables.FinanceAgencies, ("Name", "Probe Agency"), ("CreditLimit", 1000000m), ("IsConsiderCreditLimit", true));
+    store.PersistTables(StoreData.HiddenTables.FinanceAgencies);
+    var faBuyer = store.Customers.First(c => c.Code == "C00002");
+    var faView = new PaymentDetailViewModel { Payable = 149, Customer = faBuyer, FinanceAllowed = true, AgencyCheck = store.FinanceAgencyProblem };
+    faView.UseFinanceAgency = true;
+    faView.AgencyName = "Probe Agency";
+    faView.AgencyAmountText = "100";
+    faView.CashText = "49";
+    Check("Agency: the bill is covered, total received 149, customer pending greyed",
+        faView.PendingAmount == 0 && faView.TotalReceived == 149 && !faView.CustomerPendingAllowed && faView.Validate() is null, faView.Validate() ?? "");
+    Check("Agency: an unknown agency and too much for the limit are refused",
+        store.FinanceAgencyProblem("Nobody", 1) is not null && store.FinanceAgencyProblem("Probe Agency", 1000001) is not null);
+    faView.Customer = null;
+    Check("Agency: a customer is required", faView.Validate() == "Please select a 'Customer'.");
+
+    var faDue = Bill().Sum(l => l.LineTotal);
+    faDue += store.RoundOffFor(faDue);
+    var (faOwed, faCash) = (store.PendingInvoicesOf(faBuyer).Sum(i => i.PendingAmount), drawer.Cash);
+    var faSale = store.SavePaidInvoice(InvoiceNo(), Bill(), 0, faBuyer.Name, drawer, DateTime.Now, "",
+        [new InvoicePayment(DateTime.Now, 49, "Cash"), new InvoicePayment(DateTime.Now, faDue - 49, StoreData.FinanceAgencyMode) { FinanceAgency = "Probe Agency" }],
+        0, false, "", true);
+    decimal FaNet(string account) => store.FaPostings().Where(e => e.DocumentNumber == faSale.Number && e.AccountName.StartsWith(account)).Sum(e => e.DebitAmount - e.CreditAmount);
+    Check("Agency: its account owes its share, petty cash the cash, the customer nothing",
+        FaNet("Probe Agency A/c") == faDue - 49 && FaNet("Petty Cash A/c") == 49 && FaNet(faBuyer.LedgerAccount) == 0
+        && faSale.PendingAmount == 0 && store.PendingInvoicesOf(faBuyer).Sum(i => i.PendingAmount) == faOwed && drawer.Cash == faCash + 49, Entries(faSale.Number));
+    Check("Agency: what it owes counts against its limit", store.FinanceAgencyProblem("Probe Agency", 1000000 - (faDue - 49) + 1) is not null);
+    Check("Agency: kept after a restart", Load().Invoices.Single(i => i.Number == faSale.Number).Payments.Any(p => p.Mode == StoreData.FinanceAgencyMode && p.FinanceAgency == "Probe Agency"));
+    MatchesRestart("Sale through an agency", store);
+    store.CancelInvoice(faSale);
+    Check("Agency: a cancel takes its debt off again", store.FaPostings().Where(e => e.AccountName == "Probe Agency A/c").Sum(e => e.DebitAmount - e.CreditAmount) == 0);
+    MatchesRestart("Cancel through an agency", store);
+}
+
 var bills = store.Invoices.Count;
 var chargeError = "";
 try { Charged(new SalesCharges(-1, 0, "", 0)); }
