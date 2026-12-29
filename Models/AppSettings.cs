@@ -44,6 +44,9 @@ public sealed class AppSettings
     public bool CustomerWarehouses => Flag("gen.customer_warehouse");
     public bool IsCustomerMandatory => Flag("inv.customer_mandatory");
     public bool CollectCommission => Flag("inv.card_commission_from_customer");
+    public bool MultipleCards => Flag("gen.card_types");
+    public bool CardTerminals => Flag("gen.card_terminals");
+    public bool MultipleFoodCoupons => Flag("gen.coupon_types");
     public bool UseFinanceAgency => Flag("inv.finance_agency");
     public bool EmailInvoice => Flag("inv.email_customer");
     public bool AlwaysSendEmail => Flag("inv.always_email");

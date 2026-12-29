@@ -323,6 +323,19 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 ## Entries (newest first)
 
+### E-209  2026-12-29  Claude Code (Sonnet 5.6)  S2 (3): several cards, several food coupons, card terminals
+- **Done (from tutorials D479, D481, D483; the original was not driven for these):** General Settings "Use Multiple Types of Credit
+  Cards" turns the Card tab into a list with Add / Remove ("Add Card For Payment", approval number required); "Use Multiple Types of
+  Food Coupons" does the same for coupons ("Add Food Coupon For Payment"); "Use Multiple Credit Card Terminals" enables Payment Gateway.
+  New lists: Credit Card Terminal Manager and Food Coupon Manager (`Views/PaymentSpecs.cs`, tables `card_terminals`, `food_coupons`),
+  opened from the "..." buttons. Each card / coupon is its own payment (migration 0040: Terminal, CouponName). A card through a terminal
+  with an Account Name is debited to that account.
+- **Checked:** build 0 / 0; posting-probe on a fresh copy 1,107 PASS, 0 FAIL. Card list in Pay Now on a copy; Add windows and coupon
+  list drawn off screen.
+- **NOT checked:** the Add windows and the two managers by hand; a sale with several cards saved from the screen. The terminal
+  account rule is inferred (D479 shows an Account Name). Receive Payment keeps single fields (D546 shows a coupon list there: not built).
+  Express Pay takes neither.
+
 ### E-208  2026-12-29  Claude Code (Sonnet 5.6)  S2 (2): finance agency in Pay Now
 - **Done:** Pay Now > Approved Pending > Use Finance Agency works (live original, Q24): Agency Name picker, Finance Agency Pending Amount
   (Ctrl+Q), "Allow Customer Pending Also" (else Customer Pending is greyed), customer required, "Consider Credit Limit" of the agency

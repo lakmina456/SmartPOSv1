@@ -74,7 +74,33 @@
 
         <!-- ===== Card (0035) ===== -->
         <TabItem x:Name="CardTab" Header="Card" Tag="Card">
-            <Grid Margin="10,4" IsEnabled="{Binding IsActive}">
+            <Grid>
+                <DockPanel Margin="4" IsEnabled="{Binding IsActive}" Visibility="{Binding MultipleCards, Converter={StaticResource PayVis}}">
+                    <DockPanel DockPanel.Dock="Bottom" Margin="0,4,0,0">
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <Button Style="{StaticResource WinButton}" Width="60" Content="Remove" Command="{Binding RemoveCardCommand}"/>
+                            <Button Style="{StaticResource WinButton}" Width="60" Margin="6,0,0,0" Content="Add" Command="{Binding AddCardCommand}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Card Amount :" VerticalAlignment="Center"/>
+                            <TextBlock Text="{Binding CardGross, StringFormat=N2}" VerticalAlignment="Center" Margin="6,0,24,0"/>
+                            <TextBlock Text="Commission :" VerticalAlignment="Center"/>
+                            <TextBlock Text="{Binding CardCommission, StringFormat=N2}" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <DataGrid Style="{StaticResource HdGrid}" ItemsSource="{Binding Cards}" SelectedItem="{Binding SelectedCard}"
+                              IsReadOnly="True" AutoGenerateColumns="False" HeadersVisibility="Column">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Card Amount" Width="80" Binding="{Binding Amount, StringFormat=N2}" ElementStyle="{StaticResource NumberCell}"/>
+                            <DataGridTextColumn Header="Card Commission Amount" Width="104" Binding="{Binding Commission, StringFormat=N2}" ElementStyle="{StaticResource NumberCell}"/>
+                            <DataGridTextColumn Header="Card Holder Name" Width="*" Binding="{Binding Holder}"/>
+                            <DataGridTextColumn Header="Bank Name" Width="*" Binding="{Binding Bank}"/>
+                            <DataGridTextColumn Header="Card Approval Number" Width="90" Binding="{Binding Approval}"/>
+                            <DataGridTextColumn Header="Credit Card Terminal Name" Width="*" Binding="{Binding Terminal}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+                <Grid Margin="10,4" IsEnabled="{Binding IsActive}" Visibility="{Binding SingleCard, Converter={StaticResource PayVis}}">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
@@ -101,10 +127,10 @@
                 <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource WideBox}" Text="{Binding CardBankName}"/>
                 <TextBlock Grid.Row="3" Text="Approval Number :" Style="{StaticResource TabLabel}"/>
                 <TextBox Grid.Row="3" Grid.Column="1" Style="{StaticResource WideBox}" Text="{Binding CardApprovalNumber}"/>
-                <TextBlock Grid.Row="4" Text="Payment Gateway :" Style="{StaticResource TabLabel}" Foreground="{StaticResource KeyHintBrush}"/>
+                <TextBlock Grid.Row="4" Text="Payment Gateway :" Style="{StaticResource TabLabel}"/>
                 <StackPanel Grid.Row="4" Grid.Column="1" Orientation="Horizontal">
-                    <TextBox Style="{StaticResource WideBox}" Width="166" IsEnabled="False"/>
-                    <Button Style="{StaticResource LookupButton}" Height="20" IsEnabled="False"/>
+                    <TextBox Style="{StaticResource WideBox}" Width="166" IsReadOnly="True" Text="{Binding Terminal}" IsEnabled="{Binding UseTerminals}"/>
+                    <Button Style="{StaticResource LookupButton}" Height="20" Command="{Binding PickTerminalCommand}" IsEnabled="{Binding UseTerminals}"/>
                 </StackPanel>
                 <TextBlock Grid.Row="5" Text="Commission :" Style="{StaticResource TabLabel}"/>
                 <StackPanel Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="3" Orientation="Horizontal">
@@ -118,6 +144,7 @@
                         <TextBlock Text="{Binding CardNet, StringFormat=N2}" VerticalAlignment="Center" Margin="6,0,0,0"/>
                     </StackPanel>
                 </StackPanel>
+            </Grid>
             </Grid>
         </TabItem>
 
@@ -303,7 +330,30 @@
 
         <!-- ===== Food Coupon (0042) ===== -->
         <TabItem x:Name="FoodCouponTab" Header="Food Coupon" Tag="FoodCoupon">
-            <Grid HorizontalAlignment="Center" VerticalAlignment="Center" IsEnabled="{Binding IsActive}">
+            <Grid>
+                <DockPanel Margin="4" IsEnabled="{Binding IsActive}" Visibility="{Binding MultipleCoupons, Converter={StaticResource PayVis}}">
+                    <DockPanel DockPanel.Dock="Bottom" Margin="0,4,0,0">
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <Button Style="{StaticResource WinButton}" Width="60" Content="Remove" Command="{Binding RemoveCouponCommand}"/>
+                            <Button Style="{StaticResource WinButton}" Width="60" Margin="6,0,0,0" Content="Add" Command="{Binding AddCouponCommand}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Amount Received :" VerticalAlignment="Center"/>
+                            <TextBlock Text="{Binding FoodCouponGross, StringFormat=N2}" VerticalAlignment="Center" Margin="6,0,24,0"/>
+                            <TextBlock Text="Commission Amount :" VerticalAlignment="Center"/>
+                            <TextBlock Text="{Binding FoodCouponCommission, StringFormat=N2}" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <DataGrid Style="{StaticResource HdGrid}" ItemsSource="{Binding Coupons}" SelectedItem="{Binding SelectedCoupon}"
+                              IsReadOnly="True" AutoGenerateColumns="False" HeadersVisibility="Column">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Food Coupon Name" Width="270" MinWidth="200" Binding="{Binding Name}"/>
+                            <DataGridTextColumn Header="Food Coupon Amount" Width="140" Binding="{Binding Amount, StringFormat=N2}" ElementStyle="{StaticResource NumberCell}"/>
+                            <DataGridTextColumn Header="Food Coupon Commission Amount" Width="180" Binding="{Binding Commission, StringFormat=N2}" ElementStyle="{StaticResource NumberCell}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+                <Grid HorizontalAlignment="Center" VerticalAlignment="Center" IsEnabled="{Binding IsActive}" Visibility="{Binding SingleCoupon, Converter={StaticResource PayVis}}">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
@@ -331,6 +381,7 @@
                     <TextBlock Text="Amount :" VerticalAlignment="Center"/>
                     <TextBlock Text="{Binding FoodCouponCommission, StringFormat=N2}" VerticalAlignment="Center" Margin="6,0,0,0"/>
                 </StackPanel>
+            </Grid>
             </Grid>
         </TabItem>
 

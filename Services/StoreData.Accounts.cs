@@ -67,6 +67,11 @@ public sealed partial class StoreData
         return amount > left ? $"{agency.Text("Name")} can take only {left:N2} more (credit limit)." : null;
     }
 
+    /// <summary>The account named on the card terminal (Credit Card Terminal Manager), or null when it has none.</summary>
+    private FaAccount? TerminalAccount(string terminal) =>
+        terminal.Length > 0 && Table("card_terminals").FirstOrDefault(t => t.Text("Name") == terminal)?.Text("AccountName") is { Length: > 0 } account
+            ? new FaAccount(account, "Bank Accounts", false, "Card terminal account.") : null;
+
     private static FaAccount PurchaseFreight() => new("Purchase Freight A/c", "Direct Expenses", true, "Auto Generated Purchase Freight Account");
 
     // Invoice lines name the parts of a GST "CGST 2.5"; the Tax Manager and the accounts name them "CGST@2.5".
@@ -108,7 +113,7 @@ public sealed partial class StoreData
         "Cash" => PettyCash(shop),
         AdvanceBookingMode => ShopAccount("Advance Booking A/c", "Current Liabilities", shop),
         "Cheque" or "Advance Amount" => customer,
-        "Card" => ShopAccount("Credit Card A/c", "Bank Accounts", shop),
+        "Card" => TerminalAccount(tender.Terminal) ?? ShopAccount("Credit Card A/c", "Bank Accounts", shop),
         "Food Coupon" => ShopAccount("Food Coupon A/c", "Current Liabilities", shop),
         "Gift Card" => GiftCard(shop),
         "Store Credit" => StoreCredit(shop),

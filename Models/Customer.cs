@@ -107,6 +107,10 @@ public sealed record InvoicePayment(DateTime Date, decimal Amount, string Mode)
     /// <summary>For the mode "Finance Agency": the agency that owes this part of the bill instead of the customer.</summary>
     public string FinanceAgency { get; init; } = "";
 
+    /// <summary>Card terminal the card went through, and the kind of food coupon, when the shop keeps several.</summary>
+    public string Terminal { get; init; } = "";
+    public string CouponName { get; init; } = "";
+
     /// <summary>What the card or food coupon company keeps of this payment.</summary>
     public decimal CommissionAmount { get; init; }
 

@@ -1046,6 +1046,42 @@ MustRollBack("Sale with charges", store, "AccountEntries", () => Charged(charges
     MatchesRestart("Cancel through an agency", store);
 }
 
+// S2: several cards, a card terminal's account, several food coupons (tutorials D479, D481, D483).
+{
+    store.AddRow("card_terminals", ("Name", "Probe Terminal"), ("IsActive", true), ("AccountName", "Probe Terminal Bank A/c"));
+    store.PersistTables("card_terminals");
+    var mc = new PaymentDetailViewModel { Payable = 316, MultipleCards = true, MultipleCoupons = true, CollectCommission = true };
+    mc.Cards.Add(new CardEntry(150, 2.25m, "A", "SBI", "336", "Probe Terminal"));
+    mc.Cards.Add(new CardEntry(166, 2.49m, "B", "Axis", "258", ""));
+    Check("Several cards: amounts and commissions add up, only the net counts", mc.CardGross == 316 && mc.CardCommission == 4.74m && mc.CardNet == 311.26m && mc.PendingAmount == 4.74m);
+    mc.CollectCommission = false;
+    mc.Cards.RemoveAt(0);
+    mc.Cards.Add(new CardEntry(150, 2.25m, "A", "SBI", "336", "Probe Terminal"));
+    var mcTenders = mc.BuildTenders(DateTime.Now);
+    Check("Several cards: one payment each, with its own terminal and commission",
+        mc.PendingAmount == 0 && mcTenders.Count == 2 && mcTenders.Any(t => t is { Amount: 150, CommissionAmount: 2.25m, Terminal: "Probe Terminal", ApprovalNumber: "336" }));
+    var cp = new PaymentDetailViewModel { Payable = 100, MultipleCoupons = true };
+    cp.Coupons.Add(new CouponEntry("HDcoupon", 60, 3));
+    cp.Coupons.Add(new CouponEntry("Sodexo", 40, 0));
+    Check("Several food coupons: one payment each by name",
+        cp.PendingAmount == 0 && cp.BuildTenders(DateTime.Now).Select(t => (t.CouponName, t.Amount)).SequenceEqual([("HDcoupon", 60m), ("Sodexo", 40m)]));
+
+    var mcDue = Bill().Sum(l => l.LineTotal);
+    mcDue += store.RoundOffFor(mcDue);
+    var mcBefore = drawer.CardAmount;
+    var mcSale = store.SavePaidInvoice(InvoiceNo(), Bill(), 0, "", drawer, DateTime.Now, "",
+        [new InvoicePayment(DateTime.Now, 10, "Card") { ApprovalNumber = "S2-T", Terminal = "Probe Terminal" },
+         new InvoicePayment(DateTime.Now, mcDue - 10, "Card") { ApprovalNumber = "S2-N" }], 0, false, "", true);
+    decimal McNet(string account) => store.FaPostings().Where(e => e.DocumentNumber == mcSale.Number && e.AccountName.StartsWith(account)).Sum(e => e.DebitAmount - e.CreditAmount);
+    Check("Card terminal: its card goes to the terminal's account, the other to the card account",
+        McNet("Probe Terminal Bank A/c") == 10 && McNet("Credit Card A/c") == mcDue - 10 && drawer.CardAmount == mcBefore + mcDue, Entries(mcSale.Number));
+    Check("Card terminal: kept after a restart", Load().Invoices.Single(i => i.Number == mcSale.Number).Payments.Count(p => p.Terminal == "Probe Terminal") == 1);
+    MatchesRestart("Sale with two cards", store);
+    store.CancelInvoice(mcSale);
+    Check("Several cards: a cancel takes both slips out", drawer.CardAmount == mcBefore);
+    MatchesRestart("Cancel with two cards", store);
+}
+
 var bills = store.Invoices.Count;
 var chargeError = "";
 try { Charged(new SalesCharges(-1, 0, "", 0)); }

@@ -51,6 +51,12 @@ public sealed class PayNowViewModel : ObservableObject
         Payment.AvailableCredit = AvailableCreditLimit;
         Payment.CollectCommission = store.Settings.CollectCommission;
         Payment.CardCommissionText = store.Settings.Get("inv.card_commission", "0");
+        Payment.MultipleCards = store.Settings.MultipleCards;
+        Payment.MultipleCoupons = store.Settings.MultipleFoodCoupons;
+        Payment.UseTerminals = store.Settings.CardTerminals;
+        Payment.NewCard = () => _dialogs.AddCardPayment(_store, Payment.PendingAmount, Payment.CardCommissionText, Payment.UseTerminals);
+        Payment.NewCoupon = () => _dialogs.AddCouponPayment(_store, Payment.PendingAmount);
+        Payment.PickTerminal = () => _dialogs.PickCardTerminal(_store)?.Text("Name");
         Payment.FinanceAllowed = store.Settings.UseFinanceAgency;
         Payment.AgencyCheck = store.FinanceAgencyProblem;
         Payment.PickAgency = current => _dialogs.PickFinanceAgency(_store, current);

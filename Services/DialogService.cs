@@ -378,6 +378,25 @@ public sealed class DialogService
         return ShowModal(dialog) == true ? dialog.Weight : null;
     }
 
+    /// <summary>Card tab "..." of Payment Gateway: a card terminal, or null when cancelled.</summary>
+    public SetUpRecord? PickCardTerminal(StoreData store, Window? owner = null) => PaymentSpecs.Pick(store, PaymentSpecs.Terminals, owner ?? Owner);
+
+    /// <summary>"Add Card For Payment" (tutorial D481); null when cancelled.</summary>
+    public CardEntry? AddCardPayment(StoreData store, decimal pending, string percent, bool terminals)
+    {
+        var dialog = new AddPaymentWindow(card: true, pending, percent,
+            owner => PickCardTerminal(store, owner) is { } t ? (t.Text("Name"), "") : null, canPick: terminals);
+        return ShowModal(dialog) == true ? dialog.Card : null;
+    }
+
+    /// <summary>"Add Food Coupon For Payment" (tutorial D483); null when cancelled.</summary>
+    public CouponEntry? AddCouponPayment(StoreData store, decimal pending)
+    {
+        var dialog = new AddPaymentWindow(card: false, pending, "0",
+            owner => PaymentSpecs.Pick(store, PaymentSpecs.FoodCoupons, owner) is { } c ? (c.Text("Name"), c.Number("CommissionPercent").ToString("0.##")) : null, canPick: true);
+        return ShowModal(dialog) == true ? dialog.Coupon : null;
+    }
+
     /// <summary>Pay Now > Approved Pending > Agency Name "...": one of the finance agencies; null when cancelled.</summary>
     public string? PickFinanceAgency(StoreData store, string current)
     {

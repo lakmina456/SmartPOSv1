@@ -20,6 +20,12 @@ public sealed class GiftCardRow : ObservableObject
     public decimal UsedAmount { get => _usedAmount; set => SetProperty(ref _usedAmount, value); }
 }
 
+/// <summary>One card of a bill paid with several ("Add Card For Payment", tutorial D481).</summary>
+public sealed record CardEntry(decimal Amount, decimal Commission, string Holder, string Bank, string Approval, string Terminal);
+
+/// <summary>One coupon of a bill paid with several kinds ("Add Food Coupon For Payment", tutorial D483).</summary>
+public sealed record CouponEntry(string Name, decimal Amount, decimal Commission);
+
 /// <summary>One tender shown on the right of the payment panel, e.g. "Cash :  500.00" (0044).</summary>
 public sealed record TenderLine(string Mode, decimal Amount)
 {
@@ -72,6 +78,13 @@ public sealed class PaymentDetailViewModel : ObservableObject
     {
         FillCommand = new RelayCommand(p => Fill(p as string ?? "Cash"), _ => IsActive);
         AddGiftCardCommand = new RelayCommand(AddGiftCard, () => IsActive);
+        AddCardCommand = new RelayCommand(() => { if (NewCard?.Invoke() is { } card) Cards.Add(card); }, () => IsActive);
+        RemoveCardCommand = new RelayCommand(() => { if (SelectedCard is { } card) Cards.Remove(card); });
+        AddCouponCommand = new RelayCommand(() => { if (NewCoupon?.Invoke() is { } coupon) Coupons.Add(coupon); }, () => IsActive);
+        RemoveCouponCommand = new RelayCommand(() => { if (SelectedCoupon is { } coupon) Coupons.Remove(coupon); });
+        PickTerminalCommand = new RelayCommand(() => { if (PickTerminal?.Invoke() is { } name) Terminal = name; });
+        Cards.CollectionChanged += (_, _) => Recalculate();
+        Coupons.CollectionChanged += (_, _) => Recalculate();
         PickAgencyCommand = new RelayCommand(() => { if (PickAgency?.Invoke(AgencyName) is { } name) AgencyName = name; });
         RemoveGiftCardCommand = new RelayCommand(RemoveGiftCard, () => SelectedGiftCard is not null);
         GiftCards.CollectionChanged += (_, e) =>
@@ -144,15 +157,35 @@ public sealed class PaymentDetailViewModel : ObservableObject
     public string CardBankName { get => _cardBankName; set => SetProperty(ref _cardBankName, value); }
     public string CardApprovalNumber { get => _cardApprovalNumber; set => SetProperty(ref _cardApprovalNumber, value); }
     public string CardCommissionText { get => _cardCommissionText; set => SetText(ref _cardCommissionText, value); }
-    public decimal CardCommission => Commission(Amount(_cardAmountText), _cardCommissionText);
+    public decimal CardGross => MultipleCards ? Cards.Sum(c => c.Amount) : Amount(_cardAmountText);
+    public decimal CardCommission => MultipleCards ? Cards.Sum(c => c.Commission) : Commission(Amount(_cardAmountText), _cardCommissionText);
+
+    // ---- Several cards and coupons, card terminals (General Settings; tutorials D479, D481, D483) ----
+    /// <summary>Set by Pay Now from General Settings.</summary>
+    public bool MultipleCards { get; set; }
+    public bool MultipleCoupons { get; set; }
+    public bool UseTerminals { get; set; }
+    public bool SingleCard => !MultipleCards;
+    public bool SingleCoupon => !MultipleCoupons;
+    /// <summary>Set by Pay Now: shows the Add window and gives the entry, or null when cancelled.</summary>
+    public Func<CardEntry?>? NewCard { get; set; }
+    public Func<CouponEntry?>? NewCoupon { get; set; }
+    /// <summary>Set by Pay Now: picks a card terminal for the single card; gets the current one.</summary>
+    public Func<string?>? PickTerminal { get; set; }
+    public ObservableCollection<CardEntry> Cards { get; } = [];
+    public ObservableCollection<CouponEntry> Coupons { get; } = [];
+    public CardEntry? SelectedCard { get; set; }
+    public CouponEntry? SelectedCoupon { get; set; }
+    private string _terminal = "";
+    public string Terminal { get => _terminal; set => SetProperty(ref _terminal, value); }
 
     /// <summary>
     /// Invoice Settings > "Collect Credit Card and Food Coupon Commission Expense From Customer": the customer pays the
     /// commission on top, so only the amount less commission counts towards the bill (live original, Q24). Set by Pay Now.
     /// </summary>
     public bool CollectCommission { get; set; }
-    public decimal CardNet => Amount(_cardAmountText) - (CollectCommission ? CardCommission : 0);
-    public decimal FoodCouponNet => Amount(_foodCouponText) - (CollectCommission ? FoodCouponCommission : 0);
+    public decimal CardNet => CardGross - (CollectCommission ? CardCommission : 0);
+    public decimal FoodCouponNet => FoodCouponGross - (CollectCommission ? FoodCouponCommission : 0);
 
     // ---- Cheque ----
     public string ChequeAmountText { get => _chequeAmountText; set => SetText(ref _chequeAmountText, value); }
@@ -222,7 +255,8 @@ public sealed class PaymentDetailViewModel : ObservableObject
     // ---- Food Coupon ----
     public string FoodCouponText { get => _foodCouponText; set => SetText(ref _foodCouponText, value); }
     public string FoodCouponCommissionText { get => _foodCouponCommissionText; set => SetText(ref _foodCouponCommissionText, value); }
-    public decimal FoodCouponCommission => Commission(Amount(_foodCouponText), _foodCouponCommissionText);
+    public decimal FoodCouponGross => MultipleCoupons ? Coupons.Sum(c => c.Amount) : Amount(_foodCouponText);
+    public decimal FoodCouponCommission => MultipleCoupons ? Coupons.Sum(c => c.Commission) : Commission(Amount(_foodCouponText), _foodCouponCommissionText);
 
     // ---- Discount (Receive Payment only) ----
     public string DiscountText { get => _discountText; set => SetText(ref _discountText, value); }
@@ -287,6 +321,11 @@ public sealed class PaymentDetailViewModel : ObservableObject
     public ICommand FillCommand { get; }
     public ICommand AddGiftCardCommand { get; }
     public ICommand PickAgencyCommand { get; }
+    public ICommand AddCardCommand { get; }
+    public ICommand RemoveCardCommand { get; }
+    public ICommand AddCouponCommand { get; }
+    public ICommand RemoveCouponCommand { get; }
+    public ICommand PickTerminalCommand { get; }
     public ICommand RemoveGiftCardCommand { get; }
 
     /// <summary>Checks the amounts. Returns the problem to show, or null when they can be saved.</summary>
@@ -347,14 +386,17 @@ public sealed class PaymentDetailViewModel : ObservableObject
         }
 
         Add(Amount(_cashText), new InvoicePayment(at, Amount(_cashText), "Cash"));
-        Add(CardNet, new InvoicePayment(at, CardNet, "Card")
-        {
-            CommissionAmount = CardCommission,
-            CommissionCollected = CollectCommission,
-            CardHolderName = _cardHolderName.Trim(),
-            BankName = _cardBankName.Trim(),
-            ApprovalNumber = _cardApprovalNumber.Trim(),
-        });
+        foreach (var card in MultipleCards ? Cards.ToList()
+                     : [new CardEntry(CardGross, CardCommission, _cardHolderName.Trim(), _cardBankName.Trim(), _cardApprovalNumber.Trim(), Terminal.Trim())])
+            Add(card.Amount - (CollectCommission ? card.Commission : 0), new InvoicePayment(at, card.Amount - (CollectCommission ? card.Commission : 0), "Card")
+            {
+                CardHolderName = card.Holder,
+                BankName = card.Bank,
+                ApprovalNumber = card.Approval,
+                Terminal = card.Terminal,
+                CommissionAmount = card.Commission,
+                CommissionCollected = CollectCommission,
+            });
         Add(Amount(_chequeAmountText), new InvoicePayment(at, Amount(_chequeAmountText), "Cheque")
         {
             ChequeNumber = _chequeNumber.Trim(),
@@ -371,11 +413,13 @@ public sealed class PaymentDetailViewModel : ObservableObject
             ApprovalNumber = _bankTransferApproval.Trim(),
             Narration = _bankAccount.Trim().Length > 0 ? $"To account {_bankAccount.Trim()}" : "",
         });
-        Add(FoodCouponNet, new InvoicePayment(at, FoodCouponNet, "Food Coupon")
-        {
-            CommissionAmount = FoodCouponCommission,
-            CommissionCollected = CollectCommission,
-        });
+        foreach (var coupon in MultipleCoupons ? Coupons.ToList() : [new CouponEntry("", FoodCouponGross, FoodCouponCommission)])
+            Add(coupon.Amount - (CollectCommission ? coupon.Commission : 0), new InvoicePayment(at, coupon.Amount - (CollectCommission ? coupon.Commission : 0), "Food Coupon")
+            {
+                CouponName = coupon.Name,
+                CommissionAmount = coupon.Commission,
+                CommissionCollected = CollectCommission,
+            });
         Add(_salesReturnAmount, new InvoicePayment(at, _salesReturnAmount, "Sales Return"));
         Add(_exchangeAmount, new InvoicePayment(at, _exchangeAmount, "Exchange"));
         Add(Amount(_financialAccountAmountText), new InvoicePayment(at, Amount(_financialAccountAmountText), "Financial Account")
@@ -394,6 +438,9 @@ public sealed class PaymentDetailViewModel : ObservableObject
         _approvedPendingText = _bankTransferAmountText = _foodCouponText = _discountText = "";
         _financialAccountAmountText = _financialAccountName = _agencyName = _agencyAmountText = "";
         _useFinanceAgency = _allowCustomerPending = false;
+        _terminal = "";
+        Cards.Clear();
+        Coupons.Clear();
         _salesReturnAmount = _exchangeAmount = 0;
         GiftCards.Clear();
         OnPropertyChanged(string.Empty);
@@ -491,7 +538,7 @@ public sealed class PaymentDetailViewModel : ObservableObject
         foreach (var name in new[]
                  {
                      nameof(TotalReceived), nameof(PendingAmount), nameof(ReturnableBalance), nameof(TotalCommission),
-                     nameof(TenderLines), nameof(CardNet), nameof(FoodCouponNet), nameof(CardCommission), nameof(FoodCouponCommission), nameof(GiftCardTotal),
+                     nameof(TenderLines), nameof(CardNet), nameof(FoodCouponNet), nameof(CardGross), nameof(FoodCouponGross), nameof(CardCommission), nameof(FoodCouponCommission), nameof(GiftCardTotal),
                      nameof(IsActive), nameof(Discount), nameof(ApprovedPending), nameof(AgencyAmount),
                  })
             OnPropertyChanged(name);
