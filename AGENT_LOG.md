@@ -323,6 +323,21 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 ## Entries (newest first)
 
+### E-216  2026-12-30  Claude Code (Sonnet 5.6)  S4 finished (user: "do left items in s4 and complete")
+- **Looked at the original (posted messages, nothing saved):** Show Item Manager opens Item Manager searched for the line's
+  barcode; Return Selected Item opens New Sales Return locked to that line; Missing Numbers has four tiles (Previous-Next,
+  Shift Selected, Shift All, Make Invoice). Location and register are greyed on the reference screenshot.
+- **Built:** those three; filling missing numbers (D520) with migration 0041 (the old number stays as Reference Number), one
+  transaction and a restart; item level sales executive and commission (D128) with migration 0042, the panel under the grid
+  shows only with "Show Invoice Item Level Sales Executive Panel".
+- **Verified:** build 0 errors, 0 warnings; posting probe on a copy 1138 lines PASS, ALL PASS (shift and item executive
+  included); Missing Numbers, details and the billing panel rendered to PNG from a copy.
+- **NOT checked:** any of it clicked in the running app; the shift dialogs and the restart; side-by-side with the original.
+  The shift rules come from the guide's two examples; the original was not asked to shift anything.
+- **Choice made:** renumbering leaves the stock history of already deleted invoices under their old numbers.
+- **Left out of S4:** selling a gift card item (D2-141), loading document (D2-188), email of an estimate (D2-328), Make
+  Invoice tile.
+
 ### E-215  2026-12-30  Claude Code (Sonnet 5.6)  S4 part 2: Return Selected Item, Finance Agency on Invoice Details
 - **Built:** Return Selected Item opens New Sales Return with the invoice picked and what is left of the line
   (`SalesReturnViewModel.StartReturn`); the Finance Agency field and link show the agency payments.
