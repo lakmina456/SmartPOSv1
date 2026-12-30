@@ -344,8 +344,8 @@ public sealed partial class StoreData
                     list.Add(new(at, "Sales Cancel", CurrencyOf(p.Mode), SubTypeOf(p), 0, p.Gross,
                         $"Sales invoice {invoice.Number} canceled", invoice.Number));
         }
-        foreach (var r in Returns.Where(r => r.IsCashRefund && r.CashRegister == register.Name))
-            list.Add(new(r.Date, "Sales Return", "Cash", "", 0, r.ReturnAmount, $"Cash refund for {r.Number}", r.Number));
+        foreach (var r in Returns.Where(r => r.CashPaidOut > 0 && r.CashRegister == register.Name))
+            list.Add(new(r.Date, "Sales Return", "Cash", "", 0, r.CashPaidOut, $"Cash refund for {r.Number}", r.Number));
         foreach (var p in SupplierPayments.Where(p => p.Mode == "Cash" && p.CashRegister == register.Name))
             list.Add(new(p.Date, p.Allocations.Count > 0 ? "made GRN payment" : "Supplier Payment", "Cash", "", 0, p.MoneyPaid,
                 p.Narration, p.Number));

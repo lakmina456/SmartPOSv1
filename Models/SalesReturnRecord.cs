@@ -47,6 +47,13 @@ public sealed class SalesReturnRecord
     public decimal ReturnAmount => Math.Round(TotalAmount + ChargesTotal, 0, MidpointRounding.AwayFromZero);
     public decimal RoundOff => ReturnAmount - (TotalAmount + ChargesTotal);
     public bool IsCashRefund => RefundMode == "Return Cash";
+
+    /// <summary>Payment mode on an invoice that a cash return paid off (guide D124); its ReceiptNumber is the return's number.</summary>
+    public const string AdjustedMode = "Return Adjusted";
+
+    /// <summary>The part of a cash return that paid off the customer's pending invoices; only the rest left the drawer.</summary>
+    public decimal PendingAdjusted { get; set; }
+    public decimal CashPaidOut => IsCashRefund ? ReturnAmount - PendingAdjusted : 0;
     public bool IsStoreCreditRefund => RefundMode == "Issue StoreCredit";
     public bool IsAdvanceRefund => RefundMode == "Save Advance Amount";
     public bool IsGiftCardRefund => RefundMode == "Issue GiftCard";

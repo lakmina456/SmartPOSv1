@@ -385,7 +385,18 @@ public sealed partial class StoreData
 
     /// <summary>Saves a sales return: marks the items returned on the invoice and pays the refund out.</summary>
     public SalesReturnRecord SaveReturn(SalesReturnRecord draft, CashRegisterInfo register) =>
-        Post("Sales Return - Add", "Could not save the sales return.", () => SaveReturnCore(draft, register), InvoiceOf(draft));
+        Post("Sales Return - Add", "Could not save the sales return.", () => SaveReturnCore(draft, register),
+            InvoiceOf(draft).Concat(PendingInvoicesFor(draft)).Distinct().ToArray());
+
+    /// <summary>What a customer still owes on saved invoices.</summary>
+    public decimal CustomerPending(Customer? customer) =>
+        customer is null ? 0 : Invoices.Where(i => i.CustomerInfo == customer).Sum(i => i.PendingAmount);
+
+    /// <summary>The invoices a cash return pays off first (guide D124): the returned one, then the oldest.</summary>
+    private IReadOnlyList<SavedInvoice> PendingInvoicesFor(SalesReturnRecord record) =>
+        !record.IsCashRefund || record.CustomerInfo is not { } customer ? []
+            : Invoices.Where(i => i.CustomerInfo == customer && i.PendingAmount > 0)
+                .OrderByDescending(i => i == record.Invoice).ThenBy(i => i.SavedAt).ToList();
 
     private static SavedInvoice[] InvoiceOf(SalesReturnRecord record) => record.Invoice is { } invoice ? [invoice] : [];
 
@@ -393,13 +404,24 @@ public sealed partial class StoreData
     {
         if (draft.Invoice is { } invoice)
             foreach (var item in draft.Items.Where(i => i.SourceIndex >= 0)) invoice.RecordReturn(item.SourceIndex, item.Line.Quantity);
+        var left = draft.ReturnAmount;
+        var adjusted = new List<SavedInvoice>();
+        foreach (var pending in PendingInvoicesFor(draft))
+        {
+            var part = Math.Min(left, pending.PendingAmount);
+            if (part <= 0) break;
+            pending.AddPayment(new InvoicePayment(draft.Date, part, SalesReturnRecord.AdjustedMode) { ReceiptNumber = draft.Number });
+            left -= part;
+            adjusted.Add(pending);
+        }
+        draft.PendingAdjusted = draft.ReturnAmount - left;
         ApplyReturnRefund(draft, register, +1);
         _nextReturnNo++;
         Returns.Add(draft);
         MoveReturnStock(draft, +1, draft.Date);
         PersistReturn(draft);
         PostAccounts(EntriesOf(draft));
-        if (draft.Invoice is { } savedInvoice) PersistInvoice(savedInvoice);
+        foreach (var changed in InvoiceOf(draft).Concat(adjusted).Distinct()) PersistInvoice(changed);
         if (draft.CustomerInfo is { } cust) PersistCustomer(cust);
         PersistRegisterState(register);
         PersistReturnSeries();
@@ -408,7 +430,11 @@ public sealed partial class StoreData
 
     /// <summary>Deletes a saved sales return: the items go back on the invoice and the refund is taken back.</summary>
     public void DeleteReturn(SalesReturnRecord record) =>
-        Post("Sales Return - Delete", "Could not delete the sales return.", () => DeleteReturnCore(record), InvoiceOf(record));
+        Post("Sales Return - Delete", "Could not delete the sales return.", () => DeleteReturnCore(record),
+            InvoiceOf(record).Concat(AdjustedBy(record)).Distinct().ToArray());
+
+    private List<SavedInvoice> AdjustedBy(SalesReturnRecord record) =>
+        Invoices.Where(i => i.Payments.Any(p => p.Mode == SalesReturnRecord.AdjustedMode && p.ReceiptNumber == record.Number)).ToList();
 
     private void DeleteReturnCore(SalesReturnRecord record)
     {
@@ -429,7 +455,9 @@ public sealed partial class StoreData
         MoveReturnStock(record, -1, DateTime.Now);
         PersistDeleteReturn(record.Number);
         RemoveAccounts(record.Number);
-        if (record.Invoice is { } savedInvoice) PersistInvoice(savedInvoice);
+        var adjusted = AdjustedBy(record);
+        foreach (var paid in adjusted) paid.RemovePayments(p => p.Mode == SalesReturnRecord.AdjustedMode && p.ReceiptNumber == record.Number);
+        foreach (var changed in InvoiceOf(record).Concat(adjusted).Distinct()) PersistInvoice(changed);
         if (record.CustomerInfo is { } cust) PersistCustomer(cust);
         if (register is not null) PersistRegisterState(register);
         PersistReturnSeries();
@@ -476,7 +504,7 @@ public sealed partial class StoreData
         {
             if (register is null) return;
             if (direction < 0 && record.Date.Date != DateTime.Today) return;
-            register.Cash -= amount; // +1 pays out (cash falls); -1 restores
+            register.Cash -= record.CashPaidOut * direction; // +1 pays out (cash falls); -1 restores
             return;
         }
         if (record.CustomerInfo is not { } customer) return;
@@ -687,6 +715,9 @@ public sealed partial class StoreData
 
     private void CancelInvoiceCore(SavedInvoice invoice)
     {
+        if (invoice.Payments.FirstOrDefault(p => p.Mode == SalesReturnRecord.AdjustedMode) is { } adjustment)
+            throw new InvalidOperationException(
+                $"Sales return {adjustment.ReceiptNumber} paid off part of invoice {invoice.Number}. Delete that sales return first.");
         invoice.Cancel(DateTime.Now);
         ReverseRegisterMoney(invoice);
         RefundBalances(invoice);
@@ -771,6 +802,9 @@ public sealed partial class StoreData
 
     private void DeleteInvoiceCore(SavedInvoice invoice)
     {
+        if (invoice.Payments.FirstOrDefault(p => p.Mode == SalesReturnRecord.AdjustedMode) is { } adjustment)
+            throw new InvalidOperationException(
+                $"Sales return {adjustment.ReceiptNumber} paid off part of invoice {invoice.Number}. Delete that sales return first.");
         if (invoice.HasReturns) throw new InvalidOperationException($"Invoice {invoice.Number} has sales returns, so it cannot be deleted.");
         var register = FindRegister(invoice.CashRegister);
         if (!invoice.IsCanceled)
@@ -850,7 +884,7 @@ public sealed partial class StoreData
         foreach (var invoice in Invoices.Where(i => i.CustomerInfo == customer))
         {
             entries.Add(new LedgerEntry(invoice.SavedAt, 0, invoice.Total, $"Sales Invoice {invoice.Number}", "Sales Invoice"));
-            foreach (var payment in invoice.Payments)
+            foreach (var payment in invoice.Payments.Where(p => p.Mode != SalesReturnRecord.AdjustedMode)) // in the return below
                 entries.Add(new LedgerEntry(payment.Date, payment.Amount, 0,
                     $"{payment.Mode} received against {invoice.Number}", "Receive Payment"));
             if (invoice.CanceledAt is { } canceledAt)
@@ -866,8 +900,8 @@ public sealed partial class StoreData
         foreach (var record in Returns.Where(r => r.CustomerInfo == customer))
         {
             entries.Add(new LedgerEntry(record.Date, record.ReturnAmount, 0, $"Sales Return {record.Number}", "Sales Return"));
-            if (record.IsCashRefund)
-                entries.Add(new LedgerEntry(record.Date, 0, record.ReturnAmount, $"Cash refund for {record.Number}", "Payment Refund"));
+            if (record.CashPaidOut > 0)
+                entries.Add(new LedgerEntry(record.Date, 0, record.CashPaidOut, $"Cash refund for {record.Number}", "Payment Refund"));
         }
         return entries.OrderBy(e => e.Date).ToList();
     }

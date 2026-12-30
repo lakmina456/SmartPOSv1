@@ -237,7 +237,7 @@ public sealed class SalesReturnViewModel : ObservableObject
         private set => SetProperty(ref _returnDate, value);
     }
 
-    public decimal OutstandingBalance => 0;
+    public decimal OutstandingBalance => _store.CustomerPending(RefundCustomer);
 
     /// <summary>True when the grid has return lines (Sales Tax Detail enablement).</summary>
     public bool HasLines => Lines.Count > 0;
@@ -280,7 +280,11 @@ public sealed class SalesReturnViewModel : ObservableObject
     /// <summary>Opened from Return Selected Item: the invoice and its one line are fixed, as in the original.</summary>
     public bool IsOneLine { get; private set; }
 
-    public string Customer { get => _customer; set => SetProperty(ref _customer, value); }
+    public string Customer
+    {
+        get => _customer;
+        set { if (SetProperty(ref _customer, value)) RaisePending(); }
+    }
     public string CustomerEmail { get => _customerEmail; set => SetProperty(ref _customerEmail, value); }
     public string CustomerMobile { get => _customerMobile; set => SetProperty(ref _customerMobile, value); }
     public bool SendEmail { get => _sendEmail; set => SetProperty(ref _sendEmail, value); }
@@ -364,7 +368,9 @@ public sealed class SalesReturnViewModel : ObservableObject
     public decimal GrandTotal => Math.Round(TotalAmount + ChargesTotal, 0, MidpointRounding.AwayFromZero);
     public decimal RoundOffAmount => GrandTotal - (TotalAmount + ChargesTotal);
     public decimal SubsidyAmount => 0;
-    public decimal CustomerPendingAmount => 0;
+    /// <summary>What a cash return pays off before any cash is given (guide D124).</summary>
+    public decimal CustomerPendingAmount => Record?.PendingAdjusted ?? (_refundMode == RefundMode.Cash ? OutstandingBalance : 0);
+    private Customer? RefundCustomer => _invoice?.CustomerInfo ?? _store.FindCustomer(Customer);
 
     public string Message { get => _message; private set => SetProperty(ref _message, value); }
     public bool MessageIsError { get => _messageIsError; private set => SetProperty(ref _messageIsError, value); }
@@ -759,7 +765,7 @@ public sealed class SalesReturnViewModel : ObservableObject
             _dialogs.Info("Information", "Please Select at least one item");
             return false;
         }
-        if (_refundMode == RefundMode.Cash && GrandTotal > _register.Cash)
+        if (_refundMode == RefundMode.Cash && ReturnableAmount > _register.Cash)
         {
             _dialogs.Info("Information", $"Return Cash: the cash register holds only {_register.Cash:N2}.");
             return false;
@@ -769,6 +775,14 @@ public sealed class SalesReturnViewModel : ObservableObject
         {
             _dialogs.Info("Information", "Select a customer to issue store credit or save advance amount.");
             return false;
+        }
+
+        // Captions of 05_Test_Sale_Workflow / guide D124.
+        if (_refundMode == RefundMode.Cash)
+        {
+            if (_dialogs.Ask("Confirm", "Are you sure, you want to return invoice amount by cash?", MessageKind.Question, 0, "Yes", "No") != 0)
+                return false;
+            if (ReturnableAmount == 0) _dialogs.Info("Information", "Customer Refundable Amount is Zero.");
         }
 
         var refundCaption = RefundModeCaption(_refundMode);
@@ -860,6 +874,14 @@ public sealed class SalesReturnViewModel : ObservableObject
         OnPropertyChanged(nameof(IsCheque));
         OnPropertyChanged(nameof(IsBankTransfer));
         OnPropertyChanged(nameof(IsSaveAdvance));
+        RaisePending();
+    }
+
+    private void RaisePending()
+    {
+        OnPropertyChanged(nameof(OutstandingBalance));
+        OnPropertyChanged(nameof(CustomerPendingAmount));
+        OnPropertyChanged(nameof(ReturnableAmount));
     }
 
     private static string RefundModeCaption(RefundMode mode) => mode switch

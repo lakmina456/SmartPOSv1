@@ -43,7 +43,7 @@ public sealed class SalesReturnRepository(IDbConnectionFactory factory) : ISales
             cmd.CommandText = """
                 SELECT ReturnNumber, ReturnDate, InvoiceNumber, CustomerCode, CustomerName, CustomerEmail, CustomerMobile,
                        CashRegisterName, BusinessLocationName, WarehouseName, RefundMode, ReferenceNumber, SalesExecutive,
-                       Notes, FreightCharge, PackingCharge, AdditionalTax, GiftCardNumber, ReturnAmount
+                       Notes, FreightCharge, PackingCharge, AdditionalTax, GiftCardNumber, ReturnAmount, PendingAdjusted
                 FROM dbo.SalesReturns ORDER BY ReturnDate, ReturnNumber
                 """;
             cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
@@ -59,7 +59,7 @@ public sealed class SalesReturnRepository(IDbConnectionFactory factory) : ISales
                     SqlUtil.Str(reader, 11), SqlUtil.Str(reader, 12),
                     reader.IsDBNull(13) ? "" : reader.GetString(13),
                     SqlUtil.Dec(reader, 14), SqlUtil.Dec(reader, 15), SqlUtil.Dec(reader, 16),
-                    SqlUtil.Str(reader, 17), SqlUtil.Dec(reader, 18)));
+                    SqlUtil.Str(reader, 17), SqlUtil.Dec(reader, 18), SqlUtil.Dec(reader, 19)));
             }
         }
 
@@ -125,6 +125,7 @@ public sealed class SalesReturnRepository(IDbConnectionFactory factory) : ISales
                 PackingCharge = header.PackingCharge,
                 AdditionalTax = header.AdditionalTax,
                 GiftCardNumber = header.GiftCardNumber,
+                PendingAdjusted = header.PendingAdjusted,
             });
         }
 
@@ -176,9 +177,9 @@ public sealed class SalesReturnRepository(IDbConnectionFactory factory) : ISales
                 INSERT INTO dbo.SalesReturns
                 (ReturnNumber, ReturnDate, InvoiceNumber, CustomerCode, CustomerName, CustomerEmail, CustomerMobile,
                  CashRegisterName, BusinessLocationName, WarehouseName, RefundMode, ReferenceNumber, SalesExecutive,
-                 Notes, FreightCharge, PackingCharge, AdditionalTax, GiftCardNumber, ReturnAmount)
+                 Notes, FreightCharge, PackingCharge, AdditionalTax, GiftCardNumber, ReturnAmount, PendingAdjusted)
                 VALUES
-                (@n,@d,@inv,@cc,@cn,@em,@mob,@cr,@bl,@wh,@mode,@ref,@se,@notes,@fr,@pk,@tax,@gc,@amt)
+                (@n,@d,@inv,@cc,@cn,@em,@mob,@cr,@bl,@wh,@mode,@ref,@se,@notes,@fr,@pk,@tax,@gc,@amt,@adj)
                 """;
             SqlUtil.Add(cmd, "@n", record.Number);
             SqlUtil.Add(cmd, "@d", record.Date);
@@ -199,6 +200,7 @@ public sealed class SalesReturnRepository(IDbConnectionFactory factory) : ISales
             SqlUtil.Add(cmd, "@tax", record.AdditionalTax);
             SqlUtil.Add(cmd, "@gc", record.GiftCardNumber);
             SqlUtil.Add(cmd, "@amt", record.ReturnAmount);
+            SqlUtil.Add(cmd, "@adj", record.PendingAdjusted);
             cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
             await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
         }
@@ -301,7 +303,7 @@ public sealed class SalesReturnRepository(IDbConnectionFactory factory) : ISales
         string Number, DateTime ReturnDate, string? InvoiceNumber, string? CustomerCode, string CustomerName,
         string CustomerEmail, string CustomerMobile, string CashRegister, string BusinessLocation, string Warehouse,
         string RefundMode, string ReferenceNumber, string SalesExecutive, string Notes,
-        decimal FreightCharge, decimal PackingCharge, decimal AdditionalTax, string GiftCardNumber, decimal ReturnAmount);
+        decimal FreightCharge, decimal PackingCharge, decimal AdditionalTax, string GiftCardNumber, decimal ReturnAmount, decimal PendingAdjusted);
 
     private sealed record LineRow(
         int LineIndex, int SourceLineIndex, string ItemCode, string ItemName, string Barcode, string Unit,

@@ -305,7 +305,8 @@ public sealed partial class StoreData
         foreach (var (name, amount) in SalesTaxes(lines, tax)) list.Debit(SalesTax(name), amount, type, debited);
         list.Debit(RoundOff(shop), record.RoundOff, type, debited);
         list.Credit(Discount(shop), discount, type, credited);
-        list.Credit(refund, record.ReturnAmount, type, credited, record.CashRegister);
+        list.Credit(CustomerAccount(record.CustomerInfo, record.Customer), record.PendingAdjusted, type, credited);
+        list.Credit(refund, record.ReturnAmount - record.PendingAdjusted, type, credited, record.CashRegister);
         return list;
     }
 

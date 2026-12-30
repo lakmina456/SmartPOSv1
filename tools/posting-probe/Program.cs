@@ -763,7 +763,7 @@ var taxedReturn = store.SaveReturn(new SalesReturnRecord
 Check("Sales return: the changed tax is kept with the return", Load().Returns.Single(r => r.Number == taxedReturn.Number).Items[0].Line is { TaxName: "VAT 5%", TaxRate: 5m });
 var (returnStock, returnCash) = (catalog.FindByCode("T00071")!.Stock, drawer.Cash);
 var cashReturn = Return("Return Cash", 1);
-Check("Sales return: stock up 1, cash down by the refund", catalog.FindByCode("T00071")!.Stock == returnStock + 1 && drawer.Cash == returnCash - cashReturn.ReturnAmount);
+Check("Sales return: stock up 1, cash down by the refund", catalog.FindByCode("T00071")!.Stock == returnStock + 1 && drawer.Cash == returnCash - cashReturn.CashPaidOut);
 MatchesRestart("Sales return", store);
 MustRollBack("Delete sales return", store, "CashRegisters", () => store.DeleteReturn(cashReturn));
 foreach (var refund in new[] { "Issue StoreCredit", "Save Advance Amount", "Issue GiftCard" })
@@ -2274,6 +2274,35 @@ Check("Stock value: units no GRN accounts for take the last price", Added() == (
         $"{itemKept.Lines[1].SalesExecutive} {itemKept.Lines[1].SalesCommission} {itemKept.SalesCommission}");
     foreach (var key in new[] { "inv.exec_item_panel", "inv.exec_invoice_level", "inv.exec_commission_items" }) store.Settings.Set(key, "False");
     (people[0].SalesCommissionPercent, people[1].SalesCommissionPercent) = (p1, p2);
+}
+
+// A cash return pays off what the customer still owes first (guide D124).
+{
+    var d124Debtor = store.Customers.First(c => store.CustomerPending(c) == 0);
+    var d124Credit = store.SaveInvoice(store.PeekInvoiceNumber(store.Locations[0]), Bill(), 0, d124Debtor.Name, drawer, "Credit", DateTime.Now);
+    var d124Owed = d124Credit.PendingAmount;
+    var d124CashBefore = drawer.Cash;
+    SalesReturnRecord d124Draft() => new()
+    {
+        Number = store.PeekReturnNumber(store.Locations[0]), Date = DateTime.Now, Invoice = d124Credit,
+        Items = [new ReturnedItem(d124Credit.Lines[0].Clone(), 0)], RefundMode = "Return Cash", CashRegister = drawer.Name,
+        BusinessLocation = d124Credit.BusinessLocation, Customer = d124Debtor.Name, CustomerInfo = d124Debtor,
+    };
+    MustRollBack("Cash return against a debt", store, "SalesReturns", () => store.SaveReturn(d124Draft(), drawer));
+    var d124Back = store.SaveReturn(d124Draft(), drawer);
+    var d124PaidOff = Math.Min(d124Owed, d124Back.ReturnAmount);
+    var d124Reread = Load();
+    var d124RereadReturn = d124Reread.Returns.First(r => r.Number == d124Back.Number);
+    Check("Cash return: pays off the debt, only the rest leaves the drawer",
+        d124Back.PendingAdjusted == d124PaidOff && d124RereadReturn.PendingAdjusted == d124PaidOff
+        && drawer.Cash == d124CashBefore - (d124Back.ReturnAmount - d124PaidOff) && d124Reread.FindInvoice(d124Credit.Number)!.PendingAmount == d124Owed - d124PaidOff,
+        $"owed {d124Owed}, return {d124Back.ReturnAmount}, adjusted {d124Back.PendingAdjusted}, drawer {d124CashBefore} -> {drawer.Cash}");
+    var d124Refused = false;
+    try { store.DeleteInvoice(d124Credit); } catch (InvalidOperationException) { d124Refused = true; }
+    Check("Cash return: the invoice it paid cannot be deleted first", d124Refused && store.FindInvoice(d124Credit.Number) is not null, "");
+    store.DeleteReturn(d124Back);
+    Check("Cash return deleted: the debt is back and so is the cash",
+        drawer.Cash == d124CashBefore && Load().FindInvoice(d124Credit.Number)!.PendingAmount == d124Owed, $"{drawer.Cash} {d124Credit.PendingAmount}");
 }
 
 // Shift numbers to fill the missing ones (guide D520). Last: the store in memory is stale afterwards.
