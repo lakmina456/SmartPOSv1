@@ -13,6 +13,7 @@ One line per part of `reports/MASTER_PROMPT_BUILD.md`. Update it at the end of e
 | S2 Payment | DONE (Pay Now) | Original measured (E-206, Q24). Commission (E-207), finance agency (E-208), several cards / coupons / terminals (E-209) built, checked on copies; ledger BUILT_UNPROVEN. Left for later: receipts (commission, coupon list, agency money), item level commission (locked billing screen), India in/out state tax, email, JioMoney. |
 | S3b Cash payout | DONE | Open Cash Register built, checked on a copy (log E-210). Ledger BUILT_UNPROVEN. |
 | S4 After the sale | DONE, except four items that need their own modules | Invoice Details buttons, missing-number shift, item level sales executive (log E-214 to E-216), checked on copies, ledger BUILT_UNPROVEN. Left: gift card item sale, loading document, estimate email, Make Invoice tile. |
+| S5 Returns and exchanges | PARTLY | Cash return pays off pending invoices, cheque / bank transfer details, View Composite Sales Return (log E-217), checked on a copy, ledger BUILT_UNPROVEN. Left: return email / SMS, Save Advance pending screen, exchange purchases. |
 | S5 to S14, S16 to S20 | NOT STARTED | Order is in the build prompt. |
 
 Next session: S5 (see the build prompt for the order).
