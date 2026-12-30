@@ -2250,5 +2250,33 @@ Check("Stock value: units no GRN accounts for take the last price", Added() == (
     MatchesRestart("Booking delete", store);
 }
 
+// Shift numbers to fill the missing ones (guide D520). Last: the store in memory is stale afterwards.
+{
+    var shiftStore = Load();
+    var stem = shiftStore.Locations[0].DocumentPrefix + "-I";
+    var far = (From: DateTime.Today.AddYears(-5), To: DateTime.Today.AddDays(1));
+    int NumberOf(string n) => int.TryParse(n[stem.Length..], out var v) ? v : 0;
+    var before = shiftStore.MissingInvoiceNumbers(stem);
+    Check("Shift numbers: there are gaps to fill", before.Count > 0, before.Count.ToString());
+    var one = shiftStore.PlanInvoiceShift(stem, NumberOf(before[0]), up: false, far.From, far.To);
+    Check("Shift selected down: the run above starts at the missing number", one.Count > 0 && one[0].New == before[0] && NumberOf(one[0].Old) > NumberOf(before[0]));
+    var oldNumber = one[0].Old;
+    var shiftedFrom = shiftStore.FindInvoice(oldNumber)!;
+    var (movedTotal, movedLines, movedPayments) = (shiftedFrom.Total, shiftedFrom.Lines.Count, shiftedFrom.Payments.Count);
+    var shiftRows = string.Join("|", Tables().Split('\n').Where(t => !t.StartsWith("DocumentNumberSeries") && !t.StartsWith("SetUpTableRows")).Select(t => t.Split(':')[0]));
+    var all = shiftStore.PlanInvoiceShift(stem, null, up: false, far.From, far.To);
+    shiftStore.ShiftInvoiceNumbers(all, up: false);
+    var shiftAfter = Load();
+    Check("Shift all down: no gap is left", shiftAfter.MissingInvoiceNumbers(stem).Count == 0, string.Join(",", shiftAfter.MissingInvoiceNumbers(stem)));
+    var shiftRowsNow = string.Join("|", Tables().Split('\n').Where(t => !t.StartsWith("DocumentNumberSeries") && !t.StartsWith("SetUpTableRows")).Select(t => t.Split(':')[0])); Check("Shift all down: no row is lost", shiftRows == shiftRowsNow, string.Join(" ", shiftRows.Split('|').Except(shiftRowsNow.Split('|'))) + " now " + string.Join(" ", shiftRowsNow.Split('|').Except(shiftRows.Split('|'))));
+    Check("Shift all down: every delivery row names a saved invoice it belongs to", shiftAfter.Table("deliveries").Where(r => all.Any(m => m.Old == r.Text("InvNumber") && all.All(x => x.New != m.Old))).Any() == false);
+    var shiftedTo = all.First(m => m.Old == oldNumber).New;
+    var shiftedKept = shiftAfter.FindInvoice(shiftedTo)!;
+    Check("Shift all down: the invoice keeps its content and remembers its old number",
+        (shiftedKept.Total, shiftedKept.Lines.Count, shiftedKept.Payments.Count, shiftedKept.ReferenceNumber) == (movedTotal, movedLines, movedPayments, oldNumber), $"{shiftedKept.ReferenceNumber} {shiftedKept.Total}");
+    var highest = shiftAfter.Invoices.Where(i => i.Number.StartsWith(stem)).Max(i => NumberOf(i.Number));
+    Check("Shift all down: the next invoice follows the last one", NumberOf(shiftAfter.PeekInvoiceNumber(shiftAfter.Locations[0])) == highest + 1, shiftAfter.PeekInvoiceNumber(shiftAfter.Locations[0]));
+}
+
 Console.WriteLine(failures == 0 ? "ALL PASS" : $"{failures} FAILED");
 return failures == 0 ? 0 : 1;

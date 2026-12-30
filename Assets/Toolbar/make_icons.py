@@ -950,6 +950,17 @@ def t_change_customer():
     return im
 
 
+def t_shift(bg, lines):
+    """Stacked number rows with one red (the missing one) and an arrow each way."""
+    im = tile(bg); d = ImageDraw.Draw(im)
+    for i, y in enumerate((0.20, 0.35, 0.50, 0.65, 0.80)):
+        d.line((*P(0.14, y), *P(0.62, y)), fill=rgb(RED if i in lines else "#1A1A1A"), width=SS * 6)
+    d.line((*P(0.80, 0.22), *P(0.80, 0.78)), fill=rgb("#1A1A1A"), width=SS * 6)
+    d.polygon([P(0.80, 0.90), P(0.70, 0.70), P(0.90, 0.70)], fill=rgb("#1A1A1A"))
+    d.polygon([P(0.80, 0.10), P(0.70, 0.30), P(0.90, 0.30)], fill=rgb("#1A1A1A"))
+    return im
+
+
 def t_kots():
     im = tile("#9FE0D4"); d = ImageDraw.Draw(im)
     d.rectangle((*P(0.54, 0.12), *P(0.88, 0.40)), fill=rgb("#9FE0D4"), outline=rgb("#1A1A1A"), width=SS * 5)
@@ -1094,6 +1105,10 @@ def sales_invoice_tiles():
         "sim_delete": t_delete(),
         "sim_edit": t_edit(),
         "sim_missing": t_missing(),
+        "mn_previous_next": t_book_to_invoice(),
+        "mn_shift_one": t_shift("#F5C518", (2,)),
+        "mn_shift_all": t_shift("#9FE0D4", (1, 2, 3)),
+        "mn_make_invoice": t_edit(),
         "sim_export_grn": t_export("#C8DE1A", "#F3E25B"),
         "sim_export_grn_full": t_export("#F5C518", "#F7E36A"),
         "sim_receive": t_receive("#9FE0D4"),

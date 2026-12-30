@@ -58,7 +58,13 @@ public sealed partial class StoreData
         {
             if (EditRefusal(original, location) is { } why) throw new InvalidOperationException(why);
             DeleteInvoiceCore(original);
-            return save();
+            var edited = save();
+            if (original.KeptNumber is { } kept)
+            {
+                edited.KeptNumber = kept;
+                PersistInvoice(edited);
+            }
+            return edited;
         }, original);
 
     /// <summary>

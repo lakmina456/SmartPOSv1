@@ -5,6 +5,12 @@
               Title="Missing Sales Invoice Numbers" Width="560" Height="500" SizeToContent="Manual">
     <!-- Reference: tutorial D045. -->
     <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="4,4,0,0">
+            <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/mn_previous_next.png" ToolTip="Show Previous- Next Invoice" Click="PreviousNext_Click"/>
+            <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/mn_shift_one.png" ToolTip="Shift Numbers To Fill Selected Number" Click="ShiftOne_Click"/>
+            <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/mn_shift_all.png" ToolTip="Shift Numbers To Fill All Numbers" Click="ShiftAll_Click"/>
+            <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/mn_make_invoice.png" ToolTip="Make Invoice" Click="MakeInvoice_Click"/>
+        </StackPanel>
         <Grid DockPanel.Dock="Top" Margin="10,10,8,8">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="60"/>

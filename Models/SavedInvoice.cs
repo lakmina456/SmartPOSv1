@@ -63,7 +63,10 @@ public sealed class SavedInvoice
     public string SalesExecutive { get; set; } = "";
     public string CreatorName { get; init; } = "Admin";
     public string Note { get; set; } = "";
-    public string ReferenceNumber => Number;
+    public string ReferenceNumber => KeptNumber ?? Number;
+
+    /// <summary>The number the invoice had before the missing numbers were filled, or null when it never changed.</summary>
+    public string? KeptNumber { get; set; }
     public string CustomerMobile => CustomerInfo?.Mobile ?? "";
     public string CustomerEmail => CustomerInfo?.Email ?? "";
     public int ItemCount => Lines.Count;

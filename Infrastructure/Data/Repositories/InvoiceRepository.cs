@@ -20,6 +20,7 @@ public interface IInvoiceRepository
     Task<string?> LoadOpenBillAsync(string computer, CancellationToken cancellationToken = default);
     Task SaveOpenBillAsync(string computer, string? json, CancellationToken cancellationToken = default);
     Task DeleteDocumentAsync(string invoiceNumber, CancellationToken cancellationToken = default);
+    Task RenumberAsync(IReadOnlyList<(string Old, string New)> changes, bool restartSeries, CancellationToken cancellationToken = default);
     Task SyncDocumentSeriesAsync(string prefix, int nextInvoice, int nextEstimate, CancellationToken cancellationToken = default);
     Task ResetInvoiceSeriesAsync(int next, CancellationToken cancellationToken = default);
 }
@@ -54,7 +55,7 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
                 SELECT InvoiceNumber, DocumentType, SavedAt, CustomerCode, CustomerName, CashRegisterName, BusinessLocationName,
                        SalesExecutive, CreatorName, PaymentMode, InvoiceDiscount, SpotDiscountPercent, SpotDiscountAmount, SpotDiscountReason,
                        Total, TaxTotal, QuantityTotal, RoundOff, TenderedAmount, ChangeDue, Note, IsCanceled, CanceledAt, IsDelivered, HoldNote,
-                       Freight, Packing, AdditionalTaxName, AdditionalTax, SalesCommission
+                       Freight, Packing, AdditionalTaxName, AdditionalTax, SalesCommission, ReferenceNumber
                 FROM dbo.SalesInvoices ORDER BY SavedAt, InvoiceNumber
                 """;
             cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
@@ -73,7 +74,8 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
                     SqlUtil.Dec(reader, 18), SqlUtil.Dec(reader, 19),
                     reader.IsDBNull(20) ? "" : reader.GetString(20),
                     SqlUtil.Bit(reader, 21), SqlUtil.Date(reader, 22), SqlUtil.Bit(reader, 23), SqlUtil.Str(reader, 24),
-                    new SalesCharges(SqlUtil.Dec(reader, 25), SqlUtil.Dec(reader, 26), SqlUtil.Str(reader, 27), SqlUtil.Dec(reader, 28)), SqlUtil.Dec(reader, 29)));
+                    new SalesCharges(SqlUtil.Dec(reader, 25), SqlUtil.Dec(reader, 26), SqlUtil.Str(reader, 27), SqlUtil.Dec(reader, 28)), SqlUtil.Dec(reader, 29),
+                    reader.IsDBNull(30) ? null : reader.GetString(30)));
             }
         }
 
@@ -168,6 +170,7 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
             if (header.RoundOff != 0) invoice.ApplyRoundOff(header.RoundOff);
             invoice.TenderedAmount = header.TenderedAmount;
             invoice.SalesCommission = header.SalesCommission;
+            invoice.KeptNumber = header.ReferenceNumber;
             invoice.ChangeDue = header.ChangeDue;
             if (!header.IsDelivered) invoice.SetDelivered(false);
             if (paymentsByInvoice.TryGetValue(header.Number, out var pays))
@@ -296,6 +299,7 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
             invoice.TenderedAmount, invoice.ChangeDue, invoice.Note, invoice.IsCanceled, invoice.CanceledAt, invoice.IsDelivered,
             invoice.HoldNote, cancellationToken).ConfigureAwait(false);
         if (invoice.Charges != SalesCharges.None || invoice.SalesCommission != 0) await SaveChargesAsync(uow, invoice, cancellationToken).ConfigureAwait(false);
+        if (invoice.KeptNumber is { } kept) await SaveKeptNumberAsync(uow, invoice.Number, kept, cancellationToken).ConfigureAwait(false);
 
         for (var i = 0; i < invoice.Lines.Count; i++)
             await InsertLineAsync(uow, invoice.Number, i, invoice.Lines[i], invoice.ReturnedQuantity(i), cancellationToken)
@@ -539,6 +543,53 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
         return value is null or DBNull ? 0 : Convert.ToInt64(value);
     }
 
+    /// <summary>
+    /// Gives invoices new numbers everywhere a number is stored, in one transaction. The list must be in an order where
+    /// each new number is free when its turn comes. The caller must restart the app: nothing in memory is changed.
+    /// </summary>
+    public async Task RenumberAsync(IReadOnlyList<(string Old, string New)> changes, bool restartSeries, CancellationToken cancellationToken = default)
+    {
+        await using var uow = await UnitOfWork.BeginAsync(factory, cancellationToken).ConfigureAwait(false);
+        foreach (var (old, number) in changes)
+        {
+            await using var cmd = uow.Connection.CreateCommand();
+            cmd.Transaction = uow.Transaction;
+            cmd.CommandText = """
+                UPDATE dbo.SalesInvoices SET ReferenceNumber = ISNULL(ReferenceNumber, InvoiceNumber), InvoiceNumber = @new WHERE InvoiceNumber = @old;
+                UPDATE dbo.InvoiceItems SET InvoiceNumber = @new WHERE InvoiceNumber = @old;
+                UPDATE dbo.InvoicePayments SET InvoiceNumber = @new WHERE InvoiceNumber = @old;
+                UPDATE dbo.ReceivedPaymentAllocations SET InvoiceNumber = @new WHERE InvoiceNumber = @old;
+                UPDATE dbo.SalesReturns SET InvoiceNumber = @new WHERE InvoiceNumber = @old;
+                UPDATE dbo.Cheques SET InvoiceNumber = @new WHERE InvoiceNumber = @old;
+                UPDATE dbo.Cheques SET Note = REPLACE(Note, @old, @new) WHERE Note LIKE N'%' + @old + N'%';
+                UPDATE dbo.AccountEntries SET DocumentNumber = @new WHERE DocumentNumber = @old;
+                UPDATE dbo.AccountEntries SET NarrationText = REPLACE(NarrationText, @old, @new) WHERE NarrationText LIKE N'%' + @old + N'%';
+                UPDATE dbo.StockTransactions SET DocumentNumber = @new WHERE DocumentNumber = @old;
+                UPDATE dbo.StockTransactions SET Narration = REPLACE(Narration, @old, @new) WHERE Narration LIKE N'%' + @old + N'%';
+                UPDATE dbo.SetUpTableRows SET RowXml = CAST(REPLACE(CAST(RowXml AS nvarchar(max)), N'>' + @old + N'<', N'>' + @new + N'<') AS nvarchar(max))
+                    WHERE CAST(RowXml AS nvarchar(max)) LIKE N'%>' + @old + N'<%';
+                """;
+            SqlUtil.Add(cmd, "@old", old);
+            SqlUtil.Add(cmd, "@new", number);
+            cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
+            await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+        }
+        // The next load takes the highest number in use + 1, so the numbers freed at the end are given out again.
+        if (restartSeries) await ExecAsync(uow, "UPDATE dbo.DocumentNumberSeries SET NextValue = 1 WHERE Series = N'SalesInvoice'", cancellationToken).ConfigureAwait(false);
+        await uow.CommitAsync(cancellationToken).ConfigureAwait(false);
+    }
+
+    private async Task SaveKeptNumberAsync(UnitOfWork uow, string number, string kept, CancellationToken cancellationToken)
+    {
+        await using var cmd = uow.Connection.CreateCommand();
+        cmd.Transaction = uow.Transaction;
+        cmd.CommandText = "UPDATE dbo.SalesInvoices SET ReferenceNumber = @r WHERE InvoiceNumber = @n";
+        SqlUtil.Add(cmd, "@n", number);
+        SqlUtil.Add(cmd, "@r", kept);
+        cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
+        await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+    }
+
     private async Task SaveChargesAsync(UnitOfWork uow, SavedInvoice invoice, CancellationToken cancellationToken)
     {
         await using var cmd = uow.Connection.CreateCommand();
@@ -580,7 +631,7 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
         decimal InvoiceDiscount, decimal? SpotPercent, decimal? SpotAmount, string SpotReason,
         decimal Total, decimal TaxTotal, decimal QuantityTotal, decimal RoundOff, decimal TenderedAmount, decimal ChangeDue,
         string Note, bool IsCanceled, DateTime? CanceledAt, bool IsDelivered, string HoldNote,
-        SalesCharges Charges, decimal SalesCommission);
+        SalesCharges Charges, decimal SalesCommission, string? ReferenceNumber);
 
     private sealed record LineRow(
         int LineIndex, string ItemCode, string ItemName, string Barcode, string Unit, decimal Quantity, decimal UnitPrice,
