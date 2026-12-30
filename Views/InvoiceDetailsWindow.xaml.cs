@@ -279,6 +279,12 @@ public partial class InvoiceDetailsWindow : DialogBase
         ShowInvoice();
     }
 
+    /// <summary>Item Manager, searched for the barcode of the selected line, as in the original.</summary>
+    private void ItemManager_Click(object sender, RoutedEventArgs e)
+    {
+        if (SelectedLine is { } line) new DialogService().PickItem(_store, _store.Catalog, line.Barcode);
+    }
+
     private void FinanceAgency_Click(object sender, RoutedEventArgs e) =>
         MessageWindow.ShowInfo(this, "Finance Agency", FinanceText.Text.Length == 0
             ? "No finance agency paid for this invoice."

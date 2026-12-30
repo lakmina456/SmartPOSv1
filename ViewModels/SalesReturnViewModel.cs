@@ -130,11 +130,11 @@ public sealed class SalesReturnViewModel : ObservableObject
         AddByBarcodeCommand = new RelayCommand(AddByBarcode);
         AddByNameCommand = new RelayCommand(AddByName);
         AddByCodeCommand = new RelayCommand(AddByCode);
-        PickItemCommand = new RelayCommand(PickItem, () => IsEditable);
+        PickItemCommand = new RelayCommand(PickItem, () => CanEnterItems || _invoice is null);
         PickInvoiceByItemCommand = new RelayCommand(PickInvoiceByItem, () => IsEditable);
         ChangeQuantityCommand = new RelayCommand(ChangeQuantity, () => IsEditable);
         ChangePriceCommand = new RelayCommand(ChangePrice, () => IsEditable);
-        RemoveItemCommand = new RelayCommand(RemoveItem, () => IsEditable);
+        RemoveItemCommand = new RelayCommand(RemoveItem, () => IsEditable && !IsOneLine);
         ViewSalesInvoiceCommand = new RelayCommand(ViewSalesInvoice);
         ToggleTaxesCommand = new RelayCommand(() => ShowTaxes = !ShowTaxes);
         NotBuiltCommand = new RelayCommand(p => _dialogs.Info("Information", $"{p as string ?? "This action"} is not built yet."));
@@ -275,7 +275,10 @@ public sealed class SalesReturnViewModel : ObservableObject
     public string InvoiceNumberText { get => _invoiceNumberText; set => SetProperty(ref _invoiceNumberText, value); }
     public string ReferenceNumber { get => _referenceNumber; set => SetProperty(ref _referenceNumber, value); }
     public SavedInvoice? Invoice => _invoice;
-    public bool CanEnterItems => IsEditable && (_invoice is not null || AllowWithoutInvoice);
+    public bool CanEnterItems => IsEditable && !IsOneLine && (_invoice is not null || AllowWithoutInvoice);
+
+    /// <summary>Opened from Return Selected Item: the invoice and its one line are fixed, as in the original.</summary>
+    public bool IsOneLine { get; private set; }
 
     public string Customer { get => _customer; set => SetProperty(ref _customer, value); }
     public string CustomerEmail { get => _customerEmail; set => SetProperty(ref _customerEmail, value); }
@@ -429,6 +432,9 @@ public sealed class SalesReturnViewModel : ObservableObject
         }
         Lines.Add(FromInvoice(lineIndex, left));
         SelectedLine = Lines[0];
+        IsOneLine = true;
+        OnPropertyChanged(nameof(CanEnterItems));
+        CommandManager.InvalidateRequerySuggested();
         WarnExpired(Lines);
     }
 

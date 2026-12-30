@@ -38,6 +38,7 @@ public partial class CompositeSalesReturnWindow : DialogBase
     private void ApplyMode()
     {
         SendSmsCheck.IsEnabled = false;
+        if (_vm.IsOneLine) SelectInvoiceGroup.IsEnabled = false;
         if (!_vm.IsViewMode) return;
         var grey = (System.Windows.Media.Brush)FindResource("KeyHintBrush");
         foreach (var label in new[] { LocationLabel, NumberLabel, DateLabel, NumberLink, DateLink })

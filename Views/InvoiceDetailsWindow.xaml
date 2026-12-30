@@ -51,7 +51,7 @@
                 <Button x:Name="TaxTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sid_tax_detail.png" Tag="/Assets/Toolbar/sid_tax_detail_off.png" ToolTip="Show Tax Detail" Click="TaxDetail_Click"/>
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sid_composite_return.png" Tag="/Assets/Toolbar/sid_composite_return_off.png" ToolTip="View Composite Sales Return" Click="NotBuilt_Click"/>
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sid_batch_qty.png" Tag="/Assets/Toolbar/sid_batch_qty_off.png" ToolTip="View Batch Quantity" IsEnabled="False"/>
-                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sid_item_manager.png" Tag="/Assets/Toolbar/sid_item_manager_off.png" ToolTip="Show Item Manager" Click="NotBuilt_Click"/>
+                <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sid_item_manager.png" Tag="/Assets/Toolbar/sid_item_manager_off.png" ToolTip="Show Item Manager" Click="ItemManager_Click"/>
                 <Rectangle Width="20"/>
                 <Button x:Name="ChangeCustomerTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_change_customer.png" Tag="/Assets/Toolbar/sim_change_customer_off.png" ToolTip="Change Customer" Click="ChangeCustomer_Click"/>
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sid_package.png" Tag="/Assets/Toolbar/sid_package_off.png" ToolTip="View Package Definition" IsEnabled="False"/>
@@ -68,7 +68,7 @@
             <!-- Column 1: labels end at x121 -->
             <TextBlock Canvas.Left="0" Canvas.Top="61" Width="121" Style="{StaticResource L}" Text="Business Location :"/>
             <TextBox x:Name="LocationBox" Canvas.Left="128" Canvas.Top="57" Width="221" Style="{StaticResource FormBox}" IsReadOnly="True" Focusable="False"/>
-            <Button Canvas.Left="356" Canvas.Top="57" Style="{StaticResource SmallLookup}" ToolTip="Business Location" Click="NotBuilt_Click"/>
+            <Button Canvas.Left="356" Canvas.Top="57" Style="{StaticResource SmallLookup}" ToolTip="Business Location" IsEnabled="False"/>
             <TextBlock Canvas.Left="0" Canvas.Top="86" Width="121" Style="{StaticResource L}" Text="Payment Status :"/>
             <TextBlock x:Name="PaymentStatusText" Canvas.Left="132" Canvas.Top="86" Style="{StaticResource V}"/>
             <TextBlock Canvas.Left="0" Canvas.Top="106" Width="121" Style="{StaticResource L}" Text="Invoice Number :"/>
@@ -99,7 +99,7 @@
             <!-- Column 3: labels end at x688 -->
             <TextBlock Canvas.Left="500" Canvas.Top="63" Width="188" Style="{StaticResource L}" Text="Cash Register :"/>
             <TextBox x:Name="RegisterBox" Canvas.Left="699" Canvas.Top="59" Width="215" Style="{StaticResource FormBox}" IsReadOnly="True" Focusable="False"/>
-            <Button Canvas.Left="921" Canvas.Top="59" Style="{StaticResource SmallLookup}" ToolTip="Cash Register" Click="NotBuilt_Click"/>
+            <Button Canvas.Left="921" Canvas.Top="59" Style="{StaticResource SmallLookup}" ToolTip="Cash Register" IsEnabled="False"/>
             <TextBlock Canvas.Left="500" Canvas.Top="88" Width="188" Style="{StaticResource L}" Text="Payment Type :"/>
             <TextBlock x:Name="PaymentTypeText" Canvas.Left="699" Canvas.Top="88" Style="{StaticResource V}"/>
             <TextBlock Canvas.Left="500" Canvas.Top="111" Width="188" Style="{StaticResource L}" Text="Email Invoice :"/>
