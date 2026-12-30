@@ -376,6 +376,50 @@ public sealed class ItemImport(ProductCatalog catalog, StoreData store, Business
         return result;
     }
 
+    /// <summary>Export Item Price List (guide D364): the file the upload reads back after the prices are edited.</summary>
+    public static void WritePriceList(string path, IEnumerable<(Product Item, decimal Price, decimal Mrp)> rows)
+    {
+        using var book = new XLWorkbook();
+        var sheet = book.Worksheets.Add("PriceList");
+        string[] columns = ["BARCODE", "ITEMNAME", "SALESPRICEAFTERTAX", "MRP"];
+        for (var c = 0; c < columns.Length; c++) sheet.Cell(1, c + 1).Value = columns[c];
+        var row = 2;
+        foreach (var (item, price, mrp) in rows)
+        {
+            sheet.Cell(row, 1).Value = item.Barcode;
+            sheet.Cell(row, 2).Value = item.Name;
+            sheet.Cell(row, 3).Value = price;
+            sheet.Cell(row++, 4).Value = mrp;
+        }
+        sheet.Row(1).Style.Font.Bold = true;
+        sheet.Columns().AdjustToContents();
+        book.SaveAs(path);
+    }
+
+    /// <summary>Upload Item Price List: the good rows of the file; each bad row adds a message to <paramref name="errors"/>.</summary>
+    public static List<(Product Item, decimal Price, decimal Mrp)> ReadPriceList(ProductCatalog catalog, string path, List<string> errors)
+    {
+        var rows = Read(path, out _);
+        var result = new List<(Product, decimal, decimal)>();
+        static bool Money(string text, out decimal value) =>
+            decimal.TryParse(text, NumberStyles.Number, CultureInfo.CurrentCulture, out value)
+            || decimal.TryParse(text, NumberStyles.Number, CultureInfo.InvariantCulture, out value);
+        for (var i = 0; i < rows.Count; i++)
+        {
+            var barcode = rows[i].GetValueOrDefault(Key("Barcode"), "");
+            var text = rows[i].GetValueOrDefault(Key("SalesPriceAfterTax"), "");
+            var mrpText = rows[i].GetValueOrDefault(Key("MRP"), "");
+            var item = barcode.Length > 0 ? catalog.FindByBarcode(barcode) ?? catalog.FindByCode(barcode) : null;
+            var mrp = 0m;
+            if (item is null) errors.Add($"Row {i + 2}: no item has the barcode \"{barcode}\".");
+            else if (!Money(text, out var price) || price <= 0) errors.Add($"Row {i + 2}: price \"{text}\" must be a number above zero.");
+            else if (mrpText.Length > 0 && (!Money(mrpText, out mrp) || mrp < 0)) errors.Add($"Row {i + 2}: MRP \"{mrpText}\" is not a number.");
+            else if (mrp > 0 && price > mrp) errors.Add($"Row {i + 2}: Sales Price cannot be more than MRP.");
+            else result.Add((item, price, mrp));
+        }
+        return result;
+    }
+
     public sealed record GrnRow(int LineNo, Product Item, decimal Quantity, decimal? FreeQuantity, decimal? DiscountPercent, decimal? UnitPriceBeforeTax,
         decimal? SubTotalAfterTax, decimal? SalesPrice, decimal? Mrp, string BatchNumber, string ExpiryDate);
 

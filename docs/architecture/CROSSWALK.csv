@@ -146,7 +146,7 @@ D2-145,OPEN,G_MONEY,D217,,reports/reference-docs2-extract/findings/cbatch_08.md,
 D2-146,OPEN,C_SALE,D246,D246,reports/reference-docs2-extract/findings/cbatch_09.md,LOGIC.md §3,Models/SalesReturnRecord.cs;Models/SetUpModule.cs,cited
 D2-147,OPEN,PRINTING,D275,D275,reports/reference-docs2-extract/findings/cbatch_10.md,LOGIC.md §2; DOCUMENTS.md §3,Views/InvoiceDetailsWindow.xaml;Views/InvoiceDetailsWindow.xaml.cs,cited
 D2-148,OPEN,C_SALE,D304,,reports/reference-docs2-extract/findings/cbatch_11.md,LOGIC.md §3,Views/SetUpListSpecs.cs;Views/TaxManagerWindow.xaml,cited
-D2-149,OPEN,C_SALE,D316,D316,reports/reference-docs2-extract/findings/cbatch_12.md,LOGIC.md §3,,cited
+D2-149,BUILT_UNPROVEN,C_SALE,D316,D316,reports/reference-docs2-extract/findings/cbatch_12.md,LOGIC.md §3,,cited
 D2-150,BUILT_UNPROVEN,C_SALE,D318,D318,reports/reference-docs2-extract/findings/cbatch_12.md,LOGIC.md §3,,cited
 D2-151,BUILT_UNPROVEN,C_SALE,D347,D347,reports/reference-docs2-extract/findings/cbatch_13.md,LOGIC.md §3,Themes/Theme.xaml;Views/SetUpForms.cs,cited
 D2-152,OPEN,A_MASTERS,D354,D354,reports/reference-docs2-extract/findings/cbatch_13.md,LOGIC.md §9,Models/Customer.cs;Models/InvoiceLine.cs,cited
@@ -287,9 +287,9 @@ D2-286,OPEN,A_MASTERS,D181,D181,reports/reference-docs2-extract/findings/cbatch_
 D2-287,OPEN,A_MASTERS,D281,D281,reports/reference-docs2-extract/findings/cbatch_10.md,LOGIC.md §9,Views/SettingsDialogs.cs;Views/SettingsLayouts.cs,cited
 D2-288,BUILT_UNPROVEN,C_SALE,D319,D319,reports/reference-docs2-extract/findings/cbatch_12.md,LOGIC.md §3,Views/SetUpForms.cs;Views/SetUpListSpecs.cs,cited
 D2-289,OPEN,C_SALE,D324,D324,reports/reference-docs2-extract/findings/cbatch_12.md,LOGIC.md §3,Themes/Theme.xaml;Models/InvoiceLine.cs,cited
-D2-290,OPEN,C_SALE,D337,D337,reports/reference-docs2-extract/findings/cbatch_12.md,LOGIC.md §3,,cited
+D2-290,BUILT_UNPROVEN,C_SALE,D337,D337,reports/reference-docs2-extract/findings/cbatch_12.md,LOGIC.md §3,,cited
 D2-291,OPEN,C_SALE,D338,D338,reports/reference-docs2-extract/findings/cbatch_12.md,LOGIC.md §3,Services/StoreData.SetUp.cs,cited
-D2-292,OPEN,A_MASTERS,D364,D364,reports/reference-docs2-extract/findings/cbatch_14.md,LOGIC.md §9,Views/SetUpPages34.cs;Models/InvoiceLine.cs,cited
+D2-292,BUILT_UNPROVEN,A_MASTERS,D364,D364,reports/reference-docs2-extract/findings/cbatch_14.md,LOGIC.md §9,Views/SetUpPages34.cs;Models/InvoiceLine.cs,cited
 D2-293,OPEN,C_SALE,D403,D403,reports/reference-docs2-extract/findings/cbatch_16.md,LOGIC.md §3,Services/StoreData.SetUp.cs;Views/SetUpListSpecs.cs,cited
 D2-294,OPEN,A_MASTERS,D515,D515,reports/reference-docs2-extract/findings/cbatch_35.md,LOGIC.md §9,Views/SetUpPages34.cs;Views/SetUpForms.cs,cited
 D2-295,OPEN,A_MASTERS,D521,D521,reports/reference-docs2-extract/findings/cbatch_37.md,LOGIC.md §9,Models/SetUpModule.cs;Views/BusinessLocationManagerView.cs,cited
@@ -479,11 +479,11 @@ TILE-c9ecad15,OPEN,E_STOCK,D524;D469,D524;D469,docs/original-evidence/behaviour_
 TILE-3a92fff1,OPEN,A_MASTERS,D027;D075,,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §9,Views/SetUpPages2.cs,matched
 TILE-4c6f7973,OPEN,A_MASTERS,D027,,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §9,Views/SetUpPages2.cs,matched
 TILE-9d00e646,OPEN,A_MASTERS,D027,,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §9,Views/SetUpPages2.cs,matched
-TILE-12952e3f,OPEN,A_MASTERS,D219,D219,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §9,Views/SetUpListSpecs.cs,matched
+TILE-12952e3f,BUILT_UNPROVEN,A_MASTERS,D219,D219,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §9,Views/SetUpListSpecs.cs,matched
 TILE-7fae9687,OPEN,A_MASTERS,D219,D219,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §9,Views/SetUpListSpecs.cs,matched
 TILE-1911bdd1,OPEN,A_MASTERS,D255;D446,D446,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §9,Views/SetUpPages34.cs,matched
-TILE-396a4195,OPEN,A_MASTERS,D364;D656,D364;D656,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §9,Views/SetUpPages34.cs,matched
-TILE-68fddf9e,OPEN,A_MASTERS,D364,D364,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §9,Views/SetUpPages34.cs,matched
+TILE-396a4195,BUILT_UNPROVEN,A_MASTERS,D364;D656,D364;D656,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §9,Views/SetUpPages34.cs,matched
+TILE-68fddf9e,BUILT_UNPROVEN,A_MASTERS,D364,D364,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §9,Views/SetUpPages34.cs,matched
 TILE-f4c6cb11,OPEN,A_MASTERS,D255,,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §9,Views/SetUpPages34.cs,matched
 TILE-0b714cee,OPEN,B_PURCHASE,D247;D286,D286,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §5,Views/SetUpListSpecs.cs,matched
 TILE-698330f2,OPEN,B_PURCHASE,D256,D256,docs/original-evidence/behaviour_map/25_Set_Up,LOGIC.md §5,Views/SetUpListSpecs.cs,matched

@@ -142,6 +142,20 @@ public static class SetUpListSpecs
     private static TablePageSpec Offers()
     {
         var s = new TablePageSpec("offers", "Offers", "Offer").Std();
+        // A copy to change: inactive, and without the weightage, which only one offer may have (guide D219).
+        s.Tile("dlg_clone", "Clone Offer", needsRow: true, run: (v, r) =>
+        {
+            var copy = r!.Clone();
+            var name = $"Copy of {r.Text("OfferName")}";
+            for (var n = 2; v.Store.Table("offers").Any(o => o.Text("OfferName").Equals(name, StringComparison.OrdinalIgnoreCase)); n++)
+                name = $"Copy {n} of {r.Text("OfferName")}";
+            copy["OfferName"] = name;
+            copy["IsActive"] = false;
+            copy["PreferenceWeightage"] = 0m;
+            v.Store.Table("offers").Add(copy);
+            v.Store.PersistTables("offers");
+            MessageWindow.ShowInfo(v.Owner, "Information", "Your Offer is cloned successfully.");
+        });
         s.Gap().Tile("cu_offer", "Offers Applied On Invoices", run: (v, _) =>
             MessageWindow.ShowInfo(v.Owner, "Offers", "Billing applies item, category, invoice amount, Buy X get Y and free item offers. Collection and category quantity offers are saved only."));
         s.Radio("Show All", null, true)

@@ -89,6 +89,26 @@ public sealed partial class StoreData
     /// The price (with tax) of an item in a Set-Up > Price Lists list that is not fixed margin and belongs to this customer
     /// group, or null. Fixed-margin lists act through the group's margin (CustomerGroup.PriceDiscountPercent) instead.
     /// </summary>
+    /// <summary>
+    /// Saves uploaded prices on a price list. An item the list did not have, uploaded at its own default price and MRP,
+    /// stays off the list, so it keeps following the item. Returns how many prices were saved.
+    /// </summary>
+    public int UploadPriceList(SetUpRecord list, IEnumerable<(Product Item, decimal Price, decimal Mrp)> rows)
+    {
+        if (list.Raw("Items") is not Dictionary<string, decimal> prices) list["Items"] = prices = [];
+        if (list.Raw("Mrps") is not Dictionary<string, decimal> mrps) list["Mrps"] = mrps = [];
+        var saved = 0;
+        foreach (var (item, price, mrp) in rows)
+        {
+            if (!prices.ContainsKey(item.Code) && price == Views.PriceListItemRow.DefaultWithTax(item) && (mrp == 0 || mrp == item.Mrp)) continue;
+            prices[item.Code] = price;
+            if (mrp > 0) mrps[item.Code] = mrp;
+            saved++;
+        }
+        if (saved > 0) PersistTables("price_lists");
+        return saved;
+    }
+
     public decimal? PriceListPrice(string customerGroup, string itemCode)
     {
         foreach (var list in Table("price_lists"))

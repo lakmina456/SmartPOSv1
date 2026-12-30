@@ -2403,6 +2403,26 @@ Check("Stock value: units no GRN accounts for take the last price", Added() == (
     Check("Free item on 100: below the amount the item is charged", gift.OfferDiscount == 0 && due.Count == 0);
 }
 
+// Export and upload of a manual price list (guide D364).
+{
+    var list = new SetUpRecord("price_lists");
+    list["Name"] = "Probe prices";
+    list["IsFixedMarginPercentage"] = false;
+    list["CustomerGroup"] = "";
+    store.Table("price_lists").Add(list);
+    var two = store.Catalog.All().Where(p => p.Barcode.Length > 0 && p.Price > 10 && p.Mrp >= p.Price).Take(3).ToList();
+    var file = Path.Combine(Path.GetTempPath(), "probe-prices.xlsx");
+    ItemImport.WritePriceList(file, [(two[0], two[0].Price - 1, two[0].Mrp), (two[1], two[1].Price, two[1].Mrp), (two[2], two[2].Mrp + 5, two[2].Mrp)]);
+    var errors = new List<string>();
+    var rows = ItemImport.ReadPriceList(store.Catalog, file, errors);
+    File.Delete(file);
+    var pricesSaved = store.UploadPriceList(list, rows);
+    var pricesKept = Load().Table("price_lists").First(l => l.Text("Name") == "Probe prices").Raw("Items") as Dictionary<string, decimal>;
+    Check("Price list upload: changed price kept, untouched item left off, price above MRP refused",
+        pricesSaved == 1 && errors.Count == 1 && pricesKept is { Count: 1 } && pricesKept[two[0].Code] == two[0].Price - 1,
+        $"saved {pricesSaved}, errors {string.Join(" / ", errors)}");
+}
+
 // Shift numbers to fill the missing ones (guide D520). Last: the store in memory is stale afterwards.
 {
     var shiftStore = Load();

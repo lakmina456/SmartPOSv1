@@ -323,6 +323,17 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 ## Entries (newest first)
 
+### E-219  2026-12-30  Claude Code (Sonnet 5.6)  S6 part 2 (user: "continue all things with recommend")
+- **Built:** Buy X get Y and Free Item On Invoice offers (form and engine); Clone Offer (D219); Export / Upload Item Price List
+  as .xlsx (D364), replacing the CSV export on Price Lists.
+- **Choices made, not verified:** a free item is discounted when it is scanned, never added by itself (F12 and the status
+  line say one is due); the same item as buy and free means every X+Y pieces; the free item does not count towards the
+  invoice total; an uploaded item left at its default price and MRP stays off the list.
+- **Verified:** build 0 errors, 0 warnings; posting probe on a copy 1157 PASS, ALL PASS.
+- **NOT checked:** the offer forms, Clone, and the file dialogs were not clicked; not compared with the original.
+- **Left in S6:** collection and category quantity offers, coupon-only offers, basic-price discounts, price list header
+  fields, Lower / Raise Tax Rate and Increase / Decrease Tax Percent (no guide says what they change, so not guessed).
+
 ### E-218  2026-12-30  Claude Code (Sonnet 5.6)  S6 part 1: offers apply to bills (user: "do recommend": S6 before S5 leftovers)
 - **Built:** `Services/OfferEngine.cs` (Discount On Item, On Category, On Invoice Amount); the offer form's items / categories
   and Set Discount Level; line columns OfferDiscount and OfferName (migration 0045); the F12 panel names the offer; a used

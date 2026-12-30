@@ -1,3 +1,4 @@
+using System.IO;
 using System.Collections;
 using System.Windows;
 using System.Windows.Controls;
@@ -744,7 +745,8 @@ public sealed class PriceListsView : RecordManagerView
         AddTile("im_add", "Add Item To Price List (Insert)", (_, _) => Add());
         AddTile("sim_delete", "Remove Item From Price List (Delete)", (_, _) => { if (Selected is { } r) Delete(r); }, needsRow: true);
         AddGap();
-        AddTile("rp_excel", "Export To Excel", (_, _) => Export());
+        AddTile("im_export", "Export Item Price List", (_, _) => Export());
+        AddTile("im_upload", "Upload Item Price List", (_, _) => Upload());
         AddTile("refresh", "Refresh", (_, _) => Reload(Selected));
         UsePages(25);
         AddColumn("Basic Sales Price", "BasicSalesPrice", CellKind.Number);
@@ -888,12 +890,55 @@ public sealed class PriceListsView : RecordManagerView
         Reload();
     }
 
-    private void Export() => CsvExport.Save(Owner, Title, "PriceList.csv",
-    [
-        new ReportColumn("Name", "Name", 150), new ReportColumn("Barcode", "Barcode", 90), new ReportColumn("Basic Sales Price", "BasicSalesPrice", 80, true),
-        new ReportColumn("Sales Price With Tax", "SalesPriceWithTax", 80, true), new ReportColumn("MRP", "Mrp", 70, true),
-        new ReportColumn("Default Sales Price With Tax", "DefaultSalesPriceWithTax", 80, true),
-    ], Rows);
+    /// <summary>Every item with the price the list gives it now, ready to be edited and uploaded (guide D364).</summary>
+    private void Export()
+    {
+        if (!ManualList(out var list)) return;
+        var save = new Microsoft.Win32.SaveFileDialog { Title = "Save As", FileName = "PriceList.xlsx", Filter = "Excel Workbook (*.xlsx)|*.xlsx" };
+        if (save.ShowDialog(Owner) != true) return;
+        var prices = Prices(list);
+        try
+        {
+            ItemImport.WritePriceList(save.FileName, Store.Catalog.All().OrderBy(p => p.Name).Select(p =>
+                (p, prices.TryGetValue(p.Code, out var own) ? own : PriceListItemRow.DefaultWithTax(p), StoreData.ListMrp(list, p))));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            MessageWindow.ShowWarning(Owner, Title, ex.Message);
+            return;
+        }
+        MessageWindow.ShowInfo(Owner, "Information", "Price list exported.");
+    }
+
+    private void Upload()
+    {
+        if (!ManualList(out var list)) return;
+        var open = new Microsoft.Win32.OpenFileDialog { Title = "Import Data for Price List", Filter = "Excel or text files (*.xlsx;*.xlsm;*.csv;*.txt)|*.xlsx;*.xlsm;*.csv;*.txt" };
+        if (open.ShowDialog(Owner) != true) return;
+        var errors = new List<string>();
+        try
+        {
+            var rows = ItemImport.ReadPriceList(Store.Catalog, open.FileName, errors);
+            var changed = Store.UploadPriceList(list, rows);
+            var report = $"{changed} item price(s) saved to {list.Text("Name")}.";
+            if (errors.Count > 0) report += $"\n{errors.Count} row(s) skipped:\n" + string.Join("\n", errors.Take(10));
+            MessageWindow.ShowInfo(Owner, "Information", report);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or InvalidOperationException)
+        {
+            MessageWindow.ShowWarning(Owner, Title, ex.Message);
+        }
+        Reload();
+    }
+
+    private bool ManualList(out SetUpRecord list)
+    {
+        list = List!;
+        if (List is null) return false;
+        if (!list.Flag("IsFixedMarginPercentage")) return true;
+        MessageWindow.ShowInfo(Owner, "Information", "A fixed-margin price list works its prices out itself. Untick Is Fixed Margin Percentage to set prices.");
+        return false;
+    }
 }
 
 // ===================================================================== Graph (0221)
