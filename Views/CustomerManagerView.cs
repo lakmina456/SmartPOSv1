@@ -66,7 +66,7 @@ public sealed class CustomerManagerView : RecordManagerView
         AddTile("cu_loyalty_check", "Adjust Loyalty Points", (_, _) => AdjustPoints(), enabled: Enrolled, right: "Customer - Edit");
         AddGap();
         AddTile("sim_export_grn", "Export Customers", (_, _) => Export());
-        AddTile("cu_import", "Import Customers", null, right: "Customer - Add");
+        AddTile("cu_import", "Import Customers", (_, _) => Import(), right: "Customer - Add");
         AddTile("sid_add_label", "Print Customer Labels", null);
         AddTile("cm_card_rs", "Customer Price List", (_, _) => PriceList(), needsRow: true);
         AddTile("cu_mail_check", "Send Email To Selected Customer", null);
@@ -612,15 +612,40 @@ public sealed class CustomerManagerView : RecordManagerView
         Reload(c);
     }
 
-    private void Export() =>
-        CsvExport.Save(Owner, "Export Customers", "Customers.csv",
-        [
-            new ReportColumn("Customer Code", "Code", 0), new ReportColumn("Name", "Name", 0), new ReportColumn("Search Code", "SearchCode", 0),
-            new ReportColumn("Customer Group Name", "Group", 0), new ReportColumn("Is Enrolled For Loyalty Points", "IsLoyaltyEnrolledText", 0),
-            new ReportColumn("Loyalty Number", "LoyaltyNumber", 0), new ReportColumn("Current Store Credit", "StoreCredit", 0, true, "N2"),
-            new ReportColumn("Mobile Number", "Mobile", 0), new ReportColumn("Telephone Number", "Telephone", 0),
-            new ReportColumn("E Mail", "Email", 0), new ReportColumn("Address 1", "Address1", 0), new ReportColumn("City", "City", 0),
-        ], Rows);
+    private void Export()
+    {
+        var save = new Microsoft.Win32.SaveFileDialog { Title = "Export Customers", FileName = "Customer List.xlsx", Filter = "Excel Workbook (*.xlsx)|*.xlsx" };
+        if (save.ShowDialog(Owner) != true) return;
+        try { ItemImport.WriteCustomerList(save.FileName, Rows.Cast<Customer>()); }
+        catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException)
+        {
+            MessageWindow.ShowWarning(Owner, "Export Customers", ex.Message);
+            return;
+        }
+        MessageWindow.ShowInfo(Owner, "Information", $"\"Customer List\" was saved successfully as \"{save.FileName}\".");
+    }
+
+    /// <summary>Upload Customers: the backup question first, then the file (guide D085).</summary>
+    private void Import()
+    {
+        if (!MessageWindow.ConfirmBulkChange(Owner, Store)) return;
+        var open = new Microsoft.Win32.OpenFileDialog { Title = "Import Data for Customers", Filter = "Excel or text files (*.xlsx;*.xlsm;*.csv;*.txt)|*.xlsx;*.xlsm;*.csv;*.txt" };
+        if (open.ShowDialog(Owner) != true) return;
+        var log = new List<string>();
+        var errors = new List<string>();
+        try
+        {
+            var (added, updated) = Store.ImportCustomers(ItemImport.Read(open.FileName, out _), log.Add, errors.Add);
+            var report = $"Import of \"{open.FileName}\" is completed.\n{added} added, {updated} updated.";
+            if (errors.Count > 0) report += $"\n{errors.Count} row(s) refused:\n" + string.Join("\n", errors.Take(10));
+            MessageWindow.ShowInfo(Owner, "Import", report);
+        }
+        catch (Exception ex) when (ex is System.IO.IOException or System.IO.InvalidDataException or UnauthorizedAccessException or InvalidOperationException)
+        {
+            MessageWindow.ShowWarning(Owner, "Import Customers", ex.Message);
+        }
+        Reload();
+    }
 
     /// <summary>Selling prices for the selected customer's group (the group's price list discount on every item).</summary>
     private void PriceList()

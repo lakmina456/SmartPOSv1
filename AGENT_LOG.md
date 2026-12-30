@@ -323,6 +323,14 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 ## Entries (newest first)
 
+### E-221  2026-12-30  Claude Code (Sonnet 5.6)  S7 part 2: Upload Customers
+- **Built:** Customers > Import Customers (.xlsx / .csv / '|' text; backup question first; known CustomerCode updates,
+  blank code adds; empty cell keeps the value; loyalty opening points given once). Export Customers now writes .xlsx with
+  the same columns (replaces the CSV), so the file can be edited and uploaded.
+- **Verified:** build 0 errors, 0 warnings; posting probe on a copy 1167 PASS, ALL PASS.
+- **NOT checked:** the dialogs clicked in the running app; not compared with the original (it shows a log window with
+  Start Import; SmartPOS shows one summary box); no startup-file button.
+
 ### E-220  2026-12-30  Claude Code (Sonnet 5.6)  S7 part 1: loyalty points bug, store credit to cash
 - **Bug fixed:** points redeemed or adjusted in Customer Manager were kept only in memory. After a restart the points came
   back while the store credit stayed, so the same points could be redeemed again. Now saved (Set-Up row table

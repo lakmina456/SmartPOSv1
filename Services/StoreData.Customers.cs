@@ -46,6 +46,80 @@ public sealed partial class StoreData
         PersistCustomer(customer);
     }
 
+    /// <summary>
+    /// Upload Customers (guides D085, D086, D113): a row with a known CustomerCode updates that customer, one without a
+    /// code adds a customer. An empty cell leaves the value as it is. Each row is saved or refused on its own.
+    /// </summary>
+    public (int Added, int Updated) ImportCustomers(IReadOnlyList<Dictionary<string, string>> rows, Action<string> log, Action<string> fail)
+    {
+        Require("Customer - Add");
+        var (added, updated) = (0, 0);
+        for (var n = 0; n < rows.Count; n++)
+        {
+            var row = rows[n];
+            string Cell(params string[] names) => names.Select(x => row.GetValueOrDefault(ItemImport.Key(x), "").Trim()).FirstOrDefault(v => v.Length > 0) ?? "";
+            var line = $"Line No: \"{n + 2}\"";
+            var code = Cell("CustomerCode");
+            var customer = code.Length > 0 ? Customers.FirstOrDefault(x => x.Code.Equals(code, StringComparison.OrdinalIgnoreCase)) : null;
+            var isNew = customer is null;
+            var (first, last) = (Cell("FirstName"), Cell("LastName"));
+            if (isNew && first.Length == 0) { fail($"{line} First Name is empty."); continue; }
+            customer ??= new Customer { Code = code.Length > 0 ? code : NextCustomerCode(), Name = first };
+
+            var before = (customer.Name, customer.FirstName, customer.LastName, customer.SearchCode, customer.Group, customer.IsLoyaltyEnrolled,
+                customer.LoyaltyNumber, customer.EnrollmentDate, customer.Mobile, customer.Telephone, customer.Email, customer.Address1,
+                customer.Address2, customer.City, customer.GstNo);
+            void Set(string value, Action<string> apply) { if (value.Length > 0) apply(value); }
+            try
+            {
+                if (first.Length > 0)
+                {
+                    customer.FirstName = first;
+                    customer.LastName = last.Length > 0 ? last : customer.LastName;
+                    customer.Name = $"{customer.FirstName} {customer.LastName}".Trim();
+                }
+                Set(Cell("SearchCode"), v => customer.SearchCode = v);
+                var group = Cell("CustomerGroup", "CustomerGroupName");
+                if (group.Length > 0)
+                    customer.Group = CustomerGroups.FirstOrDefault(g => g.Name.Equals(group, StringComparison.OrdinalIgnoreCase))?.Name
+                        ?? throw new InvalidOperationException($"there is no customer group \"{group}\".");
+                if (Cell("IsEnrolledForLoyalty", "IsEnrolledForLoyaltyPoints").ToLowerInvariant() is "1" or "yes" or "true") customer.IsLoyaltyEnrolled = true;
+                Set(Cell("LoyaltyNumber"), v => customer.LoyaltyNumber = v);
+                var mobile = Cell("MobileNumber", "Mobile");
+                Set(mobile, v => customer.Mobile = v);
+                Set(Cell("TelephoneNumber", "Telephone"), v => customer.Telephone = v);
+                Set(Cell("Email", "EmailAddress"), v => customer.Email = v);
+                Set(Cell("Address1"), v => customer.Address1 = v);
+                Set(Cell("Address2"), v => customer.Address2 = v);
+                Set(Cell("City"), v => customer.City = v);
+                Set(Cell("GSTNumber", "GstNo"), v => customer.GstNo = v);
+                var opening = Cell("LoyaltyPointsOpeningBalance");
+                var points = 0m;
+                if (opening.Length > 0 && (!decimal.TryParse(opening, out points) || points < 0))
+                    throw new InvalidOperationException($"loyalty points \"{opening}\" is not a number.");
+                if (points > 0 && !customer.IsLoyaltyEnrolled)
+                    throw new InvalidOperationException("loyalty points need the customer enrolled for loyalty.");
+                SaveCustomer(customer, isNew, mobile.Length > 0);
+                // Once only, so a second upload of the same file does not give the points again.
+                if (points > 0 && !Table(LoyaltyMoves).Any(r => r.Text("CustomerCode") == customer.Code && r.Text("NarrationText") == OpeningPoints))
+                    Post("Could not save the loyalty points.", () => AddLoyaltyMove(customer, DateTime.Now, points, 0, 0, OpeningPoints));
+                if (isNew) added++; else updated++;
+                log($"{line} Customer \"{customer.Name}\" {(isNew ? "added" : "updated")} successfully.");
+            }
+            catch (InvalidOperationException ex)
+            {
+                if (!isNew)
+                    (customer.Name, customer.FirstName, customer.LastName, customer.SearchCode, customer.Group, customer.IsLoyaltyEnrolled,
+                        customer.LoyaltyNumber, customer.EnrollmentDate, customer.Mobile, customer.Telephone, customer.Email, customer.Address1,
+                        customer.Address2, customer.City, customer.GstNo) = before;
+                fail($"{line} {ex.Message}");
+            }
+        }
+        return (added, updated);
+    }
+
+    private const string OpeningPoints = "Opening balance";
+
     /// <summary>What two mobile numbers are compared by: the last digits, "Phone Number Length" of them, without spaces and signs.</summary>
     private static string MobileKey(string mobile, int length)
     {

@@ -122,7 +122,7 @@ public sealed class ItemImport(ProductCatalog catalog, StoreData store, Business
         return [.. cells];
     }
 
-    private static string Key(string name) => new string(name.Where(char.IsLetterOrDigit).ToArray()).ToLowerInvariant();
+    internal static string Key(string name) => new string(name.Where(char.IsLetterOrDigit).ToArray()).ToLowerInvariant();
 
     /// <summary>A checked row: the item to add, or the reasons it cannot be added.</summary>
     public sealed record Checked(int RowNumber, Product? Item, decimal Stock, string Warehouse, string Supplier, string Category, List<string> Errors);
@@ -418,6 +418,32 @@ public sealed class ItemImport(ProductCatalog catalog, StoreData store, Business
             else result.Add((item, price, mrp));
         }
         return result;
+    }
+
+    /// <summary>Export Customers: the columns Upload Customers reads back (guides D085, D086).</summary>
+    public static void WriteCustomerList(string path, IEnumerable<Customer> customers)
+    {
+        using var book = new XLWorkbook();
+        var sheet = book.Worksheets.Add("Customers");
+        string[] columns =
+        [
+            "CUSTOMERCODE", "FIRSTNAME", "LASTNAME", "SEARCHCODE", "CUSTOMERGROUP", "ISENROLLEDFORLOYALTY", "LOYALTYNUMBER",
+            "LOYALTYPOINTSOPENINGBALANCE", "MOBILENUMBER", "TELEPHONENUMBER", "EMAIL", "ADDRESS1", "ADDRESS2", "CITY", "GSTNUMBER",
+        ];
+        for (var c = 0; c < columns.Length; c++) sheet.Cell(1, c + 1).Value = columns[c];
+        var row = 2;
+        foreach (var x in customers)
+        {
+            var first = x.FirstName.Length > 0 ? x.FirstName : x.Name;
+            // The opening balance stays empty: it is for points brought over from before, not the points held now.
+            string[] values = [x.Code, first, x.LastName, x.SearchCode, x.Group, x.IsLoyaltyEnrolled ? "1" : "0", x.LoyaltyNumber,
+                "", x.Mobile, x.Telephone, x.Email, x.Address1, x.Address2, x.City, x.GstNo];
+            for (var c = 0; c < values.Length; c++) sheet.Cell(row, c + 1).Value = values[c];
+            row++;
+        }
+        sheet.Row(1).Style.Font.Bold = true;
+        sheet.Columns().AdjustToContents();
+        book.SaveAs(path);
     }
 
     public sealed record GrnRow(int LineNo, Product Item, decimal Quantity, decimal? FreeQuantity, decimal? DiscountPercent, decimal? UnitPriceBeforeTax,

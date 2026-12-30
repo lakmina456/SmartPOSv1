@@ -2446,6 +2446,34 @@ Check("Stock value: units no GRN accounts for take the last price", Added() == (
     Check("Store credit to cash deleted: both come back", Load().Customers.First(c => c.Code == loyal.Code).StoreCredit == creditBefore + got && drawer.Cash == cashInDrawer);
 }
 
+// Upload Customers (guides D085, D086, D113).
+{
+    var csv = Path.Combine(Path.GetTempPath(), "probe-customers.csv");
+    var known = store.Customers[0];
+    var (knownName, knownCity) = (known.Name, known.City);
+    File.WriteAllText(csv, "CUSTOMERCODE,FIRSTNAME,LASTNAME,CUSTOMERGROUP,ISENROLLEDFORLOYALTY,LOYALTYPOINTSOPENINGBALANCE,CITY\n"
+        + ",Probe,Imported,,1,250,Kandy\n"
+        + $"{known.Code},,,,,,Galle\n"
+        + $"{known.Code},Renamed,,NoSuchGroup,,,Jaffna\n"
+        + ",,,,,,Matara\n");
+    var bad = new List<string>();
+    var uploadRows = ItemImport.Read(csv, out _);
+    var counts = store.ImportCustomers(uploadRows, _ => { }, bad.Add);
+    var made = Load().Customers.SingleOrDefault(c => c.Name == "Probe Imported");
+    Check("Customer upload: adds with a new code and opening points, updates by code",
+        counts == (1, 1) && made is { City: "Kandy", LoyaltyPoints: 250 } && Load().Customers.First(c => c.Code == known.Code) is { City: "Galle" } k && k.Name == knownName,
+        $"{counts} {made?.LoyaltyPoints} {string.Join(" / ", bad)}");
+    Check("Customer upload: a bad row changes nothing", bad.Count == 2 && known.Name == knownName && known.City == "Galle", $"{bad.Count} {known.Name} {known.City}");
+    store.ImportCustomers([new Dictionary<string, string> { ["customercode"] = made!.Code, ["loyaltypointsopeningbalance"] = "250" }], _ => { }, bad.Add);
+    Check("Customer upload: opening points are given once", Load().Customers.First(c => c.Code == made.Code).LoyaltyPoints == 250);
+    var book = Path.Combine(Path.GetTempPath(), "probe-customers.xlsx");
+    ItemImport.WriteCustomerList(book, store.Customers);
+    var exportedAgain = store.ImportCustomers(ItemImport.Read(book, out _), _ => { }, bad.Add);
+    Check("Customer upload: the exported file uploads back", exportedAgain.Added == 0 && exportedAgain.Updated > 0, $"{exportedAgain} {string.Join(" / ", bad.Skip(2).Take(3))}");
+    File.Delete(csv);
+    File.Delete(book);
+}
+
 // Shift numbers to fill the missing ones (guide D520). Last: the store in memory is stale afterwards.
 {
     var shiftStore = Load();

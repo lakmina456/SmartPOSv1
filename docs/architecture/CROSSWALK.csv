@@ -137,7 +137,7 @@ D2-136,OPEN,A_MASTERS,D026,,reports/reference-docs2-extract/findings/cbatch_01.m
 D2-137,BUILT_UNPROVEN,C_SALE,D028,,reports/reference-docs2-extract/findings/cbatch_01.md,LOGIC.md §3,Views/SalesInvoiceManagerWindow.xaml;Views/SettingsDialogs.cs,cited
 D2-138,OPEN,C_SALE,D093,,reports/reference-docs2-extract/findings/cbatch_04.md,LOGIC.md §3,Views/ItemFormWindow.xaml;Models/InvoiceLine.cs,cited
 D2-139,OPEN,A_MASTERS,D103,,reports/reference-docs2-extract/findings/cbatch_04.md,LOGIC.md §9,Views/HiddenModuleSpecs.cs;Views/HiddenModuleForms.cs,cited
-D2-140,OPEN,A_MASTERS,D113,,reports/reference-docs2-extract/findings/cbatch_04.md,LOGIC.md §9,,cited
+D2-140,BUILT_UNPROVEN,A_MASTERS,D113,,reports/reference-docs2-extract/findings/cbatch_04.md,LOGIC.md §9,,cited
 D2-141,OPEN,C_SALE,D155,,reports/reference-docs2-extract/findings/cbatch_06.md,LOGIC.md §3,Views/GrnWindow.xaml.cs;Views/SetUpPages34.cs,cited
 D2-142,OPEN,D_RETURN,D156,,reports/reference-docs2-extract/findings/cbatch_06.md,LOGIC.md §4,Models/SalesReturnRecord.cs;Models/SetUpModule.cs,cited
 D2-143,OPEN,C_SALE,D198,D198,reports/reference-docs2-extract/findings/cbatch_07.md,LOGIC.md §3,Models/Customer.cs;Views/CustomerManagerView.cs,cited
@@ -276,7 +276,7 @@ D2-275,OPEN,E_STOCK,D388,D388,reports/reference-docs2-extract/findings/cbatch_15
 D2-276,OPEN,E_STOCK,D512,D512,reports/reference-docs2-extract/findings/cbatch_34.md,LOGIC.md §6,Models/Inventory.cs;Views/TransferStockView.cs,cited
 D2-277,OPEN,E_STOCK,D523,D523,reports/reference-docs2-extract/findings/cbatch_38.md,LOGIC.md §6,Views/SettingsDialogs.cs;Models/SetUpModule.cs,cited
 D2-278,OPEN,E_STOCK,D552,D552,reports/reference-docs2-extract/findings/cbatch_55.md,LOGIC.md §6,Models/SetUpModule.cs;Views/TransferStockView.cs,cited
-D2-279,OPEN,A_MASTERS,D086,,reports/reference-docs2-extract/findings/cbatch_03.md,LOGIC.md §9,,cited
+D2-279,BUILT_UNPROVEN,A_MASTERS,D086,,reports/reference-docs2-extract/findings/cbatch_03.md,LOGIC.md §9,,cited
 D2-280,OPEN,A_MASTERS,D239,D239,reports/reference-docs2-extract/findings/cbatch_09.md,LOGIC.md §9,,cited
 D2-281,OPEN,A_MASTERS,D255,,reports/reference-docs2-extract/findings/cbatch_09.md,LOGIC.md §9,Views/SetUpPages34.cs;Views/ItemFormWindow.xaml,cited
 D2-282,OPEN,A_MASTERS,D280,D280,reports/reference-docs2-extract/findings/cbatch_10.md,LOGIC.md §9,Views/SetUpListSpecs.cs;Views/CategoryManagerWindow.xaml.cs,cited
