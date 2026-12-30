@@ -85,7 +85,7 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
             cmd.CommandText = """
                 SELECT InvoiceNumber, LineIndex, ItemCode, ItemName, Barcode, MeasuringUnit, Quantity, UnitPrice, MRP,
                        CatalogPrice, Discount, TaxRate, TaxRateOverride, BatchNumber, ExpiryDate, ReturnedQuantity,
-                       Denominations, DiscountNote, TaxName, ItemNote, LabelNumbers
+                       Denominations, DiscountNote, TaxName, ItemNote, LabelNumbers, SalesExecutive, SalesCommission
                 FROM dbo.InvoiceItems ORDER BY InvoiceNumber, LineIndex
                 """;
             cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
@@ -101,7 +101,7 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
                     SqlUtil.Dec(reader, 9), SqlUtil.Dec(reader, 10), SqlUtil.Dec(reader, 11),
                     reader.IsDBNull(12) ? null : reader.GetDecimal(12),
                     SqlUtil.Str(reader, 13), SqlUtil.Date(reader, 14), SqlUtil.Dec(reader, 15), SqlUtil.Str(reader, 16), SqlUtil.Str(reader, 17), SqlUtil.Str(reader, 18),
-                    SqlUtil.Str(reader, 19), SqlUtil.Str(reader, 20)));
+                    SqlUtil.Str(reader, 19), SqlUtil.Str(reader, 20), SqlUtil.Str(reader, 21), SqlUtil.Dec(reader, 22)));
             }
         }
 
@@ -385,9 +385,9 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
         cmd.CommandText = """
             INSERT INTO dbo.InvoiceItems
             (InvoiceNumber, LineIndex, ItemCode, ItemName, Barcode, MeasuringUnit, Quantity, UnitPrice, MRP, CatalogPrice,
-             Discount, TaxRate, TaxRateOverride, BatchNumber, ExpiryDate, ReturnedQuantity, Denominations, DiscountNote, TaxName, ItemNote, LabelNumbers)
+             Discount, TaxRate, TaxRateOverride, BatchNumber, ExpiryDate, ReturnedQuantity, Denominations, DiscountNote, TaxName, ItemNote, LabelNumbers, SalesExecutive, SalesCommission)
             VALUES
-            (@n,@i,@code,@name,@bc,@u,@qty,@up,@mrp,@cp,@d,@tr,@tro,@batch,@exp,@ret,@den,@note,@taxName,@itemNote,@labels)
+            (@n,@i,@code,@name,@bc,@u,@qty,@up,@mrp,@cp,@d,@tr,@tro,@batch,@exp,@ret,@den,@note,@taxName,@itemNote,@labels,@se,@sc)
             """;
         SqlUtil.Add(cmd, "@n", invoiceNumber);
         SqlUtil.Add(cmd, "@i", index);
@@ -410,6 +410,8 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
         SqlUtil.Add(cmd, "@taxName", line.TaxNameOverride ?? "");
         SqlUtil.Add(cmd, "@itemNote", line.Note);
         SqlUtil.Add(cmd, "@labels", line.Labels);
+        SqlUtil.Add(cmd, "@se", line.SalesExecutive);
+        SqlUtil.Add(cmd, "@sc", line.SalesCommission);
         cmd.CommandTimeout = factory.Options.CommandTimeoutSeconds;
         await cmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
     }
@@ -468,7 +470,7 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
 
     public static string WriteOpenBill(OpenBill bill) => JsonSerializer.Serialize(new StoredBill(
         bill.Lines.Select((l, i) => new LineRow(i, l.Product.Code, l.Product.Name, l.Product.Barcode, l.Product.Unit, l.Quantity,
-            l.UnitPrice, l.Mrp, l.CatalogPrice, l.Discount, l.TaxRate, l.TaxRateOverride, l.BatchNo, l.ExpiryDate, 0, l.Denominations, l.DiscountNote, l.TaxNameOverride, l.Note, l.Labels)).ToList(),
+            l.UnitPrice, l.Mrp, l.CatalogPrice, l.Discount, l.TaxRate, l.TaxRateOverride, l.BatchNo, l.ExpiryDate, 0, l.Denominations, l.DiscountNote, l.TaxNameOverride, l.Note, l.Labels, l.SalesExecutive, l.SalesCommission)).ToList(),
         bill.Customer, bill.CustomerCode, bill.SalesExecutive, bill.InvoiceDiscount, bill.Coupon, bill.HoldNote, bill.RemovedItems,
         bill.Number, bill.Date, bill.Editing, bill.Booking, bill.BookingEdit));
 
@@ -530,6 +532,8 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
             DiscountNote = row.DiscountNote ?? "",   // null in a bill stored before the column existed
             Note = row.ItemNote ?? "",
             Labels = row.LabelNumbers ?? "",
+            SalesExecutive = row.SalesExecutive ?? "",
+            SalesCommission = row.SalesCommission,
         };
     }
 
@@ -636,7 +640,8 @@ public sealed class InvoiceRepository(IDbConnectionFactory factory) : IInvoiceRe
     private sealed record LineRow(
         int LineIndex, string ItemCode, string ItemName, string Barcode, string Unit, decimal Quantity, decimal UnitPrice,
         decimal Mrp, decimal CatalogPrice, decimal Discount, decimal TaxRate, decimal? TaxRateOverride,
-        string BatchNumber, DateTime? ExpiryDate, decimal ReturnedQuantity, string Denominations, string? DiscountNote, string? TaxName, string? ItemNote, string? LabelNumbers);
+        string BatchNumber, DateTime? ExpiryDate, decimal ReturnedQuantity, string Denominations, string? DiscountNote, string? TaxName, string? ItemNote, string? LabelNumbers,
+        string? SalesExecutive = null, decimal SalesCommission = 0);
 
     private sealed record PaymentRow(
         int PaymentIndex, DateTime PaidAt, decimal Amount, string Mode, string BankName, string ChequeNumber,

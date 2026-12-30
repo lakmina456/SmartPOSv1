@@ -299,6 +299,17 @@
                     <Button Content="Hold" Style="{StaticResource WinButton}" Width="56" VerticalAlignment="Center" Command="{Binding HoldInvoiceCommand}"/>
                 </StackPanel>
             </Border>
+            <!-- Item level sales executive (Invoice Settings, off by default; D128): for the selected line. -->
+            <Border Grid.Row="1" Height="28" Background="White" BorderBrush="{StaticResource OfferPanelBorderBrush}" BorderThickness="1"
+                    HorizontalAlignment="Right" Visibility="{Binding ShowItemExecutivePanel, Converter={StaticResource BoolToVisibility}}">
+                <StackPanel Orientation="Horizontal" Margin="6,0,6,0">
+                    <TextBlock Text="Item Sales Executive :" Margin="0,0,4,0" VerticalAlignment="Center"/>
+                    <Button Content="Choose" Style="{StaticResource WinButton}" Width="62" VerticalAlignment="Center" Command="{Binding ChooseItemExecutiveCommand}"/>
+                    <Button Content="X" Style="{StaticResource WinButton}" Width="24" Margin="2,0" VerticalAlignment="Center" Command="{Binding ClearItemExecutiveCommand}" ToolTip="Clear"/>
+                    <TextBox Style="{StaticResource FormBox}" Width="170" Height="20" IsReadOnly="True" Focusable="False" VerticalAlignment="Center"
+                             Text="{Binding SelectedLine.SalesExecutive, Mode=OneWay}"/>
+                </StackPanel>
+            </Border>
             <!-- Show Offer Details (F12): offer line and three empty offer boxes under the grid, as in the reference. -->
             <Grid Grid.Row="2" Visibility="{Binding ShowOfferDetails, Converter={StaticResource BoolToVisibility}}">
                 <Grid.ColumnDefinitions>

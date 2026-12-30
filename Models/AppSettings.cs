@@ -79,6 +79,8 @@ public sealed class AppSettings
     public bool SearchNameByCode => Flag("inv.accept_search_code");
     public bool AllowZeroTotal => Flag("inv.zero_total");
     public bool IsExecutiveMandatory => Flag("inv.exec_mandatory");
+    public bool ShowItemExecutivePanel => Flag("inv.exec_item_panel");
+    public bool CommissionForItemsWithoutExecutiveOnly => Flag("inv.exec_commission_items") && Flag("inv.exec_invoice_level") && ShowItemExecutivePanel;
     public bool ShowExpressPay => Flag("inv.show_express");
     public bool ShowOfferDetails => Flag("inv.offer_details");
     public bool ShowUnitColumn => Flag("inv.show_mu_column");

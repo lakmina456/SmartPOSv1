@@ -2250,6 +2250,32 @@ Check("Stock value: units no GRN accounts for take the last price", Added() == (
     MatchesRestart("Booking delete", store);
 }
 
+// Item level sales executive (guide D128). Settings are only changed in memory.
+{
+    var people = store.Employees.Take(2).ToList();
+    var (p1, p2) = (people[0].SalesCommissionPercent, people[1].SalesCommissionPercent);
+    (people[0].SalesCommissionPercent, people[1].SalesCommissionPercent) = (2, 4);
+    var twoLines = Bill().Concat(Bill()).ToList();
+    twoLines[0].SalesExecutive = people[1].Name;
+    var itemSale = store.SavePaidInvoice(store.PeekInvoiceNumber(store.Locations[0]), twoLines, 0, "", drawer, DateTime.Now, people[0].Name,
+        [new InvoicePayment(DateTime.Now, twoLines.Sum(l => l.LineTotal), "Cash")], 0, false, "", true);
+    decimal Share(int i, decimal percent) => Math.Round(itemSale.NetUnitPrice(i) * itemSale.Lines[i].Quantity * percent / 100m, 2, MidpointRounding.AwayFromZero);
+    var itemKept = Load().FindInvoice(itemSale.Number)!;
+    Check("Item executive: the line, its commission and the invoice's commission are kept",
+        itemKept.Lines[0].SalesExecutive == people[1].Name && itemKept.Lines[0].SalesCommission == Share(0, 4)
+        && itemKept.Lines[1].SalesExecutive == "" && itemKept.Lines[1].SalesCommission == 0 && itemKept.SalesCommission > 0,
+        $"{itemKept.Lines[0].SalesExecutive} {itemKept.Lines[0].SalesCommission} {itemKept.SalesCommission}");
+    foreach (var key in new[] { "inv.exec_item_panel", "inv.exec_invoice_level", "inv.exec_commission_items" }) store.Settings.Set(key, "True");
+    MustRollBack("Change item executive", store, "InvoiceItems", () => store.ChangeItemSalesExecutive(itemSale, 1, people[1].Name));
+    store.ChangeInvoiceSalesExecutive(itemSale, people[0].Name);
+    itemKept = Load().FindInvoice(itemSale.Number)!;
+    Check("Items without an executive only: the empty line takes the invoice's, the invoice earns nothing",
+        itemKept.Lines[1].SalesExecutive == people[0].Name && itemKept.Lines[1].SalesCommission == Share(1, 2) && itemKept.SalesCommission == 0,
+        $"{itemKept.Lines[1].SalesExecutive} {itemKept.Lines[1].SalesCommission} {itemKept.SalesCommission}");
+    foreach (var key in new[] { "inv.exec_item_panel", "inv.exec_invoice_level", "inv.exec_commission_items" }) store.Settings.Set(key, "False");
+    (people[0].SalesCommissionPercent, people[1].SalesCommissionPercent) = (p1, p2);
+}
+
 // Shift numbers to fill the missing ones (guide D520). Last: the store in memory is stale afterwards.
 {
     var shiftStore = Load();

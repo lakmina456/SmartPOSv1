@@ -149,7 +149,7 @@
             <!-- Other details, two columns: labels end at x202 and x488 -->
             <Canvas Grid.ColumnSpan="2">
                 <Grid Canvas.Left="0" Canvas.Top="5" Width="202">
-                    <Button Style="{StaticResource LinkL}" Content="Item Sales Executive Name :" Click="NotBuilt_Click" ToolTip="Item Sales Executive"/>
+                    <Button Style="{StaticResource LinkL}" Content="Item Sales Executive Name :" Click="ItemSalesExecutive_Click" ToolTip="Change Sales Executive"/>
                 </Grid>
                 <TextBlock x:Name="ItemExecutiveText" Canvas.Left="218" Canvas.Top="5" Style="{StaticResource V}" Text="-----"/>
                 <TextBlock Canvas.Left="0" Canvas.Top="26" Width="202" Style="{StaticResource L}" Text="Item Sales Commission Amount :"/>

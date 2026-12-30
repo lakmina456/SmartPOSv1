@@ -167,8 +167,15 @@ public sealed class InvoiceLine : ObservableObject
         return result;
     }
 
+    /// <summary>Item Sales Executive of this line (Invoice Settings > item level panel; guide D128), or empty.</summary>
+    public string SalesExecutive { get => _salesExecutive; set => SetProperty(ref _salesExecutive, value); }
+    private string _salesExecutive = "";
+
+    /// <summary>That executive's commission on this line, worked out when the invoice is saved.</summary>
+    public decimal SalesCommission { get; set; }
+
     public InvoiceLine Clone() =>
-        new(Product, Quantity) { UnitPrice = UnitPrice, Mrp = Mrp, Discount = Discount, BatchNo = BatchNo, ExpiryDate = ExpiryDate, CatalogPrice = CatalogPrice, TaxRateOverride = TaxRateOverride, TaxNameOverride = TaxNameOverride, Denominations = Denominations, DiscountNote = DiscountNote, Note = Note, Labels = Labels };
+        new(Product, Quantity) { UnitPrice = UnitPrice, Mrp = Mrp, Discount = Discount, BatchNo = BatchNo, ExpiryDate = ExpiryDate, CatalogPrice = CatalogPrice, TaxRateOverride = TaxRateOverride, TaxNameOverride = TaxNameOverride, Denominations = Denominations, DiscountNote = DiscountNote, Note = Note, Labels = Labels, SalesExecutive = SalesExecutive, SalesCommission = SalesCommission };
 
     private decimal RemoveTax(decimal amountWithTax) => Math.Round(amountWithTax / (1 + TaxRate / 100m), 2);
 

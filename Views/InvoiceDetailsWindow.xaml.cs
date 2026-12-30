@@ -96,7 +96,7 @@ public partial class InvoiceDetailsWindow : DialogBase
         ClearedDateText.Text = i.PaymentClearedDate?.ToString("dd/MM/yyyy", culture) ?? "";
 
         var executive = i.SalesExecutive.Length == 0 ? "-----" : i.SalesExecutive;
-        ItemExecutiveText.Text = executive;
+        ShowLineExecutive();
         InvoiceExecutiveText.Text = executive;
         InvoiceCommissionText.Text = Format(i.SalesCommission);
         SpotReasonText.Text = "";
@@ -130,8 +130,16 @@ public partial class InvoiceDetailsWindow : DialogBase
         TaxTile.IsEnabled = SelectedLine is not null;
     }
 
+    private void ShowLineExecutive()
+    {
+        var line = SelectedLine?.Line;
+        ItemExecutiveText.Text = line is { SalesExecutive.Length: > 0 } ? line.SalesExecutive : "-----";
+        ItemCommissionText.Text = Format(line?.SalesCommission ?? 0);
+    }
+
     private void LineGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
+        ShowLineExecutive();
         TaxTile.IsEnabled = SelectedLine is not null;
         MeasuringTile.IsEnabled = SelectedLine is { Line.Denominations.Length: > 0 };
         ReturnItemTile.IsEnabled = !_invoice.IsCanceled && SelectedLine is not null;
@@ -241,6 +249,20 @@ public partial class InvoiceDetailsWindow : DialogBase
         var picker = new CustomerManagerWindow(_store) { Owner = this };
         if (picker.ShowDialog() != true || picker.Picked is not { } customer) return;
         Change(() => _store.ChangeInvoiceCustomer(_invoice, customer));
+    }
+
+    private void ItemSalesExecutive_Click(object sender, RoutedEventArgs e)
+    {
+        if (SelectedLine is not { } line) return;
+        if (_invoice.IsCanceled)
+        {
+            MessageWindow.ShowInfo(this, "Change Sales Executive", $"Invoice {_invoice.Number} is canceled.");
+            return;
+        }
+        var dialog = new ChangeSalesExecutiveWindow(_store, _invoice, line.Line.SalesExecutive) { Owner = this };
+        if (dialog.ShowDialog() != true) return;
+        var index = line.SerialNo - 1;
+        Change(() => _store.ChangeItemSalesExecutive(_invoice, index, dialog.Executive));
     }
 
     private void SalesExecutive_Click(object sender, RoutedEventArgs e)

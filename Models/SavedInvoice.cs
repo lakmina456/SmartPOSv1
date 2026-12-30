@@ -174,6 +174,7 @@ public sealed class SavedInvoice
         var returned = _returned.ToArray();
         var (canceled, canceledAt, delivered, info, customer) = (IsCanceled, CanceledAt, IsDelivered, _customerInfo, Customer);
         var (executive, commission) = (SalesExecutive, SalesCommission);
+        var lineExecutives = Lines.Select(l => (l.SalesExecutive, l.SalesCommission)).ToList();
         return () =>
         {
             _payments.Clear();
@@ -181,6 +182,7 @@ public sealed class SavedInvoice
             returned.CopyTo(_returned, 0);
             (IsCanceled, CanceledAt, IsDelivered, _customerInfo, Customer) = (canceled, canceledAt, delivered, info, customer);
             (SalesExecutive, SalesCommission) = (executive, commission);
+            for (var i = 0; i < lineExecutives.Count; i++) (Lines[i].SalesExecutive, Lines[i].SalesCommission) = lineExecutives[i];
         };
     }
 

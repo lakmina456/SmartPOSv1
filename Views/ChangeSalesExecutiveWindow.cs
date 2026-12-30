@@ -10,10 +10,10 @@ public sealed class ChangeSalesExecutiveWindow : DialogBase
 {
     private readonly TextBox _executive = new() { Width = 190, Height = 22, IsReadOnly = true, VerticalContentAlignment = VerticalAlignment.Center };
 
-    public ChangeSalesExecutiveWindow(StoreData store, SavedInvoice invoice)
+    public ChangeSalesExecutiveWindow(StoreData store, SavedInvoice invoice, string? current = null)
     {
         Title = "Change Sales Executive";
-        _executive.Text = invoice.SalesExecutive;
+        _executive.Text = current ?? invoice.SalesExecutive;
 
         var pick = new Button { Content = "...", Width = 26, Margin = new Thickness(4, 0, 0, 0) };
         pick.SetResourceReference(StyleProperty, "WinButton");

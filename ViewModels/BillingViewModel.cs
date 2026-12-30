@@ -203,6 +203,7 @@ public sealed class BillingViewModel : ObservableObject
         {
             if (SetProperty(ref _selectedLine, value))
             {
+                OnPropertyChanged(nameof(ShowItemExecutivePanel));
                 OnPropertyChanged(nameof(HasSelection));
                 OnPropertyChanged(nameof(OfferMessage));
             }
@@ -282,6 +283,19 @@ public sealed class BillingViewModel : ObservableObject
 
     /// <summary>Invoice Settings > "Show Hold Note Panel" (off by default): the strip under the grid, once the bill has an item.</summary>
     public bool ShowHoldNotePanel => HasLines && _store.Settings.ShowHoldNotePanel;
+
+    /// <summary>Invoice Settings > "Show Invoice Item Level Sales Executive Panel" (off by default; guide D128).</summary>
+    public bool ShowItemExecutivePanel => HasSelection && _store.Settings.ShowItemExecutivePanel;
+    public RelayCommand ChooseItemExecutiveCommand => new(() =>
+    {
+        if (SelectedLine is { } line && _dialogs.PickEmployee(_store) is { } employee) { line.SalesExecutive = employee.Name; KeepOpenBillSoon(); }
+        RequestEntryFocus();
+    });
+    public RelayCommand ClearItemExecutiveCommand => new(() =>
+    {
+        if (SelectedLine is { } line) { line.SalesExecutive = ""; KeepOpenBillSoon(); }
+        RequestEntryFocus();
+    });
 
     private void PickHoldNote()
     {
@@ -1570,6 +1584,7 @@ public sealed class BillingViewModel : ObservableObject
         OnPropertyChanged(nameof(ProductCategories));
         OnPropertyChanged(nameof(InvoiceNumber));
         OnPropertyChanged(nameof(ShowHoldNotePanel));
+        OnPropertyChanged(nameof(ShowItemExecutivePanel));
         if (context.Messages.Count > 0) SetStatus(context.Messages[^1]);
         RequestEntryFocus();
     }
@@ -1946,6 +1961,7 @@ public sealed class BillingViewModel : ObservableObject
         OnPropertyChanged(nameof(ProductCategories));
         OnPropertyChanged(nameof(InvoiceNumber));
         OnPropertyChanged(nameof(ShowHoldNotePanel));
+        OnPropertyChanged(nameof(ShowItemExecutivePanel));
         if (context.Messages.Count > 0) SetStatus(context.Messages[^1]);
         RequestEntryFocus();
     }
@@ -2181,6 +2197,7 @@ public sealed class BillingViewModel : ObservableObject
         for (var i = 0; i < Lines.Count; i++) Lines[i].SerialNo = i + 1;
         OnPropertyChanged(nameof(HasLines));
         OnPropertyChanged(nameof(ShowHoldNotePanel));
+        OnPropertyChanged(nameof(ShowItemExecutivePanel));
         if (!HasLines) HoldNote = ""; // the panel is gone, so the next bill must not get this note unseen
         RaiseTotalsChanged();
     }

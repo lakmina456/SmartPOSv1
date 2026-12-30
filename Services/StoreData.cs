@@ -200,6 +200,31 @@ public sealed partial class StoreData
         Post("Sales Invoice - Add", "Could not save the invoice.", () => SavePaidInvoiceCore(number, lines, invoiceDiscount, customer, register, savedAt,
             salesExecutive, tenders, returnable, returnableAsAdvance, note, delivered, coupon, holdNote, charges ?? SalesCharges.None));
 
+    /// <summary>The percent of an executive by name, or 0.</summary>
+    private decimal CommissionPercentOf(string name) =>
+        Employees.FirstOrDefault(e => e.Name.Equals(name, StringComparison.OrdinalIgnoreCase))?.SalesCommissionPercent ?? 0;
+
+    /// <summary>
+    /// Commission of the invoice's executive and of each line's (guide D128). With "Apply Commission only for Items
+    /// without Item Level Executive", lines without one take the invoice's executive and the invoice itself earns nothing.
+    /// </summary>
+    private void ApplyCommission(SavedInvoice invoice)
+    {
+        var itemsOnly = Settings.CommissionForItemsWithoutExecutiveOnly;
+        if (itemsOnly)
+            foreach (var line in invoice.Lines.Where(l => l.SalesExecutive.Length == 0))
+                line.SalesExecutive = invoice.SalesExecutive;
+        invoice.SalesCommission = itemsOnly ? 0 : CommissionOn(invoice);
+        for (var i = 0; i < invoice.Lines.Count; i++)
+        {
+            var line = invoice.Lines[i];
+            var percent = CommissionPercentOf(line.SalesExecutive);
+            line.SalesCommission = percent > 0
+                ? Math.Round(invoice.NetUnitPrice(i) * line.Quantity * percent / 100m, 2, MidpointRounding.AwayFromZero)
+                : 0;
+        }
+    }
+
     /// <summary>
     /// The executive's "Sales Commission Percent" of the invoice total. Additional charges count only with Invoice Settings >
     /// "Calculate Sales Executive Commission on Grand Total with Additional Charges" (D442: 577.00 x 2% = 11.54).
@@ -232,7 +257,7 @@ public sealed partial class StoreData
         };
         invoice.ApplyCharges(charges);
         invoice.ApplyRoundOff(RoundOffFor(invoice.Total));
-        invoice.SalesCommission = CommissionOn(invoice);
+        ApplyCommission(invoice);
         AddSale(invoice, register.Location);
         MoveInvoiceStock(invoice, -1, "SALES", savedAt);
         // Gift cards pay in full (no change comes off them), so their balance goes down by the tender.
@@ -485,7 +510,7 @@ public sealed partial class StoreData
             HoldNote = holdNote.Trim(),
         };
         invoice.ApplyRoundOff(RoundOffFor(invoice.Total));
-        invoice.SalesCommission = CommissionOn(invoice);
+        ApplyCommission(invoice);
         AddSale(invoice, register.Location);
         MoveInvoiceStock(invoice, -1, "SALES", savedAt);
         var paid = paymentMode == "Credit" ? 0 : Math.Min(paidAmount ?? invoice.Total, invoice.Total);
@@ -730,7 +755,17 @@ public sealed partial class StoreData
         {
             if (invoice.IsCanceled) throw new InvalidOperationException($"Invoice {invoice.Number} is canceled.");
             invoice.SalesExecutive = executive.Trim();
-            invoice.SalesCommission = CommissionOn(invoice);
+            ApplyCommission(invoice);
+            PersistInvoice(invoice);
+        }, invoice);
+
+    /// <summary>The same for one line's executive (link "Item Sales Executive Name").</summary>
+    public void ChangeItemSalesExecutive(SavedInvoice invoice, int lineIndex, string executive) =>
+        Post("Sales Invoice - Add", "Could not change the sales executive.", () =>
+        {
+            if (invoice.IsCanceled) throw new InvalidOperationException($"Invoice {invoice.Number} is canceled.");
+            invoice.Lines[lineIndex].SalesExecutive = executive.Trim();
+            ApplyCommission(invoice);
             PersistInvoice(invoice);
         }, invoice);
 
