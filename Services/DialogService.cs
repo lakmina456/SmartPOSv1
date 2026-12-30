@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Windows;
 using SmartPOSv1.Infrastructure.Data;
 using SmartPOSv1.Models;
@@ -207,6 +208,29 @@ public sealed class DialogService
     {
         var dialog = new ItemNoteWindow(store, line);
         return ShowModal(dialog) == true ? dialog.Note : null;
+    }
+
+    /// <summary>The bank account (and cheque) a sales return is refunded with, or null when cancelled (D485, D509).</summary>
+    public (string Account, string ChequeNumber, DateTime? ChequeDate)? RefundBank(StoreData store, bool cheque)
+    {
+        var accounts = store.Table("bank_accounts").Where(a => a.Text("BankAccountNumber").Length > 0)
+            .ToDictionary(a => $"{a.Text("BankName")} - {a.Text("BankAccountNumber")}", a => a.Text("BankAccountNumber"));
+        if (accounts.Count == 0)
+        {
+            Info("Information", "Add the shop's bank account in Set-Up > Bank Accounts first.");
+            return null;
+        }
+        var bank = new FormField("Bank Account", accounts.Keys.First(), required: true) { Options = accounts.Keys.ToList() };
+        var number = new FormField("Cheque Number", required: true);
+        var date = new FormField("Cheque Date", DateTime.Today.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture), required: true);
+        var dialog = new FieldFormWindow(cheque ? "Issue Cheque" : "Bank Transfer", cheque ? [bank, number, date] : [bank],
+            validate: _ => cheque && !TryDate(date.Value, out var _) ? "Cheque Date must be a date (dd/MM/yyyy)." : null);
+        if (ShowModal(dialog) != true) return null;
+        TryDate(date.Value, out var on);
+        return (accounts[bank.Value], cheque ? number.Value : "", cheque ? on : null);
+
+        static bool TryDate(string text, out DateTime day) =>
+            DateTime.TryParseExact(text, "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out day);
     }
 
     /// <summary>The file for Create Invoice From Excel, or null when cancelled.</summary>

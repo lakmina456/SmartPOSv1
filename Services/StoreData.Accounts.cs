@@ -293,8 +293,8 @@ public sealed partial class StoreData
             "Issue StoreCredit" => (StoreCredit(shop), "Store Credit"),
             "Issue GiftCard" => (GiftCard(shop), "Gift Card"),
             "Save Advance Amount" => (CustomerAccount(record.CustomerInfo, record.Customer), "Advance"),
-            "Issue Cheque" => (BankAccountOf("", shop), "Cheque"),
-            "Bank Transfer" => (BankAccountOf("", shop), "Bank Transfer"),
+            "Issue Cheque" => (BankAccountOf(record.BankAccountNumber, shop), "Cheque"),
+            "Bank Transfer" => (BankAccountOf(record.BankAccountNumber, shop), "Bank Transfer"),
             _ => (PettyCash(shop), "Cash"),
         };
         var credited = $"Credited based on the Sales Return No.{record.Number}";
@@ -306,7 +306,8 @@ public sealed partial class StoreData
         list.Debit(RoundOff(shop), record.RoundOff, type, debited);
         list.Credit(Discount(shop), discount, type, credited);
         list.Credit(CustomerAccount(record.CustomerInfo, record.Customer), record.PendingAdjusted, type, credited);
-        list.Credit(refund, record.ReturnAmount - record.PendingAdjusted, type, credited, record.CashRegister);
+        var cheque = record.ChequeNumber.Length > 0 ? $"  ChequeNumber: {record.ChequeNumber}  ChequeDate: {record.ChequeDate:yyyy-MM-dd}" : "";
+        list.Credit(refund, record.ReturnAmount - record.PendingAdjusted, type, credited + cheque, record.CashRegister);
         return list;
     }
 

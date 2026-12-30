@@ -785,6 +785,18 @@ public sealed class SalesReturnViewModel : ObservableObject
             if (ReturnableAmount == 0) _dialogs.Info("Information", "Customer Refundable Amount is Zero.");
         }
 
+        (string Account, string ChequeNumber, DateTime? ChequeDate) bank = ("", "", null);
+        if (_refundMode is RefundMode.Cheque or RefundMode.BankTransfer)
+        {
+            if (RefundCustomer is null)
+            {
+                _dialogs.Info("Information", "Select a customer to refund by cheque or bank transfer.");
+                return false;
+            }
+            if (_dialogs.RefundBank(_store, _refundMode == RefundMode.Cheque) is not { } picked) return false;
+            bank = picked;
+        }
+
         var refundCaption = RefundModeCaption(_refundMode);
         var draft = new SalesReturnRecord
         {
@@ -797,7 +809,10 @@ public sealed class SalesReturnViewModel : ObservableObject
             BusinessLocation = LocationName,
             Warehouse = Warehouse,
             Customer = Customer.Trim(),
-            CustomerInfo = _invoice?.CustomerInfo ?? _store.FindCustomer(Customer),
+            CustomerInfo = RefundCustomer,
+            BankAccountNumber = bank.Account,
+            ChequeNumber = bank.ChequeNumber,
+            ChequeDate = bank.ChequeDate,
             CustomerEmail = CustomerEmail.Trim(),
             CustomerMobile = CustomerMobile.Trim(),
             ReferenceNumber = ReferenceNumber.Trim(),
@@ -856,6 +871,9 @@ public sealed class SalesReturnViewModel : ObservableObject
         totals.Add(("Return Amount", Views.DocumentPrint.Money(record.ReturnAmount)));
         totals.Add(("Refund", record.RefundMode));
         if (record.GiftCardNumber.Length > 0) totals.Add(("Gift Card", record.GiftCardNumber));
+        if (record.BankAccountNumber.Length > 0) totals.Add(("Bank Account", record.BankAccountNumber));
+        if (record.ChequeNumber.Length > 0) totals.Add(("Cheque", $"{record.ChequeNumber} {record.ChequeDate:dd/MM/yyyy}"));
+        if (record.PendingAdjusted > 0) totals.Add(("Paid off pending", Views.DocumentPrint.Money(record.PendingAdjusted)));
         return new ReturnSlip(
             [("Invoice", record.InvoiceNumber), ("Customer", record.Customer), ("Cash Register", record.CashRegister),
              ("Reference", record.ReferenceNumber)],

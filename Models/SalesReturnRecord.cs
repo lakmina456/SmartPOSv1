@@ -54,6 +54,11 @@ public sealed class SalesReturnRecord
     /// <summary>The part of a cash return that paid off the customer's pending invoices; only the rest left the drawer.</summary>
     public decimal PendingAdjusted { get; set; }
     public decimal CashPaidOut => IsCashRefund ? ReturnAmount - PendingAdjusted : 0;
+
+    /// <summary>Issue Cheque / Bank Transfer: the shop's account the money leaves (guides D485, D509).</summary>
+    public string BankAccountNumber { get; init; } = "";
+    public string ChequeNumber { get; init; } = "";
+    public DateTime? ChequeDate { get; init; }
     public bool IsStoreCreditRefund => RefundMode == "Issue StoreCredit";
     public bool IsAdvanceRefund => RefundMode == "Save Advance Amount";
     public bool IsGiftCardRefund => RefundMode == "Issue GiftCard";

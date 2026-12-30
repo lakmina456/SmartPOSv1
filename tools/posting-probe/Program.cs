@@ -2305,6 +2305,20 @@ Check("Stock value: units no GRN accounts for take the last price", Added() == (
         drawer.Cash == d124CashBefore && Load().FindInvoice(d124Credit.Number)!.PendingAmount == d124Owed, $"{drawer.Cash} {d124Credit.PendingAmount}");
 }
 
+// A bank transfer refund leaves the picked account (guide D509).
+{
+    var account = store.Table("bank_accounts").FirstOrDefault(a => a.Text("BankAccountNumber").Length > 0)?.Text("BankAccountNumber") ?? "000";
+    var byCheque = store.SaveReturn(new SalesReturnRecord
+    {
+        Number = store.PeekReturnNumber(store.Locations[0]), Date = DateTime.Now, Items = [new ReturnedItem(Bill()[0], -1)],
+        RefundMode = "Issue Cheque", CashRegister = drawer.Name, BusinessLocation = store.Locations[0].ShopName,
+        Warehouse = store.DefaultWarehouseOf(store.Locations[0]).Name, BankAccountNumber = account, ChequeNumber = "778899", ChequeDate = DateTime.Today,
+    }, drawer);
+    var chequeKept = Load().Returns.Single(r => r.Number == byCheque.Number);
+    Check("Cheque return: the account and cheque are kept",
+        chequeKept.BankAccountNumber == account && chequeKept.ChequeNumber == "778899" && chequeKept.ChequeDate == DateTime.Today);
+}
+
 // Shift numbers to fill the missing ones (guide D520). Last: the store in memory is stale afterwards.
 {
     var shiftStore = Load();

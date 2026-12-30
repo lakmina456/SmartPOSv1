@@ -17,6 +17,8 @@ public sealed class FormField(string label, string value = "", FieldKind kind = 
     public bool Required { get; } = required;
     /// <summary>Shown for information only (greyed, cannot be typed in), like a customer's current points.</summary>
     public bool ReadOnly { get; init; }
+    /// <summary>When set, the value is picked from this list.</summary>
+    public IReadOnlyList<string>? Options { get; init; }
     public bool IsChecked => Value == bool.TrueString;
     public decimal Number => decimal.TryParse(Value, NumberStyles.Number, CultureInfo.CurrentCulture, out var n) ? n : 0;
 }
@@ -61,6 +63,8 @@ public sealed class FieldFormWindow : DialogBase
 
             Control editor = field.Kind == FieldKind.Check
                 ? new CheckBox { Content = field.Label, IsChecked = field.IsChecked, VerticalAlignment = VerticalAlignment.Center, IsEnabled = !readOnly }
+                : field.Options is { } options
+                ? new ComboBox { ItemsSource = options, SelectedItem = field.Value, Height = 22, IsEnabled = !readOnly }
                 : new TextBox
                 {
                     Text = field.Value,
@@ -113,6 +117,7 @@ public sealed class FieldFormWindow : DialogBase
             {
                 CheckBox box => (box.IsChecked == true).ToString(),
                 TextBox box => box.Text.Trim(),
+                ComboBox list => list.SelectedItem as string ?? "",
                 _ => field.Value,
             };
             if (field.Required && field.Kind != FieldKind.Check && field.Value.Length == 0)
