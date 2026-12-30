@@ -301,6 +301,30 @@ public partial class InvoiceDetailsWindow : DialogBase
         ShowInvoice();
     }
 
+    /// <summary>The sales return saved against this invoice, in view mode; the user picks one when there are several.</summary>
+    private void ViewReturn_Click(object sender, RoutedEventArgs e)
+    {
+        if (!Access.Allows(this, _store, "Sales Return - View")) return;
+        var returns = _store.Returns.Where(r => r.Invoice == _invoice).ToList();
+        if (returns.Count == 0)
+        {
+            MessageWindow.ShowInfo(this, "Information", $"Invoice {_invoice.Number} has no sales return.");
+            return;
+        }
+        var record = returns[0];
+        if (returns.Count > 1)
+        {
+            var picker = new PickerWindow("View Composite Sales Return",
+                [new ReportColumn("Sales Return Number", "Number", 180), new ReportColumn("Date", "Date", 110, false, "dd/MM/yyyy"),
+                 new ReportColumn("Return Amount", "ReturnAmount", 120, true, "N2")],
+                returns, r => ((SalesReturnRecord)r).Number, null) { Owner = this };
+            if (picker.ShowDialog() != true) return;
+            record = returns.First(r => r.Number == picker.SelectedName);
+        }
+        var dialogs = new DialogService();
+        dialogs.ShowCompositeSalesReturn(new SalesReturnViewModel(_store.Catalog, dialogs, _store, _register, record));
+    }
+
     /// <summary>Item Manager, searched for the barcode of the selected line, as in the original.</summary>
     private void ItemManager_Click(object sender, RoutedEventArgs e)
     {

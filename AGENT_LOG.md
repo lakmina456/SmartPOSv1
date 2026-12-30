@@ -323,6 +323,21 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 ## Entries (newest first)
 
+### E-217  2026-12-30  Claude Code (Sonnet 5.6)  S5 returns and exchanges (user: "next start s5")
+- **Built:** a cash sales return first pays off the customer's pending invoices, the returned one first, then the oldest
+  (D124); only the rest leaves the drawer (migration 0043, invoice payment mode "Return Adjusted", undone when the return is
+  deleted; such an invoice cannot be cancelled or deleted before that). Cheque and bank transfer refunds ask the shop's bank
+  account (and cheque number, date) and post to that account (0044). View Composite Sales Return on Invoice Details.
+- **Behaviour change:** Return Cash now asks "Are you sure, you want to return invoice amount by cash?"; cheque and bank
+  transfer need a customer and a bank account under Set-Up > Bank Accounts.
+- **Verified:** build 0 errors, 0 warnings; posting probe on a copy 1145 PASS, ALL PASS.
+- **NOT checked:** nothing clicked in the running app (confirm box, bank dialog, View button); not compared with the original.
+  The bank dialog's layout is our own: the guide names the fields, the original was not driven.
+- **Choices made:** the pay-off applies to Return Cash only (the guide states it for cash); Pay Now's Finance / Exchange tabs
+  untouched.
+- **Left in S5:** email / SMS of a return (CODE-a2ab2e1a), the pending-invoice screen for Save Advance Amount (D580), the
+  "next invoice not below store credit" rule (D416), exchange purchases (old-goods module), Get Weight (D418), BM-2, BM-8.
+
 ### E-216  2026-12-30  Claude Code (Sonnet 5.6)  S4 finished (user: "do left items in s4 and complete")
 - **Looked at the original (posted messages, nothing saved):** Show Item Manager opens Item Manager searched for the line's
   barcode; Return Selected Item opens New Sales Return locked to that line; Missing Numbers has four tiles (Previous-Next,
