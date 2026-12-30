@@ -14,6 +14,7 @@ One line per part of `reports/MASTER_PROMPT_BUILD.md`. Update it at the end of e
 | S3b Cash payout | DONE | Open Cash Register built, checked on a copy (log E-210). Ledger BUILT_UNPROVEN. |
 | S4 After the sale | DONE, except four items that need their own modules | Invoice Details buttons, missing-number shift, item level sales executive (log E-214 to E-216), checked on copies, ledger BUILT_UNPROVEN. Left: gift card item sale, loading document, estimate email, Make Invoice tile. |
 | S5 Returns and exchanges | PARTLY | Cash return pays off pending invoices, cheque / bank transfer details, View Composite Sales Return (log E-217), checked on a copy, ledger BUILT_UNPROVEN. Left: return email / SMS, Save Advance pending screen, exchange purchases. |
-| S6 to S14, S16 to S20 | NOT STARTED | Order is in the build prompt. |
+| S6 Offers, tax and price lists | PARTLY | Item, category and invoice amount offers apply to bills (log E-218), checked on a copy. Left: other offer types, price list upload / export, tax structure tiles. |
+| S7 to S14, S16 to S20 | NOT STARTED | Order is in the build prompt. |
 
 Next session: S5 (see the build prompt for the order).

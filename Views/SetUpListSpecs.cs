@@ -143,7 +143,7 @@ public static class SetUpListSpecs
     {
         var s = new TablePageSpec("offers", "Offers", "Offer").Std();
         s.Gap().Tile("cu_offer", "Offers Applied On Invoices", run: (v, _) =>
-            MessageWindow.ShowInfo(v.Owner, "Offers", "Offers are saved here. Applying them to bills on the billing screen is not built yet."));
+            MessageWindow.ShowInfo(v.Owner, "Offers", "Billing applies Discount On Item, Discount On Category and Discount On Invoice Amount offers. The other offer types are saved only."));
         s.Radio("Show All", null, true)
             .Radio("Show Current", r => r.Date("OfferStartDate") <= DateTime.Now && (r.Date("OfferEndDate") ?? DateTime.MaxValue) >= DateTime.Now)
             .Radio("Show Expired", r => r.Date("OfferEndDate") < DateTime.Now);

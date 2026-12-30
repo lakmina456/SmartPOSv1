@@ -323,6 +323,22 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 ## Entries (newest first)
 
+### E-218  2026-12-30  Claude Code (Sonnet 5.6)  S6 part 1: offers apply to bills (user: "do recommend": S6 before S5 leftovers)
+- **Built:** `Services/OfferEngine.cs` (Discount On Item, On Category, On Invoice Amount); the offer form's items / categories
+  and Set Discount Level; line columns OfferDiscount and OfferName (migration 0045); the F12 panel names the offer; a used
+  Preference Weightage is refused. `InvoiceLine.Discount` reads hand + offer discount and writes the hand part.
+- **Rules from the original (read only, its HDPOSsmartV3 data):** item and invoice offers add up (E-212); an invoice offer is
+  shared over the lines by amount; weightage is unique.
+- **Choices made, not verified:** a line takes one item or category offer, the smallest weightage first; a flat level gives
+  once unless Repeat is ticked; percent repeats cover complete sets only; an edited old bill uses offers valid at its sale time.
+- **Difference from the original:** an invoice offer shows in the line's discount and total; the original's screen shows the
+  line without it and only the bill total lower.
+- **Verified:** build 0 errors, 0 warnings; posting probe on a copy 1151 PASS, ALL PASS; billing view model gave 10 off at two
+  units and none at one; offer form rendered.
+- **NOT checked:** the offer form clicked or saved by hand; a restart of the running app with an offer bill on screen.
+- **Left in S6:** Buy X Get Y, category quantity, collection, free item offers; coupons-only and customer-collection offers
+  (skipped by the engine); apply on basic price; price list upload / export; tax structure tiles; Lower / Raise Tax Rate.
+
 ### E-217  2026-12-30  Claude Code (Sonnet 5.6)  S5 returns and exchanges (user: "next start s5")
 - **Built:** a cash sales return first pays off the customer's pending invoices, the returned one first, then the oldest
   (D124); only the rest leaves the drawer (migration 0043, invoice payment mode "Return Adjusted", undone when the return is

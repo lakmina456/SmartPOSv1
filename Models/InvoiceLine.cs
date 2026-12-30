@@ -57,11 +57,31 @@ public sealed class InvoiceLine : ObservableObject
     public decimal Mrp { get => _mrp; set => SetProperty(ref _mrp, value); }
 
     /// <summary>Item-level (spot) discount for the whole line, as an amount including tax.</summary>
+    /// <remarks>Reads the whole discount of the line; writing sets the part given by hand, the offer part stays.</remarks>
     public decimal Discount
     {
-        get => _discount;
+        get => _discount + _offerDiscount;
         set { if (SetProperty(ref _discount, value)) OnAmountsChanged(); }
     }
+
+    /// <summary>The discount given by hand (spot, manual, coupon).</summary>
+    public decimal ManualDiscount => _discount;
+
+    private decimal _offerDiscount;
+
+    /// <summary>The discount an offer gave (Services/OfferEngine); set it before <see cref="OfferName"/> is read.</summary>
+    public decimal OfferDiscount
+    {
+        get => _offerDiscount;
+        set
+        {
+            if (!SetProperty(ref _offerDiscount, value)) return;
+            OnPropertyChanged(nameof(Discount));
+            OnAmountsChanged();
+        }
+    }
+
+    public string OfferName { get; set; } = "";
 
     private string _note = "";
 
@@ -125,7 +145,7 @@ public sealed class InvoiceLine : ObservableObject
         if (name is not null) TaxNameOverride = name;
         TaxRateOverride = rate;
         UnitPrice = price;
-        if (Discount > GrossAmount) Discount = GrossAmount;
+        if (ManualDiscount > GrossAmount) Discount = GrossAmount;
     }
 
     public decimal GrossAmount => Quantity * UnitPrice;
@@ -175,7 +195,7 @@ public sealed class InvoiceLine : ObservableObject
     public decimal SalesCommission { get; set; }
 
     public InvoiceLine Clone() =>
-        new(Product, Quantity) { UnitPrice = UnitPrice, Mrp = Mrp, Discount = Discount, BatchNo = BatchNo, ExpiryDate = ExpiryDate, CatalogPrice = CatalogPrice, TaxRateOverride = TaxRateOverride, TaxNameOverride = TaxNameOverride, Denominations = Denominations, DiscountNote = DiscountNote, Note = Note, Labels = Labels, SalesExecutive = SalesExecutive, SalesCommission = SalesCommission };
+        new(Product, Quantity) { UnitPrice = UnitPrice, Mrp = Mrp, Discount = ManualDiscount, OfferDiscount = OfferDiscount, OfferName = OfferName, BatchNo = BatchNo, ExpiryDate = ExpiryDate, CatalogPrice = CatalogPrice, TaxRateOverride = TaxRateOverride, TaxNameOverride = TaxNameOverride, Denominations = Denominations, DiscountNote = DiscountNote, Note = Note, Labels = Labels, SalesExecutive = SalesExecutive, SalesCommission = SalesCommission };
 
     private decimal RemoveTax(decimal amountWithTax) => Math.Round(amountWithTax / (1 + TaxRate / 100m), 2);
 

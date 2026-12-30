@@ -194,7 +194,7 @@ public sealed class BillingViewModel : ObservableObject
     public ObservableCollection<InvoiceLine> Lines { get; } = [];
     public bool HasLines => Lines.Count > 0;
     public bool HasSelection => SelectedLine is not null;
-    public bool HasSpotDiscount => _invoiceDiscount is not null || Lines.Any(l => l.Discount > 0);
+    public bool HasSpotDiscount => _invoiceDiscount is not null || Lines.Any(l => l.ManualDiscount > 0);
 
     public InvoiceLine? SelectedLine
     {
@@ -267,9 +267,28 @@ public sealed class BillingViewModel : ObservableObject
     public string OfferDetailsCaption => ShowOfferDetails ? "Hide Offer\nDetails" : "Show Offer\nDetails";
 
     /// <summary>Line shown at the top of the offer panel for the selected invoice line.</summary>
-    public string OfferMessage => SelectedLine is null
-        ? "There are no offers applied to this invoice."
-        : "There are no offers applied to the selected item.";
+    public string OfferMessage => SelectedLine switch
+    {
+        null => "There are no offers applied to this invoice.",
+        { OfferDiscount: > 0 } line => $"{line.OfferName}: {line.OfferDiscount:N2}",
+        _ => "There are no offers applied to the selected item.",
+    };
+
+    private bool _applyingOffers;
+
+    /// <summary>Works the offers out again. Tutorial D005: with Use Only Manual Discount no offer is used.</summary>
+    private void ApplyOffers()
+    {
+        if (_applyingOffers) return;
+        _applyingOffers = true;
+        try
+        {
+            OfferEngine.Apply(Lines, _store.Settings.ManualDiscount ? [] : _store.Table("offers"), SaleTime,
+                _register.Location.ShopName, _customerInfo?.Group);
+        }
+        finally { _applyingOffers = false; }
+        OnPropertyChanged(nameof(OfferMessage));
+    }
 
     // ---- Hold note (D661) ----
     private string _holdNote = "";
@@ -631,7 +650,7 @@ public sealed class BillingViewModel : ObservableObject
             return;
         }
 
-        var line = _store.Settings.EveryItemOnNewLine || measure is not null ? null : Lines.FirstOrDefault(l => l.Product.Code == product.Code && l.BatchNo == batchNo && l.UnitPrice == price && l.Discount == 0);
+        var line = _store.Settings.EveryItemOnNewLine || measure is not null ? null : Lines.FirstOrDefault(l => l.Product.Code == product.Code && l.BatchNo == batchNo && l.UnitPrice == price && l.ManualDiscount == 0);
         if (line is null)
         {
             line = new InvoiceLine(product, measure?.Total ?? quantity ?? 1)
@@ -719,7 +738,7 @@ public sealed class BillingViewModel : ObservableObject
             foreach (var line in Lines.Where(l => l.UnitPrice == GroupPrice(oldGroup, l.Product, l.CatalogPrice)))
             {
                 line.UnitPrice = GroupPrice(newGroup, line.Product, line.CatalogPrice);
-                if (line.Discount > line.GrossAmount) line.Discount = line.GrossAmount;
+                if (line.ManualDiscount > line.GrossAmount) line.Discount = line.GrossAmount;
             }
         OnPropertyChanged(nameof(CustomerInfo));
         RaiseTotalsChanged();
@@ -805,7 +824,7 @@ public sealed class BillingViewModel : ObservableObject
         {
             if (denominations is not null) line.Denominations = denominations;
             line.Quantity = value;
-            if (line.Discount > line.GrossAmount) line.Discount = line.GrossAmount;
+            if (line.ManualDiscount > line.GrossAmount) line.Discount = line.GrossAmount;
             SetStatus($"Quantity of {line.Product.Name} set to {value:0.###}.");
         }
         RequestEntryFocus();
@@ -829,7 +848,7 @@ public sealed class BillingViewModel : ObservableObject
         {
             line.UnitPrice = change.Price;
             line.Mrp = change.Mrp;
-            if (line.Discount > line.GrossAmount) line.Discount = line.GrossAmount;
+            if (line.ManualDiscount > line.GrossAmount) line.Discount = line.GrossAmount;
             if (change.Permanent && Allowed("Item - Edit"))
             {
                 _catalog.UpdatePrice(line.Product, change.Price, change.Mrp);
@@ -1643,14 +1662,14 @@ public sealed class BillingViewModel : ObservableObject
             else if (SelectedLine is { } line) line.Discount = result.Discount.Amount;
             _coupon = number;
             RaiseTotalsChanged();
-            SetStatus($"Coupon {number} applied: discount {InvoiceDiscountAmount + Lines.Sum(l => l.Discount):N2}.");
+            SetStatus($"Coupon {number} applied: discount {InvoiceDiscountAmount + Lines.Sum(l => l.ManualDiscount):N2}.");
         }
         RequestEntryFocus();
     }
 
     /// <summary>The coupon on the bill and the discount it gave, read before the save clears the bill.</summary>
     private CouponUse? AppliedCoupon() =>
-        _coupon is { } number ? new(number, InvoiceDiscountAmount + Lines.Sum(l => l.Discount)) : null;
+        _coupon is { } number ? new(number, InvoiceDiscountAmount + Lines.Sum(l => l.ManualDiscount)) : null;
 
     /// <summary>
     /// Runs a save. When it fails nothing was saved: the reason is shown and the result is null, so the caller leaves the
@@ -2211,6 +2230,7 @@ public sealed class BillingViewModel : ObservableObject
 
     private void RaiseTotalsChanged()
     {
+        ApplyOffers();
         CommandManager.InvalidateRequerySuggested();
         OnPropertyChanged(nameof(LinesTotal));
         OnPropertyChanged(nameof(InvoiceDiscountAmount));

@@ -361,6 +361,19 @@ public sealed class OfferWindow : DialogBase
     private readonly RadioButton _allLocations, _someLocations, _allGroups, _someGroups, _collections;
     private readonly ListBox _locations;
     private List<string> _groups;
+    // What the offer gives: the items or categories it is on, and the discount levels.
+    private readonly ObservableCollection<OfferTarget> _targets = [];
+    private readonly ObservableCollection<OfferLevel> _levels = [];
+    private readonly StackPanel _rules = new() { Margin = new Thickness(8, 8, 8, 0) };
+    private readonly CheckBox _repeatQuantity = new() { Content = "Repeat Discount on Quantity", Margin = new Thickness(0, 2, 0, 2) };
+
+    private sealed record OfferTarget(string Key, string Name);
+    private sealed class OfferLevel
+    {
+        public decimal Level { get; set; }
+        public decimal Discount { get; set; }
+        public bool IsPercent { get; set; }
+    }
 
     public static SetUpRecord? Show(TablePageView page, SetUpRecord record, bool readOnly)
     {
@@ -452,6 +465,14 @@ public sealed class OfferWindow : DialogBase
         lower.Children.Add(locBox);
         lower.Children.Add(groupBox);
 
+        var targetNames = record.Text("OfferType") == OfferEngine.OnCategory ? record.List("OfferCategories") : record.List("OfferItems");
+        foreach (var key in targetNames)
+            _targets.Add(new OfferTarget(key, store.Catalog.FindByCode(key) is { } item && record.Text("OfferType") == OfferEngine.OnItem ? item.Name : key));
+        foreach (var tier in OfferTier.Read(record.Text("Tiers")))
+            _levels.Add(new OfferLevel { Level = tier.Level, Discount = tier.Discount, IsPercent = tier.IsPercent });
+        _repeatQuantity.IsChecked = record.Flag("IsRepeatDiscountOnQuantity");
+        ShowRules();
+
         var buttons = FormBits.Line(FormBits.Green("Save (F8)", 79, Accept_Click), FormBits.Green(readOnly ? "Close" : "Cancel", 79, (_, _) => { }, cancel: true));
         buttons.HorizontalAlignment = HorizontalAlignment.Right;
         buttons.Margin = new Thickness(8);
@@ -460,17 +481,76 @@ public sealed class OfferWindow : DialogBase
         var root = new StackPanel();
         root.Children.Add(main);
         root.Children.Add(lower);
+        root.Children.Add(_rules);
         root.Children.Add(buttons);
-        if (readOnly) { main.IsEnabled = false; lower.IsEnabled = false; }
-        Content = root;
+        if (readOnly) { main.IsEnabled = false; lower.IsEnabled = false; _rules.IsEnabled = false; }
+        Content = new ScrollViewer { Content = root, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
+        MaxHeight = SystemParameters.WorkArea.Height;
         Loaded += (_, _) => _name.Focus();
+    }
+
+    /// <summary>The lower part for the offer type: items or categories, then Set Discount Level.</summary>
+    private void ShowRules()
+    {
+        _rules.Children.Clear();
+        var type = _type.Text;
+        if (type.Length == 0) return;
+        if (!OfferEngine.Applies(type))
+        {
+            _rules.Children.Add(new TextBlock { Text = $"{type} offers are saved, but billing does not apply them yet." });
+            return;
+        }
+        if (type != OfferEngine.OnInvoice)
+        {
+            var names = new ListBox { ItemsSource = _targets, DisplayMemberPath = "Name", Height = 70 };
+            var add = new Button { Content = type == OfferEngine.OnItem ? "Add Item..." : "Add Category to list", Padding = new Thickness(6, 0, 6, 0) };
+            var remove = new Button { Content = "Remove", Padding = new Thickness(6, 0, 6, 0), Margin = new Thickness(6, 0, 0, 0) };
+            add.SetResourceReference(StyleProperty, "PlainButton");
+            remove.SetResourceReference(StyleProperty, "PlainButton");
+            add.Click += (_, _) => AddTarget();
+            remove.Click += (_, _) => { if (names.SelectedItem is OfferTarget target) _targets.Remove(target); };
+            _rules.Children.Add(FormBits.Line(add, remove));
+            _rules.Children.Add(names);
+        }
+        _rules.Children.Add(new TextBlock { Text = "Set Discount Level", Margin = new Thickness(0, 6, 0, 2) });
+        if (type == OfferEngine.OnItem) _rules.Children.Add(_repeatQuantity);
+        var grid = new DataGrid
+        {
+            ItemsSource = _levels, AutoGenerateColumns = false, Height = 100, CanUserAddRows = true, CanUserDeleteRows = true,
+        };
+        grid.Columns.Add(new DataGridTextColumn { Header = type == OfferEngine.OnItem ? "Item Quantity" : "Invoice Amount", Binding = new Binding("Level"), Width = new DataGridLength(1, DataGridLengthUnitType.Star) });
+        grid.Columns.Add(new DataGridTextColumn { Header = "Discount Amount", Binding = new Binding("Discount"), Width = 140 });
+        grid.Columns.Add(new DataGridCheckBoxColumn { Header = "Is Percent", Binding = new Binding("IsPercent") { UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged }, Width = 80, ElementStyle = (Style)FindResource("GridCheck"), EditingElementStyle = (Style)FindResource("GridEditCheck") });
+        _levelGrid = grid;
+        _rules.Children.Add(grid);
+    }
+
+    private DataGrid? _levelGrid;
+
+    private void AddTarget()
+    {
+        if (_type.Text == OfferEngine.OnItem)
+        {
+            if (new DialogService().PickItem(_store, _store.Catalog) is { } item && _targets.All(t => t.Key != item.Code))
+                _targets.Add(new OfferTarget(item.Code, item.Name));
+            return;
+        }
+        var picker = new CategoryManagerWindow(_store, isPicker: true) { Owner = this };
+        if (picker.ShowDialog() == true && picker.SelectedCategory?.Name is { Length: > 0 } category && _targets.All(t => t.Key != category))
+            _targets.Add(new OfferTarget(category, category));
     }
 
     private void PickType()
     {
         var view = new TablePageView(_store, SetUpListSpecs.OfferTypes(), isPicker: true);
         var window = new TablePageWindow(view, 520, 460, isPicker: true) { Owner = this };
-        if (window.ShowDialog() == true && view.SelectedRecord is { } type) _type.Text = type.Text("Name");
+        if (window.ShowDialog() == true && view.SelectedRecord is { } type && type.Text("Name") != _type.Text)
+        {
+            _type.Text = type.Text("Name");
+            _targets.Clear();
+            _levels.Clear();
+            ShowRules();
+        }
     }
 
     private void PickGroups()
@@ -491,8 +571,17 @@ public sealed class OfferWindow : DialogBase
     protected override void Accept()
     {
         if (_readOnly) return;
+        _levelGrid?.CommitEdit(DataGridEditingUnit.Row, true);
+        var weight = int.TryParse(_weight.Text.Trim(), out var w) ? w : (int?)null;
         string? problem = null;
-        if (_type.Text.Length == 0) problem = "Please select the Offer Type.";
+        if (OfferEngine.Applies(_type.Text) && _type.Text != OfferEngine.OnInvoice && _targets.Count == 0)
+            problem = _type.Text == OfferEngine.OnItem ? "Please add at least one item." : "Please add at least one category.";
+        else if (OfferEngine.Applies(_type.Text) && (!_levels.Any(l => l.Discount > 0) || _levels.Any(l => l.Level < 0 || l.Discount < 0 || (l.IsPercent && l.Discount > 100))))
+            problem = "Enter a discount level: the discount above 0, and a percent not above 100.";
+        else if (weight is not null && _store.Table("offers").Any(o => o.Raw("PreferenceWeightage") is not null && o.Number("PreferenceWeightage") == weight
+                     && weight != 0 && !o.Text("OfferName").Equals(_record.Text("OfferName"), StringComparison.OrdinalIgnoreCase)))
+            problem = "This Preference Weightage is already in use.";
+        else if (_type.Text.Length == 0) problem = "Please select the Offer Type.";
         else if (_name.Text.Trim().Length == 0) problem = "Offer Name cannot be empty.";
         else if (_weight.Text.Trim().Length > 0 && !int.TryParse(_weight.Text.Trim(), out _)) problem = "Preference Weightage must be a whole number.";
         else if (_start.SelectedDate is null || _end.SelectedDate is null) problem = "Please enter the offer start and end dates.";
@@ -521,6 +610,10 @@ public sealed class OfferWindow : DialogBase
             ? _locations.Items.OfType<CheckBox>().Where(c => c.IsChecked == true).Select(c => (string)c.Content).ToList() : new List<string>();
         _record["CustomerGroups"] = _someGroups.IsChecked == true ? _groups : new List<string>();
         _record["ForCollections"] = _collections.IsChecked == true;
+        _record["OfferItems"] = _type.Text == OfferEngine.OnItem ? _targets.Select(t => t.Key).ToList() : new List<string>();
+        _record["OfferCategories"] = _type.Text == OfferEngine.OnCategory ? _targets.Select(t => t.Key).ToList() : new List<string>();
+        _record["Tiers"] = OfferTier.Write(_levels.Where(l => l.Discount > 0).Select(l => new OfferTier(l.Level, l.Discount, l.IsPercent)));
+        _record["IsRepeatDiscountOnQuantity"] = _type.Text == OfferEngine.OnItem && _repeatQuantity.IsChecked == true;
         DialogResult = true;
     }
 }

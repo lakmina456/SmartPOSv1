@@ -147,8 +147,8 @@ D2-146,OPEN,C_SALE,D246,D246,reports/reference-docs2-extract/findings/cbatch_09.
 D2-147,OPEN,PRINTING,D275,D275,reports/reference-docs2-extract/findings/cbatch_10.md,LOGIC.md §2; DOCUMENTS.md §3,Views/InvoiceDetailsWindow.xaml;Views/InvoiceDetailsWindow.xaml.cs,cited
 D2-148,OPEN,C_SALE,D304,,reports/reference-docs2-extract/findings/cbatch_11.md,LOGIC.md §3,Views/SetUpListSpecs.cs;Views/TaxManagerWindow.xaml,cited
 D2-149,OPEN,C_SALE,D316,D316,reports/reference-docs2-extract/findings/cbatch_12.md,LOGIC.md §3,,cited
-D2-150,OPEN,C_SALE,D318,D318,reports/reference-docs2-extract/findings/cbatch_12.md,LOGIC.md §3,,cited
-D2-151,OPEN,C_SALE,D347,D347,reports/reference-docs2-extract/findings/cbatch_13.md,LOGIC.md §3,Themes/Theme.xaml;Views/SetUpForms.cs,cited
+D2-150,BUILT_UNPROVEN,C_SALE,D318,D318,reports/reference-docs2-extract/findings/cbatch_12.md,LOGIC.md §3,,cited
+D2-151,BUILT_UNPROVEN,C_SALE,D347,D347,reports/reference-docs2-extract/findings/cbatch_13.md,LOGIC.md §3,Themes/Theme.xaml;Views/SetUpForms.cs,cited
 D2-152,OPEN,A_MASTERS,D354,D354,reports/reference-docs2-extract/findings/cbatch_13.md,LOGIC.md §9,Models/Customer.cs;Models/InvoiceLine.cs,cited
 D2-153,VERIFY,D_RETURN,D417,D417,reports/reference-docs2-extract/findings/cbatch_17.md,LOGIC.md §4,Models/ToolStripCatalogue.cs;ViewModels/BillingViewModel.cs,cited
 D2-154,OPEN,D_RETURN,D419,D419,reports/reference-docs2-extract/findings/cbatch_17.md,LOGIC.md §4,Themes/Theme.xaml;Views/HiddenModuleSpecs.cs,cited
@@ -285,7 +285,7 @@ D2-284,OPEN,J_REPORTS,D038,,reports/reference-docs2-extract/findings/cbatch_02.m
 D2-285,OPEN,A_MASTERS,D079,,reports/reference-docs2-extract/findings/cbatch_03.md,LOGIC.md §9,Views/SettingsDialogs.cs;Views/SettingsLayouts.cs,cited
 D2-286,OPEN,A_MASTERS,D181,D181,reports/reference-docs2-extract/findings/cbatch_07.md,LOGIC.md §9,Services/StoreData.SetUp.cs,cited
 D2-287,OPEN,A_MASTERS,D281,D281,reports/reference-docs2-extract/findings/cbatch_10.md,LOGIC.md §9,Views/SettingsDialogs.cs;Views/SettingsLayouts.cs,cited
-D2-288,OPEN,C_SALE,D319,D319,reports/reference-docs2-extract/findings/cbatch_12.md,LOGIC.md §3,Views/SetUpForms.cs;Views/SetUpListSpecs.cs,cited
+D2-288,BUILT_UNPROVEN,C_SALE,D319,D319,reports/reference-docs2-extract/findings/cbatch_12.md,LOGIC.md §3,Views/SetUpForms.cs;Views/SetUpListSpecs.cs,cited
 D2-289,OPEN,C_SALE,D324,D324,reports/reference-docs2-extract/findings/cbatch_12.md,LOGIC.md §3,Themes/Theme.xaml;Models/InvoiceLine.cs,cited
 D2-290,OPEN,C_SALE,D337,D337,reports/reference-docs2-extract/findings/cbatch_12.md,LOGIC.md §3,,cited
 D2-291,OPEN,C_SALE,D338,D338,reports/reference-docs2-extract/findings/cbatch_12.md,LOGIC.md §3,Services/StoreData.SetUp.cs,cited
@@ -622,7 +622,7 @@ OLD-setup-page3-1b33cc4b,BUILT_UNPROVEN,OTHER,D521,D521,reports/setup-page3-gap-
 OLD-setup-page3-27cba32e,VERIFY,OTHER,D268;D018;D245,,reports/setup-page3-gap-list.md;docs/original-evidence/screenshots/18_SetUp_Page3,cards only,Views/SetUpPages34.cs;Views/SetUpListSpecs.cs,matched
 OLD-setup-page3-47c29646,VERIFY,OTHER,D521,D521,reports/setup-page3-gap-list.md;docs/original-evidence/screenshots/18_SetUp_Page3,cards only,Views/SetUpPages34.cs;Views/SetUpListSpecs.cs,matched
 OLD-setup-page3-67bd9c30,VERIFY,OTHER,D023,,reports/setup-page3-gap-list.md;docs/original-evidence/screenshots/18_SetUp_Page3,cards only,Views/SetUpPages34.cs;Views/SetUpListSpecs.cs,matched
-OLD-setup-page3-820f2005,VERIFY,OTHER,D006;D337,D337,reports/setup-page3-gap-list.md;docs/original-evidence/screenshots/18_SetUp_Page3,cards only,Views/SetUpPages34.cs;Views/SetUpListSpecs.cs,matched
+OLD-setup-page3-820f2005,BUILT_UNPROVEN,OTHER,D006;D337,D337,reports/setup-page3-gap-list.md;docs/original-evidence/screenshots/18_SetUp_Page3,cards only,Views/SetUpPages34.cs;Views/SetUpListSpecs.cs,matched
 OLD-setup-page3-86031dca,VERIFY,OTHER,D378;D372;D611,D378;D372;D611,reports/setup-page3-gap-list.md;docs/original-evidence/screenshots/18_SetUp_Page3,cards only,Views/SetUpPages34.cs;Views/SetUpListSpecs.cs,matched
 OLD-setup-page4-22540c1e,BUILT_UNPROVEN,OTHER,D127;D255,,reports/setup-page4-gap-list.md;docs/original-evidence/screenshots/20_SetUp_Page4,cards only,.claude/worktrees/friendly-volhard-bbbb07/ViewModels/BillingViewModel.cs;Views/SetUpPages34.cs;Views/SetUpListSpecs.cs,matched
 OLD-setup-page4-387de42e,VERIFY,OTHER,D325,D325,reports/setup-page4-gap-list.md;docs/original-evidence/screenshots/20_SetUp_Page4,cards only,Views/SetUpPages34.cs;Views/SetUpListSpecs.cs,matched
@@ -729,7 +729,7 @@ CODE-5ffcbb0e,OPEN,OTHER,D425,D425,,cards only,Views/SetUpListSpecs.cs,matched
 CODE-6031c796,OPEN,OTHER,D421,D421,,cards only,Views/SetUpListSpecs.cs,matched
 CODE-69fbfcc9,OPEN,OTHER,D421,D421,,cards only,Views/SetUpListSpecs.cs,matched
 CODE-6b3eb1d3,BUILT_UNPROVEN,OTHER,D593,D593,,cards only,Views/SetUpListSpecs.cs,matched
-CODE-6fa71857,OPEN,OTHER,D006;D337,D337,,cards only,Views/SetUpListSpecs.cs,matched
+CODE-6fa71857,BUILT_UNPROVEN,OTHER,D006;D337,D337,,cards only,Views/SetUpListSpecs.cs,matched
 CODE-7e0637bb,OPEN,OTHER,D281,D281,,cards only,Views/SetUpListSpecs.cs,matched
 CODE-9623c141,OPEN,OTHER,D245,,,cards only,Views/SetUpListSpecs.cs,matched
 CODE-9ad8bce6,BUILT_UNPROVEN,OTHER,D627,D627,,cards only,Views/SetUpListSpecs.cs,matched

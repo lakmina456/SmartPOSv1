@@ -44,7 +44,7 @@ public partial class SpotDiscountWindow : DialogBase
             ItemBaseOut.Text = Format(_line.BasePrice);
             ItemPriceOut.Text = Format(_line.UnitPrice);
             ItemQtyOut.Text = _line.Quantity.ToString("0.00", CultureInfo.CurrentCulture);
-            if (_line.Discount > 0) ItemAmountBox.Text = Format(_line.Discount);
+            if (_line.ManualDiscount > 0) ItemAmountBox.Text = Format(_line.ManualDiscount);
         }
 
         _ready = true;

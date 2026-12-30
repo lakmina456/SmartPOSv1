@@ -29,9 +29,9 @@ public partial class ManualDiscountWindow : DialogBase
         PriceOut.Text = Format(line.UnitPrice);
         QtyOut.Text = line.Quantity.ToString("0.00", CultureInfo.CurrentCulture);
         GrossOut.Text = Format(line.GrossAmount);
-        if (line.Discount > 0) AmountBox.Text = Format(line.Discount);
+        if (line.ManualDiscount > 0) AmountBox.Text = Format(line.ManualDiscount);
         ReasonBox.Text = line.DiscountNote;
-        RemoveButton.IsEnabled = line.Discount > 0;
+        RemoveButton.IsEnabled = line.ManualDiscount > 0;
         _ready = true;
         UpdateModes();
         Recalculate();

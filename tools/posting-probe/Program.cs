@@ -2319,6 +2319,56 @@ Check("Stock value: units no GRN accounts for take the last price", Added() == (
         chequeKept.BankAccountNumber == account && chequeKept.ChequeNumber == "778899" && chequeKept.ChequeDate == DateTime.Today);
 }
 
+// Offers on a bill (guides D318, D319, D347; the arithmetic of the original's 65.00 milk with 5 off the item and 10 off the bill).
+{
+    var offerLine = Bill()[0];
+    offerLine.Quantity = 1;
+    offerLine.UnitPrice = 65m;
+    var offerSecond = Bill()[0];
+    offerSecond.Quantity = 1;
+    offerSecond.UnitPrice = 40m;
+    SetUpRecord Offer(string name, string type, string tiers, decimal weight, params (string, object?)[] more)
+    {
+        var offer = new SetUpRecord("offers");
+        offer["OfferName"] = name;
+        offer["OfferType"] = type;
+        offer["Tiers"] = tiers;
+        offer["PreferenceWeightage"] = weight;
+        offer["IsActive"] = true;
+        foreach (var (key, value) in more) offer[key] = value;
+        return offer;
+    }
+    var onItem = Offer("Probe item", OfferEngine.OnItem, "1|5|0", 1, ("OfferItems", new List<string> { offerLine.Product.Code }));
+    var onBill = Offer("Probe bill", OfferEngine.OnInvoice, "30|10|0", 2);
+    var place = store.Locations[0].ShopName;
+    OfferEngine.Apply([offerLine], [onItem, onBill], DateTime.Now, place, null);
+    Check("Offers: item and bill offers add up (65.00 gives 50.00)", offerLine.LineTotal == 50m && offerLine.OfferDiscount == 15m
+        && offerLine.OfferName == "Probe item, Probe bill", $"{offerLine.LineTotal} {offerLine.OfferDiscount} {offerLine.OfferName}");
+    offerLine.Discount = 3m;
+    OfferEngine.Apply([offerLine], [onItem, onBill], DateTime.Now, place, null);
+    Check("Offers: a hand discount stays beside the offer and is not counted twice",
+        offerLine.ManualDiscount == 3m && offerLine.Discount == 18m && offerLine.Clone() is { Discount: 18m, ManualDiscount: 3m }, $"{offerLine.Discount}");
+    offerLine.Discount = 0;
+    var tenPercent = Offer("Probe ten", OfferEngine.OnCategory, "0|10|1", 3, ("OfferCategories", new List<string> { offerLine.Product.Category }));
+    offerSecond = Bill()[0];
+    offerSecond.Quantity = 2;
+    offerSecond.UnitPrice = 40m;
+    OfferEngine.Apply([offerSecond], [tenPercent], DateTime.Now, place, null);
+    Check("Offers: percent off a category", offerSecond.OfferDiscount == 8m, $"{offerSecond.OfferDiscount}");
+    var repeated = Offer("Probe repeat", OfferEngine.OnItem, "2|5|0", 1, ("OfferItems", new List<string> { offerSecond.Product.Code }), ("IsRepeatDiscountOnQuantity", true));
+    offerSecond.Quantity = 5;
+    OfferEngine.Apply([offerSecond], [repeated, tenPercent], DateTime.Now, place, null);
+    Check("Offers: repeat on quantity, and a line takes only the first fitting offer", offerSecond.OfferDiscount == 10m && offerSecond.OfferName == "Probe repeat", $"{offerSecond.OfferDiscount} {offerSecond.OfferName}");
+    OfferEngine.Apply([offerSecond], [Offer("Old", OfferEngine.OnInvoice, "0|10|0", 1, ("OfferEndDate", DateTime.Today.AddDays(-1)))], DateTime.Now, place, null);
+    Check("Offers: an expired offer gives nothing and clears the old one", offerSecond.OfferDiscount == 0 && offerSecond.OfferName == "");
+
+    OfferEngine.Apply([offerLine], [onItem, onBill], DateTime.Now, place, null);
+    var offerSale = store.SaveInvoice(store.PeekInvoiceNumber(store.Locations[0]), [offerLine], 0, "", drawer, "Cash", DateTime.Now);
+    var offerKept = Load().FindInvoice(offerSale.Number)!.Lines[0];
+    Check("Offers: the saved line keeps what the offer gave", offerKept.Discount == 15m && offerKept.OfferDiscount == 15m && offerKept.ManualDiscount == 0 && offerKept.OfferName == offerLine.OfferName,
+        $"{offerKept.Discount} {offerKept.OfferDiscount}");
+}
+
 // Shift numbers to fill the missing ones (guide D520). Last: the store in memory is stale afterwards.
 {
     var shiftStore = Load();
