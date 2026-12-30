@@ -679,9 +679,9 @@ CODE-1d0c89f4,BUILT_UNPROVEN,C_SALE,D168,D168,,LOGIC.md §3,Views/InvoiceDetails
 CODE-24c39d62,POST_RELEASE,C_SALE,D291,D291,,LOGIC.md §3,Views/InvoiceDetailsWindow.xaml,matched
 CODE-27784394,OPEN,C_SALE,D174,D174,,LOGIC.md §3,Views/InvoiceDetailsWindow.xaml,matched
 CODE-4eb4ddac,OPEN,C_SALE,D353,D353,,LOGIC.md §3,Views/InvoiceDetailsWindow.xaml,matched
-CODE-64737bc9,OPEN,C_SALE,D353,D353,,LOGIC.md §3,Views/InvoiceDetailsWindow.xaml,matched
+CODE-64737bc9,BUILT_UNPROVEN,C_SALE,D353,D353,,LOGIC.md §3,Views/InvoiceDetailsWindow.xaml,matched
 CODE-6c12b63e,OPEN,C_SALE,,,,LOGIC.md §3,Views/InvoiceDetailsWindow.xaml,code
-CODE-7f78218e,OPEN,C_SALE,D303,,,LOGIC.md §3,Views/InvoiceDetailsWindow.xaml,matched
+CODE-7f78218e,BUILT_UNPROVEN,C_SALE,D303,,,LOGIC.md §3,Views/InvoiceDetailsWindow.xaml,matched
 CODE-85f9dae9,OPEN,C_SALE,D143,,,LOGIC.md §3,Views/InvoiceDetailsWindow.xaml,matched
 CODE-9960a7cb,POST_RELEASE,C_SALE,D539,D539,,LOGIC.md §3,Views/InvoiceDetailsWindow.xaml,matched
 CODE-c036f4e4,OPEN,C_SALE,,,,LOGIC.md §3,Views/InvoiceDetailsWindow.xaml,code

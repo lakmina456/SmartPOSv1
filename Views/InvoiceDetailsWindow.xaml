@@ -47,7 +47,7 @@
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sid_delivery_details.png" Tag="/Assets/Toolbar/sid_delivery_details_off.png" ToolTip="Invoice Delivery Details" Click="DeliveryDetails_Click"/>
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_export_grn.png" Tag="/Assets/Toolbar/sim_export_grn_off.png" ToolTip="Export Invoice Item For GRN" Click="NotBuilt_Click"/>
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_export_grn_full.png" Tag="/Assets/Toolbar/sim_export_grn_full_off.png" ToolTip="Complete Export Invoice Item For GRN" Click="NotBuilt_Click"/>
-                <Button x:Name="ReturnItemTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sid_return_details.png" Tag="/Assets/Toolbar/sid_return_details_off.png" ToolTip="Return Selected Item" Click="NotBuilt_Click"/>
+                <Button x:Name="ReturnItemTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sid_return_details.png" Tag="/Assets/Toolbar/sid_return_details_off.png" ToolTip="Return Selected Item" Click="ReturnItem_Click"/>
                 <Button x:Name="TaxTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sid_tax_detail.png" Tag="/Assets/Toolbar/sid_tax_detail_off.png" ToolTip="Show Tax Detail" Click="TaxDetail_Click"/>
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sid_composite_return.png" Tag="/Assets/Toolbar/sid_composite_return_off.png" ToolTip="View Composite Sales Return" Click="NotBuilt_Click"/>
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sid_batch_qty.png" Tag="/Assets/Toolbar/sid_batch_qty_off.png" ToolTip="View Batch Quantity" IsEnabled="False"/>
@@ -82,7 +82,7 @@
             </Grid>
             <TextBlock x:Name="CustomerText" Canvas.Left="132" Canvas.Top="167" Width="230" Style="{StaticResource V}"/>
             <Grid Canvas.Left="0" Canvas.Top="186" Width="121">
-                <Button Style="{StaticResource LinkL}" Content="Finance Agency :" ToolTip="Finance Agency" Click="NotBuilt_Click"/>
+                <Button Style="{StaticResource LinkL}" Content="Finance Agency :" ToolTip="Finance Agency" Click="FinanceAgency_Click"/>
             </Grid>
             <TextBlock x:Name="FinanceText" Canvas.Left="132" Canvas.Top="187" Style="{StaticResource V}"/>
 

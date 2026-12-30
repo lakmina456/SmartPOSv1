@@ -759,9 +759,9 @@ CODE-1d0c89f4,code,InvoiceDetailsWindow,,Invoice Sales Executive is not built ye
 CODE-24c39d62,code,InvoiceDetailsWindow,,View Related time Token is not built yet.,NOT_BUILT_IN_SOURCE,POST_RELEASE,Views/InvoiceDetailsWindow.xaml:60,today's source,,,,,
 CODE-27784394,code,InvoiceDetailsWindow,,Cash Register is not built yet.,NOT_BUILT_IN_SOURCE,OPEN,Views/InvoiceDetailsWindow.xaml:102,today's source,,,,,
 CODE-4eb4ddac,code,InvoiceDetailsWindow,,View Composite Sales Return is not built yet.,NOT_BUILT_IN_SOURCE,OPEN,Views/InvoiceDetailsWindow.xaml:52,today's source,,,,,
-CODE-64737bc9,code,InvoiceDetailsWindow,,Return Selected Item is not built yet.,NOT_BUILT_IN_SOURCE,OPEN,Views/InvoiceDetailsWindow.xaml:50,today's source,,,,,
+CODE-64737bc9,code,InvoiceDetailsWindow,,Return Selected Item is not built yet.,NOT_BUILT_IN_SOURCE,BUILT_UNPROVEN,Views/InvoiceDetailsWindow.xaml:50,today's source,,,,1,E-215: opens New Sales Return with the line on it; window rendered on a copy; a save from it not run
 CODE-6c12b63e,code,InvoiceDetailsWindow,,Complete Export Invoice Item For GRN is not built yet.,NOT_BUILT_IN_SOURCE,OPEN,Views/InvoiceDetailsWindow.xaml:49,today's source,,,,,
-CODE-7f78218e,code,InvoiceDetailsWindow,,Finance Agency is not built yet.,NOT_BUILT_IN_SOURCE,OPEN,Views/InvoiceDetailsWindow.xaml:85,today's source,,,,,
+CODE-7f78218e,code,InvoiceDetailsWindow,,Finance Agency is not built yet.,NOT_BUILT_IN_SOURCE,BUILT_UNPROVEN,Views/InvoiceDetailsWindow.xaml:85,today's source,,,,1,E-215: agency name from the payments; not run with an agency invoice
 CODE-85f9dae9,code,InvoiceDetailsWindow,,Item Sales Executive is not built yet.,NOT_BUILT_IN_SOURCE,OPEN,Views/InvoiceDetailsWindow.xaml:152,today's source,,,,,
 CODE-9960a7cb,code,InvoiceDetailsWindow,,View Customer Item is not built yet.,NOT_BUILT_IN_SOURCE,POST_RELEASE,Views/InvoiceDetailsWindow.xaml:62,today's source,,,,,
 CODE-c036f4e4,code,InvoiceDetailsWindow,,Show Item Manager is not built yet.,NOT_BUILT_IN_SOURCE,OPEN,Views/InvoiceDetailsWindow.xaml:54,today's source,,,,,

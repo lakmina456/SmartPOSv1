@@ -4,6 +4,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using SmartPOSv1.Models;
 using SmartPOSv1.Services;
+using SmartPOSv1.ViewModels;
 
 namespace SmartPOSv1.Views;
 
@@ -81,7 +82,7 @@ public partial class InvoiceDetailsWindow : DialogBase
         EstimateText.Text = "";
         AbdText.Text = "";
         CustomerText.Text = i.Customer;
-        FinanceText.Text = "";
+        FinanceText.Text = string.Join(", ", i.Payments.Select(p => p.FinanceAgency).Where(a => a.Length > 0).Distinct());
 
         var days = (DateTime.Today - i.SavedAt.Date).Days;
         DateText.Text = $"{i.SavedAt.ToString("dd/MM/yyyy", culture)} ({days} {(days == 1 ? "Day" : "Days")})";
@@ -267,6 +268,21 @@ public partial class InvoiceDetailsWindow : DialogBase
         }
         ShowInvoice();
     }
+
+    private void ReturnItem_Click(object sender, RoutedEventArgs e)
+    {
+        if (SelectedLine is not { } line || !Access.Allows(this, _store, "Sales Return - Add")) return;
+        var dialogs = new DialogService();
+        var vm = new SalesReturnViewModel(_store.Catalog, dialogs, _store, _register, SalesReturnMode.New);
+        vm.StartReturn(_invoice, line.SerialNo - 1);
+        dialogs.ShowCompositeSalesReturn(vm);
+        ShowInvoice();
+    }
+
+    private void FinanceAgency_Click(object sender, RoutedEventArgs e) =>
+        MessageWindow.ShowInfo(this, "Finance Agency", FinanceText.Text.Length == 0
+            ? "No finance agency paid for this invoice."
+            : string.Join("\n", _invoice.Payments.Where(p => p.FinanceAgency.Length > 0).Select(p => $"{p.FinanceAgency} : {Format(p.Amount)}")));
 
     private void TaxDetail_Click(object sender, RoutedEventArgs e) => ShowTaxDetail();
 

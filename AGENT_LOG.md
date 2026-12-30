@@ -323,6 +323,14 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 ## Entries (newest first)
 
+### E-215  2026-12-30  Claude Code (Sonnet 5.6)  S4 part 2: Return Selected Item, Finance Agency on Invoice Details
+- **Built:** Return Selected Item opens New Sales Return with the invoice picked and what is left of the line
+  (`SalesReturnViewModel.StartReturn`); the Finance Agency field and link show the agency payments.
+- **Verified:** build 0 errors, 0 warnings. A scratch harness rendered Invoice Details, Change Sales Executive and the
+  prefilled return to PNG from a database copy (closes the "not seen on screen" point of E-214 for the look).
+- **NOT checked:** clicking the buttons in the running app; saving a return opened this way; an invoice paid by an agency;
+  no side-by-side with the original, and what the original does for these two buttons was not looked at.
+
 ### E-214  2026-12-30  Claude Code (Sonnet 5.6)  S4 part 1: Invoice Details buttons
 - **Built:** Change Sales Executive (link "Invoice Sales Executive Name", tutorial D168; `ChangeSalesExecutiveWindow`,
   `StoreData.ChangeInvoiceSalesExecutive`, commission worked out again); Change Customer on the details window (it said "not built");

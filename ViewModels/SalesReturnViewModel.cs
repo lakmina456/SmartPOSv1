@@ -416,6 +416,22 @@ public sealed class SalesReturnViewModel : ObservableObject
         if (_invoice == pick.Invoice) AddMatching(p => p.Code == pick.Item.Code, $"item \"{pick.Item.Name}\"");
     }
 
+    /// <summary>Return Selected Item on Sales Invoice Details: the invoice is picked and what is left of one line is put on the grid.</summary>
+    public void StartReturn(SavedInvoice invoice, int lineIndex)
+    {
+        SelectInvoice(invoice);
+        if (_invoice != invoice) return; // refused: the reason is in the message line
+        var left = invoice.ReturnableQuantity(lineIndex);
+        if (left <= 0)
+        {
+            Error($"This item of {invoice.Number} has already been returned.");
+            return;
+        }
+        Lines.Add(FromInvoice(lineIndex, left));
+        SelectedLine = Lines[0];
+        WarnExpired(Lines);
+    }
+
     private void SelectInvoice(SavedInvoice invoice)
     {
         if (_invoice == invoice) return;
