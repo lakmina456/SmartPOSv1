@@ -267,7 +267,12 @@ trial's sample shop, so these are records made by it, not by a new run.
 - **Q11 reorder quantity: ANSWERED (observed).** Stock 40, minimum 45, maximum 60: the item is listed under "Show only items to be
   reordered" for that warehouse (not under All Warehouses, total 49), and Generate PO for Selected Item proposes **20** = maximum -
   stock (`29_po.png`). The PO was not saved. The Assign ReOrder Quantity form saves a maximum **or** a fixed reorder quantity, never both.
-- **Q9 pending GRN and Q16 auto batch: still open.** New GRN did not accept an item from posted input. No item has auto batch (0 of 77).
+- **Q9 pending GRN, no payment: ANSWERED (2026-12-30).** Hyp-R00005 (5.00, not paid): the plain **Edit GRN** tile opens only Supplier
+  Invoice Number and Supplier Invoice Date, the same as a paid GRN (`35_edit_unpaid.png`). **Complete Edit GRN** opens everything:
+  lines, supplier, location, warehouse, dates, discounts (`36_complete_edit_unpaid.png`). SmartPOS today: its Edit changes the whole
+  GRN; it has no invoice-details-only edit. Still open: after a part payment.
+- **Left in the original (2026-12-30):** unpaid GRN Hyp-R00005 (1 x T00072, Grocery Bazaar, 5.00); no payment saved.
+- **Q9 pending GRN and Q16 auto batch (state on 2026-12-29):** New GRN did not accept an item from posted input. No item has auto batch (0 of 77).
 - **Left in the original:** offers "QA Offer C bill 10 off 30" and "QA Offer D milk 5 off" (inactive). T00072 reorder values are now
   minimum 10, reorder 50, maximum 0 (before: 10 / 50 / 30).
 

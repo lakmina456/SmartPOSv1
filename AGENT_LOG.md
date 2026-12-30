@@ -323,6 +323,12 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 ## Entries (newest first)
 
+### E-213  2026-12-30  Claude Code (Sonnet 5.6)  Unpaid GRN edit on the original (owner approved mouse and save; no SmartPOS code change)
+- **Verified on the original:** unpaid GRN: plain Edit = supplier invoice number and date only; Complete Edit = everything.
+- **Gap, read in code only:** SmartPOS `GrnManagerView` Edit opens a full edit of a saved GRN.
+- **Left in the original:** GRN Hyp-R00005, unpaid, 5.00.
+- **NOT done (15 minute limit):** edit after a part payment (Q9), auto batch pick (Q16).
+
 ### E-212  2026-12-29  Claude Code (Sonnet 5.6)  Behaviour checks on the original with saves (owner approved; no SmartPOS code change)
 - **Answered:** item and invoice offers add up (Q23); preference weightage is unique; reorder quantity = maximum - stock (Q11).
   Details and the data left behind in `QUESTIONS_FOR_ORIGINAL.md`, last section.
