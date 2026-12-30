@@ -34,12 +34,20 @@ public sealed partial class StoreData
             if (amount <= 0) throw new InvalidOperationException("Cash Amount must be more than zero.");
             if (amount > register.Cash)
                 throw new InvalidOperationException($"{register.Name} has only {register.Cash:N2} in cash.");
+            return AddCashPayment(register, account, amount, note, at, "");
+        });
+
+    /// <summary>The two account lines and the drawer of a cash payment; inside a Post.</summary>
+    private string AddCashPayment(CashRegisterInfo register, string account, decimal amount, string note, DateTime at, string customerCode)
+    {
+            var shop = register.Location.ShopName;
+            var cash = PettyCash(shop).Name;
             var number = NextNumber(CashPaymentSeries, $"{register.Location.DocumentPrefix}-CP");
             var narration = note.Trim().Length > 0 ? note.Trim() : $"Cash payment {number}";
             var rows = new[] { (account, Credit: 0m, Debit: amount), (account: cash, Credit: amount, Debit: 0m) }
                 .Select(line => AddRow("fa_manual", ("BusinessLocation", shop), ("TransactionType", CashPaymentType), ("AccountName", line.account),
                     ("TransactionDate", at), ("CreditAmount", line.Credit), ("DebitAmount", line.Debit), ("NarrationText", narration),
-                    ("DocumentNumber", number), ("CashRegister", register.Name)))
+                    ("DocumentNumber", number), ("CashRegister", register.Name), ("CustomerCode", customerCode)))
                 .ToList();
             _undoSteps.Add(() => { foreach (var row in rows) Table("fa_manual").Remove(row); });
             register.Cash -= amount;
@@ -47,7 +55,7 @@ public sealed partial class StoreData
             PersistRegisterState(register);
             LogEvent("CASH_PAYMENT", "Open Cash Register", $"{number}: {amount:N2} from {register.Name} to {account}.");
             return number;
-        });
+    }
 
     /// <summary>Deletes a cash payment: its account lines go and the money is back in the drawer.</summary>
     public void DeleteCashPayment(string number) => Post("Cash Register - Cash Transfer", "Could not delete the cash payment.", () =>
@@ -61,6 +69,12 @@ public sealed partial class StoreData
         foreach (var row in rows) table.Remove(row);
         _undoSteps.Add(() => table.AddRange(rows));
         register.Cash += paid?.Number("CreditAmount") ?? 0;
+        // A store credit paid out in cash: the customer gets the credit back.
+        if (rows[0].Text("CustomerCode") is { Length: > 0 } code && Customers.FirstOrDefault(c => c.Code == code) is { } customer)
+        {
+            customer.StoreCredit += paid?.Number("CreditAmount") ?? 0;
+            PersistCustomer(customer);
+        }
         PersistTables("fa_manual");
         PersistRegisterState(register);
         LogEvent("CASH_PAYMENT_DELETE", "Delete Cash Payment", $"{number} deleted; the cash is back in {register.Name}.");

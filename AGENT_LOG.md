@@ -323,6 +323,18 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 ## Entries (newest first)
 
+### E-220  2026-12-30  Claude Code (Sonnet 5.6)  S7 part 1: loyalty points bug, store credit to cash
+- **Bug fixed:** points redeemed or adjusted in Customer Manager were kept only in memory. After a restart the points came
+  back while the store credit stayed, so the same points could be redeemed again. Now saved (Set-Up row table
+  `loyalty_moves`), in one transaction, and a redemption posts Loyalty Point Expense / Store Credit (D233). Redemptions
+  made before this cannot be recovered.
+- **Built:** Convert Store Credit To Cash (D235): a cash payment from this computer's drawer to the Store Credit account;
+  deleting that payment gives the credit back. The tile reuses the Redeem icon.
+- **Verified:** build 0 errors, 0 warnings; posting probe on a copy 1163 PASS, ALL PASS.
+- **NOT checked:** the form clicked in the running app; the cash register statement line on screen; not compared live.
+- **Left in S7:** customer import, attachments, customer fields, documents, email / SMS, offers, group tree, collections,
+  OTP for redemption (needs SMS or email).
+
 ### E-219  2026-12-30  Claude Code (Sonnet 5.6)  S6 part 2 (user: "continue all things with recommend")
 - **Built:** Buy X get Y and Free Item On Invoice offers (form and engine); Clone Offer (D219); Export / Upload Item Price List
   as .xlsx (D364), replacing the CSV export on Price Lists.

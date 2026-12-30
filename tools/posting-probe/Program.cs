@@ -2423,6 +2423,29 @@ Check("Stock value: units no GRN accounts for take the last price", Added() == (
         $"saved {pricesSaved}, errors {string.Join(" / ", errors)}");
 }
 
+// Loyalty redemption survives a restart, and store credit paid out in cash (guides D233, D235).
+{
+    var loyal = store.Customers.First(c => c.Name != "");
+    if (!loyal.IsLoyaltyEnrolled) loyal.IsLoyaltyEnrolled = true;
+    store.RefreshLoyaltyPoints(loyal);
+    var pointsBefore = loyal.LoyaltyPoints;
+    store.AdjustLoyaltyPoints(loyal, 5000, "probe", DateTime.Now);
+    var creditBefore = loyal.StoreCredit;
+    MustRollBack("Redeem loyalty points", store, "AccountEntries", () => store.RedeemLoyaltyPoints(loyal, 2000, DateTime.Now));
+    var got = store.RedeemLoyaltyPoints(loyal, 2000, DateTime.Now);
+    var loyalAgain = Load().Customers.First(c => c.Code == loyal.Code);
+    Check("Loyalty: redeemed points stay redeemed after a restart",
+        loyalAgain.LoyaltyPoints == pointsBefore + 3000 && loyalAgain.StoreCredit == creditBefore + got,
+        $"{pointsBefore} -> {loyalAgain.LoyaltyPoints}, credit {loyalAgain.StoreCredit}");
+    var cashInDrawer = drawer.Cash;
+    var paidOut = Math.Min(got, drawer.Cash);
+    var voucher = store.ConvertStoreCredit(loyal, paidOut, drawer, DateTime.Now);
+    Check("Store credit to cash: credit and drawer both down", Load().Customers.First(c => c.Code == loyal.Code).StoreCredit == creditBefore + got - paidOut
+        && drawer.Cash == cashInDrawer - paidOut, $"{cashInDrawer} -> {drawer.Cash}");
+    store.DeleteCashPayment(voucher);
+    Check("Store credit to cash deleted: both come back", Load().Customers.First(c => c.Code == loyal.Code).StoreCredit == creditBefore + got && drawer.Cash == cashInDrawer);
+}
+
 // Shift numbers to fill the missing ones (guide D520). Last: the store in memory is stale afterwards.
 {
     var shiftStore = Load();

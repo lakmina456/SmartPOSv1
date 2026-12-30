@@ -159,42 +159,74 @@ public sealed partial class StoreData
                 list.Add(new LoyaltyTransaction(invoice.BusinessLocation.Length > 0 ? invoice.BusinessLocation : Locations[0].ShopName,
                     customer.Name, invoice.CanceledAt ?? invoice.SavedAt, 0, points, 0, $"Points taken back: invoice {invoice.Number} cancelled"));
         }
-        list.AddRange(_loyaltyMoves.Where(t => t.Customer == customer).Select(t => t.Transaction));
+        list.AddRange(Table(LoyaltyMoves).Where(r => r.Text("CustomerCode") == customer.Code).Select(r => new LoyaltyTransaction(
+            r.Text("BusinessLocation"), customer.Name, r.Date("TransactionDate") ?? DateTime.Today,
+            r.Number("CreditPoints"), r.Number("DebitPoints"), r.Number("UsedCreditPoints"), r.Text("NarrationText"))));
         return list.OrderBy(t => t.Date).ToList();
     }
 
     /// <summary>Redemptions and adjustments made in Customer Manager; invoices give the rest of the transactions.</summary>
-    private readonly List<(Customer Customer, LoyaltyTransaction Transaction)> _loyaltyMoves = [];
+    private const string LoyaltyMoves = "loyalty_moves";
+
+    private void AddLoyaltyMove(Customer customer, DateTime at, decimal credit, decimal debit, decimal used, string narration)
+    {
+        var row = AddRow(LoyaltyMoves, ("BusinessLocation", Locations[0].ShopName), ("CustomerCode", customer.Code), ("TransactionDate", at),
+            ("CreditPoints", credit), ("DebitPoints", debit), ("UsedCreditPoints", used), ("NarrationText", narration));
+        _undoSteps.Add(() => Table(LoyaltyMoves).Remove(row));
+        PersistTables(LoyaltyMoves);
+        RefreshLoyaltyPoints(customer);
+        PersistCustomer(customer);
+    }
 
     /// <summary>
     /// Customer Manager "Redeem Loyalty Points": turns points into store credit at the Loyalty Redemption Setting's
     /// rate (Set-Up > Loyalty Points), which Pay Now's Store Credit tab then spends. Returns the store credit added.
+    /// Posted as in guide D233: Loyalty Point Expense debit, Store Credit credit.
     /// </summary>
-    public decimal RedeemLoyaltyPoints(Customer customer, decimal points, DateTime at)
-    {
-        if (CannotRedeemLoyalty(customer, points) is { } reason) throw new InvalidOperationException(reason);
-        var credit = StoreCreditForPoints(points);
-        if (credit <= 0) throw new InvalidOperationException($"{points:0.##} points are worth no store credit at the redemption setting's rate.");
-        customer.StoreCredit += credit;
-        _loyaltyMoves.Add((customer, new LoyaltyTransaction(Locations[0].ShopName, customer.Name, at, 0, 0, points,
-            $"Redeemed for {credit:N2} store credit")));
-        RefreshLoyaltyPoints(customer);
-        PersistCustomer(customer);
-        return credit;
-    }
+    public decimal RedeemLoyaltyPoints(Customer customer, decimal points, DateTime at) =>
+        Post("Customer - Edit", "Could not redeem the loyalty points.", () =>
+        {
+            if (CannotRedeemLoyalty(customer, points) is { } reason) throw new InvalidOperationException(reason);
+            var credit = StoreCreditForPoints(points);
+            if (credit <= 0) throw new InvalidOperationException($"{points:0.##} points are worth no store credit at the redemption setting's rate.");
+            customer.StoreCredit += credit;
+            AddLoyaltyMove(customer, at, 0, 0, points, $"Redeemed for {credit:N2} store credit");
+            var shop = Locations[0].ShopName;
+            var entries = new EntryList($"{customer.Code}/LR{Table(LoyaltyMoves).Count}", shop, at);
+            var note = $"Store Credit transaction added while redeeming {points:0.##} Loyalty Points";
+            entries.Debit(ShopAccount("Loyalty Point Expense A/c", "Indirect Expenses", shop, true), credit, "Loyalty Redemption", note);
+            entries.Credit(StoreCredit(shop), credit, "Loyalty Redemption", note);
+            PostAccounts(entries);
+            return credit;
+        });
 
     /// <summary>Customer Manager "Adjust Loyalty Points": adds (plus) or takes away (minus) points, with a reason.</summary>
-    public void AdjustLoyaltyPoints(Customer customer, decimal change, string reason, DateTime at)
-    {
-        if (!customer.IsLoyaltyEnrolled) throw new InvalidOperationException($"{customer.Name} is not enrolled for loyalty points.");
-        if (change == 0) throw new InvalidOperationException("Enter the points to add (plus) or take away (minus).");
-        if (change < 0 && -change > customer.LoyaltyPoints)
-            throw new InvalidOperationException($"{customer.Name} has only {customer.LoyaltyPoints:0.##} points, so {-change:0.##} cannot be taken away.");
-        var narration = reason.Trim().Length > 0 ? $"Adjusted: {reason.Trim()}" : "Adjusted";
-        _loyaltyMoves.Add((customer, new LoyaltyTransaction(Locations[0].ShopName, customer.Name, at,
-            change > 0 ? change : 0, change < 0 ? -change : 0, 0, narration)));
-        RefreshLoyaltyPoints(customer);
-    }
+    public void AdjustLoyaltyPoints(Customer customer, decimal change, string reason, DateTime at) =>
+        Post("Customer - Edit", "Could not adjust the loyalty points.", () =>
+        {
+            if (!customer.IsLoyaltyEnrolled) throw new InvalidOperationException($"{customer.Name} is not enrolled for loyalty points.");
+            if (change == 0) throw new InvalidOperationException("Enter the points to add (plus) or take away (minus).");
+            if (change < 0 && -change > customer.LoyaltyPoints)
+                throw new InvalidOperationException($"{customer.Name} has only {customer.LoyaltyPoints:0.##} points, so {-change:0.##} cannot be taken away.");
+            var narration = reason.Trim().Length > 0 ? $"Adjusted: {reason.Trim()}" : "Adjusted";
+            AddLoyaltyMove(customer, at, change > 0 ? change : 0, change < 0 ? -change : 0, 0, narration);
+        });
+
+    /// <summary>
+    /// "Convert Store Credit to Cash" (guide D235): the cash leaves the drawer as a cash payment to the Store Credit
+    /// account, so the register statement lists it and deleting the payment gives the credit back. Gives the number.
+    /// </summary>
+    public string ConvertStoreCredit(Customer customer, decimal amount, CashRegisterInfo register, DateTime at) =>
+        Post("Customer - Edit", "Could not convert the store credit.", () =>
+        {
+            if (amount <= 0) throw new InvalidOperationException("Enter the store credit to convert.");
+            if (amount > customer.StoreCredit) throw new InvalidOperationException($"{customer.Name} has only {customer.StoreCredit:N2} store credit.");
+            if (amount > register.Cash) throw new InvalidOperationException($"{register.Name} has only {register.Cash:N2} in cash.");
+            customer.StoreCredit -= amount;
+            PersistCustomer(customer);
+            var shop = register.Location.ShopName;
+            return AddCashPayment(register, StoreCredit(shop).Name, amount, $"Store credit of {customer.Name} paid in cash", at, customer.Code);
+        });
 
     public void RefreshLoyaltyPoints(Customer customer) =>
         customer.LoyaltyPoints = LoyaltyTransactions(customer).Sum(t => t.CreditPoints - t.DebitPoints - t.UsedCreditPoints);

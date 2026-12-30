@@ -15,6 +15,7 @@ One line per part of `reports/MASTER_PROMPT_BUILD.md`. Update it at the end of e
 | S4 After the sale | DONE, except four items that need their own modules | Invoice Details buttons, missing-number shift, item level sales executive (log E-214 to E-216), checked on copies, ledger BUILT_UNPROVEN. Left: gift card item sale, loading document, estimate email, Make Invoice tile. |
 | S5 Returns and exchanges | PARTLY | Cash return pays off pending invoices, cheque / bank transfer details, View Composite Sales Return (log E-217), checked on a copy, ledger BUILT_UNPROVEN. Left: return email / SMS, Save Advance pending screen, exchange purchases. |
 | S6 Offers, tax and price lists | PARTLY | Five offer types apply to bills, price list export / upload, Clone Offer (log E-218, E-219), checked on a copy. Left: collection and category quantity offers, coupon offers, tax rate tools. |
-| S7 to S14, S16 to S20 | NOT STARTED | Order is in the build prompt. |
+| S7 Customers, loyalty, store credit | PARTLY | Loyalty redemption now saved (was lost on restart), Store Credit To Cash (log E-220). Left: customer import, attachments, user fields, messages, collections, OTP. |
+| S8 to S14, S16 to S20 | NOT STARTED | Order is in the build prompt. |
 
 Next session: S5 (see the build prompt for the order).

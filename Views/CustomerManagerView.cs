@@ -62,6 +62,7 @@ public sealed class CustomerManagerView : RecordManagerView
         AddGap();
         AddTile("cu_loyalty", "Loyalty Transaction Details", (_, _) => LoyaltyDetails(), enabled: Enrolled);
         AddTile("cu_redeem", "Redeem Loyalty Points", (_, _) => RedeemPoints(), enabled: Enrolled, right: "Customer - Edit");
+        AddTile("cu_redeem", "Convert Store Credit To Cash", (_, _) => ConvertStoreCredit(), needsRow: true, right: "Customer - Edit");
         AddTile("cu_loyalty_check", "Adjust Loyalty Points", (_, _) => AdjustPoints(), enabled: Enrolled, right: "Customer - Edit");
         AddGap();
         AddTile("sim_export_grn", "Export Customers", (_, _) => Export());
@@ -520,6 +521,30 @@ public sealed class CustomerManagerView : RecordManagerView
     /// Redeem Loyalty Points: points to store credit at Set-Up > Loyalty Points' redemption rate. The reference
     /// screenshots do not open this tile, so the form follows the other small SmartPOS forms.
     /// </summary>
+    /// <summary>Convert Store Credit In Cash (guide D235): the cash comes from this computer's drawer.</summary>
+    private void ConvertStoreCredit()
+    {
+        if (SelectedCustomer is not { } c) return;
+        var register = Context?.Register ?? Register ?? CurrentLocation.Registers[0];
+        if (c.StoreCredit <= 0) { MessageWindow.ShowInfo(Owner, "Information", $"{c.Name} has no store credit."); return; }
+        var amount = new FormField("Convert Store Credit", c.StoreCredit.ToString("0.00"), FieldKind.Number, required: true);
+        var form = new FieldFormWindow("Convert Store Credit In Cash",
+        [
+            new FormField("Name", c.Name) { ReadOnly = true },
+            new FormField("Available Store Credit", c.StoreCredit.ToString("N2")) { ReadOnly = true },
+            amount,
+            new FormField("Cash Register", register.Name) { ReadOnly = true },
+        ], validate: _ => amount.Number <= 0 || amount.Number > c.StoreCredit ? $"Enter an amount from 0.01 to {c.StoreCredit:N2}." : null) { Owner = Owner };
+        if (form.ShowDialog() != true) return;
+        try
+        {
+            var number = Store.ConvertStoreCredit(c, amount.Number, register, DateTime.Now);
+            MessageWindow.ShowInfo(Owner, "Information", $"{amount.Number:N2} paid in cash from {register.Name} ({number}).");
+        }
+        catch (InvalidOperationException ex) { MessageWindow.ShowWarning(Owner, "Convert Store Credit", ex.Message); }
+        Reload(c);
+    }
+
     private void RedeemPoints()
     {
         if (SelectedCustomer is not { IsLoyaltyEnrolled: true } c) return;
