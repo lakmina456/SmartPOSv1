@@ -500,6 +500,13 @@ public sealed class OfferWindow : DialogBase
             _rules.Children.Add(new TextBlock { Text = $"{type} offers are saved, but billing does not apply them yet." });
             return;
         }
+        _levelGrid = null;
+        if (type is OfferEngine.BuyGetFree or OfferEngine.FreeOnInvoice)
+        {
+            ShowFreeItemRules(type == OfferEngine.FreeOnInvoice);
+            return;
+        }
+        _repeatQuantity.Content = "Repeat Discount on Quantity";
         if (type != OfferEngine.OnInvoice)
         {
             var names = new ListBox { ItemsSource = _targets, DisplayMemberPath = "Name", Height = 70 };
@@ -526,6 +533,50 @@ public sealed class OfferWindow : DialogBase
     }
 
     private DataGrid? _levelGrid;
+
+    // Boxes of Buy X get Y Free and Free Item On Invoice.
+    private string _buyItem = "", _freeItem = "";
+    private TextBox? _buyQuantity, _freeQuantity, _invoiceTotal;
+
+    private StackPanel ItemLine(string label, string code, Action<string> picked)
+    {
+        var box = FormBits.Box(260, _store.Catalog.FindByCode(code)?.Name ?? code, readOnly: true);
+        return FormBits.Line(FormBits.Label(label, 110), box, FormBits.Dots((_, _) =>
+        {
+            if (new DialogService().PickItem(_store, _store.Catalog) is not { } item) return;
+            box.Text = item.Name;
+            picked(item.Code);
+        }));
+    }
+
+    private TextBox Amount(string label, string key)
+    {
+        var box = FormBits.Box(110, _record.Number(key) > 0 ? _record.Number(key).ToString("0.###") : "");
+        _rules.Children.Add(FormBits.Line(FormBits.Label(label, 110), box));
+        return box;
+    }
+
+    private void ShowFreeItemRules(bool onInvoice)
+    {
+        _buyItem = _record.Text("BuyItem");
+        _freeItem = _record.Text("FreeItem");
+        if (onInvoice)
+        {
+            _repeatQuantity.Content = "Repeat Discount on Invoice Amount";
+            _rules.Children.Add(_repeatQuantity);
+            _invoiceTotal = Amount("Invoice Total :", "InvoiceTotal");
+        }
+        else
+        {
+            _rules.Children.Add(ItemLine("Buy Item :", _buyItem, code => _buyItem = code));
+            _buyQuantity = Amount("Item Quantity :", "BuyQuantity");
+        }
+        _rules.Children.Add(ItemLine("Free Item :", _freeItem, code => _freeItem = code));
+        _freeQuantity = Amount("Free Item Quantity :", "FreeQuantity");
+    }
+
+    private static decimal Positive(TextBox? box) =>
+        decimal.TryParse(box?.Text.Trim(), NumberStyles.Number, CultureInfo.CurrentCulture, out var v) && v > 0 ? v : 0;
 
     private void AddTarget()
     {
@@ -574,9 +625,18 @@ public sealed class OfferWindow : DialogBase
         _levelGrid?.CommitEdit(DataGridEditingUnit.Row, true);
         var weight = int.TryParse(_weight.Text.Trim(), out var w) ? w : (int?)null;
         string? problem = null;
-        if (OfferEngine.Applies(_type.Text) && _type.Text != OfferEngine.OnInvoice && _targets.Count == 0)
+        var buyGet = _type.Text == OfferEngine.BuyGetFree;
+        var freeOnBill = _type.Text == OfferEngine.FreeOnInvoice;
+        var tiered = OfferEngine.Applies(_type.Text) && !buyGet && !freeOnBill;
+        if (buyGet && (_buyItem.Length == 0 || Positive(_buyQuantity) == 0))
+            problem = "Please choose the Buy Item and its quantity.";
+        else if (freeOnBill && Positive(_invoiceTotal) == 0)
+            problem = "Please enter the Invoice Total.";
+        else if ((buyGet || freeOnBill) && (_freeItem.Length == 0 || Positive(_freeQuantity) == 0))
+            problem = "Please choose the Free Item and its quantity.";
+        else if (tiered && _type.Text != OfferEngine.OnInvoice && _targets.Count == 0)
             problem = _type.Text == OfferEngine.OnItem ? "Please add at least one item." : "Please add at least one category.";
-        else if (OfferEngine.Applies(_type.Text) && (!_levels.Any(l => l.Discount > 0) || _levels.Any(l => l.Level < 0 || l.Discount < 0 || (l.IsPercent && l.Discount > 100))))
+        else if (tiered && (!_levels.Any(l => l.Discount > 0) || _levels.Any(l => l.Level < 0 || l.Discount < 0 || (l.IsPercent && l.Discount > 100))))
             problem = "Enter a discount level: the discount above 0, and a percent not above 100.";
         else if (weight is not null && _store.Table("offers").Any(o => o.Raw("PreferenceWeightage") is not null && o.Number("PreferenceWeightage") == weight
                      && weight != 0 && !o.Text("OfferName").Equals(_record.Text("OfferName"), StringComparison.OrdinalIgnoreCase)))
@@ -613,7 +673,12 @@ public sealed class OfferWindow : DialogBase
         _record["OfferItems"] = _type.Text == OfferEngine.OnItem ? _targets.Select(t => t.Key).ToList() : new List<string>();
         _record["OfferCategories"] = _type.Text == OfferEngine.OnCategory ? _targets.Select(t => t.Key).ToList() : new List<string>();
         _record["Tiers"] = OfferTier.Write(_levels.Where(l => l.Discount > 0).Select(l => new OfferTier(l.Level, l.Discount, l.IsPercent)));
-        _record["IsRepeatDiscountOnQuantity"] = _type.Text == OfferEngine.OnItem && _repeatQuantity.IsChecked == true;
+        _record["IsRepeatDiscountOnQuantity"] = (_type.Text == OfferEngine.OnItem || freeOnBill) && _repeatQuantity.IsChecked == true;
+        _record["BuyItem"] = buyGet ? _buyItem : "";
+        _record["BuyQuantity"] = buyGet ? Positive(_buyQuantity) : 0m;
+        _record["FreeItem"] = buyGet || freeOnBill ? _freeItem : "";
+        _record["FreeQuantity"] = buyGet || freeOnBill ? Positive(_freeQuantity) : 0m;
+        _record["InvoiceTotal"] = freeOnBill ? Positive(_invoiceTotal) : 0m;
         DialogResult = true;
     }
 }

@@ -2369,6 +2369,40 @@ Check("Stock value: units no GRN accounts for take the last price", Added() == (
         $"{offerKept.Discount} {offerKept.OfferDiscount}");
 }
 
+// Buy X get Y and a free item on the bill amount (guides D316, D337).
+{
+    var free = Bill()[0];
+    free.UnitPrice = 40m;
+    var code = free.Product.Code;
+    SetUpRecord FreeOffer(string type, params (string, object?)[] more)
+    {
+        var offer = new SetUpRecord("offers");
+        offer["OfferName"] = type;
+        offer["OfferType"] = type;
+        offer["IsActive"] = true;
+        foreach (var (key, value) in more) offer[key] = value;
+        return offer;
+    }
+    var twoPlusOne = FreeOffer(OfferEngine.BuyGetFree, ("BuyItem", code), ("BuyQuantity", 2m), ("FreeItem", code), ("FreeQuantity", 1m));
+    var place = store.Locations[0].ShopName;
+    free.Quantity = 2;
+    var due = OfferEngine.Apply([free], [twoPlusOne], DateTime.Now, place, null);
+    Check("Buy 2 get 1: two pieces leave one free piece due", free.OfferDiscount == 0 && due is [{ Quantity: 1m }], $"{free.OfferDiscount}");
+    free.Quantity = 7;
+    due = OfferEngine.Apply([free], [twoPlusOne], DateTime.Now, place, null);
+    Check("Buy 2 get 1: seven pieces give two free", free.OfferDiscount == 80m && due.Count == 0, $"{free.OfferDiscount}");
+    var gift = new InvoiceLine(store.Catalog.All().First(p => p.Code != code && p.Price > 0), 1);
+    var onAmount = FreeOffer(OfferEngine.FreeOnInvoice, ("InvoiceTotal", 100m), ("FreeItem", gift.Product.Code), ("FreeQuantity", 1m));
+    free.Quantity = 3;
+    due = OfferEngine.Apply([free, gift], [onAmount], DateTime.Now, place, null);
+    Check("Free item on 100: the scanned item is free", gift.LineTotal == 0 && free.OfferDiscount == 0 && due.Count == 0, $"{gift.LineTotal} {free.OfferDiscount}");
+    due = OfferEngine.Apply([free], [onAmount], DateTime.Now, place, null);
+    Check("Free item on 100: not scanned yet, so due", due is [{ Quantity: 1m }]);
+    free.Quantity = 2;
+    due = OfferEngine.Apply([free, gift], [onAmount], DateTime.Now, place, null);
+    Check("Free item on 100: below the amount the item is charged", gift.OfferDiscount == 0 && due.Count == 0);
+}
+
 // Shift numbers to fill the missing ones (guide D520). Last: the store in memory is stale afterwards.
 {
     var shiftStore = Load();

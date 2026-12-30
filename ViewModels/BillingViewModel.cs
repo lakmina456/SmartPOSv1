@@ -269,12 +269,14 @@ public sealed class BillingViewModel : ObservableObject
     /// <summary>Line shown at the top of the offer panel for the selected invoice line.</summary>
     public string OfferMessage => SelectedLine switch
     {
-        null => "There are no offers applied to this invoice.",
+        null when _freeDue.Length == 0 => "There are no offers applied to this invoice.",
         { OfferDiscount: > 0 } line => $"{line.OfferName}: {line.OfferDiscount:N2}",
+        _ when _freeDue.Length > 0 => _freeDue,
         _ => "There are no offers applied to the selected item.",
     };
 
     private bool _applyingOffers;
+    private string _freeDue = "";
 
     /// <summary>Works the offers out again. Tutorial D005: with Use Only Manual Discount no offer is used.</summary>
     private void ApplyOffers()
@@ -283,8 +285,12 @@ public sealed class BillingViewModel : ObservableObject
         _applyingOffers = true;
         try
         {
-            OfferEngine.Apply(Lines, _store.Settings.ManualDiscount ? [] : _store.Table("offers"), SaleTime,
+            var due = OfferEngine.Apply(Lines, _store.Settings.ManualDiscount ? [] : _store.Table("offers"), SaleTime,
                 _register.Location.ShopName, _customerInfo?.Group);
+            var text = string.Join(", ", due.Select(d => $"{d.Quantity:0.###} x {_store.Catalog.FindByCode(d.Code)?.Name ?? d.Code}"));
+            text = text.Length > 0 ? $"Free item due, scan it: {text}" : "";
+            if (text != _freeDue && text.Length > 0) SetStatus(text);
+            _freeDue = text;
         }
         finally { _applyingOffers = false; }
         OnPropertyChanged(nameof(OfferMessage));

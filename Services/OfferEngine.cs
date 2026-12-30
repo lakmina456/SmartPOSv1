@@ -23,11 +23,15 @@ public sealed record OfferTier(decimal Level, decimal Discount, bool IsPercent)
 public static class OfferEngine
 {
     public const string OnItem = "Discount On Item", OnCategory = "Discount On Category", OnInvoice = "Discount On Invoice Amount";
+    public const string BuyGetFree = "Buy X get Y Free", FreeOnInvoice = "Free Item On Invoice";
 
-    public static bool Applies(string type) => type is OnItem or OnCategory or OnInvoice;
+    public static bool Applies(string type) => type is OnItem or OnCategory or OnInvoice or BuyGetFree or FreeOnInvoice;
 
-    /// <summary>Sets every line's offer discount; a line with no offer gets 0.</summary>
-    public static void Apply(IReadOnlyList<InvoiceLine> lines, IEnumerable<SetUpRecord> offers, DateTime at, string location, string? customerGroup)
+    /// <summary>
+    /// Sets every line's offer discount; a line with no offer gets 0. Returns the free items the bill has earned that are
+    /// not on it yet: a free item is given when it is scanned, never added by itself.
+    /// </summary>
+    public static IReadOnlyList<(string Code, decimal Quantity)> Apply(IReadOnlyList<InvoiceLine> lines, IEnumerable<SetUpRecord> offers, DateTime at, string location, string? customerGroup)
     {
         var off = lines.Select(_ => 0m).ToArray();
         var names = lines.Select(_ => "").ToArray();
@@ -53,7 +57,39 @@ public static class OfferEngine
             }
         }
 
-        foreach (var offer in live.Where(o => o.Text("OfferType") != OnInvoice))
+        var due = new List<(string, decimal)>();
+        // Up to this many pieces of an item go free, taken from its lines that no other offer has.
+        void GiveFree(SetUpRecord offer, string code, decimal pieces)
+        {
+            foreach (var i in Enumerable.Range(0, lines.Count).Where(i => names[i].Length == 0 && Is(i, code)))
+            {
+                var part = Math.Min(pieces, lines[i].Quantity);
+                if (part <= 0) break;
+                Give(offer, [i], part * lines[i].UnitPrice);
+                pieces -= part;
+            }
+            if (pieces > 0) due.Add((code, pieces));
+        }
+        bool Is(int i, string code) => lines[i].Product.Code.Equals(code, StringComparison.OrdinalIgnoreCase);
+        decimal Pieces(string code) => Enumerable.Range(0, lines.Count).Where(i => names[i].Length == 0 && Is(i, code)).Sum(i => lines[i].Quantity);
+
+        foreach (var offer in live.Where(o => o.Text("OfferType") == BuyGetFree))
+        {
+            var (buy, free) = (offer.Text("BuyItem"), offer.Text("FreeItem"));
+            var (buyQuantity, freeQuantity) = (offer.Number("BuyQuantity"), offer.Number("FreeQuantity"));
+            if (buyQuantity <= 0 || freeQuantity <= 0) continue;
+            var bought = Pieces(buy);
+            // The same item: every (buy + free) pieces give the free ones.
+            if (buy.Equals(free, StringComparison.OrdinalIgnoreCase))
+            {
+                var sets = Math.Floor(bought / (buyQuantity + freeQuantity));
+                if (sets > 0) GiveFree(offer, free, sets * freeQuantity);
+                else if (bought >= buyQuantity) due.Add((free, buyQuantity + freeQuantity - bought));
+            }
+            else if (Math.Floor(bought / buyQuantity) is var times and > 0) GiveFree(offer, free, times * freeQuantity);
+        }
+
+        foreach (var offer in live.Where(o => o.Text("OfferType") is OnItem or OnCategory))
         {
             var tiers = OfferTier.Read(offer.Text("Tiers"));
             var free = Enumerable.Range(0, lines.Count).Where(i => names[i].Length == 0).ToList();
@@ -79,6 +115,17 @@ public static class OfferEngine
             }
         }
 
+        foreach (var offer in live.Where(o => o.Text("OfferType") == FreeOnInvoice))
+        {
+            var (code, threshold, quantity) = (offer.Text("FreeItem"), offer.Number("InvoiceTotal"), offer.Number("FreeQuantity"));
+            // The free item does not count towards the amount that earns it.
+            var total = Enumerable.Range(0, lines.Count).Where(i => !Is(i, code)).Sum(Open);
+            if (threshold <= 0 || quantity <= 0 || total < threshold) continue;
+            var times = offer.Flag("IsRepeatDiscountOnQuantity") ? Math.Floor(total / threshold) : 1;
+            GiveFree(offer, code, times * quantity);
+            break;
+        }
+
         var all = Enumerable.Range(0, lines.Count).ToList();
         var bill = all.Sum(Open);
         foreach (var offer in live.Where(o => o.Text("OfferType") == OnInvoice))
@@ -93,6 +140,7 @@ public static class OfferEngine
             lines[i].OfferName = names[i];
             lines[i].OfferDiscount = off[i];
         }
+        return due;
     }
 
     private static OfferTier? Best(IReadOnlyList<OfferTier> tiers, decimal reached) =>
