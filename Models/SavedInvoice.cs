@@ -60,7 +60,7 @@ public sealed class SavedInvoice
     private Customer? _customerInfo;
     public Customer? CustomerInfo { get => _customerInfo; init => _customerInfo = value; }
     public string BusinessLocation { get; set; } = "";
-    public string SalesExecutive { get; init; } = "";
+    public string SalesExecutive { get; set; } = "";
     public string CreatorName { get; init; } = "Admin";
     public string Note { get; set; } = "";
     public string ReferenceNumber => Number;
@@ -170,12 +170,14 @@ public sealed class SavedInvoice
         var payments = _payments.ToList();
         var returned = _returned.ToArray();
         var (canceled, canceledAt, delivered, info, customer) = (IsCanceled, CanceledAt, IsDelivered, _customerInfo, Customer);
+        var (executive, commission) = (SalesExecutive, SalesCommission);
         return () =>
         {
             _payments.Clear();
             _payments.AddRange(payments);
             returned.CopyTo(_returned, 0);
             (IsCanceled, CanceledAt, IsDelivered, _customerInfo, Customer) = (canceled, canceledAt, delivered, info, customer);
+            (SalesExecutive, SalesCommission) = (executive, commission);
         };
     }
 

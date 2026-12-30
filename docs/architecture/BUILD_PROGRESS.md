@@ -12,6 +12,7 @@ One line per part of `reports/MASTER_PROMPT_BUILD.md`. Update it at the end of e
 | S1 Billing items | IN PROGRESS | Has Auto Batch (E-202, build only); entry boxes checked on the live original and Item Name made prefix-only (E-203). Get Weight and scale labels built (E-204). Left: Search Code (no data in the original), scale label layout unproven, Quantity Total of weighed lines. |
 | S2 Payment | DONE (Pay Now) | Original measured (E-206, Q24). Commission (E-207), finance agency (E-208), several cards / coupons / terminals (E-209) built, checked on copies; ledger BUILT_UNPROVEN. Left for later: receipts (commission, coupon list, agency money), item level commission (locked billing screen), India in/out state tax, email, JioMoney. |
 | S3b Cash payout | DONE | Open Cash Register built, checked on a copy (log E-210). Ledger BUILT_UNPROVEN. |
-| S4 to S14, S16 to S20 | NOT STARTED | Order is in the build prompt. |
+| S4 | PARTLY: Invoice Details buttons (E-214). Left: item sales executive, other details buttons, missing-number move | E-214 |
+| S5 to S14, S16 to S20 | NOT STARTED | Order is in the build prompt. |
 
-Next session: S4 (see the build prompt for the order).
+Next session: the rest of S4 (see the build prompt for the order).

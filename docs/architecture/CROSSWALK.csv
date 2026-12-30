@@ -79,7 +79,7 @@ D2-078,BUILT_UNPROVEN,B_PURCHASE,D130,,reports/reference-docs2-extract/findings/
 D2-079,POST_RELEASE,A_MASTERS,D132,,reports/reference-docs2-extract/findings/cbatch_05.md,LOGIC.md §9,,cited
 D2-080,POST_RELEASE,C_SALE,D143,,reports/reference-docs2-extract/findings/cbatch_05.md,LOGIC.md §3,Themes/Theme.xaml;Models/InvoiceLine.cs,cited
 D2-081,POST_RELEASE,H_ACCOUNTS,D146,,reports/reference-docs2-extract/findings/cbatch_05.md,LOGIC.md §8,,cited
-D2-082,OPEN,C_SALE,D168,D168,reports/reference-docs2-extract/findings/cbatch_06.md,LOGIC.md §3,Views/SalesInvoiceManagerWindow.xaml;Themes/Theme.xaml,cited
+D2-082,BUILT_UNPROVEN,C_SALE,D168,D168,reports/reference-docs2-extract/findings/cbatch_06.md,LOGIC.md §3,Views/SalesInvoiceManagerWindow.xaml;Themes/Theme.xaml,cited
 D2-083,OPEN,H_ACCOUNTS,D190,D190,reports/reference-docs2-extract/findings/cbatch_07.md,LOGIC.md §8,,cited
 D2-084,OPEN,J_REPORTS,D197,D197,reports/reference-docs2-extract/findings/cbatch_07.md,LOGIC.md §10,Themes/Theme.xaml;Models/SetUpModule.cs,cited
 D2-085,OPEN,J_REPORTS,D201,D201,reports/reference-docs2-extract/findings/cbatch_07.md,LOGIC.md §10,Models/SetUpModule.cs;Models/SetUpRecords.cs,cited
@@ -675,7 +675,7 @@ CODE-769a8c84,OPEN,DB_OPS,,,,APPLICATION.md §5,Views/HiddenModuleSpecs.cs,code
 CODE-a0fe4ab6,OPEN,DB_OPS,,,,APPLICATION.md §5,Views/HiddenModuleSpecs.cs,code
 CODE-baaea150,OPEN,DB_OPS,,,,APPLICATION.md §5,Views/HiddenModuleSpecs.cs,code
 CODE-0c10b639,OPEN,C_SALE,,,,LOGIC.md §3,Views/InvoiceDetailsWindow.xaml,code
-CODE-1d0c89f4,OPEN,C_SALE,D168,D168,,LOGIC.md §3,Views/InvoiceDetailsWindow.xaml,matched
+CODE-1d0c89f4,BUILT_UNPROVEN,C_SALE,D168,D168,,LOGIC.md §3,Views/InvoiceDetailsWindow.xaml,matched
 CODE-24c39d62,POST_RELEASE,C_SALE,D291,D291,,LOGIC.md §3,Views/InvoiceDetailsWindow.xaml,matched
 CODE-27784394,OPEN,C_SALE,D174,D174,,LOGIC.md §3,Views/InvoiceDetailsWindow.xaml,matched
 CODE-4eb4ddac,OPEN,C_SALE,D353,D353,,LOGIC.md §3,Views/InvoiceDetailsWindow.xaml,matched
@@ -687,7 +687,7 @@ CODE-9960a7cb,POST_RELEASE,C_SALE,D539,D539,,LOGIC.md §3,Views/InvoiceDetailsWi
 CODE-c036f4e4,OPEN,C_SALE,,,,LOGIC.md §3,Views/InvoiceDetailsWindow.xaml,code
 CODE-c1d37518,OPEN,C_SALE,D161,,,LOGIC.md §3,Views/InvoiceDetailsWindow.xaml,matched
 CODE-da69c9b9,POST_RELEASE,C_SALE,D012,,,LOGIC.md §3,Views/InvoiceDetailsWindow.xaml,matched
-CODE-f8cf8a2b,OPEN,C_SALE,D275,D275,,LOGIC.md §3,Views/InvoiceDetailsWindow.xaml.cs,matched
+CODE-f8cf8a2b,BUILT_UNPROVEN,C_SALE,D275,D275,,LOGIC.md §3,Views/InvoiceDetailsWindow.xaml.cs,matched
 CODE-fe96a58c,OPEN,C_SALE,,,,LOGIC.md §3,Views/InvoiceDetailsWindow.xaml,code
 CODE-04b2e985,OPEN,A_MASTERS,,,,LOGIC.md §9,Views/ItemFormWindow.xaml,code
 CODE-70b928f2,OPEN,A_MASTERS,D131;D239,D239,,LOGIC.md §9,Views/ItemFormWindow.xaml,matched

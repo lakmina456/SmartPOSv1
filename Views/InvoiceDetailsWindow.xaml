@@ -53,7 +53,7 @@
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sid_batch_qty.png" Tag="/Assets/Toolbar/sid_batch_qty_off.png" ToolTip="View Batch Quantity" IsEnabled="False"/>
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sid_item_manager.png" Tag="/Assets/Toolbar/sid_item_manager_off.png" ToolTip="Show Item Manager" Click="NotBuilt_Click"/>
                 <Rectangle Width="20"/>
-                <Button x:Name="ChangeCustomerTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_change_customer.png" Tag="/Assets/Toolbar/sim_change_customer_off.png" ToolTip="Change Customer" Click="NotBuilt_Click"/>
+                <Button x:Name="ChangeCustomerTile" Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_change_customer.png" Tag="/Assets/Toolbar/sim_change_customer_off.png" ToolTip="Change Customer" Click="ChangeCustomer_Click"/>
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sid_package.png" Tag="/Assets/Toolbar/sid_package_off.png" ToolTip="View Package Definition" IsEnabled="False"/>
                 <Rectangle Width="20"/>
                 <Button Style="{StaticResource WindowToolTile}" Content="/Assets/Toolbar/sim_invoice_kots.png" Tag="/Assets/Toolbar/sim_invoice_kots_off.png" ToolTip="Show KOTs" Click="NotBuilt_Click"/>
@@ -155,7 +155,7 @@
                 <TextBlock Canvas.Left="0" Canvas.Top="26" Width="202" Style="{StaticResource L}" Text="Item Sales Commission Amount :"/>
                 <TextBlock x:Name="ItemCommissionText" Canvas.Left="218" Canvas.Top="26" Style="{StaticResource V}" Text="0.00"/>
                 <Grid Canvas.Left="0" Canvas.Top="47" Width="202">
-                    <Button Style="{StaticResource LinkL}" Content="Invoice Sales Executive Name :" Click="NotBuilt_Click" ToolTip="Invoice Sales Executive"/>
+                    <Button Style="{StaticResource LinkL}" Content="Invoice Sales Executive Name :" Click="SalesExecutive_Click" ToolTip="Change Sales Executive"/>
                 </Grid>
                 <TextBlock x:Name="InvoiceExecutiveText" Canvas.Left="218" Canvas.Top="47" Style="{StaticResource V}" Text="-----"/>
                 <TextBlock Canvas.Left="0" Canvas.Top="68" Width="202" Style="{StaticResource L}" Text="Invoice Sales Commission Amount :"/>

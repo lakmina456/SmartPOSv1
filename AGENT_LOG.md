@@ -323,6 +323,15 @@ Ordered by value. Remove a line when it is done, and mention it in your entry.
 
 ## Entries (newest first)
 
+### E-214  2026-12-30  Claude Code (Sonnet 5.6)  S4 part 1: Invoice Details buttons
+- **Built:** Change Sales Executive (link "Invoice Sales Executive Name", tutorial D168; `ChangeSalesExecutiveWindow`,
+  `StoreData.ChangeInvoiceSalesExecutive`, commission worked out again); Change Customer on the details window (it said "not built");
+  F7 prints the delivery challan (it said "not built").
+- **Verified:** build 0 errors, 0 warnings; posting probe on a copy: all pass, with rollback and restart checks for the executive.
+- **NOT checked:** the window and the three buttons on screen; no side-by-side with the original.
+- **Not built:** item-level sales executive (SmartPOS keeps one per invoice), Return Selected Item, Show Item Manager, Business
+  Location, Cash Register and Finance Agency on the details window, missing-number move up/down (behaviour unknown).
+
 ### E-213  2026-12-30  Claude Code (Sonnet 5.6)  Unpaid GRN edit on the original (owner approved mouse and save; no SmartPOS code change)
 - **Verified on the original:** unpaid GRN: plain Edit = supplier invoice number and date only; Complete Edit = everything.
 - **Gap, read in code only:** SmartPOS `GrnManagerView` Edit opens a full edit of a saved GRN.

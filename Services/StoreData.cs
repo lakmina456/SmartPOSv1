@@ -724,6 +724,16 @@ public sealed partial class StoreData
         PostAccounts(EntriesOf(invoice, invoice.IsCanceled));
     }, invoice);
 
+    /// <summary>Change Sales Executive on Sales Invoice Details (tutorial D168): the commission is worked out again with the new percent.</summary>
+    public void ChangeInvoiceSalesExecutive(SavedInvoice invoice, string executive) =>
+        Post("Sales Invoice - Add", "Could not change the sales executive.", () =>
+        {
+            if (invoice.IsCanceled) throw new InvalidOperationException($"Invoice {invoice.Number} is canceled.");
+            invoice.SalesExecutive = executive.Trim();
+            invoice.SalesCommission = CommissionOn(invoice);
+            PersistInvoice(invoice);
+        }, invoice);
+
     private void DeleteInvoiceCore(SavedInvoice invoice)
     {
         if (invoice.HasReturns) throw new InvalidOperationException($"Invoice {invoice.Number} has sales returns, so it cannot be deleted.");

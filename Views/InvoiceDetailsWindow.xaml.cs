@@ -152,7 +152,7 @@ public partial class InvoiceDetailsWindow : DialogBase
         if (e.Handled || Keyboard.Modifiers != ModifierKeys.None) return;
         if (e.Key == Key.F7)
         {
-            NotBuilt("Print Delivery Challan");
+            PrintChallan_Click(this, e);
             e.Handled = true;
         }
         else if (e.Key == Key.Enter && LineGrid.IsKeyboardFocusWithin)
@@ -234,6 +234,39 @@ public partial class InvoiceDetailsWindow : DialogBase
             _invoice.IsCanceled ? $"Invoice {_invoice.Number} is canceled."
             : _invoice.IsDelivered ? $"The goods of invoice {_invoice.Number} were handed over at the counter."
             : $"The goods of invoice {_invoice.Number} are not delivered yet. No delivery address or time slot is recorded.");
+
+    private void ChangeCustomer_Click(object sender, RoutedEventArgs e)
+    {
+        var picker = new CustomerManagerWindow(_store) { Owner = this };
+        if (picker.ShowDialog() != true || picker.Picked is not { } customer) return;
+        Change(() => _store.ChangeInvoiceCustomer(_invoice, customer));
+    }
+
+    private void SalesExecutive_Click(object sender, RoutedEventArgs e)
+    {
+        if (_invoice.IsCanceled)
+        {
+            MessageWindow.ShowInfo(this, "Change Sales Executive", $"Invoice {_invoice.Number} is canceled.");
+            return;
+        }
+        var dialog = new ChangeSalesExecutiveWindow(_store, _invoice) { Owner = this };
+        if (dialog.ShowDialog() != true) return;
+        Change(() => _store.ChangeInvoiceSalesExecutive(_invoice, dialog.Executive));
+    }
+
+    /// <summary>Runs a store change, shows its refusal and shows the invoice again.</summary>
+    private void Change(Action action)
+    {
+        try
+        {
+            action();
+        }
+        catch (InvalidOperationException ex)
+        {
+            MessageWindow.ShowWarning(this, Title, ex.Message);
+        }
+        ShowInvoice();
+    }
 
     private void TaxDetail_Click(object sender, RoutedEventArgs e) => ShowTaxDetail();
 

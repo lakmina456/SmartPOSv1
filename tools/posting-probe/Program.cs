@@ -477,6 +477,19 @@ Check("Invoice prefix: back to the old prefix goes on after its last number", st
 MustRollBack("Change customer", store, "SalesInvoices", () => store.ChangeInvoiceCustomer(paidInCash, other));
 store.ChangeInvoiceCustomer(paidInCash, other);
 MatchesRestart("Change customer", store);
+var executive = store.Employees.First(e => e.SalesCommissionPercent > 0 || e.Name.Length > 0);
+var executivePercent = executive.SalesCommissionPercent;
+executive.SalesCommissionPercent = 2;
+var expectedCommission = Math.Round((paidInCash.Total - paidInCash.Charges.Total) * 0.02m, 2, MidpointRounding.AwayFromZero);
+MustRollBack("Change sales executive", store, "SalesInvoices", () => store.ChangeInvoiceSalesExecutive(paidInCash, executive.Name));
+store.ChangeInvoiceSalesExecutive(paidInCash, executive.Name);
+var executiveKept = Load().FindInvoice(paidInCash.Number)!;
+Check("Change sales executive: kept with its commission after a restart",
+    executiveKept.SalesExecutive == executive.Name && executiveKept.SalesCommission == expectedCommission, $"{executiveKept.SalesExecutive} {executiveKept.SalesCommission}");
+store.ChangeInvoiceSalesExecutive(paidInCash, "");
+executiveKept = Load().FindInvoice(paidInCash.Number)!;
+Check("Change sales executive: cleared, so is the commission", executiveKept.SalesExecutive == "" && executiveKept.SalesCommission == 0);
+executive.SalesCommissionPercent = executivePercent;
 MustRollBack("Delivery details", store, "SetUpTableRows", () => store.DeliverInvoice(onCredit, "Probe driver", DateTime.Today.AddHours(16), "Geeta", "Left next door"));
 store.DeliverInvoice(onCredit, "Probe driver", DateTime.Today.AddHours(16), "Geeta", "Left next door");
 var delivered = Load();
